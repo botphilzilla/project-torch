@@ -2,7 +2,7 @@ name: Weekly update
 
 on:
   schedule:
-    - cron: "23 13 * * 1"   # Mondays, 7:23 AM Central
+    - cron: "17 5 * * 5"    # Fridays 05:17 UTC = Thursday 11:17 PM Central, closing the Fri–Thu week
   workflow_dispatch:
   push:
     branches: [main]

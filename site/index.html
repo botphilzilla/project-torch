@@ -126,8 +126,8 @@ footer p{margin:6px 0;max-width:80ch}
 </style>
 </main>
 <footer class="wrap">
-<p><b>How the charts rank.</b> Every Monday the site takes a new snapshot of each tracked artist's latest YouTube uploads. Songs are ranked by views gained since the previous snapshot; top artists by views gained across all their songs. Shorts, podcasts, interviews, livestreams and reaction videos are left out.</p>
-<p>Chart week of <span id="asof"></span>. Genre tags are automatic in this beta, so a few artists may sit in the wrong lane.</p>
+<p><b>How the charts rank.</b> The chart week runs Friday to Thursday, the same as the music industry, so each week starts on New Music Friday. Late Thursday night the site takes a snapshot of each tracked artist's latest YouTube uploads, and the new chart is up Friday morning. Songs are ranked by views gained that week; top artists by views gained across all their songs. Shorts, podcasts, interviews, livestreams and reaction videos are left out.</p>
+<p>Chart week: <span id="asof"></span>. Genre tags are automatic in this beta, so a few artists may sit in the wrong lane.</p>
 <p>Project Torch is a working name. Paid placements are always labeled Promoted and never change a chart position.</p>
 </footer>
 
@@ -194,7 +194,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   document.getElementById('s-art').textContent=d.counts.artists.toLocaleString();
   document.getElementById('s-ch').textContent=d.counts.channels.toLocaleString();
   document.getElementById('s-vid').textContent=d.counts.videos.toLocaleString();
-  document.getElementById('asof').textContent=new Date(d.asof+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});
+  {const f=x=>new Date(x+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});const end=new Date(d.asof+'T12:00:00');end.setDate(end.getDate()-1);const e=end.getFullYear()+'-'+String(end.getMonth()+1).padStart(2,'0')+'-'+String(end.getDate()).padStart(2,'0');document.getElementById('asof').textContent=d.prev?f(d.prev)+' to '+f(e):f(d.asof)}
   const t=d.songs.All[0];
   if(t){document.getElementById('n1t').textContent=t.t;document.getElementById('n1a').textContent=t.a;document.getElementById('n1m').textContent=d.mode==='weekly'?'+'+fmt(t.w)+' views this week · '+fmt(t.v)+' total':fmt(t.v)+' views · '+fmt(t.sc)+' a day · '+ago(t.d);document.getElementById('no1').href=yt(t.id);document.getElementById('no1').target='_blank'}
   route();
