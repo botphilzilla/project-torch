@@ -1,10 +1,10 @@
-"""Build the charts from the snapshots.
+"""Build the charts and artist pages from the weekly snapshots.
 
 With two snapshots at least 5 days apart, songs and artists are ranked by views gained
 since the previous snapshot. With only one, songs are ranked by views per day since upload.
-Keeps chart history in data/history.json and writes site/data.json.
+Keeps chart history in data/history.json and writes site/data.json plus site/artists/<key>.json.
 """
-import csv, json, re
+import csv, json, re, shutil
 from datetime import date
 from pathlib import Path
 
@@ -12,10 +12,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TOP = 100
 NON = re.compile(r"#shorts|#short\b|podcast|interview|live ?stream|livestream|vlog|reaction|episode|epis[oó]dio|\bep\.? ?\d|sermon|q ?& ?a|unboxing|behind the scenes|teaser|trailer|snippet|preview|announcement|giveaway|tutorial|breakdown|first time hearing|react|addresses|allegation|drama|explained|review|news|debate|pov:|#fanvideo|throwback|racing|stream|24/7|live show|🔴|my few cents|no ads|no ai|\(but |w/ ", re.I)
 MUS = re.compile(r"official|video|lyric|audio|visuali[sz]er|ft\.|feat|prod\.|remix|freestyle| - | – |\| ", re.I)
-SUBS = {
-    "Hip-Hop": ["Trap", "Drill", "Boom Bap", "Lyrical / Conscious", "Southern / Gospel Rap", "Melodic / Pop Rap", "Alternative / Experimental", "UK Rap & Grime", "Spoken Word", "Lo-Fi / Chill Rap", "Afro Rap", "Latin Urbano", "Korean Christian Rap"],
-    "Rock & Metal": ["Rock", "Alternative", "Punk", "Metal / Hardcore"],
-}
+SUBS = {"Rock & Metal": ["Rock", "Alternative", "Punk", "Metal / Hardcore"]}
 GENRES = ["All", "Hip-Hop", "Rock & Metal"]
 
 
@@ -27,30 +24,28 @@ def song_ok(v):
     return not v["sh"] and not NON.search(v["t"]) and MUS.search(v["t"])
 
 
+def load(p):
+    return json.loads(p.read_text(encoding="utf-8"))
+
+
 def main():
     artists = {r["key"]: r for r in csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8"))}
-    snaps = sorted((ROOT / "data/snapshots").glob("*.json"))
-    cur = json.loads(snaps[-1].read_text(encoding="utf-8"))
+    snaps = [load(p) for p in sorted((ROOT / "data/snapshots").glob("*.json"))]
+    cur = snaps[-1]
     today = d(cur["date"])
-    prev = None
-    for p in reversed(snaps[:-1]):
-        s = json.loads(p.read_text(encoding="utf-8"))
-        if (today - d(s["date"])).days >= 5:
-            prev = s
-            break
-    pv = {}
-    if prev:
-        for k, vids in prev["artists"].items():
-            for v in vids:
-                pv[v["id"]] = v["v"]
+    prev = next((s for s in reversed(snaps[:-1]) if (today - d(s["date"])).days >= 5), None)
+    pv = {v["id"]: v["v"] for vids in (prev["artists"].values() if prev else []) for v in vids}
     mode = "weekly" if prev else "first"
+
+    def sub(a):
+        return a["subgenre"] if a["genre"] in SUBS and a["subgenre"] else ""
 
     songs, arts = [], []
     for k, vids in cur["artists"].items():
         a = artists.get(k)
         if not a:
             continue
-        base = {"a": a["artist"], "g": a["genre"], "s": a["subgenre"] or "Unsorted"}
+        base = {"k": k, "a": a["artist"], "g": a["genre"], "s": sub(a)}
         total, n, best = 0, 0, None
         for v in vids:
             if not song_ok(v):
@@ -63,9 +58,8 @@ def main():
                     gain = v["v"]
                 else:
                     continue
-                score = gain
                 if age <= 730:
-                    songs.append({**base, "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": gain, "d": age, "p": v["p"], "sc": score})
+                    songs.append({**base, "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": gain, "d": age, "p": v["p"], "sc": gain})
                 total += gain
             else:
                 if age <= 365:
@@ -76,7 +70,7 @@ def main():
             if not best or v["v"] > best["v"]:
                 best = v
         if n and total > 0:
-            arts.append({**base, "k": k, "c": a["country"], "ch": f"https://www.youtube.com/channel/{a['channel_id']}", "sc": total, "n": n, "top": best["t"][:90] if best else ""})
+            arts.append({**base, "c": a["country"], "ch": f"https://www.youtube.com/channel/{a['channel_id']}", "sc": total, "n": n, "top": best["t"][:90] if best else ""})
     songs.sort(key=lambda x: -x["sc"])
     arts.sort(key=lambda x: -x["sc"])
 
@@ -90,7 +84,7 @@ def main():
         h[day] = [idf(x) for x in lst[:TOP]]
         dates = sorted(x for x in h if x < day)
         last = h[dates[-1]] if dates else []
-        for i, x in enumerate(lst):
+        for x in lst:
             i_d = idf(x)
             x["lw"] = last.index(i_d) + 1 if i_d in last else None
             ranks = [h[t].index(i_d) + 1 for t in sorted(h) if i_d in h[t]]
@@ -104,9 +98,59 @@ def main():
         data["artists"][g] = chart(f"artists:{g}", [x for x in arts if g == "All" or x["g"] == g], lambda x: x["k"])
     data["fresh"] = sorted([x for x in songs if x["d"] <= 14], key=lambda x: x["p"], reverse=True)[:150]
     data["counts"] = {"artists": len(artists), "channels": len(cur["artists"]), "videos": sum(len(v) for v in cur["artists"].values())}
+
+    # Artist pages: every song seen in any snapshot, where they chart now, and their history.
+    adir = ROOT / "site/artists"
+    shutil.rmtree(adir, ignore_errors=True)
+    adir.mkdir(parents=True)
+    hdates = {key: sorted(v) for key, v in hist.items()}
+
+    def series(key, i_d):
+        return [[t, hist[key][t].index(i_d) + 1 if i_d in hist[key][t] else None] for t in hdates.get(key, [])]
+
+    def place(key, i_d):
+        ds = hdates.get(key, [])
+        ranks = [hist[key][t].index(i_d) + 1 for t in ds if i_d in hist[key][t]]
+        if not ranks:
+            return None
+        now = hist[key][day].index(i_d) + 1 if i_d in hist[key].get(day, []) else None
+        return {"now": now, "pk": min(ranks), "wk": len(ranks)}
+
+    index = []
+    for k, a in artists.items():
+        allv, views = {}, []
+        for s in snaps:
+            vids = s["artists"].get(k) or []
+            tot = 0
+            for v in vids:
+                if not song_ok(v):
+                    continue
+                allv[v["id"]] = {"id": v["id"], "t": v["t"], "p": v["p"], "v": v["v"]}
+                tot += v["v"]
+            if vids:
+                views.append([s["date"], tot])
+        g = a["genre"]
+        tracks = []
+        for v in sorted(allv.values(), key=lambda x: x["p"], reverse=True):
+            c = {}
+            for key, label in ((f"songs:{g}", f"{g} Hot 50"), ("songs:All", "Torch Hot 100")):
+                p = place(key, v["id"])
+                if p:
+                    c[label] = p
+            tracks.append({**v, "w": (v["v"] - pv[v["id"]]) if prev and v["id"] in pv else None, "c": c})
+        charts = {}
+        for key, label in ((f"artists:{g}", f"Top {g} Artists"), ("artists:All", "Top Artists, all genres")):
+            p = place(key, k)
+            if p:
+                charts[label] = {**p, "h": series(key, k)}
+        page = {"k": k, "a": a["artist"], "g": g, "s": sub(a), "c": a["country"], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "charts": charts, "views": views, "songs": tracks}
+        (adir / f"{k}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        index.append({"k": k, "a": a["artist"], "g": g})
+    data["index"] = sorted(index, key=lambda x: x["a"].lower())
+
     hp.write_text(json.dumps(hist, separators=(",", ":")), encoding="utf-8")
     (ROOT / "site/data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"{day} ({mode}): {len(songs)} songs, {len(arts)} artists")
+    print(f"{day} ({mode}): {len(songs)} songs, {len(arts)} artists, {len(index)} artist pages")
 
 
 if __name__ == "__main__":
