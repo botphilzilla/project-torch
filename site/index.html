@@ -190,7 +190,7 @@ document.addEventListener('click',e=>{
   else if(b.id==='more'){st.n+=50;render()}
 });
 addEventListener('hashchange',route);
-fetch('data.json').then(r=>r.json()).then(d=>{
+fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
   D=d;
   document.getElementById('s-art').textContent=d.counts.artists.toLocaleString();
   document.getElementById('s-ch').textContent=d.counts.channels.toLocaleString();
