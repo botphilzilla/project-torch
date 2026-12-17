@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Torch beta</title>
+<meta name="claude:search" content="Beta website for Project Torch, a Christian music chart that ranks hip-hop and rock songs and artists by YouTube views. Visitors switch between song charts, top artists and new releases, and filter by genre and sub-genre. Bold flame-orange header over a clean chart list, like a Billboard chart page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#15121a,#f3eff2);--mute:light-dark(#5d5866,#b3adb8);--line:light-dark(#e7e3ea,#2b2730);--card:light-dark(#f6f3f7,#1c1920);--flame:#ff4f17;--flame2:light-dark(#c2310a,#ff7a4d);--link:light-dark(#2340d8,#8fa4ff);--up:light-dark(#0a7d4f,#3ddc97);--down:light-dark(#c2310a,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+a{color:var(--link)}button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--flame);color:#1a0800}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
+.logo{font:900 26px/1 Archivo,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;color:#1a0800;text-decoration:none}
+.logo small{font:700 12px Inter,sans-serif;background:#1a0800;color:#fff;padding:3px 8px;border-radius:99px}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:#1a0800;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
+.nav a[aria-current=page]{background:#1a0800;color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:28px 0 36px;align-items:end}
+.hero h1{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-.025em;color:#1a0800}
+.hero p{margin:12px 0 0;font-size:17px;max-width:60ch;color:#2a1306}
+.stats{display:flex;gap:22px;margin-top:20px;flex-wrap:wrap}
+.stats b{display:block;font:900 30px/1 Archivo,sans-serif;color:#1a0800}
+.stats span{font-size:13px;color:#3a1a08}
+.no1{background:#1a0800;color:#fff;border-radius:22px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;text-decoration:none}
+.no1 .big{font:900 120px/.8 Archivo,sans-serif;color:var(--flame)}
+.no1 .k{font-size:12px;font-weight:700;color:#ffb69b}
+.no1 h2{font-size:26px;margin:6px 0;color:#fff}
+.no1 .by{color:#ffd9cb;font-weight:600}
+.no1 .m{font-size:13px;color:#d9c9c2;margin-top:8px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.no1 .big{font-size:84px}}
+</style>
+<header class="top">
+<div class="wrap">
+<div class="bar">
+<a class="logo" href="#songs">Project Torch <small>Beta</small></a>
+<nav class="nav" aria-label="Main">
+<a href="#songs" data-v="songs">Songs</a>
+<a href="#artists" data-v="artists">Top artists</a>
+<a href="#new" data-v="new">New releases</a>
+<a href="#promote" data-v="promote">Promote</a>
+</nav>
+</div>
+<div class="hero">
+<div>
+<h1>Christian hip-hop and rock, ranked by what people actually play</h1>
+<p>Every chart here is built from real YouTube views on the artists' own channels, across thousands of Christian artists. Apple Music and Spotify join the count when they switch on.</p>
+<div class="stats">
+<div><b id="s-art">–</b><span>approved artists</span></div>
+<div><b id="s-ch">–</b><span>channels tracked</span></div>
+<div><b id="s-vid">–</b><span>videos counted</span></div>
+</div>
+</div>
+<a class="no1" id="no1" href="#songs"><div class="big">1</div><div><div class="k">No. 1 this week · all genres</div><h2 id="n1t">Loading…</h2><div class="by" id="n1a"></div><div class="m" id="n1m"></div></div></a>
+</div>
+</div>
+</header>
+
+<style>
+.ctl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:22px 0 8px}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{border:1.5px solid var(--line);background:transparent;border-radius:99px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px;cursor:pointer}
+.pill[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill.off{opacity:.55;cursor:not-allowed}
+.sub .pill{min-height:34px;padding:5px 11px;font-size:13px}
+.lbl{font-size:13px;color:var(--mute);font-weight:600}
+.src{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.tag{font-size:11px;font-weight:700;color:var(--flame2);border:1px solid currentColor;border-radius:6px;padding:1px 6px;margin-left:4px}
+</style>
+<main class="wrap">
+<div class="ctl" id="ctl">
+<div class="pills" id="genres" role="group" aria-label="Genre"></div>
+<div class="src"><span class="lbl">Source</span><button class="pill" aria-pressed="true">YouTube</button><button class="pill off" disabled>Apple Music <span class="tag">Not active yet</span></button><button class="pill off" disabled>Spotify <span class="tag">Not active yet</span></button></div>
+</div>
+<div class="pills sub" id="subs" role="group" aria-label="Sub-genre"></div>
+
+<style>
+.vh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin:26px 0 10px}
+.vh h2{font-size:clamp(26px,3.4vw,36px);font-weight:900;letter-spacing:-.02em}
+.vh p{margin:4px 0 0;color:var(--mute);font-size:14px;max-width:70ch}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:56px 52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
+.rk{font:900 28px/1 Archivo,sans-serif;text-align:center}
+.mv{display:block;font:700 11px Inter,sans-serif;color:var(--mute);margin-top:4px}
+.art{width:52px;height:52px;border-radius:10px;display:grid;place-items:center;font:900 22px Archivo,sans-serif;color:#fff}
+.ti{font-weight:700;font-size:16px;display:block;color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ti:hover{color:var(--link)}
+.by{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gn{font-size:12px;font-weight:600;color:var(--flame2)}
+.nums{text-align:right;font-size:13px;color:var(--mute);white-space:nowrap}
+.nums b{display:block;font-size:16px;color:var(--ink)}
+.promo{background:var(--card);border:1.5px dashed var(--mute);border-radius:14px;padding:14px 16px;margin:10px 0;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.promo b{font-family:Archivo,sans-serif;font-size:17px}
+.promo span{font-size:13px;color:var(--mute)}
+.more{margin:18px 0;display:flex;justify-content:center}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:12px 22px;font-weight:700;min-height:44px;cursor:pointer}
+.empty{padding:30px 4px;color:var(--mute)}
+@media(max-width:600px){.row{grid-template-columns:40px 44px minmax(0,1fr);gap:10px}.art{width:44px;height:44px;font-size:18px}.rk{font-size:22px}.nums{grid-column:3;text-align:left}.nums b{display:inline;font-size:14px;margin-right:6px}}
+</style>
+<section id="view" aria-live="polite"></section>
+
+<style>
+.pk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin:14px 0 8px}
+.pk article{background:var(--card);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.pk h3{font-size:20px}
+.pk .pr{font:900 22px Archivo,sans-serif;color:var(--flame2)}
+.pk button{margin-top:auto;border:1.5px dashed var(--mute);background:transparent;border-radius:12px;min-height:44px;font-weight:600;color:var(--mute);cursor:not-allowed}
+.rule{border-left:0;background:light-dark(#e9f7ef,#12261c);border-radius:14px;padding:14px 16px;margin:6px 0}
+foot,footer{display:block}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--mute);font-size:14px}
+footer p{margin:6px 0;max-width:80ch}
+</style>
+</main>
+<footer class="wrap">
+<p><b>How the charts rank.</b> Every Monday the site takes a new snapshot of each tracked artist's latest YouTube uploads. Songs are ranked by views gained since the previous snapshot; top artists by views gained across all their songs. Shorts, podcasts, interviews, livestreams and reaction videos are left out.</p>
+<p>Chart week of <span id="asof"></span>. Genre tags are automatic in this beta, so a few artists may sit in the wrong lane.</p>
+<p>Project Torch is a working name. Paid placements are always labeled Promoted and never change a chart position.</p>
+</footer>
+
+<script>
+{
+const C=['#ff4f17','#2340d8','#7b2cbf','#0a7d4f','#c2185b','#00838f','#6d4c41','#455a64','#ef6c00','#5e35b1'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'K':String(n);
+const col=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return C[Math.abs(h)%C.length]};
+const st={g:'All',s:'All',n:50,v:'songs'};
+let D=null;
+const view=document.getElementById('view');
+const ago=d=>d<1?'today':d<2?'1 day ago':Math.round(d)+' days ago';
+const mv=x=>x.lw==null?'<span class="mv" style="color:var(--flame2)">'+(x.wk>1?'RE':'NEW')+'</span>':x.lw>x.r?'<span class="mv" style="color:var(--up)">▲'+(x.lw-x.r)+'</span>':x.lw<x.r?'<span class="mv" style="color:var(--down)">▼'+(x.r-x.lw)+'</span>':'<span class="mv">–</span>';
+const meta=x=>D.mode==='weekly'?(x.lw?'LW '+x.lw+' · ':'')+'Peak '+x.pk+' · '+x.wk+(x.wk>1?' wks':' wk'):'';
+const yt=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
+
+function pills(){
+  const g=document.getElementById('genres');
+  g.innerHTML=['All','Hip-Hop','Rock & Metal'].map(x=>`<button class="pill" aria-pressed="${st.g===x}" data-g="${esc(x)}">${x==='All'?'All genres':esc(x)}</button>`).join('');
+  const sb=document.getElementById('subs');
+  if(st.g==='All'||st.v==='promote'){sb.innerHTML='';return}
+  const pool=st.v==='artists'?D.artists[st.g]:st.v==='new'?D.fresh.filter(x=>x.g===st.g):D.songs[st.g];
+  const subs=D.subs[st.g].filter(s=>pool.some(x=>x.s===s));
+  sb.innerHTML=`<span class="lbl">Sub-genre</span> `+['All',...subs].map(x=>`<button class="pill" aria-pressed="${st.s===x}" data-s="${esc(x)}">${esc(x)}</button>`).join('');
+  document.getElementById('ctl').style.display=st.v==='promote'?'none':'';
+}
+function filt(l){return l.filter(x=>(st.g==='All'||x.g===st.g)&&(st.s==='All'||x.s===st.s))}
+const promo=(where)=>`<div class="promo"><span class="tag" style="margin:0">Promoted</span><div style="flex:1;min-width:200px"><b>Your release here</b><br><span>A paid slot on the ${esc(where)} chart. Sits between rows and never changes rank. Not active yet.</span></div><a href="#promote">See packages</a></div>`;
+function songs(){
+  const l=filt(D.songs[st.g]);
+  const label=st.s!=='All'?st.s:st.g==='All'?'Torch Hot 100':st.g+' Hot 50';
+  let rows=l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${mv(x)}</div><div class="art" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}</div><div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by">${esc(x.a)} · <span class="gn">${esc(x.s==='Unsorted'?x.g:x.s)}</span></div></div><div class="nums"><b>${D.mode==='weekly'?'+'+fmt(x.w):fmt(x.v)}</b>${D.mode==='weekly'?'this week · '+meta(x):fmt(x.sc)+'/day · '+ago(x.d)}</div></li>`+(i===9?'</ol>'+promo(label)+'<ol class="list" start="11">':'')).join('');
+  view.innerHTML=`<div class="vh"><div><h2>${esc(label)}</h2><p>${D.mode==='weekly'?'Songs ranked by YouTube views gained this week.':'Songs ranked by YouTube views per day since upload, last 45 days.'} Tap a song to watch it.</p></div></div>`+(l.length?`<ol class="list">${rows}</ol>`:`<p class="empty">No songs in this lane yet for this week.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
+}
+function artists(){
+  const l=filt(D.artists[st.g]);
+  const label=(st.s!=='All'?st.s:st.g==='All'?'All genres':st.g)+': top artists';
+  view.innerHTML=`<div class="vh"><div><h2>${esc(label)}</h2><p>${D.mode==='weekly'?'Ranked by views gained this week across all their songs.':'Ranked by total views on each artist&#39;s uploads from the past year, across all their songs.'}</p></div></div>`+(l.length?`<ol class="list">${l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${D.mode==='weekly'?mv(x):''}</div><div class="art" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}</div><div><a class="ti" href="${esc(x.ch)}" target="_blank" rel="noopener">${esc(x.a)}</a><div class="by"><span class="gn">${esc(x.s==='Unsorted'?x.g:x.s)}</span>${x.c?' · '+esc(x.c):''} · Top: ${esc(x.top)}</div></div><div class="nums"><b>${D.mode==='weekly'?'+':''}${fmt(x.sc)}</b>${D.mode==='weekly'?meta(x):x.n+' uploads'}</div></li>`).join('')}</ol>`:`<p class="empty">No artists in this lane yet.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
+}
+function fresh(){
+  const l=filt(D.fresh);
+  view.innerHTML=`<div class="vh"><div><h2>New releases</h2><p>Official uploads from tracked artists in the last 14 days, newest first.</p></div></div>`+promo('New Releases')+(l.length?`<ol class="list" style="list-style:none">${l.slice(0,st.n).map(x=>`<li class="row"><div class="rk" style="font-size:13px;font-family:Inter;font-weight:700">${esc(x.p.slice(5).replace('-','/'))}</div><div class="art" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}</div><div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by">${esc(x.a)} · <span class="gn">${esc(x.s==='Unsorted'?x.g:x.s)}</span></div></div><div class="nums"><b>${fmt(x.v)}</b>views</div></li>`).join('')}</ol>`:`<p class="empty">Nothing new in this lane in the last two weeks.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
+}
+const P=[['Genre chart slot','One week on Hip-Hop or Rock & Metal, between rows'],['Hot 100 slot','One week on the all-genre chart'],['New Releases spotlight','Pinned above the release list for one week'],['Home takeover','The No. 1 panel area for one week'],['Release bundle','Chart slot, spotlight and a social post, launch week']];
+function promote(){
+  view.innerHTML=`<div class="vh"><div><h2>Promote your music</h2><p>Checkout is not active yet. Packages are ready to switch on.</p></div></div><div class="rule"><b>Chart rankings are never for sale.</b> Every paid spot is labeled Promoted and sits beside the charts, not in them.</div><div class="pk">${P.map(p=>`<article><h3>${esc(p[0])}</h3><div>${esc(p[1])}</div><div class="pr">Price to be set</div><button disabled>Book · not active yet</button></article>`).join('')}</div>`;
+}
+function render(){
+  document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===st.v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  pills();
+  ({songs,artists,new:fresh,promote})[st.v]();
+}
+function route(){const h=location.hash.slice(1);st.v=['songs','artists','new','promote'].includes(h)?h:'songs';st.n=50;render()}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.g){st.g=b.dataset.g;st.s='All';st.n=50;render()}
+  else if(b.dataset.s){st.s=b.dataset.s;st.n=50;render()}
+  else if(b.id==='more'){st.n+=50;render()}
+});
+addEventListener('hashchange',route);
+fetch('data.json').then(r=>r.json()).then(d=>{
+  D=d;
+  document.getElementById('s-art').textContent=d.counts.artists.toLocaleString();
+  document.getElementById('s-ch').textContent=d.counts.channels.toLocaleString();
+  document.getElementById('s-vid').textContent=d.counts.videos.toLocaleString();
+  document.getElementById('asof').textContent=new Date(d.asof+'T12:00:00').toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});
+  const t=d.songs.All[0];
+  if(t){document.getElementById('n1t').textContent=t.t;document.getElementById('n1a').textContent=t.a;document.getElementById('n1m').textContent=d.mode==='weekly'?'+'+fmt(t.w)+' views this week · '+fmt(t.v)+' total':fmt(t.v)+' views · '+fmt(t.sc)+' a day · '+ago(t.d);document.getElementById('no1').href=yt(t.id);document.getElementById('no1').target='_blank'}
+  route();
+}).catch(()=>{view.innerHTML='<p class="empty">The chart data did not load. Try reloading the page.</p>'});
+}
+</script>
+</body>
+</html>
