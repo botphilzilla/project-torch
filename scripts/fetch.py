@@ -15,14 +15,20 @@ def feed(row):
     cid = row["channel_id"]
     if not cid:
         return row["key"], None
-    url = f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"
-    for attempt in range(3):
-        try:
-            x = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25).read().decode("utf-8", "ignore")
+    # The "UULF" playlist is the channel's long-form uploads only: no Shorts, no live streams.
+    x = None
+    for url in (f"https://www.youtube.com/feeds/videos.xml?playlist_id=UULF{cid[2:]}",
+                f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"):
+        for attempt in range(3):
+            try:
+                x = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25).read().decode("utf-8", "ignore")
+                break
+            except Exception:
+                x = None
+                time.sleep(2 + attempt * 3)
+        if x and "<entry>" in x:
             break
-        except Exception:
-            time.sleep(2 + attempt * 3)
-    else:
+    if not x:
         return row["key"], None
     vids = []
     for e in x.split("<entry>")[1:]:

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Torch beta</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Beta website for Project Torch, a Christian music chart that ranks hip-hop and rock songs and artists by YouTube views. Visitors switch between song charts, top artists and new releases, and filter by genre and sub-genre. Bold flame-orange header over a clean chart list, like a Billboard chart page.">
+<meta name="claude:search" content="Beta website for Project Torch, a Christian music chart that ranks songs and artists across hip-hop, worship, CCM, gospel, rock and more by YouTube views. Visitors switch between song charts, top artists and new releases, and filter by genre and sub-genre. Bold flame-orange header over a clean chart list, like a Billboard chart page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -58,8 +58,8 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 </div>
 <div class="hero">
 <div>
-<h1>Christian hip-hop and rock, ranked by what people actually play</h1>
-<p>Every chart here is built from real YouTube views on the artists' own channels, across thousands of Christian artists. Apple Music and Spotify join the count when they switch on.</p>
+<h1>Christian music, ranked by what people actually play</h1>
+<p>Hip-hop, praise &amp; worship, CCM, gospel, rock, Afrogospel, Latin, EDM and more, built from real YouTube views on the artists' own channels. Apple Music and Spotify join the count when they switch on.</p>
 <div class="stats">
 <div><b id="s-art">–</b><span>approved artists</span></div>
 <div><b id="s-ch">–</b><span>channels tracked</span></div>
@@ -178,7 +178,7 @@ const yt=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
 
 function pills(){
   const g=document.getElementById('genres');
-  g.innerHTML=['All','Hip-Hop','Rock & Metal'].map(x=>`<button class="pill" aria-pressed="${st.g===x}" data-g="${esc(x)}">${x==='All'?'All genres':esc(x)}</button>`).join('');
+  g.innerHTML=D.genres.filter(x=>x==='All'||D.songs[x]&&(D.songs[x].length||D.artists[x].length)).map(x=>`<button class="pill" aria-pressed="${st.g===x}" data-g="${esc(x)}">${x==='All'?'All genres':esc(x)}</button>`).join('');
   const sb=document.getElementById('subs');
   if(st.g==='All'||st.v==='promote'){sb.innerHTML='';return}
   const pool=st.v==='artists'?D.artists[st.g]:st.v==='new'?D.fresh.filter(x=>x.g===st.g):D.songs[st.g];
@@ -205,7 +205,7 @@ function fresh(){
   const l=filt(D.fresh);
   view.innerHTML=`<div class="vh"><div><h2>New releases</h2><p>Official uploads from tracked artists in the last 14 days, newest first.</p></div></div>`+promo('New Releases')+(l.length?`<ol class="list" style="list-style:none">${l.slice(0,st.n).map(x=>`<li class="row"><div class="rk" style="font-size:13px;font-family:Inter;font-weight:700">${esc(x.p.slice(5).replace('-','/'))}</div><div class="art" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}</div><div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · <span class="gn">${esc(x.s||x.g)}</span></div></div><div class="nums"><b>${fmt(x.v)}</b>views</div></li>`).join('')}</ol>`:`<p class="empty">Nothing new in this lane in the last two weeks.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
-const P=[['Genre chart slot','One week on Hip-Hop or Rock & Metal, between rows'],['Hot 100 slot','One week on the all-genre chart'],['New Releases spotlight','Pinned above the release list for one week'],['Home takeover','The No. 1 panel area for one week'],['Release bundle','Chart slot, spotlight and a social post, launch week']];
+const P=[['Genre chart slot','One week on any genre chart, between rows'],['Hot 100 slot','One week on the all-genre chart'],['New Releases spotlight','Pinned above the release list for one week'],['Home takeover','The No. 1 panel area for one week'],['Release bundle','Chart slot, spotlight and a social post, launch week']];
 function promote(){
   view.innerHTML=`<div class="vh"><div><h2>Promote your music</h2><p>Checkout is not active yet. Packages are ready to switch on.</p></div></div><div class="rule"><b>Chart rankings are never for sale.</b> Every paid spot is labeled Promoted and sits beside the charts, not in them.</div><div class="pk">${P.map(p=>`<article><h3>${esc(p[0])}</h3><div>${esc(p[1])}</div><div class="pr">Price to be set</div><button disabled>Book · not active yet</button></article>`).join('')}</div>`;
 }

@@ -10,10 +10,20 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOP = 100
-NON = re.compile(r"#shorts|#short\b|podcast|interview|live ?stream|livestream|vlog|reaction|episode|epis[oó]dio|\bep\.? ?\d|sermon|q ?& ?a|unboxing|behind the scenes|teaser|trailer|snippet|preview|announcement|giveaway|tutorial|breakdown|first time hearing|react|addresses|allegation|drama|explained|review|news|debate|pov:|#fanvideo|throwback|racing|stream|24/7|live show|🔴|my few cents|no ads|no ai|\(but |w/ ", re.I)
+NON = re.compile(r"#shorts|#short\b|podcast|interview|live ?stream|livestream|vlog|reaction|episode|epis[oó]dio|\bep\.? ?\d|sermon|q ?& ?a|unboxing|behind the scenes|teaser|trailer|snippet|preview|announcement|giveaway|tutorial|breakdown|first time hearing|react|addresses|allegation|drama|explained|review|news|debate|pov:|#fanvideo|throwback|racing|stream|24/7|live show|🔴|my few cents|no ads|no ai|\(but |w/ |pr[eê]mio|award show|interview|entrevista|podcast|sermon|vlog|type beat|reaction", re.I)
 MUS = re.compile(r"official|video|lyric|audio|visuali[sz]er|ft\.|feat|prod\.|remix|freestyle| - | – |\| ", re.I)
-SUBS = {"Rock & Metal": ["Rock", "Alternative", "Punk", "Metal / Hardcore"]}
-GENRES = ["All", "Hip-Hop", "Rock & Metal"]
+SUBS = {
+    "Praise & Worship": ["Church Worship", "Independent / Folk"],
+    "CCM / Pop": ["Pop", "Indie / Alt CCM", "Inspirational / AC", "Kids & Family"],
+    "Gospel": ["Contemporary", "Traditional", "Gospel Worship", "Choir"],
+    "Rock & Metal": ["Rock", "Alternative", "Punk", "Metal / Hardcore"],
+    "Afrogospel": ["Nigerian", "Ghanaian", "South African", "East African", "Central African (suggested new sub-genre)"],
+    "Latin": ["Adoración (Spanish Worship)", "Pop Cristiano", "Urbano Cristiano", "Brazilian Gospel"],
+    "Caribbean": ["Gospel Soca", "Gospel Reggae", "Gospel Dancehall", "Haitian Gospel"],
+    "Country & Roots": ["Christian Country", "Southern Gospel", "Bluegrass", "Folk / Americana"],
+    "Electronic & Dance": ["Progressive House / Big Room", "Melodic / Deep / Organic House", "Trance", "Future Bass / Melodic Dubstep", "Dance-Pop / Pop EDM", "Chillout / Ambient Worship"],
+}
+GENRES = ["All", "Hip-Hop", "Praise & Worship", "CCM / Pop", "Gospel", "Rock & Metal", "Afrogospel", "Latin", "Country & Roots", "R&B / Soul", "Caribbean", "Electronic & Dance"]
 
 
 def d(s):
@@ -92,7 +102,7 @@ def main():
             x["wk"] = len(ranks)
         return lst
 
-    data = {"asof": day, "mode": mode, "prev": prev["date"] if prev else None, "subs": SUBS, "songs": {}, "artists": {}}
+    data = {"asof": day, "mode": mode, "prev": prev["date"] if prev else None, "subs": SUBS, "genres": GENRES, "songs": {}, "artists": {}}
     for g in GENRES:
         data["songs"][g] = chart(f"songs:{g}", [x for x in songs if g == "All" or x["g"] == g], lambda x: x["id"])
         data["artists"][g] = chart(f"artists:{g}", [x for x in arts if g == "All" or x["g"] == g], lambda x: x["k"])
