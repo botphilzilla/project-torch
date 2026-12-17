@@ -10,8 +10,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOP = 100
-NON = re.compile(r"#shorts|#short\b|podcast|interview|live ?stream|livestream|vlog|reaction|episode|epis[oó]dio|\bep\.? ?\d|sermon|q ?& ?a|unboxing|behind the scenes|teaser|trailer|snippet|preview|announcement|giveaway|tutorial|breakdown|first time hearing|react|addresses|allegation|drama|explained|review|news|debate|pov:|#fanvideo|throwback|racing|stream|24/7|live show", re.I)
-MUS = re.compile(r"official|video|lyric|audio|visuali[sz]er|music|ft\.|feat|prod\.| - | – |\"|“|\(|\[|remix|single", re.I)
+NON = re.compile(r"#shorts|#short\b|podcast|interview|live ?stream|livestream|vlog|reaction|episode|epis[oó]dio|\bep\.? ?\d|sermon|q ?& ?a|unboxing|behind the scenes|teaser|trailer|snippet|preview|announcement|giveaway|tutorial|breakdown|first time hearing|react|addresses|allegation|drama|explained|review|news|debate|pov:|#fanvideo|throwback|racing|stream|24/7|live show|🔴|my few cents|no ads|no ai|\(but |w/ ", re.I)
+MUS = re.compile(r"official|video|lyric|audio|visuali[sz]er|ft\.|feat|prod\.|remix|freestyle| - | – |\| ", re.I)
 SUBS = {
     "Hip-Hop": ["Trap", "Drill", "Boom Bap", "Lyrical / Conscious", "Southern / Gospel Rap", "Melodic / Pop Rap", "Alternative / Experimental", "UK Rap & Grime", "Spoken Word", "Lo-Fi / Chill Rap", "Afro Rap", "Latin Urbano", "Korean Christian Rap"],
     "Rock & Metal": ["Rock", "Alternative", "Punk", "Metal / Hardcore"],
