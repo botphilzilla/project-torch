@@ -50,6 +50,7 @@ jobs:
           git config user.email "torch-bot@users.noreply.github.com"
           git add data site/data.json site/index.html site/ui.txt site/search.json site/media.json
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
+          git pull --rebase -X theirs origin main
           git push
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
