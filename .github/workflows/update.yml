@@ -2,7 +2,7 @@ name: Weekly update
 
 on:
   schedule:
-    - cron: "17 5 * * *"    # Daily 05:17 UTC = 11:17 PM Central. Fridays close the Fri–Thu weekly chart; every day feeds the daily and monthly charts
+    - cron: "0 3 * * *"    # Daily 03:00 UTC = 9 PM Central (10 PM in summer), before New Music Friday releases at 11 PM Central. The Thursday-night run (Friday UTC) closes the weekly chart; every day feeds the daily and monthly charts
   workflow_dispatch:
     inputs:
       media_only:
