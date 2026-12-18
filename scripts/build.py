@@ -73,8 +73,9 @@ def nrm(t):
 
 def remap_hubs(artists, snaps):
     """Label, promo and mix channels (hub=1 in artists.csv) are not artists themselves: each upload
-    is credited to the artist named before the " - " in its title, and an artist we don't track
-    yet gets a profile of their own."""
+    is credited to the tracked artist named in its title, or, for an "Artist - Song" title naming
+    someone we don't track yet, to a new profile for that artist. Channels that post their own
+    music under titles like "Song | Christian EDM" are artists, not hubs."""
     hubs = {k for k, a in artists.items() if a.get("hub")}
     names = {}
     for k, a in artists.items():
@@ -82,21 +83,25 @@ def remap_hubs(artists, snaps):
             names.setdefault(nrm(a["artist"]), k)
 
     def credit(t, hub):
-        parts = SEP.split(t, 1)
-        if len(parts) < 2:
-            return None
-        first = CRED.split(parts[0].strip())[0].strip(" []()")
-        n = nrm(first)
-        if len(n) < 2:
-            return None
-        if n in names:
-            return names[n]
-        key = "x-" + n[:40]
-        if key not in artists:
-            h = artists[hub]
-            artists[key] = {"key": key, "artist": first, "genre": h["genre"], "subgenre": "", "country": "", "channel_id": "", "channel_url": "", "hub": "", "via": h["artist"]}
-            names[n] = key
-        return key
+        """The tracked artist named in the title, on either side of the " - " (main artist first)."""
+        for part in SEP.split(t)[:3]:
+            for name in CRED.split(part.strip()):
+                n = nrm(name.strip(" []()"))
+                if len(n) >= 3 and n in names:
+                    return names[n]
+        # A label upload in the usual "Artist - Song" form by an artist we don't track yet: give them a profile.
+        parts = re.split(r"\s+[-–—]\s+", t, maxsplit=1)
+        if len(parts) == 2:
+            first = CRED.split(parts[0].strip())[0].strip(" []()")
+            n = nrm(first)
+            if 3 <= len(n) <= 30 and not re.search(r"\bmix\b|album|playlist|hour|\d{4}", first, re.I):
+                key = "x-" + n
+                if key not in artists:
+                    h = artists[hub]
+                    artists[key] = {"key": key, "artist": first, "genre": h["genre"], "subgenre": "", "country": "", "channel_id": "", "channel_url": "", "hub": "", "via": h["artist"]}
+                    names[n] = key
+                return key
+        return None
 
     out = []
     for s in snaps:
@@ -307,6 +312,8 @@ def main():
         return {"now": now, "pk": min(ranks), "wk": len(ranks)}
 
     index = []
+    sop = ROOT / "data/socials.json"
+    SO = {c: {k: v for k, v in x.items() if k != "d"} for c, x in (json.loads(sop.read_text()) if sop.exists() else {}).items()}
     avp = ROOT / "data/avatars.json"
     AV = json.loads(avp.read_text()) if avp.exists() else {}
     data["av"] = {k: AV[a["channel_id"]] for k, a in artists.items() if AV.get(a["channel_id"])}
@@ -338,7 +345,7 @@ def main():
             p = place(key, k)
             if p:
                 charts[label] = {**p, "h": series(key, k)}
-        page = {"k": k, "a": a["artist"], "g": g, "s": sub(a), "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], ""), "charts": charts, "views": views, "songs": tracks}
+        page = {"so": SO.get(a["channel_id"], {}), "k": k, "a": a["artist"], "g": g, "s": sub(a), "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], ""), "charts": charts, "views": views, "songs": tracks}
         (adir / f"{k}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         index.append({"k": k, "a": a["artist"], "g": g, "c": CN[k]})
     data["index"] = sorted(index, key=lambda x: x["a"].lower())

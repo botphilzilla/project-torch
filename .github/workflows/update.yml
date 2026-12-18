@@ -40,7 +40,7 @@ jobs:
         run: python scripts/resolve.py && python scripts/fetch.py
       - name: Look up new artist photos
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
-        run: python scripts/avatars.py && python scripts/countries.py
+        run: python scripts/avatars.py && python scripts/countries.py && python scripts/socials.py
       - name: Take this week's media outlet snapshot (Fridays, or when run by hand)
         if: github.event_name != 'push'
         run: |

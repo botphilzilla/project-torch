@@ -38,7 +38,7 @@ def lookup(artist, title):
         st = nrm(s.get("title", ""))
         if (a in pa or pa in a) and pa and st and (st.startswith(t) or t.startswith(st)):
             song = (api(f"/songs/{s['id']}?text_format=plain") or {}).get("song") or {}
-            pick = lambda key: [{"n": p["name"], "u": p.get("url", "")} for p in song.get(key) or []]
+            pick = lambda key: [{"n": p["name"], "u": p.get("url", ""), "id": p.get("id")} for p in song.get(key) or []]
             return {"g": s.get("url", ""), "p": pick("producer_artists"), "w": pick("writer_artists")}
     return {}
 
@@ -66,13 +66,25 @@ def main():
             cache[sk] = res
             new += 1
         cp.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # Photo and social links for each producer, from their Genius artist page (cached by Genius id).
+    ip = ROOT / "data/producer_info.json"
+    info = json.loads(ip.read_text(encoding="utf-8")) if ip.exists() else {}
+    if TOKEN:
+        want = {str(p["id"]) for sk in songs for p in (cache.get(sk) or {}).get("p", []) if p.get("id")}
+        for pid in sorted(want - set(info))[:300]:
+            a = (api(f"/artists/{pid}") or {}).get("artist")
+            if a is None:
+                continue
+            img = a.get("image_url") or ""
+            info[pid] = {"im": "" if "default_avatar" in img else img, "ig": a.get("instagram_name") or "", "x": a.get("twitter_name") or "", "fb": a.get("facebook_name") or ""}
+        ip.write_text(json.dumps(info, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     prods = {}
     for sk, e in songs.items():
         for p in (cache.get(sk) or {}).get("p", []):
             pk = nrm(p["n"])
             if not pk:
                 continue
-            d = prods.setdefault(pk, {"k": pk, "n": p["n"], "u": p["u"], "songs": []})
+            d = prods.setdefault(pk, {"k": pk, "n": p["n"], "u": p["u"], **info.get(str(p.get("id")), {}), "songs": []})
             d["songs"].append({**e, "gu": cache[sk].get("g", ""), "wr": [w["n"] for w in cache[sk].get("w", [])]})
     for d in prods.values():
         d["songs"].sort(key=lambda s: min(s["c"].values()))
