@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Torch Beta Feedback</title>
+<style>
+  :root{
+    --bg:#0F172A; --panel:#141E36; --panel2:#1B2744; --line:#2A3858; --text:#F1F5F9; --muted:#94A3B8;
+    --pink:#FF3366; --orange:#FF6600; --gold:#FFB800;
+    --grad:linear-gradient(90deg,#FF3366 0%,#FF6600 55%,#FFB800 100%);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  a{color:var(--gold)}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 18px 120px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:6px 0 18px}
+  header img{height:34px;width:auto}
+  .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 10px;border-radius:999px}
+  .progress{height:6px;background:var(--panel2);border-radius:999px;overflow:hidden;margin-bottom:8px}
+  .progress > div{height:100%;width:0;background:var(--grad);transition:width .35s ease}
+  .stepmeta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:18px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;margin-bottom:16px}
+  h1{font-size:28px;line-height:1.15;margin:0 0 8px}
+  h2{font-size:22px;margin:0 0 4px}
+  .lead{color:var(--muted);margin:0 0 4px}
+  .grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .q{margin:22px 0 0}
+  .q:first-of-type{margin-top:14px}
+  .q > label.ql, .q > .ql{display:block;font-weight:600;margin-bottom:8px}
+  .q .hint{display:block;font-weight:400;color:var(--muted);font-size:13px;margin-top:2px}
+  .req{color:var(--pink);margin-left:3px}
+  input[type=text],input[type=email],input[type=url],textarea,select{
+    width:100%;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:12px 13px;font:inherit;outline:none}
+  textarea{min-height:96px;resize:vertical}
+  input:focus,textarea:focus,select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(255,102,0,.18)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:999px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;user-select:none}
+  .chip:hover{border-color:#41527a}
+  .chip[aria-pressed=true]{background:var(--grad);border-color:transparent;color:#0F172A;font-weight:700}
+  .stars{display:flex;gap:4px;align-items:center;flex-wrap:wrap}
+  .star{background:none;border:0;padding:2px;cursor:pointer;font-size:30px;line-height:1;color:#33415f;transition:transform .08s}
+  .star:hover{transform:scale(1.12)}
+  .star.on{color:var(--gold)}
+  .starlabel{color:var(--muted);font-size:13px;margin-left:8px;min-width:90px}
+  .scale{display:grid;grid-template-columns:repeat(11,1fr);gap:5px}
+  .scale button{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:10px 0;font:inherit;font-weight:600;cursor:pointer}
+  .scale button[aria-pressed=true]{background:var(--grad);color:#0F172A;border-color:transparent}
+  .scale-ends{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-top:5px}
+  .grid{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+  .row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .row:last-child{border-bottom:0}
+  .row .name{font-weight:500}
+  .row .name small{display:block;color:var(--muted);font-weight:400;font-size:12px}
+  .row .stars .star{font-size:24px}
+  .row .starlabel{min-width:0;margin-left:4px}
+  .skip{border:1px solid var(--line);background:none;color:var(--muted);border-radius:999px;padding:4px 10px;font:inherit;font-size:12px;cursor:pointer;margin-left:6px}
+  .skip[aria-pressed=true]{color:var(--text);border-color:var(--muted);background:var(--panel2)}
+  .check{display:flex;gap:10px;align-items:flex-start;margin-top:12px;cursor:pointer}
+  .check input{width:20px;height:20px;margin-top:2px;accent-color:var(--orange);flex:none}
+  details.nda{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:14px}
+  details.nda summary{cursor:pointer;font-weight:600}
+  details.nda .ndatext{max-height:320px;overflow:auto;font-size:14px;color:#CBD5E1;margin-top:10px;padding-right:6px}
+  details.nda h4{margin:14px 0 4px;color:var(--text)}
+  .keypoints{margin:12px 0 0;padding-left:20px;color:#CBD5E1}
+  .keypoints li{margin:4px 0}
+  .sig{font-family:"Segoe Script","Brush Script MT","Snell Roundhand",cursive;font-size:24px}
+  .err{color:var(--pink);font-size:13px;margin-top:6px;display:none}
+  .q.invalid .err{display:block}
+  .q.invalid input,.q.invalid textarea{border-color:var(--pink)}
+  .nav{position:fixed;left:0;right:0;bottom:0;background:rgba(15,23,42,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line)}
+  .nav .in{max-width:760px;margin:0 auto;padding:12px 18px;display:flex;gap:10px;justify-content:space-between;align-items:center}
+  .btn{white-space:nowrap;border:0;border-radius:999px;padding:13px 24px;font:inherit;font-weight:700;cursor:pointer}
+  .btn.primary{background:var(--grad);color:#0F172A}
+  .btn.ghost{background:none;border:1px solid var(--line);color:var(--text)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .saved{color:var(--muted);font-size:12px}
+  .step{display:none}
+  .step.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .done{text-align:center;padding:40px 20px}
+  .done .big{font-size:56px}
+  .note{font-size:13px;color:var(--muted)}
+  @media (max-width:520px){
+    h1{font-size:24px}
+    .scale{grid-template-columns:repeat(6,1fr)}
+    .row{flex-direction:column;align-items:flex-start}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDc3IDMwMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUT1JDSCIgeG1sbnM6YzJwYT0iaHR0cDovL2MycGEub3JnL21hbmlmZXN0Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InRnIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjMyMCIgeTE9IjEwMDAiIHgyPSI5MDAiIHkyPSI1NjAiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGMzM2NiIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjRkY2NjAwIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZCODAwIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InRmIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjM5MCIgeTE9IjU2MCIgeDI9IjcwMCIgeTI9IjE0MCI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjRkYzMzY2Ii8+PHN0b3Agb2Zmc2V0PSIuNSIgc3RvcC1jb2xvcj0iI0ZGNjYwMCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iI0ZGQjgwMCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJ0eCIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI0ZGRjNDNCIvPjxzdG9wIG9mZnNldD0iLjU1IiBzdG9wLWNvbG9yPSIjRkZEMjNGIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZCODAwIi8+PC9saW5lYXJHcmFkaWVudD48cmFkaWFsR3JhZGllbnQgaWQ9InRnbG93Ij48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkY4RTEiIHN0b3Atb3BhY2l0eT0iLjk1Ii8+PHN0b3Agb2Zmc2V0PSIuMzUiIHN0b3AtY29sb3I9IiNGRkQyM0YiIHN0b3Atb3BhY2l0eT0iLjQ1Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRkZCODAwIiBzdG9wLW9wYWNpdHk9IjAiLz48L3JhZGlhbEdyYWRpZW50PjwvZGVmcz48ZyB0cmFuc2Zvcm09InNjYWxlKDAuMykgdHJhbnNsYXRlKC0yNTAgLTEwMCkiPjxwYXRoIGZpbGw9InVybCgjdGYpIiBkPSJNNDAwIDU1OEMzMzQgNDg2IDMzNiAzNjIgNDcwIDI3MkM0NTggMzE2IDQ2NCAzNDggNDkyIDM2MEM0NDYgNDEwIDQzMCA0ODAgNDU0IDU1OFoiLz4KPHBhdGggZmlsbD0idXJsKCN0ZikiIGQ9Ik00NjIgNTU4QzQzNiA0ODAgNDUyIDQxOCA1MDYgMzYyQzU2NiAzMDAgNjE2IDIzMiA1NzAgMTE3QzY5MCAxNzggNzQyIDI4OCA3MDMgMzk4TDY5MSA0MThDNzIyIDQxMCA3NDggMzc2IDc1MSAzMDhDODM0IDM5MiA4MzQgNDkyIDc2OCA1NThINjc3QzY4MSA1MTIgNjY0IDQ4NiA2MzggNDYwQzYxMiA0MzQgNTk4IDQxMCA2MDEgMzgyQzU2MCA0MjQgNTIwIDQ2MiA1MTIgNTA0QzUwOCA1MjYgNTEzIDU0NiA1MjEgNTU4WiIvPgo8cGF0aCBmaWxsPSIjRkZCODAwIiBvcGFjaXR5PSIuMzUiIGQ9Ik01NzAgMTE3QzY5MCAxNzggNzQyIDI4OCA3MDMgMzk4TDY5MSA0MThDNjkwIDM2MCA2NjAgMzAwIDYwMCAyNDBDNTk2IDIwMCA1ODggMTYwIDU3MCAxMTdaIi8+PHBhdGggZmlsbD0idXJsKCN0ZykiIGQ9Ik0yNjUgNTk0SDkzNUw4MzYgNzc1SDcwN1YxMDA4TDYyMSAxMDgyVjc2OEw2NjggNzA0SDc4OUw4MDcgNjY1SDM5Mkw0MDggNzA0SDUyOEw1NzkgNzcwVjEwODJMNDkzIDEwMDhWNzc1SDM2MloiLz48cGF0aCBmaWxsPSJ1cmwoI3RnKSIgZD0iTTU3MSA1MTRINjI5VjYwMEg1NzFaIi8+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI3MCA4MCkgc2NhbGUoMC44NzUpIiBmaWxsPSIjRkZGRkZGIj48cGF0aCBkPSJNMCAwSDE2MVYzNEgxMDBWMTYwSDYyVjM0SDBaIi8+CjxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgZD0iTTIyNyAwSDMwM0E0OCA0OCAwIDAgMSAzNTEgNDhWMTEyQTQ4IDQ4IDAgMCAxIDMwMyAxNjBIMjI3QTQ4IDQ4IDAgMCAxIDE3OSAxMTJWNDhBNDggNDggMCAwIDEgMjI3IDBaTTIzMiAzNEExNCAxNCAwIDAgMCAyMTggNDhWMTEyQTE0IDE0IDAgMCAwIDIzMiAxMjZIMjk5QTE0IDE0IDAgMCAwIDMxMyAxMTJWNDhBMTQgMTQgMCAwIDAgMjk5IDM0WiIvPgo8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik0zODMgMEg0OTdBNDggNDggMCAwIDEgNTQ1IDQ4VjYwQTQ3IDQ3IDAgMCAxIDUxMSAxMDVMNTUwIDE2MEg1MDRMNDY3IDEwN0g0MjJWMTYwSDM4M1pNNDIyIDM0Vjc0SDQ5MkExNCAxNCAwIDAgMCA1MDYgNjBWNDhBMTQgMTQgMCAwIDAgNDkyIDM0WiIvPgo8cGF0aCBkPSJNNjIxIDBINzI2VjM0SDYyNUExNCAxNCAwIDAgMCA2MTEgNDhWMTEyQTE0IDE0IDAgMCAwIDYyNSAxMjZINzI2VjE2MEg2MjFBNDggNDggMCAwIDEgNTczIDExMlY0OEE0OCA0OCAwIDAgMSA2MjEgMFoiLz4KPHBhdGggZD0iTTc1NiAwSDc5NFY2MUg4ODNWMEg5MjJWMTYwSDg4M1Y5NUg3OTRWMTYwSDc1NloiLz48L2c+PG1ldGFkYXRhPjxjMnBhOm1hbmlmZXN0PkFBQVdnbXAxYldJQUFBQWVhblZ0WkdNeWNHRUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lRQUFBQlpjYW5WdFlnQUFBRWRxZFcxa1l6SnRZUUFSQUJDQUFBQ3FBRGliY1FOMWNtNDZZekp3WVRveU9ESXdOVFF6TlMwd05XRXdMVFF4TVRZdFlqVTNZUzB6WkRjME1qa3dNRFEwWVRRQUFBQURsMnAxYldJQUFBQXBhblZ0WkdNeVlYTUFFUUFRZ0FBQXFnQTRtM0VEWXpKd1lTNWhjM05sY25ScGIyNXpBQUFBQUx4cWRXMWlBQUFBUkdwMWJXUmpZbTl5QUJFQUVJQUFBS29BT0p0eEUyTXljR0V1YVc1bmNtVmthV1Z1ZEM1Mk13QUFBQUFZWXpKemFKZ3djc3JxQVY1TVdsMS9CeU82SXZRQUFBQndZMkp2Y3FOcFpHTTZabTl5YldGMGJXbHRZV2RsTDNOMlp5dDRiV3hxYVc1emRHRnVZMlZKUkhnc2VHMXdPbWxwWkRvM1ltRXdaV0ppWVMxaE9ERTBMVFJrWm1NdFlqSTBZUzAzT0Rsa1ltVXhOMlZqWVROc2NtVnNZWFJwYjI1emFHbHdhSEJoY21WdWRFOW1BQUFCNG1wMWJXSUFBQUJCYW5WdFpHTmliM0lBRVFBUWdBQUFxZ0E0bTNFVFl6SndZUzVoWTNScGIyNXpMbll5QUFBQUFCaGpNbk5vRkYyR0UvejVqL0c1WVZWWVdneGhkZ0FBQVpsalltOXlvbWRoWTNScGIyNXpncUptWVdOMGFXOXVhMk15Y0dFdWIzQmxibVZrYW5CaGNtRnRaWFJsY25PaGEybHVaM0psWkdsbGJuUnpnYUpqZFhKc2VDMXpaV3htSTJwMWJXSm1QV015Y0dFdVlYTnpaWEowYVc5dWN5OWpNbkJoTG1sdVozSmxaR2xsYm5RdWRqTmthR0Z6YUZnZ2F6R243eE1LVThkTGw0aCsycVN6eHI5MDFmOFVpc0VTNFpVT01XWHlEUk9rWm1GamRHbHZibmdkWTI5dExtRnVkR2h5YjNCcFl5NWpiR0YxWkdVdWNISnZkbWxrWldScWNHRnlZVzFsZEdWeWM2RjRIMk52YlM1aGJuUm9jbTl3YVdNdWIzSnBaMmx1TFdOdmJtWnBaR1Z1WTJWbmRXNXJibTkzYm10a1pYTmpjbWx3ZEdsdmJuaG1RMnhoZFdSbElIQnliM1pwWkdWa0lIUm9hWE1nWm1sc1pTQmhkQ0IwYUdVZ2NtVnhkV1Z6ZENCdlppQmhJSFZ6WlhJZ1lXNWtJRzFoZVNCb1lYWmxJR055WldGMFpXUWdiM0lnYlc5a2FXWnBaV1FnZEdobElHWnBiR1VnWTI5dWRHVnVkSE11YlhOdlpuUjNZWEpsUVdkbGJuU2haRzVoYldWbVEyeGhkV1JsY21Gc2JFRmpkR2x2Ym5OSmJtTnNkV1JsWlBVQUFBRElhblZ0WWdBQUFFQnFkVzFrWTJKdmNnQVJBQkNBQUFDcUFEaWJjUk5qTW5CaExtaGhjMmd1WkdGMFlRQUFBQUFZWXpKemFDbDZsTDQ2dE5TQ0NWRy9HV0VnWWU0QUFBQ0FZMkp2Y3FWallXeG5abk5vWVRJMU5tTndZV1JNQUFBQUFBQUFBQUFBQUFBQVpHaGhjMmhZSUxaMC9Wakh1Q2l2YnJNOE45VXVsaDVWczMyWThyaldDVUVRejdjZ1RWZW5aRzVoYldWdWFuVnRZbVlnYldGdWFXWmxjM1JxWlhoamJIVnphVzl1YzRHaVpYTjBZWEowR1FtalpteGxibWQwYUJrZUJBQUFBajVxZFcxaUFBQUFKMnAxYldSak1tTnNBQkVBRUlBQUFLb0FPSnR4QTJNeWNHRXVZMnhoYVcwdWRqSUFBQUFDRDJOaWIzS2xZMkZzWjJaemFHRXlOVFpwYzJsbmJtRjBkWEpsZUUxelpXeG1JMnAxYldKbVBTOWpNbkJoTDNWeWJqcGpNbkJoT2pJNE1qQTFORE0xTFRBMVlUQXROREV4TmkxaU5UZGhMVE5rTnpReU9UQXdORFJoTkM5ak1uQmhMbk5wWjI1aGRIVnlaV3BwYm5OMFlXNWpaVWxFZUN4NGJYQTZhV2xrT2pRd1pUZGxOREpoTFRnek9UVXRORFUwT1MxaE9Ea3hMV0V4TVRNMFpUbGlNRE5tTW5KamNtVmhkR1ZrWDJGemMyVnlkR2x2Ym5PRG9tTjFjbXg0TFhObGJHWWphblZ0WW1ZOVl6SndZUzVoYzNObGNuUnBiMjV6TDJNeWNHRXVhVzVuY21Wa2FXVnVkQzUyTTJSb1lYTm9XQ0JyTWFmdkV3cFR4MHVYaUg3YXBMUEd2M1RWL3hTS3dSTGhsUTR4WmZJTkU2SmpkWEpzZUNwelpXeG1JMnAxYldKbVBXTXljR0V1WVhOelpYSjBhVzl1Y3k5ak1uQmhMbUZqZEdsdmJuTXVkakprYUdGemFGZ2dCbzNhTHJaRHhnSEtXVUJGR1ptZ1B4dVJuL1ZCZDVSWmdiS3A0UXpTVWhLaVkzVnliSGdwYzJWc1ppTnFkVzFpWmoxak1uQmhMbUZ6YzJWeWRHbHZibk12WXpKd1lTNW9ZWE5vTG1SaGRHRmthR0Z6YUZnZzhKbGYyUDd4ZTYva29PWGg0a1FSVjlqL1hyamN0eC93THhSRjl4RkFkL1IwWTJ4aGFXMWZaMlZ1WlhKaGRHOXlYMmx1Wm0ralpHNWhiV1Z2UVc1MGFISnZjR2xqSUVacGJHVnpaM1psY25OcGIyNWxNUzR3TGpCcmMzQmxZMVpsY25OcGIyNWxNaTQwTGpBQUFCQTRhblZ0WWdBQUFDaHFkVzFrWXpKamN3QVJBQkNBQUFDcUFEaWJjUU5qTW5CaExuTnBaMjVoZEhWeVpRQUFBQkFJWTJKdmN0S0VXUUlTb2dFbUdDRlpBZ293Z2dJR01JSUJqYUFEQWdFQ0FoUkE1YUFLN3NJNTBMNjRnL29HUWdVOVoxVVRBREFLQmdncWhrak9QUVFEQXpCSk1SY3dGUVlEVlFRS0V3NUJiblJvY205d2FXTXNJRkJDUXpFdU1Dd0dBMVVFQXhNbFFXNTBhSEp2Y0dsaklFTnZiblJsYm5RZ1EzSmxaR1Z1ZEdsaGJITWdVbTl2ZENCRFFUQWVGdzB5TmpBNE1EY3hPRFF6TlRaYUZ3MHlPREE0TURZeE9UUXpOVFphTUVReEZ6QVZCZ05WQkFvVERrRnVkR2h5YjNCcFl5d2dVRUpETVNrd0p3WURWUVFERXlCQmJuUm9jbTl3YVdNZ1EyeGhkV1JsSUVOdmJuUmxiblFnVTJsbmJtbHVaekJaTUJNR0J5cUdTTTQ5QWdFR0NDcUdTTTQ5QXdFSEEwSUFCSmg2Q212TFVCZ0ZGTlUwdlVLbE9WdEU2ZGpkMTdMNVN1d1gwTGVtRmlzQk0zZGtkLzNjeWp4RkEzUW81UzQ2ZlgwL2loWTBWWjdtZmI5S0Y3MDN0NU9qV0RCV01BNEdBMVVkRHdFQi93UUVBd0lIZ0RBVkJnTlZIU1VFRGpBTUJnb3JCZ0VFQVlQb1hnSUJNQXdHQTFVZEV3RUIvd1FDTUFBd0h3WURWUjBqQkJnd0ZvQVV6bEhpQklGT1pGc2orT1BFejVvK25NSFhYTUl3Q2dZSUtvWkl6ajBFQXdNRFp3QXdaQUl3TVhNZEZKNEJldExMVlk3T1J1RTlub3FiYkFaT1puL2FBclh5VHdGQVpmS3JQenhGMnZQb0pOZjErVUNkZzFYR0FqQndYMXpkOVdHcVlrcW1MNVNGcXcxUXlTanIxekpmcEpNOSsxcmREd1NQTE1PUE9qS3VpWGpvVS9wVVVlRzlSd21oWTNCaFpGa05uZ0FBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQVBaWVFGWTdFLzkvZytzSTVsbmNhK1BtSHhEY1BjaE1vOHRoRkw4YWFFNC9xUjZWNWd1Y0lnUk5yWVZuTzZKMUwzaERXdG1FL3dUOEt2NnpwdnkwN3hqZlhrVT08L2MycGE6bWFuaWZlc3Q+PC9tZXRhZGF0YT48L3N2Zz4=" alt="TORCH">
+    <span class="tag">Private beta</span>
+  </header>
+
+  <div class="progress"><div id="bar"></div></div>
+  <div class="stepmeta"><span id="stepname"></span><span id="stepcount"></span></div>
+
+  <form id="form" novalidate>
+    <div id="steps"></div>
+  </form>
+
+  <div id="donebox" class="card done" style="display:none">
+    <div class="big">🔥</div>
+    <h1>Thank you. <span class="grad">You just helped build Torch.</span></h1>
+    <p class="lead">Your feedback went straight to the Torch team. We read every answer.</p>
+    <p class="note">Please remember the beta is confidential. Don't share screenshots or details until we launch.</p>
+  </div>
+  <div id="failbox" class="card" style="display:none">
+    <h2>We couldn't send that just now</h2>
+    <p class="lead">Your answers are still saved on this device. Try again in a minute, or download them and email the file to <a href="mailto:info@feudedieu.com">info@feudedieu.com</a>.</p>
+    <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn primary" id="retry">Try again</button>
+      <button type="button" class="btn ghost" id="download">Download my answers</button>
+    </p>
+  </div>
+</div>
+
+<div class="nav" id="nav">
+  <div class="in">
+    <button type="button" class="btn ghost" id="back">Back</button>
+    <span class="saved" id="saved"></span>
+    <button type="button" class="btn primary" id="next">Next</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- Settings: change these in one place ---------- */
+  var SUBMIT_TO = "https://formsubmit.co/ajax/info@feudedieu.com"; // FormSubmit (same as the site's other forms)
+  var NDA_VERSION = "Torch Beta NDA v1 (2026-12-18)";
+  var STORE_KEY = "torch-beta-feedback-v1";
+
+  /* ---------- The questions ---------- */
+  var FEATURES = [
+    ["f_hot100","Torch Hot 100","The main chart"],
+    ["f_genre","Genre charts","Hip-hop, worship, rock, pop and more"],
+    ["f_history","Chart history","Past weeks and how songs moved"],
+    ["f_new","New releases",""],
+    ["f_artist","Artist pages",""],
+    ["f_song","Song pages",""],
+    ["f_news","News",""],
+    ["f_media","Media outlets","Rankings of Christian music media"],
+    ["f_search","Search",""],
+    ["f_promoted","Promoted spots","Were they clear and fair?"]
+  ];
+
+  var STEPS = [
+    { name:"Welcome & NDA", title:"Welcome to the <span class='grad'>Torch beta</span>",
+      lead:"Thanks for helping us build the home for Christian music charts, news and media. This takes about 10 minutes. Your answers save on this device as you go, so you can come back any time.",
+      nda:true,
+      qs:[
+        {id:"name", type:"text", label:"Full legal name", req:true, auto:"name"},
+        {id:"email", type:"email", label:"Email", req:true, auto:"email"},
+        {id:"location", type:"text", label:"City, state / country", auto:"address-level2"},
+        {id:"signature", type:"text", label:"Type your full name as your signature", req:true, cls:"sig", hint:"Typing your name here counts as signing the agreement."},
+        {id:"agree_nda", type:"check", req:true, label:"I have read and agree to the Torch Beta Tester Confidentiality Agreement."},
+        {id:"agree_age", type:"check", req:true, label:"I am 18 or older (or my parent/guardian has agreed to this with me)."}
+      ]},
+    { name:"About you", title:"A little about you", lead:"So we know who Torch is working for.",
+      qs:[
+        {id:"role", type:"multi", label:"Which describes you?", hint:"Pick all that fit.", req:true,
+          opts:["Music fan","Artist / musician","Worship leader / church team","Pastor / ministry leader","Producer / songwriter","DJ / radio / playlist curator","Blogger / journalist / creator","Label / manager / industry","Student","Other"]},
+        {id:"age", type:"single", label:"Age range", opts:["18–24","25–34","35–44","45–54","55+"]},
+        {id:"listen_freq", type:"single", label:"How often do you listen to Christian music?", opts:["Every day","A few times a week","Weekly","Now and then","Rarely"]},
+        {id:"genres", type:"multi", label:"Genres you love", hint:"Pick all that fit.",
+          opts:["Worship","CCM / pop","Hip-hop / rap","Gospel","Rock","Metal / hardcore","Punk","Country","R&B / soul","Latin","Afrobeats","EDM / electronic","Indie / alternative","Folk / acoustic","Hymns / classical","Reggae","Lo-fi / instrumental"]},
+        {id:"platforms", type:"multi", label:"Where do you listen?",
+          opts:["Spotify","Apple Music","YouTube / YouTube Music","Amazon Music","Pandora","SoundCloud","TikTok","Radio","Church","Live shows"]},
+        {id:"discover", type:"multi", label:"How do you usually find new Christian music?",
+          opts:["Streaming playlists","Social media","YouTube","Friends / church","Radio","Blogs / news sites","Podcasts","Charts","Live events"]},
+        {id:"device", type:"single", label:"What did you mostly test Torch on?", req:true, opts:["iPhone","Android phone","iPad / tablet","Mac","Windows PC","Chromebook"]}
+      ]},
+    { name:"First impressions", title:"First impressions", lead:"Gut reactions are gold. Don't overthink it.",
+      qs:[
+        {id:"first_think", type:"textarea", label:"In your own words, what is Torch?", hint:"What did you think it was in the first 10 seconds?"},
+        {id:"r_overall", type:"stars", label:"Overall, how do you feel about Torch so far?", req:true},
+        {id:"r_design", type:"stars", label:"Look and feel (design, colors, logo)"},
+        {id:"r_ease", type:"stars", label:"Easy to find your way around"},
+        {id:"r_speed", type:"stars", label:"Speed (pages load fast)"},
+        {id:"r_mobile", type:"stars", label:"Works well on your phone"},
+        {id:"r_trust", type:"stars", label:"Feels trustworthy and professional"},
+        {id:"loved", type:"textarea", label:"What did you love?"},
+        {id:"confusing", type:"textarea", label:"What was confusing, annoying or felt off?"}
+      ]},
+    { name:"Features", title:"Rate the features", lead:"Tap the stars for each one you tried. Tap \"Didn't try\" for the rest.",
+      qs:[
+        {id:"features", type:"grid", items:FEATURES},
+        {id:"fav_feature", type:"single", label:"Which part would you come back for most?", opts:FEATURES.map(function(f){return f[1];})},
+        {id:"feature_notes", type:"textarea", label:"Anything to add about a specific feature?"}
+      ]},
+    { name:"Charts & content", title:"Charts and content", lead:"Torch only works if the charts feel right.",
+      qs:[
+        {id:"r_accuracy", type:"stars", label:"Do the charts feel accurate to what people are really listening to?"},
+        {id:"charts_surprise", type:"textarea", label:"Anything on the charts that surprised you or looked wrong?"},
+        {id:"missing_artists", type:"textarea", label:"Artists or songs we're missing", hint:"Links are welcome."},
+        {id:"missing_genres", type:"text", label:"Any genre or category we should add?"},
+        {id:"want_content", type:"multi", label:"What would you want to see more of?", hint:"Pick all that fit.",
+          opts:["Artist interviews","Behind-the-song stories","Music videos","New music Friday roundups","Concert & tour dates","Album reviews","Weekly chart show / livestream","Throwback & classic artists","Church & worship team resources","Industry news","Artist spotlights (rising talent)","Lyrics & scripture behind songs"]}
+      ]},
+    { name:"Ideas", title:"Help us dream", lead:"What should Torch become? Pick your favorites and pitch your own.",
+      qs:[
+        {id:"top_ideas", type:"multi", max:3, label:"Pick your top 3 future features", req:false,
+          opts:["Mobile app","Vote songs up or down","Personal playlists","Follow artists & get alerts","Verified artist profiles","Chart badges & achievements","Weekly chart livestream","Video interview archive","Talent search / auditions","Concert & event finder","Church setlist / worship charts","Torch radio / mixes","Fan rewards & giveaways","Community comments","Podcast","Merch & drops"]},
+        {id:"big_idea", type:"textarea", label:"If you could add one thing to Torch, what would it be?"},
+        {id:"daily_reason", type:"textarea", label:"What would make you open Torch every day?"},
+        {id:"one_word", type:"text", label:"Describe Torch in one word"},
+        {id:"would_pay", type:"single", label:"Would you pay for extra features (no ads, early access, exclusives)?", opts:["Yes","Maybe","Probably not","No"]},
+        {id:"artist_promo", type:"single", label:"Artists and labels: would you pay for a promoted spot?", opts:["Yes","Maybe","No","Not an artist / label"]}
+      ]},
+    { name:"Bugs", title:"Anything broken?", lead:"Skip this step if everything worked.",
+      qs:[
+        {id:"had_bug", type:"single", label:"Did you hit any bugs?", opts:["No, all good","Yes, small ones","Yes, something big broke"]},
+        {id:"bug_where", type:"text", label:"Where was it?", hint:"Page name or the link from your address bar."},
+        {id:"bug_what", type:"textarea", label:"What happened, and what did you expect?"},
+        {id:"bug_screens", type:"text", label:"Link to a screenshot or video (optional)", hint:"Private Google Drive or Dropbox link. Screenshots sent to Torch stay confidential."}
+      ]},
+    { name:"Wrap-up", title:"Last few", lead:"Almost done!",
+      qs:[
+        {id:"nps", type:"nps", label:"How likely are you to recommend Torch to a friend?", req:true},
+        {id:"nps_why", type:"textarea", label:"What's the main reason for your score?"},
+        {id:"use_freq", type:"single", label:"Once it launches, how often do you think you'd visit?", opts:["Daily","A few times a week","Weekly","Monthly","Probably not"]},
+        {id:"followup", type:"single", label:"Can we follow up with a short call or chat?", opts:["Yes","Email only","No thanks"]},
+        {id:"launch_team", type:"multi", label:"Want to help Torch grow?", hint:"Pick any that interest you.",
+          opts:["Share Torch at launch","Write or review for Torch","Make videos / social content","Suggest artists & songs","Host or join livestreams","Help at events","Keep testing new features"]},
+        {id:"socials", type:"text", label:"Your Instagram / TikTok / YouTube (optional)"},
+        {id:"credit", type:"check", label:"You can thank me by name as a beta tester when Torch launches."},
+        {id:"anything_else", type:"textarea", label:"Anything else on your heart?"}
+      ]}
+  ];
+
+  var NDA_HTML =
+    "<p><strong>Between</strong> [Feu de Dieu legal name], which owns and operates Torch (\"Torch\"), and you, the beta tester.</p>"+
+    "<h4>1. What's confidential</h4><p>Anything about the Torch beta or Torch that isn't public: the site and app, its design, features, charts, rankings, data and code; Torch's plans, launch dates, partnerships, featured artists, pricing and sponsorships; logins, private links and invite codes; and anything a reasonable person would understand is confidential. Information that is already public, that you already knew, that you lawfully got elsewhere, or that you developed on your own is not covered.</p>"+
+    "<h4>2. What you agree to</h4><p>Keep it private: don't share, post or describe it to anyone outside Torch, including social media, podcasts, livestreams, group chats and articles. Don't screenshot, record or download the beta unless Torch asks (for example, for a bug report). Use the beta only to test it: no copying, scraping, reverse-engineering or helping a competing product. Don't share your access, and tell Torch at info@feudedieu.com if someone got access through you. If the law requires you to disclose something, tell Torch first where allowed and share only what's required. Nothing here stops you from reporting possible violations of law to a government agency.</p>"+
+    "<h4>3. Your feedback</h4><p>Torch may use your feedback, ideas and suggestions freely, forever and worldwide, without payment or credit, and doesn't have to use any of it. Sharing an idea doesn't create a partnership, job or payment obligation. Only share what's yours to share. You'll be credited by name only if you tick the credit box.</p>"+
+    "<h4>4. Other terms</h4><p>Your access can end any time. Your confidentiality duty lasts 2 years after your access ends, or until Torch makes the information public (trade secrets stay protected as long as they're trade secrets). Delete Torch's confidential materials when asked. The beta is provided \"as is\" with no warranties, and Torch isn't liable for losses from using it, to the extent the law allows. Testing is voluntary and unpaid. Torch may ask a court to stop a breach. Torch keeps all rights in the beta and the Torch name and logo. You confirm you're 18+ or a parent or guardian agrees with you. Governed by the laws of [State]. Typed names count as signatures.</p>";
+
+  /* ---------- State ---------- */
+  var data = {};
+  var current = 0;
+  var startedAt = Date.now();
+  try { var s = JSON.parse(localStorage.getItem(STORE_KEY) || "null"); if (s && s.data) { data = s.data; current = Math.min(s.step||0, STEPS.length-1); startedAt = s.startedAt || startedAt; } } catch(e){}
+
+  function save(){
+    try { localStorage.setItem(STORE_KEY, JSON.stringify({data:data, step:current, startedAt:startedAt})); setSaved("Saved on this device"); } catch(e){}
+  }
+  var savedTimer;
+  function setSaved(t){ var el=document.getElementById("saved"); el.textContent=t; clearTimeout(savedTimer); savedTimer=setTimeout(function(){el.textContent="";},1800); }
+
+  /* ---------- Rendering ---------- */
+  function el(tag, attrs, kids){
+    var n=document.createElement(tag);
+    if(attrs){ for(var k in attrs){ if(k==="text") n.textContent=attrs[k]; else if(k==="html") n.innerHTML=attrs[k]; else if(k==="cls") n.className=attrs[k]; else n.setAttribute(k,attrs[k]); } }
+    (kids||[]).forEach(function(c){ if(c) n.appendChild(c); });
+    return n;
+  }
+  var STAR_WORDS=["","Poor","Meh","Okay","Good","Love it"];
+
+  function labelFor(q, forId){
+    var l=el(forId?"label":"div",{cls:"ql"});
+    if(forId) l.setAttribute("for",forId);
+    l.appendChild(document.createTextNode(q.label));
+    if(q.req) l.appendChild(el("span",{cls:"req",text:"*"}));
+    if(q.hint) l.appendChild(el("span",{cls:"hint",text:q.hint}));
+    return l;
+  }
+
+  function starsWidget(key, size){
+    var wrap=el("div",{cls:"stars",role:"radiogroup"});
+    var lab=el("span",{cls:"starlabel"});
+    var btns=[];
+    function paint(v){ btns.forEach(function(b,i){ b.classList.toggle("on", i < v); b.setAttribute("aria-checked", String(i+1===v)); }); lab.textContent = v ? STAR_WORDS[v] : ""; }
+    for(var i=1;i<=5;i++){ (function(v){
+      var b=el("button",{type:"button",cls:"star",role:"radio","aria-label":v+" star"+(v>1?"s":""),html:"★"});
+      b.addEventListener("click",function(){ data[key]=v; if(data[key+"_skip"]) { delete data[key+"_skip"]; } paint(v); save(); onChange(); });
+      btns.push(b); wrap.appendChild(b);
+    })(i); }
+    wrap.appendChild(lab);
+    paint(data[key]||0);
+    wrap._paint=paint;
+    return wrap;
+  }
+
+  function renderQ(q){
+    var box=el("div",{cls:"q","data-q":q.id});
+    var t=q.type;
+    if(t==="text"||t==="email"){
+      var inp=el("input",{type:t,id:"q_"+q.id,autocomplete:q.auto||"off"});
+      if(q.cls) inp.className=q.cls;
+      inp.value=data[q.id]||"";
+      inp.addEventListener("input",function(){ data[q.id]=inp.value; save(); box.classList.remove("invalid"); });
+      box.appendChild(labelFor(q,"q_"+q.id)); box.appendChild(inp);
+    } else if(t==="textarea"){
+      var ta=el("textarea",{id:"q_"+q.id}); ta.value=data[q.id]||"";
+      ta.addEventListener("input",function(){ data[q.id]=ta.value; save(); box.classList.remove("invalid"); });
+      box.appendChild(labelFor(q,"q_"+q.id)); box.appendChild(ta);
+    } else if(t==="single"||t==="multi"){
+      box.appendChild(labelFor(q));
+      var chips=el("div",{cls:"chips"});
+      var cur = t==="multi" ? (data[q.id]||[]) : data[q.id];
+      q.opts.forEach(function(o){
+        var on = t==="multi" ? cur.indexOf(o)>=0 : cur===o;
+        var c=el("button",{type:"button",cls:"chip","aria-pressed":String(on),text:o});
+        c.addEventListener("click",function(){
+          if(t==="single"){
+            data[q.id] = data[q.id]===o ? "" : o;
+            Array.prototype.forEach.call(chips.children,function(x){ x.setAttribute("aria-pressed", String(x.textContent===data[q.id])); });
+          } else {
+            var arr=data[q.id]||[]; var i=arr.indexOf(o);
+            if(i>=0) arr.splice(i,1);
+            else { if(q.max && arr.length>=q.max){ flash(box,"Pick up to "+q.max+". Tap one to remove it first."); return; } arr.push(o); }
+            data[q.id]=arr; c.setAttribute("aria-pressed", String(arr.indexOf(o)>=0));
+          }
+          box.classList.remove("invalid"); save(); onChange();
+        });
+        chips.appendChild(c);
+      });
+      box.appendChild(chips);
+    } else if(t==="stars"){
+      box.appendChild(labelFor(q)); box.appendChild(starsWidget(q.id));
+    } else if(t==="nps"){
+      box.appendChild(labelFor(q));
+      var sc=el("div",{cls:"scale"});
+      for(var n=0;n<=10;n++){ (function(v){
+        var b=el("button",{type:"button","aria-pressed":String(data[q.id]===v),text:String(v)});
+        b.addEventListener("click",function(){ data[q.id]=v; Array.prototype.forEach.call(sc.children,function(x){ x.setAttribute("aria-pressed", String(x.textContent===String(v))); }); box.classList.remove("invalid"); save(); });
+        sc.appendChild(b);
+      })(n); }
+      box.appendChild(sc);
+      box.appendChild(el("div",{cls:"scale-ends"},[el("span",{text:"Not likely"}),el("span",{text:"Extremely likely"})]));
+    } else if(t==="grid"){
+      var g=el("div",{cls:"grid"});
+      q.items.forEach(function(it){
+        var key=it[0];
+        var name=el("div",{cls:"name"},[document.createTextNode(it[1])]);
+        if(it[2]) name.appendChild(el("small",{text:it[2]}));
+        var st=starsWidget(key);
+        var sk=el("button",{type:"button",cls:"skip","aria-pressed":String(!!data[key+"_skip"]),text:"Didn't try"});
+        sk.addEventListener("click",function(){ var on=!data[key+"_skip"]; if(on){ data[key+"_skip"]=true; delete data[key]; st._paint(0);} else delete data[key+"_skip"]; sk.setAttribute("aria-pressed",String(on)); save(); });
+        st.appendChild(sk);
+        g.appendChild(el("div",{cls:"row"},[name,st]));
+      });
+      box.appendChild(g);
+    } else if(t==="check"){
+      var lab=el("label",{cls:"check"});
+      var cb=el("input",{type:"checkbox",id:"q_"+q.id}); cb.checked=!!data[q.id];
+      cb.addEventListener("change",function(){ data[q.id]=cb.checked; save(); box.classList.remove("invalid"); });
+      lab.appendChild(cb);
+      var sp=el("span",{text:q.label}); if(q.req) sp.appendChild(el("span",{cls:"req",text:"*"}));
+      lab.appendChild(sp); box.appendChild(lab);
+      box.style.marginTop="10px";
+    }
+    box.appendChild(el("div",{cls:"err",text: q.type==="email" ? "Please enter a valid email." : "This one's required."}));
+    return box;
+  }
+
+  function flash(box,msg){ var e=box.querySelector(".err"); e.textContent=msg; box.classList.add("invalid"); setTimeout(function(){ box.classList.remove("invalid"); },2200); }
+
+  var stepsEl=document.getElementById("steps");
+  STEPS.forEach(function(st,i){
+    var sec=el("section",{cls:"step","data-step":String(i)});
+    var card=el("div",{cls:"card"});
+    card.appendChild(el(i===0?"h1":"h2",{html:st.title}));
+    if(st.lead) card.appendChild(el("p",{cls:"lead",text:st.lead}));
+    if(st.nda){
+      card.appendChild(el("ul",{cls:"keypoints",html:"<li>Keep everything you see in the beta private until we launch.</li><li>No screenshots, recordings or posts about it (unless we ask, e.g. for a bug).</li><li>Torch can use your feedback and ideas freely.</li><li>Your access is just for you.</li>"}));
+      var d=el("details",{cls:"nda"});
+      d.appendChild(el("summary",{text:"Read the full Beta Tester Confidentiality Agreement"}));
+      d.appendChild(el("div",{cls:"ndatext",html:NDA_HTML}));
+      card.appendChild(d);
+    }
+    st.qs.forEach(function(q){ card.appendChild(renderQ(q)); });
+    sec.appendChild(card);
+    stepsEl.appendChild(sec);
+  });
+
+  function onChange(){}
+
+  /* ---------- Navigation ---------- */
+  var back=document.getElementById("back"), next=document.getElementById("next");
+  function show(i){
+    current=i;
+    Array.prototype.forEach.call(stepsEl.children,function(s,k){ s.classList.toggle("active",k===i); });
+    document.getElementById("bar").style.width = ((i+1)/STEPS.length*100)+"%";
+    document.getElementById("stepname").textContent = STEPS[i].name;
+    document.getElementById("stepcount").textContent = "Step "+(i+1)+" of "+STEPS.length;
+    back.style.visibility = i===0 ? "hidden" : "visible";
+    next.textContent = i===0 ? "Agree & start" : (i===STEPS.length-1 ? "Send feedback" : "Next");
+    save();
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
+
+  function validate(i){
+    var ok=true, first=null;
+    STEPS[i].qs.forEach(function(q){
+      if(!q.req) return;
+      var v=data[q.id], bad=false;
+      if(q.type==="check") bad=!v;
+      else if(q.type==="multi") bad=!(v&&v.length);
+      else if(q.type==="nps") bad=(typeof v!=="number");
+      else bad=!(v && String(v).trim());
+      if(!bad && q.type==="email") bad=!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(v).trim());
+      var box=stepsEl.querySelector('[data-q="'+q.id+'"]');
+      if(bad){ ok=false; box.classList.add("invalid"); if(!first) first=box; }
+    });
+    if(first) first.scrollIntoView({behavior:"smooth",block:"center"});
+    return ok;
+  }
+
+  back.addEventListener("click",function(){ if(current>0) show(current-1); });
+  next.addEventListener("click",function(){
+    if(!validate(current)) return;
+    if(current===0 && !data.nda_signed_at){ data.nda_signed_at=new Date().toISOString(); save(); }
+    if(current<STEPS.length-1) show(current+1); else submit();
+  });
+
+  /* ---------- Submit ---------- */
+  function fmt(q){
+    var v=data[q.id];
+    if(v===undefined||v===null||v==="") return "";
+    if(Array.isArray(v)) return v.join(", ");
+    if(q.type==="stars") return v+" / 5";
+    if(q.type==="check") return v ? "Yes" : "No";
+    if(q.type==="nps") return v+" / 10";
+    return String(v);
+  }
+  function buildPayload(){
+    var p={};
+    p._subject="Torch beta feedback: "+(data.name||"Tester")+(typeof data.nps==="number" ? " (recommend "+data.nps+"/10)" : "");
+    p._template="table";
+    p._captcha="false";
+    p._replyto=data.email||"";
+    p["NDA accepted"]= data.agree_nda ? "Yes" : "No";
+    p["NDA version"]=NDA_VERSION;
+    p["NDA signed at (UTC)"]=data.nda_signed_at||"";
+    STEPS.forEach(function(st){
+      st.qs.forEach(function(q){
+        if(q.type==="grid"){
+          q.items.forEach(function(it){ p["Rate: "+it[1]] = data[it[0]] ? data[it[0]]+" / 5" : (data[it[0]+"_skip"] ? "Didn't try" : ""); });
+        } else {
+          p[q.label]=fmt(q);
+        }
+      });
+    });
+    p["Device info"]=navigator.userAgent;
+    p["Screen size"]=window.screen.width+"x"+window.screen.height+" (window "+window.innerWidth+"x"+window.innerHeight+")";
+    p["Language / time zone"]=(navigator.language||"")+" / "+((Intl.DateTimeFormat().resolvedOptions()||{}).timeZone||"");
+    p["Came from"]=document.referrer||"(direct)";
+    p["Minutes spent"]=String(Math.round((Date.now()-startedAt)/60000));
+    p["Submitted at (UTC)"]=new Date().toISOString();
+    return p;
+  }
+
+  function submit(){
+    next.disabled=true; next.textContent="Sending…";
+    var payload=buildPayload();
+    fetch(SUBMIT_TO,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok || j.success===false || j.success==="false") throw new Error(j.message||("HTTP "+r.status)); }); })
+      .then(function(){
+        try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+        document.getElementById("form").style.display="none";
+        document.getElementById("nav").style.display="none";
+        document.querySelector(".progress").style.display="none";
+        document.querySelector(".stepmeta").style.display="none";
+        document.getElementById("failbox").style.display="none";
+        document.getElementById("donebox").style.display="block";
+        window.scrollTo({top:0});
+      })
+      .catch(function(){
+        document.getElementById("failbox").style.display="block";
+        next.disabled=false; next.textContent="Send feedback";
+        document.getElementById("failbox").scrollIntoView({behavior:"smooth"});
+      });
+  }
+  document.getElementById("retry").addEventListener("click",submit);
+  document.getElementById("download").addEventListener("click",function(){
+    var p=buildPayload(), lines=[];
+    for(var k in p){ if(k.charAt(0)!=="_") lines.push(k+": "+p[k]); }
+    var blob=new Blob([lines.join("\n\n")],{type:"text/plain"});
+    var a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="torch-beta-feedback.txt"; document.body.appendChild(a); a.click(); a.remove();
+  });
+
+  show(current);
+})();
+</script>
+</body>
+</html>
