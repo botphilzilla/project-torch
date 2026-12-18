@@ -11,7 +11,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ["site/**", "scripts/**", "data/artists.csv", "data/outlets.csv", "data/church_info.csv", "data/labels.csv"]
+    paths: ["site/**", "scripts/**", "data/artists.csv", "data/outlets.csv", "data/church_info.csv", "data/labels.csv", "data/events.csv"]
 
 permissions:
   contents: write
@@ -68,6 +68,10 @@ jobs:
           rm -rf .git
       - name: Build the charts
         run: python scripts/build.py && python scripts/build_media.py
+      - name: Upcoming events (submitted shows, plus Ticketmaster once its key is saved)
+        env:
+          TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+        run: python scripts/events.py || echo "events failed"
       - name: News headlines from outlet RSS feeds
         run: python scripts/news.py || echo "news feed failed"
       - name: Record labels from Apple Music credits
@@ -84,7 +88,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/news.json; do [ -f "$f" ] && git add "$f"; done
+          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/news.json site/events.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
           git pull --rebase --autostash -X theirs origin main
           git push

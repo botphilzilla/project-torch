@@ -1,0 +1,93 @@
+"""Upcoming concerts and tours: site/events.json.
+
+Two sources:
+- data/events.csv: shows submitted through the site's "Submit a show" form, added by hand once
+  Philip approves them (approved=yes).
+- Ticketmaster's Discovery API, for artists on this week's charts, once the free key is saved as
+  the GitHub secret TICKETMASTER_API_KEY. Without the key this part is skipped.
+"""
+import csv, json, os, re, time, unicodedata, urllib.parse, urllib.request
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+KEY = os.environ.get("TICKETMASTER_API_KEY", "").strip()
+MAX_ARTISTS = 600
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "", s)
+
+
+def tm(artist):
+    q = urllib.parse.urlencode({"apikey": KEY, "keyword": artist, "classificationName": "music", "size": 50, "sort": "date,asc"})
+    for wait in (0, 2, 6):
+        if wait:
+            time.sleep(wait)
+        try:
+            j = json.loads(urllib.request.urlopen("https://app.ticketmaster.com/discovery/v2/events.json?" + q, timeout=20).read())
+            time.sleep(0.25)
+            return (j.get("_embedded") or {}).get("events") or []
+        except urllib.error.HTTPError as e:
+            if e.code == 429:
+                continue
+            return []
+        except Exception:
+            continue
+    return []
+
+
+def main():
+    today = date.today().isoformat()
+    data = json.loads((ROOT / "site/data.json").read_text(encoding="utf-8"))
+    names = {x["k"]: x["a"] for x in data["index"]}
+    out = []
+    p = ROOT / "data/events.csv"
+    for r in csv.DictReader(open(p, encoding="utf-8")) if p.exists() else []:
+        if (r.get("approved") or "").strip().lower() not in ("yes", "y", "1") or (r.get("date") or "") < today:
+            continue
+        out.append({"k": r["artist_key"] if r["artist_key"] in names else "", "a": r["artist"] or names.get(r["artist_key"], ""),
+                    "tour": r["tour"], "d": r["date"], "tm": r["time"], "v": r["venue"], "c": r["city"], "r": r["region"],
+                    "cn": r["country"], "u": r["tickets"], "im": r["image"], "src": "submitted",
+                    "ks": [k for k in (r.get("also") or "").split() if k in names]})
+    if KEY:
+        seen, ks = set(), []
+        for g in ("All",) + tuple(k for k in data["artists"] if k != "All"):
+            for e in data["artists"][g]:
+                if e["k"] not in seen:
+                    seen.add(e["k"]); ks.append(e["k"])
+        for e in data["songs"].get("All", []):
+            if e["k"] not in seen:
+                seen.add(e["k"]); ks.append(e["k"])
+        found = 0
+        for k in ks[:MAX_ARTISTS]:
+            a = names.get(k)
+            if not a:
+                continue
+            for ev in tm(a):
+                emb = ev.get("_embedded") or {}
+                if not any(norm(x.get("name")) == norm(a) for x in emb.get("attractions") or []):
+                    continue
+                st = (ev.get("dates") or {}).get("start") or {}
+                if not st.get("localDate") or st["localDate"] < today:
+                    continue
+                v = (emb.get("venues") or [{}])[0]
+                imgs = sorted((i for i in ev.get("images") or [] if i.get("ratio") == "16_9"), key=lambda i: abs((i.get("width") or 0) - 640))
+                out.append({"k": k, "a": a, "tour": ev.get("name", "")[:120], "d": st["localDate"], "tm": (st.get("localTime") or "")[:5],
+                            "v": v.get("name", ""), "c": (v.get("city") or {}).get("name", ""), "r": (v.get("state") or {}).get("stateCode", ""),
+                            "cn": (v.get("country") or {}).get("name", ""), "u": ev.get("url", ""), "im": imgs[0]["url"] if imgs else "", "src": "ticketmaster"})
+                found += 1
+        print(f"Ticketmaster: {found} shows for {min(len(ks), MAX_ARTISTS)} artists checked")
+    else:
+        print("No TICKETMASTER_API_KEY yet; only submitted shows are listed")
+    uniq = {}
+    for e in out:
+        uniq.setdefault((norm(e["a"]), e["d"], norm(e["c"])), e)
+    ev = sorted(uniq.values(), key=lambda e: (e["d"], e["tm"], e["a"].lower()))
+    (ROOT / "site/events.json").write_text(json.dumps({"asof": today, "events": ev}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"{len(ev)} upcoming shows")
+
+
+if __name__ == "__main__":
+    main()
