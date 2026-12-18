@@ -89,6 +89,16 @@ def links(h):
     return [(urllib.parse.unquote(t).replace("_", " "), text(x)) for t, x in LINK.findall(h)]
 
 
+def work_of(h):
+    """The song or album named in a row: the first quoted title, else the first italic title (text only)."""
+    t = text(h)
+    m = re.search(r'[“"]([^”"]{2,120})[”"]', t)
+    if m:
+        return m.group(1).strip()
+    m = re.search(r"<i>(.*?)</i>", h, re.S)
+    return text(m.group(1)) if m else ""
+
+
 def won(h):
     return bool(re.search(r"<b>|background:\s*#?(?:FAEB86|faeb86|B0C4DE|b0c4de|gold|#ffd700)|‡|double-dagger|Winner", h))
 
@@ -107,7 +117,7 @@ def parse_page(show, title, mode):
     if mode == "li":
         # Ceremony page: categories are headings (<b>, <th>, <h3>), each followed by a list whose bold item won.
         cat = ""
-        for tok in re.finditer(r"<h[34][^>]*>(.*?)</h[34]>|<th[^>]*>(.*?)</th>|<div[^>]*>\s*<b>(.*?)</b>\s*</div>|<p>\s*<b>(.*?)</b>|<li>(.*?)</li>", h, re.S):
+        for tok in re.finditer(r"<h[34][^>]*>(.*?)</h[34]>|<th[^>]*>(.*?)</th>|<t[dh][^>]*>\s*(?:<div[^>]*>\s*)?<b>(.*?)</b>|<p>\s*<b>(.*?)</b>|<li>(.*?)</li>", h, re.S):
             if tok.group(5) is None:
                 c = text(next(g for g in tok.groups()[:4] if g is not None))
                 if 3 < len(c) < 120:
@@ -116,9 +126,10 @@ def parse_page(show, title, mode):
             li = tok.group(5)
             if "<li" in li:
                 li = li.split("<ul")[0]
-            ws = re.findall(r"<i>(.*?)</i>|&quot;(.*?)&quot;|\"(.*?)\"", li)
-            work = next((text(x) for g in ws for x in g if x), "")
+            work = work_of(li)
             for t, x in links(li):
+                if work and norm(x) == norm(work):
+                    continue
                 out.append({"t": t, "x": x, "c": cat, "y": page_year, "r": "win" if won(li) else "nom", "w": work})
     else:
         # Category page: table rows, the year carries down across rowspans.
@@ -132,10 +143,9 @@ def parse_page(show, title, mode):
                 m = YEAR.search(text(cells[0]))
                 if m:
                     yr = int(m.group(1))
-                ws = re.findall(r"<i>(.*?)</i>|&quot;(.*?)&quot;", row)
-                work = next((text(x) for g in ws for x in g if x), "")
+                work = work_of(row)
                 for t, x in links(row):
-                    if YEAR.fullmatch(x.strip()) or "Grammy Awards" in t or "Dove Awards" in t:
+                    if YEAR.fullmatch(x.strip()) or "Grammy Awards" in t or "Dove Awards" in t or (work and norm(x) == norm(work)):
                         continue
                     out.append({"t": t, "x": x, "c": cat, "y": yr, "r": "win" if won(row) else "nom", "w": work})
     url = "https://en.wikipedia.org/wiki/" + urllib.parse.quote(title.replace(" ", "_"))
