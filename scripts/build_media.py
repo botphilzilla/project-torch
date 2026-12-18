@@ -49,6 +49,8 @@ def main():
     out = []
     for o in rows:
         rec = cur["outlets"].get(o["key"], {})
+        if o.get("youtube") == "-":
+            rec = {k: v for k, v in rec.items() if k != "yt"}
         nets, reach = reach_of(o, rec)
         y = rec.get("yt") or {}
         recent = [v for v in y.get("vids", []) if v["p"] and (today - d(v["p"])).days <= 30]
@@ -60,7 +62,9 @@ def main():
                 growth = (reach - r0) / r0
         links = dict(rec.get("links") or {})
         for k in ("instagram", "facebook", "x", "youtube"):
-            if o.get(k):
+            if o.get(k) == "-":
+                links.pop(k, None)
+            elif o.get(k):
                 links[k] = o[k]
         if y.get("id"):
             links["youtube"] = "channel/" + y["id"]

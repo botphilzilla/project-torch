@@ -117,6 +117,8 @@ def one(o):
     if o["website"]:
         for k, v in links_from_site(o["website"]).items():
             links.setdefault(k, v)
+    # "-" in a CSV column means the outlet has no account there: ignore what the website links to.
+    links = {k: v for k, v in links.items() if v != "-"}
     logo = links.pop("logo", None)
     rec = {"links": links}
     if logo:
