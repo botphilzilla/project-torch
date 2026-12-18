@@ -57,6 +57,8 @@ def main():
         tt = (rec or {}).get("tt")
         return {"ig": ig, "fb": fb, "x": x, "yt": yt, "tt": tt}, sum(v for v in (ig, fb, x, yt, tt) if v)
 
+    ci_path = ROOT / "data/church_info.csv"
+    CHURCH = {r["key"]: r for r in csv.DictReader(open(ci_path, encoding="utf-8"))} if ci_path.exists() else {}
     out = []
     for o in rows:
         rec = cur["outlets"].get(o["key"], {})
@@ -84,6 +86,12 @@ def main():
                     "act": act, "up": len(recent), "gr": growth, "tr": rec.get("tranco"), "im": y.get("im", ""), "logo": rec.get("logo", ""),
                     "vids": sorted(y.get("vids", []), key=lambda v: v["p"], reverse=True)[:15], "sec": o.get("section") or "media"})
         x = out[-1]
+        if x["sec"] == "churches":
+            ci = {k: v for k, v in (CHURCH.get(o["key"]) or {}).items() if v and k != "key"}
+            if not ci.get("address") and rec.get("addr"):
+                ci["address"] = rec["addr"]
+            if ci:
+                x["ci"] = ci
         if x["sec"] in ("creators", "churches"):
             x["tv"] = y.get("views") or sum(v["v"] for v in y.get("vids", []))
             x["nv"] = y.get("nv")

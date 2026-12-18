@@ -43,6 +43,10 @@ def links_from_site(site):
     if not h:
         return out
     h = html.unescape(h)
+    # A church's street address, when its homepage carries schema.org data (most church site builders add it).
+    for m in re.finditer(r'"streetAddress"\s*:\s*"([^"]{3,120})"[^{}]*?"addressLocality"\s*:\s*"([^"]{2,60})"(?:[^{}]*?"addressRegion"\s*:\s*"([^"]{2,40})")?', h):
+        out["addr"] = ", ".join(x for x in m.groups() if x)
+        break
     lg = (re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', h) or re.search(r'<link[^>]+rel="apple-touch-icon[^"]*"[^>]+href="([^"]+)"', h) or [None, None])[1]
     if lg:
         out["logo"] = lg if lg.startswith("http") else urllib.parse.urljoin("https://" + site + "/", lg)
@@ -129,7 +133,10 @@ def one(o):
     # "-" in a CSV column means the outlet has no account there: ignore what the website links to.
     links = {k: v for k, v in links.items() if v != "-"}
     logo = links.pop("logo", None)
+    addr = links.pop("addr", None)
     rec = {"links": links}
+    if addr and o.get("section") == "churches":
+        rec["addr"] = addr
     if logo:
         rec["logo"] = logo
     if links.get("youtube"):
