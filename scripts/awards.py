@@ -287,6 +287,25 @@ def main():
     for k, es in cache.get("items", {}).items():
         if k in keys:
             res[k].extend(es)
+    # Wikipedia award tables (scripts/awards_wiki.py): fuller Dove / GRAMMY gospel / Stellar lists, nominees included.
+    wp = ROOT / "data/awards_wiki.json"
+    if wp.exists():
+        import unicodedata
+        nz = lambda t: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower())
+        for k, es in json.load(open(wp, encoding="utf-8")).get("items", {}).items():
+            if k not in keys:
+                continue
+            have = {(x["s"], x["y"], nz(x["c"])) for x in res[k]}
+            for e in es:
+                kk = (e["s"], e["y"], nz(e["c"]))
+                if kk in have:
+                    if e["r"] == "win":  # Wikipedia says it won: trust that over a Wikidata nomination
+                        for x in res[k]:
+                            if (x["s"], x["y"], nz(x["c"])) == kk:
+                                x["r"] = "win"
+                    continue
+                have.add(kk)
+                res[k].append(e)
     n_hand = 0
     if HAND.exists():
         for r in csv.DictReader(open(HAND, encoding="utf-8")):

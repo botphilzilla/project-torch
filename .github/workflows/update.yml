@@ -93,7 +93,9 @@ jobs:
           LABELS_BUDGET: ${{ github.event_name == 'push' && '0' || '150' }}
         run: python scripts/labels.py || echo "label lookup failed"
       - name: Awards and honors (Wikidata weekly, plus data/awards.csv and TORCH chart peaks)
-        run: python scripts/awards.py || echo "awards failed"
+        run: |
+          python scripts/awards_wiki.py || echo "wikipedia awards failed"
+          python scripts/awards.py || echo "awards failed"
       - name: Discography (Deezer albums + Songlink listen links)
         env:
           DISCO_SECONDS: ${{ github.event_name == 'push' && '240' || '720' }}

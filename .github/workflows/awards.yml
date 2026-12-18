@@ -1,0 +1,35 @@
+name: Awards refresh
+
+# Run by hand to rebuild the awards data without the full nightly update.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update
+  cancel-in-progress: false
+
+jobs:
+  awards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Awards from Wikipedia tables and Wikidata
+        env:
+          AWARDS_WIKI: "1"
+        run: |
+          python scripts/awards_wiki.py
+          python scripts/awards.py
+      - name: Save
+        run: |
+          git config user.name "torch-bot"
+          git config user.email "torch-bot@users.noreply.github.com"
+          git add data/awards_wiki.json data/awards_wd.json site/awards.json
+          git diff --cached --quiet || git commit -m "Awards refresh $(date -u +%F)"
+          git pull --rebase --autostash -X theirs origin main
+          git push
