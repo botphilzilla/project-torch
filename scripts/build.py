@@ -64,10 +64,10 @@ def country(a, yt):
 
 
 LANG_CC = {"Portuguese": "Brazil Portugal Angola Mozambique", "Spanish": "Mexico Spain Argentina Colombia Chile Peru Venezuela Guatemala Honduras El Salvador Nicaragua Costa Rica Panama Cuba Dominican Republic Puerto Rico Ecuador Bolivia Paraguay Uruguay",
-           "French": "France Belgium Côte d'Ivoire DR Congo Cameroon Haiti Senegal Madagascar Benin Togo Burkina Faso Congo Gabon Rwanda Burundi", "German": "Germany Austria Switzerland",
+           "French": "France Belgium Côte d'Ivoire Cameroon Haiti Senegal Madagascar Benin Togo Burkina Faso Gabon Rwanda Burundi", "Lingala": "DR Congo Congo", "German": "Germany Austria Switzerland",
            "Dutch": "Netherlands", "Korean": "South Korea", "Japanese": "Japan", "Indonesian": "Indonesia", "Chinese": "China Taiwan Hong Kong", "Italian": "Italy", "Polish": "Poland",
            "Romanian": "Romania Moldova", "Russian": "Russia", "Ukrainian": "Ukraine", "Finnish": "Finland", "Norwegian": "Norway", "Swedish": "Sweden", "Danish": "Denmark", "Hungarian": "Hungary", "Czech": "Czech Republic"}
-CC_LANG = {}
+CC_LANG = {"Republic of the Congo": "Lingala"}
 for _l, _cs in LANG_CC.items():
     for _c in re.findall(r"Côte d'Ivoire|DR Congo|Dominican Republic|Puerto Rico|Costa Rica|El Salvador|South Korea|Hong Kong|Czech Republic|Burkina Faso|\w+", _cs):
         CC_LANG[_c] = _l
