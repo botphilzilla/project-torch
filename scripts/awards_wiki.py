@@ -155,7 +155,19 @@ def parse_page(show, title, mode):
     return out
 
 
+def dump(titles):
+    """Debug: print the raw markup the li parser sees on some pages (AWARDS_DUMP="Title|Title")."""
+    for title in titles:
+        j = api({"action": "parse", "page": title, "prop": "text", "redirects": "1"})
+        h = (j or {}).get("parse", {}).get("text", "")
+        print("=" * 30, title, len(h))
+        for tok in re.finditer(r"<h[234][^>]*>.*?</h[234]>|<th[^>]*>.*?</th>|<td[^>]*>.{0,300}|<p>.{0,200}|<li>.{0,200}", h, re.S):
+            print(re.sub(r"\s+", " ", tok.group(0))[:300])
+
+
 def main():
+    if os.environ.get("AWARDS_DUMP"):
+        return dump(os.environ["AWARDS_DUMP"].split("|"))
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {}
     age = (date.today() - datetime.strptime(old["updated"], "%Y-%m-%d").date()).days if old.get("updated") else 999
     if os.environ.get("AWARDS_WIKI") != "1" and age < REFRESH_DAYS:

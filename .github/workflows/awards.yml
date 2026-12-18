@@ -3,6 +3,11 @@ name: Awards refresh
 # Run by hand to rebuild the awards data without the full nightly update.
 on:
   workflow_dispatch:
+    inputs:
+      dump:
+        description: "Debug only: page titles to print (Title|Title)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -19,13 +24,20 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Debug dump
+        if: ${{ inputs.dump != '' }}
+        env:
+          AWARDS_DUMP: ${{ inputs.dump }}
+        run: python scripts/awards_wiki.py | head -c 400000
       - name: Awards from Wikipedia tables and Wikidata
+        if: ${{ inputs.dump == '' }}
         env:
           AWARDS_WIKI: "1"
         run: |
           python scripts/awards_wiki.py
           python scripts/awards.py
       - name: Save
+        if: ${{ inputs.dump == '' }}
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
