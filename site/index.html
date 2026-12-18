@@ -197,7 +197,7 @@ function pills(){
   const rg=document.getElementById('regions');
   if(st.v==='promote'){rg.innerHTML=''}else rg.innerHTML=`<span class="lbl">Chart</span> `+(()=>{const all=D.regions||[];let show=st.rall?all:all.slice(0,5);if(!st.rall&&st.r!=='World'&&!show.includes(st.r))show=[...show,st.r];const b=['World',...show].map(r=>`<button class="pill" aria-pressed="${st.r===r}" data-r="${esc(r)}">${r==='World'?'🌍':(FL[r]||'')} ${esc(RN(r))}</button>`).join('');const rest=all.length-5;return b+(rest>0?`<button class="pill more-r" data-more="1" aria-expanded="${!!st.rall}">${st.rall?'− Fewer':'+ '+rest+' more'}</button>`:'')})()+(st.r!=='World'?`<span class="rnote">Artists from ${esc(RN(st.r))}. Views counted worldwide.</span>`:'');
   const g=document.getElementById('genres');
-  g.innerHTML=D.genres.filter(x=>x==='All'||LS('songs',x).length||LS('artists',x).length).map(x=>`<button class="pill" aria-pressed="${st.g===x}" data-g="${esc(x)}">${x==='All'?'All genres':esc(x)}</button>`).join('');
+  g.innerHTML=D.genres.filter(x=>x==='All'||LS('songs',x).length||LS('artists',x).length).map(x=>`<button class="pill" aria-pressed="${st.g===x}" data-g="${esc(x)}">${x==='All'?'All genres':x==='Christmas'?'🎄 Christmas':esc(x)}</button>`).join('');
   const sb=document.getElementById('subs');
   if(st.g==='All'||st.v==='promote'){sb.innerHTML='';return}
   const pool=st.v==='artists'?LS('artists'):st.v==='new'?filt(D.fresh):LS('songs');

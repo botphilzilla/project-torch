@@ -23,7 +23,9 @@ SUBS = {
     "Country & Roots": ["Christian Country", "Southern Gospel", "Bluegrass", "Folk / Americana"],
     "Electronic & Dance": ["Progressive House / Big Room", "Melodic / Deep / Organic House", "Trance", "Future Bass / Melodic Dubstep", "Dance-Pop / Pop EDM", "Chillout / Ambient Worship"],
 }
-GENRES = ["All", "Hip-Hop", "Praise & Worship", "CCM / Pop", "Gospel", "Rock & Metal", "Afrogospel", "Latin", "Country & Roots", "R&B / Soul", "Caribbean", "Electronic & Dance"]
+GENRES = ["All", "Hip-Hop", "Praise & Worship", "CCM / Pop", "Gospel", "Rock & Metal", "Afrogospel", "Latin", "Country & Roots", "R&B / Soul", "Caribbean", "Electronic & Dance", "Christmas"]
+# Christmas songs get their own chart and stay out of the regular genre charts (they still count on the all-genre Hot 100).
+XMAS = re.compile(r"christmas|xmas|navidad|\bnatal\b|no[eë]l\b|silent night|holy night|joy to the world|hark the herald|away in a manger|come,? all ye faithful|o come,? o come|little drummer boy|mary,? did you know|go tell it on the mountain|jingle|winter wonderland|angels we have heard|we three kings|santa claus|\badvent\b|noche de paz|noite feliz|little town of bethlehem|what child is this|god rest ye|weihnacht", re.I)
 
 
 def d(s):
@@ -76,6 +78,9 @@ def main():
         return a["subgenre"] if a["genre"] in SUBS and a["subgenre"] else ""
 
     songs, arts = [], []
+
+    def xm(v):
+        return {"g": "Christmas", "s": ""} if XMAS.search(v["t"]) else {}
     for k, vids in cur["artists"].items():
         a = artists.get(k)
         if not a:
@@ -94,13 +99,13 @@ def main():
                 else:
                     continue
                 if age <= 730:
-                    songs.append({**base, "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": gain, "d": age, "p": v["p"], "sc": gain})
+                    songs.append({**base, **xm(v), "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": gain, "d": age, "p": v["p"], "sc": gain})
                 total += gain
             else:
                 if age <= 365:
                     total += v["v"]
                 if age <= 45:
-                    songs.append({**base, "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": None, "d": age, "p": v["p"], "sc": round(v["v"] / age)})
+                    songs.append({**base, **xm(v), "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": None, "d": age, "p": v["p"], "sc": round(v["v"] / age)})
             n += 1
             if not best or v["v"] > best["v"]:
                 best = v
@@ -187,7 +192,7 @@ def main():
         tracks = []
         for v in sorted(allv.values(), key=lambda x: x["p"], reverse=True):
             c = {}
-            for key, label in ((f"songs:{g}", f"{g} Hot 50"), ("songs:All", "Torch Hot 100")):
+            for key, label in ((f"songs:{g}", f"{g} Hot 50"), ("songs:Christmas", "Christmas Hot 50"), ("songs:All", "Torch Hot 100")):
                 p = place(key, v["id"])
                 if p:
                     c[label] = p
