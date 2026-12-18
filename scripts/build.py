@@ -24,7 +24,15 @@ SUBS = {
     "Electronic & Dance": ["Progressive House / Big Room", "Melodic / Deep / Organic House", "Trance", "Future Bass / Melodic Dubstep", "Dance-Pop / Pop EDM", "Chillout / Ambient Worship"],
 }
 GENRES = ["All", "Hip-Hop", "Praise & Worship", "CCM / Pop", "Gospel", "Rock & Metal", "Afrogospel", "Latin", "Country & Roots", "R&B / Soul", "Caribbean", "Electronic & Dance", "Christmas"]
-# Christmas songs get their own chart and stay out of the regular genre charts (they still count on the all-genre Hot 100).
+# Christmas songs get their own chart and stay out of the regular genre charts. They count on the
+# all-genre Hot 100 only in the Christmas season (Nov 15 to Jan 6).
+# A song that is clearly EDM (house mix, dubstep, trance...) charts in Electronic & Dance whatever
+# the artist's main genre, so a hip-hop artist's EDM single lands where it belongs.
+EDM = re.compile(r"\bedm\b|(?:deep|tech|progressive|future|bass|melodic) house|house (?:re)?mix|dubstep|\btrance\b|techno|drum ?(?:&|and|n'?) ?bass|\bdnb\b|future bass|club mix|\brave\b|hardstyle|dance remix", re.I)
+
+
+def xmas_season(day):
+    return (day.month == 11 and day.day >= 15) or day.month == 12 or (day.month == 1 and day.day <= 6)
 XMAS = re.compile(r"christmas|xmas|navidad|\bnatal\b|no[eë]l\b|silent night|holy night|joy to the world|hark the herald|away in a manger|come,? all ye faithful|o come,? o come|little drummer boy|mary,? did you know|go tell it on the mountain|jingle|winter wonderland|angels we have heard|we three kings|santa claus|\badvent\b|noche de paz|noite feliz|little town of bethlehem|what child is this|god rest ye|weihnacht", re.I)
 
 
@@ -166,7 +174,11 @@ def main():
     songs, arts = [], []
 
     def xm(v):
-        return {"g": "Christmas", "s": ""} if XMAS.search(v["t"]) else {}
+        if XMAS.search(v["t"]):
+            return {"g": "Christmas", "s": "", "xm": 1}
+        if EDM.search(v["t"]) and a["genre"] != "Electronic & Dance":
+            return {"g": "Electronic & Dance", "s": ""}
+        return {}
     for k, vids in cur["artists"].items():
         a = artists.get(k)
         if not a:
@@ -222,7 +234,7 @@ def main():
 
     data = {"asof": day, "mode": mode, "prev": prev["date"] if prev else None, "subs": SUBS, "genres": GENRES, "songs": {}, "artists": {}}
     for g in GENRES:
-        data["songs"][g] = chart(f"songs:{g}", [x for x in songs if g == "All" or x["g"] == g], lambda x: x.get("mid", x["id"]))
+        data["songs"][g] = chart(f"songs:{g}", [x for x in songs if (g == "All" and (not x.get("xm") or xmas_season(today))) or x["g"] == g], lambda x: x.get("mid", x["id"]))
         data["artists"][g] = chart(f"artists:{g}", [x for x in arts if g == "All" or x["g"] == g], lambda x: x["k"])
     # Country charts: the same charts, limited to artists from that country.
     cnt = {}
@@ -235,7 +247,7 @@ def main():
         rs, ra = [x for x in songs if x["cn"] == c], [x for x in arts if x["cn"] == c]
         data["rsongs"][c], data["rartists"][c] = {}, {}
         for g in GENRES:
-            ls = [x for x in rs if g == "All" or x["g"] == g]
+            ls = [x for x in rs if (g == "All" and (not x.get("xm") or xmas_season(today))) or x["g"] == g]
             la = [x for x in ra if g == "All" or x["g"] == g]
             if ls or la:
                 data["rsongs"][c][g] = chart(f"songs:{g}@{c}", ls, lambda x: x.get("mid", x["id"]))[:100]
