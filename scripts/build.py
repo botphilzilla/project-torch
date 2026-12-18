@@ -288,6 +288,16 @@ def main():
         for g in GENRES:
             pdat["songs"][g] = chart(f"{per}:songs:{g}", [x for x in ps if (g == "All" and (not x.get("xm") or xmas_season(ld))) or x["g"] == g], lambda x: x.get("mid", x["id"]), latest["date"])[:100]
             pdat["artists"][g] = chart(f"{per}:artists:{g}", [x for x in pa if g == "All" or x["g"] == g], lambda x: x["k"], latest["date"])[:100]
+        pdat["rsongs"], pdat["rartists"] = {}, {}
+        for c in regions:
+            rs, ra = [x for x in ps if x["cn"] == c], [x for x in pa if x["cn"] == c]
+            pdat["rsongs"][c], pdat["rartists"][c] = {}, {}
+            for g in GENRES:
+                ls = [x for x in rs if (g == "All" and (not x.get("xm") or xmas_season(ld))) or x["g"] == g]
+                la = [x for x in ra if g == "All" or x["g"] == g]
+                if ls or la:
+                    pdat["rsongs"][c][g] = chart(f"{per}:songs:{g}@{c}", ls, lambda x: x.get("mid", x["id"]), latest["date"])[:100]
+                    pdat["rartists"][c][g] = chart(f"{per}:artists:{g}@{c}", la, lambda x: x["k"], latest["date"])[:100]
         data["periods"][per] = pdat
     if lat_songs is None:
         lat_songs = songs if latest is cur else rank(latest, {}, None)[0]

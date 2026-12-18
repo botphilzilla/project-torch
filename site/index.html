@@ -196,12 +196,12 @@ const yt=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
 
 const FL={"United States":"🇺🇸","Brazil":"🇧🇷","Nigeria":"🇳🇬","United Kingdom":"🇬🇧","Canada":"🇨🇦","India":"🇮🇳","Ghana":"🇬🇭","Australia":"🇦🇺","South Africa":"🇿🇦","Jamaica":"🇯🇲","Uganda":"🇺🇬","Mexico":"🇲🇽","Sweden":"🇸🇪","Kenya":"🇰🇪","Philippines":"🇵🇭","Colombia":"🇨🇴","Argentina":"🇦🇷","France":"🇫🇷","Germany":"🇩🇪","New Zealand":"🇳🇿","Norway":"🇳🇴","Italy":"🇮🇹","Puerto Rico":"🇵🇷","Dominican Republic":"🇩🇴","Netherlands":"🇳🇱","Spain":"🇪🇸","Indonesia":"🇮🇩","DR Congo":"🇨🇩","Peru":"🇵🇪","South Korea":"🇰🇷","Finland":"🇫🇮","Trinidad and Tobago":"🇹🇹","Rwanda":"🇷🇼","Tanzania":"🇹🇿","Zimbabwe":"🇿🇼","Zambia":"🇿🇲","Cameroon":"🇨🇲","Côte d'Ivoire":"🇨🇮","Portugal":"🇵🇹","Chile":"🇨🇱","Guatemala":"🇬🇹","Venezuela":"🇻🇪","Haiti":"🇭🇹","Ireland":"🇮🇪"};
 const RN=r=>r==='World'?'World':r==='United States'?'USA':r==='United Kingdom'?'UK':r;
-function LS(kind,g){g=g||st.g;if(st.p!=='week'&&D.periods&&D.periods[st.p]){const P=D.periods[st.p];return (kind==='songs'?P.songs:P.artists)[g]||[]}if(st.r==='World')return kind==='songs'?D.songs[g]:D.artists[g];const m=(kind==='songs'?D.rsongs:D.rartists)[st.r]||{};return m[g]||[]}
+function LS(kind,g){g=g||st.g;if(st.p!=='week'&&D.periods&&D.periods[st.p]){const P=D.periods[st.p];if(st.r==='World')return (kind==='songs'?P.songs:P.artists)[g]||[];return (((kind==='songs'?P.rsongs:P.rartists)||{})[st.r]||{})[g]||[]}if(st.r==='World')return kind==='songs'?D.songs[g]:D.artists[g];const m=(kind==='songs'?D.rsongs:D.rartists)[st.r]||{};return m[g]||[]}
 function pills(){
   const pe=document.getElementById('periods');const PS=D.periods||{};
   pe.innerHTML=(st.v==='songs'||st.v==='artists')?`<span class="lbl">Period</span> `+[['day','Daily'],['week','Weekly'],['month','Monthly']].map(([k,t])=>k==='week'||PS[k]?`<button class="pill" aria-pressed="${st.p===k}" data-p="${k}">${t}</button>`:`<button class="pill off" disabled>${t} <span class="tag">${k==='day'?'Starts tomorrow':'Starts in 30 days'}</span></button>`).join(''):'';
   const rg=document.getElementById('regions');
-  if(st.v==='promote'||((st.v==='songs'||st.v==='artists')&&st.p!=='week')){rg.innerHTML=''}else rg.innerHTML=`<span class="lbl">Chart</span> `+(()=>{const all=D.regions||[];let show=st.rall?all:all.slice(0,5);if(!st.rall&&st.r!=='World'&&!show.includes(st.r))show=[...show,st.r];const b=['World',...show].map(r=>`<button class="pill" aria-pressed="${st.r===r}" data-r="${esc(r)}">${r==='World'?'🌍':(FL[r]||'')} ${esc(RN(r))}</button>`).join('');const rest=all.length-5;return b+(rest>0?`<button class="pill more-r" data-more="1" aria-expanded="${!!st.rall}">${st.rall?'− Fewer':'+ '+rest+' more'}</button>`:'')})()+(st.r!=='World'?`<span class="rnote">Artists from ${esc(RN(st.r))}. Views counted worldwide.</span>`:'');
+  if(st.v==='promote'){rg.innerHTML=''}else rg.innerHTML=`<span class="lbl">Chart</span> `+(()=>{const all=D.regions||[];let show=st.rall?all:all.slice(0,5);if(!st.rall&&st.r!=='World'&&!show.includes(st.r))show=[...show,st.r];const b=['World',...show].map(r=>`<button class="pill" aria-pressed="${st.r===r}" data-r="${esc(r)}">${r==='World'?'🌍':(FL[r]||'')} ${esc(RN(r))}</button>`).join('');const rest=all.length-5;return b+(rest>0?`<button class="pill more-r" data-more="1" aria-expanded="${!!st.rall}">${st.rall?'− Fewer':'+ '+rest+' more'}</button>`:'')})()+(st.r!=='World'?`<span class="rnote">Artists from ${esc(RN(st.r))}. Views counted worldwide.</span>`:'');
   const g=document.getElementById('genres');
   g.innerHTML=D.genres.filter(x=>x==='All'||LS('songs',x).length||LS('artists',x).length).map(x=>`<button class="pill" aria-pressed="${st.g===x}" data-g="${esc(x)}">${x==='All'?'All genres':x==='Christmas'?'🎄 Christmas':esc(x)}</button>`).join('');
   const sb=document.getElementById('subs');
@@ -368,7 +368,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.mc){st.mc=b.dataset.mc;render();return}
   if(b.dataset.mm){st.mm=b.dataset.mm;render();return}
-  if(b.dataset.p){st.p=b.dataset.p;st.r='World';st.n=50;render();return}
+  if(b.dataset.p){st.p=b.dataset.p;st.n=50;render();return}
   if(b.dataset.more){st.rall=!st.rall;pills();return}
   if(b.dataset.r){st.r=b.dataset.r;st.n=50;if(st.g!=='All'&&!LS('songs').length&&!LS('artists').length)st.g='All';st.s='All';render()}
   if(b.dataset.g){st.g=b.dataset.g;st.s='All';st.n=50;render()}
