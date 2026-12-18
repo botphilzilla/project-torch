@@ -56,6 +56,7 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 <a href="#new" data-v="new">New releases</a>
 <a href="#media" data-v="media">Media</a>
 <a href="#creators" data-v="creators">Creators</a>
+<a href="#producers" data-v="producers">Producers</a>
 <a href="#promote" data-v="promote">Promote</a>
 </nav>
 </div>
@@ -212,7 +213,7 @@ const promo=(where)=>`<div class="promo"><span class="tag" style="margin:0">Prom
 function songs(){
   const l=filt(LS('songs'));
   const label=(st.r==='World'?'':RN(st.r)+' ')+(st.s!=='All'?st.s:st.g==='All'?(st.r==='World'?'Torch Hot 100':'Hot 100'):st.g+' Hot 50');
-  let rows=l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${mv(x)}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · <span class="gn">${esc(x.s||x.g)}</span>${x.u?' · '+x.u+' uploads combined':''}</div></div><div class="nums"><b>${D.mode==='weekly'?'+'+fmt(x.w):fmt(x.v)}</b>${D.mode==='weekly'?'this week · '+meta(x):fmt(x.sc)+'/day · '+ago(x.d)}</div></li>`+(i===9?'</ol>'+promo(label)+'<ol class="list" start="11">':'')).join('');
+  let rows=l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${mv(x)}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · <span class="gn">${esc(x.s||x.g)}</span>${x.u?' · '+x.u+' uploads combined':''}${pc(x)}</div></div><div class="nums"><b>${D.mode==='weekly'?'+'+fmt(x.w):fmt(x.v)}</b>${D.mode==='weekly'?'this week · '+meta(x):fmt(x.sc)+'/day · '+ago(x.d)}</div></li>`+(i===9?'</ol>'+promo(label)+'<ol class="list" start="11">':'')).join('');
   view.innerHTML=`<div class="vh"><div><h2>${esc(label)}</h2><p>${D.mode==='weekly'?'Songs ranked by YouTube views gained this week.':'Songs ranked by YouTube views per day since upload, last 45 days.'} Tap a song to watch it.</p></div></div>`+(l.length?`<ol class="list">${rows}</ol>`:`<p class="empty">No songs in this lane yet for this week.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
 function artists(){
@@ -268,6 +269,21 @@ function artist(){
     };
     draw();ro=new ResizeObserver(draw);ro.observe(svg);
   }).catch(()=>{view.innerHTML='<p class="empty">This artist has no songs tracked yet. <a href="#artists">Back to Top artists</a></p>'});
+}
+let PR=null;fetch('producers.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;PR=j;PR.by={};j.producers.forEach(p=>PR.by[p.k]=p);if(['songs','producers','producer'].includes(st.v))render()}).catch(()=>{});
+const pk=n=>n.normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'');
+const pc=x=>{const l=PR&&PR.credits[x.k+':'+x.id];return l&&l.length?' · Prod. '+l.slice(0,3).map(n=>PR.by[pk(n)]?`<a href="#producer-${esc(pk(n))}">${esc(n)}</a>`:esc(n)).join(', '):''};
+function producers(){
+  if(!PR){view.innerHTML='<p class="empty">Producer credits are loading. The first credits arrive with this week&#39;s Friday update.</p>';return}
+  const l=PR.producers;
+  view.innerHTML=`<div class="vh"><div><h2>Top producers</h2><p>Producers ranked by how many of their songs are on this week's charts, using credits from Genius. Tap a producer to see every song they worked on and where it charts.</p></div></div>`+(l.length?`<ol class="list">${l.slice(0,st.n).map((p,i)=>`<li class="row"><div class="rk">${i+1}</div><div class="art" style="background:${col(p.n)}" aria-hidden="true">${esc(p.n[0])}</div><div><a class="ti" href="#producer-${esc(p.k)}">${esc(p.n)}</a><div class="by">${p.songs.slice(0,3).map(s=>esc(s.t.split(/ [-–|] /).slice(-1)[0].replace(/\(.*?\)|\[.*?\]/g,'').trim())).join(' · ')}</div></div><div class="nums"><b>${p.songs.length}</b>charting song${p.songs.length>1?'s':''} · best #${p.best}</div></li>`).join('')}</ol>`:`<p class="empty">No producer credits yet. They arrive with this week&#39;s Friday update.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
+}
+function producer(){
+  if(!PR){view.innerHTML='<p class="empty">Loading…</p>';return}
+  const p=PR.by[st.pk];if(!p){view.innerHTML='<p class="empty">This producer has no songs on the charts this week. <a href="#producers">Back to Producers</a></p>';return}
+  view.innerHTML=`<a class="back" href="#producers">← Producers</a><div class="ahead"><div class="art big" style="background:${col(p.n)}" aria-hidden="true">${esc(p.n[0])}</div><div><h2>${esc(p.n)}</h2><div class="by">Producer${p.u?` · <a href="${esc(p.u)}" target="_blank" rel="noopener">Genius profile</a>`:''}</div></div></div>
+  <div class="kpis"><div><b>${p.songs.length}</b><span>songs on the charts this week</span></div><div><b>#${p.best}</b><span>best chart position</span></div></div>
+  <h3 class="sh">Songs on the charts</h3><div class="scroll"><table class="songs"><thead><tr><th>Song</th><th>Artist</th><th>Views</th><th>Charts</th></tr></thead><tbody>${p.songs.map(s=>`<tr><td><a href="${yt(s.id)}" target="_blank" rel="noopener">${esc(s.t)}</a>${s.wr.length?`<br><small>Written by ${esc(s.wr.slice(0,4).join(', '))}</small>`:''}</td><td><a href="#artist-${esc(s.k)}">${esc(s.a)}</a></td><td>${fmt(s.v)}</td><td>${Object.entries(s.c).map(([n,r])=>`<span class="cp">#${r} ${esc(n)}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table></div><p class="note">Credits come from Genius. Songs that aren't on Genius yet don't show here.</p>`;
 }
 let M=null,MP=null;
 const NET={instagram:['Instagram','https://www.instagram.com/','ig'],facebook:['Facebook','https://www.facebook.com/','fb'],x:['X','https://x.com/','x'],youtube:['YouTube','https://www.youtube.com/','yt'],tiktok:['TikTok','https://www.tiktok.com/@','tt']};
@@ -331,7 +347,8 @@ document.getElementById('gq').addEventListener('input',e=>{st.q=e.target.value;i
 function render(){
   document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===st.v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   pills();
-  document.getElementById('ctl').style.display=(st.v==='promote'||st.v==='artist'||st.v==='search'||st.v==='media'||st.v==='creators'||st.v==='outlet')?'none':'';
+  document.getElementById('ctl').style.display=(st.v==='promote'||st.v==='artist'||st.v==='search'||st.v==='media'||st.v==='creators'||st.v==='outlet'||st.v==='producers'||st.v==='producer')?'none':'';
+  if(st.v==='producers'||st.v==='producer'){document.getElementById('subs').innerHTML='';return st.v==='producers'?producers():producer()}
   if(st.v==='media'||st.v==='creators'||st.v==='outlet'){document.getElementById('subs').innerHTML='';return st.v==='outlet'?outlet():media()}
   if(st.v==='artist'){document.getElementById('subs').innerHTML='';return artist()}
   if(st.v==='search'){document.getElementById('subs').innerHTML='';return search()}
@@ -340,7 +357,7 @@ function render(){
 const AVU=(h,s)=>`https://yt3.googleusercontent.com/${h}=s${s}-c-k-c0x00ffffff-no-rj`;
 function avatar(k,a,cls='',im){const h=im||(D.av&&D.av[k]);return `<div class="art${cls}" style="background:${col(a)}" aria-hidden="true">${esc(a[0]||'')}${h?`<img src="${AVU(h,cls?240:120)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`}
 function thumb(x){return `<div class="art thumb" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}<img src="https://i.ytimg.com/vi/${x.id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>`}
-function route(){const h=location.hash.slice(1);if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}if(h.startsWith('outlet-')){st.v='outlet';st.ok=h.slice(7);render();scrollTo(0,0);return}if(h==='search'){st.v='search';st.q=document.getElementById('gq').value;render();return}st.v=['songs','artists','new','media','creators','promote'].includes(h)?h:'songs';st.n=50;render()}
+function route(){const h=location.hash.slice(1);if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}if(h.startsWith('producer-')){st.v='producer';st.pk=h.slice(9);render();scrollTo(0,0);return}if(h.startsWith('outlet-')){st.v='outlet';st.ok=h.slice(7);render();scrollTo(0,0);return}if(h==='search'){st.v='search';st.q=document.getElementById('gq').value;render();return}st.v=['songs','artists','new','media','creators','producers','promote'].includes(h)?h:'songs';st.n=50;render()}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.mc){st.mc=b.dataset.mc;render();return}

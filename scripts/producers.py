@@ -1,0 +1,88 @@
+"""Producer profiles from Genius credits.
+
+Looks up each charting song on Genius (only songs not looked up before; cached in
+data/credits.json), then writes site/producers.json: every producer with the songs they
+worked on and where each song charts this week. Needs the GENIUS_ACCESS_TOKEN secret; without
+it, the cache alone is used.
+"""
+import json, os, re, sys, time, urllib.parse, urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+from build import core, nrm  # noqa: E402
+
+TOKEN = os.environ.get("GENIUS_ACCESS_TOKEN", "").strip()
+MAX_NEW = 400
+
+
+def api(path):
+    req = urllib.request.Request("https://api.genius.com" + path, headers={"Authorization": "Bearer " + TOKEN, "User-Agent": "Torch charts"})
+    for a in range(3):
+        try:
+            return json.loads(urllib.request.urlopen(req, timeout=25).read())["response"]
+        except Exception:
+            time.sleep(2 + 3 * a)
+    return None
+
+
+def lookup(artist, title):
+    """The Genius song whose main artist and title match, with its producers and writers."""
+    r = api("/search?q=" + urllib.parse.quote(f"{artist} {title}"))
+    if r is None:
+        return None
+    a, t = nrm(artist), nrm(title)
+    for h in r.get("hits", []):
+        s = h.get("result") or {}
+        pa = nrm((s.get("primary_artist") or {}).get("name", ""))
+        st = nrm(s.get("title", ""))
+        if (a in pa or pa in a) and pa and st and (st.startswith(t) or t.startswith(st)):
+            song = (api(f"/songs/{s['id']}?text_format=plain") or {}).get("song") or {}
+            pick = lambda key: [{"n": p["name"], "u": p.get("url", "")} for p in song.get(key) or []]
+            return {"g": s.get("url", ""), "p": pick("producer_artists"), "w": pick("writer_artists")}
+    return {}
+
+
+def main():
+    data = json.loads((ROOT / "site/data.json").read_text(encoding="utf-8"))
+    cp = ROOT / "data/credits.json"
+    cache = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else {}
+    # Every song on any chart this week, with where it charts.
+    songs = {}
+    for g, lst in data["songs"].items():
+        label = "Torch Hot 100" if g == "All" else f"{g} Hot 50"
+        for i, x in enumerate(lst[:100 if g == "All" else 50], 1):
+            sk = f"{x['k']}:{core(x) or x['id']}"
+            e = songs.setdefault(sk, {"t": x["t"], "a": x["a"], "k": x["k"], "id": x["id"], "v": x["v"], "c": {}})
+            e["c"][label] = i
+    new = 0
+    if TOKEN:
+        for sk, e in songs.items():
+            if sk in cache or new >= MAX_NEW:
+                continue
+            res = lookup(e["a"], core(e) or e["t"])
+            if res is None:
+                continue
+            cache[sk] = res
+            new += 1
+        cp.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    prods = {}
+    for sk, e in songs.items():
+        for p in (cache.get(sk) or {}).get("p", []):
+            pk = nrm(p["n"])
+            if not pk:
+                continue
+            d = prods.setdefault(pk, {"k": pk, "n": p["n"], "u": p["u"], "songs": []})
+            d["songs"].append({**e, "gu": cache[sk].get("g", ""), "wr": [w["n"] for w in cache[sk].get("w", [])]})
+    for d in prods.values():
+        d["songs"].sort(key=lambda s: min(s["c"].values()))
+        d["best"] = min(min(s["c"].values()) for s in d["songs"])
+    ranked = sorted(prods.values(), key=lambda d: (-len(d["songs"]), d["best"]))
+    credits = {f"{e['k']}:{e['id']}": [p["n"] for p in (cache.get(sk) or {}).get("p", [])] for sk, e in songs.items() if (cache.get(sk) or {}).get("p")}
+    out = {"asof": data["asof"], "producers": ranked, "credits": credits}
+    (ROOT / "site/producers.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"producers: {new} songs looked up on Genius, {len(cache)} cached, {len(ranked)} producers on this week's charts" + ("" if TOKEN else " (no GENIUS_ACCESS_TOKEN)"))
+
+
+if __name__ == "__main__":
+    main()
