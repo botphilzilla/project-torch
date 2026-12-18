@@ -1,7 +1,7 @@
 """Build the Torch Media charts from data/outlets.csv and the outlet snapshots.
 
 Torch Media Score (0-100), from free public numbers:
-  Reach 40%     followers across Instagram, Facebook, X and YouTube subscribers
+  Reach 40%     followers across Instagram, Facebook, X, TikTok and YouTube subscribers
   Activity 30%  views on the outlet's YouTube uploads from the last 30 days
   Growth 15%    change in reach since the snapshot about a month earlier
   Traffic 15%   the website's place in the Tranco top-1M ranking
@@ -43,7 +43,8 @@ def main():
         ig = (rec or {}).get("ig") or i(o["ig_n"])
         fb, x = i(o["fb_n"]), i(o["x_n"])
         yt = ((rec or {}).get("yt") or {}).get("subs")
-        return {"ig": ig, "fb": fb, "x": x, "yt": yt}, sum(v for v in (ig, fb, x, yt) if v)
+        tt = (rec or {}).get("tt")
+        return {"ig": ig, "fb": fb, "x": x, "yt": yt, "tt": tt}, sum(v for v in (ig, fb, x, yt, tt) if v)
 
     out = []
     for o in rows:
@@ -59,7 +60,7 @@ def main():
                 growth = (reach - r0) / r0
         links = dict(rec.get("links") or {})
         for k in ("instagram", "facebook", "x", "youtube"):
-            if o[k]:
+            if o.get(k):
                 links[k] = o[k]
         if y.get("id"):
             links["youtube"] = "channel/" + y["id"]

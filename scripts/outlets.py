@@ -15,7 +15,7 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 SKIP = {"youtube": {"channel", "c", "user", "watch", "embed", "results", "feed", "playlist", "shorts", "iframe_api"},
         "instagram": {"p", "reel", "explore", "stories", "accounts", "tv", "reels"},
         "facebook": {"sharer", "sharer.php", "share", "plugins", "tr", "dialog", "groups", "events", "watch", "profile.php", "pages", "people", "hashtag", "photo", "story.php", "permalink.php", "login", "help", "policies"},
-        "x": {"intent", "share", "home", "search", "hashtag", "i", "widgets", "login"}}
+        "tiktok": set(), "x": {"intent", "share", "home", "search", "hashtag", "i", "widgets", "login"}}
 
 
 def get(url, tries=2, raw=False):
@@ -51,7 +51,7 @@ def links_from_site(site):
     yts = [m.group(1) for m in re.finditer(r"youtube\.com/(channel/UC[\w-]{22}|@[\w.-]+|c/[\w.-]+|user/[\w.-]+)", h)]
     if yts:
         out["youtube"] = max(set(yts), key=yts.count)
-    for k, pat in (("instagram", r"instagram\.com/([\w.]+)"), ("facebook", r"facebook\.com/([\w.-]+)"), ("x", r"(?<![\w-])(?:twitter|x)\.com/(\w+)")):
+    for k, pat in (("tiktok", r"tiktok\.com/@([\w.]+)"), ("instagram", r"instagram\.com/([\w.]+)"), ("facebook", r"facebook\.com/([\w.-]+)"), ("x", r"(?<![\w-])(?:twitter|x)\.com/(\w+)")):
         for m in re.finditer(pat, h):
             v = m.group(1).strip(".")
             if v and v.lower() not in SKIP[k]:
@@ -78,7 +78,8 @@ def youtube(ref):
         g = lambda p: (re.search(p, e) or [None, None])[1]
         vids.append({"id": g(r"<yt:videoId>([^<]+)"), "t": html.unescape(g(r"<title>([^<]*)") or "")[:110],
                      "p": (g(r"<published>([^<]+)") or "")[:10], "v": int(g(r'views="(\d+)"') or 0)})
-    return {"id": cid, "subs": num(subs.group(1)) if subs else None, "im": img.group(1) if img else "", "vids": vids}
+    tt = re.search(r"tiktok\.com(?:/|%2F)(?:@|%40)([\w.]+)", h)
+    return {"tt": tt.group(1) if tt else None, "id": cid, "subs": num(subs.group(1)) if subs else None, "im": img.group(1) if img else "", "vids": vids}
 
 
 def instagram(handle):
@@ -86,6 +87,13 @@ def instagram(handle):
     h = get(f"https://www.instagram.com/{handle}/", tries=1)
     m = re.search(r'content="([\d.,]+[KMB]?) Followers', h or "", re.I)
     return num(m.group(1)) if m else None
+
+
+def tiktok(handle):
+    """Public follower count from the profile page's embedded data, when TikTok serves it."""
+    h = get(f"https://www.tiktok.com/@{handle}", tries=1)
+    m = re.search(r'"followerCount":(\d+)', h or "")
+    return int(m.group(1)) if m else None
 
 
 def tranco():
@@ -105,7 +113,7 @@ def domain(site):
 
 
 def one(o):
-    links = {k: o[k] for k in ("youtube", "instagram", "facebook", "x") if o.get(k)}
+    links = {k: o[k] for k in ("youtube", "instagram", "facebook", "x", "tiktok") if o.get(k)}
     if o["website"]:
         for k, v in links_from_site(o["website"]).items():
             links.setdefault(k, v)
@@ -116,7 +124,14 @@ def one(o):
     if links.get("youtube"):
         y = youtube(links["youtube"])
         if y:
+            tt = y.pop("tt", None)
             rec["yt"] = y
+            if tt:
+                links.setdefault("tiktok", tt)
+    if links.get("tiktok"):
+        n = tiktok(links["tiktok"])
+        if n:
+            rec["tt"] = n
     if links.get("instagram"):
         n = instagram(links["instagram"])
         if n:
@@ -142,7 +157,9 @@ def main():
     yt = sum(1 for r in out.values() if r.get("yt"))
     ig = sum(1 for r in out.values() if r.get("ig"))
     tr = sum(1 for r in out.values() if r.get("tranco"))
-    print(f"outlets {day}: {len(out)} outlets, {yt} YouTube channels, {ig} Instagram counts, {tr} Tranco ranks")
+    tl = sum(1 for r in out.values() if r["links"].get("tiktok"))
+    tt = sum(1 for r in out.values() if r.get("tt"))
+    print(f"outlets {day}: {len(out)} outlets, {yt} YouTube channels, {ig} Instagram counts, {tl} TikTok links, {tt} TikTok counts, {tr} Tranco ranks")
 
 
 if __name__ == "__main__":
