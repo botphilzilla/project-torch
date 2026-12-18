@@ -55,6 +55,7 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 <a href="#artists" data-v="artists">Top artists</a>
 <a href="#new" data-v="new">New releases</a>
 <a href="#media" data-v="media">Media</a>
+<a href="#creators" data-v="creators">Creators</a>
 <a href="#promote" data-v="promote">Promote</a>
 </nav>
 </div>
@@ -271,37 +272,39 @@ function artist(){
 let M=null,MP=null;
 const NET={instagram:['Instagram','https://www.instagram.com/','ig'],facebook:['Facebook','https://www.facebook.com/','fb'],x:['X','https://x.com/','x'],youtube:['YouTube','https://www.youtube.com/','yt']};
 const yrs=o=>o.f?(o.e?o.f+'–'+o.e:'Since '+o.f):'';
-function loadM(){if(M)return true;view.innerHTML='<p class="empty">Loading media charts…</p>';if(!MP)MP=fetch('media.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{M=j;if(st.v==='media'||st.v==='outlet')render()}).catch(()=>{MP=null;view.innerHTML='<p class="empty">The media charts did not load. Try reloading the page.</p>'});return false}
+function loadM(){if(M)return true;view.innerHTML='<p class="empty">Loading media charts…</p>';if(!MP)MP=fetch('media.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{M=j;if(st.v==='media'||st.v==='creators'||st.v==='outlet')render()}).catch(()=>{MP=null;view.innerHTML='<p class="empty">The media charts did not load. Try reloading the page.</p>'});return false}
 const OIM=o=>[o.im&&AVU(o.im,240),o.links.facebook&&'https://graph.facebook.com/'+encodeURIComponent(o.links.facebook)+'/picture?type=large',o.links.instagram&&'https://unavatar.io/instagram/'+encodeURIComponent(o.links.instagram)+'?fallback=false',o.links.x&&'https://unavatar.io/x/'+encodeURIComponent(o.links.x)+'?fallback=false',o.logo,o.web&&'https://www.google.com/s2/favicons?sz=128&domain='+encodeURIComponent(o.web)].filter(Boolean);
 window.nxtImg=el=>{const l=JSON.parse(el.dataset.l||'[]');if(!l.length){el.remove();return}el.dataset.l=JSON.stringify(l.slice(1));el.src=l[0]};
 function oav(o,cls=''){const l=OIM(o);return `<div class="art${cls}" style="background:${col(o.n)}" aria-hidden="true">${esc(o.n[0])}${l.length?`<img src="${esc(l[0])}" data-l="${esc(JSON.stringify(l.slice(1)))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="nxtImg(this)" style="background:#fff">`:''}</div>`}
 function media(){
   if(!loadM())return;
-  st.mc=st.mc||'All';st.mm=st.mm||'score';
-  const key=st.mc;let rows=M.charts[key]||[];
+  const CR=st.v==='creators';st.mc=st.mc||'All';st.mm=st.mm||'score';
+  if(CR&&(st.mc.startsWith('genre:')||!['score','youtube'].includes(st.mm))){st.mc='All';st.mm='score'}
+  if(!CR&&st.mc.startsWith('cat:')&&!M.cats.includes(st.mc.slice(4)))st.mc='All';
+  const key=(CR?'cr:':'')+st.mc;let rows=M.charts[key]||[];
   const MM={followers:[o=>o.reach,o=>fmt(o.reach)+' followers',o=>Object.entries({ig:'IG',fb:'FB',x:'X',yt:'YT'}).filter(([k])=>o.nets[k]).map(([k,n])=>n+' '+fmt(o.nets[k])).join(' · ')],youtube:[o=>o.nets.yt||0,o=>fmt(o.nets.yt)+' subscribers',o=>o.up?fmt(o.act)+' views on '+o.up+' upload'+(o.up>1?'s':'')+', last 30 days':'No uploads in the last 30 days'],traffic:[o=>o.tr?1e7-o.tr:0,o=>'#'+o.tr.toLocaleString(),o=>'worldwide, Tranco web ranking']};
   if(st.mm!=='score'){const [v]=MM[st.mm];rows=rows.map(r=>M.outlets[r[0]]).filter(o=>v(o)>0).sort((a,b)=>v(b)-v(a)).map((o,i)=>[o.k,i+1,null,null,1])}
-  const lab=(st.mm==='score'?'':{followers:'Most followed: ',youtube:'YouTube: ',traffic:'Website traffic: '}[st.mm])+(key==='All'?(st.mm==='score'?'Top Christian media, overall':'all media'):key.startsWith('cat:')?key.slice(4):key.slice(6)+' media');
+  const lab=(st.mm==='score'?'':{followers:'Most followed: ',youtube:'YouTube: ',traffic:'Website traffic: '}[st.mm])+(CR?(st.mc==='All'?(st.mm==='score'?'Top Christian YouTubers':'all creators'):st.mc.slice(4)):key==='All'?(st.mm==='score'?'Top Christian media, overall':'all media'):key.startsWith('cat:')?key.slice(4):key.slice(6)+' media');
   const pill=(k,t)=>`<button class="pill" aria-pressed="${st.mc===k}" data-mc="${esc(k)}">${esc(t)}</button>`;
   const mp=(k,t)=>`<button class="pill" aria-pressed="${st.mm===k}" data-mm="${k}">${t}</button>`;
-  const fil=`<div class="mfil"><div class="pills" role="group" aria-label="Rank by"><span class="lbl">Rank by</span> ${mp('score','Torch Media Score')}${mp('followers','Followers')}${mp('youtube','YouTube')}${mp('traffic','Website traffic')}</div><div class="pills" role="group" aria-label="Category"><span class="lbl">Type</span> ${pill('All','Overall')}${M.cats.map(c=>pill('cat:'+c,c)).join('')}</div><div class="pills sub" role="group" aria-label="Genre focus"><span class="lbl">Genre focus</span> ${M.genres.map(g=>pill('genre:'+g,g)).join('')}</div></div>`;
+  const fil=`<div class="mfil"><div class="pills" role="group" aria-label="Rank by"><span class="lbl">Rank by</span> ${mp('score',CR?'Torch Creator Score':'Torch Media Score')}${CR?'':mp('followers','Followers')}${mp('youtube','YouTube')}${CR?'':mp('traffic','Website traffic')}</div><div class="pills" role="group" aria-label="Category"><span class="lbl">Type</span> ${pill('All','Overall')}${(CR?M.ccats:M.cats).map(c=>pill('cat:'+c,c)).join('')}</div>${CR?'':`<div class="pills sub" role="group" aria-label="Genre focus"><span class="lbl">Genre focus</span> ${M.genres.map(g=>pill('genre:'+g,g)).join('')}</div>`}</div>`;
   const wk=M.charts.All.length&&Object.values(M.outlets).some(o=>o.h.length>1);
-  view.innerHTML=`<div class="vh"><div><h2>${esc(lab)}</h2><p>${st.mm!=='score'?{followers:'Ranked by total followers across Instagram, Facebook, X and YouTube.',youtube:'Ranked by YouTube subscribers, with views on their uploads from the last 30 days.',traffic:'Ranked by each website&#39;s place in the free Tranco ranking of the top 1 million sites. Lower is better.'}[st.mm]+' ':''}${st.mm==='score'?'':'<!--'}Christian music and faith media ranked by the Torch Media Score: followers ${M.weights.reach}%, YouTube views in the last 30 days ${M.weights.activity}%, ${M.growth?'follower growth '+M.weights.growth+'%, ':''}website traffic ${M.weights.traffic}%.${M.growth?'':' Growth joins the score once there is a month of history.'}${st.mm==='score'?'':'-->'} Tap an outlet for its profile.</p></div></div>`+fil+
-  `<ol class="list">${rows.map(([k,r,lw,pk,w],i)=>{const o=M.outlets[k];const x={r,lw,pk,wk:w};return `<li class="row"><div class="rk">${r}${wk&&st.mm==='score'?mv(x):''}</div>${oav(o)}<div><a class="ti" href="#outlet-${esc(k)}">${esc(o.n)}</a><div class="by"><span class="gn">${esc(o.cat)}</span> · ${esc(o.g)}${o.c?' · '+esc(o.c):''}${yrs(o)?' · '+yrs(o):''}</div>${st.mm==='score'?`<div class="mbar"><i style="width:${o.sc}%"></i></div>`:`<div class="by">${esc(MM[st.mm][2](o))}</div>`}</div><div class="nums">${st.mm==='score'?`<b>${o.sc.toFixed(1)}</b>${o.reach?fmt(o.reach)+' followers':'counts coming'}`:`<b>${esc(MM[st.mm][1](o))}</b>`}</div></li>`+(i===9?'</ol>'+`<div class="promo"><span class="tag" style="margin:0">Promoted</span><div style="flex:1;min-width:200px"><b>Your outlet here</b><br><span>A paid spot beside the media chart. Never changes rank. Not active yet.</span></div><a href="#promote">See packages</a></div>`+'<ol class="list" start="11">':'')}).join('')}</ol>`+
+  view.innerHTML=`<div class="vh"><div><h2>${esc(lab)}</h2><p>${st.mm!=='score'?{followers:'Ranked by total followers across Instagram, Facebook, X and YouTube.',youtube:'Ranked by YouTube subscribers, with views on their uploads from the last 30 days.',traffic:'Ranked by each website&#39;s place in the free Tranco ranking of the top 1 million sites. Lower is better.'}[st.mm]+' ':''}${CR&&st.mm==='score'?'Christian YouTubers ranked by the Torch Creator Score: subscribers half, views on their uploads from the last 30 days half. <!--':''}${st.mm==='score'?'':'<!--'}Christian music and faith media ranked by the Torch Media Score: followers ${M.weights.reach}%, YouTube views in the last 30 days ${M.weights.activity}%, ${M.growth?'follower growth '+M.weights.growth+'%, ':''}website traffic ${M.weights.traffic}%.${M.growth?'':' Growth joins the score once there is a month of history.'}${st.mm==='score'&&!CR?'':'-->'} ${CR?'Tap a creator for their profile.':'Tap an outlet for its profile.'}</p></div></div>`+fil+
+  `<ol class="list">${rows.map(([k,r,lw,pk,w],i)=>{const o=M.outlets[k];const x={r,lw,pk,wk:w};return `<li class="row"><div class="rk">${r}${wk&&st.mm==='score'?mv(x):''}</div>${oav(o)}<div><a class="ti" href="#outlet-${esc(k)}">${esc(o.n)}</a><div class="by"><span class="gn">${esc(o.cat)}</span>${o.g?' · '+esc(o.g):''}${o.c?' · '+esc(o.c):''}${yrs(o)?' · '+yrs(o):''}</div>${st.mm==='score'?`<div class="mbar"><i style="width:${o.sc}%"></i></div>`:`<div class="by">${esc(MM[st.mm][2](o))}</div>`}</div><div class="nums">${st.mm==='score'?`<b>${o.sc.toFixed(1)}</b>${o.reach?fmt(o.reach)+(CR?' subscribers':' followers'):'counts coming'}`:`<b>${esc(MM[st.mm][1](o))}</b>`}</div></li>`+(i===9?'</ol>'+`<div class="promo"><span class="tag" style="margin:0">Promoted</span><div style="flex:1;min-width:200px"><b>Your outlet here</b><br><span>A paid spot beside the media chart. Never changes rank. Not active yet.</span></div><a href="#promote">See packages</a></div>`+'<ol class="list" start="11">':'')}).join('')}</ol>`+
   `<p class="note">Follower counts for Instagram, Facebook and X are public snapshots refreshed monthly. YouTube numbers update every Friday${M.snap?'':' (the first YouTube pull is still to come)'}. Is your outlet missing or out of date? Tell us and we will add or fix it.</p>`;
 }
 function outlet(){
   if(!loadM())return;
   const o=M.outlets[st.ok];if(!o){view.innerHTML='<p class="empty">No outlet by that name. <a href="#media">Back to Media</a></p>';return}
   const pos=Object.entries(M.charts).map(([k,l])=>{const e=l.find(x=>x[0]===o.k);return e?[k,e]:null}).filter(Boolean);
-  const nm=k=>k==='All'?'Overall':k.startsWith('cat:')?k.slice(4):k.slice(6)+' media';
+  const nm=k=>k==='All'||k==='cr:All'?'Overall':k.startsWith('cr:cat:')?k.slice(7):k.startsWith('cat:')?k.slice(4):k.slice(6)+' media';
   const sl=Object.entries(NET).filter(([k,[n,u,s]])=>o.links[k]||o.nets[s]).map(([k,[n,u,s]])=>{if(!o.links[k])return `<span>${n} <small>${fmt(o.nets[s])}</small></span>`;let h=o.links[k];if(k==='youtube'&&!/^(channel\/|@|c\/|user\/)/.test(h))h='@'+h;return `<a href="${esc(u+h)}" target="_blank" rel="noopener">${n}${o.nets[s]?` <small>${fmt(o.nets[s])}</small>`:''}</a>`}).join('');
   const PN={reach:'Followers',activity:'YouTube, last 30 days',growth:'Growth',traffic:'Website traffic'};
-  view.innerHTML=`<a class="back" href="#media">← Media charts</a>
-  <div class="ahead">${oav(o,' big')}<div><h2>${esc(o.n)}</h2><div class="by"><span class="gn">${esc(o.cat)}</span> · ${esc(o.g)}${o.c?' · '+esc(o.c):''}${yrs(o)?' · '+yrs(o):''}</div></div></div>
+  view.innerHTML=`<a class="back" href="#${o.sec==='creators'?'creators':'media'}">← ${o.sec==='creators'?'Creators':'Media charts'}</a>
+  <div class="ahead">${oav(o,' big')}<div><h2>${esc(o.n)}</h2><div class="by"><span class="gn">${esc(o.cat)}</span>${o.g?' · '+esc(o.g):''}${o.c?' · '+esc(o.c):''}${yrs(o)?' · '+yrs(o):''}</div></div></div>
   <p class="bio">${esc(o.bio)}</p>
   <div class="slinks">${o.web?`<a href="https://${esc(o.web)}" target="_blank" rel="noopener">Website <small>${esc(o.web)}</small></a>`:''}${sl}</div>
-  <div class="kpis">${pos.map(([k,e])=>`<div><b>#${e[1]}</b><span>${esc(nm(k))}</span><small>Peak #${e[3]} · ${e[4]} wk${e[4]>1?'s':''}</small></div>`).join('')}<div><b>${o.sc.toFixed(1)}</b><span>Torch Media Score</span><small>out of 100</small></div><div><b>${o.reach?fmt(o.reach):'–'}</b><span>followers</span><small>all platforms</small></div></div>
+  <div class="kpis">${pos.map(([k,e])=>`<div><b>#${e[1]}</b><span>${esc(nm(k))}</span><small>Peak #${e[3]} · ${e[4]} wk${e[4]>1?'s':''}</small></div>`).join('')}<div><b>${o.sc.toFixed(1)}</b><span>Torch ${o.sec==='creators'?'Creator':'Media'} Score</span><small>out of 100</small></div><div><b>${o.reach?fmt(o.reach):'–'}</b><span>followers</span><small>all platforms</small></div></div>
   <h3 class="sh">Score breakdown</h3><div class="parts">${Object.entries(o.parts).map(([k,v])=>`<div><span>${PN[k]} <small>(${M.weights[k]}%)</small></span><div class="mbar"><i style="width:${v}%"></i></div><b>${v}</b></div>`).join('')}</div>
   <p class="note">${o.up?fmt(o.act)+' views on '+o.up+' YouTube upload'+(o.up>1?'s':'')+' in the last 30 days. ':''}${o.tr?'Website ranks #'+o.tr.toLocaleString()+' worldwide in the Tranco list.':''}</p>
   ${o.vids.length?`<h3 class="sh">Latest videos</h3><div class="scroll"><table class="songs"><thead><tr><th>Video</th><th>Posted</th><th>Views</th></tr></thead><tbody>${o.vids.map(v=>`<tr><td><a href="${yt(v.id)}" target="_blank" rel="noopener">${esc(v.t)}</a></td><td>${esc(fmtD(v.p))}</td><td>${fmt(v.v)}</td></tr>`).join('')}</tbody></table></div>`:''}
@@ -328,8 +331,8 @@ document.getElementById('gq').addEventListener('input',e=>{st.q=e.target.value;i
 function render(){
   document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===st.v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   pills();
-  document.getElementById('ctl').style.display=(st.v==='promote'||st.v==='artist'||st.v==='search'||st.v==='media'||st.v==='outlet')?'none':'';
-  if(st.v==='media'||st.v==='outlet'){document.getElementById('subs').innerHTML='';return st.v==='media'?media():outlet()}
+  document.getElementById('ctl').style.display=(st.v==='promote'||st.v==='artist'||st.v==='search'||st.v==='media'||st.v==='creators'||st.v==='outlet')?'none':'';
+  if(st.v==='media'||st.v==='creators'||st.v==='outlet'){document.getElementById('subs').innerHTML='';return st.v==='outlet'?outlet():media()}
   if(st.v==='artist'){document.getElementById('subs').innerHTML='';return artist()}
   if(st.v==='search'){document.getElementById('subs').innerHTML='';return search()}
   ({songs,artists,new:fresh,promote})[st.v]();
@@ -337,7 +340,7 @@ function render(){
 const AVU=(h,s)=>`https://yt3.googleusercontent.com/${h}=s${s}-c-k-c0x00ffffff-no-rj`;
 function avatar(k,a,cls='',im){const h=im||(D.av&&D.av[k]);return `<div class="art${cls}" style="background:${col(a)}" aria-hidden="true">${esc(a[0]||'')}${h?`<img src="${AVU(h,cls?240:120)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`}
 function thumb(x){return `<div class="art thumb" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}<img src="https://i.ytimg.com/vi/${x.id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>`}
-function route(){const h=location.hash.slice(1);if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}if(h.startsWith('outlet-')){st.v='outlet';st.ok=h.slice(7);render();scrollTo(0,0);return}if(h==='search'){st.v='search';st.q=document.getElementById('gq').value;render();return}st.v=['songs','artists','new','media','promote'].includes(h)?h:'songs';st.n=50;render()}
+function route(){const h=location.hash.slice(1);if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}if(h.startsWith('outlet-')){st.v='outlet';st.ok=h.slice(7);render();scrollTo(0,0);return}if(h==='search'){st.v='search';st.q=document.getElementById('gq').value;render();return}st.v=['songs','artists','new','media','creators','promote'].includes(h)?h:'songs';st.n=50;render()}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.mc){st.mc=b.dataset.mc;render();return}

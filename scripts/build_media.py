@@ -17,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 W = {"reach": 40, "activity": 30, "growth": 15, "traffic": 15}
 CATS = ["Music news & reviews", "Radio", "Social pages", "Worship resources", "Christian news & culture", "TV & streaming", "Industry"]
+CCATS = ["Culture, podcasts & faith", "Spirit-filled teaching", "Evangelism & apologetics", "Bible teaching & explainers"]
 GENRES = ["Hip-Hop", "CCM / Pop", "Gospel", "Southern Gospel", "Rock & Metal", "Worship", "All genres"]
 
 
@@ -65,22 +66,33 @@ def main():
         out.append({"k": o["key"], "n": o["name"], "cat": o["category"], "g": o["genre"], "c": o["country"], "web": o["website"],
                     "f": i(o["founded"]), "e": i(o["ended"]), "bio": o["bio"], "links": links, "nets": nets, "reach": reach,
                     "act": act, "up": len(recent), "gr": growth, "tr": rec.get("tranco"), "im": y.get("im", ""), "logo": rec.get("logo", ""),
-                    "vids": sorted(y.get("vids", []), key=lambda v: v["p"], reverse=True)[:6]})
+                    "vids": sorted(y.get("vids", []), key=lambda v: v["p"], reverse=True)[:6], "sec": o.get("section") or "media"})
 
+    has_growth = old is not None
+    for sec in ("media", "creators"):
+        score([x for x in out if x["sec"] == sec], has_growth, sec == "creators")
+    out.sort(key=lambda x: (-x["sc"], -x["reach"]))
+    finish(out, cur, has_growth, bool(snaps))
+
+
+def score(out, has_growth, creators):
+    """Creators are YouTube channels, so their score leaves out website traffic."""
     top_r = max((x["reach"] for x in out), default=0) or 1
     top_a = max((x["act"] for x in out), default=0) or 1
-    has_growth = old is not None
     for x in out:
         p = {"reach": math.log10(1 + x["reach"]) / math.log10(1 + top_r),
              "activity": math.log10(1 + x["act"]) / math.log10(1 + top_a),
              "traffic": max(0.0, 1 - math.log10(x["tr"]) / 6) if x["tr"] else 0.0}
         if has_growth:
             p["growth"] = min(max(((x["gr"] or 0) + 0.2) / 0.4, 0), 1)
+        if creators:
+            p.pop("traffic")
         tot = sum(W[k] for k in p)
         x["parts"] = {k: round(100 * v) for k, v in p.items()}
         x["sc"] = round(sum(W[k] * v for k, v in p.items()) * 100 / tot, 1)
-    out.sort(key=lambda x: (-x["sc"], -x["reach"]))
 
+
+def finish(out, cur, has_growth, snaps):
     hp = ROOT / "data/media_history.json"
     hist = json.loads(hp.read_text(encoding="utf-8")) if hp.exists() else {}
     day = cur["date"]
@@ -97,19 +109,27 @@ def main():
             res.append([x["k"], n, last.index(x["k"]) + 1 if x["k"] in last else None, min(ranks), len(ranks)])
         charts[key] = res
 
-    chart("All", out)
+    media = [x for x in out if x["sec"] == "media"]
+    cr = [x for x in out if x["sec"] == "creators"]
+    chart("All", media)
     for c in CATS:
-        lst = [x for x in out if x["cat"] == c]
+        lst = [x for x in media if x["cat"] == c]
         if lst:
             chart("cat:" + c, lst)
     for g in GENRES:
-        lst = [x for x in out if x["g"] == g]
+        lst = [x for x in media if x["g"] == g]
         if lst:
             chart("genre:" + g, lst)
+    chart("cr:All", cr)
+    for c in CCATS:
+        lst = [x for x in cr if x["cat"] == c]
+        if lst:
+            chart("cr:cat:" + c, lst)
     for x in out:
-        x["h"] = [[t, hist["All"][t].index(x["k"]) + 1 if x["k"] in hist["All"][t] else None] for t in sorted(hist["All"])]
+        hk = "cr:All" if x["sec"] == "creators" else "All"
+        x["h"] = [[t, hist[hk][t].index(x["k"]) + 1 if x["k"] in hist[hk][t] else None] for t in sorted(hist[hk])]
 
-    data = {"asof": day, "snap": bool(snaps), "weights": W, "growth": has_growth, "cats": [c for c in CATS if "cat:" + c in charts],
+    data = {"asof": day, "snap": bool(snaps), "weights": W, "growth": has_growth, "cats": [c for c in CATS if "cat:" + c in charts], "ccats": [c for c in CCATS if "cr:cat:" + c in charts],
             "genres": [g for g in GENRES if "genre:" + g in charts], "charts": charts, "outlets": {x["k"]: x for x in out}}
     if snaps:
         hp.write_text(json.dumps(hist, separators=(",", ":")), encoding="utf-8")
