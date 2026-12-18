@@ -5,6 +5,9 @@ Two sources:
   Philip approves them (approved=yes).
 - Ticketmaster's Discovery API, for artists on this week's charts, once the free key is saved as
   the GitHub secret TICKETMASTER_API_KEY. Without the key this part is skipped.
+- Bandsintown's Events API, for the same artists, once Bandsintown approves an app ID and it is
+  saved as the GitHub secret BANDSINTOWN_APP_ID. Without it this part is skipped.
+The same show from two sources (same artist, date and city) is listed once.
 """
 import csv, json, os, re, time, unicodedata, urllib.parse, urllib.request
 from datetime import date
@@ -12,12 +15,31 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 KEY = os.environ.get("TICKETMASTER_API_KEY", "").strip()
+BIT = os.environ.get("BANDSINTOWN_APP_ID", "").strip()
 MAX_ARTISTS = 600
 
 
 def norm(s):
     s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "", s)
+
+
+def bit(artist):
+    u = "https://rest.bandsintown.com/artists/" + urllib.parse.quote(artist.replace("/", "%252F"), safe="%") + "/events?" + urllib.parse.urlencode({"app_id": BIT, "date": "upcoming"})
+    for wait in (0, 3):
+        if wait:
+            time.sleep(wait)
+        try:
+            j = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"Accept": "application/json"}), timeout=20).read())
+            time.sleep(0.3)
+            return j if isinstance(j, list) else []
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 503):
+                continue
+            return []
+        except Exception:
+            continue
+    return []
 
 
 def tm(artist):
@@ -51,8 +73,8 @@ def main():
                     "tour": r["tour"], "d": r["date"], "tm": r["time"], "v": r["venue"], "c": r["city"], "r": r["region"],
                     "cn": r["country"], "u": r["tickets"], "im": r["image"], "src": "submitted",
                     "ks": [k for k in (r.get("also") or "").split() if k in names]})
-    if KEY:
-        seen, ks = set(), []
+    seen, ks = set(), []
+    if KEY or BIT:
         for g in ("All",) + tuple(k for k in data["artists"] if k != "All"):
             for e in data["artists"][g]:
                 if e["k"] not in seen:
@@ -60,6 +82,7 @@ def main():
         for e in data["songs"].get("All", []):
             if e["k"] not in seen:
                 seen.add(e["k"]); ks.append(e["k"])
+    if KEY:
         found = 0
         for k in ks[:MAX_ARTISTS]:
             a = names.get(k)
@@ -80,7 +103,28 @@ def main():
                 found += 1
         print(f"Ticketmaster: {found} shows for {min(len(ks), MAX_ARTISTS)} artists checked")
     else:
-        print("No TICKETMASTER_API_KEY yet; only submitted shows are listed")
+        print("No TICKETMASTER_API_KEY yet; Ticketmaster skipped")
+    if BIT:
+        found = 0
+        for k in ks[:MAX_ARTISTS]:
+            a = names.get(k)
+            if not a:
+                continue
+            for ev in bit(a):
+                if norm((ev.get("lineup") or [a])[0]) != norm(a) and norm(a) not in [norm(x) for x in ev.get("lineup") or []]:
+                    continue
+                d = (ev.get("datetime") or "")[:10]
+                if not d or d < today:
+                    continue
+                v = ev.get("venue") or {}
+                off = next((o.get("url") for o in ev.get("offers") or [] if o.get("url")), "")
+                out.append({"k": k, "a": a, "tour": (ev.get("title") or "")[:120], "d": d, "tm": (ev.get("datetime") or "")[11:16],
+                            "v": v.get("name", ""), "c": v.get("city", ""), "r": v.get("region", ""), "cn": v.get("country", ""),
+                            "u": off or ev.get("url", ""), "im": "", "src": "bandsintown"})
+                found += 1
+        print(f"Bandsintown: {found} shows for {min(len(ks), MAX_ARTISTS)} artists checked")
+    else:
+        print("No BANDSINTOWN_APP_ID yet; Bandsintown skipped")
     uniq = {}
     for e in out:
         uniq.setdefault((norm(e["a"]), e["d"], norm(e["c"])), e)

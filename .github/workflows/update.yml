@@ -76,6 +76,7 @@ jobs:
       - name: Upcoming events (submitted shows, plus Ticketmaster once its key is saved)
         env:
           TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}
+          BANDSINTOWN_APP_ID: ${{ secrets.BANDSINTOWN_APP_ID }}
         run: python scripts/events.py || echo "events failed"
       - name: News headlines from outlet RSS feeds
         run: python scripts/news.py || echo "news feed failed"
