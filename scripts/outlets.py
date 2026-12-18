@@ -5,7 +5,7 @@ reads its YouTube channel (subscribers, recent uploads and their views), tries i
 Instagram follower count, and looks up its website in the free Tranco top-1M ranking.
 Writes data/outlet_snapshots/YYYY-MM-DD.json. No API keys needed.
 """
-import csv, html, io, json, re, time, urllib.parse, urllib.request, zipfile
+import csv, html, io, json, os, re, time, urllib.parse, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -150,6 +150,60 @@ def one(o):
     return o["key"], rec
 
 
+def api(path, **q):
+    q["key"] = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    try:
+        with urllib.request.urlopen("https://www.googleapis.com/youtube/v3/" + path + "?" + urllib.parse.urlencode(q), timeout=30) as r:
+            return json.load(r)
+    except Exception as e:
+        print(f"youtube api {path}: {e}")
+        return None
+
+
+def api_fix(rows, out):
+    """With the YouTube API key: exact subscriber, view and video counts, and the channel
+    a CSV @handle really points to (forHandle). Channels that look wrong (a handle that
+    resolves to a tiny channel) get the best name search result written to
+    data/channel_check.json for a person to review."""
+    if not os.environ.get("YOUTUBE_API_KEY"):
+        return
+    for o in rows:  # handles in the CSV are the truth: resolve them exactly
+        h = (o.get("youtube") or "").strip()
+        if h.startswith("@") and o["key"] in out:
+            r = api("channels", part="id", forHandle=h)
+            cid = ((r or {}).get("items") or [{}])[0].get("id")
+            y = out[o["key"]].get("yt")
+            if cid and y and y.get("id") != cid:
+                print(f"{o['key']}: {h} is {cid}, page scrape had {y.get('id')}")
+                y["id"] = cid
+    ids = [(k, r["yt"]["id"]) for k, r in out.items() if r.get("yt", {}).get("id")]
+    for n in range(0, len(ids), 50):
+        part = dict(ids[n:n + 50])
+        r = api("channels", part="statistics,snippet", id=",".join(part.values()), maxResults=50) or {}
+        st = {i["id"]: i for i in r.get("items", [])}
+        for k, cid in part.items():
+            i = st.get(cid)
+            if not i:
+                continue
+            s, y = i["statistics"], out[k]["yt"]
+            if not s.get("hiddenSubscriberCount"):
+                y["subs"] = int(s.get("subscriberCount", 0))
+            y["views"], y["nv"] = int(s.get("viewCount", 0)), int(s.get("videoCount", 0))
+            th = (i["snippet"].get("thumbnails", {}).get("high") or {}).get("url", "")
+            m = re.search(r"yt3\.(?:googleusercontent|ggpht)\.com/([^=]+)", th)
+            if m:
+                y["im"] = m.group(1)
+    check = {}
+    for o in rows:
+        y = out.get(o["key"], {}).get("yt") or {}
+        if o.get("section") == "creators" and y and (y.get("subs") or 0) < 5000:
+            r = api("search", part="snippet", type="channel", q=o["name"], maxResults=3) or {}
+            check[o["key"]] = {"now": y.get("id"), "subs": y.get("subs"),
+                               "search": [{"id": i["id"]["channelId"], "title": i["snippet"]["title"]} for i in r.get("items", [])]}
+    (ROOT / "data/channel_check.json").write_text(json.dumps(check, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"api: exact counts for {len(ids)} channels, {len(check)} creators to check")
+
+
 def main():
     rows = list(csv.DictReader(open(ROOT / "data/outlets.csv", encoding="utf-8")))
     ranks = tranco()
@@ -161,6 +215,7 @@ def main():
         if o["website"] and ranks:
             d = domain(o["website"])
             out[o["key"]]["tranco"] = ranks.get(d) or ranks.get("www." + d)
+    api_fix(rows, out)
     p = ROOT / "data/outlet_snapshots"
     p.mkdir(exist_ok=True)
     day = date.today().isoformat()

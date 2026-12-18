@@ -43,6 +43,8 @@ jobs:
         run: python scripts/avatars.py && python scripts/countries.py && python scripts/socials.py
       - name: Take the media and creator snapshot (daily, so creator growth can be measured)
         if: github.event_name != 'push'
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/outlets.py
       - name: Get the full video lists (kept on the videos branch)
         run: |
