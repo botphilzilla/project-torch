@@ -220,8 +220,9 @@ foot,footer{display:block}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--mute);font-size:14px}
 footer p{margin:6px 0;max-width:80ch}
 .fl{margin-top:14px!important;font-weight:600}.fl a{color:var(--ink)}
-#fbk{position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:62;border:0;border-radius:99px;padding:11px 17px;font:800 14px "Inter Tight",system-ui,sans-serif;color:#0F172A;background:linear-gradient(120deg,#FF3366,#FF6600,#FFB800);box-shadow:0 8px 26px rgba(255,102,0,.35);cursor:pointer}
-@media(max-width:900px){#fbk{bottom:calc(92px + env(safe-area-inset-bottom));left:12px;padding:9px 14px;font-size:13px}}
+#fbk{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:62;border:0;border-radius:99px;padding:11px 17px;font:800 14px "Inter Tight",system-ui,sans-serif;color:#0F172A;background:linear-gradient(120deg,#FF3366,#FF6600,#FFB800);box-shadow:0 8px 26px rgba(255,102,0,.35);cursor:pointer}
+@media(max-width:900px){#fbk{bottom:calc(92px + env(safe-area-inset-bottom));right:12px;padding:9px 14px;font-size:13px}}
+body:has(#ctot) #fbk{bottom:calc(196px + env(safe-area-inset-bottom))}@media(max-width:900px){body:has(#ctot) #fbk{bottom:calc(206px + env(safe-area-inset-bottom))}}
 #fbm{position:fixed;inset:0;z-index:70;background:rgba(2,6,23,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px}
 #fbm .in{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#141E36;border:1px solid rgba(226,232,240,.14);border-radius:20px;padding:20px}
 #fbm h3{margin:0 0 4px;font:800 22px "Bricolage Grotesque",system-ui,sans-serif}#fbm p{color:var(--mute);margin:0 0 12px;font-size:14px}
@@ -230,6 +231,18 @@ footer p{margin:6px 0;max-width:80ch}
 #fbm label{display:block;font-weight:600;font-size:14px;margin:10px 0 6px}#fbm .row2{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
 #fbm .pgl{font-size:13px;color:var(--mute);background:rgba(255,255,255,.05);border-radius:10px;padding:8px 10px}
 @media(min-width:700px){#fbm{align-items:center}}
+.ico{flex:none;display:inline-grid;place-items:center;width:46px;height:46px;border-radius:14px;color:#FFB800;background:linear-gradient(135deg,rgba(255,51,102,.18),rgba(255,184,0,.14));border:1px solid rgba(255,140,0,.28)}.ico svg{width:24px;height:24px}
+.ico.sm{width:30px;height:30px;border-radius:10px;vertical-align:middle;margin-right:10px}.ico.sm svg{width:17px;height:17px}
+.btn .ico.sm{background:rgba(15,23,42,.14);border:0;color:#1a0f05;width:24px;height:24px;margin:0 8px 0 -4px}
+.vh .cta{margin-top:22px}a.btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.pk article{gap:10px;padding:22px}.pk article .ico{margin-bottom:4px}.pk .pd{color:var(--mute);font-size:15px;line-height:1.45}
+.pk .pr{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px;margin-top:2px}.pk .pr s{color:var(--mute);font-weight:600;font-size:15px;text-decoration-thickness:1.5px}
+.pk .pr .free{font:800 13px "Inter Tight",system-ui,sans-serif;color:#1a0f05;background:linear-gradient(120deg,#FF6600,#FFB800);padding:5px 10px;border-radius:99px}
+.pk article .btn{margin-top:auto}
+.camp .opt{align-items:center}.camp .opt .ico{width:40px;height:40px;border-radius:12px}.camp .opt .ico svg{width:21px;height:21px}
+.camp .opt:has(input:checked) .ico{background:linear-gradient(135deg,#FF3366,#FF6600 60%,#FFB800);color:#0F172A;border-color:transparent}
+.camp .sh{display:flex;align-items:center}
+.camp .opt span.ico{flex:none;display:inline-grid;gap:0}.camp .opt input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}.camp .opt{position:relative}.camp .opt:has(input:focus-visible){outline:2px solid #FFB800;outline-offset:2px}.camp .opt:has(input:checked) em{color:#FFB800}
 .pg{max-width:68ch}.abtm{font-size:20px;line-height:1.5;color:var(--ink)!important;border-left:3px solid var(--flame);padding-left:16px}.abtv{font-style:italic;margin-top:26px}.pg h3{margin:22px 0 6px}.pg p,.pg li{color:var(--mute);line-height:1.6}
 </style>
 </main>
@@ -465,8 +478,33 @@ function contact(){const nx=location.origin+location.pathname+'#thanks';view.inn
 <label>Topic<select name="topic"><option>General question</option><option>Fix a profile</option><option>Partnership or advertising</option><option>Press</option><option>Suggest an idea</option><option>Other</option></select></label>
 <label>Message<textarea name="message" required maxlength="4000"></textarea></label><button class="btn" type="submit">Send message</button></form>
 <p class="note">Want to add an artist, song or outlet? Use <a href="#submit">Submit</a>. For labeled spots beside the charts, see <a href="#promote">Promote</a>.</p>`}
+const ICO={
+flame:'<path d="M12 3c1 3.2 4.5 5 4.5 9.2A4.5 4.5 0 0 1 12 17a4.5 4.5 0 0 1-4.5-4.8c0-1.7.8-2.9 1.8-3.9.2 1.4.9 2.4 1.9 2.8C11 9 11.2 6 12 3z"/><path d="M8 21h8"/>',
+note:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+spark:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+trend:'<path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/>',
+globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+mic:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/>',
+play:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',
+home:'<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13"/><path d="M12 8c-2-3-6-3-6-.5S10 8 12 8zm0 0c2-3 6-3 6-.5S14 8 12 8z"/>',
+bolt:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+mega:'<path d="M3 10v4a1 1 0 0 0 1 1h3l6 4V5L7 9H4a1 1 0 0 0-1 1z"/><path d="M17 8a5 5 0 0 1 0 8M20 5a9 9 0 0 1 0 14"/>',
+live:'<circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/>',
+badge:'<circle cx="12" cy="9" r="6"/><path d="M9 14.5L7.5 22l4.5-2.5 4.5 2.5-1.5-7.5"/>',
+mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+cam:'<rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/>',
+pin:'<path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+plus:'<circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>'};
+const ic=(k,c='')=>`<span class="ico${c}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICO[k]||''}</svg></span>`;
+const PI={'Genre chart slot':'note','Hot 100 slot':'flame','New Releases spotlight':'spark','Media chart slot':'mic','Home page banner':'home','Release bundle':'gift'};
+const CPI={hot100:'flame',genre:'note',newrel:'spark',rising:'trend',place:'globe',media:'mic',creators:'play',home:'home'};
+const CAI={rush:'bolt',social:'mega',live:'live',badge:'badge',news:'mail',report:'chart',video:'cam'};
 function promote(){
-  view.innerHTML=`<div class="vh"><div><h2>Promote on Torch</h2><p><b>Free during launch.</b> Tell us what you want to promote and we will set it up. Prices below start once Torch has steady traffic.</p><p><a class="btn" href="#campaign">Build a campaign</a></p></div></div><div class="rule"><b>Chart rankings are never for sale.</b> Every paid spot is labeled Promoted and sits beside the charts, not in them.</div><div class="pk">${P.map(p=>`<article><h3>${esc(p[0])}</h3><div>${esc(p[1])}</div><div class="pr"><s>${esc(p[2])}</s> <b>Free during launch</b></div><a class="btn" href="#campaign" data-promo="${esc(p[0])}">Request this spot</a></article>`).join('')}</div>`;
+  view.innerHTML=`<div class="vh"><div><h2>Promote on Torch</h2><p><b>Free during launch.</b> Tell us what you want to promote and we will set it up. Prices below start once Torch has steady traffic.</p><p class="cta"><a class="btn p" href="#campaign">${ic('spark',' sm')} Build a campaign</a></p></div></div><div class="rule"><b>Chart rankings are never for sale.</b> Every paid spot is labeled Promoted and sits beside the charts, not in them.</div><div class="pk">${P.map(p=>`<article>${ic(PI[p[0]]||'spark')}<h3>${esc(p[0])}</h3><div class="pd">${esc(p[1])}</div><div class="pr"><s>${esc(p[2])}</s><b class="free">Free during launch</b></div><a class="btn" href="#campaign" data-promo="${esc(p[0])}">Request this spot</a></article>`).join('')}</div>`;
   view.querySelectorAll('[data-promo]').forEach(a=>a.onclick=()=>{st.promo=a.dataset.promo});
 }
 
@@ -757,20 +795,20 @@ const CP=[['hot100','Hot 100 slot','Beside the all-genre Hot 100',50],['genre','
 const CW=[[1,0],[2,10],[4,20],[8,30]];
 const CA=[['rush','Rush start','Live within 24 hours instead of 3 to 5 days',20,null],['social','Torch social shoutout','A post and a story on Torch Instagram and TikTok',30,50],['live','Torch Weekly livestream mention','Mentioned and played on the weekly chart livestream',40,75],['badge','Featured badge on your profile','A "Featured" badge on your Torch profile for the campaign',15,25],['news','Newsletter feature','A spot in the Torch email, once it launches',25,40],['report','Detailed results report','Views, clicks and chart movement during your campaign',15,null],['video','Video feature or interview','A short feature on the Torch YouTube channel',150,250]];
 function campaign(){const nx=location.origin+location.pathname+'#thanks';const pre=st.promo;st.promo=null;
-  const pi=CP.map(([k,n,d,p])=>`<label class="opt"><input type="checkbox" name="pl" value="${k}"${pre&&(pre===n||(pre.startsWith('Genre')&&k==='genre')||(pre.startsWith('Media')&&k==='media')||(pre.startsWith('Home')&&k==='home')||(pre.startsWith('New')&&k==='newrel')||(pre.startsWith('Hot')&&k==='hot100'))?' checked':''}><span><b>${esc(n)}</b><small>${esc(d)}</small></span><em>$${p}/wk</em></label>`).join('');
-  const ai=CA.map(([k,n,d,p,was])=>`<label class="opt"><input type="checkbox" name="ad" value="${k}"><span><b>${esc(n)}</b><small>${esc(d)}</small></span><em>${was?`<s>$${was}</s> `:''}$${p}</em></label>`).join('');
+  const pi=CP.map(([k,n,d,p])=>`<label class="opt"><input type="checkbox" name="pl" value="${k}"${pre&&(pre===n||(pre.startsWith('Genre')&&k==='genre')||(pre.startsWith('Media')&&k==='media')||(pre.startsWith('Home')&&k==='home')||(pre.startsWith('New')&&k==='newrel')||(pre.startsWith('Hot')&&k==='hot100'))?' checked':''}>${ic(CPI[k])}<span><b>${esc(n)}</b><small>${esc(d)}</small></span><em>$${p}/wk</em></label>`).join('');
+  const ai=CA.map(([k,n,d,p,was])=>`<label class="opt"><input type="checkbox" name="ad" value="${k}">${ic(CAI[k])}<span><b>${esc(n)}</b><small>${esc(d)}</small></span><em>${was?`<s>$${was}</s> `:''}$${p}</em></label>`).join('');
   view.innerHTML=`<a class="back" href="#promote">← Promote</a><div class="vh"><div><h2>Build your campaign</h2><p>Pick where you want to be seen, for how long, and any extras. <b>Everything is free during launch.</b> The prices show what it will cost later, so you can see what you are getting.</p></div></div>
   <div class="rule"><b>Chart rankings are never for sale.</b> Every paid spot is labeled Promoted and sits beside the charts, not in them.</div>
   <form class="sform camp" id="campf" action="https://formsubmit.co/${SUBMIT_TO}" method="POST">
   <input type="hidden" name="_subject" value="New Torch campaign request"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="${esc(nx)}"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
   <input type="hidden" name="placements"><input type="hidden" name="extras"><input type="hidden" name="price_summary">
   ${pre&&pre.startsWith('Release bundle')?`<p class="note"><b>Release bundle:</b> pick Genre chart slot, Home page banner and Torch social shoutout below, and the bundle price applies.</p>`:''}
-  <h3 class="sh">1. Where</h3><div class="opts">${pi}</div>
+  <h3 class="sh">${ic('pin',' sm')}1. Where</h3><div class="opts">${pi}</div>
   <div class="row2"><label>Genre (for a genre slot)<select name="genre"><option value="">Choose…</option>${(D.genres||Object.keys(D.songs)).filter(g=>g!=='All').map(g=>`<option>${esc(g)}</option>`).join('')}</select></label><label>Country or language (for a page spot)<input name="place" maxlength="80" placeholder="e.g. Nigeria, Spanish"></label></div>
-  <h3 class="sh">2. How long</h3><div class="pills" id="cwk">${CW.map(([w,o])=>`<button type="button" class="pill" data-w="${w}" aria-pressed="${w===1}">${w} week${w>1?'s':''}${o?` · ${o}% off`:''}</button>`).join('')}</div><input type="hidden" name="weeks" value="1">
-  <h3 class="sh">3. Extras at campaign prices</h3><div class="opts">${ai}</div>
+  <h3 class="sh">${ic('clock',' sm')}2. How long</h3><div class="pills" id="cwk">${CW.map(([w,o])=>`<button type="button" class="pill" data-w="${w}" aria-pressed="${w===1}">${w} week${w>1?'s':''}${o?` · ${o}% off`:''}</button>`).join('')}</div><input type="hidden" name="weeks" value="1">
+  <h3 class="sh">${ic('plus',' sm')}3. Extras at campaign prices</h3><div class="opts">${ai}</div>
   <div class="ctot" id="ctot"></div>
-  <h3 class="sh">4. About you</h3>
+  <h3 class="sh">${ic('user',' sm')}4. About you</h3>
   <label>Artist, label or brand<input name="name" required maxlength="200"></label>
   <label>What are you promoting? (song, video or page link)<input name="link" type="url" required maxlength="300" placeholder="https://www.youtube.com/watch?v=..."></label>
   <label>Start date<input name="start" type="date"></label>
