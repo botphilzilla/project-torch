@@ -40,7 +40,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add data site/data.json
+          git add data site/data.json site/index.html site/ui.txt
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
           git push
       - uses: actions/configure-pages@v5

@@ -168,3 +168,18 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def stamp_ui():
+    """Stamp the page with a version so open copies reload when it changes."""
+    import hashlib, re as _re
+    f = ROOT / "site/index.html"
+    h = f.read_text(encoding="utf-8")
+    base = _re.sub(r"const UI='[^']*'", "const UI='dev'", h, count=1)
+    v = hashlib.sha1(base.encode()).hexdigest()[:10]
+    f.write_text(base.replace("const UI='dev'", f"const UI='{v}'", 1), encoding="utf-8")
+    (ROOT / "site/ui.txt").write_text(v, encoding="utf-8")
+
+
+if __name__ == "__main__":
+    stamp_ui()
