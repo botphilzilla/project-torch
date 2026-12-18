@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TORCH · Direction B: Testament</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,800;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f4eee3;--paper2:#ebe3d4;--ink:#16110d;--mute:#6f6458;--red:#c4161c;--rule:#16110d}
+*{box-sizing:border-box;margin:0}body{background:var(--paper);color:var(--ink);font:400 16px/1.5 Inter,system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:inherit;text-decoration:none}.wrap{max-width:1220px;margin:0 auto;padding:0 24px}
+.util{display:flex;justify-content:space-between;font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;padding:12px 0;border-bottom:1px solid var(--rule)}
+.mast{text-align:center;padding:22px 0 14px;border-bottom:4px double var(--rule)}
+.mast h1{font:800 clamp(64px,13vw,170px)/.82 Fraunces;letter-spacing:-.04em}
+.mast h1 em{font-style:normal;color:var(--red)}
+.mast p{font:italic 400 18px Fraunces;color:var(--mute);margin-top:10px}
+nav{display:flex;justify-content:center;gap:28px;padding:12px 0;border-bottom:1px solid var(--rule);font:600 13px Inter;letter-spacing:.12em;text-transform:uppercase;overflow-x:auto;white-space:nowrap}
+nav a.on{color:var(--red)}
+.lead{display:grid;grid-template-columns:1.35fr 1fr;gap:0;border-bottom:1px solid var(--rule)}
+.story{padding:28px 28px 28px 0;border-right:1px solid var(--rule)}
+.kick{font:700 12px Inter;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.story h2{font:600 clamp(34px,4.6vw,62px)/1.02 Fraunces;letter-spacing:-.02em;margin:10px 0 14px}
+.story h2 i{font-weight:400}
+.story .ph{position:relative;aspect-ratio:16/9;overflow:hidden;margin:18px 0 10px;background:var(--paper2)}
+.story .ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.05)}
+.story .ph b{position:absolute;left:0;bottom:0;background:var(--red);color:#fff;font:800 64px/1 Fraunces;padding:10px 18px 6px}
+.cap{font:italic 15px Fraunces;color:var(--mute)}
+.side{padding:28px 0 28px 28px}
+.side h3,.sec h3{font:800 28px Fraunces;letter-spacing:-.01em;display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--rule);padding-bottom:8px;margin-bottom:6px}
+.side h3 small,.sec h3 small{font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid rgba(22,17,13,.18)}
+.li .n{font:600 40px/1 Fraunces;font-variant-numeric:lining-nums}
+.li:nth-child(-n+3) .n{color:var(--red)}
+.li b{display:block;font:600 17px/1.2 Fraunces}.li span{color:var(--mute);font-size:13px}
+.li .mv{font:700 11px Inter;letter-spacing:.06em;text-align:right;color:var(--mute)}.mv.up{color:#1b7a3a}.mv.dn{color:var(--red)}
+.genres{display:flex;gap:0;overflow-x:auto;border-bottom:1px solid var(--rule)}
+.genres a{flex:none;padding:14px 18px;font:600 13px Inter;border-right:1px solid rgba(22,17,13,.2)}.genres a.on{background:var(--ink);color:var(--paper)}
+.sec{padding:30px 0;border-bottom:1px solid var(--rule)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:26px}
+.card .ph{aspect-ratio:1;overflow:hidden;background:var(--paper2);filter:grayscale(.15)}.card .ph img{width:100%;height:100%;object-fit:cover}
+.card .r{font:600 44px/1 Fraunces;color:var(--red);margin-top:10px}.card b{display:block;font:600 20px/1.15 Fraunces}.card span{color:var(--mute);font-size:13px}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.cols>div{padding:0 22px;border-right:1px solid rgba(22,17,13,.25)}.cols>div:first-child{padding-left:0}.cols>div:last-child{border:0}
+.ad{margin:26px 0;border:1px solid var(--rule);padding:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:var(--paper2)}
+.ad em{font:italic 22px Fraunces}.ad a{background:var(--ink);color:var(--paper);padding:12px 18px;font:700 13px Inter;letter-spacing:.1em;text-transform:uppercase}
+footer{padding:30px 0 60px;text-align:center;font:italic 15px Fraunces;color:var(--mute)}
+.tag{position:fixed;top:10px;right:10px;z-index:40;background:var(--red);color:#fff;font:700 11px Inter;padding:6px 10px;letter-spacing:.06em}
+@media(max-width:900px){.wrap{padding:0 16px}.util span:nth-child(n+2){display:none}.mast{padding:16px 0 10px}.mast p{font-size:15px}nav{justify-content:flex-start;gap:20px}
+.lead{grid-template-columns:1fr}.story{padding:20px 0;border-right:0;border-bottom:1px solid var(--rule)}.side{padding:20px 0}.story .ph b{font-size:44px}
+.grid{grid-template-columns:1fr 1fr;gap:16px}.cols{grid-template-columns:1fr}.cols>div{padding:0;border:0}.li .n{font-size:32px}.li{grid-template-columns:42px 1fr auto}}
+</style></head><body><span class="tag">Direction B · Testament</span>
+<div class="wrap">
+<div class="util"><span id="date">The weekly chart</span><span>Christian music &amp; media · est. 2026</span><span>Search ⌕</span></div>
+<div class="mast"><h1>T<em>O</em>RCH</h1><p>The record of what the faithful are playing, watching and sharing.</p></div>
+<nav><a class="on">Charts</a><a>Artists</a><a>Media</a><a>Creators</a><a>Producers</a><a>World</a><a>News</a><a>Promote</a><a>Submit</a></nav>
+<div class="lead"><div class="story" id="story"></div><div class="side"><h3>The Hot 100 <small>This week</small></h3><div id="list"></div></div></div>
+<div class="genres" id="genres"></div>
+<div class="sec"><h3>Artists of the week <small>Top 4</small></h3><div class="grid" id="arts"></div></div>
+<div class="ad"><em>Advertise beside the chart. Always labeled, never ranked.</em><a>Promote</a></div>
+<div class="sec"><h3>The media desk <small>Torch Media Score</small></h3><div class="cols" id="media"></div></div>
+<footer>TORCH · Printed nightly from real YouTube views · Presented with Feu de Dieu</footer>
+</div>
+<script src="common.js"></script>
+<script>
+T.load().then(d=>{const{esc,fmt}=T,t=d.top[0];
+document.getElementById('date').textContent='Week of '+new Date(d.asof+'T12:00').toLocaleDateString(undefined,{month:'long',day:'numeric',year:'numeric'});
+document.getElementById('story').innerHTML=`<div class="kick">Number one this week</div><h2>${esc(t.song)}, <i>by ${esc(t.a)}</i>, takes the top of the Hot 100.</h2><div class="ph"><img src="${T.mx(t.id)}" onerror="this.src='${T.th(t.id)}'" alt=""><b>No. 1</b></div><p class="cap">${fmt(t.v)} views · ${esc(t.s||t.g)} · ${esc(t.cn||'')}</p>`;
+const mv=x=>{const m=T.move(x);return `<span class="mv ${m[0]==='▲'?'up':m[0]==='▼'?'dn':''}">${m}</span>`};
+document.getElementById('list').innerHTML=d.top.slice(1,9).map(x=>`<a class="li"><div class="n">${x.r}</div><div style="min-width:0"><b>${esc(x.song)}</b><span>${esc(x.a)}</span></div>${mv(x)}</a>`).join('');
+document.getElementById('genres').innerHTML=d.genres.map((g,i)=>`<a class="${i?'':'on'}">${g==='All'?'All genres':esc(g)}</a>`).join('');
+document.getElementById('arts').innerHTML=d.arts.slice(0,4).map(x=>`<a class="card"><div class="ph"><img src="${T.av(d.av[x.k])}" alt=""></div><div class="r">${x.r}</div><b>${esc(x.a)}</b><span>${esc(x.s||x.g)} · ${fmt(x.sc)} views</span></a>`).join('');
+const m=d.media;document.getElementById('media').innerHTML=[0,1,2].map(c=>`<div>${m.slice(c*2,c*2+2).map((o,i)=>`<a class="li"><div class="n">${c*2+i+1}</div><div><b>${esc(o.n)}</b><span>${esc(o.cat)}</span></div><span class="mv">${o.sc.toFixed(0)}</span></a>`).join('')}</div>`).join('');
+});
+</script></body></html>
