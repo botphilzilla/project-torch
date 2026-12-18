@@ -162,7 +162,7 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 .ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}.ins>div{background:var(--card,rgba(127,127,127,.08));border-radius:14px;padding:14px}.ins b{display:block;font:900 24px/1.1 Archivo,sans-serif}.ins span{font-size:13px;color:var(--mute)}.ins small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
 .mix{display:grid;gap:6px;max-width:640px}.mix>div{display:grid;grid-template-columns:170px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}.mix i{display:block;height:10px;border-radius:99px;background:var(--flame)}.mix b{text-align:right}
 .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px}.cgrid a{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600}.cgrid a small{color:var(--mute);font-weight:500}.cgrid a:hover{border-color:var(--ink)}
-.sform{display:grid;gap:12px;max-width:560px;margin-top:10px}.sform label{display:grid;gap:4px;font-weight:600;font-size:14px}.sform label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.sform label.chk input{width:auto;margin-top:3px}.sform input,.sform select,.sform textarea{font:500 16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}.sform select option{color:#111}.sform textarea{min-height:110px}
+.sform{display:grid;gap:12px;max-width:560px;margin-top:10px}.mv .ar{font-style:normal;font-size:1.05em;margin-right:2px}.sform label{display:grid;gap:4px;font-weight:600;font-size:14px}.sform label.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400}.sform label.chk input{width:auto;margin-top:3px}.sform input,.sform select,.sform textarea{font:500 16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}.sform select option{color:#111}.sform textarea{min-height:110px}
 @media(max-width:600px){.row.t10{grid-template-columns:40px 96px minmax(0,1fr)}.row.t10 .art.thumb{width:96px;height:54px}.row.t10 .art:not(.thumb){width:56px;height:56px}.mix>div{grid-template-columns:110px minmax(0,1fr) 40px}}
 @media(max-width:600px){.row{grid-template-columns:40px 44px minmax(0,1fr);gap:10px}.art{width:44px;height:44px;font-size:18px}.rk{font-size:22px}.nums{grid-column:3;text-align:left}.nums b{display:inline;font-size:14px;margin-right:6px}}
 </style>
@@ -267,9 +267,9 @@ const view=document.getElementById('view');
 const ago=d=>d<1?'today':d<2?'1 day ago':Math.round(d)+' days ago';
 const mv=x=>{const up=x.lw!=null&&x.lw>x.r?x.lw-x.r:0,e=[];if(x.r===1)e.push(['👑','No. 1']);if(x.tg)e.push(['🚀','Biggest gainer']);else if(up>=10)e.push(['🔥','Big mover, up '+up]);if(x.lw!=null&&x.pk&&x.r===x.pk&&up>0&&x.r!==1)e.push(['🏆','New peak']);if(x.xm||x.g==='Christmas')e.push(['🎄','Christmas song']);
   const em=e.length?`<span class="emo">${e.map(([c,t])=>`<span title="${t}" aria-label="${t}">${c}</span>`).join('')}</span>`:'';
-  return em+(x.lw==null?'<span class="mv" style="color:var(--flame2)" title="'+(x.wk>1?'Re-entry':'New entry')+'">'+(x.wk>1?'🔁 RE':'🆕 NEW')+'</span>':up?'<span class="mv" style="color:var(--up)" title="Up '+up+'">📈'+up+'</span>':x.lw<x.r?'<span class="mv" style="color:var(--down)" title="Down '+(x.r-x.lw)+'">📉'+(x.r-x.lw)+'</span>':'<span class="mv">–</span>')};
+  return em+(x.lw==null?'<span class="mv" style="color:var(--flame2)" title="'+(x.wk>1?'Re-entry':'New entry')+'">'+(x.wk>1?'🔁 RE':'🆕 NEW')+'</span>':up?'<span class="mv" style="color:var(--up)" title="Up '+up+'"><i class="ar">▲</i>'+up+'</span>':x.lw<x.r?'<span class="mv" style="color:var(--down)" title="Down '+(x.r-x.lw)+'"><i class="ar">▼</i>'+(x.r-x.lw)+'</span>':'<span class="mv">–</span>')};
 const markTop=l=>{let b=null,bv=0;l.forEach(x=>{delete x.tg;const r=x.r,u=x.lw!=null&&x.lw>r?x.lw-r:0;if(u>bv){bv=u;b=x}});if(b&&bv>=3)b.tg=1;return l};
-const EMOKEY='<p class="note emokey">👑 No. 1 · 🚀 Biggest gainer · 🔥 Up 10+ · 🏆 New peak · 🆕 New · 🔁 Re-entry · 📈📉 Up or down · 🎄 Christmas · ⭐ Promoted</p>';
+const EMOKEY='<p class="note emokey">👑 No. 1 · 🚀 Biggest gainer · 🔥 Up 10+ · 🏆 New peak · 🆕 New · 🔁 Re-entry · <span style="color:var(--up)">▲</span><span style="color:var(--down)">▼</span> Up or down · 🎄 Christmas · ⭐ Promoted</p>';
 const GW=()=>st.p!=='week'||D.mode==='weekly';const PW=()=>({day:'today',week:'this week',month:'this month'})[st.p];const PL=()=>st.p==='day'?'Daily · ':st.p==='month'?'Monthly · ':'';
 const meta=x=>GW()?(x.lw?(st.p==='day'?'Yest. ':st.p==='month'?'LM ':'LW ')+x.lw+' · ':'')+'Peak '+x.pk+' · '+x.wk+(st.p==='day'?(x.wk>1?' days':' day'):st.p==='month'?(x.wk>1?' days':' day'):(x.wk>1?' wks':' wk')):'';
 const yt=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
@@ -328,9 +328,9 @@ const songName=x=>{const c=String(x.t).replace(/\s*[\(\[][^\)\]]*(official|video
 const songRow=(x,i,big,pos)=>`<li class="row${big?' t10':''}"><div class="rk">${pos||x.r||i+1}${pos?'':mv({...x,r:x.r||i+1})}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(songName(x))}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · ${GL(x.g,x.s||x.g)}</div></div><div class="nums"><b>${GW()&&x.w!=null?'+'+fmt(x.w):fmt(x.v)}</b>${GW()&&x.w!=null?'this week':'views'}</div></li>`;
 const climb=l=>l.map((x,i)=>({...x,r:i+1})).filter(x=>x.lw&&x.lw>x.r).sort((a,b)=>(b.lw-b.r)-(a.lw-a.r)||a.r-b.r);
 function home(){
-  const top=(D.songs.All||[]).slice(0,10).map((x,i)=>({...x,r:i+1}));const rise=climb(D.songs.All||[]).slice(0,6);const ar=(D.artists.All||[]).slice(0,8);
+  const US=(D.rsongs||{})['United States'],top=((US&&US.All&&US.All.length?US.All:D.songs.All)||[]).slice(0,10).map((x,i)=>({...x,r:i+1}));const rise=climb(D.songs.All||[]).slice(0,6);const ar=(D.artists.All||[]).slice(0,8);
   view.innerHTML=`<div class="hchips">${D.genres.map(g=>`<a href="#songs" data-hg="${esc(g)}">${GEM[g]||''} ${g==='All'?'All genres':esc(g)}</a>`).join('')}</div>
-  <section class="hsec"><div class="shd"><h3>Torch Hot 100</h3><a href="#songs">Full chart →</a></div><ol class="list h2col">${top.map((x,i)=>songRow(x,i,false)).join('')}</ol></section>
+  <section class="hsec"><div class="shd"><h3>Torch Hot 100 USA</h3><a href="#songs" data-hr="United States">Full chart →</a></div><ol class="list h2col">${top.map((x,i)=>songRow(x,i,false)).join('')}</ol></section>
   ${promo('Home')}
   <section class="hsec"><div class="shd"><h3>Rising</h3><a href="#rising">All rising →</a></div>${rise.length?`<ol class="list h2col">${rise.map((x,j)=>songRow(x,j,false,j+1).replace('<div class="nums">',`<div class="nums"><b class="up">▲${x.lw-x.r}</b>was #${x.lw}</div><div hidden>`)).join('')}</ol>`:'<p class="empty">The biggest movers show up after the first full week of charts.</p>'}</section>
   <section class="hsec"><div class="shd"><h3>Top artists</h3><a href="#artists">All artists →</a></div><div class="harts">${ar.map((x,i)=>{const h=D.av&&D.av[x.k];return `<a href="#artist-${esc(x.k)}"><div class="ph"><div style="background:${col(x.a)}">${esc(x.a[0])}${h?`<img src="${AVU(h,240)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div></div><b>${esc(x.a)}</b><span>#${i+1} · ${esc(x.s||x.g)}</span></a>`}).join('')}</div></section>
@@ -859,7 +859,7 @@ document.addEventListener('click',e=>{
   if(e.target.closest('#tmore')){e.preventDefault();msOpen();return}
   if(e.target.closest('#tsearch')){e.preventDefault();msOpen();setTimeout(()=>{const q=document.getElementById('mq');q&&q.focus()},30);return}
   if(!e.target.closest('#msheet'))msClose();else if(e.target.closest('#msheet a'))msClose();
-  const hg=e.target.closest('[data-hg]');if(hg){st.g=hg.dataset.hg;st.s='All';st.r='World';st.n=50}
+  const hr=e.target.closest('[data-hr]');if(hr){st.r=hr.dataset.hr;st.g='All';st.s='All';st.n=50}const hg=e.target.closest('[data-hg]');if(hg){st.g=hg.dataset.hg;st.s='All';st.r='World';st.n=50}
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.mc){st.mc=b.dataset.mc;render();return}
   if(b.dataset.mm){st.mm=b.dataset.mm;render();return}
