@@ -44,6 +44,11 @@ jobs:
       - name: Take the media and creator snapshot (daily, so creator growth can be measured)
         if: github.event_name != 'push'
         run: python scripts/outlets.py
+      - name: Every video on each creator's channel (YouTube API, once the key is saved)
+        if: github.event_name != 'push'
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/allvideos.py
       - name: Build the charts
         run: python scripts/build.py && python scripts/build_media.py
       - name: Producer credits from Genius
@@ -56,7 +61,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add -A data && git add site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json
+          git add -A data && git add site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json && (git add -A site/creators 2>/dev/null || true)
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
           git pull --rebase --autostash -X theirs origin main
           git push
