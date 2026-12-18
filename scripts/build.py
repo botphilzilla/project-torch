@@ -30,6 +30,27 @@ def d(s):
     return date.fromisoformat(s[:10])
 
 
+US_WORDS = {"usa", "us", "united states", "united states of america", "nashville", "atlanta", "detroit", "pensacola", "dallas", "ohio", "greensboro", "chattanooga", "cleveland", "wilmington", "poteau", "houston", "oregon", "boulder", "mobile", "el paso", "grapevine", "pittsburgh", "starkville", "lancaster", "weatherford", "los angeles", "chicago", "memphis", "texas", "california", "florida", "new york"}
+FIX = {"uk": "United Kingdom", "kingdom of the netherlands": "Netherlands", "democratic republic of the congo": "DR Congo", "dr congo": "DR Congo", "ivory coast": "Côte d'Ivoire", "côte d’ivoire": "Côte d'Ivoire", "people's republic of china": "China", "czechia": "Czech Republic", "accra": "Ghana", "santo domingo": "Dominican Republic", "thiruvananthapuram": "India", "kilkenny": "Ireland", "congo - kinshasa": "DR Congo", "south korea": "South Korea"}
+SUB_CC = {"Nigerian": "Nigeria", "Ghanaian": "Ghana", "South African": "South Africa", "Brazilian Gospel": "Brazil"}
+
+
+def country(a, yt):
+    raw = (a.get("country") or "").strip()
+    low = raw.lower()
+    if low in US_WORDS:
+        return "United States"
+    if raw and "/" not in raw and "[" not in raw:
+        return FIX.get(low, raw)
+    if yt:
+        return "United States" if yt.lower() in US_WORDS else FIX.get(yt.lower(), yt)
+    if raw and "/" in raw:
+        first = raw.split("/")[0].strip()
+        if first.lower() not in ("latin america", "us", "usa"):
+            return FIX.get(first.lower(), first)
+    return SUB_CC.get(a.get("subgenre", ""), "")
+
+
 def song_ok(v):
     return not v["sh"] and not NON.search(v["t"]) and MUS.search(v["t"])
 
@@ -47,6 +68,10 @@ def main():
     pv = {v["id"]: v["v"] for vids in (prev["artists"].values() if prev else []) for v in vids}
     mode = "weekly" if prev else "first"
 
+    cp = ROOT / "data/countries.json"
+    CC = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else {}
+    CN = {k: country(a, CC.get(a["channel_id"], "")) for k, a in artists.items()}
+
     def sub(a):
         return a["subgenre"] if a["genre"] in SUBS and a["subgenre"] else ""
 
@@ -55,7 +80,7 @@ def main():
         a = artists.get(k)
         if not a:
             continue
-        base = {"k": k, "a": a["artist"], "g": a["genre"], "s": sub(a)}
+        base = {"k": k, "a": a["artist"], "g": a["genre"], "s": sub(a), "cn": CN[k]}
         total, n, best = 0, 0, None
         for v in vids:
             if not song_ok(v):
@@ -80,7 +105,7 @@ def main():
             if not best or v["v"] > best["v"]:
                 best = v
         if n and total > 0:
-            arts.append({**base, "c": a["country"], "ch": f"https://www.youtube.com/channel/{a['channel_id']}", "sc": total, "n": n, "top": best["t"][:90] if best else ""})
+            arts.append({**base, "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}", "sc": total, "n": n, "top": best["t"][:90] if best else ""})
     songs.sort(key=lambda x: -x["sc"])
     arts.sort(key=lambda x: -x["sc"])
 
@@ -106,6 +131,22 @@ def main():
     for g in GENRES:
         data["songs"][g] = chart(f"songs:{g}", [x for x in songs if g == "All" or x["g"] == g], lambda x: x["id"])
         data["artists"][g] = chart(f"artists:{g}", [x for x in arts if g == "All" or x["g"] == g], lambda x: x["k"])
+    # Country charts: the same charts, limited to artists from that country.
+    cnt = {}
+    for x in arts:
+        if x["cn"]:
+            cnt[x["cn"]] = cnt.get(x["cn"], 0) + 1
+    regions = [c for c, n in sorted(cnt.items(), key=lambda kv: -kv[1]) if n >= 5]
+    data["regions"], data["rsongs"], data["rartists"] = regions, {}, {}
+    for c in regions:
+        rs, ra = [x for x in songs if x["cn"] == c], [x for x in arts if x["cn"] == c]
+        data["rsongs"][c], data["rartists"][c] = {}, {}
+        for g in GENRES:
+            ls = [x for x in rs if g == "All" or x["g"] == g]
+            la = [x for x in ra if g == "All" or x["g"] == g]
+            if ls or la:
+                data["rsongs"][c][g] = chart(f"songs:{g}@{c}", ls, lambda x: x["id"])[:100]
+                data["rartists"][c][g] = chart(f"artists:{g}@{c}", la, lambda x: x["k"])[:100]
     data["fresh"] = sorted([x for x in songs if x["d"] <= 14], key=lambda x: x["p"], reverse=True)[:150]
     data["counts"] = {"artists": len(artists), "channels": len(cur["artists"]), "videos": sum(len(v) for v in cur["artists"].values())}
 
@@ -156,7 +197,7 @@ def main():
             p = place(key, k)
             if p:
                 charts[label] = {**p, "h": series(key, k)}
-        page = {"k": k, "a": a["artist"], "g": g, "s": sub(a), "c": a["country"], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], ""), "charts": charts, "views": views, "songs": tracks}
+        page = {"k": k, "a": a["artist"], "g": g, "s": sub(a), "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], ""), "charts": charts, "views": views, "songs": tracks}
         (adir / f"{k}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         index.append({"k": k, "a": a["artist"], "g": g})
     data["index"] = sorted(index, key=lambda x: x["a"].lower())

@@ -33,7 +33,7 @@ jobs:
         run: python scripts/fetch.py
       - name: Look up new artist photos
         if: github.event_name != 'push'
-        run: python scripts/avatars.py
+        run: python scripts/avatars.py && python scripts/countries.py
       - name: Build the charts
         run: python scripts/build.py
       - name: Save snapshot and history

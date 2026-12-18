@@ -38,7 +38,7 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 .stats b{display:block;font:900 30px/1 Archivo,sans-serif;color:#1a0800}
 .stats span{font-size:13px;color:#3a1a08}
 .no1{background:#1a0800;color:#fff;border-radius:22px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;text-decoration:none}
-.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.art:not(.thumb){border-radius:50%}.no1 .cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;grid-column:1/-1;display:block}.no1 .big{font:900 120px/.8 Archivo,sans-serif;color:var(--flame)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.art:not(.thumb){border-radius:50%}.no1 .cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;grid-column:1/-1;display:block}.rnote{flex-basis:100%;font-size:13px;color:var(--mut,#7a6a62)}.no1 .big{font:900 120px/.8 Archivo,sans-serif;color:var(--flame)}
 .no1 .k{font-size:12px;font-weight:700;color:#ffb69b}
 .no1 h2{font-size:26px;margin:6px 0;color:#fff}
 .no1 .by{color:#ffd9cb;font-weight:600}
@@ -84,6 +84,7 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 </style>
 <main class="wrap">
 <div class="ctl" id="ctl">
+<div class="pills" id="regions" role="group" aria-label="Country"></div>
 <div class="pills" id="genres" role="group" aria-label="Genre"></div>
 <div class="src"><span class="lbl">Source</span><button class="pill" aria-pressed="true">YouTube</button><button class="pill off" disabled>Apple Music <span class="tag">Not active yet</span></button><button class="pill off" disabled>Spotify <span class="tag">Not active yet</span></button></div>
 </div>
@@ -162,14 +163,14 @@ footer p{margin:6px 0;max-width:80ch}
 <p>Project Torch is a working name. Paid placements are always labeled Promoted and never change a chart position.</p>
 </footer>
 
-<script>const UI='e930664437';fetch('ui.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&UI!=='dev'&&v!==UI&&!sessionStorage.getItem('ui'+v)){try{sessionStorage.setItem('ui'+v,1)}catch(e){}location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
+<script>const UI='55e78f37b3';fetch('ui.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&UI!=='dev'&&v!==UI&&!sessionStorage.getItem('ui'+v)){try{sessionStorage.setItem('ui'+v,1)}catch(e){}location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
 
 {
 const C=['#ff4f17','#2340d8','#7b2cbf','#0a7d4f','#c2185b','#00838f','#6d4c41','#455a64','#ef6c00','#5e35b1'];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'K':String(n);
 const col=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return C[Math.abs(h)%C.length]};
-const st={g:'All',s:'All',n:50,v:'songs'};
+const st={g:'All',s:'All',n:50,v:'songs',r:'World'};
 let D=null;
 const view=document.getElementById('view');
 const ago=d=>d<1?'today':d<2?'1 day ago':Math.round(d)+' days ago';
@@ -177,29 +178,34 @@ const mv=x=>x.lw==null?'<span class="mv" style="color:var(--flame2)">'+(x.wk>1?'
 const meta=x=>D.mode==='weekly'?(x.lw?'LW '+x.lw+' · ':'')+'Peak '+x.pk+' · '+x.wk+(x.wk>1?' wks':' wk'):'';
 const yt=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
 
+const FL={"United States":"🇺🇸","Brazil":"🇧🇷","Nigeria":"🇳🇬","United Kingdom":"🇬🇧","Canada":"🇨🇦","India":"🇮🇳","Ghana":"🇬🇭","Australia":"🇦🇺","South Africa":"🇿🇦","Jamaica":"🇯🇲","Uganda":"🇺🇬","Mexico":"🇲🇽","Sweden":"🇸🇪","Kenya":"🇰🇪","Philippines":"🇵🇭","Colombia":"🇨🇴","Argentina":"🇦🇷","France":"🇫🇷","Germany":"🇩🇪","New Zealand":"🇳🇿","Norway":"🇳🇴","Italy":"🇮🇹","Puerto Rico":"🇵🇷","Dominican Republic":"🇩🇴","Netherlands":"🇳🇱","Spain":"🇪🇸","Indonesia":"🇮🇩","DR Congo":"🇨🇩","Peru":"🇵🇪","South Korea":"🇰🇷","Finland":"🇫🇮","Trinidad and Tobago":"🇹🇹","Rwanda":"🇷🇼","Tanzania":"🇹🇿","Zimbabwe":"🇿🇼","Zambia":"🇿🇲","Cameroon":"🇨🇲","Côte d'Ivoire":"🇨🇮","Portugal":"🇵🇹","Chile":"🇨🇱","Guatemala":"🇬🇹","Venezuela":"🇻🇪","Haiti":"🇭🇹","Ireland":"🇮🇪"};
+const RN=r=>r==='World'?'World':r==='United States'?'USA':r==='United Kingdom'?'UK':r;
+function LS(kind,g){g=g||st.g;if(st.r==='World')return kind==='songs'?D.songs[g]:D.artists[g];const m=(kind==='songs'?D.rsongs:D.rartists)[st.r]||{};return m[g]||[]}
 function pills(){
+  const rg=document.getElementById('regions');
+  if(st.v==='promote'){rg.innerHTML=''}else rg.innerHTML=`<span class="lbl">Chart</span> `+['World',...(D.regions||[])].map(r=>`<button class="pill" aria-pressed="${st.r===r}" data-r="${esc(r)}">${r==='World'?'🌍':(FL[r]||'')} ${esc(RN(r))}</button>`).join('')+(st.r!=='World'?`<span class="rnote">Artists from ${esc(RN(st.r))}. Views counted worldwide.</span>`:'');
   const g=document.getElementById('genres');
-  g.innerHTML=D.genres.filter(x=>x==='All'||D.songs[x]&&(D.songs[x].length||D.artists[x].length)).map(x=>`<button class="pill" aria-pressed="${st.g===x}" data-g="${esc(x)}">${x==='All'?'All genres':esc(x)}</button>`).join('');
+  g.innerHTML=D.genres.filter(x=>x==='All'||LS('songs',x).length||LS('artists',x).length).map(x=>`<button class="pill" aria-pressed="${st.g===x}" data-g="${esc(x)}">${x==='All'?'All genres':esc(x)}</button>`).join('');
   const sb=document.getElementById('subs');
   if(st.g==='All'||st.v==='promote'){sb.innerHTML='';return}
-  const pool=st.v==='artists'?D.artists[st.g]:st.v==='new'?D.fresh.filter(x=>x.g===st.g):D.songs[st.g];
+  const pool=st.v==='artists'?LS('artists'):st.v==='new'?filt(D.fresh):LS('songs');
   const subs=(D.subs[st.g]||[]).filter(s=>pool.some(x=>x.s===s));
   if(!subs.length){sb.innerHTML='';return}
   sb.innerHTML=`<span class="lbl">Sub-genre</span> `+['All',...subs].map(x=>`<button class="pill" aria-pressed="${st.s===x}" data-s="${esc(x)}">${esc(x)}</button>`).join('');
   document.getElementById('ctl').style.display=st.v==='promote'?'none':'';
 }
-function filt(l){return l.filter(x=>(st.g==='All'||x.g===st.g)&&(st.s==='All'||x.s===st.s))}
+function filt(l){return l.filter(x=>(st.g==='All'||x.g===st.g)&&(st.s==='All'||x.s===st.s)&&(st.r==='World'||x.cn===st.r))}
 const promo=(where)=>`<div class="promo"><span class="tag" style="margin:0">Promoted</span><div style="flex:1;min-width:200px"><b>Your release here</b><br><span>A paid slot on the ${esc(where)} chart. Sits between rows and never changes rank. Not active yet.</span></div><a href="#promote">See packages</a></div>`;
 function songs(){
-  const l=filt(D.songs[st.g]);
-  const label=st.s!=='All'?st.s:st.g==='All'?'Torch Hot 100':st.g+' Hot 50';
+  const l=filt(LS('songs'));
+  const label=(st.r==='World'?'':RN(st.r)+' ')+(st.s!=='All'?st.s:st.g==='All'?(st.r==='World'?'Torch Hot 100':'Hot 100'):st.g+' Hot 50');
   let rows=l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${mv(x)}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · <span class="gn">${esc(x.s||x.g)}</span></div></div><div class="nums"><b>${D.mode==='weekly'?'+'+fmt(x.w):fmt(x.v)}</b>${D.mode==='weekly'?'this week · '+meta(x):fmt(x.sc)+'/day · '+ago(x.d)}</div></li>`+(i===9?'</ol>'+promo(label)+'<ol class="list" start="11">':'')).join('');
   view.innerHTML=`<div class="vh"><div><h2>${esc(label)}</h2><p>${D.mode==='weekly'?'Songs ranked by YouTube views gained this week.':'Songs ranked by YouTube views per day since upload, last 45 days.'} Tap a song to watch it.</p></div></div>`+(l.length?`<ol class="list">${rows}</ol>`:`<p class="empty">No songs in this lane yet for this week.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
 function artists(){
-  const l=filt(D.artists[st.g]);
+  const l=filt(LS('artists'));
   const srch=`<form class="find" id="find"><label for="q">Find an artist</label><input id="q" list="al" placeholder="Type a name" autocomplete="off"><datalist id="al">${D.index.map(x=>`<option value="${esc(x.a)}">`).join('')}</datalist><button class="btn">Open</button></form>`;
-  const label=(st.s!=='All'?st.s:st.g==='All'?'All genres':st.g)+': top artists';
+  const label=(st.r==='World'?'':RN(st.r)+' · ')+(st.s!=='All'?st.s:st.g==='All'?'All genres':st.g)+': top artists';
   view.innerHTML=srch+`<div class="vh"><div><h2>${esc(label)}</h2><p>${D.mode==='weekly'?'Ranked by views gained this week across all their songs.':'Ranked by total views on each artist&#39;s uploads from the past year, across all their songs.'}</p></div></div>`+(l.length?`<ol class="list">${l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${D.mode==='weekly'?mv(x):''}</div>${avatar(x.k,x.a)}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by"><span class="gn">${esc(x.s||x.g)}</span>${x.c?' · '+esc(x.c):''} · Top: ${esc(x.top)}</div></div><div class="nums"><b>${D.mode==='weekly'?'+':''}${fmt(x.sc)}</b>${D.mode==='weekly'?meta(x):x.n+' uploads'}</div></li>`).join('')}</ol>`:`<p class="empty">No artists in this lane yet.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
 function fresh(){
@@ -263,6 +269,7 @@ function thumb(x){return `<div class="art thumb" style="background:${col(x.a)}" 
 function route(){const h=location.hash.slice(1);if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}st.v=['songs','artists','new','promote'].includes(h)?h:'songs';st.n=50;render()}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.r){st.r=b.dataset.r;st.n=50;if(st.g!=='All'&&!LS('songs').length&&!LS('artists').length)st.g='All';st.s='All';render()}
   if(b.dataset.g){st.g=b.dataset.g;st.s='All';st.n=50;render()}
   else if(b.dataset.s){st.s=b.dataset.s;st.n=50;render()}
   else if(b.id==='more'){st.n+=50;render()}
