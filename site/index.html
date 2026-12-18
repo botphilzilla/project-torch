@@ -28,6 +28,7 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
 .logo{font:900 26px/1 Archivo,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:10px;color:#1a0800;text-decoration:none}
 .logo small{font:700 12px Inter,sans-serif;background:#1a0800;color:#fff;padding:3px 8px;border-radius:99px}
+.gs{display:flex;gap:8px;margin:14px 0 0;max-width:560px}.gs input{flex:1;min-width:0;min-height:46px;border-radius:99px;border:2px solid #1a0800;background:#fff;color:#1a0800;padding:0 18px;font:600 16px Inter,sans-serif}.gs .btn{background:#1a0800;color:#fff;border-color:#1a0800}.sres h3{font:900 20px Archivo,sans-serif;margin:24px 0 6px}.more-r{border-style:dashed}
 .nav{display:flex;gap:4px;flex-wrap:wrap}
 .nav a{color:#1a0800;text-decoration:none;font-weight:700;padding:10px 14px;border-radius:99px;min-height:44px;display:inline-flex;align-items:center}
 .nav a[aria-current=page]{background:#1a0800;color:#fff}
@@ -56,6 +57,7 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 <a href="#promote" data-v="promote">Promote</a>
 </nav>
 </div>
+<form class="gs" id="gs" role="search"><input id="gq" type="search" placeholder="Search artists and songs" aria-label="Search artists and songs" autocomplete="off" enterkeyhint="search"><button class="btn" type="submit">Search</button></form>
 <div class="hero">
 <div>
 <h1>Christian music, ranked by what people actually play</h1>
@@ -163,7 +165,7 @@ footer p{margin:6px 0;max-width:80ch}
 <p>Project Torch is a working name. Paid placements are always labeled Promoted and never change a chart position.</p>
 </footer>
 
-<script>const UI='55e78f37b3';fetch('ui.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&UI!=='dev'&&v!==UI&&!sessionStorage.getItem('ui'+v)){try{sessionStorage.setItem('ui'+v,1)}catch(e){}location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
+<script>const UI='f727de583a';fetch('ui.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&UI!=='dev'&&v!==UI&&!sessionStorage.getItem('ui'+v)){try{sessionStorage.setItem('ui'+v,1)}catch(e){}location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
 
 {
 const C=['#ff4f17','#2340d8','#7b2cbf','#0a7d4f','#c2185b','#00838f','#6d4c41','#455a64','#ef6c00','#5e35b1'];
@@ -183,7 +185,7 @@ const RN=r=>r==='World'?'World':r==='United States'?'USA':r==='United Kingdom'?'
 function LS(kind,g){g=g||st.g;if(st.r==='World')return kind==='songs'?D.songs[g]:D.artists[g];const m=(kind==='songs'?D.rsongs:D.rartists)[st.r]||{};return m[g]||[]}
 function pills(){
   const rg=document.getElementById('regions');
-  if(st.v==='promote'){rg.innerHTML=''}else rg.innerHTML=`<span class="lbl">Chart</span> `+['World',...(D.regions||[])].map(r=>`<button class="pill" aria-pressed="${st.r===r}" data-r="${esc(r)}">${r==='World'?'🌍':(FL[r]||'')} ${esc(RN(r))}</button>`).join('')+(st.r!=='World'?`<span class="rnote">Artists from ${esc(RN(st.r))}. Views counted worldwide.</span>`:'');
+  if(st.v==='promote'){rg.innerHTML=''}else rg.innerHTML=`<span class="lbl">Chart</span> `+(()=>{const all=D.regions||[];let show=st.rall?all:all.slice(0,5);if(!st.rall&&st.r!=='World'&&!show.includes(st.r))show=[...show,st.r];const b=['World',...show].map(r=>`<button class="pill" aria-pressed="${st.r===r}" data-r="${esc(r)}">${r==='World'?'🌍':(FL[r]||'')} ${esc(RN(r))}</button>`).join('');const rest=all.length-5;return b+(rest>0?`<button class="pill more-r" data-more="1" aria-expanded="${!!st.rall}">${st.rall?'− Fewer':'+ '+rest+' more'}</button>`:'')})()+(st.r!=='World'?`<span class="rnote">Artists from ${esc(RN(st.r))}. Views counted worldwide.</span>`:'');
   const g=document.getElementById('genres');
   g.innerHTML=D.genres.filter(x=>x==='All'||LS('songs',x).length||LS('artists',x).length).map(x=>`<button class="pill" aria-pressed="${st.g===x}" data-g="${esc(x)}">${x==='All'?'All genres':esc(x)}</button>`).join('');
   const sb=document.getElementById('subs');
@@ -206,7 +208,7 @@ function artists(){
   const l=filt(LS('artists'));
   const srch=`<form class="find" id="find"><label for="q">Find an artist</label><input id="q" list="al" placeholder="Type a name" autocomplete="off"><datalist id="al">${D.index.map(x=>`<option value="${esc(x.a)}">`).join('')}</datalist><button class="btn">Open</button></form>`;
   const label=(st.r==='World'?'':RN(st.r)+' · ')+(st.s!=='All'?st.s:st.g==='All'?'All genres':st.g)+': top artists';
-  view.innerHTML=srch+`<div class="vh"><div><h2>${esc(label)}</h2><p>${D.mode==='weekly'?'Ranked by views gained this week across all their songs.':'Ranked by total views on each artist&#39;s uploads from the past year, across all their songs.'}</p></div></div>`+(l.length?`<ol class="list">${l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${D.mode==='weekly'?mv(x):''}</div>${avatar(x.k,x.a)}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by"><span class="gn">${esc(x.s||x.g)}</span>${x.c?' · '+esc(x.c):''} · Top: ${esc(x.top)}</div></div><div class="nums"><b>${D.mode==='weekly'?'+':''}${fmt(x.sc)}</b>${D.mode==='weekly'?meta(x):x.n+' uploads'}</div></li>`).join('')}</ol>`:`<p class="empty">No artists in this lane yet.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
+  view.innerHTML=`<div class="vh"><div><h2>${esc(label)}</h2><p>${D.mode==='weekly'?'Ranked by views gained this week across all their songs.':'Ranked by total views on each artist&#39;s uploads from the past year, across all their songs.'}</p></div></div>`+(l.length?`<ol class="list">${l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${D.mode==='weekly'?mv(x):''}</div>${avatar(x.k,x.a)}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by"><span class="gn">${esc(x.s||x.g)}</span>${x.c?' · '+esc(x.c):''} · Top: ${esc(x.top)}</div></div><div class="nums"><b>${D.mode==='weekly'?'+':''}${fmt(x.sc)}</b>${D.mode==='weekly'?meta(x):x.n+' uploads'}</div></li>`).join('')}</ol>`:`<p class="empty">No artists in this lane yet.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
 function fresh(){
   const l=filt(D.fresh);
@@ -256,19 +258,39 @@ function artist(){
     draw();ro=new ResizeObserver(draw);ro.observe(svg);
   }).catch(()=>{view.innerHTML='<p class="empty">This artist has no songs tracked yet. <a href="#artists">Back to Top artists</a></p>'});
 }
+const fold=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let SI=null,SIP=null;
+function search(){
+  const q=fold(st.q).trim();
+  if(!q){view.innerHTML=`<div class="vh"><div><h2>Search</h2><p>Type an artist or song name above.</p></div></div>`;return}
+  const words=q.split(/\s+/);const hit=t=>{const f=fold(t);return words.every(w=>f.includes(w))};
+  const arts=D.index.filter(x=>hit(x.a)).sort((a,b)=>(fold(a.a).startsWith(q)?0:1)-(fold(b.a).startsWith(q)?0:1)||a.a.localeCompare(b.a)).slice(0,40);
+  if(!SI){view.innerHTML=`<div class="vh"><div><h2>Searching…</h2></div></div>`;if(!SIP)SIP=fetch('search.json?v='+D.asof).then(r=>r.json()).then(j=>{const A={};D.index.forEach(x=>A[x.k]=x);SI=j.map(([id,t,k,v,p])=>({id,t,k,v,p,a:(A[k]||{}).a||'',g:(A[k]||{}).g||'',f:fold(t+' '+((A[k]||{}).a||''))}));if(st.v==='search')search()}).catch(()=>{SIP=null});return}
+  const songs=[],rank={};D.songs.All.forEach((x,i)=>rank[x.id]=i+1);
+  for(const x of SI){if(words.every(w=>x.f.includes(w)))songs.push(x)}
+  const sl=songs.slice(0,40);
+  view.innerHTML=`<div class="vh"><div><h2>Results for “${esc(st.q.trim())}”</h2><p>${arts.length} artist${arts.length===1?'':'s'} · ${songs.length} song${songs.length===1?'':'s'}</p></div></div><div class="sres">`+
+  (arts.length?`<h3>Artists</h3><ol class="list" style="list-style:none">${arts.map(x=>`<li class="row"><div class="rk"></div>${avatar(x.k,x.a)}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by"><span class="gn">${esc(x.g)}</span>${x.c?' · '+esc(x.c):''}</div></div><div class="nums"></div></li>`).join('')}</ol>`:'')+
+  (sl.length?`<h3>Songs</h3><ol class="list" style="list-style:none">${sl.map(x=>`<li class="row"><div class="rk" style="font-size:15px">${rank[x.id]?'#'+rank[x.id]:''}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · <span class="gn">${esc(x.s||x.g)}</span></div></div><div class="nums"><b>${fmt(x.v)}</b>views</div></li>`).join('')}</ol>`:'')+
+  (!arts.length&&!sl.length?`<p class="empty">Nothing found. Try part of a name, like “lecrae” or “elevation”.</p>`:'')+`</div>`;
+}
+document.getElementById('gs').addEventListener('submit',e=>{e.preventDefault();document.getElementById('gq').blur();if(location.hash!=='#search')location.hash='search';else{st.q=document.getElementById('gq').value;render()}});
+document.getElementById('gq').addEventListener('input',e=>{st.q=e.target.value;if(st.v!=='search'){history.replaceState(null,'','#search');st.v='search'}render()});
 function render(){
   document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===st.v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   pills();
-  document.getElementById('ctl').style.display=(st.v==='promote'||st.v==='artist')?'none':'';
+  document.getElementById('ctl').style.display=(st.v==='promote'||st.v==='artist'||st.v==='search')?'none':'';
   if(st.v==='artist'){document.getElementById('subs').innerHTML='';return artist()}
+  if(st.v==='search'){document.getElementById('subs').innerHTML='';return search()}
   ({songs,artists,new:fresh,promote})[st.v]();
 }
 const AVU=(h,s)=>`https://yt3.googleusercontent.com/${h}=s${s}-c-k-c0x00ffffff-no-rj`;
 function avatar(k,a,cls='',im){const h=im||(D.av&&D.av[k]);return `<div class="art${cls}" style="background:${col(a)}" aria-hidden="true">${esc(a[0]||'')}${h?`<img src="${AVU(h,cls?240:120)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`}
 function thumb(x){return `<div class="art thumb" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}<img src="https://i.ytimg.com/vi/${x.id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>`}
-function route(){const h=location.hash.slice(1);if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}st.v=['songs','artists','new','promote'].includes(h)?h:'songs';st.n=50;render()}
+function route(){const h=location.hash.slice(1);if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}if(h==='search'){st.v='search';st.q=document.getElementById('gq').value;render();return}st.v=['songs','artists','new','promote'].includes(h)?h:'songs';st.n=50;render()}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.more){st.rall=!st.rall;pills();return}
   if(b.dataset.r){st.r=b.dataset.r;st.n=50;if(st.g!=='All'&&!LS('songs').length&&!LS('artists').length)st.g='All';st.s='All';render()}
   if(b.dataset.g){st.g=b.dataset.g;st.s='All';st.n=50;render()}
   else if(b.dataset.s){st.s=b.dataset.s;st.n=50;render()}

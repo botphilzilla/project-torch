@@ -199,8 +199,19 @@ def main():
                 charts[label] = {**p, "h": series(key, k)}
         page = {"k": k, "a": a["artist"], "g": g, "s": sub(a), "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], ""), "charts": charts, "views": views, "songs": tracks}
         (adir / f"{k}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        index.append({"k": k, "a": a["artist"], "g": g})
+        index.append({"k": k, "a": a["artist"], "g": g, "c": CN[k]})
     data["index"] = sorted(index, key=lambda x: x["a"].lower())
+    # Every tracked song, for the site search (loaded only when someone searches).
+    seen, sidx = set(), []
+    for k, vids in cur["artists"].items():
+        if k not in artists:
+            continue
+        for v in vids:
+            if v["id"] not in seen and song_ok(v):
+                seen.add(v["id"])
+                sidx.append([v["id"], v["t"][:110], k, v["v"], v["p"]])
+    sidx.sort(key=lambda x: -x[3])
+    (ROOT / "site/search.json").write_text(json.dumps(sidx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     hp.write_text(json.dumps(hist, separators=(",", ":")), encoding="utf-8")
     (ROOT / "site/data.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
