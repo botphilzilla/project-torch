@@ -713,10 +713,10 @@ function avatar(k,a,cls='',im){const h=im||(D.av&&D.av[k]);return `<div class="a
 function thumb(x){return `<div class="art thumb" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}<img src="https://i.ytimg.com/vi/${x.id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>`}
 const SB_URL='https://mdulvyiuzsvqwkppacwy.supabase.co',SB_KEY='sb_publishable_ybhfrueGMkgDCLbSmkkvxg_-ZxkR2AX';
 const sbSave=(kind,data,email)=>fetch(SB_URL+'/rest/v1/submissions',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind:String(kind).slice(0,200),email:email?String(email).slice(0,200):null,data,page:location.hash.slice(0,300)})}).then(r=>{if(!r.ok)throw new Error('sb '+r.status)});
-/* Beta access: log each page a tester opens and send revoked testers back to the beta page (supabase/beta_activity.sql). */
-(()=>{let N=null;try{N=JSON.parse(localStorage.getItem('torch-nda')||'null')}catch(e){}if(!N||!N.c)return;let last='';
-const ping=()=>{const pg=location.hash||'#home';if(pg===last)return;last=pg;fetch(SB_URL+'/rest/v1/rpc/beta_ping',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({c:N.c,p:pg,s:innerWidth+'x'+innerHeight})}).then(r=>r.ok?r.json():null).then(ok=>{if(ok===false){try{localStorage.removeItem('torch-nda')}catch(e){}location.replace('beta/?revoked=1')}}).catch(()=>{})};
-ping();addEventListener('hashchange',ping)})();
+/* Beta activity: log each page a tester opens, by their Cloudflare Access login email (supabase/beta_seen.sql). Access itself is the lock. */
+(()=>{let N=null;try{N=JSON.parse(localStorage.getItem('torch-nda')||'null')}catch(e){}let em=N&&N.e||'',last='';
+const ping=()=>{if(!em)return;const pg=location.hash||'#home';if(pg===last)return;last=pg;fetch(SB_URL+'/rest/v1/rpc/beta_seen',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({e:em,p:pg,s:innerWidth+'x'+innerHeight})}).catch(()=>{})};
+fetch('/cdn-cgi/access/get-identity',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.email)em=String(j.email).toLowerCase()}).catch(()=>{}).finally(()=>{ping();addEventListener('hashchange',ping)})})();
 /* Beta Feedback button: on every page, saves to Supabase submissions (+ optional screenshot to the private "feedback" bucket). */
 const NDA=(()=>{try{return JSON.parse(localStorage.getItem('torch-nda')||'null')}catch(e){return null}})();
 function fbOpen(){if(document.getElementById('fbm'))return;let rate=0;const m=document.createElement('div');m.id='fbm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Beta feedback');
@@ -736,7 +736,7 @@ function fbOpen(){if(document.getElementById('fbm'))return;let rate=0;const m=do
     btn.disabled=true;btn.textContent='Sending…';let shot='';
     if(f){const ext=(f.type.split('/')[1]||'png').replace('jpeg','jpg'),path=`${new Date().toISOString().slice(0,10)}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
       try{const r=await fetch(SB_URL+'/storage/v1/object/feedback/'+path,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':f.type,'x-upsert':'false'},body:f});if(r.ok)shot='feedback/'+path}catch(e){}}
-    const data={rating:rate||'',comment:c,page:location.hash||'#home',page_title:document.title,screenshot:shot||(f?'(upload failed)':''),tester:NDA&&NDA.n||'',tester_email:NDA&&NDA.e||'',invite:NDA&&NDA.c||'',screen:innerWidth+'x'+innerHeight,device:navigator.userAgent};
+    const data={rating:rate||'',comment:c,page:location.hash||'#home',page_title:document.title,screenshot:shot||(f?'(upload failed)':''),tester:NDA&&NDA.n||'',tester_email:NDA&&NDA.e||'',screen:innerWidth+'x'+innerHeight,device:navigator.userAgent};
     try{await sbSave('Torch beta feedback (on-site)',data,data.tester_email);msg.textContent='';m.querySelector('.in').innerHTML='<h3>Thank you! 🔥</h3><p>Your feedback went straight to the TORCH team.</p><div class="row2"><span></span><button type="button" class="btn" id="fbx2">Close</button></div>';m.querySelector('#fbx2').onclick=close}
     catch(e){btn.disabled=false;btn.textContent='Send';msg.textContent='That did not send. Please try again in a minute.'}}}
 if(NDA){const b=document.createElement('button');b.id='fbk';b.type='button';b.textContent='Feedback';b.onclick=fbOpen;document.body.appendChild(b)}

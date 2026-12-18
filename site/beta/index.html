@@ -160,7 +160,6 @@
       lead:"Thanks for helping us build the home for Christian music charts, news and media. This takes about 10 minutes. Your answers save on this device as you go, so you can come back any time.",
       nda:true,
       qs:[
-        {id:"invite", type:"text", label:"Invite code", req:true, hint:"From your beta invite. Ask info@feudedieu.com if you don't have one."},
         {id:"name", type:"text", label:"Full legal name", req:true, auto:"name"},
         {id:"email", type:"email", label:"Email", req:true, auto:"email"},
         {id:"location", type:"text", label:"City, state / country", auto:"address-level2"},
@@ -426,30 +425,25 @@
     if(current<STEPS.length-1) show(current+1); else submit();
   });
 
-  /* ---------- Beta gate: invite code + NDA sign-off ---------- */
+  /* ---------- Beta NDA sign-off (access itself is the Cloudflare email login) ---------- */
   var NEXT = (function(){ var m=location.search.match(/[?&]next=([^&]*)/); var h=m?decodeURIComponent(m[1]):""; return /^#[A-Za-z0-9_\-%.]*$/.test(h)?h:""; })();
   document.getElementById("opentorch").href = "../" + NEXT;
   function sbPost(path, body, extra){ return fetch(SB_URL+path,{method:"POST",headers:Object.assign({apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},extra||{}),body:JSON.stringify(body)}); }
   function welcome(){ document.getElementById("inbox").style.display="block"; window.scrollTo({top:0,behavior:"smooth"}); }
   document.getElementById("later").addEventListener("click",function(){ document.getElementById("inbox").style.display="none"; });
   function signNda(){
-    var code=String(data.invite||"").trim();
-    next.disabled=true; next.textContent="Checking…";
-    sbPost("/rest/v1/rpc/beta_check",{c:code}).then(function(r){
-      if(r.status===404) return true;            // invite list not set up yet: let them in
-      if(!r.ok) throw new Error("check "+r.status);
-      return r.json();
-    }).catch(function(){ return true; })        // network hiccup: don't lock testers out
-    .then(function(ok){
-      if(ok!==true){ next.disabled=false; next.textContent="Agree & start"; flash(stepsEl.querySelector('[data-q="invite"]'),"That invite code didn't work. Check it, or email info@feudedieu.com."); return; }
-      data.nda_signed_at=data.nda_signed_at||new Date().toISOString(); save();
-      var rec={name:data.name,email:data.email,location:data.location||"",signature:data.signature,invite:code,nda_version:NDA_VERSION,signed_at:data.nda_signed_at,agree_nda:!!data.agree_nda,agree_age:!!data.agree_age,device:navigator.userAgent};
-      sbPost("/rest/v1/submissions",{kind:"Torch beta NDA signed",email:String(data.email||"").slice(0,200),data:rec,page:"beta"},{Prefer:"return=minimal"}).catch(function(){});
-      fetch(SUBMIT_TO,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.assign({_subject:"Torch beta NDA signed: "+(data.name||""),_template:"table",_captcha:"false"},rec))}).catch(function(){});
-      try{ localStorage.setItem("torch-nda",JSON.stringify({n:data.name,e:data.email,c:code,v:NDA_VERSION,at:data.nda_signed_at})); }catch(e){}
-      next.disabled=false; show(1); welcome();
-    });
+    data.nda_signed_at=data.nda_signed_at||new Date().toISOString(); save();
+    var rec={name:data.name,email:data.email,login_email:LOGIN||"",location:data.location||"",signature:data.signature,nda_version:NDA_VERSION,signed_at:data.nda_signed_at,agree_nda:!!data.agree_nda,agree_age:!!data.agree_age,device:navigator.userAgent};
+    sbPost("/rest/v1/submissions",{kind:"Torch beta NDA signed",email:String(LOGIN||data.email||"").slice(0,200),data:rec,page:"beta"},{Prefer:"return=minimal"}).catch(function(){});
+    fetch(SUBMIT_TO,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.assign({_subject:"Torch beta NDA signed: "+(data.name||""),_template:"table",_captcha:"false"},rec))}).catch(function(){});
+    try{ localStorage.setItem("torch-nda",JSON.stringify({n:data.name,e:LOGIN||data.email,v:NDA_VERSION,at:data.nda_signed_at})); }catch(e){}
+    show(1); welcome();
   }
+  /* Approved testers sign in through Cloudflare Access; its identity endpoint tells us their login email. */
+  var LOGIN="";
+  fetch("/cdn-cgi/access/get-identity",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(j&&j.email){ LOGIN=String(j.email).toLowerCase(); if(!data.email){ data.email=LOGIN; save(); var el=document.querySelector('[name="email"],#q_email,[data-q="email"] input'); if(el&&!el.value) el.value=LOGIN; } }
+  }).catch(function(){});
   try{ if(localStorage.getItem("torch-nda") && current===0) current=1; }catch(e){}
 
   /* ---------- Submit ---------- */
