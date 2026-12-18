@@ -41,10 +41,9 @@ jobs:
       - name: Look up new artist photos
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
         run: python scripts/avatars.py && python scripts/countries.py && python scripts/socials.py
-      - name: Take this week's media outlet snapshot (Fridays, or when run by hand)
+      - name: Take the media and creator snapshot (daily, so creator growth can be measured)
         if: github.event_name != 'push'
-        run: |
-          if [ "$(date -u +%u)" = 5 ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then python scripts/outlets.py; fi
+        run: python scripts/outlets.py
       - name: Build the charts
         run: python scripts/build.py && python scripts/build_media.py
       - name: Producer credits from Genius

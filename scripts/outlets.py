@@ -79,7 +79,16 @@ def youtube(ref):
         vids.append({"id": g(r"<yt:videoId>([^<]+)"), "t": html.unescape(g(r"<title>([^<]*)") or "")[:110],
                      "p": (g(r"<published>([^<]+)") or "")[:10], "v": int(g(r'views="(\d+)"') or 0)})
     tt = re.search(r"tiktok\.com(?:/|%2F)(?:@|%40)([\w.]+)", h)
-    return {"tt": tt.group(1) if tt else None, "id": cid, "subs": num(subs.group(1)) if subs else None, "im": img.group(1) if img else "", "vids": vids}
+    rec = {"tt": tt.group(1) if tt else None, "id": cid, "subs": num(subs.group(1)) if subs else None, "im": img.group(1) if img else "", "vids": vids}
+    # The About panel has the channel's lifetime views across every video, and its video count.
+    a = get(f"https://www.youtube.com/channel/{cid}/about") or ""
+    tv = re.search(r'"viewCountText":"([\d,.]+) views?"', a) or re.search(r'"viewCountText":\{"simpleText":"([\d,.]+) views?"', a)
+    vc = re.search(r'"videoCountText":"([\d,.]+[KMB]?) videos?"', a)
+    if tv:
+        rec["views"] = int(re.sub(r"\D", "", tv.group(1)))
+    if vc:
+        rec["nv"] = num(vc.group(1))
+    return rec
 
 
 def instagram(handle):
@@ -161,7 +170,8 @@ def main():
     tr = sum(1 for r in out.values() if r.get("tranco"))
     tl = sum(1 for r in out.values() if r["links"].get("tiktok"))
     tt = sum(1 for r in out.values() if r.get("tt"))
-    print(f"outlets {day}: {len(out)} outlets, {yt} YouTube channels, {ig} Instagram counts, {tl} TikTok links, {tt} TikTok counts, {tr} Tranco ranks")
+    tv = sum(1 for r in out.values() if (r.get("yt") or {}).get("views"))
+    print(f"outlets {day}: {len(out)} outlets, {yt} YouTube channels, {tv} with total views, {ig} Instagram counts, {tl} TikTok links, {tt} TikTok counts, {tr} Tranco ranks")
 
 
 if __name__ == "__main__":

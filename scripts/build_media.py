@@ -8,6 +8,12 @@ Torch Media Score (0-100), from free public numbers:
 Reach and activity are scored on a log scale against the top outlet, so a page with
 10x the followers scores higher, but not 10x higher. Until there is a month of history,
 growth is left out and the other three are scaled up to fill 100.
+
+Torch Creator Score (0-100), for the Creators tab (YouTube channels):
+  Views 80%        lifetime views across all of the channel's videos
+  Subscribers 20%  YouTube subscribers
+Creators also get subscriber growth and view growth since the snapshot about a week
+earlier (or the oldest one there is), for their own charts.
 Writes site/media.json and keeps chart history in data/media_history.json.
 """
 import csv, json, math
@@ -16,6 +22,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 W = {"reach": 40, "activity": 30, "growth": 15, "traffic": 15}
+CW = {"views": 80, "subs": 20}
 CATS = ["Music news & reviews", "Radio", "Social pages", "Worship resources", "Christian news & culture", "TV & streaming", "Industry"]
 CCATS = ["Culture, podcasts & faith", "Spirit-filled teaching", "Evangelism & apologetics", "Bible teaching & explainers"]
 GENRES = ["Hip-Hop", "CCM / Pop", "Gospel", "Southern Gospel", "Rock & Metal", "Worship", "All genres"]
@@ -38,6 +45,10 @@ def main():
     cur = snaps[-1] if snaps else {"date": date.today().isoformat(), "outlets": {}}
     today = d(cur["date"])
     old = next((s for s in snaps[:-1] if (today - d(s["date"])).days >= 25), None)
+    # Creator growth: from the newest snapshot a week or more old, else the oldest earlier one.
+    prior = [s for s in snaps[:-1] if d(s["date"]) < today]
+    wk = [s for s in prior if (today - d(s["date"])).days >= 7]
+    base = wk[-1] if wk else (prior[0] if prior else None)
 
     def reach_of(o, rec):
         ig = (rec or {}).get("ig") or i(o["ig_n"])
@@ -71,11 +82,22 @@ def main():
         out.append({"k": o["key"], "n": o["name"], "cat": o["category"], "g": o["genre"], "c": o["country"], "web": o["website"],
                     "f": i(o["founded"]), "e": i(o["ended"]), "bio": o["bio"], "links": links, "nets": nets, "reach": reach,
                     "act": act, "up": len(recent), "gr": growth, "tr": rec.get("tranco"), "im": y.get("im", ""), "logo": rec.get("logo", ""),
-                    "vids": sorted(y.get("vids", []), key=lambda v: v["p"], reverse=True)[:6], "sec": o.get("section") or "media"})
+                    "vids": sorted(y.get("vids", []), key=lambda v: v["p"], reverse=True)[:15], "sec": o.get("section") or "media"})
+        x = out[-1]
+        if x["sec"] == "creators":
+            x["tv"] = y.get("views") or sum(v["v"] for v in y.get("vids", []))
+            x["nv"] = y.get("nv")
+            y0 = ((base or {}).get("outlets", {}).get(o["key"]) or {}).get("yt") or {}
+            if base and y0:
+                x["gd"] = (today - d(base["date"])).days
+                if y.get("subs") and y0.get("subs"):
+                    x["gs"] = y["subs"] - y0["subs"]
+                if y.get("views") and y0.get("views"):
+                    x["gv"] = y["views"] - y0["views"]
 
     has_growth = old is not None
-    for sec in ("media", "creators"):
-        score([x for x in out if x["sec"] == sec], has_growth, sec == "creators")
+    score([x for x in out if x["sec"] == "media"], has_growth, False)
+    cscore([x for x in out if x["sec"] == "creators"])
     out.sort(key=lambda x: (-x["sc"], -x["reach"]))
     finish(out, cur, has_growth, bool(snaps))
 
@@ -97,6 +119,16 @@ def score(out, has_growth, creators):
         x["sc"] = round(sum(W[k] * v for k, v in p.items()) * 100 / tot, 1)
 
 
+def cscore(out):
+    top_v = max((x["tv"] for x in out), default=0) or 1
+    top_s = max((x["nets"]["yt"] or 0 for x in out), default=0) or 1
+    for x in out:
+        p = {"views": math.log10(1 + x["tv"]) / math.log10(1 + top_v),
+             "subs": math.log10(1 + (x["nets"]["yt"] or 0)) / math.log10(1 + top_s)}
+        x["parts"] = {k: round(100 * v) for k, v in p.items()}
+        x["sc"] = round(sum(CW[k] * v for k, v in p.items()), 1)
+
+
 def finish(out, cur, has_growth, snaps):
     hp = ROOT / "data/media_history.json"
     hist = json.loads(hp.read_text(encoding="utf-8")) if hp.exists() else {}
@@ -105,12 +137,14 @@ def finish(out, cur, has_growth, snaps):
 
     def chart(key, lst):
         h = hist.setdefault(key, {})
-        h[day] = [x["k"] for x in lst]
+        # Snapshots are daily now, but the media charts move weekly: record Fridays (and a first entry).
+        if d(day).weekday() == 4 or not h:
+            h[day] = [x["k"] for x in lst]
         dates = sorted(t for t in h if t < day)
         last = h[dates[-1]] if dates else []
         res = []
         for n, x in enumerate(lst, 1):
-            ranks = [h[t].index(x["k"]) + 1 for t in sorted(h) if x["k"] in h[t]]
+            ranks = [h[t].index(x["k"]) + 1 for t in sorted(h) if t != day and x["k"] in h[t]] + [n]
             res.append([x["k"], n, last.index(x["k"]) + 1 if x["k"] in last else None, min(ranks), len(ranks)])
         charts[key] = res
 
@@ -134,7 +168,7 @@ def finish(out, cur, has_growth, snaps):
         hk = "cr:All" if x["sec"] == "creators" else "All"
         x["h"] = [[t, hist[hk][t].index(x["k"]) + 1 if x["k"] in hist[hk][t] else None] for t in sorted(hist[hk])]
 
-    data = {"asof": day, "snap": bool(snaps), "weights": W, "growth": has_growth, "cats": [c for c in CATS if "cat:" + c in charts], "ccats": [c for c in CCATS if "cr:cat:" + c in charts],
+    data = {"asof": day, "snap": bool(snaps), "weights": W, "cweights": CW, "growth": has_growth, "cats": [c for c in CATS if "cat:" + c in charts], "ccats": [c for c in CCATS if "cr:cat:" + c in charts],
             "genres": [g for g in GENRES if "genre:" + g in charts], "charts": charts, "outlets": {x["k"]: x for x in out}}
     if snaps:
         hp.write_text(json.dumps(hist, separators=(",", ":")), encoding="utf-8")
