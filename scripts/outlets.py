@@ -43,9 +43,11 @@ def links_from_site(site):
     if not h:
         return out
     h = html.unescape(h)
-    yt = re.search(r"youtube\.com/(channel/UC[\w-]{22}|@[\w.-]+|c/[\w.-]+|user/[\w.-]+)", h)
-    if yt:
-        out["youtube"] = yt.group(1)
+    # Social icons usually appear in both header and footer, while embedded videos link to other
+    # channels once, so take the most-linked channel rather than the first.
+    yts = [m.group(1) for m in re.finditer(r"youtube\.com/(channel/UC[\w-]{22}|@[\w.-]+|c/[\w.-]+|user/[\w.-]+)", h)]
+    if yts:
+        out["youtube"] = max(set(yts), key=yts.count)
     for k, pat in (("instagram", r"instagram\.com/([\w.]+)"), ("facebook", r"facebook\.com/([\w.-]+)"), ("x", r"(?<![\w-])(?:twitter|x)\.com/(\w+)")):
         for m in re.finditer(pat, h):
             v = m.group(1).strip(".")
@@ -64,7 +66,8 @@ def youtube(ref):
     cid = (re.search(r'"externalId":"(UC[\w-]{22})"', h) or re.search(r'channel/(UC[\w-]{22})', h) or [None, None])[1]
     if not cid:
         return None
-    subs = re.search(r'"(?:simpleText|content)":"([\d.,]+[KMB]?) subscribers"', h)
+    head = h[h.find("pageHeaderViewModel"):] if "pageHeaderViewModel" in h else h
+    subs = re.search(r'"([\d.,]+\s?[KMB]?) subscribers?"', head) or re.search(r'([\d.,]+\s?[KMB]?) subscribers', head)
     img = re.search(r'og:image" content="https://yt3\.(?:googleusercontent|ggpht)\.com/([^"=]+)', h)
     vids = []
     x = get(f"https://www.youtube.com/feeds/videos.xml?playlist_id=UULF{cid[2:]}") or get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}") or ""
