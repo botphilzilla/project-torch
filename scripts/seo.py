@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
-BASE = "https://botphilzilla.github.io/project-torch/"
+BASE = "https://torchcharts.com/"
 INDEX = False
 OUT = SITE / "p"
 
