@@ -18,8 +18,8 @@ import urllib.request
 ROOT = Path(__file__).resolve().parent.parent
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36 TorchNews",
       "Accept": "application/rss+xml, application/atom+xml, application/xml, text/xml, text/html;q=0.8, */*;q=0.5"}
-PER_OUTLET = 8
-KEEP = 200
+PER_OUTLET = 30
+KEEP = 2000
 SNIP = 180
 MAX_AGE_DAYS = 45
 
