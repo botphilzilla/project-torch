@@ -168,6 +168,12 @@ def main():
             ch = True
         if ch:
             f.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # Search index of albums and EPs across all artists (site search).
+    idx = []
+    for f in sorted(OUT.glob("*.json")):
+        j = json.loads(f.read_text(encoding="utf-8"))
+        idx += [[r["id"], r["ti"], j["k"], (r.get("d") or "")[:4], r.get("c", "")] for r in j["al"] if r["ty"] != "single"]
+    (ROOT / "site/disco_index.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"discography: {done} artists refreshed, {sl} Songlink lookups, {len(todo) - done} still to fetch")
 
 

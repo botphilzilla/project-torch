@@ -105,7 +105,7 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 <a href="#promote" data-v="promote">Promote</a>
 <a href="#submit" data-v="submit">Submit</a>
 </nav>
-<form class="gs" id="gs" role="search"><input id="gq" type="search" placeholder="Search artists and songs" aria-label="Search artists and songs" autocomplete="off" enterkeyhint="search"></form>
+<form class="gs" id="gs" role="search"><input id="gq" type="search" placeholder="Search TORCH" aria-label="Search all of TORCH" autocomplete="off" enterkeyhint="search"></form>
 </div>
 </header>
 <div class="wrap">
@@ -797,19 +797,45 @@ function outlet(){
 }
 const fold=t=>(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 let SI=null,SIP=null;
+const SPAGES=[['Torch Hot 100','#songs','songs chart hot 100 top songs'],['Top artists','#artists','artists chart'],['Rising','#rising','rising trending'],['New releases','#new','new releases music'],['Shorts chart','#shorts','shorts'],['Classic hymns','#hymns','hymns hymnal'],['Media outlets','#media','media outlets magazines radio blogs'],['Creators','#creators','creators youtubers'],['Churches','#churches','churches sermons pastors'],['Producers','#producers','producers beatmakers'],['Record labels','#labels','labels record'],['Countries and languages','#countries','countries languages world'],['News','#news','news headlines breaking'],['Events','#events','events concerts tours festivals tickets'],['Chart symbols & records','#symbols','symbols records emojis badges insights'],['Promote on TORCH','#promote','promote advertise promotion'],['Submit','#submit','submit artist song outlet'],['About TORCH','#about','about mission'],['Contact','#contact','contact email'],['Artist sign in / claim profile','#account','account sign in claim verified']];
+let DXI=null,DXP=null;function loadDX(){if(!DXP)DXP=fetch('disco_index.json?v='+(D&&D.asof||''),{cache:'no-store'}).then(r=>r.ok?r.json():[]).catch(()=>[]).then(j=>{DXI=j;if(st.v==='search')search()});return DXP}
 function search(){
   const q=fold(st.q).trim();
-  if(!q){view.innerHTML=`<div class="vh"><div><h2>Search</h2><p>Type an artist or song name above.</p></div></div>`;return}
+  if(!q){view.innerHTML=`<div class="vh"><div><h2>Search</h2><p>Search all of TORCH: artists, songs, albums, news, events, outlets, creators, churches, producers, labels, hymns and pages.</p></div></div>`;return}
   const words=q.split(/\s+/);const hit=t=>{const f=fold(t);return words.every(w=>f.includes(w))};
   const arts=D.index.filter(x=>hit(x.a)).sort((a,b)=>(fold(a.a).startsWith(q)?0:1)-(fold(b.a).startsWith(q)?0:1)||a.a.localeCompare(b.a)).slice(0,40);
   if(!SI){view.innerHTML=`<div class="vh"><div><h2>Searching…</h2></div></div>`;loadSI();return}
+  if(!M&&!MP){MP=fetch('media.json?v='+D.asof).then(r=>r.json()).then(j=>{M=j;if(st.v==='search')search()}).catch(()=>{MP=null})}
+  if(!NW)loadNW().then(()=>{if(st.v==='search')search()});if(!EV)loadEV().then(()=>{if(st.v==='search')search()});if(!DXI)loadDX();
   const songs=[],rank={};D.songs.All.forEach((x,i)=>rank[x.id]=i+1);
-  for(const x of SI){if(words.every(w=>x.f.includes(w)))songs.push(x)}
+  for(const x of SI){if(words.every(w=>x.q.includes(w)))songs.push(x)}
   const sl=songs.slice(0,40);
-  view.innerHTML=`<div class="vh"><div><h2>Results for “${esc(st.q.trim())}”</h2><p>${arts.length} artist${arts.length===1?'':'s'} · ${songs.length} song${songs.length===1?'':'s'}</p></div></div><div class="sres">`+
-  (arts.length?`<h3>Artists</h3><ol class="list" style="list-style:none">${arts.map(x=>`<li class="row"><div class="rk"></div>${avatar(x.k,x.a)}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by"><span class="gn">${esc(x.g)}</span>${x.c?' · '+esc(x.c):''}</div></div><div class="nums"></div></li>`).join('')}</ol>`:'')+
-  (sl.length?`<h3>Songs</h3><ol class="list" style="list-style:none">${sl.map(x=>`<li class="row"><div class="rk" style="font-size:15px">${rank[x.id]?'#'+rank[x.id]:''}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a>${FT(x)} · <span class="gn">${esc(x.s||x.g)}</span></div></div><div class="nums"><b>${fmt(x.v)}</b>views</div></li>`).join('')}</ol>`:'')+
-  (!arts.length&&!sl.length?`<p class="empty">Nothing found. Try part of a name, like “lecrae” or “elevation”.</p>`:'')+`</div>`;
+  const AN=k=>(D.index.find(x=>x.k===k)||{}).a||'';
+  const albs=(DXI||[]).filter(r=>hit(r[1]+' '+AN(r[2]))).slice(0,24);
+  const outs=M?Object.values(M.outlets).filter(o=>hit(o.n+' '+(o.cat||'')+' '+(o.c||''))):[];
+  const SEC={media:'Media outlets',creators:'Creators',churches:'Churches'};
+  const news=NW?(NW.items||[]).filter(x=>hit(x.t+' '+x.o)).slice(0,10):[];
+  const evs=EV?(EV.events||[]).filter(e=>hit([e.a,e.tour,e.v,e.c,e.r,e.cn].join(' '))).slice(0,10):[];
+  const prods=PR?PR.producers.filter(p=>hit(p.n)).slice(0,10):[];
+  const labs=LB?LB.labels.filter(l=>!l.ind&&hit(l.n)).slice(0,10):[];
+  const hyms=HY?HY.filter(h=>hit(h.t+' '+(h.w||''))).slice(0,10):[];
+  const pages=SPAGES.filter(([t,,k])=>hit(t+' '+k));
+  const sec=(t,n,body)=>n?`<h3>${t} <small>${n}</small></h3>${body}`:'';
+  const ol=(l,f)=>`<ol class="list" style="list-style:none">${l.map(f).join('')}</ol>`;
+  const counts=[[arts.length,'artist','artists'],[songs.length,'song','songs'],[albs.length,'release','releases'],[outs.length,'outlet, creator or church','outlets, creators and churches'],[news.length,'news story','news stories'],[evs.length,'event','events'],[prods.length+labs.length+hyms.length+pages.length,'more','more']].filter(x=>x[0]).map(([n,a,b])=>n+' '+(n===1?a:b));
+  const tot=arts.length+songs.length+albs.length+outs.length+news.length+evs.length+prods.length+labs.length+hyms.length+pages.length;
+  view.innerHTML=`<div class="vh"><div><h2>Results for “${esc(st.q.trim())}”</h2><p>${counts.join(' · ')||'No results'}</p></div></div><div class="sres">`+
+  sec('Pages',pages.length,`<div class="slinks">${pages.map(([t,h])=>`<a class="pill" href="${h}">${esc(t)}</a>`).join('')}</div>`)+
+  sec('Artists',arts.length,ol(arts,x=>`<li class="row"><div class="rk"></div>${avatar(x.k,x.a)}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by"><span class="gn">${esc(x.g)}</span>${x.c?' · '+esc(x.c):''}</div></div><div class="nums"></div></li>`))+
+  sec('Songs',songs.length,ol(sl,x=>`<li class="row"><div class="rk" style="font-size:15px">${rank[x.id]?'#'+rank[x.id]:''}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · <span class="gn">${esc(x.s||x.g)}</span></div></div><div class="nums"><b>${fmt(x.v)}</b>views</div></li>`))+
+  sec('Albums &amp; releases',albs.length,`<div class="dgrid">${albs.map(r=>`<a class="dcard" href="#album-${r[0]}-${esc(r[2])}"><span class="dimg">${r[4]?`<img src="${DCV(r[4],250)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span><b>${esc(r[1])}</b><small>${esc(AN(r[2]))}${r[3]?' · '+r[3]:''}</small></a>`).join('')}</div>`)+
+  ['media','creators','churches'].map(k=>{const l=outs.filter(o=>(o.sec||'media')===k).slice(0,10);return sec(SEC[k],l.length,ol(l,o=>`<li class="row"><div class="rk"></div>${oav(o)}<div><a class="ti" href="#outlet-${esc(o.k)}">${esc(o.n)}</a><div class="by"><span class="gn">${esc(o.cat||'')}</span>${o.c?' · '+esc(o.c):''}</div></div><div class="nums"></div></li>`))}).join('')+
+  sec('News',news.length,`<div class="nwg">${news.map(nwCard).join('')}</div>`)+
+  sec('Events',evs.length,`<ol class="evl">${evs.map(evRow).join('')}</ol>`)+
+  sec('Producers',prods.length,`<div class="slinks">${prods.map(p=>`<a class="pill" href="#producer-${esc(p.k)}">${esc(p.n)}</a>`).join('')}</div>`)+
+  sec('Record labels',labs.length,`<div class="slinks">${labs.map(l=>`<a class="pill" href="#label-${esc(l.k)}">${esc(l.n)}</a>`).join('')}</div>`)+
+  sec('Hymns',hyms.length,`<div class="slinks">${hyms.map(h=>`<a class="pill" href="${HPG(h)}">${esc(h.t)}</a>`).join('')}</div>`)+
+  (!tot?`<p class="empty">Nothing found. Try part of a name, like “lecrae”, “elevation” or “amazing grace”.</p>`:'')+`</div>`;
 }
 document.getElementById('gs').addEventListener('submit',e=>{e.preventDefault();document.getElementById('gq').blur();if(location.hash!=='#search')location.hash='search';else{st.q=document.getElementById('gq').value;render()}});
 document.getElementById('gq').addEventListener('input',e=>{st.q=e.target.value;if(st.v!=='search'){history.replaceState(null,'','#search');st.v='search'}render()});
@@ -916,7 +942,7 @@ let HY=null,HYM=null;fetch('hymns.json',{cache:'no-cache'}).then(r=>r.ok?r.json(
 const hn=s=>String(s).normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
 const hymnOf=x=>{if(!HYM)return null;let c=String(x.t).replace(/\s*[\(\[][^\)\]]*[\)\]]/g,'').split(/\s+[-–|•]\s+/);if(c.length>1&&c[0].toLowerCase().includes(String(x.a).toLowerCase().slice(0,5)))c=c.slice(1);for(const p of c.flatMap(v=>v.split(/\s*\/\s*/))){const i=HYM[hn(p)];if(i!=null)return HY[i]}return null};
 const HYL=h=>`https://hymnary.org/search?qu=${encodeURIComponent(h.t)}%20in%3Atexts`;
-function loadSI(){if(!SIP)SIP=fetch('search.json?v='+D.asof).then(r=>r.json()).then(j=>{const A={};D.index.forEach(x=>A[x.k]=x);SI=j.map(([id,t,k,v,p])=>({id,t,k,v,p,a:(A[k]||{}).a||'',g:(A[k]||{}).g||'',f:fold(t+' '+((A[k]||{}).a||''))}));if(st.v==='search')search();if(st.v==='hymn')render()}).catch(()=>{SIP=null})}
+function loadSI(){if(!SIP)SIP=fetch('search.json?v='+D.asof).then(r=>r.json()).then(j=>{const A={};D.index.forEach(x=>A[x.k]=x);SI=j.map(([id,t,k,v,p])=>({id,t,k,v,p,a:(A[k]||{}).a||'',g:(A[k]||{}).g||'',q:fold(t+' '+((A[k]||{}).a||''))}));if(st.v==='search')search();if(st.v==='hymn')render()}).catch(()=>{SIP=null})}
 const hslug=t=>String(t).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const HPG=h=>'#hymn-'+hslug(h.t);
 function hymn(){
@@ -1001,7 +1027,7 @@ function churchInfo(o){const c=o.ci||{},R=[];
 function route(){const h=location.hash.slice(1);try{gtag('event','page_view',{page_location:location.href,page_path:location.pathname+(h?'#'+h:''),page_title:document.title})}catch(e){}if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}if(h==='account'||h.startsWith('account-')){st.v='account';st.ack=h.slice(8);render();scrollTo(0,0);return}if(h.startsWith('checkout-')){st.v='checkout';st.co=h.slice(9);render();scrollTo(0,0);return}if(h.startsWith('hymn-')){st.v='hymn';st.hy=h.slice(5);st.n=50;render();scrollTo(0,0);return}if(h.startsWith('label-')){st.v='label';st.lk=h.slice(6);render();scrollTo(0,0);return}if(h.startsWith('producer-')){st.v='producer';st.pk=h.slice(9);render();scrollTo(0,0);return}if(h.startsWith('outlet-')){st.v='outlet';st.ok=h.slice(7);render();scrollTo(0,0);return}if(/^(country|language|genre)-/.test(h)){const m=h.indexOf('-');st.v='insight';st.ins=[h.slice(0,m),decodeURIComponent(h.slice(m+1))];render();scrollTo(0,0);return}if(h.startsWith('album-')){st.v='album';st.alb=h.slice(6);render();scrollTo(0,0);return}if(h==='symbols'||h.startsWith('symbols-')){st.v='symbols';st.sy=h.slice(8);render();if(!st.sy)scrollTo(0,0);return}if(h==='search'){st.v='search';st.q=document.getElementById('gq').value;render();return}msClose();st.v=['home','songs','artists','rising','new','media','creators','producers','promote','news','events','submit','contact','about','countries','thanks','shorts','churches','hymns','campaign','labels'].includes(h)?h:'home';st.n=50;render()}
 function tabsOn(){const t=['home'].includes(st.v)?'home':['media','creators','churches','outlet'].includes(st.v)?'media':st.v==='search'?'search':['songs','artists','rising','new','shorts','producers','artist','producer','insight','countries','labels','label','hymn'].includes(st.v)?'songs':'more';document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.t===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function msClose(){const m=document.getElementById('msheet');if(m)m.remove()}
-function msOpen(){if(document.getElementById('msheet')){msClose();return}const m=document.createElement('div');m.id='msheet';m.className='msheet';m.innerHTML=`<input id="mq" type="search" placeholder="Search artists and songs" enterkeyhint="search">${[['songs','Songs'],['artists','Top artists'],['rising','Rising'],['new','New releases'],['shorts','Shorts'],['hymns','Classic hymns'],['creators','Creators'],['churches','Churches'],['producers','Producers'],['labels','Record labels'],['countries','Countries'],['news','News'],['events','Events'],['promote','Promote'],['submit','Submit'],['about','About us'],['contact','Contact'],['account','Artist sign in']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')}`;document.body.appendChild(m);m.querySelector('#mq').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value;msClose();document.getElementById('gq').value=q;st.q=q;location.hash='search';if(location.hash==='#search')render()}})}
+function msOpen(){if(document.getElementById('msheet')){msClose();return}const m=document.createElement('div');m.id='msheet';m.className='msheet';m.innerHTML=`<input id="mq" type="search" placeholder="Search TORCH" enterkeyhint="search">${[['songs','Songs'],['artists','Top artists'],['rising','Rising'],['new','New releases'],['shorts','Shorts'],['hymns','Classic hymns'],['creators','Creators'],['churches','Churches'],['producers','Producers'],['labels','Record labels'],['countries','Countries'],['news','News'],['events','Events'],['promote','Promote'],['submit','Submit'],['about','About us'],['contact','Contact'],['account','Artist sign in']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')}`;document.body.appendChild(m);m.querySelector('#mq').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value;msClose();document.getElementById('gq').value=q;st.q=q;location.hash='search';if(location.hash==='#search')render()}})}
 function ddClose(){const m=document.getElementById('ddm');m.hidden=true;document.getElementById('ddb').setAttribute('aria-expanded','false')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ddClose()});
 document.addEventListener('click',e=>{
