@@ -64,10 +64,27 @@ def feed(row):
             if v["id"] not in seen:
                 v["sh"] = True
                 vids.append(v)
+    # YouTube Music plays: the artist's auto-generated "Artist - Topic" channel (data/topics.csv, found by topics.py).
+    # Its art tracks are marked tp; build.py merges them with the artist's own upload of the same song.
+    tid = TOPICS.get(row["key"])
+    if tid:
+        for url in (base + f"channel_id={tid}", base + f"playlist_id=UULP{tid[2:]}"):
+            tx = get(url)
+            for v in parse(tx) if tx else []:
+                if v["id"] not in seen and not v["sh"]:
+                    v["tp"] = 1
+                    vids.append(v)
+                    seen.add(v["id"])
     return row["key"], vids
 
 
+TOPICS = {}
+
+
 def main():
+    tp = ROOT / "data/topics.csv"
+    if tp.exists():
+        TOPICS.update({r["key"]: r["topic_id"] for r in csv.DictReader(open(tp, encoding="utf-8")) if r["topic_id"].startswith("UC")})
     rows = list(csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8")))
     out = {}
     t0 = time.time()

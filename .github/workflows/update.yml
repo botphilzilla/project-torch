@@ -46,7 +46,9 @@ jobs:
         run: python scripts/discover.py || echo "artist discovery failed"
       - name: Take this week's snapshot
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
-        run: python scripts/resolve.py && python scripts/fetch.py
+        run: |
+          python scripts/topics.py || echo "topic channel lookup failed"
+          python scripts/resolve.py && python scripts/fetch.py
       - name: Look up new artist photos
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
         run: python scripts/avatars.py && python scripts/countries.py && python scripts/socials.py

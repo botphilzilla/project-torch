@@ -165,7 +165,8 @@ def merge(songs):
         if len(g) == 1:
             out.append(g[0])
             continue
-        g.sort(key=lambda y: -y["v"])
+        # Show the artist's own upload (title, video) when there is one; Topic art tracks only add their views.
+        g.sort(key=lambda y: (bool(y.get("tp")), -y["v"]))
         top = dict(g[0])
         top["v"] = sum(y["v"] for y in g)
         top["sc"] = sum(y["sc"] for y in g)
@@ -177,7 +178,8 @@ def merge(songs):
 
 
 def song_ok(v):
-    return not v["sh"] and not NON.search(v["t"]) and not MIXES.search(v["t"]) and MUS.search(v["t"])
+    # Topic art tracks (YouTube Music) are always songs, titled with just the song name.
+    return not v["sh"] and not NON.search(v["t"]) and not MIXES.search(v["t"]) and (MUS.search(v["t"]) or v.get("tp"))
 
 
 def load(p):
@@ -270,7 +272,7 @@ def main():
                     else:
                         continue
                     if age <= 730:
-                        songs.append({**base, **xm(v), "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": gain, "d": age, "p": v["p"], "sc": gain})
+                        songs.append({**base, **xm(v), "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": gain, "d": age, "p": v["p"], "sc": gain, **({"tp": 1} if v.get("tp") else {})})
                     total += gain
                 else:
                     if age <= 365:
