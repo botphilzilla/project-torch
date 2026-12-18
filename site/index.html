@@ -38,7 +38,7 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 .stats b{display:block;font:900 30px/1 Archivo,sans-serif;color:#1a0800}
 .stats span{font-size:13px;color:#3a1a08}
 .no1{background:#1a0800;color:#fff;border-radius:22px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;text-decoration:none}
-.no1 .big{font:900 120px/.8 Archivo,sans-serif;color:var(--flame)}
+.art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.art:not(.thumb){border-radius:50%}.no1 .cover{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;grid-column:1/-1;display:block}.no1 .big{font:900 120px/.8 Archivo,sans-serif;color:var(--flame)}
 .no1 .k{font-size:12px;font-weight:700;color:#ffb69b}
 .no1 h2{font-size:26px;margin:6px 0;color:#fff}
 .no1 .by{color:#ffd9cb;font-weight:600}
@@ -66,7 +66,7 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 <div><b id="s-vid">–</b><span>videos counted</span></div>
 </div>
 </div>
-<a class="no1" id="no1" href="#songs"><div class="big">1</div><div><div class="k">No. 1 this week · all genres</div><h2 id="n1t">Loading…</h2><div class="by" id="n1a"></div><div class="m" id="n1m"></div></div></a>
+<a class="no1" id="no1" href="#songs"><img class="cover" id="n1i" alt="" hidden><div class="big">1</div><div><div class="k">No. 1 this week · all genres</div><h2 id="n1t">Loading…</h2><div class="by" id="n1a"></div><div class="m" id="n1m"></div></div></a>
 </div>
 </div>
 </header>
@@ -97,7 +97,7 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 .row{display:grid;grid-template-columns:56px 52px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 4px;border-bottom:1px solid var(--line)}
 .rk{font:900 28px/1 Archivo,sans-serif;text-align:center}
 .mv{display:block;font:700 11px Inter,sans-serif;color:var(--mute);margin-top:4px}
-.art{width:52px;height:52px;border-radius:10px;display:grid;place-items:center;font:900 22px Archivo,sans-serif;color:#fff}
+.art{position:relative;overflow:hidden;width:52px;height:52px;border-radius:10px;display:grid;place-items:center;font:900 22px Archivo,sans-serif;color:#fff}
 .ti{font-weight:700;font-size:16px;display:block;color:var(--ink);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ti:hover{color:var(--link)}
 .by{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -192,18 +192,18 @@ const promo=(where)=>`<div class="promo"><span class="tag" style="margin:0">Prom
 function songs(){
   const l=filt(D.songs[st.g]);
   const label=st.s!=='All'?st.s:st.g==='All'?'Torch Hot 100':st.g+' Hot 50';
-  let rows=l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${mv(x)}</div><div class="art" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}</div><div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · <span class="gn">${esc(x.s||x.g)}</span></div></div><div class="nums"><b>${D.mode==='weekly'?'+'+fmt(x.w):fmt(x.v)}</b>${D.mode==='weekly'?'this week · '+meta(x):fmt(x.sc)+'/day · '+ago(x.d)}</div></li>`+(i===9?'</ol>'+promo(label)+'<ol class="list" start="11">':'')).join('');
+  let rows=l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${mv(x)}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · <span class="gn">${esc(x.s||x.g)}</span></div></div><div class="nums"><b>${D.mode==='weekly'?'+'+fmt(x.w):fmt(x.v)}</b>${D.mode==='weekly'?'this week · '+meta(x):fmt(x.sc)+'/day · '+ago(x.d)}</div></li>`+(i===9?'</ol>'+promo(label)+'<ol class="list" start="11">':'')).join('');
   view.innerHTML=`<div class="vh"><div><h2>${esc(label)}</h2><p>${D.mode==='weekly'?'Songs ranked by YouTube views gained this week.':'Songs ranked by YouTube views per day since upload, last 45 days.'} Tap a song to watch it.</p></div></div>`+(l.length?`<ol class="list">${rows}</ol>`:`<p class="empty">No songs in this lane yet for this week.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
 function artists(){
   const l=filt(D.artists[st.g]);
   const srch=`<form class="find" id="find"><label for="q">Find an artist</label><input id="q" list="al" placeholder="Type a name" autocomplete="off"><datalist id="al">${D.index.map(x=>`<option value="${esc(x.a)}">`).join('')}</datalist><button class="btn">Open</button></form>`;
   const label=(st.s!=='All'?st.s:st.g==='All'?'All genres':st.g)+': top artists';
-  view.innerHTML=srch+`<div class="vh"><div><h2>${esc(label)}</h2><p>${D.mode==='weekly'?'Ranked by views gained this week across all their songs.':'Ranked by total views on each artist&#39;s uploads from the past year, across all their songs.'}</p></div></div>`+(l.length?`<ol class="list">${l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${D.mode==='weekly'?mv(x):''}</div><div class="art" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}</div><div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by"><span class="gn">${esc(x.s||x.g)}</span>${x.c?' · '+esc(x.c):''} · Top: ${esc(x.top)}</div></div><div class="nums"><b>${D.mode==='weekly'?'+':''}${fmt(x.sc)}</b>${D.mode==='weekly'?meta(x):x.n+' uploads'}</div></li>`).join('')}</ol>`:`<p class="empty">No artists in this lane yet.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
+  view.innerHTML=srch+`<div class="vh"><div><h2>${esc(label)}</h2><p>${D.mode==='weekly'?'Ranked by views gained this week across all their songs.':'Ranked by total views on each artist&#39;s uploads from the past year, across all their songs.'}</p></div></div>`+(l.length?`<ol class="list">${l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${D.mode==='weekly'?mv(x):''}</div>${avatar(x.k,x.a)}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by"><span class="gn">${esc(x.s||x.g)}</span>${x.c?' · '+esc(x.c):''} · Top: ${esc(x.top)}</div></div><div class="nums"><b>${D.mode==='weekly'?'+':''}${fmt(x.sc)}</b>${D.mode==='weekly'?meta(x):x.n+' uploads'}</div></li>`).join('')}</ol>`:`<p class="empty">No artists in this lane yet.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
 function fresh(){
   const l=filt(D.fresh);
-  view.innerHTML=`<div class="vh"><div><h2>New releases</h2><p>Official uploads from tracked artists in the last 14 days, newest first.</p></div></div>`+promo('New Releases')+(l.length?`<ol class="list" style="list-style:none">${l.slice(0,st.n).map(x=>`<li class="row"><div class="rk" style="font-size:13px;font-family:Inter;font-weight:700">${esc(x.p.slice(5).replace('-','/'))}</div><div class="art" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}</div><div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · <span class="gn">${esc(x.s||x.g)}</span></div></div><div class="nums"><b>${fmt(x.v)}</b>views</div></li>`).join('')}</ol>`:`<p class="empty">Nothing new in this lane in the last two weeks.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
+  view.innerHTML=`<div class="vh"><div><h2>New releases</h2><p>Official uploads from tracked artists in the last 14 days, newest first.</p></div></div>`+promo('New Releases')+(l.length?`<ol class="list" style="list-style:none">${l.slice(0,st.n).map(x=>`<li class="row"><div class="rk" style="font-size:13px;font-family:Inter;font-weight:700">${esc(x.p.slice(5).replace('-','/'))}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · <span class="gn">${esc(x.s||x.g)}</span></div></div><div class="nums"><b>${fmt(x.v)}</b>views</div></li>`).join('')}</ol>`:`<p class="empty">Nothing new in this lane in the last two weeks.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
 const P=[['Genre chart slot','One week on any genre chart, between rows'],['Hot 100 slot','One week on the all-genre chart'],['New Releases spotlight','Pinned above the release list for one week'],['Home takeover','The No. 1 panel area for one week'],['Release bundle','Chart slot, spotlight and a social post, launch week']];
 function promote(){
@@ -218,7 +218,7 @@ function artist(){
     const best=ch.length?ch[0][1]:null;
     st.hm=st.hm||'rank';
     view.innerHTML=`<a class="back" href="#artists">← Top artists</a>
-    <div class="ahead"><div class="art big" style="background:${col(p.a)}" aria-hidden="true">${esc(p.a[0]||'')}</div><div><h2>${esc(p.a)}</h2><div class="by">${esc(p.s||p.g)}${p.c?' · '+esc(p.c):''}${p.ch?` · <a href="${esc(p.ch)}" target="_blank" rel="noopener">YouTube channel</a>`:' · No YouTube channel found yet'}</div></div></div>
+    <div class="ahead">${avatar(p.k,p.a,' big',p.im)}<div><h2>${esc(p.a)}</h2><div class="by">${esc(p.s||p.g)}${p.c?' · '+esc(p.c):''}${p.ch?` · <a href="${esc(p.ch)}" target="_blank" rel="noopener">YouTube channel</a>`:' · No YouTube channel found yet'}</div></div></div>
     <div class="kpis">${ch.map(([n,c])=>`<div><b>${c.now?'#'+c.now:'–'}</b><span>${esc(n)}</span><small>Peak #${c.pk} · ${c.wk} wk${c.wk>1?'s':''}</small></div>`).join('')||'<div><b>–</b><span>Not on the artist charts this week</span></div>'}<div><b>${p.songs.length}</b><span>songs tracked</span></div></div>
     <section class="hist"><div class="hh"><h3>Chart history</h3><div class="pills"><button class="pill" data-hm="rank" aria-pressed="${st.hm==='rank'}">Rank</button><button class="pill" data-hm="views" aria-pressed="${st.hm==='views'}">Total views</button></div></div><svg id="hsvg" role="img" aria-label="Chart history"></svg><p class="note" id="hnote"></p></section>
     <h3 class="sh">All songs</h3>
@@ -256,6 +256,9 @@ function render(){
   if(st.v==='artist'){document.getElementById('subs').innerHTML='';return artist()}
   ({songs,artists,new:fresh,promote})[st.v]();
 }
+const AVU=(h,s)=>`https://yt3.googleusercontent.com/${h}=s${s}-c-k-c0x00ffffff-no-rj`;
+function avatar(k,a,cls='',im){const h=im||(D.av&&D.av[k]);return `<div class="art${cls}" style="background:${col(a)}" aria-hidden="true">${esc(a[0]||'')}${h?`<img src="${AVU(h,cls?240:120)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`}
+function thumb(x){return `<div class="art thumb" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}<img src="https://i.ytimg.com/vi/${x.id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>`}
 function route(){const h=location.hash.slice(1);if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}st.v=['songs','artists','new','promote'].includes(h)?h:'songs';st.n=50;render()}
 document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
@@ -273,7 +276,7 @@ fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
   document.getElementById('s-vid').textContent=d.counts.videos.toLocaleString();
   {const f=x=>new Date(x+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});const end=new Date(d.asof+'T12:00:00');end.setDate(end.getDate()-1);const e=end.getFullYear()+'-'+String(end.getMonth()+1).padStart(2,'0')+'-'+String(end.getDate()).padStart(2,'0');document.getElementById('asof').textContent=d.prev?f(d.prev)+' to '+f(e):f(d.asof)}
   const t=d.songs.All[0];
-  if(t){document.getElementById('n1t').textContent=t.t;document.getElementById('n1a').textContent=t.a;document.getElementById('n1m').textContent=d.mode==='weekly'?'+'+fmt(t.w)+' views this week · '+fmt(t.v)+' total':fmt(t.v)+' views · '+fmt(t.sc)+' a day · '+ago(t.d);document.getElementById('no1').href=yt(t.id);document.getElementById('no1').target='_blank'}
+  if(t){const ci=document.getElementById('n1i');ci.src='https://i.ytimg.com/vi/'+t.id+'/hqdefault.jpg';ci.hidden=false;ci.onerror=()=>ci.hidden=true;document.getElementById('n1t').textContent=t.t;document.getElementById('n1a').textContent=t.a;document.getElementById('n1m').textContent=d.mode==='weekly'?'+'+fmt(t.w)+' views this week · '+fmt(t.v)+' total':fmt(t.v)+' views · '+fmt(t.sc)+' a day · '+ago(t.d);document.getElementById('no1').href=yt(t.id);document.getElementById('no1').target='_blank'}
   route();
 }).catch(()=>{view.innerHTML='<p class="empty">The chart data did not load. Try reloading the page.</p>'});
 }

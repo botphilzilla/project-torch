@@ -31,6 +31,9 @@ jobs:
       - name: Take this week's snapshot
         if: github.event_name != 'push'
         run: python scripts/fetch.py
+      - name: Look up new artist photos
+        if: github.event_name != 'push'
+        run: python scripts/avatars.py
       - name: Build the charts
         run: python scripts/build.py
       - name: Save snapshot and history

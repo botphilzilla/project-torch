@@ -127,6 +127,9 @@ def main():
         return {"now": now, "pk": min(ranks), "wk": len(ranks)}
 
     index = []
+    avp = ROOT / "data/avatars.json"
+    AV = json.loads(avp.read_text()) if avp.exists() else {}
+    data["av"] = {k: AV[a["channel_id"]] for k, a in artists.items() if AV.get(a["channel_id"])}
     for k, a in artists.items():
         allv, views = {}, []
         for s in snaps:
@@ -153,7 +156,7 @@ def main():
             p = place(key, k)
             if p:
                 charts[label] = {**p, "h": series(key, k)}
-        page = {"k": k, "a": a["artist"], "g": g, "s": sub(a), "c": a["country"], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "charts": charts, "views": views, "songs": tracks}
+        page = {"k": k, "a": a["artist"], "g": g, "s": sub(a), "c": a["country"], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], ""), "charts": charts, "views": views, "songs": tracks}
         (adir / f"{k}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         index.append({"k": k, "a": a["artist"], "g": g})
     data["index"] = sorted(index, key=lambda x: x["a"].lower())
