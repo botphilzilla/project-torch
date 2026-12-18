@@ -13,7 +13,7 @@ Three sources, merged:
 
 Fix a wrong Wikidata match in data/awards_qid.csv (key,qid): a Q-id forces that item, "-" blocks matching for the artist.
 """
-import csv, json, os, re, time, urllib.parse, urllib.request
+import csv, json, os, re, time, urllib.error, urllib.parse, urllib.request
 from collections import defaultdict
 from datetime import date, datetime
 from pathlib import Path
@@ -71,15 +71,26 @@ CHRISTIAN = re.compile(r"christian|gospel|worship|ccm|praise|inspirational|relig
 MUSIC_TYPES = "wd:Q5 wd:Q215380 wd:Q5741069 wd:Q2088357 wd:Q9212979 wd:Q281643 wd:Q56816954 wd:Q105543609"
 
 
-def sparql(q, tries=3):
+FAILED = []
+
+
+def sparql(q, tries=6):
+    """Run a query; Wikidata rate-limits bursts (HTTP 429), so wait it out and pace every call."""
     body = urllib.parse.urlencode({"query": q, "format": "json"}).encode()
     for a in range(tries):
         try:
             req = urllib.request.Request(API, data=body, headers={**UA, "Content-Type": "application/x-www-form-urlencoded"})
-            return json.loads(urllib.request.urlopen(req, timeout=90).read())["results"]["bindings"]
+            out = json.loads(urllib.request.urlopen(req, timeout=120).read())["results"]["bindings"]
+            time.sleep(2.5)
+            return out
+        except urllib.error.HTTPError as e:
+            wait = int(e.headers.get("Retry-After") or 0) or 20 * (a + 1)
+            print("  wikidata", e.code, "- waiting", wait, "s")
+            time.sleep(min(wait, 120))
         except Exception as e:
             print("  wikidata retry", a + 1, str(e)[:120])
-            time.sleep(8 * (a + 1))
+            time.sleep(15 * (a + 1))
+    FAILED.append(q[:80])
     return None
 
 
@@ -159,8 +170,8 @@ def fetch_awards(qmap):
     """{qid: [entries]} plus genres and enwiki links."""
     out, genres, wiki = defaultdict(list), defaultdict(set), {}
     qs = list(qmap)
-    for i in range(0, len(qs), 60):
-        vals = " ".join("wd:" + q for q in qs[i:i + 60])
+    for i in range(0, len(qs), 25):
+        vals = " ".join("wd:" + q for q in qs[i:i + 25])
         rs = sparql(f"""SELECT ?item ?r ?award ?awardLabel ?parentLabel ?time ?cerLabel ?workLabel ?ref WHERE {{
           VALUES ?item {{ {vals} }}
           {{ ?item p:P166 ?st . ?st ps:P166 ?award . BIND("win" AS ?r) }} UNION {{ ?item p:P1411 ?st . ?st ps:P1411 ?award . BIND("nom" AS ?r) }}
@@ -229,7 +240,7 @@ def refresh(artists):
             kept += 1
             if aw.get(q):
                 items[k] = aw[q]
-    print(f"  kept {kept} of {len(cand)} name matches; {len(items)} artists with awards")
+    print(f"  kept {kept} of {len(cand)} name matches; {len(items)} artists with awards; {len(FAILED)} queries failed")
     return {"updated": date.today().isoformat(), "qid": qmap, "wiki": {k: wiki[q] for k, q in qmap.items() if q in wiki}, "items": items}
 
 
