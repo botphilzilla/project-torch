@@ -2,7 +2,7 @@
 
 Uses YouTube's public channel feeds (no API key). Writes data/snapshots/YYYY-MM-DD.json.
 """
-import csv, html, json, re, sys, time, urllib.request
+import csv, html, json, re, sys, time, urllib.error, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -11,11 +11,19 @@ ROOT = Path(__file__).resolve().parent.parent
 UA = {"User-Agent": "Mozilla/5.0"}
 
 
+GONE = set()  # feeds that answered 404 (no such playlist or channel): answered at once, without slow in-call retries
+
+
 def get(url):
     for attempt in range(3):
         try:
-            x = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25).read().decode("utf-8", "ignore")
+            x = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20).read().decode("utf-8", "ignore")
             return x if "<entry>" in x else ""
+        except urllib.error.HTTPError as e:
+            if e.code in (400, 404):
+                GONE.add(url)
+                return None
+            time.sleep(2 + attempt * 3)
         except Exception:
             time.sleep(2 + attempt * 3)
     return None
@@ -62,6 +70,7 @@ def feed(row):
 def main():
     rows = list(csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8")))
     out = {}
+    t0 = time.time()
     with ThreadPoolExecutor(8) as ex:
         for k, vids in ex.map(feed, rows):
             if vids:
@@ -69,7 +78,7 @@ def main():
     # YouTube's feeds fail now and then under load: try the misses again, slower.
     for wait, workers in ((20, 3), (60, 2)):
         miss = [r for r in rows if r["channel_id"] and r["key"] not in out]
-        if not miss:
+        if not miss or time.time() - t0 > 25 * 60:
             break
         time.sleep(wait)
         with ThreadPoolExecutor(workers) as ex:
@@ -80,6 +89,9 @@ def main():
     day = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
     path = ROOT / f"data/snapshots/{day}.json"
     path.write_text(json.dumps({"date": day, "artists": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    dead = sorted(r["key"] for r in rows if r["channel_id"] and r["key"] not in out and "https://www.youtube.com/feeds/videos.xml?channel_id=" + r["channel_id"] in GONE)
+    if dead:
+        print(f"{len(dead)} channel IDs do not exist on YouTube: {', '.join(dead[:40])}")
     print(f"{day}: {len(out)} channels, {sum(len(v) for v in out.values())} videos")
 
 
