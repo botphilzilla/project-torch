@@ -89,6 +89,7 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 </style>
 <main class="wrap">
 <div class="ctl" id="ctl">
+<div class="pills" id="periods" role="group" aria-label="Chart period"></div>
 <div class="pills" id="regions" role="group" aria-label="Country"></div>
 <div class="pills" id="genres" role="group" aria-label="Genre"></div>
 <div class="src"><span class="lbl">Source</span><button class="pill" aria-pressed="true">YouTube</button><button class="pill off" disabled>Apple Music <span class="tag">Not active yet</span></button><button class="pill off" disabled>Spotify <span class="tag">Not active yet</span></button></div>
@@ -184,20 +185,23 @@ const C=['#ff4f17','#2340d8','#7b2cbf','#0a7d4f','#c2185b','#00838f','#6d4c41','
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'K':String(n);
 const col=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return C[Math.abs(h)%C.length]};
-const st={g:'All',s:'All',n:50,v:'songs',r:'World'};
+const st={g:'All',s:'All',n:50,v:'songs',r:'World',p:'week'};
 let D=null;
 const view=document.getElementById('view');
 const ago=d=>d<1?'today':d<2?'1 day ago':Math.round(d)+' days ago';
 const mv=x=>x.lw==null?'<span class="mv" style="color:var(--flame2)">'+(x.wk>1?'RE':'NEW')+'</span>':x.lw>x.r?'<span class="mv" style="color:var(--up)">▲'+(x.lw-x.r)+'</span>':x.lw<x.r?'<span class="mv" style="color:var(--down)">▼'+(x.r-x.lw)+'</span>':'<span class="mv">–</span>';
-const meta=x=>D.mode==='weekly'?(x.lw?'LW '+x.lw+' · ':'')+'Peak '+x.pk+' · '+x.wk+(x.wk>1?' wks':' wk'):'';
+const GW=()=>st.p!=='week'||D.mode==='weekly';const PW=()=>({day:'today',week:'this week',month:'this month'})[st.p];const PL=()=>st.p==='day'?'Daily · ':st.p==='month'?'Monthly · ':'';
+const meta=x=>GW()?(x.lw?(st.p==='day'?'Yest. ':st.p==='month'?'LM ':'LW ')+x.lw+' · ':'')+'Peak '+x.pk+' · '+x.wk+(st.p==='day'?(x.wk>1?' days':' day'):st.p==='month'?(x.wk>1?' days':' day'):(x.wk>1?' wks':' wk')):'';
 const yt=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
 
 const FL={"United States":"🇺🇸","Brazil":"🇧🇷","Nigeria":"🇳🇬","United Kingdom":"🇬🇧","Canada":"🇨🇦","India":"🇮🇳","Ghana":"🇬🇭","Australia":"🇦🇺","South Africa":"🇿🇦","Jamaica":"🇯🇲","Uganda":"🇺🇬","Mexico":"🇲🇽","Sweden":"🇸🇪","Kenya":"🇰🇪","Philippines":"🇵🇭","Colombia":"🇨🇴","Argentina":"🇦🇷","France":"🇫🇷","Germany":"🇩🇪","New Zealand":"🇳🇿","Norway":"🇳🇴","Italy":"🇮🇹","Puerto Rico":"🇵🇷","Dominican Republic":"🇩🇴","Netherlands":"🇳🇱","Spain":"🇪🇸","Indonesia":"🇮🇩","DR Congo":"🇨🇩","Peru":"🇵🇪","South Korea":"🇰🇷","Finland":"🇫🇮","Trinidad and Tobago":"🇹🇹","Rwanda":"🇷🇼","Tanzania":"🇹🇿","Zimbabwe":"🇿🇼","Zambia":"🇿🇲","Cameroon":"🇨🇲","Côte d'Ivoire":"🇨🇮","Portugal":"🇵🇹","Chile":"🇨🇱","Guatemala":"🇬🇹","Venezuela":"🇻🇪","Haiti":"🇭🇹","Ireland":"🇮🇪"};
 const RN=r=>r==='World'?'World':r==='United States'?'USA':r==='United Kingdom'?'UK':r;
-function LS(kind,g){g=g||st.g;if(st.r==='World')return kind==='songs'?D.songs[g]:D.artists[g];const m=(kind==='songs'?D.rsongs:D.rartists)[st.r]||{};return m[g]||[]}
+function LS(kind,g){g=g||st.g;if(st.p!=='week'&&D.periods&&D.periods[st.p]){const P=D.periods[st.p];return (kind==='songs'?P.songs:P.artists)[g]||[]}if(st.r==='World')return kind==='songs'?D.songs[g]:D.artists[g];const m=(kind==='songs'?D.rsongs:D.rartists)[st.r]||{};return m[g]||[]}
 function pills(){
+  const pe=document.getElementById('periods');const PS=D.periods||{};
+  pe.innerHTML=(st.v==='songs'||st.v==='artists')?`<span class="lbl">Period</span> `+[['day','Daily'],['week','Weekly'],['month','Monthly']].map(([k,t])=>k==='week'||PS[k]?`<button class="pill" aria-pressed="${st.p===k}" data-p="${k}">${t}</button>`:`<button class="pill off" disabled>${t} <span class="tag">${k==='day'?'Starts tomorrow':'Starts in 30 days'}</span></button>`).join(''):'';
   const rg=document.getElementById('regions');
-  if(st.v==='promote'){rg.innerHTML=''}else rg.innerHTML=`<span class="lbl">Chart</span> `+(()=>{const all=D.regions||[];let show=st.rall?all:all.slice(0,5);if(!st.rall&&st.r!=='World'&&!show.includes(st.r))show=[...show,st.r];const b=['World',...show].map(r=>`<button class="pill" aria-pressed="${st.r===r}" data-r="${esc(r)}">${r==='World'?'🌍':(FL[r]||'')} ${esc(RN(r))}</button>`).join('');const rest=all.length-5;return b+(rest>0?`<button class="pill more-r" data-more="1" aria-expanded="${!!st.rall}">${st.rall?'− Fewer':'+ '+rest+' more'}</button>`:'')})()+(st.r!=='World'?`<span class="rnote">Artists from ${esc(RN(st.r))}. Views counted worldwide.</span>`:'');
+  if(st.v==='promote'||((st.v==='songs'||st.v==='artists')&&st.p!=='week')){rg.innerHTML=''}else rg.innerHTML=`<span class="lbl">Chart</span> `+(()=>{const all=D.regions||[];let show=st.rall?all:all.slice(0,5);if(!st.rall&&st.r!=='World'&&!show.includes(st.r))show=[...show,st.r];const b=['World',...show].map(r=>`<button class="pill" aria-pressed="${st.r===r}" data-r="${esc(r)}">${r==='World'?'🌍':(FL[r]||'')} ${esc(RN(r))}</button>`).join('');const rest=all.length-5;return b+(rest>0?`<button class="pill more-r" data-more="1" aria-expanded="${!!st.rall}">${st.rall?'− Fewer':'+ '+rest+' more'}</button>`:'')})()+(st.r!=='World'?`<span class="rnote">Artists from ${esc(RN(st.r))}. Views counted worldwide.</span>`:'');
   const g=document.getElementById('genres');
   g.innerHTML=D.genres.filter(x=>x==='All'||LS('songs',x).length||LS('artists',x).length).map(x=>`<button class="pill" aria-pressed="${st.g===x}" data-g="${esc(x)}">${x==='All'?'All genres':x==='Christmas'?'🎄 Christmas':esc(x)}</button>`).join('');
   const sb=document.getElementById('subs');
@@ -212,15 +216,15 @@ function filt(l){return l.filter(x=>(st.g==='All'||x.g===st.g)&&(st.s==='All'||x
 const promo=(where)=>`<div class="promo"><span class="tag" style="margin:0">Promoted</span><div style="flex:1;min-width:200px"><b>Your release here</b><br><span>A paid slot on the ${esc(where)} chart. Sits between rows and never changes rank. Not active yet.</span></div><a href="#promote">See packages</a></div>`;
 function songs(){
   const l=filt(LS('songs'));
-  const label=(st.r==='World'?'':RN(st.r)+' ')+(st.s!=='All'?st.s:st.g==='All'?(st.r==='World'?'Torch Hot 100':'Hot 100'):st.g+' Hot 50');
-  let rows=l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${mv(x)}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · <span class="gn">${esc(x.s||x.g)}</span>${x.u?' · '+x.u+' uploads combined':''}${pc(x)}</div></div><div class="nums"><b>${D.mode==='weekly'?'+'+fmt(x.w):fmt(x.v)}</b>${D.mode==='weekly'?'this week · '+meta(x):fmt(x.sc)+'/day · '+ago(x.d)}</div></li>`+(i===9?'</ol>'+promo(label)+'<ol class="list" start="11">':'')).join('');
-  view.innerHTML=`<div class="vh"><div><h2>${esc(label)}</h2><p>${D.mode==='weekly'?'Songs ranked by YouTube views gained this week.':'Songs ranked by YouTube views per day since upload, last 45 days.'} Tap a song to watch it.</p></div></div>`+(l.length?`<ol class="list">${rows}</ol>`:`<p class="empty">No songs in this lane yet for this week.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
+  const label=PL()+(st.r==='World'?'':RN(st.r)+' ')+(st.s!=='All'?st.s:st.g==='All'?(st.r==='World'?'Torch Hot 100':'Hot 100'):st.g+' Hot 50');
+  let rows=l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${mv(x)}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · <span class="gn">${esc(x.s||x.g)}</span>${x.u?' · '+x.u+' uploads combined':''}${pc(x)}</div></div><div class="nums"><b>${GW()?'+'+fmt(x.w):fmt(x.v)}</b>${GW()?PW()+' · '+meta(x):fmt(x.sc)+'/day · '+ago(x.d)}</div></li>`+(i===9?'</ol>'+promo(label)+'<ol class="list" start="11">':'')).join('');
+  view.innerHTML=`<div class="vh"><div><h2>${esc(label)}</h2><p>${GW()?(st.p==='day'?'Songs ranked by YouTube views gained since yesterday.':st.p==='month'?'Songs ranked by YouTube views gained over the last 30 days.':'Songs ranked by YouTube views gained this week.'):'Songs ranked by YouTube views per day since upload, last 45 days.'} Tap a song to watch it.</p></div></div>`+(l.length?`<ol class="list">${rows}</ol>`:`<p class="empty">No songs in this lane yet for this week.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
 function artists(){
   const l=filt(LS('artists'));
   const srch=`<form class="find" id="find"><label for="q">Find an artist</label><input id="q" list="al" placeholder="Type a name" autocomplete="off"><datalist id="al">${D.index.map(x=>`<option value="${esc(x.a)}">`).join('')}</datalist><button class="btn">Open</button></form>`;
-  const label=(st.r==='World'?'':RN(st.r)+' · ')+(st.s!=='All'?st.s:st.g==='All'?'All genres':st.g)+': top artists';
-  view.innerHTML=`<div class="vh"><div><h2>${esc(label)}</h2><p>${D.mode==='weekly'?'Ranked by views gained this week across all their songs.':'Ranked by total views on each artist&#39;s uploads from the past year, across all their songs.'}</p></div></div>`+(l.length?`<ol class="list">${l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${D.mode==='weekly'?mv(x):''}</div>${avatar(x.k,x.a)}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by"><span class="gn">${esc(x.s||x.g)}</span>${x.c?' · '+esc(x.c):''} · Top: ${esc(x.top)}</div></div><div class="nums"><b>${D.mode==='weekly'?'+':''}${fmt(x.sc)}</b>${D.mode==='weekly'?meta(x):x.n+' uploads'}</div></li>`).join('')}</ol>`:`<p class="empty">No artists in this lane yet.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
+  const label=PL()+(st.r==='World'?'':RN(st.r)+' · ')+(st.s!=='All'?st.s:st.g==='All'?'All genres':st.g)+': top artists';
+  view.innerHTML=`<div class="vh"><div><h2>${esc(label)}</h2><p>${GW()?(st.p==='day'?'Ranked by views gained since yesterday across all their songs.':st.p==='month'?'Ranked by views gained over the last 30 days across all their songs.':'Ranked by views gained this week across all their songs.'):'Ranked by total views on each artist&#39;s uploads from the past year, across all their songs.'}</p></div></div>`+(l.length?`<ol class="list">${l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${GW()?mv(x):''}</div>${avatar(x.k,x.a)}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by"><span class="gn">${esc(x.s||x.g)}</span>${x.c?' · '+esc(x.c):''} · Top: ${esc(x.top)}</div></div><div class="nums"><b>${GW()?'+':''}${fmt(x.sc)}</b>${GW()?meta(x):x.n+' uploads'}</div></li>`).join('')}</ol>`:`<p class="empty">No artists in this lane yet.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
 function fresh(){
   const l=filt(D.fresh);
@@ -362,6 +366,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.mc){st.mc=b.dataset.mc;render();return}
   if(b.dataset.mm){st.mm=b.dataset.mm;render();return}
+  if(b.dataset.p){st.p=b.dataset.p;st.r='World';st.n=50;render();return}
   if(b.dataset.more){st.rall=!st.rall;pills();return}
   if(b.dataset.r){st.r=b.dataset.r;st.n=50;if(st.g!=='All'&&!LS('songs').length&&!LS('artists').length)st.g='All';st.s='All';render()}
   if(b.dataset.g){st.g=b.dataset.g;st.s='All';st.n=50;render()}

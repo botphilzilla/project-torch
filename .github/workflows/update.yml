@@ -2,7 +2,7 @@ name: Weekly update
 
 on:
   schedule:
-    - cron: "17 5 * * 5"    # Fridays 05:17 UTC = Thursday 11:17 PM Central, closing the Fri–Thu week
+    - cron: "17 5 * * *"    # Daily 05:17 UTC = 11:17 PM Central. Fridays close the Fri–Thu weekly chart; every day feeds the daily and monthly charts
   workflow_dispatch:
     inputs:
       media_only:
@@ -41,20 +41,23 @@ jobs:
       - name: Look up new artist photos
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
         run: python scripts/avatars.py && python scripts/countries.py
-      - name: Take this week's media outlet snapshot
+      - name: Take this week's media outlet snapshot (Fridays, or when run by hand)
         if: github.event_name != 'push'
-        run: python scripts/outlets.py
+        run: |
+          if [ "$(date -u +%u)" = 5 ] || [ "${{ github.event_name }}" = workflow_dispatch ]; then python scripts/outlets.py; fi
       - name: Build the charts
         run: python scripts/build.py && python scripts/build_media.py
       - name: Producer credits from Genius
         env:
           GENIUS_ACCESS_TOKEN: ${{ secrets.GENIUS_ACCESS_TOKEN }}
         run: python scripts/producers.py
+      - name: Shrink older daily snapshots
+        run: python scripts/prune.py
       - name: Save snapshot and history
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add data site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json
+          git add -A data && git add site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
           git pull --rebase --autostash -X theirs origin main
           git push

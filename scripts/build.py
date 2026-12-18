@@ -4,7 +4,7 @@ With two snapshots at least 5 days apart, songs and artists are ranked by views 
 since the previous snapshot. With only one, songs are ranked by views per day since upload.
 Keeps chart history in data/history.json and writes site/data.json plus site/artists/<key>.json.
 """
-import csv, json, re, shutil, unicodedata
+import csv, gzip, json, re, shutil, unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -158,11 +158,18 @@ def main():
     artists = {r["key"]: r for r in csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8"))}
     snaps = [load(p) for p in sorted((ROOT / "data/snapshots").glob("*.json"))]
     snaps = remap_hubs(artists, snaps)
-    cur = snaps[-1]
+    latest = snaps[-1]
+    # The weekly chart closes on Fridays: it compares the latest Friday snapshot with the one a week before.
+    fridays = [s for s in snaps if d(s["date"]).weekday() == 4]
+    cur = fridays[-1] if fridays else latest
     today = d(cur["date"])
-    prev = next((s for s in reversed(snaps[:-1]) if (today - d(s["date"])).days >= 5), None)
+    prev = next((s for s in reversed(snaps) if (today - d(s["date"])).days >= 5), None)
     pv = {v["id"]: v["v"] for vids in (prev["artists"].values() if prev else []) for v in vids}
     mode = "weekly" if prev else "first"
+    # Views on every video on each day we have, for the daily and monthly charts.
+    views = {s["date"]: {v["id"]: v["v"] for vids in s["artists"].values() for v in vids} for s in snaps}
+    for p in sorted((ROOT / "data/daily").glob("*.json.gz")):
+        views.setdefault(p.name[:10], json.loads(gzip.decompress(p.read_bytes())))
 
     cp = ROOT / "data/countries.json"
     CC = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else {}
@@ -171,58 +178,65 @@ def main():
     def sub(a):
         return a["subgenre"] if a["genre"] in SUBS and a["subgenre"] else ""
 
-    songs, arts = [], []
-
-    def xm(v):
-        if XMAS.search(v["t"]):
-            return {"g": "Christmas", "s": "", "xm": 1}
-        if EDM.search(v["t"]) and a["genre"] != "Electronic & Dance":
-            return {"g": "Electronic & Dance", "s": ""}
-        return {}
-    for k, vids in cur["artists"].items():
-        a = artists.get(k)
-        if not a:
-            continue
-        base = {"k": k, "a": a["artist"], "g": a["genre"], "s": sub(a), "cn": CN[k]}
-        total, n, best = 0, 0, None
-        for v in vids:
-            if not song_ok(v):
+    def rank(cur, pv, prev_date):
+        """Songs and artists ranked by views gained since prev_date, or by views per day when there is no earlier snapshot."""
+        today = d(cur["date"])
+        songs, arts = [], []
+        for k, vids in cur["artists"].items():
+            a = artists.get(k)
+            if not a:
                 continue
-            age = max((today - d(v["p"])).days, 2)
-            if prev:
-                if v["id"] in pv:
-                    gain = max(v["v"] - pv[v["id"]], 0)
-                elif d(v["p"]) > d(prev["date"]):
-                    gain = v["v"]
-                else:
+
+            def xm(v):
+                if XMAS.search(v["t"]):
+                    return {"g": "Christmas", "s": "", "xm": 1}
+                if EDM.search(v["t"]) and a["genre"] != "Electronic & Dance":
+                    return {"g": "Electronic & Dance", "s": ""}
+                return {}
+            base = {"k": k, "a": a["artist"], "g": a["genre"], "s": sub(a), "cn": CN[k]}
+            total, n, best = 0, 0, None
+            for v in vids:
+                if not song_ok(v):
                     continue
-                if age <= 730:
-                    songs.append({**base, **xm(v), "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": gain, "d": age, "p": v["p"], "sc": gain})
-                total += gain
-            else:
-                if age <= 365:
-                    total += v["v"]
-                if age <= 45:
-                    songs.append({**base, **xm(v), "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": None, "d": age, "p": v["p"], "sc": round(v["v"] / age)})
-            n += 1
-            if not best or v["v"] > best["v"]:
-                best = v
-        if n and total > 0 and not a.get("hub"):
-            arts.append({**base, "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}", "sc": total, "n": n, "top": best["t"][:90] if best else ""})
-    songs = merge(songs)
+                age = max((today - d(v["p"])).days, 2)
+                if prev_date:
+                    if v["id"] in pv:
+                        gain = max(v["v"] - pv[v["id"]], 0)
+                    elif d(v["p"]) > d(prev_date):
+                        gain = v["v"]
+                    else:
+                        continue
+                    if age <= 730:
+                        songs.append({**base, **xm(v), "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": gain, "d": age, "p": v["p"], "sc": gain})
+                    total += gain
+                else:
+                    if age <= 365:
+                        total += v["v"]
+                    if age <= 45:
+                        songs.append({**base, **xm(v), "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": None, "d": age, "p": v["p"], "sc": round(v["v"] / age)})
+                n += 1
+                if not best or v["v"] > best["v"]:
+                    best = v
+            if n and total > 0 and not a.get("hub"):
+                arts.append({**base, "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}", "sc": total, "n": n, "top": best["t"][:90] if best else ""})
+        songs = merge(songs)
+        songs.sort(key=lambda x: -x["sc"])
+        arts.sort(key=lambda x: -x["sc"])
+        return songs, arts
+
+    songs, arts = rank(cur, pv, prev["date"] if prev else None)
     MID = {i: x["mid"] for x in songs if "mid" in x for i in x["ids"]}
-    songs.sort(key=lambda x: -x["sc"])
-    arts.sort(key=lambda x: -x["sc"])
 
     hp = ROOT / "data/history.json"
     hist = json.loads(hp.read_text(encoding="utf-8")) if hp.exists() else {}
     day = cur["date"]
 
-    def chart(key, lst, idf):
+    def chart(key, lst, idf, at=None):
+        at = at or day
         lst = [dict(x) for x in lst[:TOP * 2]]
         h = hist.setdefault(key, {})
-        h[day] = [idf(x) for x in lst[:TOP]]
-        dates = sorted(x for x in h if x < day)
+        h[at] = [idf(x) for x in lst[:TOP]]
+        dates = sorted(x for x in h if x < at)
         last = h[dates[-1]] if dates else []
         for x in lst:
             i_d = idf(x)
@@ -252,8 +266,28 @@ def main():
             if ls or la:
                 data["rsongs"][c][g] = chart(f"songs:{g}@{c}", ls, lambda x: x.get("mid", x["id"]))[:100]
                 data["rartists"][c][g] = chart(f"artists:{g}@{c}", la, lambda x: x["k"])[:100]
-    data["fresh"] = sorted([x for x in songs if x["d"] <= 14], key=lambda x: x["p"], reverse=True)[:150]
-    data["counts"] = {"artists": len(artists), "channels": len(cur["artists"]), "videos": sum(len(v) for v in cur["artists"].values())}
+    # Daily and monthly charts: the latest snapshot against the day before and about 30 days before.
+    # They keep their own history (a daily chart's "last week" is yesterday). World charts only.
+    data["periods"] = {}
+    ld = d(latest["date"])
+    lat_songs = None
+    for per, lo, hi in (("day", 1, 3), ("month", 28, 35)):
+        back = [t for t in views if lo <= (ld - d(t)).days <= hi]
+        if not back:
+            continue
+        t0 = max(back)
+        ps, pa = rank(latest, views[t0], t0)
+        if per == "day":
+            lat_songs = ps
+        pdat = {"asof": latest["date"], "prev": t0, "songs": {}, "artists": {}}
+        for g in GENRES:
+            pdat["songs"][g] = chart(f"{per}:songs:{g}", [x for x in ps if (g == "All" and (not x.get("xm") or xmas_season(ld))) or x["g"] == g], lambda x: x.get("mid", x["id"]), latest["date"])[:100]
+            pdat["artists"][g] = chart(f"{per}:artists:{g}", [x for x in pa if g == "All" or x["g"] == g], lambda x: x["k"], latest["date"])[:100]
+        data["periods"][per] = pdat
+    if lat_songs is None:
+        lat_songs = songs if latest is cur else rank(latest, {}, None)[0]
+    data["fresh"] = sorted([x for x in lat_songs if x["d"] <= 14], key=lambda x: x["p"], reverse=True)[:150]
+    data["counts"] = {"artists": len(artists), "channels": len(latest["artists"]), "videos": sum(len(v) for v in latest["artists"].values())}
 
     # Artist pages: every song seen in any snapshot, where they chart now, and their history.
     adir = ROOT / "site/artists"
@@ -310,7 +344,7 @@ def main():
     data["index"] = sorted(index, key=lambda x: x["a"].lower())
     # Every tracked song, for the site search (loaded only when someone searches).
     seen, sidx = set(), []
-    for k, vids in cur["artists"].items():
+    for k, vids in latest["artists"].items():
         if k not in artists:
             continue
         for v in vids:
