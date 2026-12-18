@@ -31,6 +31,15 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 .scroll{overflow-x:auto}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* No. 1 on every chart list: bigger than the rest of the top 10 (Philip, Dec 18). */
+.list>li.row.t10:first-child{grid-template-columns:84px 256px minmax(0,1fr) auto;padding:22px 18px;margin:4px 0 10px;border:1px solid rgba(255,140,0,.45);border-radius:20px;background:linear-gradient(135deg,rgba(255,51,102,.16),rgba(255,102,0,.08) 55%,rgba(255,184,0,.06));box-shadow:0 18px 50px rgba(255,80,40,.16)}
+.list>li.row.t10:first-child .rk{font-size:68px;background:linear-gradient(135deg,#FF3366,#FF6600 55%,#FFB800);-webkit-background-clip:text;background-clip:text;color:transparent}
+.list>li.row.t10:first-child .art.thumb{width:256px;height:144px;border-radius:14px}
+.list>li.row.t10:first-child .art:not(.thumb){width:120px;height:120px}
+.list>li.row.t10:first-child .ti{font-size:26px;white-space:normal;line-height:1.2}
+.list>li.row.t10:first-child .nums b{font-size:24px}
+@media(max-width:600px){.list>li.row.t10:first-child{grid-template-columns:52px 1fr;padding:16px 12px}.list>li.row.t10:first-child .art.thumb{grid-column:1/-1;width:100%;height:auto;aspect-ratio:16/9;order:-1}.list>li.row.t10:first-child .art:not(.thumb){width:84px;height:84px}.list>li.row.t10:first-child .rk{font-size:48px}.list>li.row.t10:first-child .ti{font-size:21px}.list>li.row.t10:first-child .nums{grid-column:2}}
 </style>
 </head>
 <body>

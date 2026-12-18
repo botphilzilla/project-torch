@@ -108,6 +108,7 @@ def remap_hubs(artists, snaps):
 
     def credit(t, hub):
         """The tracked artist named in the title, on either side of the " - " (main artist first)."""
+        t = re.sub(r"^\s*(?:\d{1,3}|[A-D]\d)\s*[.)-]\s*", "", t)  # leading track numbers like "13. Tau - Song"
         for part in SEP.split(t)[:3]:
             for name in CRED.split(part.strip()):
                 n = nrm(name.strip(" []()"))
