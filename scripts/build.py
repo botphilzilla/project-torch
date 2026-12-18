@@ -281,6 +281,35 @@ def main():
     for g in GENRES:
         data["songs"][g] = chart(f"songs:{g}", [x for x in songs if (g == "All" and (not x.get("xm") or xmas_season(today))) or x["g"] == g], lambda x: x.get("mid", x["id"]))
         data["artists"][g] = chart(f"artists:{g}", [x for x in arts if g == "All" or x["g"] == g], lambda x: x["k"])
+    # Shorts chart: artists' Shorts from the last 30 days, by views gained this week
+    # (or views per day before there is a week to compare), plus artists by Shorts views.
+    sh, sa = [], {}
+    for k, vids in cur["artists"].items():
+        a = artists.get(k)
+        if not a or a.get("hub"):
+            continue
+        for v in vids:
+            if not v.get("sh") or not v.get("p"):
+                continue
+            age = max((today - d(v["p"])).days, 1)
+            if age > 30:
+                continue
+            gain = max(v["v"] - pv[v["id"]], 0) if prev and v["id"] in pv else (v["v"] if prev and d(v["p"]) > d(prev["date"]) else None)
+            sc = gain if gain is not None else v["v"] / age
+            x = {"k": k, "a": a["artist"], "g": a["genre"], "s": sub(a), "cn": CN[k], "ln": LN[k], "id": v["id"], "t": v["t"], "v": v["v"], "w": gain, "d": age, "p": v["p"], "sc": round(sc)}
+            sh.append(x)
+            t = sa.setdefault(k, {"k": k, "a": a["artist"], "g": a["genre"], "s": sub(a), "c": CN[k], "sc": 0, "n": 0, "top": v["t"], "tv": -1})
+            t["sc"] += round(gain if gain is not None else v["v"])
+            t["n"] += 1
+            if v["v"] > t["tv"]:
+                t["top"], t["tv"] = v["t"], v["v"]
+    sh.sort(key=lambda x: -x["sc"])
+    sal = sorted(sa.values(), key=lambda x: -x["sc"])
+    for t in sal:
+        t.pop("tv", None)
+    data["shorts"] = chart("shorts", sh, lambda x: x["id"])[:100]
+    data["sartists"] = chart("shorts:artists", sal, lambda x: x["k"])[:100]
+    data["shorts_n"] = len(sal)
     # Country charts: the same charts, limited to artists from that country.
     cnt = {}
     for x in arts:

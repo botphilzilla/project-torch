@@ -34,7 +34,7 @@ def parse(x, pop=False):
 
 
 def feed(row):
-    """Latest 15 long-form uploads (no Shorts or live streams) plus the channel's 15 most popular uploads,
+    """Latest 15 long-form uploads (no Shorts or live streams), the channel's 15 most popular uploads and its latest 15 Shorts,
     so an artist's biggest songs still count when their newest uploads are podcasts or devotionals."""
     cid = row["channel_id"]
     if not cid:
@@ -48,6 +48,14 @@ def feed(row):
     pop = get(base + f"playlist_id=UULP{cid[2:]}")
     if pop:
         vids += [v for v in parse(pop, True) if v["id"] not in seen]
+        seen = {v["id"] for v in vids}
+    # The latest 15 Shorts, for the Shorts chart (kept out of the song charts).
+    sh = get(base + f"playlist_id=UUSH{cid[2:]}")
+    if sh:
+        for v in parse(sh):
+            if v["id"] not in seen:
+                v["sh"] = True
+                vids.append(v)
     return row["key"], vids
 
 
