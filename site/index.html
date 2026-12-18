@@ -310,7 +310,7 @@ function insight(){
   const [kind,name]=st.ins;const K={country:'Country',language:'Language',genre:'Genre'}[kind];
   const rk=kind==='country'?name:kind==='language'?'lang:'+name:'World',g=kind==='genre'?name:'All';
   const so=(rk==='World'?D.songs[g]:((D.rsongs[rk]||{})[g]))||[],ar=(rk==='World'?D.artists[g]:((D.rartists[rk]||{})[g]))||[];
-  const idx=D.index.filter(x=>kind==='country'?x.c===name:kind==='language'?x.l===name:x.g===name);
+  const idx=D.index.filter(x=>!x.nc&&(kind==='country'?x.c===name:kind==='language'?x.l===name:x.g===name));
   const wk=D.mode==='weekly',val=x=>wk?(x.w||0):(x.v||0);const tot=so.reduce((a,x)=>a+val(x),0);
   const climb=so.filter(x=>x.lw&&x.lw>x.r).sort((a,b)=>(b.lw-b.r)-(a.lw-a.r))[0],nw=so.filter(x=>x.lw==null).length;
   const mix=(f,l)=>{const m={};l.forEach(x=>{const k=f(x);if(k)m[k]=(m[k]||0)+1});const e=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8);const mx=e.length?e[0][1]:1;return e.map(([k,n])=>[k,n,n/mx])};
@@ -331,7 +331,7 @@ function insight(){
   if(kind==='country'){(M?Promise.resolve():fetch('media.json?v='+D.asof).then(r=>r.json()).then(j=>{M=j})).then(()=>{const el=document.getElementById('insm');if(!el||st.v!=='insight')return;const os=Object.values(M.outlets).filter(o=>o.c===name).sort((a,b)=>b.sc-a.sc);if(os.length)el.innerHTML=`<h3 class="sh">Media and creators from ${esc(name)}</h3><ol class="list">${os.slice(0,12).map(o=>`<li class="row"><div class="rk"></div>${oav(o)}<div><a class="ti" href="#outlet-${esc(o.k)}">${esc(o.n)}</a><div class="by">${esc(o.cat)}</div></div><div class="nums"><b>${o.sc.toFixed(1)}</b>score</div></li>`).join('')}</ol>`}).catch(()=>{})}
 }
 function countries(){
-  const cnt=(f)=>{const m={};D.index.forEach(x=>{const k=f(x);if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  const cnt=(f)=>{const m={};D.index.forEach(x=>{if(x.nc)return;const k=f(x);if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
   view.innerHTML=`<div class="vh"><div><h2>Christian music around the world</h2><p>Every country and language on Torch. Tap one for its charts and facts.</p></div></div><h3 class="sh">Countries</h3><div class="cgrid">${cnt(x=>x.c).map(([c,n])=>`<a href="#country-${encodeURIComponent(c)}"><span>${FL[c]||''} ${esc(c)}</span><small>${n} artists</small></a>`).join('')}</div><h3 class="sh">Languages</h3><div class="cgrid">${cnt(x=>x.l).map(([c,n])=>`<a href="#language-${encodeURIComponent(c)}"><span>${esc(c)}${JLY[c]?`<em class="jly">“${esc(JLY[c])}”</em>`:''}</span><small>${n} artists</small></a>`).join('')}</div><h3 class="sh">Genres</h3><div class="cgrid">${cnt(x=>x.g).map(([c,n])=>`<a href="#genre-${encodeURIComponent(c)}"><span>${GEM[c]||''} ${esc(c)}</span><small>${n} artists</small></a>`).join('')}</div>`}
 function thanks(){view.innerHTML=`<div class="vh"><div><h2>Thank you</h2><p>We got your submission and will take a look. Most are reviewed within a week.</p></div></div><p><a class="lk" href="#songs">Back to the charts</a></p>`}
 function shorts(){st.sv=st.sv||'v';const A=st.sv==='a',l=A?(D.sartists||[]):(D.shorts||[]);

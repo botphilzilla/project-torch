@@ -419,7 +419,7 @@ def main():
                 charts[label] = {**p, "h": series(key, k)}
         page = {"so": SO.get(a["channel_id"], {}), "k": k, "a": a["artist"], "g": g, "s": sub(a), "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], ""), "charts": charts, "views": views, "songs": tracks}
         (adir / f"{k}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        index.append({"k": k, "a": a["artist"], "g": g, "c": CN[k], "l": LN[k]})
+        index.append({"k": k, "a": a["artist"], "g": g, "c": CN[k], "l": LN[k], **({} if a["channel_id"] or tracks else {"nc": 1})})
     data["index"] = sorted(index, key=lambda x: x["a"].lower())
     # Every tracked song, for the site search (loaded only when someone searches).
     seen, sidx = set(), []
