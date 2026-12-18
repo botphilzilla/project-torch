@@ -67,3 +67,8 @@ returns setof text language sql stable security definer set search_path = public
 $$ select distinct artist_key from public.claims where status = 'approved' $$;
 revoke all on function public.verified_artists() from public;
 grant execute on function public.verified_artists() to anon, authenticated;
+
+-- 4. Table privileges (new Supabase projects do not grant these by default). RLS above still limits every row.
+grant select on public.artist_profiles to anon, authenticated;
+grant insert, update on public.artist_profiles to authenticated;
+grant select, insert on public.claims to authenticated;
