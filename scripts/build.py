@@ -11,6 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TOP = 100
 NON = re.compile(r"#shorts|#short\b|podcast|interview|live ?stream|livestream|vlog|reaction|episode|epis[oó]dio|\bep\.? ?\d|sermon|q ?& ?a|unboxing|behind the scenes|teaser|trailer|snippet|preview|announcement|giveaway|tutorial|breakdown|first time hearing|react|addresses|allegation|drama|explained|review|news|debate|pov:|#fanvideo|throwback|racing|stream|24/7|live show|🔴|my few cents|no ads|no ai|\(but |w/ |pr[eê]mio|award show|interview|entrevista|podcast|sermon|vlog|type beat|reaction", re.I)
+# DJ mixes, sets, hour-long playlists and full albums are not single songs, so they never chart (Philip, Dec 18).
+MIXES = re.compile(r"\bdj (?:mix|set)\b|\b(?:full|live|dj|festival|minute|min) set\b|\[full set\]|\bmix ?set\b|\bmegamix\b|\bminimix\b|\bcontinuous mix\b|\bnon-?stop\b|\bmix (?:vol|volume|#|no\.?|pt|part|series|20\d\d)\b|\b(?:\d+(?:\.\d+)?|one|two|three) ?hours?\b|(?<!:)\b(?:[2-9]\d|1\d\d) ?min(?:ute)?s?\b|\b(?:christian|gospel|worship|edm|praise|party|workout|gym|summer|best|club|dance|deep|progressive|melodic|tech|euphoric|playlist|beat)(?: \w+)? (?:house |edm |dance |club )?mix\b|\bmix\s*#?\d|\bfull album\b|\bcompilation\b|\bboiler room\b|\bradio show\b|\bguest mix\b|\bbeat tape\b", re.I)
 MUS = re.compile(r"official|video|lyric|audio|visuali[sz]er|ft\.|feat|prod\.|remix|freestyle| - | – |\| ", re.I)
 SUBS = {
     "Praise & Worship": ["Church Worship", "Independent / Folk"],
@@ -174,7 +176,7 @@ def merge(songs):
 
 
 def song_ok(v):
-    return not v["sh"] and not NON.search(v["t"]) and MUS.search(v["t"])
+    return not v["sh"] and not NON.search(v["t"]) and not MIXES.search(v["t"]) and MUS.search(v["t"])
 
 
 def load(p):
