@@ -882,6 +882,10 @@ fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
   route();
 }).catch(()=>{view.innerHTML='<p class="empty">The chart data did not load. Try reloading the page.</p>'});
 }
+
+// Infinite scroll: when a "Show more" button comes into view, load the next batch automatically (Philip, Dec 18). The button stays as a fallback.
+(()=>{if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.done){e.target.dataset.done=1;io.unobserve(e.target);e.target.textContent='Loading more…';setTimeout(()=>e.target.click(),150)}}),{rootMargin:'600px 0px'});
+const scan=()=>document.querySelectorAll('.more > button:not([data-io])').forEach(b=>{b.dataset.io=1;io.observe(b)});new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()})();
 </script>
 <style id="ember">
 /* TORCH Ember theme (Philip's pick, Dec 18). Overrides the base styles above. */
