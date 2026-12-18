@@ -1,0 +1,1 @@
+# Paste a story's link on its own line to pin it to BREAKING on the News page.
