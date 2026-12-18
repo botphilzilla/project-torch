@@ -92,6 +92,8 @@ jobs:
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
           git pull --rebase --autostash -X theirs origin main
           git push
+      - name: SEO pages and sitemap (built for the deploy only, not saved to the repo)
+        run: python scripts/seo.py || echo "seo pages failed"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
