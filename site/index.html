@@ -255,7 +255,8 @@ function fresh(){
   const l=filt(D.fresh);
   view.innerHTML=`<div class="vh"><div><h2>New releases</h2><p>Official uploads from tracked artists in the last 14 days, newest first.</p></div></div>`+promo('New Releases')+(l.length?`<ol class="list" style="list-style:none">${l.slice(0,st.n).map(x=>`<li class="row"><div class="rk" style="font-size:13px;font-family:Inter;font-weight:700">${esc(x.p.slice(5).replace('-','/'))}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · <span class="gn">${esc(x.s||x.g)}</span></div></div><div class="nums"><b>${fmt(x.v)}</b>views</div></li>`).join('')}</ol>`:`<p class="empty">Nothing new in this lane in the last two weeks.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
-const P=[['Genre chart slot','One week on any genre chart, between rows'],['Hot 100 slot','One week on the all-genre chart'],['New Releases spotlight','Pinned above the release list for one week'],['Home takeover','The No. 1 panel area for one week'],['Release bundle','Chart slot, spotlight and a social post, launch week'],['Media chart slot','One week beside the Media chart, for outlets and podcasts']];
+// Prices Philip approved (Dec 18). Free during launch; checkout via his Shopify when it switches on.
+const SHOP='';const P=[['Genre chart slot','One week on any genre chart, between rows','$25 a week'],['Hot 100 slot','One week on the all-genre chart','$50 a week'],['New Releases spotlight','Pinned above the release list for one week','$50 a week'],['Media chart slot','One week beside the Media, Creators or Churches charts','$25 to $50 a week'],['Home page banner','The top of the home page for one week','$100 to $250 a week'],['Release bundle','Chart slot, home banner and social shoutouts, launch week','$150 to $300']];
 function no1(){
   const h=document.getElementById('hero');h.hidden=st.v!=='songs';if(h.hidden||!D)return;
   let l=LS('songs')||[];if(st.s&&st.s!=='All')l=l.filter(x=>x.s===st.s);const t=l[0];const el=document.getElementById('no1');
@@ -315,7 +316,7 @@ function news(){view.innerHTML=`<div class="vh"><div><h2>News</h2><p>Coming soon
 function submit(){const nx=location.origin+location.pathname+'#thanks';view.innerHTML=`<div class="vh"><div><h2>Submit to Torch</h2><p>Tell us about an artist, song, media outlet, YouTube creator or church that should be on Torch, or a profile that needs fixing. Submissions are free and never change a chart position.</p></div></div>
 <form class="sform" action="https://formsubmit.co/${SUBMIT_TO}" method="POST">
 <input type="hidden" name="_subject" value="New Torch submission"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="${esc(nx)}"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-<label>What are you submitting?<select name="type" required><option>Artist</option><option>Song</option><option>Media outlet</option><option>YouTube creator</option><option>Church</option><option>Fix a profile</option><option>Other</option></select></label>
+<label>What are you submitting?<select name="type" required>${st.promo?`<option selected>Promotion: ${esc(st.promo)}</option>`:''}<option>Artist</option><option>Song</option><option>Media outlet</option><option>YouTube creator</option><option>Church</option><option>Fix a profile</option><option>Other</option></select></label>
 <label>Name of the artist, song, outlet or creator<input name="name" required maxlength="200"></label>
 <label>YouTube or website link<input name="link" type="url" required placeholder="https://www.youtube.com/@..." maxlength="300"></label>
 <label>Country<input name="country" maxlength="80"></label>
@@ -323,6 +324,7 @@ function submit(){const nx=location.origin+location.pathname+'#thanks';view.inne
 <label>Anything we should know?<textarea name="message" maxlength="2000"></textarea></label>
 <label>Your name<input name="from_name" maxlength="120"></label>
 <label>Your email (so we can reply)<input name="email" type="email" maxlength="200"></label>
+<label style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" name="priority_review" value="Yes, $10" style="margin-top:4px"><span><b>Priority Review, $10 (optional).</b> We look at your submission within 48 hours. Free submissions are reviewed within about a week. ${SHOP?`<a href="${SHOP}" target="_blank" rel="noopener">Pay for Priority Review</a>`:'Payment opens soon. Tick the box and we will send you a link.'}</span></label>
 <button class="btn" type="submit">Send submission</button>
 </form><p class="note">To pay for a labeled spot, see <a href="#promote">Promote</a>. Questions? Email <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>`}
 function contact(){const nx=location.origin+location.pathname+'#thanks';view.innerHTML=`<div class="vh"><div><h2>Contact</h2><p>Questions, corrections, partnerships or press.</p></div></div>
@@ -332,7 +334,7 @@ function contact(){const nx=location.origin+location.pathname+'#thanks';view.inn
 <label>Message<textarea name="message" required maxlength="4000"></textarea></label><button class="btn" type="submit">Send message</button></form>
 <p class="note">Want to add an artist, song or outlet? Use <a href="#submit">Submit</a>. For labeled spots beside the charts, see <a href="#promote">Promote</a>.</p>`}
 function promote(){
-  view.innerHTML=`<div class="vh"><div><h2>Promote your music</h2><p>Checkout is not active yet. Packages are ready to switch on.</p></div></div><div class="rule"><b>Chart rankings are never for sale.</b> Every paid spot is labeled Promoted and sits beside the charts, not in them.</div><div class="pk">${P.map(p=>`<article><h3>${esc(p[0])}</h3><div>${esc(p[1])}</div><div class="pr">Price to be set</div><button disabled>Book · not active yet</button></article>`).join('')}</div>`;
+  view.innerHTML=`<div class="vh"><div><h2>Promote on Torch</h2><p><b>Free during launch.</b> Tell us what you want to promote and we will set it up. Prices below start once Torch has steady traffic.</p></div></div><div class="rule"><b>Chart rankings are never for sale.</b> Every paid spot is labeled Promoted and sits beside the charts, not in them.</div><div class="pk">${P.map(p=>`<article><h3>${esc(p[0])}</h3><div>${esc(p[1])}</div><div class="pr"><s>${esc(p[2])}</s> <b>Free during launch</b></div><a class="btn" href="#submit" onclick="st.promo='${esc(p[0])}'">Request this spot</a></article>`).join('')}</div>`;
 }
 
 const fmtD=x=>new Date(x+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'});
