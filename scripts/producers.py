@@ -26,6 +26,14 @@ def api(path):
     return None
 
 
+def title_ok(st, t):
+    """Same song: equal titles, or one starts with the other when both are long enough that
+    a short title like "Vai" can't match a different song like "Vai Passar"."""
+    if st == t:
+        return True
+    return min(len(st), len(t)) >= 6 and abs(len(st) - len(t)) <= 8 and (st.startswith(t) or t.startswith(st))
+
+
 def lookup(artist, title):
     """The Genius song whose main artist and title match, with its producers and writers."""
     r = api("/search?q=" + urllib.parse.quote(f"{artist} {title}"))
@@ -36,7 +44,7 @@ def lookup(artist, title):
         s = h.get("result") or {}
         pa = nrm((s.get("primary_artist") or {}).get("name", ""))
         st = nrm(s.get("title", ""))
-        if (a in pa or pa in a) and pa and st and (st.startswith(t) or t.startswith(st)):
+        if (a in pa or pa in a) and pa and st and title_ok(st, t):
             song = (api(f"/songs/{s['id']}?text_format=plain") or {}).get("song") or {}
             pick = lambda key: [{"n": p["name"], "u": p.get("url", ""), "id": p.get("id")} for p in song.get(key) or []]
             return {"g": s.get("url", ""), "p": pick("producer_artists"), "w": pick("writer_artists")}
@@ -58,6 +66,11 @@ def main():
     new = 0
     if TOKEN:
         for sk, e in songs.items():
+            c = cache.get(sk)
+            if c and c.get("g"):  # re-check older matches made with the looser title rule
+                slug = nrm(c["g"].rsplit("/", 1)[-1].replace("-lyrics", ""))
+                if not slug.endswith(nrm(core(e) or e["t"])):
+                    del cache[sk]
             if sk in cache or new >= MAX_NEW:
                 continue
             res = lookup(e["a"], core(e) or e["t"])
