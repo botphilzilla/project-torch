@@ -62,7 +62,7 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 <a href="#artists" data-v="artists">Top artists</a>
 <a href="#rising" data-v="rising">Rising</a>
 <a href="#new" data-v="new">New releases</a>
-<a href="#shorts" data-v="shorts">Shorts</a>
+<a href="#shorts" data-v="shorts">Shorts</a><a href="#hymns" data-v="hymns">Classic hymns</a>
 <a href="#media" data-v="media">Media</a>
 <a href="#creators" data-v="creators">Creators</a>
 <a href="#churches" data-v="churches">Churches</a>
@@ -208,7 +208,7 @@ footer p{margin:6px 0;max-width:80ch}
 <p class="fl"><a href="#contact">Contact</a> · <a href="#submit">Submit an artist, song or outlet</a> · <a href="#promote">Promote</a> · <a href="#news">News</a> · <a href="#account">Artist sign in</a></p>
 </footer>
 
-<script>const UI='a38c7c4626';fetch('ui.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&UI!=='dev'&&v!==UI&&!sessionStorage.getItem('ui'+v)){try{sessionStorage.setItem('ui'+v,1)}catch(e){}location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
+<script>const UI='6eef0049bf';fetch('ui.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&UI!=='dev'&&v!==UI&&!sessionStorage.getItem('ui'+v)){try{sessionStorage.setItem('ui'+v,1)}catch(e){}location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
 
 {
 const C=['#ff4f17','#2340d8','#7b2cbf','#0a7d4f','#c2185b','#00838f','#6d4c41','#455a64','#ef6c00','#5e35b1'];
@@ -244,7 +244,7 @@ function pills(){
   document.getElementById('ctl').style.display=st.v==='promote'?'none':'';
 }
 const CL=c=>c?`<a class="lk" href="#country-${encodeURIComponent(c)}">${esc(c)}</a>`:'';const GL=(g,t)=>`<a class="gn lk" href="#genre-${encodeURIComponent(g)}">${esc(t||g)}</a>`;
-const LY=(a,t)=>{const c=String(t).replace(/\s*[\(\[][^\)\]]*[\)\]]/g,'').split(/\s+[-–|]\s+/);const song=c.length>1&&c[0].toLowerCase().includes(String(a).toLowerCase().slice(0,5))?c.slice(1).join(' '):c[0];return ` · <a class="lk" href="https://genius.com/search?q=${encodeURIComponent(a+' '+song)}" target="_blank" rel="noopener">Lyrics</a>`};
+const LY=(a,t)=>{const hy=hymnOf({a,t});if(hy)return ` · <a class="lk" href="${HYL(hy)}" target="_blank" rel="noopener" title="Public-domain hymn: ${esc(hy.w)}, ${hy.y}">Hymn words (${hy.y})</a>`;const c=String(t).replace(/\s*[\(\[][^\)\]]*[\)\]]/g,'').split(/\s+[-–|]\s+/);const song=c.length>1&&c[0].toLowerCase().includes(String(a).toLowerCase().slice(0,5))?c.slice(1).join(' '):c[0];return ` · <a class="lk" href="https://genius.com/search?q=${encodeURIComponent(a+' '+song)}" target="_blank" rel="noopener">Lyrics</a>`};
 function filt(l){return l.filter(x=>(st.g==='All'||x.g===st.g)&&(st.s==='All'||x.s===st.s)&&(st.r==='World'||(st.r.startsWith('lang:')?x.ln===st.r.slice(5):x.cn===st.r)))}
 const promo=(where)=>`<div class="promo"><span class="tag" style="margin:0">Promoted</span><div style="flex:1;min-width:200px"><b>Your release here</b><br><span>A paid slot on the ${esc(where)} chart. Sits between rows and never changes rank. Free during launch.</span></div><a href="#promote">See packages</a></div>`;
 function songs(){
@@ -501,12 +501,12 @@ document.getElementById('gs').addEventListener('submit',e=>{e.preventDefault();d
 document.getElementById('gq').addEventListener('input',e=>{st.q=e.target.value;if(st.v!=='search'){history.replaceState(null,'','#search');st.v='search'}render()});
 function render(){
   document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===st.v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  const CV=['songs','artists','rising','new','media','creators','producers','shorts','churches','countries','artist','outlet','producer'];if(CV.includes(st.v))document.getElementById('ddb').dataset.on=1;else delete document.getElementById('ddb').dataset.on;
+  const CV=['songs','artists','rising','new','media','creators','producers','shorts','churches','hymns','countries','artist','outlet','producer'];if(CV.includes(st.v))document.getElementById('ddb').dataset.on=1;else delete document.getElementById('ddb').dataset.on;
   ddClose();pills();no1();tabsOn();
   if(st.v==='home'){document.getElementById('ctl').style.display='none';document.getElementById('subs').innerHTML='';return home()}
   if(st.v==='rising'&&!['songs','artists'].includes(st.rk||'songs')){document.getElementById('ctl').style.display='none';document.getElementById('subs').innerHTML='';return rising()}
-  if(['news','submit','contact','insight','countries','thanks','shorts','churches','account'].includes(st.v)){msClose()}
-  if(['news','submit','contact','insight','countries','thanks','shorts','churches','account'].includes(st.v)){document.getElementById('ctl').style.display='none';document.getElementById('subs').innerHTML='';return ({news,submit,contact,insight,countries,thanks,shorts,churches,account})[st.v]()}
+  if(['news','submit','contact','insight','countries','thanks','shorts','churches','account','hymns'].includes(st.v)){msClose()}
+  if(['news','submit','contact','insight','countries','thanks','shorts','churches','account','hymns'].includes(st.v)){document.getElementById('ctl').style.display='none';document.getElementById('subs').innerHTML='';return ({news,submit,contact,insight,countries,thanks,shorts,churches,account,hymns})[st.v]()}
   document.getElementById('ctl').style.display=(st.v==='promote'||st.v==='artist'||st.v==='search'||st.v==='media'||st.v==='creators'||st.v==='outlet'||st.v==='producers'||st.v==='producer')?'none':'';
   if(st.v==='producers'||st.v==='producer'){document.getElementById('subs').innerHTML='';return st.v==='producers'?producers():producer()}
   if(st.v==='media'||st.v==='creators'||st.v==='outlet'){document.getElementById('subs').innerHTML='';return st.v==='outlet'?outlet():media()}
@@ -557,10 +557,21 @@ function account(){const k=st.ack||'',A=k&&D.index.find(x=>x.k===k),an=A?A.a:k;
         ef.onsubmit=e=>{e.preventDefault();const m=document.getElementById('edm'),o={artist_key:k,updated_at:new Date().toISOString()};['bio','website','instagram','tiktok','x','facebook','booking'].forEach(n=>{const v=ef[n].value.trim().replace(/^@/,'');o[n]=v||null});m.textContent='Saving…';
           SBC.from('artist_profiles').upsert(o).then(({error})=>{m.textContent=error?'That did not work: '+error.message:'Saved. Your profile is updated on Torch.'})}}
     })}).catch(()=>{view.innerHTML='<p class="empty">Sign in did not load. Try reloading the page.</p>'})}
-function route(){const h=location.hash.slice(1);if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}if(h==='account'||h.startsWith('account-')){st.v='account';st.ack=h.slice(8);render();scrollTo(0,0);return}if(h.startsWith('producer-')){st.v='producer';st.pk=h.slice(9);render();scrollTo(0,0);return}if(h.startsWith('outlet-')){st.v='outlet';st.ok=h.slice(7);render();scrollTo(0,0);return}if(/^(country|language|genre)-/.test(h)){const m=h.indexOf('-');st.v='insight';st.ins=[h.slice(0,m),decodeURIComponent(h.slice(m+1))];render();scrollTo(0,0);return}if(h==='search'){st.v='search';st.q=document.getElementById('gq').value;render();return}msClose();st.v=['home','songs','artists','rising','new','media','creators','producers','promote','news','submit','contact','countries','thanks','shorts','churches'].includes(h)?h:'home';st.n=50;render()}
+let HY=null,HYM=null;fetch('hymns.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;HY=j;HYM={};j.forEach((h,i)=>[h.t,...h.a].forEach(t=>HYM[hn(t)]=i));if(['songs','new','hymns','home','rising'].includes(st.v))render()}).catch(()=>{});
+const hn=s=>String(s).normalize('NFKD').replace(/[^\x00-\x7f]/g,'').toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
+const hymnOf=x=>{if(!HYM)return null;let c=String(x.t).replace(/\s*[\(\[][^\)\]]*[\)\]]/g,'').split(/\s+[-–|•]\s+/);if(c.length>1&&c[0].toLowerCase().includes(String(x.a).toLowerCase().slice(0,5)))c=c.slice(1);for(const p of c.flatMap(v=>v.split(/\s*\/\s*/))){const i=HYM[hn(p)];if(i!=null)return HY[i]}return null};
+const HYL=h=>`https://hymnary.org/search?qu=${encodeURIComponent(h.t)}%20in%3Atexts`;
+function hymns(){if(!HY){view.innerHTML='<p class="empty">Loading hymns…</p>';return}
+  const seen=new Set(),by={};Object.values(D.songs).flat().forEach(x=>{if(seen.has(x.id))return;seen.add(x.id);const h=hymnOf(x);if(!h)return;(by[h.t]=by[h.t]||{h,l:[]}).l.push(x)});
+  const wk=GW(),val=x=>wk&&x.w!=null?x.w:(x.v||0);
+  const L=Object.values(by).map(o=>({...o,tot:o.l.reduce((a,x)=>a+val(x),0)})).sort((a,b)=>b.tot-a.tot);L.forEach(o=>o.l.sort((a,b)=>val(b)-val(a)));
+  view.innerHTML=`<div class="vh"><div><h2>Classic hymns</h2><p>The old hymns are still charting. Each hymn here adds up every version on the Torch charts ${wk?'this week':'right now'}. The words of these hymns are in the public domain, so anyone can read and sing them.</p></div></div>
+  ${L.length?`<ol class="list">${L.map((o,i)=>`<li class="row${i<3?' t10':''}"><div class="rk">${i+1}</div>${thumb(o.l[0])}<div><span class="ti">${esc(o.h.t)}</span><div class="by">Words: ${esc(o.h.w)}, ${o.h.y} · <a class="lk" href="${HYL(o.h)}" target="_blank" rel="noopener">Read the words</a></div><div class="by">${o.l.length} version${o.l.length>1?'s':''}: ${o.l.slice(0,4).map(x=>`<a href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.a)}</a>`).join(', ')}${o.l.length>4?' and more':''}</div></div><div class="nums"><b>${wk?'+':''}${fmt(o.tot)}</b>${wk?'this week':'views'}</div></li>`).join('')}</ol>`:'<p class="empty">No classic hymns on the charts right now.</p>'}
+  <p class="note">Words links go to Hymnary.org, a free hymn library. Modern arrangements, new choruses and recordings still belong to their writers and artists.</p>`}
+function route(){const h=location.hash.slice(1);if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}if(h==='account'||h.startsWith('account-')){st.v='account';st.ack=h.slice(8);render();scrollTo(0,0);return}if(h.startsWith('producer-')){st.v='producer';st.pk=h.slice(9);render();scrollTo(0,0);return}if(h.startsWith('outlet-')){st.v='outlet';st.ok=h.slice(7);render();scrollTo(0,0);return}if(/^(country|language|genre)-/.test(h)){const m=h.indexOf('-');st.v='insight';st.ins=[h.slice(0,m),decodeURIComponent(h.slice(m+1))];render();scrollTo(0,0);return}if(h==='search'){st.v='search';st.q=document.getElementById('gq').value;render();return}msClose();st.v=['home','songs','artists','rising','new','media','creators','producers','promote','news','submit','contact','countries','thanks','shorts','churches','hymns'].includes(h)?h:'home';st.n=50;render()}
 function tabsOn(){const t=['home'].includes(st.v)?'home':['media','creators','churches','outlet'].includes(st.v)?'media':st.v==='search'?'search':['songs','artists','rising','new','shorts','producers','artist','producer','insight','countries'].includes(st.v)?'songs':'more';document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.t===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function msClose(){const m=document.getElementById('msheet');if(m)m.remove()}
-function msOpen(){if(document.getElementById('msheet')){msClose();return}const m=document.createElement('div');m.id='msheet';m.className='msheet';m.innerHTML=`<input id="mq" type="search" placeholder="Search artists and songs" enterkeyhint="search">${[['songs','Songs'],['artists','Top artists'],['rising','Rising'],['new','New releases'],['shorts','Shorts'],['creators','Creators'],['churches','Churches'],['producers','Producers'],['countries','Countries'],['news','News'],['promote','Promote'],['submit','Submit'],['contact','Contact'],['account','Artist sign in']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')}`;document.body.appendChild(m);m.querySelector('#mq').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value;msClose();document.getElementById('gq').value=q;st.q=q;location.hash='search';if(location.hash==='#search')render()}})}
+function msOpen(){if(document.getElementById('msheet')){msClose();return}const m=document.createElement('div');m.id='msheet';m.className='msheet';m.innerHTML=`<input id="mq" type="search" placeholder="Search artists and songs" enterkeyhint="search">${[['songs','Songs'],['artists','Top artists'],['rising','Rising'],['new','New releases'],['shorts','Shorts'],['hymns','Classic hymns'],['creators','Creators'],['churches','Churches'],['producers','Producers'],['countries','Countries'],['news','News'],['promote','Promote'],['submit','Submit'],['contact','Contact'],['account','Artist sign in']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')}`;document.body.appendChild(m);m.querySelector('#mq').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value;msClose();document.getElementById('gq').value=q;st.q=q;location.hash='search';if(location.hash==='#search')render()}})}
 function ddClose(){const m=document.getElementById('ddm');m.hidden=true;document.getElementById('ddb').setAttribute('aria-expanded','false')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ddClose()});
 document.addEventListener('click',e=>{
