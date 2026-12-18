@@ -14,6 +14,8 @@ from build import core, nrm  # noqa: E402
 
 TOKEN = os.environ.get("GENIUS_ACCESS_TOKEN", "").strip()
 MAX_NEW = 400
+# Producers never shown on TORCH (Philip, Dec 18: not Christian). Keys as nrm() makes them.
+BLOCK = {"jdilla"}
 
 
 def api(path):
@@ -144,7 +146,7 @@ def main():
     for sk, e in songs.items():
         for p in (cache.get(sk) or {}).get("p", []):
             pk = nrm(p["n"])
-            if not pk:
+            if not pk or pk in BLOCK:
                 continue
             d = prods.setdefault(pk, {"k": pk, "n": p["n"], "u": p["u"], **info.get(str(p.get("id")), {}), "songs": []})
             d["songs"].append({**e, "gu": cache[sk].get("g", ""), "wr": [w["n"] for w in cache[sk].get("w", [])]})
