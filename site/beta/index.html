@@ -98,6 +98,7 @@
   </header>
 
   <div class="progress"><div id="bar"></div></div>
+  <div id="inbox" class="card" style="display:none;border-color:#FF6600"><h2>You're in! 🔥</h2><p class="lead">Thanks for signing. You can explore TORCH now. Use the <b>Feedback</b> button on any page to tell us what you think, and finish this survey any time (it's part of the agreement).</p><p style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn primary" id="opentorch" href="../" style="text-decoration:none">Open TORCH</a><button type="button" class="btn ghost" id="later">Answer the survey now</button></p></div>
   <div class="stepmeta"><span id="stepname"></span><span id="stepcount"></span></div>
 
   <form id="form" novalidate>
@@ -134,7 +135,7 @@
 
   /* ---------- Settings: change these in one place ---------- */
   var SUBMIT_TO = "https://formsubmit.co/ajax/info@feudedieu.com"; // FormSubmit (same as the site's other forms)
-  var NDA_VERSION = "Torch Beta NDA v1 (2026-12-18)";
+  var NDA_VERSION = "Torch Beta NDA v2 (2026-12-18)";
   var STORE_KEY = "torch-beta-feedback-v1";
   var SB_URL = "https://mdulvyiuzsvqwkppacwy.supabase.co", SB_KEY = "sb_publishable_ybhfrueGMkgDCLbSmkkvxg_-ZxkR2AX"; // backup copy in Supabase (public key, insert only)
 
@@ -157,6 +158,7 @@
       lead:"Thanks for helping us build the home for Christian music charts, news and media. This takes about 10 minutes. Your answers save on this device as you go, so you can come back any time.",
       nda:true,
       qs:[
+        {id:"invite", type:"text", label:"Invite code", req:true, hint:"From your beta invite. Ask info@feudedieu.com if you don't have one."},
         {id:"name", type:"text", label:"Full legal name", req:true, auto:"name"},
         {id:"email", type:"email", label:"Email", req:true, auto:"email"},
         {id:"location", type:"text", label:"City, state / country", auto:"address-level2"},
@@ -240,8 +242,8 @@
     "<p><strong>Between</strong> Proodent LLC, an Oklahoma limited liability company doing business as Feu de Dieu, which owns and operates Torch (\"Torch\"), and you, the beta tester.</p>"+
     "<h4>1. What's confidential</h4><p>Anything about the Torch beta or Torch that isn't public: the site and app, its design, features, charts, rankings, data and code; Torch's plans, launch dates, partnerships, featured artists, pricing and sponsorships; logins, private links and invite codes; and anything a reasonable person would understand is confidential. Information that is already public, that you already knew, that you lawfully got elsewhere, or that you developed on your own is not covered.</p>"+
     "<h4>2. What you agree to</h4><p>Keep it private: don't share, post or describe it to anyone outside Torch, including social media, podcasts, livestreams, group chats and articles. Don't screenshot, record or download the beta unless Torch asks (for example, for a bug report). Use the beta only to test it: no copying, scraping, reverse-engineering or helping a competing product. Don't share your access, and tell Torch at info@feudedieu.com if someone got access through you. If the law requires you to disclose something, tell Torch first where allowed and share only what's required. Nothing here stops you from reporting possible violations of law to a government agency.</p>"+
-    "<h4>3. Your feedback</h4><p>Torch may use your feedback, ideas and suggestions freely, forever and worldwide, without payment or credit, and doesn't have to use any of it. Sharing an idea doesn't create a partnership, job or payment obligation. Only share what's yours to share. You'll be credited by name only if you tick the credit box.</p>"+
-    "<h4>4. Other terms</h4><p>Your access can end any time. Your confidentiality duty lasts 2 years after your access ends, or until Torch makes the information public (trade secrets stay protected as long as they're trade secrets). Delete Torch's confidential materials when asked. The beta is provided \"as is\" with no warranties, and Torch isn't liable for losses from using it, to the extent the law allows. Testing is voluntary and unpaid. Torch may ask a court to stop a breach. Torch keeps all rights in the beta and the Torch name and logo. You confirm you're 18+ or a parent or guardian agrees with you. Governed by the laws of Oklahoma, with disputes handled in the state or federal courts located in Oklahoma. Typed names count as signatures.</p>";
+    "<h4>3. Early access for feedback</h4><p>Torch gives you early access to the beta because you agree to give feedback. While you use the beta, you agree to share honest feedback through the Feedback button on the site, including at least one full feedback response during your beta period. Torch may end your access if you don't give feedback.</p><h4>Your feedback and ideas</h4><p>Torch may use your feedback, ideas and suggestions freely, forever and worldwide, without payment or credit, and doesn't have to use any of it. Sharing an idea doesn't create a partnership, job or payment obligation. Only share what's yours to share. You'll be credited by name only if you tick the credit box.</p>"+
+    "<h4>4. Other terms</h4><p>Your access can end any time. Your confidentiality duty lasts 2 years after your access ends, or until Torch makes the information public (trade secrets stay protected as long as they're trade secrets). Delete Torch's confidential materials when asked. The beta is provided \"as is\" with no warranties, and Torch isn't liable for losses from using it, to the extent the law allows. Testing is voluntary and unpaid; early access is your only compensation for your feedback. Torch may ask a court to stop a breach. Torch keeps all rights in the beta and the Torch name and logo. You confirm you're 18+ or a parent or guardian agrees with you. Governed by the laws of Oklahoma, with disputes handled in the state or federal courts located in Oklahoma. Typed names count as signatures.</p>";
 
   /* ---------- State ---------- */
   var data = {};
@@ -371,7 +373,7 @@
     card.appendChild(el(i===0?"h1":"h2",{html:st.title}));
     if(st.lead) card.appendChild(el("p",{cls:"lead",text:st.lead}));
     if(st.nda){
-      card.appendChild(el("ul",{cls:"keypoints",html:"<li>Keep everything you see in the beta private until we launch.</li><li>No screenshots, recordings or posts about it (unless we ask, e.g. for a bug).</li><li>Torch can use your feedback and ideas freely.</li><li>Your access is just for you.</li>"}));
+      card.appendChild(el("ul",{cls:"keypoints",html:"<li>You get early access in exchange for your feedback. Use the Feedback button any time on the site.</li><li>Keep everything you see in the beta private until we launch.</li><li>No screenshots, recordings or posts about it (unless we ask, e.g. for a bug).</li><li>Torch can use your feedback and ideas freely.</li><li>Your access is just for you.</li>"}));
       var d=el("details",{cls:"nda"});
       d.appendChild(el("summary",{text:"Read the full Beta Tester Confidentiality Agreement"}));
       d.appendChild(el("div",{cls:"ndatext",html:NDA_HTML}));
@@ -418,9 +420,35 @@
   back.addEventListener("click",function(){ if(current>0) show(current-1); });
   next.addEventListener("click",function(){
     if(!validate(current)) return;
-    if(current===0 && !data.nda_signed_at){ data.nda_signed_at=new Date().toISOString(); save(); }
+    if(current===0){ signNda(); return; }
     if(current<STEPS.length-1) show(current+1); else submit();
   });
+
+  /* ---------- Beta gate: invite code + NDA sign-off ---------- */
+  var NEXT = (function(){ var m=location.search.match(/[?&]next=([^&]*)/); var h=m?decodeURIComponent(m[1]):""; return /^#[A-Za-z0-9_\-%.]*$/.test(h)?h:""; })();
+  document.getElementById("opentorch").href = "../" + NEXT;
+  function sbPost(path, body, extra){ return fetch(SB_URL+path,{method:"POST",headers:Object.assign({apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"},extra||{}),body:JSON.stringify(body)}); }
+  function welcome(){ document.getElementById("inbox").style.display="block"; window.scrollTo({top:0,behavior:"smooth"}); }
+  document.getElementById("later").addEventListener("click",function(){ document.getElementById("inbox").style.display="none"; });
+  function signNda(){
+    var code=String(data.invite||"").trim();
+    next.disabled=true; next.textContent="Checking…";
+    sbPost("/rest/v1/rpc/beta_check",{c:code}).then(function(r){
+      if(r.status===404) return true;            // invite list not set up yet: let them in
+      if(!r.ok) throw new Error("check "+r.status);
+      return r.json();
+    }).catch(function(){ return true; })        // network hiccup: don't lock testers out
+    .then(function(ok){
+      if(ok!==true){ next.disabled=false; next.textContent="Agree & start"; flash(stepsEl.querySelector('[data-q="invite"]'),"That invite code didn't work. Check it, or email info@feudedieu.com."); return; }
+      data.nda_signed_at=data.nda_signed_at||new Date().toISOString(); save();
+      var rec={name:data.name,email:data.email,location:data.location||"",signature:data.signature,invite:code,nda_version:NDA_VERSION,signed_at:data.nda_signed_at,agree_nda:!!data.agree_nda,agree_age:!!data.agree_age,device:navigator.userAgent};
+      sbPost("/rest/v1/submissions",{kind:"Torch beta NDA signed",email:String(data.email||"").slice(0,200),data:rec,page:"beta"},{Prefer:"return=minimal"}).catch(function(){});
+      fetch(SUBMIT_TO,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.assign({_subject:"Torch beta NDA signed: "+(data.name||""),_template:"table",_captcha:"false"},rec))}).catch(function(){});
+      try{ localStorage.setItem("torch-nda",JSON.stringify({n:data.name,e:data.email,c:code,v:NDA_VERSION,at:data.nda_signed_at})); }catch(e){}
+      next.disabled=false; show(1); welcome();
+    });
+  }
+  try{ if(localStorage.getItem("torch-nda") && current===0) current=1; }catch(e){}
 
   /* ---------- Submit ---------- */
   function fmt(q){

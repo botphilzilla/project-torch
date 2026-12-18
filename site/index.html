@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script async src="https://www.googletagmanager.com/gtag/js?id=G-HRQDL5RCYD"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-HRQDL5RCYD",{send_page_view:false});</script>
+<head><script>/* Private beta gate: testers sign the NDA at beta/ first. Soft gate: the data files stay public URLs. */
+(function(){var GATE=true;try{if(GATE&&!localStorage.getItem('torch-nda'))location.replace('beta/?next='+encodeURIComponent(location.hash))}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-HRQDL5RCYD"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-HRQDL5RCYD",{send_page_view:false});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
@@ -219,6 +220,16 @@ foot,footer{display:block}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--mute);font-size:14px}
 footer p{margin:6px 0;max-width:80ch}
 .fl{margin-top:14px!important;font-weight:600}.fl a{color:var(--ink)}
+#fbk{position:fixed;left:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:62;border:0;border-radius:99px;padding:11px 17px;font:800 14px "Inter Tight",system-ui,sans-serif;color:#0F172A;background:linear-gradient(120deg,#FF3366,#FF6600,#FFB800);box-shadow:0 8px 26px rgba(255,102,0,.35);cursor:pointer}
+@media(max-width:900px){#fbk{bottom:calc(92px + env(safe-area-inset-bottom));left:12px;padding:9px 14px;font-size:13px}}
+#fbm{position:fixed;inset:0;z-index:70;background:rgba(2,6,23,.72);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+#fbm .in{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:#141E36;border:1px solid rgba(226,232,240,.14);border-radius:20px;padding:20px}
+#fbm h3{margin:0 0 4px;font:800 22px "Bricolage Grotesque",system-ui,sans-serif}#fbm p{color:var(--mute);margin:0 0 12px;font-size:14px}
+#fbm .st{display:flex;gap:4px;margin:4px 0 12px}#fbm .st button{background:none;border:0;font-size:32px;line-height:1;color:#33415f;cursor:pointer;padding:2px}#fbm .st button.on{color:#FFB800}
+#fbm textarea,#fbm input[type=text]{width:100%;background:#0F172A;color:var(--ink);border:1px solid rgba(226,232,240,.16);border-radius:12px;padding:11px;font:inherit}#fbm textarea{min-height:110px}
+#fbm label{display:block;font-weight:600;font-size:14px;margin:10px 0 6px}#fbm .row2{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap}
+#fbm .pgl{font-size:13px;color:var(--mute);background:rgba(255,255,255,.05);border-radius:10px;padding:8px 10px}
+@media(min-width:700px){#fbm{align-items:center}}
 .pg{max-width:68ch}.abtm{font-size:20px;line-height:1.5;color:var(--ink)!important;border-left:3px solid var(--flame);padding-left:16px}.abtv{font-style:italic;margin-top:26px}.pg h3{margin:22px 0 6px}.pg p,.pg li{color:var(--mute);line-height:1.6}
 </style>
 </main>
@@ -641,6 +652,29 @@ function avatar(k,a,cls='',im){const h=im||(D.av&&D.av[k]);return `<div class="a
 function thumb(x){return `<div class="art thumb" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}<img src="https://i.ytimg.com/vi/${x.id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>`}
 const SB_URL='https://mdulvyiuzsvqwkppacwy.supabase.co',SB_KEY='sb_publishable_ybhfrueGMkgDCLbSmkkvxg_-ZxkR2AX';
 const sbSave=(kind,data,email)=>fetch(SB_URL+'/rest/v1/submissions',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({kind:String(kind).slice(0,200),email:email?String(email).slice(0,200):null,data,page:location.hash.slice(0,300)})}).then(r=>{if(!r.ok)throw new Error('sb '+r.status)});
+/* Beta Feedback button: on every page, saves to Supabase submissions (+ optional screenshot to the private "feedback" bucket). */
+const NDA=(()=>{try{return JSON.parse(localStorage.getItem('torch-nda')||'null')}catch(e){return null}})();
+function fbOpen(){if(document.getElementById('fbm'))return;let rate=0;const m=document.createElement('div');m.id='fbm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Beta feedback');
+  m.innerHTML=`<div class="in"><h3>Beta feedback</h3><p>Thank you for testing TORCH. Anything helps: a bug, an idea, or how this page feels.</p>
+  <div class="pgl">Page: <b>${esc(document.title.replace(/ \| TORCH$/,''))}</b> <span>${esc(location.hash||'#home')}</span></div>
+  <label>How is this page?</label><div class="st">${[1,2,3,4,5].map(v=>`<button type="button" data-v="${v}" aria-label="${v} star${v>1?'s':''}">★</button>`).join('')}</div>
+  <label for="fbc">What's on your mind?</label><textarea id="fbc" maxlength="4000" placeholder="What worked, what broke, what you'd add…"></textarea>
+  <label for="fbf">Screenshot (optional)</label><input id="fbf" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+  <p class="note" id="fbmsg" style="margin-top:10px"></p>
+  <div class="row2"><a class="lk" href="beta/">Take the full beta survey</a><span style="display:flex;gap:8px"><button type="button" class="btn ghost" id="fbx">Close</button><button type="button" class="btn" id="fbs">Send</button></span></div></div>`;
+  document.body.appendChild(m);const st=m.querySelectorAll('.st button');st.forEach(b=>b.onclick=()=>{rate=+b.dataset.v;st.forEach(x=>x.classList.toggle('on',+x.dataset.v<=rate))});
+  const close=()=>m.remove();m.querySelector('#fbx').onclick=close;m.onclick=e=>{if(e.target===m)close()};document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}});
+  m.querySelector('#fbc').focus();
+  m.querySelector('#fbs').onclick=async()=>{const c=m.querySelector('#fbc').value.trim(),f=m.querySelector('#fbf').files[0],msg=m.querySelector('#fbmsg'),btn=m.querySelector('#fbs');
+    if(!rate&&!c&&!f){msg.textContent='Add a rating, a comment or a screenshot first.';return}
+    if(f&&f.size>5*1024*1024){msg.textContent='That screenshot is over 5 MB. Try a smaller one.';return}
+    btn.disabled=true;btn.textContent='Sending…';let shot='';
+    if(f){const ext=(f.type.split('/')[1]||'png').replace('jpeg','jpg'),path=`${new Date().toISOString().slice(0,10)}/${Date.now()}-${Math.random().toString(36).slice(2,8)}.${ext}`;
+      try{const r=await fetch(SB_URL+'/storage/v1/object/feedback/'+path,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':f.type,'x-upsert':'false'},body:f});if(r.ok)shot='feedback/'+path}catch(e){}}
+    const data={rating:rate||'',comment:c,page:location.hash||'#home',page_title:document.title,screenshot:shot||(f?'(upload failed)':''),tester:NDA&&NDA.n||'',tester_email:NDA&&NDA.e||'',invite:NDA&&NDA.c||'',screen:innerWidth+'x'+innerHeight,device:navigator.userAgent};
+    try{await sbSave('Torch beta feedback (on-site)',data,data.tester_email);msg.textContent='';m.querySelector('.in').innerHTML='<h3>Thank you! 🔥</h3><p>Your feedback went straight to the TORCH team.</p><div class="row2"><span></span><button type="button" class="btn" id="fbx2">Close</button></div>';m.querySelector('#fbx2').onclick=close}
+    catch(e){btn.disabled=false;btn.textContent='Send';msg.textContent='That did not send. Please try again in a minute.'}}}
+if(NDA){const b=document.createElement('button');b.id='fbk';b.type='button';b.textContent='Feedback';b.onclick=fbOpen;document.body.appendChild(b)}
 document.addEventListener('submit',e=>{const f=e.target;if(e.defaultPrevented||!f.matches||!f.matches('form[action*="formsubmit.co"]'))return;e.preventDefault();if(f._honey&&f._honey.value)return;
   const fd=new FormData(f),all={},data={};for(const[k,v]of fd){if(typeof v!=='string')continue;all[k]=all[k]!=null?all[k]+', '+v:v;if(k[0]!=='_')data[k]=all[k]}
   const kind=all._subject||'Torch form',next=all._next||'#thanks',btn=f.querySelector('[type=submit]'),bt=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='Sending…'}
