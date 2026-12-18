@@ -212,6 +212,35 @@ def main():
     def sub(a):
         return a["subgenre"] if a["genre"] in SUBS and a["subgenre"] else ""
 
+    # Featured artists (Philip, Dec 18): tracked artists credited on a song link to their profiles, and the
+    # song also charts in their genres (a gospel song featuring Lecrae shows on Hip-Hop too).
+    FN = {}
+    for fk, fa in artists.items():
+        n = nrm(fa["artist"])
+        if len(n) >= 4 and not fa.get("hub") and not fk.startswith("x-"):
+            FN.setdefault(n, fk)
+    FEATG = re.compile(r"[\(\[]\s*(?:feat\.?|ft\.?|featuring|with|w/)\s+([^\)\]]+)[\)\]]|\s(?:feat\.?|ft\.?|featuring)\s+([^\(\[\|\-–]+)", re.I)
+
+    def feats(t, k, g):
+        names = [m.group(1) or m.group(2) for m in FEATG.finditer(t)]
+        parts = SEP.split(t)
+        if len(parts) > 1:
+            names.append(parts[0])
+        out = []
+        for chunk in names:
+            for nm in CRED.split(chunk.strip()):
+                fk = FN.get(nrm(re.sub(r"^(?:feat\.?|ft\.?|featuring)\s+", "", nm.strip(" []()"), flags=re.I)))
+                if fk and fk != k and fk not in out:
+                    out.append(fk)
+        if not out:
+            return {}
+        r = {"f": [[fk, artists[fk]["artist"]] for fk in out[:4]]}
+        if g != "Christmas":
+            g2 = sorted({artists[fk]["genre"] for fk in out} - {g, "Christmas", ""})
+            if g2:
+                r["g2"] = g2
+        return r
+
     def rank(cur, pv, prev_date):
         """Songs and artists ranked by views gained since prev_date, or by views per day when there is no earlier snapshot."""
         today = d(cur["date"])
@@ -223,10 +252,10 @@ def main():
 
             def xm(v):
                 if XMAS.search(v["t"]):
-                    return {"g": "Christmas", "s": "", "xm": 1}
+                    return {"g": "Christmas", "s": "", "xm": 1, **feats(v["t"], k, "Christmas")}
                 if EDM.search(v["t"]) and a["genre"] != "Electronic & Dance":
-                    return {"g": "Electronic & Dance", "s": ""}
-                return {}
+                    return {"g": "Electronic & Dance", "s": "", **feats(v["t"], k, "Electronic & Dance")}
+                return feats(v["t"], k, a["genre"])
             base = {"k": k, "a": a["artist"], "g": a["genre"], "s": sub(a), "cn": CN[k], "ln": LN[k]}
             total, n, best = 0, 0, None
             for v in vids:
@@ -282,7 +311,7 @@ def main():
 
     data = {"asof": day, "mode": mode, "prev": prev["date"] if prev else None, "subs": SUBS, "genres": GENRES, "songs": {}, "artists": {}}
     for g in GENRES:
-        data["songs"][g] = chart(f"songs:{g}", [x for x in songs if (g == "All" and (not x.get("xm") or xmas_season(today))) or x["g"] == g], lambda x: x.get("mid", x["id"]))
+        data["songs"][g] = chart(f"songs:{g}", [x for x in songs if (g == "All" and (not x.get("xm") or xmas_season(today))) or x["g"] == g or g in x.get("g2", ())], lambda x: x.get("mid", x["id"]))
         data["artists"][g] = chart(f"artists:{g}", [x for x in arts if g == "All" or x["g"] == g], lambda x: x["k"])
     # Shorts chart: artists' Shorts from the last 30 days, by views gained this week
     # (or views per day before there is a week to compare), plus artists by Shorts views.
@@ -331,7 +360,7 @@ def main():
         rs, ra = [x for x in songs if in_r(x, c)], [x for x in arts if in_r(x, c)]
         data["rsongs"][c], data["rartists"][c] = {}, {}
         for g in GENRES:
-            ls = [x for x in rs if (g == "All" and (not x.get("xm") or xmas_season(today))) or x["g"] == g]
+            ls = [x for x in rs if (g == "All" and (not x.get("xm") or xmas_season(today))) or x["g"] == g or g in x.get("g2", ())]
             la = [x for x in ra if g == "All" or x["g"] == g]
             if ls or la:
                 data["rsongs"][c][g] = chart(f"songs:{g}@{c}", ls, lambda x: x.get("mid", x["id"]))[:100]
@@ -351,14 +380,14 @@ def main():
             lat_songs = ps
         pdat = {"asof": latest["date"], "prev": t0, "songs": {}, "artists": {}}
         for g in GENRES:
-            pdat["songs"][g] = chart(f"{per}:songs:{g}", [x for x in ps if (g == "All" and (not x.get("xm") or xmas_season(ld))) or x["g"] == g], lambda x: x.get("mid", x["id"]), latest["date"])[:100]
+            pdat["songs"][g] = chart(f"{per}:songs:{g}", [x for x in ps if (g == "All" and (not x.get("xm") or xmas_season(ld))) or x["g"] == g or g in x.get("g2", ())], lambda x: x.get("mid", x["id"]), latest["date"])[:100]
             pdat["artists"][g] = chart(f"{per}:artists:{g}", [x for x in pa if g == "All" or x["g"] == g], lambda x: x["k"], latest["date"])[:100]
         pdat["rsongs"], pdat["rartists"] = {}, {}
         for c in regions:
             rs, ra = [x for x in ps if in_r(x, c)], [x for x in pa if in_r(x, c)]
             pdat["rsongs"][c], pdat["rartists"][c] = {}, {}
             for g in GENRES:
-                ls = [x for x in rs if (g == "All" and (not x.get("xm") or xmas_season(ld))) or x["g"] == g]
+                ls = [x for x in rs if (g == "All" and (not x.get("xm") or xmas_season(ld))) or x["g"] == g or g in x.get("g2", ())]
                 la = [x for x in ra if g == "All" or x["g"] == g]
                 if ls or la:
                     pdat["rsongs"][c][g] = chart(f"{per}:songs:{g}@{c}", ls, lambda x: x.get("mid", x["id"]), latest["date"])[:100]
