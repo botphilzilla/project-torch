@@ -34,6 +34,40 @@ def title_ok(st, t):
     return min(len(st), len(t)) >= 6 and abs(len(st) - len(t)) <= 8 and (st.startswith(t) or t.startswith(st))
 
 
+NOISE = re.compile(r"\b(official|music|lyric|lyrics|video|audio|visualizer|clipe|clip|oficial|officiel|ao vivo|en vivo|live|version|performance|session|sesiones|acusticas?)\b", re.I)
+
+
+def clean_title(e):
+    """A readable song title from a YouTube title, for the Genius search box: drops the artist
+    part, (brackets), "feat." credits and words like Official Video."""
+    t = re.sub(r"[\(\[][^\)\]]*[\)\]]", " ", e["t"])
+    parts = [p.strip() for p in re.split(r"\s+[-–—|•]+\s+|\s*\|\|?\s*", t) if p.strip()]
+    a = nrm(e["a"])
+    parts = [p for p in parts if not (a and (nrm(p).startswith(a[:6]) and len(nrm(p)) <= len(a) + 40))] or parts
+    t = parts[0] if parts else t
+    t = re.split(r"\s+(?:ft\.?|feat\.?|featuring|x)\s+", t, flags=re.I)[0]
+    t = re.sub(r"\s+", " ", NOISE.sub(" ", t)).strip(" -,/")
+    return t.title() if t.isupper() else t
+
+
+PROD = re.compile(r"\b(?:prod\.\s*(?:by\s+)?|prod(?:uced)?\s+by\s+|beat\s+by\s+)([^\)\]\|\-–—/#]+)", re.I)
+
+
+def title_producers(t):
+    """Producers named in the YouTube title itself, like "(Prod. by Wit)" or "[prod. Dave & K]"."""
+    out = []
+    for m in PROD.finditer(t):
+        for n in re.split(r"\s*(?:,|&|\+|\band\b|\s[xX]\s)\s*", m.group(1)):
+            n = re.sub(r"\s+", " ", n).strip(" .:-@")
+            if 2 <= len(n) <= 40 and not re.search(r"official|video|audio|lyric", n, re.I):
+                out.append(n)
+    return out
+
+
+def gnorm(t):
+    return nrm(re.sub(r"[\(\[][^\)\]]*[\)\]]", " ", t))
+
+
 def lookup(artist, title):
     """The Genius song whose main artist and title match, with its producers and writers."""
     r = api("/search?q=" + urllib.parse.quote(f"{artist} {title}"))
@@ -42,9 +76,11 @@ def lookup(artist, title):
     a, t = nrm(artist), nrm(title)
     for h in r.get("hits", []):
         s = h.get("result") or {}
-        pa = nrm((s.get("primary_artist") or {}).get("name", ""))
+        names = [s.get("primary_artist_names") or "", (s.get("primary_artist") or {}).get("name", "")] + [x.get("name", "") for x in s.get("featured_artists") or []]
+        pas = [nrm(n) for n in names if n]
         st = nrm(s.get("title", ""))
-        if (a in pa or pa in a) and pa and st and title_ok(st, t):
+        sg = gnorm(s.get("title", ""))
+        if any(pa and (a in pa or pa in a) for pa in pas) and st and (title_ok(st, t) or title_ok(sg, t)):
             song = (api(f"/songs/{s['id']}?text_format=plain") or {}).get("song") or {}
             pick = lambda key: [{"n": p["name"], "u": p.get("url", ""), "id": p.get("id")} for p in song.get(key) or []]
             return {"g": s.get("url", ""), "p": pick("producer_artists"), "w": pick("writer_artists")}
@@ -71,11 +107,16 @@ def main():
                 slug = nrm(c["g"].rsplit("/", 1)[-1].replace("-lyrics", ""))
                 if not slug.endswith(nrm(core(e) or e["t"])):
                     del cache[sk]
+            c = cache.get(sk)
+            if c is not None and not c.get("g") and not c.get("v2"):
+                del cache[sk]  # a miss from the old search (it searched the squashed title): try again once
             if sk in cache or new >= MAX_NEW:
                 continue
-            res = lookup(e["a"], core(e) or e["t"])
+            res = lookup(e["a"], clean_title(e))
             if res is None:
                 continue
+            if not res:
+                res = {"v2": 1}
             cache[sk] = res
             new += 1
         cp.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
@@ -91,6 +132,14 @@ def main():
             img = a.get("image_url") or ""
             info[pid] = {"im": "" if "default_avatar" in img else img, "ig": a.get("instagram_name") or "", "x": a.get("twitter_name") or "", "fb": a.get("facebook_name") or ""}
         ip.write_text(json.dumps(info, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # Producers credited in the video title count too, when Genius has none for that song.
+    for sk, e in songs.items():
+        tp = title_producers(e["t"])
+        if tp:
+            c = cache.setdefault(sk, {"v2": 1})
+            have = {nrm(p["n"]) for p in c.get("p", [])}
+            c.setdefault("p", [])
+            c["p"] += [{"n": n, "u": "", "id": None, "src": "title"} for n in tp if nrm(n) not in have]
     prods = {}
     for sk, e in songs.items():
         for p in (cache.get(sk) or {}).get("p", []):
