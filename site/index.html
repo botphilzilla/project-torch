@@ -35,6 +35,7 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 .dd{position:relative}.ddb{font:700 16px Inter,sans-serif;color:#1a0800;background:none;border:0;padding:10px 14px;border-radius:99px;min-height:44px;cursor:pointer}
 .ddm{position:absolute;z-index:20;top:calc(100% + 6px);left:0;min-width:200px;background:#1a0800;border-radius:16px;padding:8px;display:grid;gap:2px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
 .ddm[hidden]{display:none}.nav .ddm a{color:#fff;border-radius:10px;padding:10px 12px;min-height:40px}.nav .ddm a:hover,.nav .ddm a[aria-current=page]{background:var(--flame);color:#1a0800}
+.hero[hidden]{display:none}
 .hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;padding:28px 0 36px;align-items:end}
 .hero h1{font-size:clamp(32px,5vw,52px);font-weight:900;letter-spacing:-.025em;color:#1a0800}
 .hero p{margin:12px 0 0;font-size:17px;max-width:60ch;color:#2a1306}
@@ -124,6 +125,13 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 .more{margin:18px 0;display:flex;justify-content:center}
 .btn{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:12px 22px;font-weight:700;min-height:44px;cursor:pointer}
 .empty{padding:30px 4px;color:var(--mute)}
+.row.t10{grid-template-columns:56px 132px minmax(0,1fr) auto;padding:16px 4px}.row.t10 .art.thumb{width:132px;height:74px;border-radius:12px}.row.t10 .art:not(.thumb){width:76px;height:76px;justify-self:center}.row.t10 .ti{font-size:18px}.row.t10 .rk{font-size:34px}
+.lk{color:inherit;text-decoration:none;border-bottom:1px dotted currentColor}.lk:hover{color:var(--link)}
+.ins{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:14px 0}.ins>div{background:var(--card,rgba(127,127,127,.08));border-radius:14px;padding:14px}.ins b{display:block;font:900 24px/1.1 Archivo,sans-serif}.ins span{font-size:13px;color:var(--mute)}.ins small{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.mix{display:grid;gap:6px;max-width:640px}.mix>div{display:grid;grid-template-columns:170px minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}.mix i{display:block;height:10px;border-radius:99px;background:var(--flame)}.mix b{text-align:right}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:10px}.cgrid a{display:flex;justify-content:space-between;gap:8px;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;color:var(--ink);text-decoration:none;font-weight:600}.cgrid a small{color:var(--mute);font-weight:500}.cgrid a:hover{border-color:var(--ink)}
+.sform{display:grid;gap:12px;max-width:560px;margin-top:10px}.sform label{display:grid;gap:4px;font-weight:600;font-size:14px}.sform input,.sform select,.sform textarea{font:500 16px Inter,sans-serif;padding:10px 12px;border-radius:10px;border:1.5px solid var(--line);background:transparent;color:var(--ink)}.sform select option{color:#111}.sform textarea{min-height:110px}
+@media(max-width:600px){.row.t10{grid-template-columns:40px 96px minmax(0,1fr)}.row.t10 .art.thumb{width:96px;height:54px}.row.t10 .art:not(.thumb){width:56px;height:56px}.mix>div{grid-template-columns:110px minmax(0,1fr) 40px}}
 @media(max-width:600px){.row{grid-template-columns:40px 44px minmax(0,1fr);gap:10px}.art{width:44px;height:44px;font-size:18px}.rk{font-size:22px}.nums{grid-column:3;text-align:left}.nums b{display:inline;font-size:14px;margin-right:6px}}
 </style>
 <style>
@@ -196,7 +204,8 @@ const C=['#ff4f17','#2340d8','#7b2cbf','#0a7d4f','#c2185b','#00838f','#6d4c41','
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'K':String(n);
 const col=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return C[Math.abs(h)%C.length]};
-const st={g:'All',s:'All',n:50,v:'songs',r:'World',p:'week'};const CONTACT='';
+const st={g:'All',s:'All',n:50,v:'songs',r:'World',p:'week'};// Where the forms send. Change these two when the Torch domain is set up (submit@ and info@ the new domain).
+const CONTACT='info@feudedieu.com',SUBMIT_TO='info@feudedieu.com';
 let D=null;
 const view=document.getElementById('view');
 const ago=d=>d<1?'today':d<2?'1 day ago':Math.round(d)+' days ago';
@@ -206,13 +215,13 @@ const meta=x=>GW()?(x.lw?(st.p==='day'?'Yest. ':st.p==='month'?'LM ':'LW ')+x.lw
 const yt=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
 
 const FL={"United States":"🇺🇸","Brazil":"🇧🇷","Nigeria":"🇳🇬","United Kingdom":"🇬🇧","Canada":"🇨🇦","India":"🇮🇳","Ghana":"🇬🇭","Australia":"🇦🇺","South Africa":"🇿🇦","Jamaica":"🇯🇲","Uganda":"🇺🇬","Mexico":"🇲🇽","Sweden":"🇸🇪","Kenya":"🇰🇪","Philippines":"🇵🇭","Colombia":"🇨🇴","Argentina":"🇦🇷","France":"🇫🇷","Germany":"🇩🇪","New Zealand":"🇳🇿","Norway":"🇳🇴","Italy":"🇮🇹","Puerto Rico":"🇵🇷","Dominican Republic":"🇩🇴","Netherlands":"🇳🇱","Spain":"🇪🇸","Indonesia":"🇮🇩","DR Congo":"🇨🇩","Peru":"🇵🇪","South Korea":"🇰🇷","Finland":"🇫🇮","Trinidad and Tobago":"🇹🇹","Rwanda":"🇷🇼","Tanzania":"🇹🇿","Zimbabwe":"🇿🇼","Zambia":"🇿🇲","Cameroon":"🇨🇲","Côte d'Ivoire":"🇨🇮","Portugal":"🇵🇹","Chile":"🇨🇱","Guatemala":"🇬🇹","Venezuela":"🇻🇪","Haiti":"🇭🇹","Ireland":"🇮🇪"};
-const RN=r=>r==='World'?'World':r==='United States'?'USA':r==='United Kingdom'?'UK':r;
+const RN=r=>r.startsWith('lang:')?r.slice(5):r==='World'?'World':r==='United States'?'USA':r==='United Kingdom'?'UK':r;
 function LS(kind,g){g=g||st.g;if(st.p!=='week'&&D.periods&&D.periods[st.p]){const P=D.periods[st.p];if(st.r==='World')return (kind==='songs'?P.songs:P.artists)[g]||[];return (((kind==='songs'?P.rsongs:P.rartists)||{})[st.r]||{})[g]||[]}if(st.r==='World')return kind==='songs'?D.songs[g]:D.artists[g];const m=(kind==='songs'?D.rsongs:D.rartists)[st.r]||{};return m[g]||[]}
 function pills(){
   const pe=document.getElementById('periods');const PS=D.periods||{};
   pe.innerHTML=(st.v==='songs'||st.v==='artists')?`<span class="lbl">Period</span> `+[['day','Daily'],['week','Weekly'],['month','Monthly']].map(([k,t])=>k==='week'||PS[k]?`<button class="pill" aria-pressed="${st.p===k}" data-p="${k}">${t}</button>`:`<button class="pill off" disabled>${t} <span class="tag">${k==='day'?'Starts tomorrow':'Starts in 30 days'}</span></button>`).join(''):'';
   const rg=document.getElementById('regions');
-  if(st.v==='promote'){rg.innerHTML=''}else rg.innerHTML=`<span class="lbl">Chart</span> `+(()=>{const all=D.regions||[];let show=st.rall?all:all.slice(0,5);if(!st.rall&&st.r!=='World'&&!show.includes(st.r))show=[...show,st.r];const b=['World',...show].map(r=>`<button class="pill" aria-pressed="${st.r===r}" data-r="${esc(r)}">${r==='World'?'🌍':(FL[r]||'')} ${esc(RN(r))}</button>`).join('');const rest=all.length-5;return b+(rest>0?`<button class="pill more-r" data-more="1" aria-expanded="${!!st.rall}">${st.rall?'− Fewer':'+ '+rest+' more'}</button>`:'')})()+(st.r!=='World'?`<span class="rnote">Artists from ${esc(RN(st.r))}. Views counted worldwide.</span>`:'');
+  if(st.v==='promote'){rg.innerHTML=''}else rg.innerHTML=`<span class="lbl">Chart</span> `+(()=>{const all=D.regions||[];let show=st.rall?all:all.slice(0,5);if(!st.rall&&st.r!=='World'&&!show.includes(st.r))show=[...show,st.r];const b=['World',...show].map(r=>`<button class="pill" aria-pressed="${st.r===r}" data-r="${esc(r)}">${r==='World'?'🌍':(FL[r]||'')} ${esc(RN(r))}</button>`).join('');const rest=all.length-5;return b+(rest>0?`<button class="pill more-r" data-more="1" aria-expanded="${!!st.rall}">${st.rall?'− Fewer':'+ '+rest+' more'}</button>`:'')})()+((D.langs||[]).length?`<span class="rnote" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="lbl">Language</span> ${D.langs.map(l=>`<button class="pill" aria-pressed="${st.r==='lang:'+l}" data-r="lang:${esc(l)}">${esc(l)}</button>`).join('')} <a class="lk" href="#countries">All countries and languages</a></span>`:'')+(st.r!=='World'?`<span class="rnote">${st.r.startsWith('lang:')?'Artists who mainly sing in '+esc(RN(st.r)):'Artists from '+esc(RN(st.r))}. Views counted worldwide. <a class="lk" href="#${st.r.startsWith('lang:')?'language-'+encodeURIComponent(st.r.slice(5)):'country-'+encodeURIComponent(st.r)}">${esc(RN(st.r))} insights</a></span>`:'');
   const g=document.getElementById('genres');
   g.innerHTML=D.genres.filter(x=>x==='All'||LS('songs',x).length||LS('artists',x).length).map(x=>`<button class="pill" aria-pressed="${st.g===x}" data-g="${esc(x)}">${x==='All'?'All genres':x==='Christmas'?'🎄 Christmas':esc(x)}</button>`).join('');
   const sb=document.getElementById('subs');
@@ -223,19 +232,20 @@ function pills(){
   sb.innerHTML=`<span class="lbl">Sub-genre</span> `+['All',...subs].map(x=>`<button class="pill" aria-pressed="${st.s===x}" data-s="${esc(x)}">${esc(x)}</button>`).join('');
   document.getElementById('ctl').style.display=st.v==='promote'?'none':'';
 }
-function filt(l){return l.filter(x=>(st.g==='All'||x.g===st.g)&&(st.s==='All'||x.s===st.s)&&(st.r==='World'||x.cn===st.r))}
+const CL=c=>c?`<a class="lk" href="#country-${encodeURIComponent(c)}">${esc(c)}</a>`:'';const GL=(g,t)=>`<a class="gn lk" href="#genre-${encodeURIComponent(g)}">${esc(t||g)}</a>`;
+function filt(l){return l.filter(x=>(st.g==='All'||x.g===st.g)&&(st.s==='All'||x.s===st.s)&&(st.r==='World'||(st.r.startsWith('lang:')?x.ln===st.r.slice(5):x.cn===st.r)))}
 const promo=(where)=>`<div class="promo"><span class="tag" style="margin:0">Promoted</span><div style="flex:1;min-width:200px"><b>Your release here</b><br><span>A paid slot on the ${esc(where)} chart. Sits between rows and never changes rank. Not active yet.</span></div><a href="#promote">See packages</a></div>`;
 function songs(){
   const l=filt(LS('songs'));
   const label=PL()+(st.r==='World'?'':RN(st.r)+' ')+(st.s!=='All'?st.s:st.g==='All'?(st.r==='World'?'Torch Hot 100':'Hot 100'):st.g+' Hot 50');
-  let rows=l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${mv(x)}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · <span class="gn">${esc(x.s||x.g)}</span>${x.u?' · '+x.u+' uploads combined':''}${pc(x)}</div></div><div class="nums"><b>${GW()?'+'+fmt(x.w):fmt(x.v)}</b>${GW()?PW()+' · '+meta(x):fmt(x.sc)+'/day · '+ago(x.d)}</div></li>`+(i===9?'</ol>'+promo(label)+'<ol class="list" start="11">':'')).join('');
+  let rows=l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row${i<10?' t10':''}"><div class="rk">${i+1}${mv(x)}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · ${GL(x.g,x.s||x.g)}${x.cn?' · '+CL(x.cn):''}${x.u?' · '+x.u+' uploads combined':''}${pc(x)}</div></div><div class="nums"><b>${GW()?'+'+fmt(x.w):fmt(x.v)}</b>${GW()?PW()+' · '+meta(x):fmt(x.sc)+'/day · '+ago(x.d)}</div></li>`+(i===9?'</ol>'+promo(label)+'<ol class="list" start="11">':'')).join('');
   view.innerHTML=`<div class="vh"><div><h2>${esc(label)}</h2><p>${GW()?(st.p==='day'?'Songs ranked by YouTube views gained since yesterday.':st.p==='month'?'Songs ranked by YouTube views gained over the last 30 days.':'Songs ranked by YouTube views gained this week.'):'Songs ranked by YouTube views per day since upload, last 45 days.'} Tap a song to watch it.</p></div></div>`+(l.length?`<ol class="list">${rows}</ol>`:`<p class="empty">No songs in this lane yet for this week.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
 function artists(){
   const l=filt(LS('artists'));
   const srch=`<form class="find" id="find"><label for="q">Find an artist</label><input id="q" list="al" placeholder="Type a name" autocomplete="off"><datalist id="al">${D.index.map(x=>`<option value="${esc(x.a)}">`).join('')}</datalist><button class="btn">Open</button></form>`;
   const label=PL()+(st.r==='World'?'':RN(st.r)+' · ')+(st.s!=='All'?st.s:st.g==='All'?'All genres':st.g)+': top artists';
-  view.innerHTML=`<div class="vh"><div><h2>${esc(label)}</h2><p>${GW()?(st.p==='day'?'Ranked by views gained since yesterday across all their songs.':st.p==='month'?'Ranked by views gained over the last 30 days across all their songs.':'Ranked by views gained this week across all their songs.'):'Ranked by total views on each artist&#39;s uploads from the past year, across all their songs.'}</p></div></div>`+(l.length?`<ol class="list">${l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row"><div class="rk">${i+1}${GW()?mv(x):''}</div>${avatar(x.k,x.a)}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by"><span class="gn">${esc(x.s||x.g)}</span>${x.c?' · '+esc(x.c):''} · Top: ${esc(x.top)}</div></div><div class="nums"><b>${GW()?'+':''}${fmt(x.sc)}</b>${GW()?meta(x):x.n+' uploads'}</div></li>`).join('')}</ol>`:`<p class="empty">No artists in this lane yet.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
+  view.innerHTML=`<div class="vh"><div><h2>${esc(label)}</h2><p>${GW()?(st.p==='day'?'Ranked by views gained since yesterday across all their songs.':st.p==='month'?'Ranked by views gained over the last 30 days across all their songs.':'Ranked by views gained this week across all their songs.'):'Ranked by total views on each artist&#39;s uploads from the past year, across all their songs.'}</p></div></div>`+(l.length?`<ol class="list">${l.slice(0,st.n).map((x,i)=>(x.r=i+1,x)).map((x,i)=>`<li class="row${i<10?' t10':''}"><div class="rk">${i+1}${GW()?mv(x):''}</div>${avatar(x.k,x.a,i<10?' big':'')}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by">${GL(x.g,x.s||x.g)}${x.c?' · '+CL(x.c):''} · Top: ${esc(x.top)}</div></div><div class="nums"><b>${GW()?'+':''}${fmt(x.sc)}</b>${GW()?meta(x):x.n+' uploads'}</div></li>`).join('')}</ol>`:`<p class="empty">No artists in this lane yet.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
 function fresh(){
   const l=filt(D.fresh);
@@ -252,9 +262,55 @@ function no1(){
   document.getElementById('n1t').textContent=t.t;document.getElementById('n1a').textContent=t.a;
   document.getElementById('n1m').textContent=GW()&&t.w!=null?'+'+fmt(t.w)+' views '+PW()+' · '+fmt(t.v)+' total':fmt(t.v)+' views · '+fmt(t.sc)+' a day · '+ago(t.d);
   el.href=yt(t.id);el.target='_blank';el.rel='noopener'}
+
+function insight(){
+  const [kind,name]=st.ins;const K={country:'Country',language:'Language',genre:'Genre'}[kind];
+  const rk=kind==='country'?name:kind==='language'?'lang:'+name:'World',g=kind==='genre'?name:'All';
+  const so=(rk==='World'?D.songs[g]:((D.rsongs[rk]||{})[g]))||[],ar=(rk==='World'?D.artists[g]:((D.rartists[rk]||{})[g]))||[];
+  const idx=D.index.filter(x=>kind==='country'?x.c===name:kind==='language'?x.l===name:x.g===name);
+  const wk=D.mode==='weekly',val=x=>wk?(x.w||0):(x.v||0);const tot=so.reduce((a,x)=>a+val(x),0);
+  const climb=so.filter(x=>x.lw&&x.lw>x.r).sort((a,b)=>(b.lw-b.r)-(a.lw-a.r))[0],nw=so.filter(x=>x.lw==null).length;
+  const mix=(f,l)=>{const m={};l.forEach(x=>{const k=f(x);if(k)m[k]=(m[k]||0)+1});const e=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,8);const mx=e.length?e[0][1]:1;return e.map(([k,n])=>[k,n,n/mx])};
+  const bars=(e,href)=>`<div class="mix">${e.map(([k,n,f])=>`<div><span>${href?`<a class="lk" href="${href(k)}">${esc(k)}</a>`:esc(k)}</span><i style="width:${Math.max(4,f*100)}%"></i><b>${n}</b></div>`).join('')}</div>`;
+  const gm=mix(x=>x.g,idx),cm=mix(x=>x.c,idx),lm=mix(x=>x.l,idx);
+  const flag=kind==='country'?(FL[name]||''):'';
+  const li=(l,f)=>l.length?`<ol class="list">${l.slice(0,10).map(f).join('')}</ol>`:'<p class="empty">Nothing charting this week.</p>';
+  view.innerHTML=`<a class="back" href="#countries">← All countries and languages</a><div class="vh"><div><h2>${flag} ${esc(name)}${kind==='genre'?'':''}</h2><p>${K} insights from Torch: Christian music ${kind==='country'?'by artists from '+esc(name):kind==='language'?'by artists who mainly sing in '+esc(name):'in '+esc(name)}, ${wk?'this week':'right now'}.</p></div></div>
+  <div class="ins"><div><b>${idx.length.toLocaleString()}</b><span>artists tracked</span></div><div><b>${ar.length.toLocaleString()}</b><span>artists charting</span><small>${so.length} songs on the chart</small></div><div><b>${fmt(tot)}</b><span>${wk?'views this week':'views on charting songs'}</span><small>across charting songs</small></div>${so[0]?`<div><b>#1</b><span>${esc(so[0].t.slice(0,60))}</span><small>${esc(so[0].a)}</small></div>`:''}${climb?`<div><b>▲${climb.lw-climb.r}</b><span>Biggest climber</span><small>${esc(climb.a)}: now #${climb.r}</small></div>`:''}<div><b>${nw}</b><span>new entries</span><small>${wk?'first week on this chart':'on the chart'}</small></div></div>
+  <div class="more" style="justify-content:flex-start"><button class="btn" data-go="1">Open the full ${esc(name)} chart</button></div>
+  <h3 class="sh">Top songs</h3>${li(so,(x,i)=>`<li class="row${i<3?' t10':''}"><div class="rk">${i+1}</div>${thumb(x)}<div><a class="ti" href="${yt(x.id)}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a> · ${GL(x.g,x.s||x.g)}${kind!=='country'&&x.cn?' · '+CL(x.cn):''}</div></div><div class="nums"><b>${wk?'+':''}${fmt(val(x))}</b>${wk?'this week':'views'}</div></li>`)}
+  <h3 class="sh">Top artists</h3>${li(ar,(x,i)=>`<li class="row"><div class="rk">${i+1}</div>${avatar(x.k,x.a)}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by">${GL(x.g,x.s||x.g)}${x.c&&kind!=='country'?' · '+CL(x.c):''}</div></div><div class="nums"><b>${wk?'+':''}${fmt(x.sc)}</b>views</div></li>`)}
+  ${kind!=='genre'?`<h3 class="sh">Genres</h3><p class="note">Tracked artists by main genre.</p>${bars(gm,k=>'#genre-'+encodeURIComponent(k))}`:''}
+  ${kind!=='country'?`<h3 class="sh">Countries</h3><p class="note">Where the tracked artists are from.</p>${bars(cm,k=>'#country-'+encodeURIComponent(k))}`:''}
+  ${kind!=='language'?`<h3 class="sh">Languages</h3><p class="note">The main language each artist sings in.</p>${bars(lm,k=>'#language-'+encodeURIComponent(k))}`:''}
+  <div id="insm"></div>`;
+  view.querySelector('[data-go]').onclick=()=>{if(kind==='genre'){st.g=name;st.r='World'}else{st.r=rk;st.g='All'}st.s='All';st.n=50;st.p='week';location.hash='songs'};
+  if(kind==='country'){(M?Promise.resolve():fetch('media.json?v='+D.asof).then(r=>r.json()).then(j=>{M=j})).then(()=>{const el=document.getElementById('insm');if(!el||st.v!=='insight')return;const os=Object.values(M.outlets).filter(o=>o.c===name).sort((a,b)=>b.sc-a.sc);if(os.length)el.innerHTML=`<h3 class="sh">Media and creators from ${esc(name)}</h3><ol class="list">${os.slice(0,12).map(o=>`<li class="row"><div class="rk"></div>${oav(o)}<div><a class="ti" href="#outlet-${esc(o.k)}">${esc(o.n)}</a><div class="by">${esc(o.cat)}</div></div><div class="nums"><b>${o.sc.toFixed(1)}</b>score</div></li>`).join('')}</ol>`}).catch(()=>{})}
+}
+function countries(){
+  const cnt=(f)=>{const m={};D.index.forEach(x=>{const k=f(x);if(k)m[k]=(m[k]||0)+1});return Object.entries(m).sort((a,b)=>b[1]-a[1])};
+  view.innerHTML=`<div class="vh"><div><h2>Christian music around the world</h2><p>Every country and language on Torch. Tap one for its charts and facts.</p></div></div><h3 class="sh">Countries</h3><div class="cgrid">${cnt(x=>x.c).map(([c,n])=>`<a href="#country-${encodeURIComponent(c)}"><span>${FL[c]||''} ${esc(c)}</span><small>${n} artists</small></a>`).join('')}</div><h3 class="sh">Languages</h3><div class="cgrid">${cnt(x=>x.l).map(([c,n])=>`<a href="#language-${encodeURIComponent(c)}"><span>${esc(c)}</span><small>${n} artists</small></a>`).join('')}</div><h3 class="sh">Genres</h3><div class="cgrid">${cnt(x=>x.g).map(([c,n])=>`<a href="#genre-${encodeURIComponent(c)}"><span>${esc(c)}</span><small>${n} artists</small></a>`).join('')}</div>`}
+function thanks(){view.innerHTML=`<div class="vh"><div><h2>Thank you</h2><p>We got your submission and will take a look. Most are reviewed within a week.</p></div></div><p><a class="lk" href="#songs">Back to the charts</a></p>`}
 function news(){view.innerHTML=`<div class="vh"><div><h2>News</h2><p>Coming soon.</p></div></div><div class="pg"><p>Torch News will cover Christian music and media every day: new releases, chart moves, tours, interviews and stories from the outlets and creators on Torch. Every post is checked by a person before it goes up.</p><p>Until then, see what is <a href="#new">new this week</a> or the <a href="#songs">latest charts</a>.</p></div>`}
-function submit(){view.innerHTML=`<div class="vh"><div><h2>Submit to Torch</h2><p>Tell us about an artist, song, media outlet or YouTube creator that should be on Torch.</p></div></div><div class="pg"><h3>What we take</h3><ul><li><b>Artists:</b> Christian artists of any genre with an official YouTube channel.</li><li><b>Songs:</b> official uploads on the artist's own channel or label channel.</li><li><b>Media outlets:</b> Christian music and faith news sites, radio, podcasts and social pages.</li><li><b>Creators:</b> Christian YouTubers (teaching, apologetics, culture, podcasts).</li></ul><h3>How to send it</h3><p>${CONTACT?`Email <a href="mailto:${CONTACT}?subject=Torch%20submission">${CONTACT}</a> with the name and a YouTube or website link.`:'The submission form opens soon.'} Submissions are free, and they never change a chart position. To pay for a labeled spot, see <a href="#promote">Promote</a>.</p></div>`}
-function contact(){view.innerHTML=`<div class="vh"><div><h2>Contact</h2><p>Questions, corrections, partnerships or press.</p></div></div><div class="pg"><p>${CONTACT?`Email <a href="mailto:${CONTACT}">${CONTACT}</a>.`:'A contact address is coming soon.'}</p><h3>Fix a profile</h3><p>Is an artist, outlet or creator in the wrong genre, or showing the wrong channel? Tell us and we will fix it.</p><h3>Advertise</h3><p>See <a href="#promote">Promote</a> for labeled spots beside the charts.</p></div>`}
+function submit(){const nx=location.origin+location.pathname+'#thanks';view.innerHTML=`<div class="vh"><div><h2>Submit to Torch</h2><p>Tell us about an artist, song, media outlet or YouTube creator that should be on Torch, or a profile that needs fixing. Submissions are free and never change a chart position.</p></div></div>
+<form class="sform" action="https://formsubmit.co/${SUBMIT_TO}" method="POST">
+<input type="hidden" name="_subject" value="New Torch submission"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="${esc(nx)}"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label>What are you submitting?<select name="type" required><option>Artist</option><option>Song</option><option>Media outlet</option><option>YouTube creator</option><option>Fix a profile</option><option>Other</option></select></label>
+<label>Name of the artist, song, outlet or creator<input name="name" required maxlength="200"></label>
+<label>YouTube or website link<input name="link" type="url" required placeholder="https://www.youtube.com/@..." maxlength="300"></label>
+<label>Country<input name="country" maxlength="80"></label>
+<label>Genre or type<input name="genre" maxlength="80" placeholder="e.g. Hip-Hop, Worship, podcast"></label>
+<label>Anything we should know?<textarea name="message" maxlength="2000"></textarea></label>
+<label>Your name<input name="from_name" maxlength="120"></label>
+<label>Your email (so we can reply)<input name="email" type="email" maxlength="200"></label>
+<button class="btn" type="submit">Send submission</button>
+</form><p class="note">To pay for a labeled spot, see <a href="#promote">Promote</a>. Questions? Email <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>`}
+function contact(){const nx=location.origin+location.pathname+'#thanks';view.innerHTML=`<div class="vh"><div><h2>Contact</h2><p>Questions, corrections, partnerships or press.</p></div></div>
+<form class="sform" action="https://formsubmit.co/${CONTACT}" method="POST"><input type="hidden" name="_subject" value="Torch contact form"><input type="hidden" name="_template" value="table"><input type="hidden" name="_next" value="${esc(nx)}"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<label>Your name<input name="from_name" required maxlength="120"></label><label>Your email<input name="email" type="email" required maxlength="200"></label>
+<label>Topic<select name="topic"><option>General question</option><option>Fix a profile</option><option>Partnership or advertising</option><option>Press</option><option>Other</option></select></label>
+<label>Message<textarea name="message" required maxlength="4000"></textarea></label><button class="btn" type="submit">Send message</button></form>
+<p class="note">Want to add an artist, song or outlet? Use <a href="#submit">Submit</a>. For labeled spots beside the charts, see <a href="#promote">Promote</a>.</p>`}
 function promote(){
   view.innerHTML=`<div class="vh"><div><h2>Promote your music</h2><p>Checkout is not active yet. Packages are ready to switch on.</p></div></div><div class="rule"><b>Chart rankings are never for sale.</b> Every paid spot is labeled Promoted and sits beside the charts, not in them.</div><div class="pk">${P.map(p=>`<article><h3>${esc(p[0])}</h3><div>${esc(p[1])}</div><div class="pr">Price to be set</div><button disabled>Book · not active yet</button></article>`).join('')}</div>`;
 }
@@ -267,7 +323,7 @@ function artist(){
     const best=ch.length?ch[0][1]:null;
     st.hm=st.hm||'rank';
     view.innerHTML=`<a class="back" href="#artists">← Top artists</a>
-    <div class="ahead">${avatar(p.k,p.a,' big',p.im)}<div><h2>${esc(p.a)}</h2><div class="by">${esc(p.s||p.g)}${p.c?' · '+esc(p.c):''}${p.ch?` · <a href="${esc(p.ch)}" target="_blank" rel="noopener">YouTube channel</a>`:' · No YouTube channel found yet'}</div></div></div>
+    <div class="ahead">${avatar(p.k,p.a,' big',p.im)}<div><h2>${esc(p.a)}</h2><div class="by">${GL(p.g,p.s||p.g)}${p.c?' · '+CL(p.c):''}${p.ch?` · <a href="${esc(p.ch)}" target="_blank" rel="noopener">YouTube channel</a>`:' · No YouTube channel found yet'}</div></div></div>
     ${(()=>{const so=p.so||{};const L=[['ig','Instagram','https://www.instagram.com/'],['tt','TikTok','https://www.tiktok.com/@'],['x','X','https://x.com/'],['fb','Facebook','https://www.facebook.com/'],['web','Website','']].filter(([k])=>so[k]);return L.length?`<div class="slinks">${L.map(([k,n,u])=>`<a href="${esc(u+so[k])}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>`:''})()}
     <div class="kpis">${ch.map(([n,c])=>`<div><b>${c.now?'#'+c.now:'–'}</b><span>${esc(n)}</span><small>Peak #${c.pk} · ${c.wk} wk${c.wk>1?'s':''}</small></div>`).join('')||'<div><b>–</b><span>Not on the artist charts this week</span></div>'}<div><b>${p.songs.length}</b><span>songs tracked</span></div></div>
     <section class="hist"><div class="hh"><h3>Chart history</h3><div class="pills"><button class="pill" data-hm="rank" aria-pressed="${st.hm==='rank'}">Rank</button><button class="pill" data-hm="views" aria-pressed="${st.hm==='views'}">Total views</button></div></div><svg id="hsvg" role="img" aria-label="Chart history"></svg><p class="note" id="hnote"></p></section>
@@ -386,7 +442,7 @@ function render(){
   document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===st.v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const CV=['songs','artists','new','media','creators','producers','artist','outlet','producer'];if(CV.includes(st.v))document.getElementById('ddb').dataset.on=1;else delete document.getElementById('ddb').dataset.on;
   ddClose();pills();no1();
-  if(['news','submit','contact'].includes(st.v)){document.getElementById('ctl').style.display='none';document.getElementById('subs').innerHTML='';return ({news,submit,contact})[st.v]()}
+  if(['news','submit','contact','insight','countries','thanks'].includes(st.v)){document.getElementById('ctl').style.display='none';document.getElementById('subs').innerHTML='';return ({news,submit,contact,insight,countries,thanks})[st.v]()}
   document.getElementById('ctl').style.display=(st.v==='promote'||st.v==='artist'||st.v==='search'||st.v==='media'||st.v==='creators'||st.v==='outlet'||st.v==='producers'||st.v==='producer')?'none':'';
   if(st.v==='producers'||st.v==='producer'){document.getElementById('subs').innerHTML='';return st.v==='producers'?producers():producer()}
   if(st.v==='media'||st.v==='creators'||st.v==='outlet'){document.getElementById('subs').innerHTML='';return st.v==='outlet'?outlet():media()}
@@ -397,7 +453,7 @@ function render(){
 const AVU=(h,s)=>`https://yt3.googleusercontent.com/${h}=s${s}-c-k-c0x00ffffff-no-rj`;
 function avatar(k,a,cls='',im){const h=im||(D.av&&D.av[k]);return `<div class="art${cls}" style="background:${col(a)}" aria-hidden="true">${esc(a[0]||'')}${h?`<img src="${AVU(h,cls?240:120)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`}
 function thumb(x){return `<div class="art thumb" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}<img src="https://i.ytimg.com/vi/${x.id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>`}
-function route(){const h=location.hash.slice(1);if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}if(h.startsWith('producer-')){st.v='producer';st.pk=h.slice(9);render();scrollTo(0,0);return}if(h.startsWith('outlet-')){st.v='outlet';st.ok=h.slice(7);render();scrollTo(0,0);return}if(h==='search'){st.v='search';st.q=document.getElementById('gq').value;render();return}st.v=['songs','artists','new','media','creators','producers','promote','news','submit','contact'].includes(h)?h:'songs';st.n=50;render()}
+function route(){const h=location.hash.slice(1);if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}if(h.startsWith('producer-')){st.v='producer';st.pk=h.slice(9);render();scrollTo(0,0);return}if(h.startsWith('outlet-')){st.v='outlet';st.ok=h.slice(7);render();scrollTo(0,0);return}if(/^(country|language|genre)-/.test(h)){const m=h.indexOf('-');st.v='insight';st.ins=[h.slice(0,m),decodeURIComponent(h.slice(m+1))];render();scrollTo(0,0);return}if(h==='search'){st.v='search';st.q=document.getElementById('gq').value;render();return}st.v=['songs','artists','new','media','creators','producers','promote','news','submit','contact','countries','thanks'].includes(h)?h:'songs';st.n=50;render()}
 function ddClose(){const m=document.getElementById('ddm');m.hidden=true;document.getElementById('ddb').setAttribute('aria-expanded','false')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ddClose()});
 document.addEventListener('click',e=>{

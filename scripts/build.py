@@ -61,6 +61,28 @@ def country(a, yt):
     return SUB_CC.get(a.get("subgenre", ""), "")
 
 
+LANG_CC = {"Portuguese": "Brazil Portugal Angola Mozambique", "Spanish": "Mexico Spain Argentina Colombia Chile Peru Venezuela Guatemala Honduras El Salvador Nicaragua Costa Rica Panama Cuba Dominican Republic Puerto Rico Ecuador Bolivia Paraguay Uruguay",
+           "French": "France Belgium Côte d'Ivoire DR Congo Cameroon Haiti Senegal Madagascar Benin Togo Burkina Faso Congo Gabon Rwanda Burundi", "German": "Germany Austria Switzerland",
+           "Dutch": "Netherlands", "Korean": "South Korea", "Japanese": "Japan", "Indonesian": "Indonesia", "Chinese": "China Taiwan Hong Kong", "Italian": "Italy", "Polish": "Poland",
+           "Romanian": "Romania Moldova", "Russian": "Russia", "Ukrainian": "Ukraine", "Finnish": "Finland", "Norwegian": "Norway", "Swedish": "Sweden", "Danish": "Denmark", "Hungarian": "Hungary", "Czech": "Czech Republic"}
+CC_LANG = {}
+for _l, _cs in LANG_CC.items():
+    for _c in re.findall(r"Côte d'Ivoire|DR Congo|Dominican Republic|Puerto Rico|Costa Rica|El Salvador|South Korea|Hong Kong|Czech Republic|Burkina Faso|\w+", _cs):
+        CC_LANG[_c] = _l
+ENGLISH = {"United States", "United Kingdom", "Canada", "Australia", "New Zealand", "Ireland", "Northern Ireland", "Nigeria", "Ghana", "South Africa", "Jamaica", "Uganda", "Kenya", "Zambia", "Zimbabwe", "Philippines", "Trinidad and Tobago", "Bahamas", "Barbados", "Liberia", "Sierra Leone", "Malawi", "Botswana", "Namibia", "Singapore", ""}
+
+
+def language(a, cn):
+    """The artist's main singing language: the lang column if set, else from genre and country."""
+    if (a.get("lang") or "").strip():
+        return a["lang"].strip()
+    if a["genre"] == "Latin":
+        return "Portuguese" if cn in ("Brazil", "Portugal") else "Spanish"
+    if cn in CC_LANG:
+        return CC_LANG[cn]
+    return "English" if cn in ENGLISH else ""
+
+
 SEP = re.compile(r"\s+[-–—|]\s+")
 CRED = re.compile(r"\s+(?:ft\.?|feat\.?|featuring|x|&|vs\.?|and|with)\s+|\s*,\s*", re.I)
 TAGS = re.compile(r"[\(\[][^\)\]]*(?:official|lyric|audio|video|visuali|hd|4k|music)[^\)\]]*[\)\]]", re.I)
@@ -182,6 +204,7 @@ def main():
     cp = ROOT / "data/countries.json"
     CC = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else {}
     CN = {k: country(a, CC.get(a["channel_id"], "")) for k, a in artists.items()}
+    LN = {k: language(a, CN[k]) for k, a in artists.items()}
 
     def sub(a):
         return a["subgenre"] if a["genre"] in SUBS and a["subgenre"] else ""
@@ -201,7 +224,7 @@ def main():
                 if EDM.search(v["t"]) and a["genre"] != "Electronic & Dance":
                     return {"g": "Electronic & Dance", "s": ""}
                 return {}
-            base = {"k": k, "a": a["artist"], "g": a["genre"], "s": sub(a), "cn": CN[k]}
+            base = {"k": k, "a": a["artist"], "g": a["genre"], "s": sub(a), "cn": CN[k], "ln": LN[k]}
             total, n, best = 0, 0, None
             for v in vids:
                 if not song_ok(v):
@@ -264,9 +287,16 @@ def main():
         if x["cn"]:
             cnt[x["cn"]] = cnt.get(x["cn"], 0) + 1
     regions = [c for c, n in sorted(cnt.items(), key=lambda kv: -kv[1]) if n >= 5]
-    data["regions"], data["rsongs"], data["rartists"] = regions, {}, {}
+    lcnt = {}
+    for x in arts:
+        if x.get("ln"):
+            lcnt[x["ln"]] = lcnt.get(x["ln"], 0) + 1
+    langs = [l for l, n in sorted(lcnt.items(), key=lambda kv: -kv[1]) if n >= 5]
+    data["regions"], data["langs"], data["rsongs"], data["rartists"] = regions, langs, {}, {}
+    in_r = lambda x, c: x.get("ln") == c[5:] if c.startswith("lang:") else x["cn"] == c
+    regions = regions + ["lang:" + l for l in langs]
     for c in regions:
-        rs, ra = [x for x in songs if x["cn"] == c], [x for x in arts if x["cn"] == c]
+        rs, ra = [x for x in songs if in_r(x, c)], [x for x in arts if in_r(x, c)]
         data["rsongs"][c], data["rartists"][c] = {}, {}
         for g in GENRES:
             ls = [x for x in rs if (g == "All" and (not x.get("xm") or xmas_season(today))) or x["g"] == g]
@@ -293,7 +323,7 @@ def main():
             pdat["artists"][g] = chart(f"{per}:artists:{g}", [x for x in pa if g == "All" or x["g"] == g], lambda x: x["k"], latest["date"])[:100]
         pdat["rsongs"], pdat["rartists"] = {}, {}
         for c in regions:
-            rs, ra = [x for x in ps if x["cn"] == c], [x for x in pa if x["cn"] == c]
+            rs, ra = [x for x in ps if in_r(x, c)], [x for x in pa if in_r(x, c)]
             pdat["rsongs"][c], pdat["rartists"][c] = {}, {}
             for g in GENRES:
                 ls = [x for x in rs if (g == "All" and (not x.get("xm") or xmas_season(ld))) or x["g"] == g]
@@ -360,7 +390,7 @@ def main():
                 charts[label] = {**p, "h": series(key, k)}
         page = {"so": SO.get(a["channel_id"], {}), "k": k, "a": a["artist"], "g": g, "s": sub(a), "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], ""), "charts": charts, "views": views, "songs": tracks}
         (adir / f"{k}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        index.append({"k": k, "a": a["artist"], "g": g, "c": CN[k]})
+        index.append({"k": k, "a": a["artist"], "g": g, "c": CN[k], "l": LN[k]})
     data["index"] = sorted(index, key=lambda x: x["a"].lower())
     # Every tracked song, for the site search (loaded only when someone searches).
     seen, sidx = set(), []
