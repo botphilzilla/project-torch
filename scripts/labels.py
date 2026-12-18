@@ -1,7 +1,7 @@
 """Record labels: find each artist's label from Apple Music album credits and build site/labels.json.
 
-Runs in the GitHub Action after build.py. The Apple (iTunes) Search API is free and needs no key,
-but allows only about 20 calls a minute, so each run looks up a limited batch: artists on this
+Runs in the GitHub Action after build.py. Deezer's public API (no key) is tried first and names each release's label. The Apple (iTunes)
+Search API fills gaps but allows only about 20 calls a minute, so each run looks up a limited batch: artists on this
 week's charts first, then everyone else with a YouTube channel, then refreshes the oldest.
 Results are kept in data/labels.json. data/labels.csv (key,label) overrides a lookup by hand;
 label "Independent" marks a self-released artist.
@@ -16,6 +16,8 @@ CACHE = ROOT / "data/labels.json"
 BUDGET = int(os.environ.get("LABELS_BUDGET", "150"))  # lookups per run
 MAX_SECONDS = 9 * 60  # stop looking up after this long
 REFRESH_DAYS = 45
+DZ_BUDGET = int(os.environ.get("LABELS_DZ_BUDGET", "3000"))
+DZ_SECONDS = 14 * 60
 STORE = {"Brazil": "br", "Mexico": "mx", "Colombia": "co", "Argentina": "ar", "Chile": "cl", "Peru": "pe", "Spain": "es",
          "Germany": "de", "France": "fr", "Nigeria": "ng", "South Africa": "za", "Ghana": "gh", "Kenya": "ke", "Poland": "pl",
          "Netherlands": "nl", "Italy": "it", "South Korea": "kr", "Japan": "jp", "Philippines": "ph", "Indonesia": "id",
@@ -94,6 +96,54 @@ def label_of(copyright, artist):
     return t
 
 
+def dz_get(path):
+    """Deezer's public API: no key, about 50 calls per 5 seconds."""
+    for wait in (0, 6, 15):
+        if wait:
+            time.sleep(wait)
+        try:
+            req = urllib.request.Request("https://api.deezer.com" + path, headers={"User-Agent": "Torch charts"})
+            j = json.loads(urllib.request.urlopen(req, timeout=20).read())
+        except Exception:
+            continue
+        if isinstance(j, dict) and j.get("error"):
+            if (j["error"].get("code") == 4):  # quota
+                continue
+            return {}
+        time.sleep(0.12)
+        return j
+    return None
+
+
+def dz_lookup(artist):
+    """Newest releases' label credits from Deezer. None means Deezer could not be reached."""
+    na = norm(artist)
+    r = dz_get("/search/artist?" + urllib.parse.urlencode({"q": artist, "limit": 8}))
+    if r is None:
+        return None
+    hits = [a for a in (r.get("data") or []) if norm(a.get("name")) == na]
+    if not hits:
+        return {"al": []}
+    a = max(hits, key=lambda x: x.get("nb_fan") or 0)
+    alb = dz_get(f"/artist/{a['id']}/albums?limit=50")
+    if alb is None:
+        return None
+    rel = sorted((x for x in (alb.get("data") or []) if x.get("release_date")), key=lambda x: x["release_date"], reverse=True)
+    al = []
+    for x in rel[:4]:
+        d = dz_get(f"/album/{x['id']}")
+        if not d:
+            continue
+        if norm((d.get("artist") or {}).get("name")) != na:
+            continue
+        raw = re.sub(r"\s*\((?:[A-Z]{2,5}|[^)]*distribut[^)]*)\)\s*$", "", d.get("label") or "").strip()
+        lab = label_of("\u2117 2000 " + raw, artist) if raw else ""
+        if lab:
+            al.append([d.get("release_date", "")[:10], lab, (d.get("title") or "")[:80]])
+    al.sort(reverse=True)
+    return {"al": al, "dz": a["id"]}
+
+
 def search(artist, store):
     q = urllib.parse.urlencode({"term": artist, "entity": "album", "attribute": "artistTerm", "limit": 50, "country": store})
     req = urllib.request.Request("https://itunes.apple.com/search?" + q, headers={"User-Agent": "Torch charts"})
@@ -159,18 +209,43 @@ def main():
 
     real = [k for k, a in artists.items() if not a.get("hub") and k in idx and not idx[k].get("nc")]
     order = [k for k in real if k in charted and not cache.get(k)] + [k for k in real if k not in charted and not cache.get(k)]
+    # Old misses that Deezer has not tried yet.
+    order += [k for k in real if cache.get(k) and not cache[k].get("al") and not cache[k].get("dzt") and not stale(k)]
     order += sorted([k for k in real if cache.get(k) and stale(k)], key=lambda k: cache[k]["t"])
-    start, done = time.time(), 0
+    # Deezer first: it is fast (about 4 calls an artist) and names the label directly.
+    start, done, dz_done, apple_left = time.time(), 0, 0, BUDGET
+    dz_ok = BUDGET > 0
+    apple_q = []
     for k in order:
+        if not dz_ok or time.time() - start > DZ_SECONDS or dz_done >= DZ_BUDGET:
+            apple_q.append(k)
+            continue
+        r = dz_lookup(artists[k]["artist"])
+        if r is None:
+            print("Deezer is not answering; using Apple only for the rest")
+            dz_ok = False
+            apple_q.append(k)
+            continue
+        dz_done += 1
+        if r["al"]:
+            cache[k] = {**r, "t": today.isoformat(), "src": "dz"}
+        else:
+            cache.setdefault(k, {"al": [], "t": today.isoformat()})["dzt"] = 1
+            if cache[k].get("src") != "apple":
+                apple_q.append(k)
+    # Apple for the rest (about 20 calls a minute).
+    start = time.time()
+    for k in apple_q:
         if done >= BUDGET or time.time() - start > MAX_SECONDS:
             break
         r = lookup(artists[k]["artist"], idx[k].get("c", ""))
         if r is None:
             print("Apple search is rate limiting; stopping for this run")
             break
-        cache[k] = {**r, "t": today.isoformat()}
+        cache[k] = {**r, "t": today.isoformat(), "src": "apple", **({"dzt": 1} if (cache.get(k) or {}).get("dzt") else {})}
         done += 1
         time.sleep(3.1)
+    print(f"Deezer lookups: {dz_done}")
     CACHE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
     print(f"Label lookups this run: {done}; cached artists: {len(cache)}; still to look up: {sum(1 for k in real if not cache.get(k))}")
 

@@ -1,5 +1,7 @@
 """Find each tracked artist's Instagram, TikTok, X, Facebook and website from the links on their
-YouTube channel. Cached in data/socials.json, so each channel is read once (re-read after 60 days)."""
+YouTube channel (links and description), then from their website or link-in-bio page (Linktree,
+Beacons and similar) when TikTok or another network is still missing. Cached in data/socials.json,
+so each channel is read once (re-read after 60 days)."""
 import csv, json, os, re, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
@@ -7,6 +9,7 @@ from datetime import date
 P = "data/socials.json"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept-Language": "en"}
 SITES = {"instagram.com": "ig", "tiktok.com": "tt", "twitter.com": "x", "x.com": "x", "facebook.com": "fb"}
+LINKHUB = re.compile(r"linktr\.ee|beacons\.ai|hoo\.be|solo\.to|campsite\.bio|lnk\.bio|bio\.link|linkin\.bio|fanlink\.(?:to|tv)|lnk\.to|ffm\.to|smarturl\.it|tap\.bio|stan\.store|komi\.io|allmylinks|carrd\.co", re.I)
 SKIP = {"p", "reel", "explore", "share", "sharer", "intent", "hashtag", "watch", "groups", "events"}
 today = date.today()
 cache = json.load(open(P)) if os.path.exists(P) else {}
@@ -30,9 +33,48 @@ def one(cid):
         m = re.match(r"https?://(?:www\.|m\.)?([\w.]+\.com)/@?([\w.\-]+)", u)
         if m and m.group(1) in SITES and m.group(2).lower() not in SKIP:
             out.setdefault(SITES[m.group(1)], m.group(2))
+        elif LINKHUB.search(u):
+            out.setdefault("lt", u.split("?")[0])
         elif "web" not in out and not re.search(r"youtube|youtu\.be|google|spotify|apple|instagram|tiktok|twitter|x\.com|facebook|linktr\.ee", u):
             out["web"] = u.split("?")[0]
+    # Handles written in the channel description, e.g. "TikTok: tiktok.com/@name".
+    m = re.search(r"tiktok\.com(?:/|\\u002F|%2F)(?:@|%40)([\w.]+)", h)
+    if m and "tt" not in out:
+        out["tt"] = m.group(1).rstrip(".")
     return cid, out
+
+
+def from_page(url):
+    """Social handles linked from a website or link-in-bio page."""
+    try:
+        h = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=20).read(800_000).decode("utf-8", "ignore")
+    except Exception:
+        return None
+    found = {}
+    for host, key in SITES.items():
+        for m in re.finditer(r"(?<![\w.])(?:www\.|m\.)?" + re.escape(host) + r"(?:/|\\/|%2F)@?([\w.\-]+)", h):
+            hnd = m.group(1).rstrip(".")
+            if ".php" in hnd or hnd.lower().split(".")[0] in SKIP:
+                continue
+            if hnd.lower() not in SKIP and not hnd.lower().startswith(("tr", "plugins", "dialog", "embed", "v2", "oembed")) or key == "tt":
+                if key == "tt" and hnd.lower() in ("embed", "tag", "music", "discover", "t"):
+                    continue
+                found.setdefault(key, hnd)
+                break
+    return found
+
+
+def enrich(cid):
+    v = cache[cid]
+    got = {}
+    for k in ("lt", "web"):
+        if v.get(k):
+            r = from_page(v[k])
+            if r:
+                for net, hnd in r.items():
+                    if net not in v and net not in got:
+                        got[net] = hnd
+    return cid, got
 
 
 with ThreadPoolExecutor(8) as ex:
@@ -41,5 +83,14 @@ with ThreadPoolExecutor(8) as ex:
             cache[cid] = v
         if i % 300 == 299:
             json.dump(cache, open(P, "w"))
+# Second pass: website and link-in-bio pages for profiles still missing TikTok (each read once).
+more = [c for c, v in cache.items() if "tt" not in v and not v.get("e") and (v.get("lt") or v.get("web"))][:1500]
+added = 0
+with ThreadPoolExecutor(12) as ex:
+    for cid, got in ex.map(enrich, more):
+        cache[cid].update(got)
+        cache[cid]["e"] = 1
+        added += int("tt" in got)
+print(f"socials: checked {len(more)} websites and link pages, found {added} more TikToks")
 json.dump(cache, open(P, "w"), separators=(",", ":"))
 print(f"socials: read {len(todo)} channels, {sum(1 for v in cache.values() if len(v) > 1)} of {len(cache)} have links")
