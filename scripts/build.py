@@ -19,7 +19,7 @@ SUBS = {
     "CCM / Pop": ["Pop", "Indie / Alt CCM", "Inspirational / AC", "Kids & Family", "Christian K-pop"],
     "Gospel": ["Contemporary", "Traditional", "Gospel Worship", "Choir"],
     "Rock & Metal": ["Rock", "Alternative", "Punk", "Metal / Hardcore"],
-    "Afrogospel": ["Nigerian", "Ghanaian", "South African", "East African", "Central African (suggested new sub-genre)"],
+    "Afrogospel": ["Nigerian", "Ghanaian", "South African", "East African", "Central African"],
     "Latin": ["Adoración (Spanish Worship)", "Pop Cristiano", "Urbano Cristiano", "Brazilian Gospel"],
     "Caribbean": ["Gospel Soca", "Gospel Reggae", "Gospel Dancehall", "Haitian Gospel"],
     "Country & Roots": ["Christian Country", "Southern Gospel", "Bluegrass", "Folk / Americana"],
