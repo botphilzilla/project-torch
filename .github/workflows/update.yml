@@ -37,7 +37,7 @@ jobs:
           python-version: "3.12"
       - name: Take this week's snapshot
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
-        run: python scripts/fetch.py
+        run: python scripts/resolve.py && python scripts/fetch.py
       - name: Look up new artist photos
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
         run: python scripts/avatars.py && python scripts/countries.py

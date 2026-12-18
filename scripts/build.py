@@ -4,7 +4,7 @@ With two snapshots at least 5 days apart, songs and artists are ranked by views 
 since the previous snapshot. With only one, songs are ranked by views per day since upload.
 Keeps chart history in data/history.json and writes site/data.json plus site/artists/<key>.json.
 """
-import csv, json, re, shutil
+import csv, json, re, shutil, unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -53,6 +53,91 @@ def country(a, yt):
     return SUB_CC.get(a.get("subgenre", ""), "")
 
 
+SEP = re.compile(r"\s+[-–—|]\s+")
+CRED = re.compile(r"\s+(?:ft\.?|feat\.?|featuring|x|&|vs\.?|and|with)\s+|\s*,\s*", re.I)
+TAGS = re.compile(r"[\(\[][^\)\]]*(?:official|lyric|audio|video|visuali|hd|4k|music)[^\)\]]*[\)\]]", re.I)
+
+
+def nrm(t):
+    t = unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "", t)
+
+
+def remap_hubs(artists, snaps):
+    """Label, promo and mix channels (hub=1 in artists.csv) are not artists themselves: each upload
+    is credited to the artist named before the " - " in its title, and an artist we don't track
+    yet gets a profile of their own."""
+    hubs = {k for k, a in artists.items() if a.get("hub")}
+    names = {}
+    for k, a in artists.items():
+        if k not in hubs:
+            names.setdefault(nrm(a["artist"]), k)
+
+    def credit(t, hub):
+        parts = SEP.split(t, 1)
+        if len(parts) < 2:
+            return None
+        first = CRED.split(parts[0].strip())[0].strip(" []()")
+        n = nrm(first)
+        if len(n) < 2:
+            return None
+        if n in names:
+            return names[n]
+        key = "x-" + n[:40]
+        if key not in artists:
+            h = artists[hub]
+            artists[key] = {"key": key, "artist": first, "genre": h["genre"], "subgenre": "", "country": "", "channel_id": "", "channel_url": "", "hub": "", "via": h["artist"]}
+            names[n] = key
+        return key
+
+    out = []
+    for s in snaps:
+        m = {}
+        for k, vids in s["artists"].items():
+            if k in hubs:
+                for v in vids:
+                    to = credit(v["t"], k)
+                    if to:
+                        m.setdefault(to, []).append({**v, "via": k})
+            else:
+                m.setdefault(k, []).extend(vids)
+        out.append({**s, "artists": m})
+    return out
+
+
+def core(x):
+    """The song's own title, without the artist name, featured artists or tags like (Official Video),
+    so the same song uploaded on different channels can be counted as one."""
+    a = nrm(x["a"])
+    t = TAGS.sub("", x["t"])
+    parts = [p for p in SEP.split(t) if nrm(p)]
+    left = [p for p in parts if nrm(CRED.split(p.strip())[0]) != a and nrm(p) != a]
+    # Only strip the artist when their name is really there; otherwise keep the whole title.
+    t = left[0] if len(parts) > 1 and 0 < len(left) < len(parts) else t
+    t = re.split(r"\s+(?:ft\.?|feat\.?|featuring)\s+|\(\s*(?:ft\.?|feat\.?)", t, flags=re.I)[0]
+    return nrm(t)
+
+
+def merge(songs):
+    groups = {}
+    for x in songs:
+        groups.setdefault((x["k"], core(x) or x["id"]), []).append(x)
+    out = []
+    for (k, c), g in groups.items():
+        if len(g) == 1:
+            out.append(g[0])
+            continue
+        g.sort(key=lambda y: -y["v"])
+        top = dict(g[0])
+        top["v"] = sum(y["v"] for y in g)
+        top["sc"] = sum(y["sc"] for y in g)
+        if top["w"] is not None:
+            top["w"] = sum(y["w"] or 0 for y in g)
+        top.update({"u": len(g), "mid": f"m:{k}:{c}", "ids": [y["id"] for y in g], "d": min(y["d"] for y in g), "p": max(y["p"] for y in g)})
+        out.append(top)
+    return out
+
+
 def song_ok(v):
     return not v["sh"] and not NON.search(v["t"]) and MUS.search(v["t"])
 
@@ -64,6 +149,7 @@ def load(p):
 def main():
     artists = {r["key"]: r for r in csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8"))}
     snaps = [load(p) for p in sorted((ROOT / "data/snapshots").glob("*.json"))]
+    snaps = remap_hubs(artists, snaps)
     cur = snaps[-1]
     today = d(cur["date"])
     prev = next((s for s in reversed(snaps[:-1]) if (today - d(s["date"])).days >= 5), None)
@@ -109,8 +195,10 @@ def main():
             n += 1
             if not best or v["v"] > best["v"]:
                 best = v
-        if n and total > 0:
+        if n and total > 0 and not a.get("hub"):
             arts.append({**base, "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}", "sc": total, "n": n, "top": best["t"][:90] if best else ""})
+    songs = merge(songs)
+    MID = {i: x["mid"] for x in songs if "mid" in x for i in x["ids"]}
     songs.sort(key=lambda x: -x["sc"])
     arts.sort(key=lambda x: -x["sc"])
 
@@ -134,7 +222,7 @@ def main():
 
     data = {"asof": day, "mode": mode, "prev": prev["date"] if prev else None, "subs": SUBS, "genres": GENRES, "songs": {}, "artists": {}}
     for g in GENRES:
-        data["songs"][g] = chart(f"songs:{g}", [x for x in songs if g == "All" or x["g"] == g], lambda x: x["id"])
+        data["songs"][g] = chart(f"songs:{g}", [x for x in songs if g == "All" or x["g"] == g], lambda x: x.get("mid", x["id"]))
         data["artists"][g] = chart(f"artists:{g}", [x for x in arts if g == "All" or x["g"] == g], lambda x: x["k"])
     # Country charts: the same charts, limited to artists from that country.
     cnt = {}
@@ -150,7 +238,7 @@ def main():
             ls = [x for x in rs if g == "All" or x["g"] == g]
             la = [x for x in ra if g == "All" or x["g"] == g]
             if ls or la:
-                data["rsongs"][c][g] = chart(f"songs:{g}@{c}", ls, lambda x: x["id"])[:100]
+                data["rsongs"][c][g] = chart(f"songs:{g}@{c}", ls, lambda x: x.get("mid", x["id"]))[:100]
                 data["rartists"][c][g] = chart(f"artists:{g}@{c}", la, lambda x: x["k"])[:100]
     data["fresh"] = sorted([x for x in songs if x["d"] <= 14], key=lambda x: x["p"], reverse=True)[:150]
     data["counts"] = {"artists": len(artists), "channels": len(cur["artists"]), "videos": sum(len(v) for v in cur["artists"].values())}
@@ -177,6 +265,8 @@ def main():
     AV = json.loads(avp.read_text()) if avp.exists() else {}
     data["av"] = {k: AV[a["channel_id"]] for k, a in artists.items() if AV.get(a["channel_id"])}
     for k, a in artists.items():
+        if a.get("hub"):
+            continue
         allv, views = {}, []
         for s in snaps:
             vids = s["artists"].get(k) or []
@@ -193,7 +283,7 @@ def main():
         for v in sorted(allv.values(), key=lambda x: x["p"], reverse=True):
             c = {}
             for key, label in ((f"songs:{g}", f"{g} Hot 50"), ("songs:Christmas", "Christmas Hot 50"), ("songs:All", "Torch Hot 100")):
-                p = place(key, v["id"])
+                p = place(key, MID.get(v["id"], v["id"]))
                 if p:
                     c[label] = p
             tracks.append({**v, "w": (v["v"] - pv[v["id"]]) if prev and v["id"] in pv else None, "c": c})
