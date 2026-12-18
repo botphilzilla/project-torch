@@ -11,42 +11,50 @@ ROOT = Path(__file__).resolve().parent.parent
 UA = {"User-Agent": "Mozilla/5.0"}
 
 
-def feed(row):
-    cid = row["channel_id"]
-    if not cid:
-        return row["key"], None
-    # The "UULF" playlist is the channel's long-form uploads only: no Shorts, no live streams.
-    x = None
-    for url in (f"https://www.youtube.com/feeds/videos.xml?playlist_id=UULF{cid[2:]}",
-                f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}"):
-        for attempt in range(3):
-            try:
-                x = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25).read().decode("utf-8", "ignore")
-                break
-            except Exception:
-                x = None
-                time.sleep(2 + attempt * 3)
-        if x and "<entry>" in x:
-            break
-    if not x:
-        return row["key"], None
+def get(url):
+    for attempt in range(3):
+        try:
+            x = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25).read().decode("utf-8", "ignore")
+            return x if "<entry>" in x else ""
+        except Exception:
+            time.sleep(2 + attempt * 3)
+    return None
+
+
+def parse(x, pop=False):
     vids = []
     for e in x.split("<entry>")[1:]:
         g = lambda p: (re.search(p, e) or [None, None])[1]
-        vids.append({
-            "id": g(r"<yt:videoId>([^<]+)"),
-            "t": html.unescape(g(r"<title>([^<]*)") or ""),
-            "p": (g(r"<published>([^<]+)") or "")[:10],
-            "v": int(g(r'views="(\d+)"') or 0),
-            "sh": "/shorts/" in e,
-        })
+        v = {"id": g(r"<yt:videoId>([^<]+)"), "t": html.unescape(g(r"<title>([^<]*)") or ""),
+             "p": (g(r"<published>([^<]+)") or "")[:10], "v": int(g(r'views="(\d+)"') or 0), "sh": "/shorts/" in e}
+        if pop:
+            v["pop"] = 1
+        vids.append(v)
+    return vids
+
+
+def feed(row):
+    """Latest 15 long-form uploads (no Shorts or live streams) plus the channel's 15 most popular uploads,
+    so an artist's biggest songs still count when their newest uploads are podcasts or devotionals."""
+    cid = row["channel_id"]
+    if not cid:
+        return row["key"], None
+    base = "https://www.youtube.com/feeds/videos.xml?"
+    x = get(base + f"playlist_id=UULF{cid[2:]}") or get(base + f"channel_id={cid}")
+    if not x:
+        return row["key"], None
+    vids = parse(x)
+    seen = {v["id"] for v in vids}
+    pop = get(base + f"playlist_id=UULP{cid[2:]}")
+    if pop:
+        vids += [v for v in parse(pop, True) if v["id"] not in seen]
     return row["key"], vids
 
 
 def main():
     rows = list(csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8")))
     out = {}
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(8) as ex:
         for k, vids in ex.map(feed, rows):
             if vids:
                 out[k] = vids
