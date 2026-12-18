@@ -58,6 +58,17 @@ def main():
         for k, vids in ex.map(feed, rows):
             if vids:
                 out[k] = vids
+    # YouTube's feeds fail now and then under load: try the misses again, slower.
+    for wait, workers in ((20, 3), (60, 2)):
+        miss = [r for r in rows if r["channel_id"] and r["key"] not in out]
+        if not miss:
+            break
+        time.sleep(wait)
+        with ThreadPoolExecutor(workers) as ex:
+            for k, vids in ex.map(feed, miss):
+                if vids:
+                    out[k] = vids
+        print(f"retry: {len(miss)} channels tried again, {sum(1 for r in miss if r['key'] in out)} recovered")
     day = sys.argv[1] if len(sys.argv) > 1 else date.today().isoformat()
     path = ROOT / f"data/snapshots/{day}.json"
     path.write_text(json.dumps({"date": day, "artists": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
