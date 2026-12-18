@@ -17,6 +17,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ART = ROOT / "data/artists.csv"
 LOG = ROOT / "data/discovered.csv"
 SKIP = ROOT / "data/discover_skip.txt"
+CANDS = ROOT / "data/discover_candidates.csv"  # hand-researched names (e.g. Korean CCM), checked first
 BUDGET = int(os.environ.get("DISCOVER_BUDGET", "80"))
 MAX_SECONDS = int(os.environ.get("DISCOVER_SECONDS", str(10 * 60)))
 MIN_SUBS = 1000
@@ -63,6 +64,13 @@ def norm(s):
     s = re.sub(r"&", " and ", s)
     s = re.sub(r"\b(the|official|music|vevo|band|tv|channel|ministries|ministry)\b", " ", s)
     return re.sub(r"[^a-z0-9]+", "", s)
+
+
+def unorm(s):
+    """Like norm, but keeps non-Latin letters (Hangul etc.) so Korean channel names can match."""
+    s = unicodedata.normalize("NFKC", s or "").lower().replace("&", " and ")
+    s = re.sub(r"\b(the|official|music|vevo|band|tv|channel|ministries|ministry)\b", " ", s)
+    return re.sub(r"[\W_]+", "", s)
 
 
 def slug(s):
@@ -136,6 +144,19 @@ def main():
 
     cands = []
     seen = set()
+    extra = {}
+    if CANDS.exists():
+        for c in csv.DictReader(open(CANDS, encoding="utf-8")):
+            n = c["name"].strip()
+            k = norm(n)
+            if not n or k in have or k in skip or k in seen:
+                continue
+            seen.add(k)
+            al = [a.strip() for a in c.get("aliases", "").split("|") if a.strip()]
+            ok = {unorm(a) for a in al} | (set() if c.get("strict") == "yes" else {unorm(n)})
+            ok |= {unorm(a) + unorm(b) for a in [n] + al for b in [n] + al if a != b}
+            extra[n] = (ok, {f: c.get(f, "") for f in ("subgenre", "country", "lang")}, al[0] if al and c.get("strict") == "yes" else n)
+            cands.append((n, "candidates: " + c.get("source", ""), c["genre"], ""))
     for cat, genre in SOURCES:
         if time.time() - t0 > MAX_SECONDS / 3:
             break
@@ -157,12 +178,13 @@ def main():
     for n, src, genre, wt in todo:
         if tried >= BUDGET or time.time() - t0 > MAX_SECONDS:
             break
-        res = yt_channels(n)
+        ok, more, q = extra.get(n, ({unorm(n)}, {}, n))
+        res = yt_channels(q)
         tried += 1
         time.sleep(1.5)
         if res is None:
             continue
-        hit = next(((c, t, s) for c, t, s in res[:6] if norm(t) == norm(n) and s >= MIN_SUBS and c not in cids), None)
+        hit = next(((c, t, s) for c, t, s in res[:6] if (norm(t) == norm(n) if n not in extra else unorm(t) in ok) and s >= MIN_SUBS and c not in cids), None)
         status, cid, subs = "nomatch", "", 0
         if hit:
             cid, _, subs = hit
@@ -173,6 +195,7 @@ def main():
             r = {f: "" for f in fields}
             r.update({"key": k, "artist": n, "genre": genre, "channel_id": cid,
                       "channel_url": f"https://www.youtube.com/channel/{cid}"})
+            r.update({f: v for f, v in more.items() if f in fields and v})
             rows.append(r)
             status = "added"
             added += 1

@@ -14,7 +14,7 @@ NON = re.compile(r"#shorts|#short\b|podcast|interview|live ?stream|livestream|vl
 MUS = re.compile(r"official|video|lyric|audio|visuali[sz]er|ft\.|feat|prod\.|remix|freestyle| - | – |\| ", re.I)
 SUBS = {
     "Praise & Worship": ["Church Worship", "Independent / Folk"],
-    "CCM / Pop": ["Pop", "Indie / Alt CCM", "Inspirational / AC", "Kids & Family"],
+    "CCM / Pop": ["Pop", "Indie / Alt CCM", "Inspirational / AC", "Kids & Family", "Christian K-pop"],
     "Gospel": ["Contemporary", "Traditional", "Gospel Worship", "Choir"],
     "Rock & Metal": ["Rock", "Alternative", "Punk", "Metal / Hardcore"],
     "Afrogospel": ["Nigerian", "Ghanaian", "South African", "East African", "Central African (suggested new sub-genre)"],
