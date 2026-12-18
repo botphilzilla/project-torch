@@ -60,6 +60,18 @@ def tm(artist):
     return []
 
 
+def og_image(url):
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"})
+        h = urllib.request.urlopen(req, timeout=20).read(400000).decode("utf-8", "ignore")
+    except Exception:
+        return ""
+    m = re.search(r'<meta[^>]+(?:property|name)=["\'](?:og:image|twitter:image)(?::url)?["\'][^>]+content=["\']([^"\']+)', h, re.I) or \
+        re.search(r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+(?:property|name)=["\'](?:og:image|twitter:image)["\']', h, re.I)
+    u = m.group(1).replace("&amp;", "&").strip() if m else ""
+    return urllib.parse.urljoin(url, u) if u else ""
+
+
 def main():
     today = date.today().isoformat()
     data = json.loads((ROOT / "site/data.json").read_text(encoding="utf-8"))
@@ -73,6 +85,18 @@ def main():
                     "tour": r["tour"], "d": r["date"], "tm": r["time"], "v": r["venue"], "c": r["city"], "r": r["region"],
                     "cn": r["country"], "u": r["tickets"], "im": r["image"], "src": "submitted",
                     "ks": [k for k in (r.get("also") or "").split() if k in names]})
+    # Flyers: a submitted show without an image gets the tour poster from its own announcement or ticket page
+    # (the page's og:image). Cached in data/event_images.json, so each page is read once.
+    cp = ROOT / "data/event_images.json"
+    cache = json.loads(cp.read_text(encoding="utf-8")) if cp.exists() else {}
+    for e in out:
+        u = e["u"]
+        if e["im"] or not u.startswith("http"):
+            continue
+        if u not in cache:
+            cache[u] = og_image(u)
+        e["im"] = cache[u]
+    cp.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     seen, ks = set(), []
     if KEY or BIT:
         for g in ("All",) + tuple(k for k in data["artists"] if k != "All"):
@@ -120,7 +144,7 @@ def main():
                 off = next((o.get("url") for o in ev.get("offers") or [] if o.get("url")), "")
                 out.append({"k": k, "a": a, "tour": (ev.get("title") or "")[:120], "d": d, "tm": (ev.get("datetime") or "")[11:16],
                             "v": v.get("name", ""), "c": v.get("city", ""), "r": v.get("region", ""), "cn": v.get("country", ""),
-                            "u": off or ev.get("url", ""), "im": "", "src": "bandsintown"})
+                            "u": off or ev.get("url", ""), "im": (ev.get("artist") or {}).get("image_url") or (ev.get("artist") or {}).get("thumb_url") or "", "src": "bandsintown"})
                 found += 1
         print(f"Bandsintown: {found} shows for {min(len(ks), MAX_ARTISTS)} artists checked")
     else:
