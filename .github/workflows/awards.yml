@@ -8,7 +8,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: update
+  group: awards
   cancel-in-progress: false
 
 jobs:
