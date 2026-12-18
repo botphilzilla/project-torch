@@ -5,7 +5,7 @@ reads its YouTube channel (subscribers, recent uploads and their views), tries i
 Instagram follower count, and looks up its website in the free Tranco top-1M ranking.
 Writes data/outlet_snapshots/YYYY-MM-DD.json. No API keys needed.
 """
-import csv, html, io, json, re, time, urllib.request, zipfile
+import csv, html, io, json, re, time, urllib.parse, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
@@ -43,6 +43,9 @@ def links_from_site(site):
     if not h:
         return out
     h = html.unescape(h)
+    lg = (re.search(r'<meta[^>]+property="og:image"[^>]+content="([^"]+)"', h) or re.search(r'<link[^>]+rel="apple-touch-icon[^"]*"[^>]+href="([^"]+)"', h) or [None, None])[1]
+    if lg:
+        out["logo"] = lg if lg.startswith("http") else urllib.parse.urljoin("https://" + site + "/", lg)
     # Social icons usually appear in both header and footer, while embedded videos link to other
     # channels once, so take the most-linked channel rather than the first.
     yts = [m.group(1) for m in re.finditer(r"youtube\.com/(channel/UC[\w-]{22}|@[\w.-]+|c/[\w.-]+|user/[\w.-]+)", h)]
@@ -106,7 +109,10 @@ def one(o):
     if o["website"]:
         for k, v in links_from_site(o["website"]).items():
             links.setdefault(k, v)
+    logo = links.pop("logo", None)
     rec = {"links": links}
+    if logo:
+        rec["logo"] = logo
     if links.get("youtube"):
         y = youtube(links["youtube"])
         if y:

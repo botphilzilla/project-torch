@@ -64,7 +64,7 @@ def main():
             links["youtube"] = "channel/" + y["id"]
         out.append({"k": o["key"], "n": o["name"], "cat": o["category"], "g": o["genre"], "c": o["country"], "web": o["website"],
                     "f": i(o["founded"]), "e": i(o["ended"]), "bio": o["bio"], "links": links, "nets": nets, "reach": reach,
-                    "act": act, "up": len(recent), "gr": growth, "tr": rec.get("tranco"), "im": y.get("im", ""),
+                    "act": act, "up": len(recent), "gr": growth, "tr": rec.get("tranco"), "im": y.get("im", ""), "logo": rec.get("logo", ""),
                     "vids": sorted(y.get("vids", []), key=lambda v: v["p"], reverse=True)[:6]})
 
     top_r = max((x["reach"] for x in out), default=0) or 1
