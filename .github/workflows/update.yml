@@ -38,7 +38,8 @@ jobs:
       - name: Find new Christian artists from label rosters (past and present)
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
         env:
-          DISCOVER_BUDGET: "80"
+          DISCOVER_BUDGET: "150"
+          DISCOVER_SECONDS: "900"
         run: python scripts/discover.py || echo "artist discovery failed"
       - name: Take this week's snapshot
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)

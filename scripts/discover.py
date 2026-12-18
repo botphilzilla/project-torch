@@ -131,6 +131,20 @@ def yt_channels(name):
     return out
 
 
+def yt_page(url):
+    """(channel_id, title, subscribers) read from an official channel link, or None."""
+    h = get(url if url.startswith("http") else "https://" + url)
+    if not h:
+        return None
+    cid = re.search(r'"(?:externalId|channelId)":"(UC[\w-]{22})"', h) or re.search(r'<meta itemprop="identifier" content="(UC[\w-]{22})"', h)
+    t = re.search(r'<meta property="og:title" content="([^"]*)"', h)
+    st = re.search(r'"content":"([\d.,]+[KMB]?) subscribers"', h) or re.search(r'"subscriberCountText":\{"simpleText":"([^"]+)"', h) or re.search(r'([\d.,]+[KMB]?) subscribers', h)
+    if not cid or not t:
+        return None
+    import html as _h
+    return cid.group(1), _h.unescape(t.group(1)), subs_num((st.group(1) if st else "") + " subscribers")
+
+
 def main():
     t0 = time.time()
     rows = list(csv.DictReader(open(ART, encoding="utf-8")))
@@ -155,7 +169,7 @@ def main():
             al = [a.strip() for a in c.get("aliases", "").split("|") if a.strip()]
             ok = {unorm(a) for a in al} | (set() if c.get("strict") == "yes" else {unorm(n)})
             ok |= {unorm(a) + unorm(b) for a in [n] + al for b in [n] + al if a != b}
-            extra[n] = (ok, {f: c.get(f, "") for f in ("subgenre", "country", "lang")}, al[0] if al and c.get("strict") == "yes" else n)
+            extra[n] = (ok, {f: c.get(f, "") for f in ("subgenre", "country", "lang")}, al[0] if al and c.get("strict") == "yes" else n, c.get("url", "").strip())
             cands.append((n, "candidates: " + c.get("source", ""), c["genre"], ""))
     for cat, genre in SOURCES:
         if time.time() - t0 > MAX_SECONDS / 3:
@@ -178,8 +192,13 @@ def main():
     for n, src, genre, wt in todo:
         if tried >= BUDGET or time.time() - t0 > MAX_SECONDS:
             break
-        ok, more, q = extra.get(n, ({unorm(n)}, {}, n))
-        res = yt_channels(q)
+        ok, more, q, link = extra.get(n, ({unorm(n)}, {}, n, ""))
+        res = None
+        if link:  # a researched channel link: accept it only if the channel's own name matches the artist
+            pg = yt_page(link)
+            res = [pg] if pg else None
+        if not res:
+            res = yt_channels(q)
         tried += 1
         time.sleep(1.5)
         if res is None:

@@ -1,26 +1,422 @@
-name,aliases,genre,subgenre,country,lang,strict,source
-Imichelle,이미쉘|Lee Michelle,CCM / Pop,Christian K-pop,South Korea,Korean,,Kukmin Ilbo: K-Pop Star alum's CCM album bliss
-Hashna,하쉬나,CCM / Pop,Christian K-pop,South Korea,Korean,yes,Kukmin Ilbo: CCM girl group debut
-The Cube,더큐브,CCM / Pop,Christian K-pop,South Korea,Korean,yes,Kukmin Ilbo: CCM boy group debut
-Song Jung-mi,송정미|Song Jungmi,CCM / Pop,,South Korea,Korean,,Korean CCM
-Park Jong-ho,박종호|Park Jongho,CCM / Pop,,South Korea,Korean,,Korean CCM
-Soriel,소리엘,CCM / Pop,,South Korea,Korean,yes,Korean CCM
-Chun Kwan-woong,천관웅|Chun Kwanwoong,Praise & Worship,,South Korea,Korean,,Korean worship leader
-Kang Chan,강찬,CCM / Pop,,South Korea,Korean,yes,Korean CCM
-Sigwa Geurim,시와그림|Poem and Picture,CCM / Pop,,South Korea,Korean,,Korean CCM
-Dream and Freedom,꿈이있는자유,Praise & Worship,,South Korea,Korean,yes,Korean worship
-Levistance,레위지파,Praise & Worship,,South Korea,Korean,,Korean worship
-Yeram Worship,예람워십,Praise & Worship,,South Korea,Korean,,Korean worship
-Agapao Worship,아가파오워십|아가파오 워십,Praise & Worship,,South Korea,Korean,,Korean worship
-FIA Worship,피아워십,Praise & Worship,,South Korea,Korean,,Korean worship
-His Will,히즈윌,CCM / Pop,,South Korea,Korean,yes,Korean CCM
-Onggijangyi,옹기장이,CCM / Pop,,South Korea,Korean,,Korean CCM
-David and Jonathan,다윗과요나단,CCM / Pop,,South Korea,Korean,yes,Korean CCM
-Good Seed,좋은씨앗,CCM / Pop,,South Korea,Korean,yes,Korean CCM
-Compassion Band,컴패션밴드,CCM / Pop,,South Korea,Korean,yes,Korean CCM
-Disciples Worship,디사이플스,Praise & Worship,,South Korea,Korean,yes,Korean worship
-NewGen Worship,뉴젠워십,Praise & Worship,,South Korea,Korean,,Korean worship
-Kim Bok-yu,김복유|Kim Bokyu,CCM / Pop,,South Korea,Korean,,Korean CCM
-Han Woong-jae,한웅재|Han Woongjae,CCM / Pop,,South Korea,Korean,,Korean CCM
-Kim Yoon-jin,김윤진|Kim Yoonjin,Praise & Worship,,South Korea,Korean,,Korean worship leader
-Shim Jong-ho,심종호|Shim Jongho,Praise & Worship,,South Korea,Korean,,Korean worship leader
+name,aliases,genre,subgenre,country,lang,strict,source,url
+Imichelle,이미쉘|Lee Michelle,CCM / Pop,Christian K-pop,South Korea,Korean,,Kukmin Ilbo: K-Pop Star alum's CCM album bliss,
+Hashna,하쉬나,CCM / Pop,Christian K-pop,South Korea,Korean,yes,Kukmin Ilbo: CCM girl group debut,
+The Cube,더큐브,CCM / Pop,Christian K-pop,South Korea,Korean,yes,Kukmin Ilbo: CCM boy group debut,
+Song Jung-mi,송정미|Song Jungmi,CCM / Pop,,South Korea,Korean,,Korean CCM,
+Park Jong-ho,박종호|Park Jongho,CCM / Pop,,South Korea,Korean,,Korean CCM,
+Soriel,소리엘,CCM / Pop,,South Korea,Korean,yes,Korean CCM,
+Chun Kwan-woong,천관웅|Chun Kwanwoong,Praise & Worship,,South Korea,Korean,,Korean worship leader,
+Kang Chan,강찬,CCM / Pop,,South Korea,Korean,yes,Korean CCM,
+Sigwa Geurim,시와그림|Poem and Picture,CCM / Pop,,South Korea,Korean,,Korean CCM,
+Dream and Freedom,꿈이있는자유,Praise & Worship,,South Korea,Korean,yes,Korean worship,
+Levistance,레위지파,Praise & Worship,,South Korea,Korean,,Korean worship,
+Yeram Worship,예람워십,Praise & Worship,,South Korea,Korean,,Korean worship,
+Agapao Worship,아가파오워십|아가파오 워십,Praise & Worship,,South Korea,Korean,,Korean worship,
+FIA Worship,피아워십,Praise & Worship,,South Korea,Korean,,Korean worship,
+His Will,히즈윌,CCM / Pop,,South Korea,Korean,yes,Korean CCM,
+Onggijangyi,옹기장이,CCM / Pop,,South Korea,Korean,,Korean CCM,
+David and Jonathan,다윗과요나단,CCM / Pop,,South Korea,Korean,yes,Korean CCM,
+Good Seed,좋은씨앗,CCM / Pop,,South Korea,Korean,yes,Korean CCM,
+Compassion Band,컴패션밴드,CCM / Pop,,South Korea,Korean,yes,Korean CCM,
+Disciples Worship,디사이플스,Praise & Worship,,South Korea,Korean,yes,Korean worship,
+NewGen Worship,뉴젠워십,Praise & Worship,,South Korea,Korean,,Korean worship,
+Kim Bok-yu,김복유|Kim Bokyu,CCM / Pop,,South Korea,Korean,,Korean CCM,
+Han Woong-jae,한웅재|Han Woongjae,CCM / Pop,,South Korea,Korean,,Korean CCM,
+Kim Yoon-jin,김윤진|Kim Yoonjin,Praise & Worship,,South Korea,Korean,,Korean worship leader,
+Shim Jong-ho,심종호|Shim Jongho,Praise & Worship,,South Korea,Korean,,Korean worship leader,
+Chidinma,,Afrogospel,,Nigeria,,,Gemini Deep Research Dec 18: https://new.eezeeconceptz.org/,https://www.youtube.com/@chidinmaekile5167
+Sis. Chinyere Udoma,,Afrogospel,,Nigeria,,,Gemini Deep Research Dec 18: https://www.okayafrica.com/the-top-nigerian-afro-gospel-songs-you-need-to-hear-right-now-2025/1410699,https://www.youtube.com/@OfficialChinyereUdoma
+Sola Allyson,,Afrogospel,,Nigeria,,,Gemini Deep Research Dec 18: https://www.chosic.com/genre-chart/african-gospel/,https://www.youtube.com/@thesolaallyson
+Peterson Okopi,,Afrogospel,,Nigeria,,,Gemini Deep Research Dec 18: https://www.okayafrica.com/the-top-nigerian-afro-gospel-songs-you-need-to-hear-right-now-2025/1410699,https://www.youtube.com/@petersonokopi
+Greatman Takit,,Afrogospel,,Nigeria,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Category:Nigerian_gospel_singers,https://www.youtube.com/@greatmantakit
+Esther Oji,,Afrogospel,,Nigeria,,,Gemini Deep Research Dec 18: https://new.eezeeconceptz.org/,https://www.youtube.com/@estheroji-official
+Gil Joe,,Afrogospel,,Nigeria,,,Gemini Deep Research Dec 18: https://www.legit.ng/entertainment/music/1661240-top-gospel-record-labels-nigeria-making-waves-locally-worldwide/,https://www.youtube.com/@OfficialGilJoe
+Mairo Ese,,Praise & Worship,,Nigeria,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Category:Nigerian_gospel_singers,https://www.youtube.com/@MairoEse
+Okey Sokay,,Afrogospel,,Nigeria,,,Gemini Deep Research Dec 18: https://www.legit.ng/entertainment/music/1661240-top-gospel-record-labels-nigeria-making-waves-locally-worldwide/,https://www.youtube.com/@OkeySokay
+Preye Odede,,Afrogospel,,Nigeria,,,Gemini Deep Research Dec 18: https://thelighteousness.wordpress.com/2021/01/23/list-of-popular-gospel-record-labels-in-nigeria/,
+Yinka Alaseyori,,Afrogospel,,Nigeria,,,Gemini Deep Research Dec 18: https://thenationonlineng.net/nine-trending-nigerian-gospel-singers/,
+Yinka Ayefele,,Afrogospel,,Nigeria,,,Gemini Deep Research Dec 18: https://gospelregister.org/blog/blog/7284849/top-11-des-meilleurs-artistes-gospel-africains-de-tous-les-temps,
+Uchenna Okereke,,Afrogospel,,Nigeria,,,Gemini Deep Research Dec 18: https://new.eezeeconceptz.org/,
+De Samist,,Afrogospel,,Nigeria,,,Gemini Deep Research Dec 18: https://new.eezeeconceptz.org/,
+Bethel Revival Choir,,Gospel,,Ghana,,,Gemini Deep Research Dec 18: https://musicinafrica.net/magazine/3music-awards-2022-all-nominees/,https://www.youtube.com/@BethelRevivalChoir
+Empress Gifty,,Afrogospel,,Ghana,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Empress_Gifty,https://www.youtube.com/@EmpressGiftyOsei
+Perez Musik,,Afrogospel,,Ghana,,,Gemini Deep Research Dec 18: https://ghanamusicawards.com/winner/gma-edition-winners/,https://www.youtube.com/@PerezMusik233
+Akesse Brempong,,Afrogospel,,Ghana,,,Gemini Deep Research Dec 18: https://musicinafrica.net/magazine/3music-awards-2022-all-nominees/,https://www.youtube.com/@akessethelion
+Ewura Abena,,Afrogospel,,Ghana,,,Gemini Deep Research Dec 18: https://www.adomonline.com/tgma-2026-the-night-ahead-who-wins-what/,https://www.youtube.com/@EwuraAbenaMusiq
+Luigi Maclean,,Afrogospel,,Ghana,,,Gemini Deep Research Dec 18: https://musicinafrica.net/magazine/3music-awards-2022-all-nominees/,https://www.youtube.com/@luigimacleanofficial
+Mabel Okyere,,Afrogospel,,Ghana,,,Gemini Deep Research Dec 18: https://www.citinewsroom.com/2024/03/tgma-2024-nominees-for-prestigious-music-awards-unveiled/,https://www.youtube.com/@mabelokyeremusic
+Isaiah Fosu-Kwakye Jr.,,Praise & Worship,,Ghana,,,Gemini Deep Research Dec 18: https://www.adomonline.com/search/joe+mettle/feed/rss2/,https://www.youtube.com/@PsIsaiahFosuKwakyeJnr
+Patience Nyarko,,Afrogospel,,Ghana,,,Gemini Deep Research Dec 18: https://www.citinewsroom.com/2024/03/tgma-2024-nominees-for-prestigious-music-awards-unveiled/,
+Scott Evans,,Afrogospel,,Ghana,,,Gemini Deep Research Dec 18: https://www.citinewsroom.com/2024/03/tgma-2024-nominees-for-prestigious-music-awards-unveiled/,
+Kofi Karikari,,Afrogospel,,Ghana,,,Gemini Deep Research Dec 18: https://www.adomonline.com/tgma-2026-the-night-ahead-who-wins-what/,
+Elder Mireku,,Afrogospel,,Ghana,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Category:Ghanaian_gospel_singers,
+Yaw Sarpong,,Afrogospel,,Ghana,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Category:Ghanaian_gospel_singers,
+Worship House,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://www.kaya959.co.za/amapiano-star-kabza-de-small-dominates-sama-nomination-list/,https://www.youtube.com/@worshiphouse-sa
+Dumi Mkokstad,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://www.sabc.co.za/sabc/saluting-celebrating-and-rewarding-gospel-excellence-crown-gospel-awards-on-sabc2/,https://www.youtube.com/@dumimkokstadofficial4231
+Bucy Radebe,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://magic828.co.za/sama32-winners-hle-mzukulu-tyla-oskido-and-more-take-top-honours/,https://www.youtube.com/@Bucyradebe
+Winnie Mashaba,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://musicinafrica.net/magazine/sabc-crown-gospel-music-awards-announces-nominees/,https://www.youtube.com/@drwinniemashaba
+Nontokozo Mkhize,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://musicinafrica.net/magazine/south-african-music-awards-2025-all-winners/,https://www.youtube.com/@nontokozo_mkhizeh
+Ayanda Ntanzi,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://www.timeslive.co.za/tshisa-live/2025-12-15-full-list-of-winners-musics-finest-honoured-at-sama31/,https://www.youtube.com/@AyandaNtanzi
+Hlengiwe Mhlaba,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://briefly.co.za/24226-25-gospel-artists-singers-ever.html,https://www.youtube.com/@HlengiweMhlabaofficial
+HLE,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://magic828.co.za/sama32-winners-hle-mzukulu-tyla-oskido-and-more-take-top-honours/,https://www.youtube.com/@HLELive
+Thinah Zungu,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://www.kaya959.co.za/amapiano-star-kabza-de-small-dominates-sama-nomination-list/,https://www.youtube.com/@thinahzungu
+Riana Nel,,CCM / Pop,,South Africa,,,Gemini Deep Research Dec 18: https://www.youtube.com/@RIANANELOFFICIAL/about,https://www.youtube.com/@RIANANELOFFICIAL
+Nqubeko Mbatha,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://www.kaya959.co.za/amapiano-star-kabza-de-small-dominates-sama-nomination-list/,https://www.youtube.com/@NqubekoMbatha
+Sbu Noah,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://www.sabc.co.za/sabc/saluting-celebrating-and-rewarding-gospel-excellence-crown-gospel-awards-on-sabc2/,
+Solly Mahlangu,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://briefly.co.za/24226-25-gospel-artists-singers-ever.html,
+Sipho Makhabane,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://www.kaya959.co.za/amapiano-star-kabza-de-small-dominates-sama-nomination-list/,
+Betusile Mcinga,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://lamag.africa/2025/08/28/the-samas-2025-nominee-list/,
+Tshwane Gospel Choir,,Gospel,,South Africa,,,Gemini Deep Research Dec 18: https://www.kaya959.co.za/amapiano-star-kabza-de-small-dominates-sama-nomination-list/,
+We Will Worship,,Praise & Worship,,South Africa,,,Gemini Deep Research Dec 18: https://musicinafrica.net/magazine/sabc-crown-gospel-music-awards-announces-nominees/,
+Sarah K,,Afrogospel,,Kenya,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Category:Kenyan_gospel_musicians,https://www.youtube.com/@DrSarahK
+Eunice Njeri,,Praise & Worship,,Kenya,,,Gemini Deep Research Dec 18: https://www.pulse.co.ke/story/full-list-of-groove-awards-2019-winners-as-jabidii-bags-5-awards-2024081803193891316,https://www.youtube.com/@EuniceNjeriMuthii
+Size 8,,Afrogospel,,Kenya,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Category:Kenyan_gospel_musicians,https://www.youtube.com/@Size8Reborn
+Jabidii,,Afrogospel,,Kenya,,,Gemini Deep Research Dec 18: https://musicinafrica.net/magazine/groove-awards-kenya-full-list-winners/,https://www.youtube.com/@jabidiimusic
+Kambua,,Afrogospel,,Kenya,,,Gemini Deep Research Dec 18: https://musicinafrica.net/magazine/groove-awards-kenya-full-list-winners/,https://www.youtube.com/@kambua
+The Berean Gospel Ministers,,Gospel,,Kenya,,,Gemini Deep Research Dec 18: https://www.youtube.com/@thebereangospelministers/videos,https://www.youtube.com/@thebereangospelministers
+Reuben Kigame,,Praise & Worship,,Kenya,,,Gemini Deep Research Dec 18: https://musicinafrica.net/magazine/groove-awards-kenya-full-list-winners/,
+Moji Shortbabaa,,Afrogospel,,Kenya,,,Gemini Deep Research Dec 18: https://musicinafrica.net/magazine/groove-awards-kenya-full-list-winners/,
+Timeless Noel,,Afrogospel,,Kenya,,,Gemini Deep Research Dec 18: https://musicinafrica.net/magazine/groove-awards-kenya-full-list-winners/,
+Eko Dydda,,Hip-Hop,,Kenya,,,Gemini Deep Research Dec 18: https://musicinafrica.net/magazine/groove-awards-kenya-full-list-winners/,
+Esther Wahome,,Afrogospel,,Kenya,,,Gemini Deep Research Dec 18: https://gospelregister.org/blog/blog/7284849/top-11-des-meilleurs-artistes-gospel-africains-de-tous-les-temps,
+Zabron Singers,,Afrogospel,,Tanzania,,,Gemini Deep Research Dec 18: https://soundcharts.com/en/artists/spotify-followers/country/tanzania/genre/religious,https://www.youtube.com/@ZabronSingers
+Martha Mwaipaja,,Afrogospel,,Tanzania,,,Gemini Deep Research Dec 18: https://soundcharts.com/en/artists/soundcharts-score/country/tanzania/genre/religious,https://www.youtube.com/@marthamwaipaja4725
+Neema Gospel Choir,,Gospel,,Tanzania,,,Gemini Deep Research Dec 18: https://www.youtube.com/@NeemaGospelChoir/featured,https://www.youtube.com/@NeemaGospelChoir
+Boaz Danken,,Praise & Worship,,Tanzania,,,Gemini Deep Research Dec 18: https://soundcharts.com/en/artists/soundcharts-score/country/tanzania/genre/religious,https://www.youtube.com/@boazdanken
+Paul Clement,,Afrogospel,,Tanzania,,,Gemini Deep Research Dec 18: https://www.youtube.com/channel/UCEA20tOZni9aAT9_Gn__8VA/about,https://www.youtube.com/@paulclement25
+Ambwene Mwasongwe,,Afrogospel,,Tanzania,,,Gemini Deep Research Dec 18: https://soundcharts.com/en/artists/soundcharts-score/country/tanzania/genre/religious,https://www.youtube.com/@ambweneobadiamwasongwe
+Upendo Nkone,,Afrogospel,,Tanzania,,,Gemini Deep Research Dec 18: https://believersportal.com/list-gospel-artists-tanzania/,https://www.youtube.com/@upendonkone
+Goodluck Gozbert,,Afrogospel,,Tanzania,,,Gemini Deep Research Dec 18: https://soundcharts.com/en/artists/soundcharts-score/country/tanzania/genre/religious,https://www.youtube.com/@gozbertministries
+Solomon Mkubwa,,Afrogospel,,Tanzania,,,Gemini Deep Research Dec 18: https://trending.co.ke/groove-awards-nominees-winners/3/,https://www.youtube.com/@solomonmkubwa5314
+Kibonge Wa Yesu,,Afrogospel,,Tanzania,,,Gemini Deep Research Dec 18: https://www.youtube.com/@KibongeWaYesu/videos,https://www.youtube.com/@KibongeWaYesu
+Rehema Simfukwe,,Afrogospel,,Tanzania,,,Gemini Deep Research Dec 18: https://soundcharts.com/en/artists/soundcharts-score/country/tanzania/genre/religious,
+John Lisu,,Praise & Worship,,Tanzania,,,Gemini Deep Research Dec 18: https://uggospellife.wordpress.com/2016/06/02/mercy-masika-outshines-all-at-2016-groove-awards-see-full-list-of-winners/,
+Pastor Wilson Bugembe,,Afrogospel,,Uganda,,,Gemini Deep Research Dec 18: https://music.apple.com/ke/artist/pastor-wilson-bugembe/995090000,https://www.youtube.com/@pastorwilsonbugembe256
+Coopy Bly,,Afrogospel,,Uganda,,,Gemini Deep Research Dec 18: https://www.jamaicaobserver.com/2025/10/06/kevin-downswell-wins-big-sterling-gospel-music-awards/,https://www.youtube.com/@CoopyBlyMusic
+Gentil Misigaro,,Praise & Worship,,Rwanda,,,Gemini Deep Research Dec 18: https://www.youtube.com/@GentilMisigaro/videos,https://www.youtube.com/@GentilMisigaro
+Aline Gahongayire,,Afrogospel,,Rwanda,,,Gemini Deep Research Dec 18: https://www.newtimes.co.rw/article/186072/Entertainment/new-platform-to-give-gospel-artistes-and-their-music-a-boost,https://www.youtube.com/@AlineGahongayireOfficial
+Patient Bizimana,,Praise & Worship,,Rwanda,,,Gemini Deep Research Dec 18: https://www.newtimes.co.rw/article/186072/Entertainment/new-platform-to-give-gospel-artistes-and-their-music-a-boost,https://www.youtube.com/@Patient.Bizimana
+Serge Iyamuremye,,Praise & Worship,,Rwanda,,,Gemini Deep Research Dec 18: https://www.newtimes.co.rw/article/186072/Entertainment/new-platform-to-give-gospel-artistes-and-their-music-a-boost,
+Gaby Kamanzi,,Afrogospel,,Rwanda,,,Gemini Deep Research Dec 18: https://www.newtimes.co.rw/article/186072/Entertainment/new-platform-to-give-gospel-artistes-and-their-music-a-boost,
+Deborah Lukalu,,Afrogospel,,DR Congo,,,Gemini Deep Research Dec 18: https://www.culturebene.com/67218-10-artistes-africains-gospels-qui-fascinent.html,https://www.youtube.com/@DeborahLUKALU
+Rosny Kayiba,,Afrogospel,,DR Congo,,,Gemini Deep Research Dec 18: https://www.youtube.com/@rosnykayiba1/videos,https://www.youtube.com/@rosnykayiba1
+Athom's et Nadège,,Praise & Worship,,DR Congo,,,Gemini Deep Research Dec 18: https://www.youtube.com/@AthomsetNad%C3%A8ge-g3c/releases,https://www.youtube.com/@AthomsetNad%C3%A8ge-g3c
+Sandra Mbuyi,,Afrogospel,,DR Congo,,,Gemini Deep Research Dec 18: https://www.youtube.com/@SandraMbuyiOfficial/videos,https://www.youtube.com/@SandraMbuyiOfficial
+Dorcas Kaja,,Afrogospel,,DR Congo,,,Gemini Deep Research Dec 18: https://www.youtube.com/@dorcaskajaofficiel/videos,https://www.youtube.com/@dorcaskajaofficiel
+Rebecca Soki,,Afrogospel,,DR Congo,,,Gemini Deep Research Dec 18: https://uggospellife.wordpress.com/2016/06/02/mercy-masika-outshines-all-at-2016-groove-awards-see-full-list-of-winners/,https://www.youtube.com/@rebeccahsoki
+Grace Lokwa,,Afrogospel,,DR Congo,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Moses_Bliss,
+Indira,,Afrogospel,,Cameroon,,,Gemini Deep Research Dec 18: https://gospelregister.org/blog/blog/7871449/150-artistes-gospel-camerounais-en-2026-les-grandes-voix-les-nouveaux-talents-et-les-distinctions,https://www.youtube.com/@indira_officiel
+Guy Michel Kingue,,Afrogospel,,Cameroon,,,Gemini Deep Research Dec 18: https://www.culturebene.com/67218-10-artistes-africains-gospels-qui-fascinent.html,https://www.youtube.com/@guymichelkingueofficiel2996
+Olivier Cheuwa,,Gospel,,Cameroon,,,Gemini Deep Research Dec 18: https://fr.wikipedia.org/wiki/Liste_d%27artistes_et_de_groupes_de_musique_chr%C3%A9tienne_contemporaine,https://www.youtube.com/@olisoul
+Elizabeth Tekeh,,Afrogospel,,Cameroon,,,Gemini Deep Research Dec 18: https://gospelregister.org/blog/blog/7871449/150-artistes-gospel-camerounais-en-2026-les-grandes-voix-les-nouveaux-talents-et-les-distinctions,
+Minister Michael Mahendere,,Afrogospel,,Zimbabwe,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Janet_Manyowa,https://www.youtube.com/@ministermahendere
+Charles Charamba,,Afrogospel,,Zimbabwe,,,Gemini Deep Research Dec 18: https://www.discogs.com/artist/5490409-Charles-Charamba,https://www.youtube.com/@charambas
+Janet Manyowa,,Praise & Worship,,Zimbabwe,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Janet_Manyowa,https://www.youtube.com/@Janet-Manyowa
+Everton Mlalazi,,Afrogospel,,Zimbabwe,,,Gemini Deep Research Dec 18: https://www.sabc.co.za/sabc/saluting-celebrating-and-rewarding-gospel-excellence-crown-gospel-awards-on-sabc2/,https://www.youtube.com/@evertonmlalazimusic
+The Vine,,Gospel,,Zimbabwe,,,Gemini Deep Research Dec 18: https://www.youtube.com/@thevine874/videos,https://www.youtube.com/@thevine874
+Tsitsi,,Praise & Worship,,Zimbabwe,,,Gemini Deep Research Dec 18: https://www.youtube.com/@TsitsiOfficial,https://www.youtube.com/@TsitsiOfficial
+Tawanda Midzi,,Praise & Worship,,Zimbabwe,,,Gemini Deep Research Dec 18: https://www.youtube.com/@tawandatehillahmidzi8486,https://www.youtube.com/@tawandatehillahmidzi8486
+Takesure Zamar Ncube,,Praise & Worship,,Zimbabwe,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=9HLnANP8yUs,https://www.youtube.com/@TakesureZamarNcube
+Dorcas Moyo,,Afrogospel,,Zimbabwe,,,Gemini Deep Research Dec 18: https://music.youtube.com/search?q=%23zimbabwegospel,
+Pompi,,Afrogospel,,Zambia,,,Gemini Deep Research Dec 18: https://musicinafrica.net/directory/pompi/,https://www.youtube.com/@PompiMusicTV
+Esther Chungu,,Afrogospel,,Zambia,,,Gemini Deep Research Dec 18: https://www.viberate.com/artist/esther-chungu/,https://www.youtube.com/@estherchungu1018
+Abel Chungu Musuka,,Afrogospel,,Zambia,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=ruRMFbJalzo,https://www.youtube.com/@abelchungumusuka8950
+Ephraim Son of Africa,,Afrogospel,,Zambia,,,Gemini Deep Research Dec 18: https://www.youtube.com/@ephraimsonofafricaofficial4768,https://www.youtube.com/@ephraimsonofafricaofficial4768
+Chileshe Bwalya,,Afrogospel,,Zambia,,,Gemini Deep Research Dec 18: https://www.youtube.com/@ChilesheBwalyaVEVO/videos,https://www.youtube.com/@ChilesheBwalyaVEVO
+Mag44,,Hip-Hop,,Zambia,,,Gemini Deep Research Dec 18: https://www.gmusicplus.com/pompi-x-mag44-nyimbo/,https://www.youtube.com/@mag44Drums
+Solomon Plate,,Afrogospel,,Zambia,,,Gemini Deep Research Dec 18: https://www.viberate.com/artist/esther-chungu/,
+Patience Namadingo,,Afrogospel,,Malawi,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Patience_Namadingo,
+Lloyd Phiri,,Afrogospel,,Malawi,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=QNXFmulL9Wk,
+Yosef Kassa,,Gospel,,Ethiopia,,,Gemini Deep Research Dec 18: https://musicinafrica.net/magazine/gospel-and-religious-music-ethiopia/,https://www.youtube.com/@yosefkassajossykassaoffici1565
+Hanna Tekle,,Gospel,,Ethiopia,,,Gemini Deep Research Dec 18: https://musicinafrica.net/magazine/gospel-and-religious-music-ethiopia/,https://www.youtube.com/@HannaTekleOfficial
+Meskerem Getu,,Gospel,,Ethiopia,,,Gemini Deep Research Dec 18: https://musicalyst.com/genre/mezmur,https://www.youtube.com/@meskerem_getu
+Dawit Getachew,,Praise & Worship,,Ethiopia,,,Gemini Deep Research Dec 18: https://musicalyst.com/genre/mezmur,https://www.youtube.com/@dawitgetachewabreham
+Ephrem Alemu,,Gospel,,Ethiopia,,,Gemini Deep Research Dec 18: https://www.youtube.com/@Ephremalemuofficial_/about,https://www.youtube.com/@Ephremalemuofficial_
+Tekeste Getnet,,Gospel,,Ethiopia,,,Gemini Deep Research Dec 18: https://musicalyst.com/genre/mezmur,
+Tesfaye Gabbiso,,Gospel,,Ethiopia,,,Gemini Deep Research Dec 18: https://ethiopiangospelmusic.net/solo/,
+Dereje Kebede,,Gospel,,Ethiopia,,,Gemini Deep Research Dec 18: https://ethiopiangospelmusic.net/solo/,
+Grace Zola,,Gospel,,Angola,,,Gemini Deep Research Dec 18: https://soundcharts.com/en/artists/soundcharts-score/country/angola/genre/religious,
+Nsimba Reoboth,,Gospel,,Angola,,,Gemini Deep Research Dec 18: https://soundcharts.com/en/artists/soundcharts-score/country/angola/genre/religious,
+Maria Marçal,,Latin,,Brazil,,,Gemini Deep Research Dec 18: https://www.mkmusic.com.br/vitrine-digital/artista/,https://www.youtube.com/@MariaMar%C3%A7al
+Paulo Neto,,Latin,,Brazil,,,Gemini Deep Research Dec 18: https://www.mkmusic.com.br/vitrine-digital/artista/,https://www.youtube.com/@PauloNetoOficial
+Fhop Music,,Praise & Worship,,Brazil,,,Gemini Deep Research Dec 18: https://www.youtube.com/@fhopmusic/about,https://www.youtube.com/@fhopmusic
+Alessandro Vilas Boas,,Praise & Worship,,Brazil,,,Gemini Deep Research Dec 18: https://www.youtube.com/@AlessandroVilasBoasONE/posts,https://www.youtube.com/@AlessandroVilasBoasONE
+Midian Lima,,Latin,,Brazil,,,Gemini Deep Research Dec 18: https://www.mkmusic.com.br/vitrine-digital/artista/,https://www.youtube.com/@MidianLimaOficial
+Samuel Messias,,Latin,,Brazil,,,Gemini Deep Research Dec 18: https://www.mkmusic.com.br/vitrine-digital/artista/,https://www.youtube.com/@SamuelMessiasOficial
+Adriana Arydes,,Latin,,Brazil,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Latin_Grammy_Award_for_Best_Christian_Album_(Portuguese_Language),https://www.youtube.com/@AdrianaArydesOficial
+Vineyard Brasil,,Praise & Worship,,Brazil,,,Gemini Deep Research Dec 18: https://music.apple.com/br/playlist/m%C3%BAsica-crist%C3%A3-dos-anos-2000-essenciais/pl.fc0d9dfa39ff4e69bc3e395f48b836bb,https://www.youtube.com/@vineyardmusicbrasil
+Preto no Branco,,Latin,,Brazil,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Latin_Grammy_Award_for_Best_Christian_Album_(Portuguese_Language),https://www.youtube.com/@PretonoBrancoBanda
+Elizeu Alves,,Latin,,Brazil,,,Gemini Deep Research Dec 18: https://www.mkmusic.com.br/vitrine-digital/artista/,https://www.youtube.com/@ElizeuAlves
+Amanda Wanessa,,Latin,,Brazil,,,Gemini Deep Research Dec 18: https://www.mkmusic.com.br/vitrine-digital/artista/,
+Gislaine e Mylena,,Latin,,Brazil,,,Gemini Deep Research Dec 18: https://www.mkmusic.com.br/vitrine-digital/artista/,
+Arthur Callazans,,Latin,,Brazil,,,Gemini Deep Research Dec 18: https://www.mkmusic.com.br/vitrine-digital/artista/,
+Kemilly Santos,,Latin,,Brazil,,,Gemini Deep Research Dec 18: https://www.maioresemelhores.com/musicas-gospel-mais-tocadas/,
+Jefferson & Suellen,,Latin,,Brazil,,,Gemini Deep Research Dec 18: https://pt.wikipedia.org/wiki/Jefferson_%26_Suellen,
+Biper y sus Amigos,,Latin,,Argentina,,,Gemini Deep Research Dec 18: https://premiosarpa.org/,https://www.youtube.com/@BiperYSusAmigos
+Banda Montreal,,Praise & Worship,,Argentina,,,Gemini Deep Research Dec 18: https://canzion.com/artist/,
+Pablo Olivares,,Rock & Metal,,Argentina,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Latin_Grammy_Award_for_Best_Christian_Album_(Spanish_Language),
+Música Más Vida,,Praise & Worship,,Mexico,,,Gemini Deep Research Dec 18: https://premiosarpa.org/,https://www.youtube.com/@musicamasvida
+Emmanuel y Linda,,Latin,,Mexico,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Latin_Grammy_Award_for_Best_Christian_Album_(Spanish_Language),
+La Catedral,,Praise & Worship,,Mexico,,,Gemini Deep Research Dec 18: https://canzion.com/artist/,
+Banda Horizonte,,Praise & Worship,,Mexico,,,Gemini Deep Research Dec 18: https://music.apple.com/mx/curator/apple-music-cristiana/1482068485,
+Danny Berrios,,Latin,,Puerto Rico,,,Gemini Deep Research Dec 18: https://es.wikipedia.org/wiki/Categor%C3%ADa:Cantantes_de_m%C3%BAsica_cristiana,https://www.youtube.com/@DannyBerriosOficial
+Gabriel EMC,,Hip-Hop,,Puerto Rico,,,Gemini Deep Research Dec 18: https://es.wikipedia.org/wiki/Categor%C3%ADa:Cantantes_de_m%C3%BAsica_cristiana,
+Travy Joe,,Latin,,Puerto Rico,,,Gemini Deep Research Dec 18: https://www.youtube.com/@gatewayworshipespa%C3%B1ol,
+Su Presencia Worship,,Praise & Worship,,Colombia,,,Gemini Deep Research Dec 18: https://www.youtube.com/@SuPresenciaWorship/videos,https://www.youtube.com/@SuPresenciaWorship
+Pescao Vivo,,Latin,,Colombia,,,Gemini Deep Research Dec 18: https://premiosarpa.org/,
+Harold y Elena,,Praise & Worship,,Colombia,,,Gemini Deep Research Dec 18: https://canzion.com/artist/,
+OASIS MINISTRY,,Praise & Worship,,Dominican Republic,,,Gemini Deep Research Dec 18: https://www.youtube.com/@OASISMINISTRY,https://www.youtube.com/@OASISMINISTRY
+Alfareros,,Latin,,Dominican Republic,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Latin_Grammy_Award_for_Best_Christian_Album_(Spanish_Language),https://www.youtube.com/@GRUPOALFAREROS
+Celinés,,Latin,,Dominican Republic,,,Gemini Deep Research Dec 18: https://catholic-link.com/10-mejores-cantantes-catolicos-actualidad/,https://www.youtube.com/@CelinesDR
+Madiel Lara,,Hip-Hop,,Dominican Republic,,,Gemini Deep Research Dec 18: https://www.youtube.com/@OASISMINISTRY,
+Juan Carlos Alvarado,,Praise & Worship,,Guatemala,,,Gemini Deep Research Dec 18: https://premiosarpa.org/,https://www.youtube.com/@juankarlosalvarado
+Josué Del Cid,,Praise & Worship,,Guatemala,,,Gemini Deep Research Dec 18: https://canzion.com/artist/,
+Ruth Mixter,,Praise & Worship,,El Salvador,,,Gemini Deep Research Dec 18: https://canzion.com/artist/,
+caminodevida música,,Praise & Worship,,Peru,,,Gemini Deep Research Dec 18: https://canzion.com/artist/,https://www.youtube.com/@cdvmusica
+Paulina Aguirre,,Latin,,Ecuador,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Latin_Grammy_Award_for_Best_Christian_Album_(Spanish_Language),https://www.youtube.com/@PaulinaAguirreMusic
+Delly Benson,,Caribbean,,Haiti,,,Gemini Deep Research Dec 18: https://www.haitiangospel.com/singers.html,https://www.youtube.com/@DELLYBenson
+Rev. Lochard Remy,,Caribbean,,Haiti,,,Gemini Deep Research Dec 18: https://www.djidje.com/en/genres/gospel,https://www.youtube.com/@RevLochardRemy
+Wiliadel Denervil,,Caribbean,,Haiti,,,Gemini Deep Research Dec 18: https://music.youtube.com/search?q=%23haitigospel,https://www.youtube.com/@wiliadelmusic
+Anite Pierre,,Caribbean,,Haiti,,,Gemini Deep Research Dec 18: https://music.youtube.com/search?q=%23haitigospel,https://www.youtube.com/@AnitePierre
+James Smith Alcindor,,Caribbean,,Haiti,,,Gemini Deep Research Dec 18: https://www.djidje.com/en/genres/gospel,
+Frère Gabe,,Caribbean,,Haiti,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=UFXlKFzecC8,
+Prince Saj,,Caribbean,,Jamaica,,,Gemini Deep Research Dec 18: https://www.jamaicaobserver.com/2025/10/06/kevin-downswell-wins-big-sterling-gospel-music-awards/,https://www.youtube.com/@princesajofficial
+Johnmark Wiggan,,Caribbean,,Jamaica,,,Gemini Deep Research Dec 18: https://www.jamaicaobserver.com/2025/10/06/kevin-downswell-wins-big-sterling-gospel-music-awards/,https://www.youtube.com/@johnmarkwiggan
+Petra Kaye,,Caribbean,,Jamaica,,,Gemini Deep Research Dec 18: https://www.jamaicaobserver.com/2025/09/13/kingdom-stalwarts-rising-stars-shine-sgma-unveils-2025-nominees/,
+Rhoda Isabella,,Caribbean,,Jamaica,,,Gemini Deep Research Dec 18: https://www.jamaicaobserver.com/2025/09/13/kingdom-stalwarts-rising-stars-shine-sgma-unveils-2025-nominees/,
+Levy's Heritage,,Caribbean,,Jamaica,,,Gemini Deep Research Dec 18: https://www.jamaicaobserver.com/2025/09/13/kingdom-stalwarts-rising-stars-shine-sgma-unveils-2025-nominees/,
+Genesis Praise Squad,,Caribbean,,Jamaica,,,Gemini Deep Research Dec 18: https://www.jamaicaobserver.com/2025/10/06/kevin-downswell-wins-big-sterling-gospel-music-awards/,
+Marc Isaacs,,Caribbean,,Trinidad and Tobago,,,Gemini Deep Research Dec 18: https://caribbeanentertainmenthub.com/gospel-reggae-inspirational-reggae-music-for-church,https://www.youtube.com/@MarcIsaacsMImusic
+Curtis Jordan,,Caribbean,,Trinidad and Tobago,,,Gemini Deep Research Dec 18: https://staging.buzz.tt/performer/curtis-jordan-248,
+Blessed Messenger,,Caribbean,,Trinidad and Tobago,,,Gemini Deep Research Dec 18: https://associatestimes.com/news/around-13-artists-including-sinach-to-perform-at-dominica-gospel-festival,
+Neesha Woodz,,Caribbean,,Barbados,,,Gemini Deep Research Dec 18: https://www.barbadosgospelfest.com/about/,
+Allison Norville,,Caribbean,,Barbados,,,Gemini Deep Research Dec 18: https://soundcharts.com/en/songs/youtube-views/country/barbados/genre/religious/language/tagalog,
+Emrand Henry,,Caribbean,,Saint Lucia,,,Gemini Deep Research Dec 18: https://writeups24.com/news/saint-lucia-to-host-45th-independence-gospel-fest,
+CalledOut Music,,Afrogospel,,United Kingdom,,,Gemini Deep Research Dec 18: https://integrityworship.com/roster/,https://www.youtube.com/@CalledOut
+Warehouse Worship,,Praise & Worship,,United Kingdom,,,Gemini Deep Research Dec 18: https://www.youtube.com/@warehouseworshipuk/videos,https://www.youtube.com/@warehouseworshipuk
+Muyiwa & Riversongz,,Gospel,,United Kingdom,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/List_of_gospel_musicians,https://www.youtube.com/@Officialmuyiwa
+Laura Ehio,,R&B / Soul,,United Kingdom,,,Gemini Deep Research Dec 18: https://stepfwdawards.com/awards-2025-copy/,https://www.youtube.com/@lauraehio
+Elim Sound,,Praise & Worship,,United Kingdom,,,Gemini Deep Research Dec 18: https://stepfwdawards.com/awards-2025/,https://www.youtube.com/@ElimSound
+Becca Folkes,,Praise & Worship,,United Kingdom,,,Gemini Deep Research Dec 18: https://www.premiergospelawards.org.uk/home-for-mike-2/,https://www.youtube.com/@BeccaFolkes
+Praise Lubangu,,Praise & Worship,,United Kingdom,,,Gemini Deep Research Dec 18: https://stepfwdawards.com/awards-2025-copy/,https://www.youtube.com/@Praiselubangumusic
+Noel Robinson,,Praise & Worship,,United Kingdom,,,Gemini Deep Research Dec 18: https://stepfwdawards.com/awards-2025/,
+LIFE Worship,,Praise & Worship,,United Kingdom,,,Gemini Deep Research Dec 18: https://stepfwdawards.com/awards-2025/,
+Lucy Grimble,,Praise & Worship,,United Kingdom,,,Gemini Deep Research Dec 18: https://integrityworship.com/roster/,
+Rich Dicas,,Praise & Worship,,United Kingdom,,,Gemini Deep Research Dec 18: https://integrityworship.com/roster/,
+Nick & Becky Drake,,Praise & Worship,,United Kingdom,,,Gemini Deep Research Dec 18: https://integrityworship.com/roster/,
+Vineyard Worship UK & Ireland,,Praise & Worship,,United Kingdom,,,Gemini Deep Research Dec 18: https://integrityworship.com/roster/,
+Nathan Jess,,Praise & Worship,,United Kingdom,,,Gemini Deep Research Dec 18: https://integrityworship.com/roster/,
+Emmanuel Smith,,Gospel,,United Kingdom,,,Gemini Deep Research Dec 18: https://integrityworship.com/roster/,
+Evans Ogboi,,Gospel,,United Kingdom,,,Gemini Deep Research Dec 18: https://stepfwdawards.com/awards-2025/,
+Sarah Teibo,,Gospel,,United Kingdom,,,Gemini Deep Research Dec 18: https://www.keepthefaith.co.uk/2024/12/26/the-4th-annual-stepfwd-awards-honoring-christian-creatives/,
+Chantelle Rutendo,,Gospel,,United Kingdom,,,Gemini Deep Research Dec 18: https://stepfwdawards.com/awards-2025-copy/,
+One Hope Project,,Praise & Worship,,United Kingdom,,,Gemini Deep Research Dec 18: https://stepfwdawards.com/awards-2025/,
+Sandra Kouame,,Praise & Worship,,France,,,Gemini Deep Research Dec 18: https://www.youtube.com/@emci_musique/videos,https://www.youtube.com/@SandraKouame
+Gwen Dressaire,,Praise & Worship,,France,,,Gemini Deep Research Dec 18: https://www.youtube.com/@gwendressaireofficiel/posts,https://www.youtube.com/@gwendressaireofficiel
+Grégory Turpin,,CCM / Pop,,France,,,Gemini Deep Research Dec 18: https://fr.wikipedia.org/wiki/Gr%C3%A9gory_Turpin,https://www.youtube.com/@Gr%C3%A9goryTurpinofficiel
+Total Praise Mass Choir,,Gospel,,France,,,Gemini Deep Research Dec 18: https://fr.wikipedia.org/wiki/Liste_de_chanteurs_et_de_groupes_musicaux_%C3%A9vang%C3%A9liques,
+Les Prêtres,,CCM / Pop,,France,,,Gemini Deep Research Dec 18: https://fr.wikipedia.org/wiki/Liste_d%27artistes_et_de_groupes_de_musique_chr%C3%A9tienne_contemporaine,
+Sylvain Freymond,,Praise & Worship,,Switzerland,,,Gemini Deep Research Dec 18: https://www.youtube.com/user/SYLMONFREY,https://www.youtube.com/@SYLMONFREY
+Philippe Decourroux,,Rock & Metal,,Switzerland,,,Gemini Deep Research Dec 18: https://fr.wikipedia.org/wiki/Rock_chr%C3%A9tien,
+Christian Verwoerd,,Praise & Worship,,Netherlands,,,Gemini Deep Research Dec 18: https://www.youtube.com/@nocompromises1,https://www.youtube.com/@nocompromises1
+Hanne de Vries,,Praise & Worship,,Netherlands,,,Gemini Deep Research Dec 18: https://gloryofgospel.nl/category/zilveren-duif/,https://www.youtube.com/@hannedevries-artist
+Elly en Rikkert,,Country & Roots,,Netherlands,,,Gemini Deep Research Dec 18: https://nl.wikipedia.org/wiki/Zilveren_Duif_Awards,https://www.youtube.com/@EllyenRikkert
+The Bowery,,Rock & Metal,,Netherlands,,,Gemini Deep Research Dec 18: https://nl.wikipedia.org/wiki/Zilveren_Duif_Awards,https://www.youtube.com/@TheBoweryMusic
+Reni & Elisa,,CCM / Pop,,Netherlands,,,Gemini Deep Research Dec 18: https://nl.wikipedia.org/wiki/Zilveren_Duif_Awards,https://www.youtube.com/@renienelisa
+Kinga Bán,,CCM / Pop,,Netherlands,,,Gemini Deep Research Dec 18: https://nl.wikipedia.org/wiki/Zilveren_Duif_Awards,
+Lars Gerfen,,CCM / Pop,,Netherlands,,,Gemini Deep Research Dec 18: https://gloryofgospel.nl/category/zilveren-duif/,
+De Rechtstaat,,Hip-Hop,,Netherlands,,,Gemini Deep Research Dec 18: https://gloryofgospel.nl/category/zilveren-duif/,
+Ralph van Manen,,CCM / Pop,,Netherlands,,,Gemini Deep Research Dec 18: https://nl.wikipedia.org/wiki/Zilveren_Duif_Awards,
+Déborah Rosenkranz,,CCM / Pop,,Germany,,,Gemini Deep Research Dec 18: https://www.youtube.com/@DeborahRosenkranzOfficial/search,https://www.youtube.com/@DeborahRosenkranzOfficial
+Arne Kopfermann,,Praise & Worship,,Germany,,,Gemini Deep Research Dec 18: https://www.youtube.com/@miracle_makers_united,https://www.youtube.com/@ArneKopfermannOfficial
+Seventh Avenue,,Rock & Metal,,Germany,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Category:German_Christian_metal_musical_groups,
+Sebastian Stakset,,Hip-Hop,,Sweden,,,Gemini Deep Research Dec 18: https://www.youtube.com/@LoveRevivalTvOfficial,https://www.youtube.com/@sebastianstakset3624
+Hillsong Sweden,,Praise & Worship,,Sweden,,,Gemini Deep Research Dec 18: https://www.youtube.com/@stockholmworship,https://www.youtube.com/@hillsongsweden
+Stockholm Worship,,Praise & Worship,,Sweden,,,Gemini Deep Research Dec 18: https://www.youtube.com/@stockholmworship,https://www.youtube.com/@stockholmworship
+Josefina Gniste,,Praise & Worship,,Sweden,,,Gemini Deep Research Dec 18: https://www.youtube.com/@josefinagniste,https://www.youtube.com/@josefinagniste
+Frank Ådahl,,Praise & Worship,,Sweden,,,Gemini Deep Research Dec 18: https://www.musicmetricsvault.com/genres/hardcore-punk/1417,
+Michael Jeff Johnson,,Praise & Worship,,Sweden,,,Gemini Deep Research Dec 18: https://www.musicmetricsvault.com/genres/hardcore-punk/1417,
+Norwegian Gospel Singers,,Gospel,,Norway,,,Gemini Deep Research Dec 18: https://music.apple.com/us/artist/norwegian-gospel-singers/982368089,
+Pekka Simojoki,,Gospel,,Finland,,,Gemini Deep Research Dec 18: https://www.gospelmusiccharts.com/fi/music/topsongs/22-christian-and-gospel,https://www.youtube.com/channel/UCrTM79ymU-yLYVuR82cjUKA
+Linda Andrews,,Gospel,,Denmark,,,Gemini Deep Research Dec 18: https://spildansk.dk/artister/linda-andrews/,
+Laura Kjærgaard,,Gospel,,Denmark,,,Gemini Deep Research Dec 18: https://nkmusic.dk/laura-kjaergaard/book/,
+Alex Sampedro,,Latin,,Spain,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Latin_Grammy_Award_for_Best_Christian_Album_(Spanish_Language),
+La Voz del Desierto,,Rock & Metal,,Spain,,,Gemini Deep Research Dec 18: https://feymelodiamusicacristiana.com/2019/12/09/cantantes-grupos-cristianos-espana/,
+Mirko & Giorgia Rosato,,Praise & Worship,,Italy,,,Gemini Deep Research Dec 18: https://www.youtube.com/c/MirkoGiorgiaMusic/videos,https://www.youtube.com/@MirkoeGiorgiaRosato
+Debora Vezzani,,CCM / Pop,,Italy,,,Gemini Deep Research Dec 18: https://www.youtube.com/@DeboraVezzani,https://www.youtube.com/@DeboraVezzani
+Nico Battaglia,,CCM / Pop,,Italy,,,Gemini Deep Research Dec 18: https://www.youtube.com/@NicoBattaglia/videos,https://www.youtube.com/@NicoBattaglia
+Kantiere Kairòs,,Rock & Metal,,Italy,,,Gemini Deep Research Dec 18: https://www.youtube.com/c/KantiereKair%C3%B2s/streams,https://www.youtube.com/@KantiereKair%C3%B2s
+Serena Lambertucci,,CCM / Pop,,Italy,,,Gemini Deep Research Dec 18: https://www.youtube.com/@SerenaLambertucci,https://www.youtube.com/@SerenaLambertucci
+Grupul Speranța,,Praise & Worship,,Romania,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=r30OLKJ6I0I,https://www.youtube.com/@Sperantamusic
+Adi Gliga,,Praise & Worship,,Romania,,,Gemini Deep Research Dec 18: https://www.youtube.com/@adigliga/videos,https://www.youtube.com/@adigliga
+Marius Livanu,,Praise & Worship,,Romania,,,Gemini Deep Research Dec 18: https://www.youtube.com/@MariusLivanuOfficial,https://www.youtube.com/@MariusLivanuOfficial
+Grupul Eldad,,Praise & Worship,,Romania,,,Gemini Deep Research Dec 18: https://neclintit.wordpress.com/artisti-si-formatii-crestine/,
+Luxtorpeda,,Rock & Metal,,Poland,,,Gemini Deep Research Dec 18: https://www.youtube.com/@FranciszkanieTV/shorts,https://www.youtube.com/@OFFICIALLUXTORPEDA
+Gabi Gąsior,,Praise & Worship,,Poland,,,Gemini Deep Research Dec 18: https://www.youtube.com/@gabigasior7578,https://www.youtube.com/@gabigasior7578
+Mate.O,,Praise & Worship,,Poland,,,Gemini Deep Research Dec 18: https://www.youtube.com/user/mateoBand/videos,https://www.youtube.com/@mateoBand
+Nieboskłonni,,Praise & Worship,,Poland,,,Gemini Deep Research Dec 18: https://www.youtube.com/@nieboskonni3389/videos,https://www.youtube.com/@nieboskonni3389
+Siewcy Lednicy,,Praise & Worship,,Poland,,,Gemini Deep Research Dec 18: https://www.youtube.com/@FranciszkanieTV/shorts,https://www.youtube.com/@siewcylednicy
+New Life'm,,Praise & Worship,,Poland,,,Gemini Deep Research Dec 18: https://tomigra.wordpress.com/2017/05/01/polska-muzyka-chrzescijanska/,
+Sima Magušinová,,CCM / Pop,,Slovakia,,,Gemini Deep Research Dec 18: https://www.youtube.com/@SimaMagusinovaOfficial/videos,https://www.youtube.com/@SimaMagusinovaOfficial
+Godzone,,Praise & Worship,,Slovakia,,,Gemini Deep Research Dec 18: https://hudbakrestanu.cz/ceska-a-slovenska-hudba/chvaly/,https://www.youtube.com/@GodzoneProjekt
+Kapela Timothy,,Praise & Worship,,Slovakia,,,Gemini Deep Research Dec 18: https://www.youtube.com/@LifeTVsk,https://www.youtube.com/@kapela.timothy
+Pintér Béla,,Praise & Worship,,Hungary,,,Gemini Deep Research Dec 18: https://www.youtube.com/@ThePinterbela/videos,https://www.youtube.com/@ThePinterbela
+Imprintband,,Praise & Worship,,Ukraine,,,Gemini Deep Research Dec 18: https://www.youtube.com/c/NickMatev,https://www.youtube.com/@Imprintband
+Hillsong Ukraine,,Praise & Worship,,Ukraine,,,Gemini Deep Research Dec 18: https://www.youtube.com/@HillsongUkraine,https://www.youtube.com/@HillsongUkraine
+Fra Marin Karačić,,Praise & Worship,,Croatia,,,Gemini Deep Research Dec 18: https://01portal.hr/progledaj-srcem-2026-donosi-vecer-molitve-slavljenja-i-zajednistva-u-rasprodanoj-areni-zagreb/,https://www.youtube.com/@MarinKaracic
+Božja pobjeda,,Praise & Worship,,Croatia,,,Gemini Deep Research Dec 18: https://magazin.hrt.hr/zabava/duhovno-glazbeni-spektakl-progledaj-srcem-u-zagrebackoj-areni-11564631,https://www.youtube.com/@Bo%C5%BEjapobjeda
+Alan Hržica,,Praise & Worship,,Croatia,,,Gemini Deep Research Dec 18: https://01portal.hr/progledaj-srcem-2026-donosi-vecer-molitve-slavljenja-i-zajednistva-u-rasprodanoj-areni-zagreb/,
+GIFTED,,Praise & Worship,,South Korea,Korean,,Gemini Deep Research Dec 18: https://www.youtube.com/@GIFTED_kr/posts,https://www.youtube.com/@GIFTED_kr
+FTNER WORSHIP,,Praise & Worship,,South Korea,Korean,,Gemini Deep Research Dec 18: https://www.youtube.com/@FTNERWORSHIP/videos,https://www.youtube.com/@FTNERWORSHIP
+Kim Dong-wook,,CCM / Pop,,South Korea,Korean,,Gemini Deep Research Dec 18: https://www.youtube.com/@soulfoodmuziq,https://www.youtube.com/@soulfoodmuziq
+Song Jung Mee,,CCM / Pop,,South Korea,Korean,,Gemini Deep Research Dec 18: https://www.youtube.com/@songjungmee,https://www.youtube.com/@songjungmee
+Cheon Kwan Woong,,Praise & Worship,,South Korea,Korean,,Gemini Deep Research Dec 18: https://ko.wikipedia.org/wiki/%EC%B2%9C%EA%B4%80%EC%9B%85,https://www.youtube.com/@CHEONKWANWOONGOFFICIAL
+Kim Su Ji,,CCM / Pop,,South Korea,Korean,,Gemini Deep Research Dec 18: https://en.everybodywiki.com/Korean_Contemporary_Christian_music,https://www.youtube.com/@SujiKim0428
+Team Luke Worship,,Praise & Worship,,South Korea,Korean,,Gemini Deep Research Dec 18: https://namu.wiki/w/%ED%8C%80%EB%A3%A9%EC%9B%8C%EC%8B%AD,
+YWAM Korea Campus Worship,,Praise & Worship,,South Korea,Korean,,Gemini Deep Research Dec 18: https://ko.wikipedia.org/wiki/%EC%98%88%EC%88%98%EC%A0%84%EB%8F%84%EB%8B%A8,
+Sidney Mohede,,Praise & Worship,,Indonesia,,,Gemini Deep Research Dec 18: https://id.wikipedia.org/wiki/Sidney_Mohede,https://www.youtube.com/@SidMohede
+Edward Chen,,Praise & Worship,,Indonesia,,,Gemini Deep Research Dec 18: https://www.youtube.com/@EdwardChen/videos,https://www.youtube.com/@EdwardChen
+JCC Worship,,Praise & Worship,,Indonesia,,,Gemini Deep Research Dec 18: https://music.apple.com/us/playlist/indonesian-christian-gospel-music/pl.8b6c143c09e94f51a70399c3f1f06465,https://www.youtube.com/@jccworshipofficial
+Melitha Sidabutar,,CCM / Pop,,Indonesia,,,Gemini Deep Research Dec 18: https://batakkeren.com/showbiz/profil-melitha-sidabutar-pemenang-ami-awards-2023-bersuara-merdu,https://www.youtube.com/@melithatricia
+Sound of Praise,,Praise & Worship,,Indonesia,,,Gemini Deep Research Dec 18: https://www.viberate.com/artist/sound-of-praise/,https://www.youtube.com/@soundofpraiseofficial
+Jacqlien Celosse,,Praise & Worship,,Indonesia,,,Gemini Deep Research Dec 18: https://music.apple.com/us/playlist/indonesian-christian-gospel-music/pl.8b6c143c09e94f51a70399c3f1f06465,https://www.youtube.com/@JacqlienCelosse
+Angel Pieters,,CCM / Pop,,Indonesia,,,Gemini Deep Research Dec 18: https://www.youtube.com/@AngelPietersOfficial,https://www.youtube.com/@AngelPietersOfficial
+Franky Sihombing,,Praise & Worship,,Indonesia,,,Gemini Deep Research Dec 18: https://www.last.fm/music/Franky+Sihombing,
+Herlin Pirena,,CCM / Pop,,Indonesia,,,Gemini Deep Research Dec 18: https://id.wikipedia.org/wiki/Herlin_Pirena,
+Natashia Nikita,,CCM / Pop,,Indonesia,,,Gemini Deep Research Dec 18: https://id.wikipedia.org/wiki/Kategori:Penyanyi_rohani,
+Welyar Kauntu,,Praise & Worship,,Indonesia,,,Gemini Deep Research Dec 18: https://id.wikipedia.org/wiki/Welyar_Kauntu,
+Jonathan Prawira,,Praise & Worship,,Indonesia,,,Gemini Deep Research Dec 18: https://music.apple.com/us/playlist/christian-gospel-in-indonesia/pl.ff9492bc473440eab9c6be8060a8c7bc,
+Malayang Pilipino Music,,Praise & Worship,,Philippines,,,Gemini Deep Research Dec 18: https://www.youtube.com/@malayangpilipino1,https://www.youtube.com/@malayangpilipino1
+Feast Worship,,Praise & Worship,,Philippines,,,Gemini Deep Research Dec 18: https://www.viberate.com/artist/victory-worship/,https://www.youtube.com/@FeastWorship
+Musikatha,,Praise & Worship,,Philippines,,,Gemini Deep Research Dec 18: https://music.apple.com/us/album/worship-revival/1775582225,https://www.youtube.com/channel/UCAD2XiI12_FAe9UTHJaGvYA
+Hope Filipino Worship,,Praise & Worship,,Philippines,,,Gemini Deep Research Dec 18: https://www.viberate.com/artist/hope-filipino-worship/,
+Rommel Guevara,,Praise & Worship,,Philippines,,,Gemini Deep Research Dec 18: https://www.kapsworship.com/rommel-guevara/,
+Papuri! Singers,,CCM / Pop,,Philippines,,,Gemini Deep Research Dec 18: https://www.discogs.com/artist/16533506-PAPURI!,
+Faithmusic Manila,,Praise & Worship,,Philippines,,,Gemini Deep Research Dec 18: https://www.listph.com/2014/12/top-30-christian-songs-of-faithmusic-manila.html,
+Clay Music (Amy Sand),,Praise & Worship,,Taiwan,,,Gemini Deep Research Dec 18: https://www.youtube.com/@clay-music/about,https://www.youtube.com/@clay-music
+Lamb Music,,Praise & Worship,,Taiwan,,,Gemini Deep Research Dec 18: https://www.youtube.com/@lambmusic,https://www.youtube.com/@lambmusic
+SehLin,,Praise & Worship,,Taiwan,,,Gemini Deep Research Dec 18: https://www.youtube.com/@lambmusic,https://www.youtube.com/@SehLinMusic
+Raw Harmony,,Praise & Worship,,Hong Kong,,,Gemini Deep Research Dec 18: https://spotofsunshine.com/the-3-most-popular-chinese-christian-bands-in-taiwan/resources/,https://www.youtube.com/@rawharmonyhk
+Worship Nations,,Praise & Worship,,Hong Kong,,,Gemini Deep Research Dec 18: https://spotofsunshine.com/the-3-most-popular-chinese-christian-bands-in-taiwan/resources/,https://www.youtube.com/@WorshipNations
+New Creation Worship,,Praise & Worship,,Singapore,,,Gemini Deep Research Dec 18: https://www.multitracks.com/artists/new-creation-worship/biography/,https://www.youtube.com/@NewCreationWorshipSg
+Decibel Worship,,Praise & Worship,,Singapore,,,Gemini Deep Research Dec 18: https://www.shazam.com/artist/new-creation-worship/1413745703,
+HEAVENESE,,Gospel,,Japan,,,Gemini Deep Research Dec 18: https://chromaticdreamers.com/japanese-christian-music-artists/,https://www.youtube.com/@HEAVENESE5.0
+Takafumi Nagasawa,,Praise & Worship,,Japan,,,Gemini Deep Research Dec 18: https://chromaticdreamers.com/japanese-christian-music-artists/,https://www.youtube.com/@takafumi_nagasawa
+W501,,Praise & Worship,,Thailand,,,Gemini Deep Research Dec 18: https://www.youtube.com/@W501BKK/posts,https://www.youtube.com/@W501BKK
+Crossover Music Foundation,,Praise & Worship,,Thailand,,,Gemini Deep Research Dec 18: https://www.youtube.com/@crossoverbkk/playlists,https://www.youtube.com/@crossoverbkk
+Isaac Thái,,Praise & Worship,,Vietnam,,,Gemini Deep Research Dec 18: https://www.youtube.com/@IsaacThai,https://www.youtube.com/@IsaacTh%C3%A1i
+Susanna Min,,Praise & Worship,,Myanmar,,,Gemini Deep Research Dec 18: https://www.chosic.com/genre-chart/myanmar-gospel/,https://www.youtube.com/@SusannaMinOfficial
+Ah Ngae Lay,,Gospel,,Myanmar,,,Gemini Deep Research Dec 18: https://www.chosic.com/genre-chart/myanmar-gospel/,
+Hosanna Ministries,,Praise & Worship,,India,,,Gemini Deep Research Dec 18: https://www.youtube.com/@HosannaMinistriesOfficial/posts,https://www.youtube.com/@HosannaMinistriesOfficial
+Anil Kant,,Praise & Worship,,India,,,Gemini Deep Research Dec 18: https://christianstack.com/lyrics/tera-lahu-bada-ankur-masih-hindi-christian-lyrics/,https://www.youtube.com/@AnilKant
+Romika Masih,,Gospel,,India,,,Gemini Deep Research Dec 18: https://app.favikon.com/public/ranking/creators/religions-spirituality_gospel-worship-music_all-social-medias_india/,https://www.youtube.com/@RomikaMasih
+Benny Joshua,,Praise & Worship,,India,,,Gemini Deep Research Dec 18: https://www.youtube.com/@bennyjoshua/posts,https://www.youtube.com/@bennyjoshua
+Joshua Shaik,,Praise & Worship,,India,,,Gemini Deep Research Dec 18: https://www.youtube.com/@JoshuaShaik,https://www.youtube.com/@JoshuaShaik
+Gersson Edinbaro,,Praise & Worship,,India,,,Gemini Deep Research Dec 18: https://www.youtube.com/@GerssonEdinbaro/about,https://www.youtube.com/@GerssonEdinbaro
+TBC Zaithanpuia,,Gospel,,India,,,Gemini Deep Research Dec 18: https://app.favikon.com/public/ranking/creators/religions-spirituality_gospel-worship-music_all-social-medias_india/,https://www.youtube.com/@TBCZaithanpuiaJustapa
+Amit Kamble,,Praise & Worship,,India,,,Gemini Deep Research Dec 18: https://optimalhealth.in/top-25-indian-christian-gospel-singers/,https://www.youtube.com/@AmitKambleMinistries
+Pranam Kamlakhar,,Praise & Worship,,India,,,Gemini Deep Research Dec 18: https://www.youtube.com/@JoshuaShaik/videos,https://www.youtube.com/@orangekamal
+Stephen Devassy,,Praise & Worship,,India,,,Gemini Deep Research Dec 18: https://www.youtube.com/@StephenDevassy/posts,https://www.youtube.com/@StephenDevassy
+Jerushan Amos,,Praise & Worship,,India,,,Gemini Deep Research Dec 18: https://www.youtube.com/@jerushanamos,https://www.youtube.com/@jerushanamos
+Samuel Godi,,Praise & Worship,,India,,,Gemini Deep Research Dec 18: https://m.youtube.com/@samuelsmilesgodi/featured,https://www.youtube.com/@samuelsmilesgodi
+Raj Prakash Paul,,Praise & Worship,,India,,,Gemini Deep Research Dec 18: http://www.indianchristiansongs.com/,
+D. Bennet Christopher,,Praise & Worship,,India,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=7sozxeoN_6o,
+Angela Robin,,Praise & Worship,,Pakistan,,,Gemini Deep Research Dec 18: https://www.youtube.com/@angelarobinofficial/about,https://www.youtube.com/@angelarobinofficial
+Rev. Dr. Ernest Mall,,Praise & Worship,,Pakistan,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=RTXYJJ7XYRQ,
+Milan Bhujel,,Praise & Worship,,Nepal,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=r0HYNBI7Zs0,https://www.youtube.com/@MilanBhujelOfficial
+Dipen Magar,,Praise & Worship,,Nepal,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=r0HYNBI7Zs0,
+Arpana Sharon,,Praise & Worship,,Sri Lanka,,,Gemini Deep Research Dec 18: https://www.gospelmusiccharts.com/lk/music/topsongs/22-christian-and-gospel,
+Joshua Aaron,,Praise & Worship,,Israel,,,Gemini Deep Research Dec 18: https://www.youtube.com/@JoshuaAaron/releases,https://www.youtube.com/@JoshuaAaron
+SOLU Israel,,Praise & Worship,,Israel,,,Gemini Deep Research Dec 18: https://www.youtube.com/c/soluisrael/videos,https://www.youtube.com/@SOLUIsrael
+MIQEDEM,,Country & Roots,,Israel,,,Gemini Deep Research Dec 18: https://www.youtube.com/@comunidadkavod,https://www.youtube.com/@miqedem4342
+Shilo Ben Hod,,Praise & Worship,,Israel,,,Gemini Deep Research Dec 18: https://www.youtube.com/@ManteauChateau/playlists,
+House of Prayer KDEC,,Praise & Worship,,Egypt,,,Gemini Deep Research Dec 18: https://www.youtube.com/@hopkdec,https://www.youtube.com/@hopkdec
+Fadia Bazzi,,Praise & Worship,,Egypt,,,Gemini Deep Research Dec 18: https://www.viberate.com/artist/lydia-shadeed/,https://www.youtube.com/@RaedHaddadFadiaBazziMinistries
+Haidy Montaser,,Praise & Worship,,Egypt,,,Gemini Deep Research Dec 18: https://music.apple.com/us/artist/%D9%81%D8%A7%D8%AF%D9%8A%D8%A7-%D8%A8%D8%B2%D9%8A/506332727?l=es-MX,https://www.youtube.com/@haidymontasr
+Maher Fayez,,Praise & Worship,,Egypt,,,Gemini Deep Research Dec 18: https://www.viberate.com/artist/lydia-shadeed/,
+Rita Barhoum,,Praise & Worship,,Egypt,,,Gemini Deep Research Dec 18: https://www.viberate.com/artist/lydia-shadeed/,
+Peter Sawiris,,Praise & Worship,,Egypt,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=olM9jo3YBrU,
+Ziad Shehadeh,,Praise & Worship,,Jordan,,,Gemini Deep Research Dec 18: https://alkarmatv.com/tag/christ-has-risen-and-raised-us-with-him/,https://www.youtube.com/channel/UC8Vuysvjd2qhc2BRqNbN-Rw
+Ayman Kafrouny,,Praise & Worship,,Lebanon,,,Gemini Deep Research Dec 18: https://www.viberate.com/artist/lydia-shadeed/,
+Gilbert Hovsepian,,Praise & Worship,,Iran,,,Gemini Deep Research Dec 18: https://www.youtube.com/@gilberthovsepian7782/videos,https://www.youtube.com/@gilberthovsepian7782
+Darya Music,,Praise & Worship,,Iran,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=_dPIxrrHZS8,https://www.youtube.com/@DaryaMusic
+Rose Fatehi,,Praise & Worship,,Iran,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=oykVOqoS2oA,
+Citipointe Worship,,Praise & Worship,,Australia,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/List_of_Christian_worship_music_artists,https://www.youtube.com/@CitipointeWorship
+Fr. Rob Galea,,CCM / Pop,,Australia,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Category:Australian_performers_of_Christian_music,https://www.youtube.com/@FrRobGalea
+Aodhán King,,Praise & Worship,,Australia,,,Gemini Deep Research Dec 18: https://dailydeclaration.org.au/2026/01/06/aus-christian-music-scene-2025/,https://www.youtube.com/@AodhanKing
+Enjoy Worship,,Praise & Worship,,Australia,,,Gemini Deep Research Dec 18: https://www.multitracks.com/artists/Enjoy-Worship/,https://www.youtube.com/@enjoy.worship
+C3 Music,,Praise & Worship,,Australia,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=oJ7hIN-kTwk,https://www.youtube.com/@C3music
+Ben Fielding,,Praise & Worship,,Australia,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Category:Australian_performers_of_Christian_music,
+Matt Crocker,,Praise & Worship,,Australia,,,Gemini Deep Research Dec 18: https://music.apple.com/es/playlist/hillsong-united-imprescindibles/pl.63d48d1e3ae147cb83c6dad35a8e6d89,
+Nathan Tasker,,CCM / Pop,,Australia,,,Gemini Deep Research Dec 18: https://dailydeclaration.org.au/2026/01/06/aus-christian-music-scene-2025/,
+Equippers Worship,,Praise & Worship,,New Zealand,,,Gemini Deep Research Dec 18: https://www.youtube.com/@equippersworship,https://www.youtube.com/@equippersworship
+Signature Choir,,Gospel,,New Zealand,,,Gemini Deep Research Dec 18: https://pmn.co.nz/read/entertainment/sam-v-signature-choir-scribe-and-the-sounds-of-the-late-great-fiji-triumph-at-2026-pacific-music-awards,https://www.youtube.com/@SignatureChoir
+ARISE Worship,,Praise & Worship,,New Zealand,,,Gemini Deep Research Dec 18: https://www.musicmetricsvault.com/genres/nz-christian/2700,https://www.youtube.com/@ariseworship9117
+Brotherhood Musiq,,Gospel,,New Zealand,,,Gemini Deep Research Dec 18: https://pmn.co.nz/read/entertainment/2025-pacific-music-awards-honours-creative-cultural-excellence-and-talent,
+Detour 180,,Rock & Metal,,New Zealand,,,Gemini Deep Research Dec 18: https://www.crossrhythms.co.uk/articles/music/Parachute_Festival_The_pioneering_New_Zealand_event/8024/p1/,
+Punialava'a,,Gospel,,Samoa,,,Gemini Deep Research Dec 18: https://pmn.co.nz/read/entertainment/sam-v-signature-choir-scribe-and-the-sounds-of-the-late-great-fiji-triumph-at-2026-pacific-music-awards,https://www.youtube.com/@Punialavaa
+Lani Alo,,Gospel,,Samoa,,,Gemini Deep Research Dec 18: https://www.youtube.com/@LaniAlo,https://www.youtube.com/@LaniAlo
+Halleluiah Worship Team,,Praise & Worship,,Samoa,,,Gemini Deep Research Dec 18: https://www.youtube.com/@halleluiahworship/about,https://www.youtube.com/@HalleluiahWorship
+Alofa Tunoa Worship Team,,Praise & Worship,,Samoa,,,Gemini Deep Research Dec 18: https://www.youtube.com/@halleluiahworship/about,https://www.youtube.com/@AlofaTunoaWorshipTeam
+Hoseah Partsch,,Gospel,,Samoa,,,Gemini Deep Research Dec 18: https://www.youtube.com/@LaniAlo,https://www.youtube.com/@HoseahPartschMusic
+Vaniah Toloa,,Gospel,,Samoa,,,Gemini Deep Research Dec 18: https://www.chosic.com/genre-chart/pacific-islands-gospel/,
+Fiji Youth Gospel Singers,,Gospel,,Fiji,,,Gemini Deep Research Dec 18: https://music.apple.com/us/artist/fiji-youth-gospel-singers/1609799893,
+Calvin Suamani,,Gospel,,Papua New Guinea,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=pTPfzSaiGV4,
+Atara Singers,,Gospel,,Vanuatu,,,Gemini Deep Research Dec 18: https://www.youtube.com/@JARAMAN-MEDIA/videos,
+Catch The Fire Music,,Praise & Worship,,Canada,,,Gemini Deep Research Dec 18: https://www.youtube.com/@DavidLoraWorship,https://www.youtube.com/@CatchTheFireMusic
+Steve Bell,,Country & Roots,,Canada,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Juno_Award_for_Contemporary_Christian/Gospel_Album_of_the_Year,
+Toronto Mass Choir,,Gospel,,Canada,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Juno_Award_for_Contemporary_Christian/Gospel_Album_of_the_Year,
+Matt Brouwer,,CCM / Pop,,Canada,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Juno_Award_for_Contemporary_Christian/Gospel_Album_of_the_Year,
+Tehillah Worship,,Praise & Worship,,Canada,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Juno_Award_for_Contemporary_Christian/Gospel_Album_of_the_Year,
+Paul Wilbur,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://www.youtube.com/@comunidadkavod,https://www.youtube.com/@paulwilburm
+REVERE,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://integrityworship.com/roster/,https://www.youtube.com/@REVERElive
+Bri Babineaux,,Gospel,,United States,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Maverick_City_Vol._3_Part_1,https://www.youtube.com/@bribabineaux
+Jonathan & Melissa Helser,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/List_of_Christian_worship_music_artists,https://www.youtube.com/@Cageless-Birds
+Pastor Shirley Caesar,,Gospel,,United States,,,Gemini Deep Research Dec 18: https://www.youtube.com/@PASTORSHIRLEYCAESARYoutube/about,https://www.youtube.com/@PASTORSHIRLEYCAESARYoutube
+Paul & Hannah McClure,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Bethel_Music,https://www.youtube.com/@PaulandHannahMcClure
+The Choir Room,,Gospel,,United States,,,Gemini Deep Research Dec 18: https://centricitymusic.com/,https://www.youtube.com/@thechoirroom
+Vineyard Worship,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://www.youtube.com/@vineyardworshipofficial,https://www.youtube.com/@vineyardworshipofficial
+Elevation Español,,Latin,,United States,,,Gemini Deep Research Dec 18: https://www.youtube.com/@ElevationEspanolWorship/releases,https://www.youtube.com/@ElevationEspanolWorship
+John Mark Pantana,,CCM / Pop,,United States,,,Gemini Deep Research Dec 18: https://www.youtube.com/c/johnmarkpantana/about,https://www.youtube.com/@johnmarkpantana
+Isla Vista Worship,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://www.youtube.com/@JesuLovesIV,https://www.youtube.com/@IslaVistaWorship
+Mark Barlow,,CCM / Pop,,United States,,,Gemini Deep Research Dec 18: https://www.youtube.com/@MarkBarlow/about,https://www.youtube.com/@MarkBarlow
+Thrive Worship,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://integrityworship.com/roster/,https://www.youtube.com/@thrive_worship
+Forest City Worship,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://www.youtube.com/@ForestCityWorshipMusic,https://www.youtube.com/@ForestCityWorshipMusic
+One Common,,CCM / Pop,,United States,,,Gemini Deep Research Dec 18: https://www.youtube.com/@onecommonmusic/videos,https://www.youtube.com/@onecommonmusic
+Osby Berry,,Gospel,,United States,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Maverick_City,https://www.youtube.com/@osbyberry
+ADIA,,Gospel,,United States,,,Gemini Deep Research Dec 18: https://www.thestellarawards.com/2025-winners.html,https://www.youtube.com/@AdiaSings
+Jeremiah Paltan,,CCM / Pop,,United States,,,Gemini Deep Research Dec 18: https://www.youtube.com/c/JeremiahPaltan,https://www.youtube.com/@JeremiahPaltan
+Free Chapel Music,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://www.youtube.com/@FreeChapelOC,https://www.youtube.com/@FreeChapelMusic
+River Valley AGES,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://www.youtube.com/@RiverValleyAGES/playlists,https://www.youtube.com/@RiverValleyAGES
+Mitch Wong,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://integrityworship.com/roster/,https://www.youtube.com/@MitchWongMusic
+Mission House,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://www.youtube.com/@REVERElive/releases,https://www.youtube.com/@MissionHouseMusic
+Red Hands,,Gospel,,United States,,,Gemini Deep Research Dec 18: https://www.capitolcmglabelgroup.com/artist-tamla/,https://www.youtube.com/channel/UC60nuFrNaXBKhMBtiU8CTjg
+Skema Boy,,Hip-Hop,,United States,,,Gemini Deep Research Dec 18: https://thez.com/thelatest/provident-entertainment-signs-breakout-christian-hip-hop-artist-skema-boy/,
+Bay Turner,,CCM / Pop,,United States,,,Gemini Deep Research Dec 18: https://centricitymusic.com/artists/,
+Aaron Williams,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://www.integritymusic.com/us-artists,
+LO Worship,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://www.integritymusic.com/us-artists,
+Bryan & Katie Torwalt,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://www.capitolcmgpublishing.com/,
+Jonathan Traylor,,CCM / Pop,,United States,,,Gemini Deep Research Dec 18: https://store.capitolcmglabelgroup.com/pages/artists,
+Luke Bower,,Country & Roots,,United States,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Fair_Trade_Services,
+Aaron Moses,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Maverick_City_Music,
+Maryanne J. George,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Maverick_City_Music,
+JWLKRS Worship,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://gospelmusicbuzz.com/tribl-music-group-celebrates-22-gma-dove-award-nominations/,
+Emmy Rose,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Bethel_Music,
+Zahriya Zachary,,Praise & Worship,,United States,,,Gemini Deep Research Dec 18: https://www.youtube.com/@BethelMusic/posts,
+Vincent Bohanan & SOV,,Gospel,,United States,,,Gemini Deep Research Dec 18: https://www.thestellarawards.com/2025-winners.html,
+Nacee,,Afrogospel,,Ghana,,,Gemini Deep Research Dec 18: https://www.citinewsroom.com/2024/03/tgma-2024-nominees-for-prestigious-music-awards-unveiled/,
+Niiella,,Afrogospel,,Ghana,,,Gemini Deep Research Dec 18: https://ghanamusicawards.com/winner/gma-edition-winners/,
+Kingdmusic,,Afrogospel,,South Africa,,,Gemini Deep Research Dec 18: https://downtownmusic.africa/news/,
+Zoravo,,Praise & Worship,,Tanzania,,,Gemini Deep Research Dec 18: https://www.youtube.com/watch?v=JseLcsmHFMk,
+Ruyonga,,Hip-Hop,,Uganda,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Category:Performers_of_Christian_hip-hop,
+Tembalami,,Afrogospel,,Zimbabwe,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Janet_Manyowa,
+Suwilanji,,Afrogospel,,Zambia,,,Gemini Deep Research Dec 18: https://www.ebay.com/itm/198557573971,
+Vico C,,Hip-Hop,,Puerto Rico,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Christian_hip-hop,
+Aroddy,,Latin,,Guatemala,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Latin_Grammy_Award_for_Best_Christian_Album_(Spanish_Language),
+Mekaiel,,Caribbean,,Trinidad and Tobago,,,Gemini Deep Research Dec 18: https://www.caribbeanemagazine.com/single-post/mekaiel-grace-grit-the-future-of-caribbean-gospel,
+Sacrificium,,Rock & Metal,,Germany,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Category:German_Christian_metal_musical_groups,
+Schaliach,,Rock & Metal,,Norway,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Category:Norwegian_Christian_metal_musical_groups,
+Oboroh,,Rock & Metal,,Czechia,,,Gemini Deep Research Dec 18: https://vltava.rozhlas.cz/krestanskou-hudbu-poznate-podle-textu-7957801,
+TAYA,,Praise & Worship,,Australia,,,Gemini Deep Research Dec 18: https://dailydeclaration.org.au/2026/01/06/aus-christian-music-scene-2025/,
+The City Harmonic,,Praise & Worship,,Canada,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Juno_Award_for_Contemporary_Christian/Gospel_Album_of_the_Year,
+mewithoutYou,,Rock & Metal,,United States,,,Gemini Deep Research Dec 18: https://en.wikipedia.org/wiki/Category:Tooth_%26_Nail_Records_artists,
