@@ -92,6 +92,8 @@ jobs:
         run: python scripts/labels.py || echo "label lookup failed"
       - name: Awards and honors (Wikidata weekly, plus data/awards.csv and TORCH chart peaks)
         run: python scripts/awards.py || echo "awards failed"
+      - name: Chart symbol record books and insights
+        run: python scripts/records.py || echo "records failed"
       - name: Producer credits from Genius
         env:
           GENIUS_ACCESS_TOKEN: ${{ secrets.GENIUS_ACCESS_TOKEN }}
@@ -102,7 +104,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/news.json site/events.json; do [ -f "$f" ] && git add "$f"; done
+          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/records.json site/news.json site/events.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
           git pull --rebase --autostash -X theirs origin main
           git push
