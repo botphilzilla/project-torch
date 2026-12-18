@@ -196,7 +196,7 @@ def api_fix(rows, out):
     check = {}
     for o in rows:
         y = out.get(o["key"], {}).get("yt") or {}
-        if o.get("section") == "creators" and y and (y.get("subs") or 0) < 5000:
+        if o.get("section") in ("creators", "churches") and y and (y.get("subs") or 0) < 5000:
             r = api("search", part="snippet", type="channel", q=o["name"], maxResults=3) or {}
             check[o["key"]] = {"now": y.get("id"), "subs": y.get("subs"),
                                "search": [{"id": i["id"]["channelId"], "title": i["snippet"]["title"]} for i in r.get("items", [])]}

@@ -93,7 +93,7 @@ def profiles():
     rows = list(csv.DictReader(open(ROOT / "data/outlets.csv", encoding="utf-8")))
     snaps = sorted((ROOT / "data/outlet_snapshots").glob("*.json"))
     cur = json.loads(snaps[-1].read_text(encoding="utf-8"))["outlets"] if snaps else {}
-    for sec in ("creators", "media"):
+    for sec in ("creators", "churches", "media"):
         for o in rows:
             cid = ((cur.get(o["key"]) or {}).get("yt") or {}).get("id")
             if (o.get("section") or "media") == sec and cid and o.get("youtube") != "-":
@@ -115,7 +115,7 @@ def main():
     allp = profiles()
     todo = [p for p in allp if state.get(p[0]) != today]
     todo.sort(key=lambda p: state.get(p[0], ""))  # never pulled first (stable sort keeps priority order), then oldest
-    done = {"creators": 0, "media": 0, "artists": 0}
+    done = {"creators": 0, "churches": 0, "media": 0, "artists": 0}
     nvid = 0
 
     def one(p):
@@ -133,7 +133,7 @@ def main():
             nvid += len(vids)
     sp.write_text(json.dumps(state, separators=(",", ":")), encoding="utf-8")
     left = sum(1 for p in allp if p[0] not in state)
-    print(f"allvideos: pulled {done['creators']} creators, {done['media']} media, {done['artists']} artists "
+    print(f"allvideos: pulled {done["creators"]} creators, {done["churches"]} churches, {done['media']} media, {done['artists']} artists "
           f"({nvid} videos, {used} quota units); {left} of {len(allp)} profiles not pulled yet")
 
 

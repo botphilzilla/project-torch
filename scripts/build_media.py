@@ -84,7 +84,7 @@ def main():
                     "act": act, "up": len(recent), "gr": growth, "tr": rec.get("tranco"), "im": y.get("im", ""), "logo": rec.get("logo", ""),
                     "vids": sorted(y.get("vids", []), key=lambda v: v["p"], reverse=True)[:15], "sec": o.get("section") or "media"})
         x = out[-1]
-        if x["sec"] == "creators":
+        if x["sec"] in ("creators", "churches"):
             x["tv"] = y.get("views") or sum(v["v"] for v in y.get("vids", []))
             x["nv"] = y.get("nv")
             y0 = ((base or {}).get("outlets", {}).get(o["key"]) or {}).get("yt") or {}
@@ -98,8 +98,10 @@ def main():
     has_growth = old is not None
     score([x for x in out if x["sec"] == "media"], has_growth, False)
     cscore([x for x in out if x["sec"] == "creators"])
+    cscore([x for x in out if x["sec"] == "churches"])
+    sermons = sermon_charts(rows, snaps, today)
     out.sort(key=lambda x: (-x["sc"], -x["reach"]))
-    finish(out, cur, has_growth, bool(snaps))
+    finish(out, cur, has_growth, bool(snaps), sermons)
 
 
 def score(out, has_growth, creators):
@@ -129,7 +131,47 @@ def cscore(out):
         x["sc"] = round(sum(CW[k] * v for k, v in p.items()), 1)
 
 
-def finish(out, cur, has_growth, snaps):
+def sermon_charts(rows, snaps, today):
+    """Biggest sermons of the day, week and month (views gained since the snapshot that many days
+    back), and New (uploaded in the last 7 days, by views). Before a period has history, it
+    ranks by views per day since upload instead."""
+    ch = {o["key"] for o in rows if o.get("section") == "churches"}
+    if not snaps or not ch:
+        return {}
+    cur = snaps[-1]
+
+    def vids(s):
+        return {v["id"]: (k, v) for k, r in s["outlets"].items() if k in ch for v in ((r.get("yt") or {}).get("vids") or [])}
+    now = vids(cur)
+    res = {}
+    for per, back in (("day", 1), ("week", 7), ("month", 30)):
+        olds = [s for s in snaps[:-1] if (today - d(s["date"])).days >= back]
+        old = vids(olds[-1]) if olds else None
+        od = d(olds[-1]["date"]) if olds else None
+        lst = []
+        for vid, (k, v) in now.items():
+            if not v.get("p"):
+                continue
+            age = max((today - d(v["p"])).days, 1)
+            if old is not None:
+                if vid in old:
+                    g = max(v["v"] - old[vid][1]["v"], 0)
+                elif d(v["p"]) > od:
+                    g = v["v"]
+                else:
+                    continue
+            else:
+                if age > max(back, 3) * 2:
+                    continue
+                g = round(v["v"] / age * min(back, age))
+            lst.append({"k": k, "id": vid, "t": v["t"], "p": v["p"], "v": v["v"], "g": g, "est": old is None})
+        res[per] = sorted(lst, key=lambda x: -x["g"])[:100]
+    new = [{"k": k, "id": vid, "t": v["t"], "p": v["p"], "v": v["v"], "g": v["v"]} for vid, (k, v) in now.items() if v.get("p") and (today - d(v["p"])).days <= 7]
+    res["new"] = sorted(new, key=lambda x: -x["v"])[:100]
+    return res
+
+
+def finish(out, cur, has_growth, snaps, sermons=None):
     hp = ROOT / "data/media_history.json"
     hist = json.loads(hp.read_text(encoding="utf-8")) if hp.exists() else {}
     day = cur["date"]
@@ -164,12 +206,18 @@ def finish(out, cur, has_growth, snaps):
         lst = [x for x in cr if x["cat"] == c]
         if lst:
             chart("cr:cat:" + c, lst)
+    chs = [x for x in out if x["sec"] == "churches"]
+    if chs:
+        chart("ch:All", chs)
+        for c in sorted({x["cat"] for x in chs if x["cat"]}):
+            chart("ch:cat:" + c, [x for x in chs if x["cat"] == c])
     for x in out:
-        hk = "cr:All" if x["sec"] == "creators" else "All"
+        hk = {"creators": "cr:All", "churches": "ch:All"}.get(x["sec"], "All")
         x["h"] = [[t, hist[hk][t].index(x["k"]) + 1 if x["k"] in hist[hk][t] else None] for t in sorted(hist[hk])]
 
     data = {"asof": day, "snap": bool(snaps), "weights": W, "cweights": CW, "growth": has_growth, "cats": [c for c in CATS if "cat:" + c in charts], "ccats": [c for c in CCATS if "cr:cat:" + c in charts],
-            "genres": [g for g in GENRES if "genre:" + g in charts], "charts": charts, "outlets": {x["k"]: x for x in out}}
+            "genres": [g for g in GENRES if "genre:" + g in charts], "charts": charts, "sermons": sermons or {},
+            "chcats": sorted({x["cat"] for x in out if x["sec"] == "churches" and x["cat"]}), "outlets": {x["k"]: x for x in out}}
     if snaps:
         hp.write_text(json.dumps(hist, separators=(",", ":")), encoding="utf-8")
     (ROOT / "site/media.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
