@@ -26,6 +26,7 @@
 "moody-radio": "https://www.moodyradio.org/rss",
 "newreleasetoday": "https://www.newreleasetoday.com/news_rss.xml",
 "nggospel": "https://nggospel.com/feed/",
+"our-daily-bread-ministries": "https://api.experience.odb.org/devotionals/feed/?country=CA",
 "positively-gospel": "https://positivelygospel.com/feed/",
 "praiseworld-radio": "https://www.praiseworldradio.com/feed/",
 "premier-christian-media": "https://www.premier.org.uk/feed/",
