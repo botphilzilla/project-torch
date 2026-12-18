@@ -1,0 +1,121 @@
+"""Build the Torch Media charts from data/outlets.csv and the outlet snapshots.
+
+Torch Media Score (0-100), from free public numbers:
+  Reach 40%     followers across Instagram, Facebook, X and YouTube subscribers
+  Activity 30%  views on the outlet's YouTube uploads from the last 30 days
+  Growth 15%    change in reach since the snapshot about a month earlier
+  Traffic 15%   the website's place in the Tranco top-1M ranking
+Reach and activity are scored on a log scale against the top outlet, so a page with
+10x the followers scores higher, but not 10x higher. Until there is a month of history,
+growth is left out and the other three are scaled up to fill 100.
+Writes site/media.json and keeps chart history in data/media_history.json.
+"""
+import csv, json, math
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+W = {"reach": 40, "activity": 30, "growth": 15, "traffic": 15}
+CATS = ["Music news & reviews", "Radio", "Social pages", "Worship resources", "Christian news & culture", "TV & streaming", "Industry"]
+GENRES = ["Hip-Hop", "CCM / Pop", "Gospel", "Southern Gospel", "Rock & Metal", "Worship", "All genres"]
+
+
+def d(s):
+    return date.fromisoformat(s[:10])
+
+
+def i(v):
+    try:
+        return int(float(v))
+    except (TypeError, ValueError):
+        return None
+
+
+def main():
+    rows = list(csv.DictReader(open(ROOT / "data/outlets.csv", encoding="utf-8")))
+    snaps = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data/outlet_snapshots").glob("*.json"))]
+    cur = snaps[-1] if snaps else {"date": date.today().isoformat(), "outlets": {}}
+    today = d(cur["date"])
+    old = next((s for s in snaps[:-1] if (today - d(s["date"])).days >= 25), None)
+
+    def reach_of(o, rec):
+        ig = (rec or {}).get("ig") or i(o["ig_n"])
+        fb, x = i(o["fb_n"]), i(o["x_n"])
+        yt = ((rec or {}).get("yt") or {}).get("subs")
+        return {"ig": ig, "fb": fb, "x": x, "yt": yt}, sum(v for v in (ig, fb, x, yt) if v)
+
+    out = []
+    for o in rows:
+        rec = cur["outlets"].get(o["key"], {})
+        nets, reach = reach_of(o, rec)
+        y = rec.get("yt") or {}
+        recent = [v for v in y.get("vids", []) if v["p"] and (today - d(v["p"])).days <= 30]
+        act = sum(v["v"] for v in recent)
+        growth = None
+        if old and o["key"] in old["outlets"]:
+            _, r0 = reach_of(o, old["outlets"][o["key"]])
+            if r0:
+                growth = (reach - r0) / r0
+        links = dict(rec.get("links") or {})
+        for k in ("instagram", "facebook", "x", "youtube"):
+            if o[k]:
+                links[k] = o[k]
+        if y.get("id"):
+            links["youtube"] = "channel/" + y["id"]
+        out.append({"k": o["key"], "n": o["name"], "cat": o["category"], "g": o["genre"], "c": o["country"], "web": o["website"],
+                    "f": i(o["founded"]), "e": i(o["ended"]), "bio": o["bio"], "links": links, "nets": nets, "reach": reach,
+                    "act": act, "up": len(recent), "gr": growth, "tr": rec.get("tranco"), "im": y.get("im", ""),
+                    "vids": sorted(y.get("vids", []), key=lambda v: v["p"], reverse=True)[:6]})
+
+    top_r = max((x["reach"] for x in out), default=0) or 1
+    top_a = max((x["act"] for x in out), default=0) or 1
+    has_growth = old is not None
+    for x in out:
+        p = {"reach": math.log10(1 + x["reach"]) / math.log10(1 + top_r),
+             "activity": math.log10(1 + x["act"]) / math.log10(1 + top_a),
+             "traffic": max(0.0, 1 - math.log10(x["tr"]) / 6) if x["tr"] else 0.0}
+        if has_growth:
+            p["growth"] = min(max(((x["gr"] or 0) + 0.2) / 0.4, 0), 1)
+        tot = sum(W[k] for k in p)
+        x["parts"] = {k: round(100 * v) for k, v in p.items()}
+        x["sc"] = round(sum(W[k] * v for k, v in p.items()) * 100 / tot, 1)
+    out.sort(key=lambda x: (-x["sc"], -x["reach"]))
+
+    hp = ROOT / "data/media_history.json"
+    hist = json.loads(hp.read_text(encoding="utf-8")) if hp.exists() else {}
+    day = cur["date"]
+    charts = {}
+
+    def chart(key, lst):
+        h = hist.setdefault(key, {})
+        h[day] = [x["k"] for x in lst]
+        dates = sorted(t for t in h if t < day)
+        last = h[dates[-1]] if dates else []
+        res = []
+        for n, x in enumerate(lst, 1):
+            ranks = [h[t].index(x["k"]) + 1 for t in sorted(h) if x["k"] in h[t]]
+            res.append([x["k"], n, last.index(x["k"]) + 1 if x["k"] in last else None, min(ranks), len(ranks)])
+        charts[key] = res
+
+    chart("All", out)
+    for c in CATS:
+        lst = [x for x in out if x["cat"] == c]
+        if lst:
+            chart("cat:" + c, lst)
+    for g in GENRES:
+        lst = [x for x in out if x["g"] == g]
+        if lst:
+            chart("genre:" + g, lst)
+    for x in out:
+        x["h"] = [[t, hist["All"][t].index(x["k"]) + 1 if x["k"] in hist["All"][t] else None] for t in sorted(hist["All"])]
+
+    data = {"asof": day, "snap": bool(snaps), "weights": W, "growth": has_growth, "cats": [c for c in CATS if "cat:" + c in charts],
+            "genres": [g for g in GENRES if "genre:" + g in charts], "charts": charts, "outlets": {x["k"]: x for x in out}}
+    if snaps:
+        hp.write_text(json.dumps(hist, separators=(",", ":")), encoding="utf-8")
+    (ROOT / "site/media.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"media {day}: {len(out)} outlets charted" + ("" if snaps else " (no snapshot yet, follower counts from the CSV only)"))
+
+
+if __name__ == "__main__":
+    main()

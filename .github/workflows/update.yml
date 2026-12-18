@@ -4,9 +4,14 @@ on:
   schedule:
     - cron: "17 5 * * 5"    # Fridays 05:17 UTC = Thursday 11:17 PM Central, closing the Fri–Thu week
   workflow_dispatch:
+    inputs:
+      media_only:
+        description: "Only refresh the media outlets (skip the artist snapshot)"
+        type: boolean
+        default: false
   push:
     branches: [main]
-    paths: ["site/**", "scripts/**", "data/artists.csv"]
+    paths: ["site/**", "scripts/**", "data/artists.csv", "data/outlets.csv"]
 
 permissions:
   contents: write
@@ -29,18 +34,21 @@ jobs:
         with:
           python-version: "3.12"
       - name: Take this week's snapshot
-        if: github.event_name != 'push'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
         run: python scripts/fetch.py
       - name: Look up new artist photos
-        if: github.event_name != 'push'
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
         run: python scripts/avatars.py && python scripts/countries.py
+      - name: Take this week's media outlet snapshot
+        if: github.event_name != 'push'
+        run: python scripts/outlets.py
       - name: Build the charts
-        run: python scripts/build.py
+        run: python scripts/build.py && python scripts/build_media.py
       - name: Save snapshot and history
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add data site/data.json site/index.html site/ui.txt site/search.json
+          git add data site/data.json site/index.html site/ui.txt site/search.json site/media.json
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
           git push
       - uses: actions/configure-pages@v5

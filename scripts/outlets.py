@@ -1,0 +1,140 @@
+"""Take this week's snapshot of the media outlets in data/outlets.csv.
+
+For each outlet: finds its social links on its own website (when the CSV leaves them blank),
+reads its YouTube channel (subscribers, recent uploads and their views), tries its public
+Instagram follower count, and looks up its website in the free Tranco top-1M ranking.
+Writes data/outlet_snapshots/YYYY-MM-DD.json. No API keys needed.
+"""
+import csv, html, io, json, re, time, urllib.request, zipfile
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept-Language": "en-US,en"}
+SKIP = {"youtube": {"channel", "c", "user", "watch", "embed", "results", "feed", "playlist", "shorts", "iframe_api"},
+        "instagram": {"p", "reel", "explore", "stories", "accounts", "tv", "reels"},
+        "facebook": {"sharer", "sharer.php", "share", "plugins", "tr", "dialog", "groups", "events", "watch", "profile.php", "pages", "people", "hashtag", "photo", "story.php", "permalink.php", "login", "help", "policies"},
+        "x": {"intent", "share", "home", "search", "hashtag", "i", "widgets", "login"}}
+
+
+def get(url, tries=2, raw=False):
+    for a in range(tries):
+        try:
+            b = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25).read()
+            return b if raw else b.decode("utf-8", "ignore")
+        except Exception:
+            time.sleep(2 + 3 * a)
+    return None
+
+
+def num(s):
+    s = s.replace(",", "").strip()
+    m = re.match(r"([\d.]+)\s*([KMB]?)", s, re.I)
+    if not m:
+        return None
+    return int(float(m.group(1)) * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[m.group(2).upper()])
+
+
+def links_from_site(site):
+    """Social profile links the outlet lists on its own homepage."""
+    h = get("https://" + site) or get("http://" + site)
+    out = {}
+    if not h:
+        return out
+    h = html.unescape(h)
+    yt = re.search(r"youtube\.com/(channel/UC[\w-]{22}|@[\w.-]+|c/[\w.-]+|user/[\w.-]+)", h)
+    if yt:
+        out["youtube"] = yt.group(1)
+    for k, pat in (("instagram", r"instagram\.com/([\w.]+)"), ("facebook", r"facebook\.com/([\w.-]+)"), ("x", r"(?<![\w-])(?:twitter|x)\.com/(\w+)")):
+        for m in re.finditer(pat, h):
+            v = m.group(1).strip(".")
+            if v and v.lower() not in SKIP[k]:
+                out[k] = v
+                break
+    return out
+
+
+def youtube(ref):
+    """Channel id, subscribers, photo and the last 15 long-form uploads with their views."""
+    url = "https://www.youtube.com/" + (ref if not ref.startswith("UC") else "channel/" + ref)
+    h = get(url)
+    if not h:
+        return None
+    cid = (re.search(r'"externalId":"(UC[\w-]{22})"', h) or re.search(r'channel/(UC[\w-]{22})', h) or [None, None])[1]
+    if not cid:
+        return None
+    subs = re.search(r'"(?:simpleText|content)":"([\d.,]+[KMB]?) subscribers"', h)
+    img = re.search(r'og:image" content="https://yt3\.(?:googleusercontent|ggpht)\.com/([^"=]+)', h)
+    vids = []
+    x = get(f"https://www.youtube.com/feeds/videos.xml?playlist_id=UULF{cid[2:]}") or get(f"https://www.youtube.com/feeds/videos.xml?channel_id={cid}") or ""
+    for e in x.split("<entry>")[1:]:
+        g = lambda p: (re.search(p, e) or [None, None])[1]
+        vids.append({"id": g(r"<yt:videoId>([^<]+)"), "t": html.unescape(g(r"<title>([^<]*)") or "")[:110],
+                     "p": (g(r"<published>([^<]+)") or "")[:10], "v": int(g(r'views="(\d+)"') or 0)})
+    return {"id": cid, "subs": num(subs.group(1)) if subs else None, "im": img.group(1) if img else "", "vids": vids}
+
+
+def instagram(handle):
+    """Public follower count from the profile page's description, when Instagram serves it."""
+    h = get(f"https://www.instagram.com/{handle}/", tries=1)
+    m = re.search(r'content="([\d.,]+[KMB]?) Followers', h or "", re.I)
+    return num(m.group(1)) if m else None
+
+
+def tranco():
+    b = get("https://tranco-list.eu/top-1m.csv.zip", raw=True)
+    if not b:
+        return {}
+    z = zipfile.ZipFile(io.BytesIO(b))
+    ranks = {}
+    for line in io.TextIOWrapper(z.open(z.namelist()[0]), encoding="utf-8"):
+        r, d = line.strip().split(",", 1)
+        ranks[d] = int(r)
+    return ranks
+
+
+def domain(site):
+    return re.sub(r"^www\.", "", site.lower().split("/")[0])
+
+
+def one(o):
+    links = {k: o[k] for k in ("youtube", "instagram", "facebook", "x") if o.get(k)}
+    if o["website"]:
+        for k, v in links_from_site(o["website"]).items():
+            links.setdefault(k, v)
+    rec = {"links": links}
+    if links.get("youtube"):
+        y = youtube(links["youtube"])
+        if y:
+            rec["yt"] = y
+    if links.get("instagram"):
+        n = instagram(links["instagram"])
+        if n:
+            rec["ig"] = n
+    return o["key"], rec
+
+
+def main():
+    rows = list(csv.DictReader(open(ROOT / "data/outlets.csv", encoding="utf-8")))
+    ranks = tranco()
+    out = {}
+    with ThreadPoolExecutor(6) as ex:
+        for k, rec in ex.map(one, rows):
+            out[k] = rec
+    for o in rows:
+        if o["website"] and ranks:
+            d = domain(o["website"])
+            out[o["key"]]["tranco"] = ranks.get(d) or ranks.get("www." + d)
+    p = ROOT / "data/outlet_snapshots"
+    p.mkdir(exist_ok=True)
+    day = date.today().isoformat()
+    (p / f"{day}.json").write_text(json.dumps({"date": day, "tranco_ok": bool(ranks), "outlets": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    yt = sum(1 for r in out.values() if r.get("yt"))
+    ig = sum(1 for r in out.values() if r.get("ig"))
+    tr = sum(1 for r in out.values() if r.get("tranco"))
+    print(f"outlets {day}: {len(out)} outlets, {yt} YouTube channels, {ig} Instagram counts, {tr} Tranco ranks")
+
+
+if __name__ == "__main__":
+    main()
