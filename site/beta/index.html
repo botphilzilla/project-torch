@@ -136,6 +136,7 @@
   var SUBMIT_TO = "https://formsubmit.co/ajax/info@feudedieu.com"; // FormSubmit (same as the site's other forms)
   var NDA_VERSION = "Torch Beta NDA v1 (2026-12-18)";
   var STORE_KEY = "torch-beta-feedback-v1";
+  var SB_URL = "https://mdulvyiuzsvqwkppacwy.supabase.co", SB_KEY = "sb_publishable_ybhfrueGMkgDCLbSmkkvxg_-ZxkR2AX"; // backup copy in Supabase (public key, insert only)
 
   /* ---------- The questions ---------- */
   var FEATURES = [
@@ -461,8 +462,13 @@
   function submit(){
     next.disabled=true; next.textContent="Sending…";
     var payload=buildPayload();
-    fetch(SUBMIT_TO,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)})
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok || j.success===false || j.success==="false") throw new Error(j.message||("HTTP "+r.status)); }); })
+    var data={}; for(var k in payload){ if(k.charAt(0)!=="_") data[k]=payload[k]; }
+    var sb=fetch(SB_URL+"/rest/v1/submissions",{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json",Prefer:"return=minimal"},body:JSON.stringify({kind:"Torch beta feedback",email:(data.Email||payload._replyto||"").slice(0,200)||null,data:data,page:"beta"})})
+      .then(function(r){ if(!r.ok) throw new Error("backup "+r.status); });
+    var fs=fetch(SUBMIT_TO,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(payload)})
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok || j.success===false || j.success==="false") throw new Error(j.message||("HTTP "+r.status)); }); });
+    var anyOk=new Promise(function(ok,no){ var n=0; [sb,fs].forEach(function(p){ p.then(ok,function(){ if(++n===2) no(new Error("both failed")); }); }); });
+    anyOk
       .then(function(){
         try{ localStorage.removeItem(STORE_KEY); }catch(e){}
         document.getElementById("form").style.display="none";
