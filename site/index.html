@@ -213,6 +213,13 @@ table.songs{width:100%;border-collapse:collapse;font-size:14px}
 .mfil{display:flex;flex-direction:column;gap:10px;margin:4px 0 14px}
 .bio{font-size:17px;max-width:70ch;margin:0 0 16px}
 .slinks{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.awards{margin:0 0 22px;padding:16px 18px;border:1px solid var(--line,#26324a);border-radius:14px;background:rgba(255,184,0,.04)}
+.awards h3{margin:0 0 4px;font-size:1.05rem}.awsum{margin:0 0 12px;color:var(--muted,#9aa4b8);font-size:.9rem}.awsum b{color:#FFB800}
+.awt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.awt span{padding:3px 10px;border-radius:999px;background:rgba(255,102,0,.14);font-size:.82rem}
+.awl{list-style:none;margin:0;padding:0}.awl li{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid rgba(255,255,255,.06)}
+.awl .y{color:var(--muted,#9aa4b8);font-variant-numeric:tabular-nums}.awl .s{font-weight:700}.awl .w{color:var(--muted,#9aa4b8)}
+.awr{font-size:.75rem;padding:2px 8px;border-radius:999px;white-space:nowrap}.awr.win{background:#FFB800;color:#0F172A;font-weight:700}.awr.nom{border:1px solid rgba(255,255,255,.25)}.awr.cert{background:#e5e7eb;color:#0F172A}.awr.top{background:rgba(255,51,102,.2)}
+.awl li.hide{display:none}.awmore{margin-top:8px}.awl a{color:inherit}
 .slinks a,.slinks span{display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:99px;padding:8px 14px;min-height:40px;font-weight:600;font-size:14px;color:var(--ink);text-decoration:none}
 .slinks span{color:var(--mute)}.slinks a:hover{border-color:var(--ink)}.slinks small{color:var(--mute);font-weight:500}
 .parts{display:grid;gap:10px;margin:6px 0 18px;max-width:560px}.parts>div{display:grid;grid-template-columns:150px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}.parts .mbar{max-width:none;margin:0;height:10px}.parts b{text-align:right}
@@ -546,12 +553,12 @@ function artist(){
     st.hm=st.hm||'rank';
     view.innerHTML=`<a class="back" href="#artists">← Top artists</a>
     <div class="ahead">${avatar(p.k,p.a,' big',p.im)}<div><h2 id="aname">${esc(p.a)}</h2><div class="by">${GL(p.g,p.s||p.g)}${p.c?' · '+CL(p.c):''}${p.ch?` · <a href="${esc(p.ch)}" target="_blank" rel="noopener">YouTube channel</a>`:' · No YouTube channel found yet'}<span id="alab"></span></div></div></div>
-    ${(()=>{const so=p.so||{};const L=[['ig','Instagram','https://www.instagram.com/'],['tt','TikTok','https://www.tiktok.com/@'],['x','X','https://x.com/'],['fb','Facebook','https://www.facebook.com/'],['web','Website','']].filter(([k])=>so[k]);return L.length?`<div class="slinks">${L.map(([k,n,u])=>`<a href="${esc(u+so[k])}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>`:''})()}<div id="vprof"></div>
+    ${(()=>{const so=p.so||{};const L=[['ig','Instagram','https://www.instagram.com/'],['tt','TikTok','https://www.tiktok.com/@'],['x','X','https://x.com/'],['fb','Facebook','https://www.facebook.com/'],['web','Website','']].filter(([k])=>so[k]);return L.length?`<div class="slinks">${L.map(([k,n,u])=>`<a href="${esc(u+so[k])}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>`:''})()}<div id="vprof"></div><div id="aawards"></div>
     <div class="kpis">${ch.map(([n,c])=>`<div><b>${c.now?'#'+c.now:'–'}</b><span>${esc(n)}</span><small>Peak #${c.pk} · ${c.wk} wk${c.wk>1?'s':''}</small></div>`).join('')||'<div><b>–</b><span>Not on the artist charts this week</span></div>'}<div><b>${p.songs.length}</b><span>songs tracked</span></div></div>
     <section class="hist"><div class="hh"><h3>Chart history</h3><div class="pills"><button class="pill" data-hm="rank" aria-pressed="${st.hm==='rank'}">Rank</button><button class="pill" data-hm="views" aria-pressed="${st.hm==='views'}">Total views</button></div></div><svg id="hsvg" role="img" aria-label="Chart history"></svg><p class="note" id="hnote"></p></section>
     <div id="ashows"></div><h3 class="sh">All songs</h3>
     <div class="scroll"><table class="songs"><thead><tr><th>Song</th><th>Released</th><th>Views</th><th>Charts</th></tr></thead><tbody>${p.songs.length?'':'<tr><td colspan="4">No songs in this artist&#39;s latest YouTube uploads yet. Interviews, Shorts and livestreams are not counted.</td></tr>'}${p.songs.map(s=>`<tr><td><a class="vt" href="${yt(s.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(s.id)}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span>${esc(s.t)}</span></a></td><td>${esc(fmtD(s.p))}</td><td>${fmt(s.v)}${s.w!=null?` <small>+${fmt(s.w)} wk</small>`:''}</td><td>${Object.entries(s.c).map(([n,c])=>`<span class="cp">${c.now?'#'+c.now:'off'} ${esc(n)} <small>pk ${c.pk}</small></span>`).join(' ')||'<small>–</small>'}</td></tr>`).join('')}</tbody></table></div><div id="allv"></div>`;
-    {const ak=st.ak;vprof(ak);labFill(ak);ashows(ak);allVids('a-'+ak,()=>st.v==='artist'&&st.ak===ak)}
+    {const ak=st.ak;vprof(ak);labFill(ak);awFill(ak);ashows(ak);allVids('a-'+ak,()=>st.v==='artist'&&st.ak===ak)}
     const svg=document.getElementById('hsvg');
     let ro;const draw=()=>{
       if(!svg.isConnected){ro&&ro.disconnect();return}
@@ -598,6 +605,15 @@ function producer(){
 const VT={home:'',songs:'Torch Hot 100 and song charts',artists:'Top Christian artists',rising:'Rising songs and artists',new:'New Christian releases',media:'Christian media charts',creators:'Top Christian YouTube creators',churches:'Top churches on YouTube',producers:'Top producers',labels:'Record labels',hymns:'Classic hymns',shorts:'Shorts chart',countries:'Countries and languages',news:'Christian music news',events:'Christian concerts, tours and festivals',promote:'Promote on TORCH',submit:'Submit to TORCH',contact:'Contact',account:'Your TORCH account',checkout:'Checkout',thanks:'Thank you',about:'About TORCH: our mission',campaign:'Build a campaign'};
 const T=s=>{document.title=s?s+' | TORCH':'TORCH: Christian music and media charts'};
 let LB=null;fetch('labels.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;LB=j;LB.m={};j.labels.forEach(l=>LB.m[l.k]=l);if(['labels','label'].includes(st.v))render();if(st.v==='artist')labFill(st.ak)}).catch(()=>{});
+let AW=null,AWP=null;function loadAW(){if(!AWP)AWP=fetch('awards.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{a:{}}).catch(()=>({a:{}})).then(j=>AW=j);return AWP}
+function awFill(k){loadAW().then(()=>{const el=document.getElementById('aawards');if(!el||st.ak!==k)return;const L=(AW.a||{})[k]||[];if(!L.length){el.innerHTML='';return}
+  const ext=L.filter(e=>e.s!=='TORCH'),tor=L.filter(e=>e.s==='TORCH'),cnt={};let noms=0;
+  ext.forEach(e=>{if(e.r==='win'||e.r==='cert')cnt[e.s]=(cnt[e.s]||0)+1;else if(e.r==='nom')noms++});
+  const pl=(n,s)=>n+' '+s+(n>1&&!/s$/.test(s)?'s':'');
+  const sum=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).map(([s,n])=>`<b>${pl(n,esc(s==='GRAMMY'?'GRAMMY':s))}</b>`);if(noms)sum.push(pl(noms,'nomination'));
+  const RL={win:'Won',nom:'Nominated',cert:'Certified',top:'Top 10'};
+  const row=(e,i)=>`<li class="${i>=8?'hide':''}"><span class="y">${e.y||''}</span><span><span class="s">${esc(e.s)}</span>${e.c?' · '+esc(e.c):''}${e.w?` <span class="w">for “${esc(e.w)}”</span>`:''}${e.u&&/^https?:/.test(e.u)?` <a href="${esc(e.u)}" target="_blank" rel="noopener" title="Source">↗</a>`:''}</span><span class="awr ${esc(e.r)}">${RL[e.r]||esc(e.r)}</span></li>`;
+  el.innerHTML=`<section class="awards"><h3>🏆 Awards &amp; honors</h3>${sum.length?`<p class="awsum">${sum.join(' · ')}</p>`:''}${tor.length?`<div class="awt">${tor.map(e=>`<span>${e.r==='win'?'👑':'🔥'} TORCH ${esc(e.c)}${e.d?' · '+esc(fmtD(e.d)):''}</span>`).join('')}</div>`:''}${ext.length?`<ul class="awl">${ext.map(row).join('')}</ul>${ext.length>8?`<button class="pill awmore" onclick="this.previousElementSibling.querySelectorAll('.hide').forEach(x=>x.classList.remove('hide'));this.remove()">Show all ${ext.length}</button>`:''}`:''}<p class="note">Wins and nominations from each award show, with a source link. See something missing? <a href="#contact">Tell us</a>.</p></section>`})}
 function labFill(k){const el=document.getElementById('alab');if(!el||!LB)return;const l=LB.m[LB.by[k]];if(!l)return;el.innerHTML=` · ${l.ind?'Independent artist':`Label: <a href="#label-${esc(l.k)}">${esc(l.n)}</a>`}`}
 const labTop=l=>l.arts.slice(0,3).map(a=>esc(a.a)).join(' · ');
 function labels(){

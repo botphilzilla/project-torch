@@ -1,0 +1,306 @@
+"""Awards & honors for artist profiles: builds site/awards.json.
+
+Three sources, merged:
+1. Wikidata (the database behind Wikipedia): every "award received" (win) and "nominated for" (nomination) on the artist's
+   Wikidata item, kept only when the award belongs to a music award show in SHOWS below. Artists are matched by their
+   YouTube channel ID first (Wikidata property P2397), then by exact name, but a name match only counts when the item
+   also shows a Christian or gospel signal (a Dove/Stellar-type award, a gospel/Christian GRAMMY category, or a
+   Christian/gospel genre), so a secular namesake never gets someone else's trophies.
+   Lookups are cached in data/awards_wd.json and refreshed about once a week (AWARDS_REFRESH=1 forces it, 0 skips it).
+2. data/awards.csv, hand-researched entries (Rapzilla Freshman classes, RIAA certifications, anything Wikidata misses).
+   Columns: artist_key,award,category,year,result,work,source   (result = win, nom or cert)
+3. TORCH's own chart history: best artist-chart rank (No. 1 / Top 10) on each world chart.
+
+Fix a wrong Wikidata match in data/awards_qid.csv (key,qid): a Q-id forces that item, "-" blocks matching for the artist.
+"""
+import csv, json, os, re, time, urllib.parse, urllib.request
+from collections import defaultdict
+from datetime import date, datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+CACHE = ROOT / "data/awards_wd.json"
+HAND = ROOT / "data/awards.csv"
+QIDS = ROOT / "data/awards_qid.csv"
+OUT = ROOT / "site/awards.json"
+API = "https://query.wikidata.org/sparql"
+UA = {"User-Agent": "TorchChartsBot/1.0 (https://torchcharts.com; music awards lookup)", "Accept": "application/sparql-results+json"}
+REFRESH_DAYS = 6
+
+# Award shows we track, checked in order (the first match names the show). Matched against the award's label and its
+# parent's label on Wikidata, e.g. "Grammy Award for Best Gospel Album" / "Grammy Awards".
+SHOWS = [
+    ("Latin GRAMMY", r"latin grammy"),
+    ("GRAMMY", r"\bgrammy"),
+    ("Dove Award", r"\bdove award|gma dove"),
+    ("Stellar Award", r"\bstellar (?:gospel music )?award"),
+    ("K-LOVE Fan Award", r"k-?love fan award"),
+    ("GMA Canada Covenant Award", r"covenant award"),
+    ("Gospel Music Hall of Fame", r"gospel music hall of fame"),
+    ("Billboard Music Award", r"billboard (?:music|latin music|women in music|music video|gospel)? ?awards?"),
+    ("MTV Award", r"\bmtv\b"),
+    ("BET Award", r"\bbet (?:award|hip hop award|her award|soul train)|\bbet awards?\b"),
+    ("Soul Train Award", r"soul train"),
+    ("American Music Award", r"american music award"),
+    ("iHeartRadio Music Award", r"iheartradio"),
+    ("NAACP Image Award", r"naacp image award"),
+    ("Premio Lo Nuestro", r"lo nuestro"),
+    ("Premios Arpa", r"premios? arpa"),
+    ("Troféu Promessas", r"trof[eé]u promessas"),
+    ("Juno Award", r"\bjuno award"),
+    ("BRIT Award", r"\bbrit award"),
+    ("MOBO Award", r"\bmobo"),
+    ("ARIA Award", r"\baria (?:music )?award"),
+    ("The Headies", r"\bheadies|hip hop world award"),
+    ("AFRIMA", r"afrima|all africa music award"),
+    ("SAMA", r"south african music award"),
+    ("CMA Award", r"country music association award|\bcma award"),
+    ("ACM Award", r"academy of country music award|\bacm award"),
+    ("Hollywood Music in Media Award", r"hollywood music in media"),
+    ("Golden Globe", r"golden globe award for best original song"),
+    ("Academy Award", r"academy award for best original song"),
+    ("Emmy", r"\bemmy award"),
+    ("Kingdom Choice Award", r"kingdom choice"),
+    ("Rhythm of Gospel Award", r"rhythm of gospel"),
+    ("Echo / Preis für Popkultur", r"\becho (?:award|pop)"),
+]
+SHOWS = [(n, re.compile(p, re.I)) for n, p in SHOWS]
+CHRISTIAN_SHOWS = {"Dove Award", "Stellar Award", "K-LOVE Fan Award", "GMA Canada Covenant Award", "Gospel Music Hall of Fame",
+                   "Premios Arpa", "Troféu Promessas", "Kingdom Choice Award", "Rhythm of Gospel Award"}
+CHRISTIAN = re.compile(r"christian|gospel|worship|ccm|praise|inspirational|religious", re.I)
+MUSIC_TYPES = "wd:Q5 wd:Q215380 wd:Q5741069 wd:Q2088357 wd:Q9212979 wd:Q281643 wd:Q56816954 wd:Q105543609"
+
+
+def sparql(q, tries=3):
+    body = urllib.parse.urlencode({"query": q, "format": "json"}).encode()
+    for a in range(tries):
+        try:
+            req = urllib.request.Request(API, data=body, headers={**UA, "Content-Type": "application/x-www-form-urlencoded"})
+            return json.loads(urllib.request.urlopen(req, timeout=90).read())["results"]["bindings"]
+        except Exception as e:
+            print("  wikidata retry", a + 1, str(e)[:120])
+            time.sleep(8 * (a + 1))
+    return None
+
+
+def v(b, k):
+    return b[k]["value"] if k in b else ""
+
+
+def qid(u):
+    return u.rsplit("/", 1)[-1]
+
+
+def lit(s):
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"@en'
+
+
+def show_of(*labels):
+    t = " | ".join(x for x in labels if x)
+    for n, rx in SHOWS:
+        if rx.search(t):
+            return n
+    return ""
+
+
+def year_of(*xs):
+    for x in xs:
+        m = re.search(r"\b(19[5-9]\d|20[0-4]\d)\b", x or "")
+        if m:
+            return int(m.group(1))
+    return None
+
+
+def tidy_cat(label, show):
+    """'Grammy Award for Best Gospel Album' -> 'Best Gospel Album'."""
+    m = re.search(r"\bfor (.+)$", label)
+    c = m.group(1) if m else label
+    if c.lower().strip() in (show.lower(), show.lower() + "s"):
+        return ""
+    return c[0].upper() + c[1:] if c else c
+
+
+def lookup(artists, forced):
+    """Return {key: qid} for artists found on Wikidata."""
+    found = {k: q for k, q in forced.items() if q != "-"}
+    blocked = {k for k, q in forced.items() if q == "-"}
+    by_yt = {a["channel_id"]: a["key"] for a in artists if a["channel_id"] and a["key"] not in found and a["key"] not in blocked}
+    ids = list(by_yt)
+    for i in range(0, len(ids), 250):
+        vals = " ".join('"%s"' % x for x in ids[i:i + 250])
+        rs = sparql(f"SELECT ?item ?yt WHERE {{ VALUES ?yt {{ {vals} }} ?item wdt:P2397 ?yt }}")
+        for b in rs or []:
+            found.setdefault(by_yt[v(b, "yt")], qid(v(b, "item")))
+        time.sleep(1)
+    print(f"  matched {len(found)} by YouTube channel / overrides")
+    # Name matches, held back until the award check below confirms a Christian signal.
+    by_name = defaultdict(list)
+    for a in artists:
+        if a["key"] not in found and a["key"] not in blocked and a["artist"].strip():
+            by_name[a["artist"].strip()].append(a["key"])
+    names = [n for n, ks in by_name.items() if len(ks) == 1]
+    cand = {}
+    for i in range(0, len(names), 150):
+        vals = " ".join(lit(n) for n in names[i:i + 150])
+        rs = sparql(f"""SELECT ?item ?name WHERE {{ VALUES ?name {{ {vals} }} ?item rdfs:label ?name .
+          ?item wdt:P31 ?t . VALUES ?t {{ {MUSIC_TYPES} }}
+          FILTER EXISTS {{ ?item wdt:P166|wdt:P1411 ?aw }} }}""")
+        for b in rs or []:
+            k = by_name.get(v(b, "name"), [None])[0]
+            if k:
+                cand.setdefault(k, set()).add(qid(v(b, "item")))
+        time.sleep(1)
+    cand = {k: next(iter(s)) for k, s in cand.items() if len(s) == 1}  # skip names shared by two items
+    print(f"  {len(cand)} name candidates to check")
+    return found, cand
+
+
+def fetch_awards(qmap):
+    """{qid: [entries]} plus genres and enwiki links."""
+    out, genres, wiki = defaultdict(list), defaultdict(set), {}
+    qs = list(qmap)
+    for i in range(0, len(qs), 60):
+        vals = " ".join("wd:" + q for q in qs[i:i + 60])
+        rs = sparql(f"""SELECT ?item ?r ?award ?awardLabel ?parentLabel ?time ?cerLabel ?workLabel ?ref WHERE {{
+          VALUES ?item {{ {vals} }}
+          {{ ?item p:P166 ?st . ?st ps:P166 ?award . BIND("win" AS ?r) }} UNION {{ ?item p:P1411 ?st . ?st ps:P1411 ?award . BIND("nom" AS ?r) }}
+          OPTIONAL {{ ?st pq:P585 ?time }} OPTIONAL {{ ?st pq:P805 ?cer }} OPTIONAL {{ ?st pq:P1686 ?work }}
+          OPTIONAL {{ ?award wdt:P361 ?parent }}
+          OPTIONAL {{ ?st prov:wasDerivedFrom/pr:P854 ?ref }}
+          SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en,es,pt,de,fr". }} }}""")
+        for b in rs or []:
+            out[qid(v(b, "item"))].append(b)
+        rs = sparql(f"""SELECT ?item ?gLabel ?art WHERE {{ VALUES ?item {{ {vals} }}
+          OPTIONAL {{ ?item wdt:P136 ?g }} OPTIONAL {{ ?art schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> }}
+          SERVICE wikibase:label {{ bd:serviceParam wikibase:language "en". }} }}""")
+        for b in rs or []:
+            q = qid(v(b, "item"))
+            if v(b, "gLabel"):
+                genres[q].add(v(b, "gLabel"))
+            if v(b, "art"):
+                wiki[q] = v(b, "art")
+        time.sleep(1.5)
+    res = {}
+    for q, rows in out.items():
+        seen = {}
+        for b in rows:
+            al, pl = v(b, "awardLabel"), v(b, "parentLabel")
+            show = show_of(al, pl)
+            if not show or re.fullmatch(r"Q\d+", al):
+                continue
+            y = year_of(v(b, "time"), v(b, "cerLabel"), al)
+            work = v(b, "workLabel")
+            if re.fullmatch(r"Q\d+", work):
+                work = ""
+            e = {"s": show, "c": tidy_cat(al, show), "y": y, "r": v(b, "r"), "w": work,
+                 "u": v(b, "ref") or wiki.get(q) or "https://www.wikidata.org/wiki/" + q}
+            k = (show, e["c"], y, work)
+            if k in seen and (seen[k]["r"] == "win" or e["r"] == "nom"):
+                continue
+            seen[k] = e
+        res[q] = list(seen.values())
+    return res, genres, wiki
+
+
+def christian(entries, genres):
+    if any(g for g in genres if CHRISTIAN.search(g)):
+        return True
+    return any(e["s"] in CHRISTIAN_SHOWS or (e["s"] == "GRAMMY" and CHRISTIAN.search(e["c"])) for e in entries)
+
+
+def refresh(artists):
+    forced = {}
+    if QIDS.exists():
+        for r in csv.DictReader(open(QIDS, encoding="utf-8")):
+            if r.get("key"):
+                forced[r["key"].strip()] = (r.get("qid") or "").strip()
+    found, cand = lookup(artists, forced)
+    allq = {**{q: k for k, q in found.items()}, **{q: k for k, q in cand.items()}}
+    aw, genres, wiki = fetch_awards(allq)
+    items, qmap = {}, {}
+    for k, q in found.items():
+        qmap[k] = q
+        if aw.get(q):
+            items[k] = aw[q]
+    kept = 0
+    for k, q in cand.items():
+        if christian(aw.get(q, []), genres.get(q, ())):
+            qmap[k] = q
+            kept += 1
+            if aw.get(q):
+                items[k] = aw[q]
+    print(f"  kept {kept} of {len(cand)} name matches; {len(items)} artists with awards")
+    return {"updated": date.today().isoformat(), "qid": qmap, "wiki": {k: wiki[q] for k, q in qmap.items() if q in wiki}, "items": items}
+
+
+def torch_honors():
+    """Best rank per world artist chart from data/history.json -> No. 1 / Top 10 honors."""
+    p = ROOT / "data/history.json"
+    if not p.exists():
+        return {}
+    h = json.load(open(p, encoding="utf-8"))
+    best = {}
+    for chart, days in h.items():
+        if not chart.startswith("artists:") or "@" in chart or not isinstance(days, dict):
+            continue
+        genre = chart.split(":", 1)[1]
+        for d, keys in sorted(days.items()):
+            for i, k in enumerate(keys[:10]):
+                cur = best.get((k, genre))
+                if cur is None or i + 1 < cur[0]:
+                    best[(k, genre)] = (i + 1, d)
+    out = defaultdict(list)
+    for (k, genre), (rk, d) in best.items():
+        name = "All genres" if genre == "All" else genre
+        out[k].append({"s": "TORCH", "c": ("No. 1 artist" if rk == 1 else f"Top 10 artist (peak #{rk})") + " · " + name,
+                       "y": int(d[:4]), "d": d, "r": "win" if rk == 1 else "top", "w": "", "u": "#artists"})
+    return out
+
+
+def main():
+    artists = list(csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8")))
+    keys = {a["key"] for a in artists}
+    cache = json.load(open(CACHE, encoding="utf-8")) if CACHE.exists() else {}
+    flag = os.environ.get("AWARDS_REFRESH", "")
+    age = (date.today() - datetime.strptime(cache["updated"], "%Y-%m-%d").date()).days if cache.get("updated") else 999
+    if flag == "1" or (flag != "0" and age >= REFRESH_DAYS):
+        print(f"Awards: refreshing from Wikidata (cache {age} days old)")
+        try:
+            new = refresh(artists)
+            if new["items"] or not cache.get("items"):
+                cache = new
+                json.dump(cache, open(CACHE, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+        except Exception as e:
+            print("Awards: Wikidata refresh failed, keeping cache:", e)
+    res = defaultdict(list)
+    for k, es in cache.get("items", {}).items():
+        if k in keys:
+            res[k].extend(es)
+    n_hand = 0
+    if HAND.exists():
+        for r in csv.DictReader(open(HAND, encoding="utf-8")):
+            k = (r.get("artist_key") or "").strip()
+            if k not in keys or not r.get("award"):
+                continue
+            y = int(r["year"]) if (r.get("year") or "").strip().isdigit() else None
+            e = {"s": r["award"].strip(), "c": (r.get("category") or "").strip(), "y": y,
+                 "r": (r.get("result") or "win").strip().lower(), "w": (r.get("work") or "").strip(), "u": (r.get("source") or "").strip()}
+            # A hand entry replaces the same award from Wikidata (it is the checked one).
+            res[k] = [x for x in res[k] if not (x["s"] == e["s"] and x["c"].lower() == e["c"].lower() and x["y"] == e["y"] and x["w"].lower() == e["w"].lower())]
+            res[k].append(e)
+            n_hand += 1
+    for k, es in torch_honors().items():
+        if k in keys:
+            res[k].extend(es)
+    out = {}
+    for k, es in res.items():
+        es.sort(key=lambda e: (-(e["y"] or 0), e["s"] == "TORCH", e["r"] != "win", e["s"], e["c"]))
+        out[k] = es
+    shows = sorted({e["s"] for es in out.values() for e in es})
+    OUT.write_text(json.dumps({"updated": cache.get("updated", ""), "shows": shows, "a": out}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    wins = sum(1 for es in out.values() for e in es if e["r"] == "win" and e["s"] != "TORCH")
+    print(f"Awards: {len(out)} artists, {wins} wins from award shows, {n_hand} hand entries -> site/awards.json")
+
+
+if __name__ == "__main__":
+    main()
