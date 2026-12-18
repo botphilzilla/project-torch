@@ -162,6 +162,9 @@ def load(p):
 def main():
     artists = {r["key"]: r for r in csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8"))}
     snaps = [load(p) for p in sorted((ROOT / "data/snapshots").glob("*.json"))]
+    # Artists taken out of artists.csv (e.g. not Christian) drop out of every chart, past snapshots too.
+    for s_ in snaps:
+        s_["artists"] = {k: v for k, v in s_["artists"].items() if k in artists}
     snaps = remap_hubs(artists, snaps)
     latest = snaps[-1]
     # The weekly chart closes on Fridays: it compares the latest Friday snapshot with the one a week before.
