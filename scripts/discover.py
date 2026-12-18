@@ -1,0 +1,191 @@
+"""Find Christian artists TORCH doesn't track yet, from record label rosters (past and present) and
+Christian genre lists on Wikipedia, then match each one to its official YouTube channel.
+
+- Candidates come only from Christian labels and Christian genre categories (see SOURCES), so
+  mainstream acts are not pulled in. Names in data/discover_skip.txt (one per line) are never added.
+- A candidate is added to data/artists.csv only when a YouTube channel's name matches the artist's
+  name exactly (ignoring case, punctuation and "music"/"official"/"VEVO"/"band") and the channel
+  has at least MIN_SUBS subscribers.
+- Every candidate tried is logged in data/discovered.csv (added / nomatch / skip) so it isn't
+  searched again for 30 days. Runs in the nightly GitHub Action; DISCOVER_BUDGET caps searches.
+"""
+import csv, json, os, re, time, unicodedata, urllib.parse, urllib.request
+from datetime import date, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ART = ROOT / "data/artists.csv"
+LOG = ROOT / "data/discovered.csv"
+SKIP = ROOT / "data/discover_skip.txt"
+BUDGET = int(os.environ.get("DISCOVER_BUDGET", "80"))
+MAX_SECONDS = int(os.environ.get("DISCOVER_SECONDS", str(10 * 60)))
+MIN_SUBS = 1000
+UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+      "Accept-Language": "en"}
+
+# (Wikipedia category, genre on TORCH). Labels first (past and present), then genre lists.
+SOURCES = [
+    ("Tooth & Nail Records artists", "Rock & Metal"), ("Solid State Records artists", "Rock & Metal"),
+    ("Facedown Records artists", "Rock & Metal"), ("BEC Recordings artists", "Rock & Metal"),
+    ("5 Minute Walk Records artists", "Rock & Metal"), ("Flicker Records artists", "Rock & Metal"),
+    ("Rode Dog Records artists", "Rock & Metal"), ("Strike First Records artists", "Rock & Metal"),
+    ("Reach Records artists", "Hip-Hop"), ("Cross Movement Records artists", "Hip-Hop"),
+    ("Lamp Mode Recordings artists", "Hip-Hop"), ("Humble Beast artists", "Hip-Hop"),
+    ("Uprok Records artists", "Hip-Hop"), ("Clear Sight Music artists", "Hip-Hop"),
+    ("Gotee Records artists", "CCM / Pop"), ("Sparrow Records artists", "CCM / Pop"),
+    ("ForeFront Records artists", "CCM / Pop"), ("Essential Records (Christian) artists", "CCM / Pop"),
+    ("Centricity Music artists", "CCM / Pop"), ("Provident Label Group artists", "CCM / Pop"),
+    ("Word Records artists", "CCM / Pop"), ("Fair Trade Services artists", "CCM / Pop"),
+    ("Inpop Records artists", "CCM / Pop"), ("Myrrh Records artists", "CCM / Pop"),
+    ("Star Song Communications artists", "CCM / Pop"), ("Reunion Records artists", "CCM / Pop"),
+    ("Benson Records artists", "CCM / Pop"), ("Capitol Christian Music Group artists", "CCM / Pop"),
+    ("EMI Christian Music Group artists", "CCM / Pop"), ("Curb Word artists", "CCM / Pop"),
+    ("Integrity Music artists", "Praise & Worship"), ("Hillsong Music artists", "Praise & Worship"),
+    ("Bethel Music artists", "Praise & Worship"), ("Elevation Worship Records artists", "Praise & Worship"),
+    ("Maranatha! Music artists", "Praise & Worship"), ("Vineyard Music artists", "Praise & Worship"),
+    ("Verity Records artists", "Gospel"), ("Tyscot Records artists", "Gospel"),
+    ("Motown Gospel artists", "Gospel"), ("RCA Inspiration artists", "Gospel"),
+    ("EMI Gospel artists", "Gospel"), ("Malaco Records artists", "Gospel"),
+    ("Daywind Records artists", "Gospel"), ("Gaither Music Group artists", "Gospel"),
+    ("Spring Hill Music Group artists", "Gospel"),
+    ("Christian hip hop musicians", "Hip-Hop"), ("Christian hip hop groups", "Hip-Hop"),
+    ("American Christian rock groups", "Rock & Metal"), ("Christian metal musical groups", "Rock & Metal"),
+    ("Christian punk groups", "Rock & Metal"), ("Christian hardcore musical groups", "Rock & Metal"),
+    ("American performers of Christian music", "CCM / Pop"), ("Performers of contemporary Christian music", "CCM / Pop"),
+    ("American gospel singers", "Gospel"), ("Southern gospel performers", "Gospel"),
+    ("Performers of Christian rock music", "Rock & Metal"), ("Christian electronic dance music musicians", "Electronic & Dance"),
+]
+BAD_TITLE = re.compile(r"^(List of|Category:|Template:)|discography|\(album\)|\(song\)|\(EP\)|\bRecords\b|\bMusic Group\b", re.I)
+
+
+def norm(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"&", " and ", s)
+    s = re.sub(r"\b(the|official|music|vevo|band|tv|channel|ministries|ministry)\b", " ", s)
+    return re.sub(r"[^a-z0-9]+", "", s)
+
+
+def slug(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", "", s)[:40] or "artist"
+
+
+def name_of(title):
+    return re.sub(r"\s*\((band|musician|rapper|singer|group|artist|American band|Christian band|singer-songwriter|hip hop group|[A-Za-z ]*band|[A-Za-z ]*musician|[A-Za-z ]*singer|[A-Za-z ]*rapper)\)\s*$", "", title).strip()
+
+
+def get(url, tries=2):
+    for a in range(tries):
+        try:
+            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25).read().decode("utf-8", "ignore")
+        except Exception:
+            time.sleep(2 + 2 * a)
+    return None
+
+
+def wiki_members(cat):
+    out, cont = [], ""
+    while True:
+        q = {"action": "query", "list": "categorymembers", "cmtitle": "Category:" + cat, "cmlimit": "500",
+             "cmtype": "page", "format": "json"}
+        if cont:
+            q["cmcontinue"] = cont
+        h = get("https://en.wikipedia.org/w/api.php?" + urllib.parse.urlencode(q))
+        if not h:
+            break
+        j = json.loads(h)
+        out += [m["title"] for m in j.get("query", {}).get("categorymembers", [])]
+        cont = j.get("continue", {}).get("cmcontinue")
+        if not cont:
+            break
+    return out
+
+
+def subs_num(t):
+    m = re.search(r"([\d.,]+)\s*([KMB]?)\s*subscriber", t or "", re.I)
+    if not m:
+        return 0
+    n = float(m.group(1).replace(",", ""))
+    return int(n * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[m.group(2).upper()])
+
+
+def yt_channels(name):
+    """Channel results for a name: [(channel_id, title, subscribers)]."""
+    h = get("https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": name, "sp": "EgIQAg=="}))
+    if not h:
+        return None
+    out = []
+    for m in re.finditer(r'"channelRenderer":\{"channelId":"(UC[\w-]{22})","title":\{"simpleText":"((?:[^"\\]|\\.)*)"\}', h):
+        chunk = h[m.end(): m.end() + 3000]
+        st = re.findall(r'"simpleText":"([^"]*subscribers?)"', chunk)
+        title = json.loads('"' + m.group(2) + '"')
+        out.append((m.group(1), title, subs_num(st[0]) if st else 0))
+    return out
+
+
+def main():
+    t0 = time.time()
+    rows = list(csv.DictReader(open(ART, encoding="utf-8")))
+    fields = list(rows[0].keys())
+    have = {norm(r["artist"]) for r in rows}
+    keys = {r["key"] for r in rows}
+    cids = {r["channel_id"] for r in rows if r["channel_id"]}
+    skip = {norm(l) for l in open(SKIP, encoding="utf-8").read().splitlines() if l.strip() and not l.startswith("#")} if SKIP.exists() else set()
+    log = {r["name"]: r for r in csv.DictReader(open(LOG, encoding="utf-8"))} if LOG.exists() else {}
+    retry = (date.today() - timedelta(days=30)).isoformat()
+
+    cands = []
+    seen = set()
+    for cat, genre in SOURCES:
+        if time.time() - t0 > MAX_SECONDS / 3:
+            break
+        ms = wiki_members(cat)
+        for t in ms:
+            if BAD_TITLE.search(t):
+                continue
+            n = name_of(t)
+            k = norm(n)
+            if not k or k in have or k in seen or k in skip:
+                continue
+            seen.add(k)
+            cands.append((n, cat.replace(" artists", ""), genre, t))
+        print(f"discover: {cat}: {len(ms)} pages")
+    todo = [c for c in cands if not (c[0] in log and log[c[0]]["checked"] >= retry)]
+    print(f"discover: {len(cands)} artists not on TORCH yet, {len(todo)} to check")
+
+    added = tried = 0
+    for n, src, genre, wt in todo:
+        if tried >= BUDGET or time.time() - t0 > MAX_SECONDS:
+            break
+        res = yt_channels(n)
+        tried += 1
+        time.sleep(1.5)
+        if res is None:
+            continue
+        hit = next(((c, t, s) for c, t, s in res[:6] if norm(t) == norm(n) and s >= MIN_SUBS and c not in cids), None)
+        status, cid, subs = "nomatch", "", 0
+        if hit:
+            cid, _, subs = hit
+            k = slug(n)
+            while k in keys:
+                k += "x"
+            keys.add(k); cids.add(cid); have.add(norm(n))
+            r = {f: "" for f in fields}
+            r.update({"key": k, "artist": n, "genre": genre, "channel_id": cid,
+                      "channel_url": f"https://www.youtube.com/channel/{cid}"})
+            rows.append(r)
+            status = "added"
+            added += 1
+        log[n] = {"name": n, "source": src, "wiki": wt, "genre": genre, "status": status, "channel_id": cid,
+                  "subs": str(subs), "checked": date.today().isoformat()}
+
+    w = csv.DictWriter(open(ART, "w", encoding="utf-8", newline=""), fieldnames=fields, lineterminator="\n")
+    w.writeheader(); w.writerows(rows)
+    lf = ["name", "source", "wiki", "genre", "status", "channel_id", "subs", "checked"]
+    w = csv.DictWriter(open(LOG, "w", encoding="utf-8", newline=""), fieldnames=lf, lineterminator="\n")
+    w.writeheader(); w.writerows(sorted(log.values(), key=lambda r: r["name"].lower()))
+    print(f"discover: checked {tried}, added {added} new artists")
+
+
+if __name__ == "__main__":
+    main()

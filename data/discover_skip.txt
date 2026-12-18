@@ -1,0 +1,6 @@
+# Never add these artists (not Christian, or removed by Philip). One name per line.
+MC Hammer
+Bad Religion
+Adolescents
+D.I.
+Black Randy
