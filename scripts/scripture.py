@@ -152,7 +152,7 @@ def title_refs(t):
             for x in [n, c] + alt.split():
                 names[nrm(x)] = i
         alts = sorted({re.escape(n) for c, n, alt in BOOKS} | {re.escape(x) for c, n, alt in BOOKS for x in alt.split() if len(x) > 3}, key=len, reverse=True)
-        REF = (names, re.compile(r"\b(" + "|".join(alts) + r")\.?\s+(\d{1,3})(?::(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?)?\b", re.I))
+        REF = (names, re.compile(r"\b(" + "|".join(alts) + r")\.?\s+(\d{1,3})(?:\s*[:;]\s*(\d{1,3})(?:\s*[-–]\s*(\d{1,3}))?)?\b", re.I))
     names, rx = REF
     out = []
     for m in rx.finditer(t):
@@ -162,6 +162,65 @@ def title_refs(t):
         ch = int(m.group(2))
         v = int(m.group(3) or 0)
         out.append({"book": CODES[b], "chapter": ch, "verse": v or 1, "to": int(m.group(4) or v or 0) or None, "why": "Named in the song's title."})
+    return out
+
+
+SERMONS = ROOT / "data/sermons.json"
+HAND_SERMONS = ROOT / "data/sermon_refs.csv"  # id,refs (refs like "John 3:16-21; Psalm 23") to add or fix by hand
+
+
+def sermon_refs(t, bible):
+    """Passages a sermon title names. A whole chapter ("Romans 8") is kept as verse 0."""
+    out = []
+    for r in title_refs(t):
+        b = CODES.index(r["book"])
+        if r["chapter"] > len(bible[b]):
+            continue
+        n = len(bible[b][r["chapter"] - 1])
+        whole = r["to"] is None
+        v, to = r["verse"], r["to"] or r["verse"]
+        if whole:
+            v = to = 0
+        else:
+            v, to = min(v, n), max(min(to, n), min(v, n))
+        x = [b, r["chapter"], v, to]
+        if x not in out:
+            out.append(x)
+    return out[:6]
+
+
+def sermons(bible):
+    """Every church video seen in the nightly outlet snapshots, kept forever in data/sermons.json, with
+    the passages its title names (or ones added by hand in data/sermon_refs.csv)."""
+    import csv
+    rows = list(csv.DictReader((ROOT / "data/outlets.csv").open(encoding="utf-8")))
+    ch = {r["key"]: r["name"] for r in rows if r.get("section") == "churches"}
+    cache = json.loads(SERMONS.read_text(encoding="utf-8")) if SERMONS.exists() else {}
+    snaps = sorted((ROOT / "data/outlet_snapshots").glob("*.json"))
+    if snaps:
+        cur = json.loads(snaps[-1].read_text(encoding="utf-8"))
+        for k, r in cur.get("outlets", {}).items():
+            if k not in ch:
+                continue
+            for v in ((r.get("yt") or {}).get("vids") or []):
+                c = cache.setdefault(v["id"], {})
+                c.update({"k": k, "t": v["t"], "p": v.get("p", ""), "v": v.get("v", 0)})
+    hand = {}
+    if HAND_SERMONS.exists():
+        for r in csv.DictReader(HAND_SERMONS.open(encoding="utf-8")):
+            refs = []
+            for part in (r.get("refs") or "").split(";"):
+                refs += sermon_refs(part.strip(), bible)
+            hand[r["id"].strip()] = refs
+    out = {}
+    for vid, c in cache.items():
+        if c.get("k") not in ch:
+            continue
+        refs = hand.get(vid) if vid in hand else sermon_refs(c.get("t", ""), bible)
+        c["r"] = refs
+        if refs:
+            out[vid] = {"k": c["k"], "n": ch[c["k"]], "t": c["t"], "p": c.get("p", ""), "v": c.get("v", 0), "r": refs, "src": "hand" if vid in hand else "title"}
+    SERMONS.write_text(json.dumps(cache, ensure_ascii=False, sort_keys=True, indent=0), encoding="utf-8")
     return out
 
 
@@ -332,11 +391,17 @@ def main():
             S[ids[0]] = row
             for i in ids[1:]:
                 S[i] = ids[0]  # other uploads of the same song point to the first
-    OUT.write_text(json.dumps({"asof": today, "books": [[c, n, len(bible[i]), alt] for i, (c, n, alt) in enumerate(BOOKS)],
+    SM = sermons(bible)
+    for r in SM.values():
+        for b, c, v, to in r["r"]:
+            for n in range(v, to + 1):
+                if v:
+                    X[f"{b}.{c}.{n}"] = bible[b][c - 1][n - 1]
+    OUT.write_text(json.dumps({"asof": today, "sermons": SM, "books": [[c, n, len(bible[i]), alt] for i, (c, n, alt) in enumerate(BOOKS)],
                                "topics": TOPICS, "songs": S, "text": X}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     tagged = sum(1 for c in cache.values() if c.get("v"))
     print(f"scripture: {got} songs read by Claude from last batch, {sent} sent tonight, {tagged} songs with verses, "
-          f"{len(S)} video ids on the site" + ("" if KEY else " (no ANTHROPIC_API_KEY: titles only)"))
+          f"{len(S)} video ids on the site, {len(SM)} sermons with a passage" + ("" if KEY else " (no ANTHROPIC_API_KEY: titles only)"))
 
 
 def todo(n, path):
