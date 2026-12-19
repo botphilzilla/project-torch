@@ -13208,10 +13208,28 @@
 "sc": 17424,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "The first Noel the angel did say to shepherds in fields; a star in the east; born is the King of Israel.",
 "t": "Christmas Worship: The First Noel | ft. David Mwonga | Gateway Worship",
-"tp": [],
-"v": []
+"tp": [
+"Christmas & the Birth of Jesus",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 2,
+"to": 14,
+"verse": 8,
+"why": "The angel and the shepherds."
+},
+{
+"book": "MAT",
+"chapter": 2,
+"to": 2,
+"verse": 1,
+"why": "We have seen his star in the east."
+}
+]
 },
 "m:gatewayworship:goodnessofgodgodissogoodicouldsingofyourloveforeverjessieharrismatthewharris": {
 "a": "Gateway Worship",
@@ -17003,10 +17021,29 @@
 "sc": 17817,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Joy to the world, the Lord is come; let earth receive her King; He rules the world with truth and grace.",
 "t": "Mark Lowry - Joy to the World (Live) (Official Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Christmas & the Birth of Jesus",
+"Joy",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 98,
+"to": 9,
+"verse": 4,
+"why": "Make a joyful noise; He cometh to judge the earth with righteousness."
+},
+{
+"book": "LUK",
+"chapter": 2,
+"to": 11,
+"verse": 10,
+"why": "Good tidings of great joy."
+}
+]
 },
 "m:guypenrod:marklowrymarydidyouknowlive": {
 "a": "Guy Penrod",
@@ -17771,10 +17808,22 @@
 "sc": 25244,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Psalm 122: I was glad when they said, let us go into the house of the Lord; pray for the peace of Jerusalem.",
 "t": "Psalm 122 - Het Urker Mannenkoor 'Hallelujah' Official recording ",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"Peace",
+"The Church & Unity"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 122,
+"to": 8,
+"verse": 1,
+"why": "Psalm 122."
+}
+]
 },
 "m:heturkermannenkoorhallelujah:strijdersvoorgodseer": {
 "a": "Het Urker Mannenkoor 'Hallelujah'",
@@ -26011,10 +26060,29 @@
 "sc": 24466,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "O come, O come, Emmanuel, ransom captive Israel; rejoice, Emmanuel shall come to thee.",
 "t": "Katy Nichole \"O Come O Come Emmanuel\" (Official Audio Video)",
-"tp": [],
-"v": []
+"tp": [
+"Christmas & the Birth of Jesus",
+"Hope",
+"Redemption"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 7,
+"to": 14,
+"verse": 14,
+"why": "Behold, a virgin shall conceive, and shall call his name Immanuel."
+},
+{
+"book": "MAT",
+"chapter": 1,
+"to": 23,
+"verse": 23,
+"why": "Emmanuel, God with us."
+}
+]
 },
 "m:katynichole:thehopeofchristmas": {
 "a": "Katy Nichole",
@@ -42401,10 +42469,29 @@
 "sc": 22553,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Joy to the world, the Lord is come; let earth receive her King; He rules the world with truth and grace.",
 "t": "JOY TO THE WORLD!",
-"tp": [],
-"v": []
+"tp": [
+"Christmas & the Birth of Jesus",
+"Joy",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 98,
+"to": 9,
+"verse": 4,
+"why": "Make a joyful noise; He cometh to judge the earth with righteousness."
+},
+{
+"book": "LUK",
+"chapter": 2,
+"to": 11,
+"verse": 10,
+"why": "Good tidings of great joy."
+}
+]
 },
 "m:philwickham:longexpectedjoy": {
 "a": "Phil Wickham",
@@ -50312,10 +50399,29 @@
 "sc": 26704,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "O come, O come, Emmanuel, ransom captive Israel; rejoice, Emmanuel shall come to thee.",
 "t": "O Come, O Come Emmanuel (Animated) @FullofEyes",
-"tp": [],
-"v": []
+"tp": [
+"Christmas & the Birth of Jesus",
+"Hope",
+"Redemption"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 7,
+"to": 14,
+"verse": 14,
+"why": "Behold, a virgin shall conceive, and shall call his name Immanuel."
+},
+{
+"book": "MAT",
+"chapter": 1,
+"to": 23,
+"verse": 23,
+"why": "Emmanuel, God with us."
+}
+]
 },
 "m:skillet:ocomeocomeemmanuellightversion": {
 "a": "Skillet",
@@ -51238,10 +51344,28 @@
 "sc": 22604,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "The first Noel the angel did say to shepherds in fields; a star in the east; born is the King of Israel.",
 "t": "The First Noel (Born is the King) - Live • Official Video",
-"tp": [],
-"v": []
+"tp": [
+"Christmas & the Birth of Jesus",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 2,
+"to": 14,
+"verse": 8,
+"why": "The angel and the shepherds."
+},
+{
+"book": "MAT",
+"chapter": 2,
+"to": 2,
+"verse": 1,
+"why": "We have seen his star in the east."
+}
+]
 },
 "m:sovereigngracemusic:whatchildisthisliveofficialvideo": {
 "a": "Sovereign Grace Music",
@@ -55086,10 +55210,22 @@
 "sc": 26738,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Silent night, holy night: Christ the Savior is born; shepherds quake at the sight.",
 "t": "Silent Night | A Beautiful Audience Sing-Along | Christmas by Candlelight",
-"tp": [],
-"v": []
+"tp": [
+"Christmas & the Birth of Jesus",
+"Peace",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 2,
+"to": 14,
+"verse": 7,
+"why": "The birth of Jesus, the angels and the shepherds."
+}
+]
 },
 "m:thecollingsworthfamily:themostwonderfulmedley": {
 "a": "The Collingsworth Family",
@@ -55259,10 +55395,29 @@
 "sc": 20576,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "O come, O come, Emmanuel, ransom captive Israel; rejoice, Emmanuel shall come to thee.",
 "t": "Theocracy • O Come Emmanuel (2025 Remix)",
-"tp": [],
-"v": []
+"tp": [
+"Christmas & the Birth of Jesus",
+"Hope",
+"Redemption"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 7,
+"to": 14,
+"verse": 14,
+"why": "Behold, a virgin shall conceive, and shall call his name Immanuel."
+},
+{
+"book": "MAT",
+"chapter": 1,
+"to": 23,
+"verse": 23,
+"why": "Emmanuel, God with us."
+}
+]
 },
 "m:theophilussunday:banquetlive": {
 "a": "Theophilus Sunday",
@@ -56381,10 +56536,28 @@
 "sc": 20744,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Holy, holy, holy, Lord God Almighty.",
 "t": "Holy Holy Holy Tiki Lau | Official Music Video",
-"tp": [],
-"v": []
+"tp": [
+"Majesty & Holiness of God",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "REV",
+"chapter": 4,
+"to": 11,
+"verse": 8,
+"why": "Holy, holy, holy, Lord God Almighty."
+},
+{
+"book": "ISA",
+"chapter": 6,
+"to": 3,
+"verse": 3,
+"why": "Holy, holy, holy, is the Lord of hosts."
+}
+]
 },
 "m:tikilau:spiritbreakout": {
 "a": "Tiki Lau",
@@ -58589,10 +58762,28 @@
 "sc": 22344,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Doxology: praise God from whom all blessings flow, Father, Son and Holy Ghost.",
 "t": "Selamanya Mulia (Doxology) | UNDVD feat.Stefanie L, Tyas A, Philomena P, Tricia A & Aboda Music",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"Thankfulness"
+],
+"v": [
+{
+"book": "JAS",
+"chapter": 1,
+"to": 17,
+"verse": 17,
+"why": "Every good gift is from above."
+},
+{
+"book": "PSA",
+"chapter": 150,
+"to": 6,
+"verse": 6,
+"why": "Let every thing that hath breath praise the Lord."
+}
+]
 },
 "m:undvd:serupadenganmu": {
 "a": "UNDVD",
