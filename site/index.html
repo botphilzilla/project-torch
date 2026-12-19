@@ -103,7 +103,6 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 </div></div>
 <a href="#news" data-v="news">News</a>
 <a href="#events" data-v="events">Events</a>
-<a href="#submit" data-v="submit">Submit</a>
 <a href="#feed" data-v="feed" id="tbbell" class="bell" hidden aria-label="My TORCH">🔔<b hidden>0</b></a>
 <a href="#torchbearer" data-v="torchbearer" id="tbnav">Sign in</a>
 </nav>
@@ -323,7 +322,7 @@ body:has(#ctot) #fbk{bottom:calc(196px + env(safe-area-inset-bottom))}@media(max
 <p>Chart week: <span id="asof"></span>. Genre tags are automatic in this beta, so a few artists may sit in the wrong lane.</p>
 <p>Paid placements are always labeled Promoted and never change a chart position.</p>
 <p class="fol"><b>Follow TORCH</b> <a class="igl" href="https://www.instagram.com/torchcharts/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg> @torchcharts on Instagram</a></p>
-<p class="fl"><a href="#about">About us</a> · <a href="#symbols">Chart symbols &amp; records</a> · <a href="#contact">Contact</a> · <a href="#submit">Submit an artist, song or outlet</a> · <a href="#promote">Promote your music</a> · <a href="#news">News</a> · <a href="#torchbearer">Torchbearer account</a> · <a href="#tip">Send a news tip</a> · <a href="#account">Artist sign in</a></p>
+<p class="fl"><a href="#about">About us</a> · <a href="#symbols">Chart symbols &amp; records</a> · <a href="#contact">Contact</a> · <a href="#submit">Submit your music</a> · <a href="#promote">Promote your music</a> · <a href="#news">News</a> · <a href="#torchbearer">Torchbearer account</a> · <a href="#tip">Send a news tip</a> · <a href="#account">Artist sign in</a></p>
 </footer>
 
 <script>const UI='187e5737a7';fetch('ui.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&UI!=='dev'&&v!==UI&&!sessionStorage.getItem('ui'+v)){try{sessionStorage.setItem('ui'+v,1)}catch(e){}location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
@@ -401,7 +400,7 @@ function artists(){
 }
 function fresh(){
   const l=filt(D.fresh);
-  view.innerHTML=`<div class="vh"><div><h2>New releases</h2><p>Official uploads from tracked artists in the last 14 days, newest first.</p></div></div>`+'<div id="radar"></div>'+(setTimeout(radarFill),'')+(l.length?`<ol class="list" style="list-style:none">${l.slice(0,st.n).map(x=>`<li class="row"><div class="rk" style="font-size:13px;font-family:Inter;font-weight:700">${esc(x.p.slice(5).replace('-','/'))}</div>${thumb(x)}<div><a class="ti" href="${SPG(x)}">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a>${FT(x)} · <span class="gn">${esc(x.s||x.g)}</span></div></div><div class="nums"><b>${fmt(x.v)}</b>views</div></li>`).join('')}</ol>`:`<p class="empty">Nothing new in this lane in the last two weeks.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
+  view.innerHTML=`<div class="vh"><div><h2>New releases</h2><p>Official uploads from tracked artists in the last 14 days, newest first.</p><p class="cta"><a class="btn p" href="#submit">➕ Submit your music</a></p></div></div>`+'<div id="radar"></div>'+(setTimeout(radarFill),'')+(l.length?`<ol class="list" style="list-style:none">${l.slice(0,st.n).map(x=>`<li class="row"><div class="rk" style="font-size:13px;font-family:Inter;font-weight:700">${esc(x.p.slice(5).replace('-','/'))}</div>${thumb(x)}<div><a class="ti" href="${SPG(x)}">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a>${FT(x)} · <span class="gn">${esc(x.s||x.g)}</span></div></div><div class="nums"><b>${fmt(x.v)}</b>views</div></li>`).join('')}</ol>`:`<p class="empty">Nothing new in this lane in the last two weeks.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
 // Prices Philip approved (Dec 18). Free during launch; checkout via his Shopify when it switches on.
 const SHOP='';const P=[['Genre chart slot','One week on any genre chart, between rows','$25 a week'],['Hot 100 slot','One week on the all-genre chart','$50 a week'],['New Releases spotlight','Pinned above the release list for one week','$50 a week'],['Media chart slot','One week beside the Media, Creators or Churches charts','$25 to $50 a week'],['Home page banner','The top of the home page for one week','$100 to $250 a week'],['Release bundle','Chart slot, home banner and social shoutouts, launch week','$150 to $300']];
@@ -1465,7 +1464,7 @@ const SBG=[['',[['home','Home','home','Start here'],['search','Search','search',
  ['Music charts',[['songs','Hot 100','chart','Top songs this week'],['artists','Top artists','mic','Biggest artists now'],['rising','Rising','trend','Fastest climbers'],['new','New releases','spark','Last 14 days'],['videos','Music videos','play','Watch the top videos'],['shorts','Shorts','phone','',1],['countries','Countries','globe','By country & language']]],
  ['Faith',[['bible','Bible','book','Songs by verse & topic'],['hymns','Classic hymns','note','Timeless songs'],['churches','Churches','church','Top church channels']]],
  ['People & media',[['news','News & media','news','Headlines & outlets'],['creators','Creators','cam','YouTube creators'],['producers','Producers','sliders','Who makes the hits'],['labels','Record labels','disc','Labels & rosters']]],
- ['TORCH',[['events','Events','ticket','Concerts & tours'],['submit','Submit','plus','Add an artist or song'],['torchbearer','Account','flame','Your Torchbearer profile']]]];
+ ['TORCH',[['events','Events','ticket','Concerts & tours'],['torchbearer','Account','flame','Your Torchbearer profile']]]];
 const sbIco=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SBI[k]||''}</svg>`;
 (()=>{const a=document.createElement('aside');a.className='side';a.id='side';a.setAttribute('aria-label','Sections');
  a.innerHTML=SBG.map(([g,l])=>(g?`<div class="sbh">${g}</div>`:'')+l.map(([v,t,i,d,sub])=>sub?`<a class="sbsub" href="#${v}" data-v="${v}"><span><b>↳ ${t}</b></span></a>`:`<a href="#${v}" data-v="${v}"><i class="sbx">${sbIco(i)}</i><span><b>${t}</b>${d?`<small>${d}</small>`:''}</span></a>`).join('')).join('');
