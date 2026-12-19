@@ -1354,7 +1354,10 @@ function churchInfo(o){const c=o.ci||{},R=[];
 /* Scripture behind the songs: verses + topics per song (scripts/scripture.py -> scripture.json), KJV Bible reader (bible/<n>.json). */
 let SCR=null,SCRP=null;const BBK={};
 function loadSCR(){if(!SCRP)SCRP=fetch('scripture.json?v='+(D&&D.asof||''),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{SCR=j||{books:[],topics:[],songs:{},text:{}};scrIndex();return SCR});return SCRP}
-function loadBook(b){if(!BBK[b])BBK[b]=fetch('bible/'+b+'.json?v=1').then(r=>r.json()).catch(()=>{delete BBK[b];return null});return BBK[b]}
+/* Bible versions: KJV plus public-domain translations (site/bible/versions.json, scripts/bibles.py). The visitor's language picks the default. */
+let BVS=null;const loadBVS=()=>BVS||(BVS=fetch('bible/versions.json?v=2').then(r=>r.ok?r.json():[]).catch(()=>[]));
+const bvCur=()=>{try{const s=localStorage.getItem('torch-bv');if(s!==null)return s}catch(e){}const L=(window.TL||navigator.language||'en').slice(0,2).toLowerCase();const v=(BVL||[]).find(x=>(x.bl||[]).includes(L));return v?v.code:''};let BVL=[];
+function loadBook(b){const v=bvCur(),k=(v||'kjv')+':'+b;if(!BBK[k])BBK[k]=fetch('bible/'+(v?v+'/':'')+b+'.json?v=1').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>{delete BBK[k];return v?fetch('bible/'+b+'.json?v=1').then(r=>r.json()).catch(()=>null):null});return BBK[k]}
 const tslug=t=>String(t).toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // Index: verse "b.c.v" -> [song ids]; chapter "b.c" -> count; book -> count; topic -> [song ids]
 let SCV={},SCC={},SCB={},SCT={},SCALL=[],SSV={},SSC={},SSB={},SSALL=[];
@@ -1430,18 +1433,20 @@ function bible(){T('The Bible on TORCH');view.innerHTML='<p class="empty">Loadin
     r.innerHTML=ts.length?`<div class="sctp">${ts.map(([t,i])=>`<a href="#topic-${tslug(t)}">${esc(t)} <small>${(SCT[i]||[]).length}</small></a>`).join('')}</div>`:`<p class="note">No verse or topic matches "${esc(q)}". Try a reference like Romans 8:28.</p>`};
   bmodeHook();document.getElementById('scq').onsubmit=e=>{e.preventDefault();go(document.getElementById('scqi').value)}})}
 // #bible-jhn-3[-16]: chapter reader with highlighted verses
-function bibleRead(){const [bc,ch,vv]=st.bb.split('-');const b=SCR.books.findIndex(x=>x[0].toLowerCase()===bc);if(b<0){view.innerHTML='<p class="empty">Book not found. <a href="#bible">Back to the Bible</a></p>';return}
+function bibleRead(){if(!BVL.length&&!bibleRead._w){bibleRead._w=1;loadBVS().then(l=>{BVL=l||[];if(st.v==='bible'&&st.bb)bibleRead()});return}const [bc,ch,vv]=st.bb.split('-');const b=SCR.books.findIndex(x=>x[0].toLowerCase()===bc);if(b<0){view.innerHTML='<p class="empty">Book not found. <a href="#bible">Back to the Bible</a></p>';return}
   const B=SCR.books[b],c=Math.max(1,Math.min(+ch||1,B[2])),v0=+vv||0;T(B[1]+' '+c+' (KJV) and the songs that sing it');
+  const BV=BVL.find(x=>x.code===bvCur()),BN=i=>(BV&&BV.books&&BV.books[i])||SCR.books[i][1];T(BN(b)+' '+c+' ('+(BV?BV.ab:'KJV')+') and the songs that sing it');
   loadBook(b).then(bk=>{if(st.v!=='bible'||!bk)return;const vs=bk[c-1]||[];const SM=bmode()==='sermons',IX=SM?SSV:SCV,LST=SM?(ids,l)=>sermonList(ids,l,[b,c]):scrSongList,ICO=SM?'✝':'♪',CC=SM?SSB:SCB;
     const chS=SM?(SSC[b+'.'+c]||[]):[],hasCh=SM?chS.length:SCC[b+'.'+c],cnt=n=>SM?(SSC[b+'.'+n]||[]).length:SCC[b+'.'+n];
     const prev=c>1?[b,c-1]:b>0?[b-1,SCR.books[b-1][2]]:null,next=c<B[2]?[b,c+1]:b<65?[b+1,1]:null;
     const chs=Array.from({length:B[2]},(_,i)=>i+1);
-    view.innerHTML=`<a class="back" href="#bible">← The Bible on TORCH</a><div class="vh"><div><h2>${esc(B[1])} ${c}</h2><p>${SM?(hasCh?'Glowing verses are preached in sermons on TORCH. Tap one to watch them.':'No sermons on TORCH preach this chapter yet.'):(hasCh?'Glowing verses are sung in songs on TORCH. Tap one to see them.':'No songs on TORCH sing this chapter yet.')}</p></div></div>${bmodeBar()}
-    <div class="bnav"><select id="bsel" aria-label="Book">${SCR.books.map((x,i)=>`<option value="${i}"${i===b?' selected':''}>${esc(x[1])}${CC[i]?' •':''}</option>`).join('')}</select><select id="csel" aria-label="Chapter">${chs.map(n=>`<option${n===c?' selected':''}>${n}${cnt(n)?' •':''}</option>`).join('')}</select></div>
+    view.innerHTML=`<a class="back" href="#bible">← The Bible on TORCH</a><div class="vh"><div><h2>${esc(BN(b))} ${c}</h2><p>${SM?(hasCh?'Glowing verses are preached in sermons on TORCH. Tap one to watch them.':'No sermons on TORCH preach this chapter yet.'):(hasCh?'Glowing verses are sung in songs on TORCH. Tap one to see them.':'No songs on TORCH sing this chapter yet.')}</p></div></div>${bmodeBar()}
+    <div class="bnav"><select id="bsel" aria-label="Book">${SCR.books.map((x,i)=>`<option value="${i}"${i===b?' selected':''}>${esc(BN(i))}${CC[i]?' •':''}</option>`).join('')}</select><select id="csel" aria-label="Chapter">${chs.map(n=>`<option${n===c?' selected':''}>${n}${cnt(n)?' •':''}</option>`).join('')}</select><select id="vsel" aria-label="Bible version"><option value="">English · KJV</option>${BVL.map(x=>`<option value="${esc(x.code)}"${BV&&BV.code===x.code?' selected':''}>${esc(x.lang)} · ${esc(x.ab)}</option>`).join('')}</select></div>
     ${chS.length?`<details class="bvs" open><summary><b>${chS.length} sermon${chS.length>1?'s':''} on ${esc(B[1])} ${c}</b></summary>${sermonList(chS,30,[b,c])}</details>`:''}
     <div class="bread">${vs.map((t,i)=>{const n=i+1,ids=IX[b+'.'+c+'.'+n];return `<p id="v${n}" class="bv${ids?' hl':''}${n===v0?' sel':''}"${ids?` tabindex="0" role="button" aria-expanded="${n===v0}" data-v="${n}"`:''}><sup>${n}</sup>${esc(t)}${ids?` <span class="bvn">${ICO} ${ids.length}</span>`:''}</p>${ids?`<div class="bvs" id="bs${n}"${n===v0?'':' hidden'}>${n===v0?LST(ids,30):''}</div>`:''}`}).join('')}</div>
-    <div class="bpn">${prev?`<a class="btn" href="${bhref(prev[0],prev[1])}">← ${esc(SCR.books[prev[0]][1])} ${prev[1]}</a>`:'<span></span>'}${next?`<a class="btn" href="${bhref(next[0],next[1])}">${esc(SCR.books[next[0]][1])} ${next[1]} →</a>`:''}</div>
-    <p class="note">King James Version (public domain).</p>`;
+    <div class="bpn">${prev?`<a class="btn" href="${bhref(prev[0],prev[1])}">← ${esc(BN(prev[0]))} ${prev[1]}</a>`:'<span></span>'}${next?`<a class="btn" href="${bhref(next[0],next[1])}">${esc(BN(next[0]))} ${next[1]} →</a>`:''}</div>
+    ${!vs.length&&BV&&BV.nt?`<p class="empty">The ${esc(BV.n)} on TORCH has the New Testament only. Pick another version above to read this book.</p>`:''}<p class="note">${BV?esc(BV.n)+' (public domain, via open-bibles).':'King James Version (public domain).'}${BV?' Glowing verses come from the KJV matching, so a few may sit one verse off.':''}</p>`;
+    {const vsl=document.getElementById('vsel');if(vsl)vsl.onchange=e=>{try{localStorage.setItem('torch-bv',e.target.value)}catch(x){}bibleRead()}}
     bmodeHook();document.getElementById('bsel').onchange=e=>location.hash=bhref(+e.target.value,1).slice(1);
     document.getElementById('csel').onchange=e=>location.hash=bhref(b,parseInt(e.target.value)).slice(1);
     view.querySelectorAll('.bv.hl').forEach(p=>{const t=()=>{const n=p.dataset.v,box=document.getElementById('bs'+n);const open=box.hidden;box.hidden=!open;p.setAttribute('aria-expanded',open);p.classList.toggle('sel',open);if(open&&!box.innerHTML)box.innerHTML=LST(IX[b+'.'+c+'.'+n],30)};p.onclick=t;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}}});
@@ -1519,8 +1524,7 @@ fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
 }
 
 // Infinite scroll: when a "Show more" button comes into view, load the next batch automatically (Philip, Dec 18). The button stays as a fallback.
-(()=>{if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.done){e.target.dataset.done=1;io.unobserve(e.target);e.target.textContent='Loading more…';setTimeout(()=>e.target.click(),150)}}),{rootMargin:'600px 0px'});
-const scan=()=>document.querySelectorAll('.more > button:not([data-io]):not([data-avm])').forEach(b=>{b.dataset.io=1;io.observe(b)});new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()})();
+/* No infinite scroll (Philip, Dec 19): every list shows a first batch and a Show more button. */
 </script>
 <style id="ember">
 /* TORCH Ember theme (Philip's pick, Dec 18). Overrides the base styles above. */
