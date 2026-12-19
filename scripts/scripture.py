@@ -281,6 +281,24 @@ def main():
             c["note"] = str(e["note"])[:300]
         cache[key] = c
 
+    # Songs read but no longer charting: find their videos in the artist's own page file.
+    for key, c in cache.items():
+        if c.get("ids") or key in songs or not key.startswith("m:"):
+            continue
+        k = key.split(":")[1]
+        f = ROOT / "site/artists" / f"{k}.json"
+        if not f.exists():
+            continue
+        try:
+            P = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        ids = [x["id"] for x in P.get("songs", []) if x.get("id") and f"m:{k}:{core({'a': P.get('a', ''), 't': x.get('t', '')}) or x['id']}" == key]
+        if ids:
+            c["ids"] = ids
+            x = next(x for x in P["songs"] if x["id"] == ids[0])
+            c.update({"k": k, "a": P.get("a", ""), "t": x.get("t", ""), "sc": c.get("sc") or x.get("v", 0)})
+
     # Remember which videos each song is, so a song that leaves the charts keeps its verses on its page.
     for key, s in songs.items():
         if key in cache:

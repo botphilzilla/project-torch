@@ -1,11 +1,18 @@
 {
 "m:1kphew:moveit": {
+"a": "1K Phew",
 "d": "2026-12-19",
+"ids": [
+"Cxpzw9HkLKY"
+],
+"k": "1kphew",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 1999240,
 "song": true,
 "src": "ai",
 "sum": "1K Phew and Forrest Frank's party track about changing his life, bearing fruit and moving with joy.",
+"t": "1K Phew, Forrest Frank - MOVE IT! (Official Music Video) ft. 1k Pson",
 "tp": [
 "Celebration",
 "Joy",
@@ -29,12 +36,19 @@
 ]
 },
 "m:alexcampos:aquiestoy": {
+"a": "Alex Campos",
 "d": "2026-12-19",
+"ids": [
+"0ZKNWVNp45g"
+],
+"k": "alexcampos",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 1811632,
 "song": true,
 "src": "ai",
 "sum": "Weary and sad, Alex Campos keeps walking by faith through the valley of death, laughing because victory depends on God, not him.",
+"t": "Aquí Estoy - Alex Campos (Videoclip Oficial)",
 "tp": [
 "Perseverance",
 "Strength",
@@ -65,12 +79,20 @@
 ]
 },
 "m:alexcampos:loquehoynopudoser": {
+"a": "Alex Campos",
 "d": "2026-12-19",
+"ids": [
+"lULCXtjZQ2o",
+"CuuVjQ-bov8"
+],
+"k": "alexcampos",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 181554,
 "song": true,
 "src": "ai",
 "sum": "When what you hoped for never comes, Alex Campos prays for God to hold his hand, comfort his grief and renew his song.",
+"t": "Alex Campos - Lo Que Hoy No Pudo Ser (Video con letra)",
 "tp": [
 "Grief & Loss",
 "Comfort",
@@ -101,12 +123,19 @@
 ]
 },
 "m:alexjean:ineedfaith": {
+"a": "Alex Jean",
 "d": "2026-12-19",
+"ids": [
+"2spfhkuiUPQ"
+],
+"k": "alexjean",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 2715245,
 "song": true,
 "src": "ai",
 "sum": "Stuck in his own mind like a prison, Alex Jean asks God for faith to believe and receive Him, and for the truth to break out.",
+"t": "Alex Jean - I Need Faith (Official Video)",
 "tp": [
 "Depression & Mental Health",
 "Deliverance & Freedom",
@@ -180,12 +209,19 @@
 ]
 },
 "m:alexjean:standfirmyoullwin": {
+"a": "Alex Jean",
 "d": "2026-12-19",
+"ids": [
+"ma-BQCMpURo"
+],
+"k": "alexjean",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 4792878,
 "song": true,
 "src": "ai",
 "sum": "Alex Jean is happy to be saved, made in God's image, and tells believers to stand firm because they will win.",
+"t": "Alex Jean - Stand Firm, You’ll Win (Official Video)",
 "tp": [
 "Perseverance",
 "Joy",
@@ -216,12 +252,19 @@
 ]
 },
 "m:annewilson:godstory": {
+"a": "Anne Wilson",
 "d": "2026-12-19",
+"ids": [
+"RYps57NWaaI"
+],
+"k": "annewilson",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 2228002,
 "song": true,
 "src": "ai",
 "sum": "From the dead end of a broken road, Anne Wilson's life became a God story: proof that we're one prayer away from a testimony.",
+"t": "Anne Wilson - God Story (Official Performance Lyric Video)",
 "tp": [
 "Testimony",
 "Hope",
@@ -298,12 +341,19 @@
 ]
 },
 "m:blessingoffor:liftmeup": {
+"a": "Blessing Offor",
 "d": "2026-12-19",
+"ids": [
+"TtLtl1f9R8g"
+],
+"k": "blessingoffor",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 1812478,
 "song": true,
 "src": "ai",
 "sum": "Blessing Offor admits he's been pretending and is breaking down, and asks to be lifted up and reminded what he's made of.",
+"t": "Blessing Offor - Lift Me Up (Official Audio)",
 "tp": [
 "Depression & Mental Health",
 "Comfort",
@@ -377,12 +427,20 @@
 ]
 },
 "m:brandonlake:howgoodgodis": {
+"a": "Brandon Lake",
 "d": "2026-12-19",
+"ids": [
+"ktnSEtkVRl0",
+"HZNeoCBLOLw"
+],
+"k": "brandonlake",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 303029,
 "song": true,
 "src": "ai",
 "sum": "Brandon Lake thanks God for the pain, silence and need that showed him how good God really is.",
+"t": "Brandon Lake - How Good God Is (Acoustic Video)",
 "tp": [
 "Testimony",
 "Suffering & Trials",
@@ -420,12 +478,19 @@
 ]
 },
 "m:brandonlake:iknowanamewithcecewinans": {
+"a": "Brandon Lake",
 "d": "2026-12-19",
+"ids": [
+"KnMqQgzpLAM"
+],
+"k": "brandonlake",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 10839905,
 "song": true,
 "src": "ai",
 "sum": "Brandon Lake and CeCe Winans exalt the name of Jesus, which stills the waves, empties graves and alone saves.",
+"t": "Brandon Lake, CeCe Winans - I Know A Name (with Cece Winans) (Performance Video)",
 "tp": [
 "The Name of Jesus",
 "Resurrection",
@@ -463,12 +528,19 @@
 ]
 },
 "m:brandonlake:theauthor": {
+"a": "Brandon Lake",
 "d": "2026-12-19",
+"ids": [
+"vKzPmy3VUzY"
+],
+"k": "brandonlake",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 2416624,
 "song": true,
 "src": "ai",
 "sum": "Brandon Lake and Nick Jonas, prodigal sons, pick up the Bible again and trust God as the author writing their story.",
+"t": "Brandon Lake, Nick Jonas - The Author (Lyric Video)",
 "tp": [
 "Surrender",
 "Redemption",
@@ -506,12 +578,19 @@
 ]
 },
 "m:brandonlake:theauthorlivefromcharleston": {
+"a": "Brandon Lake",
 "d": "2026-12-19",
+"ids": [
+"oRw4PqBzGc0"
+],
+"k": "brandonlake",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 2785381,
 "song": true,
 "src": "ai",
 "sum": "Brandon Lake and Nick Jonas, prodigal sons, pick up the Bible again and trust God as the author writing their story.",
+"t": "Brandon Lake, Nick Jonas - The Author (Live From Charleston)",
 "tp": [
 "Surrender",
 "Redemption",
@@ -549,12 +628,19 @@
 ]
 },
 "m:brandonlake:thejesusiknownow": {
+"a": "Brandon Lake",
 "d": "2026-12-19",
+"ids": [
+"zU4RqJ8jfBc"
+],
+"k": "brandonlake",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 2391984,
 "song": true,
 "src": "ai",
 "sum": "Brandon Lake and Lainey Wilson were told Jesus was angry and distant, but the Jesus they know now is a friend of sinners.",
+"t": "Brandon Lake, Lainey Wilson - The Jesus I Know Now (with Lainey Wilson Lyric Video)",
 "tp": [
 "Grace",
 "God's Love",
@@ -585,12 +671,19 @@
 ]
 },
 "m:brandonlake:whenacowboyprays": {
+"a": "Brandon Lake",
 "d": "2026-12-19",
+"ids": [
+"MC6FYj7zdWY"
+],
+"k": "brandonlake",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 2855721,
 "song": true,
 "src": "ai",
 "sum": "Brandon Lake and Cody Johnson picture a humble cowboy praying for daily bread and forgiveness, and heaven moving when he does.",
+"t": "Brandon Lake, Cody Johnson - When A Cowboy Prays (with Cody Johnson Official Studio Video)",
 "tp": [
 "Prayer",
 "Forgiveness",
@@ -621,22 +714,36 @@
 ]
 },
 "m:brvndonp:hesablevibemixbrvndonpashleeyoung": {
+"a": "BrvndonP",
 "d": "2026-12-19",
+"ids": [
+"VWs-0Oc98L8"
+],
+"k": "brvndonp",
 "ly": 0,
 "m": "claude-in-thread",
+"sc": 1720851,
 "song": true,
 "src": "ai",
 "sum": "",
+"t": "🔥🤯He's Able Vibe Mix || BrvndonP & Ashlee Young (Anthem Night Music)",
 "tp": [],
 "v": []
 },
 "m:calebgordon:war": {
+"a": "Caleb Gordon",
 "d": "2026-12-19",
+"ids": [
+"Hcfd9oJZd1E"
+],
+"k": "calebgordon",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 2062464,
 "song": true,
 "src": "ai",
 "sum": "Caleb Gordon raps about a war in the city and the mind, fought not with guns but with grace and the power of the Lord.",
+"t": "Caleb Gordon - War [Official Visualizer]",
 "tp": [
 "Spiritual Warfare",
 "The Kingdom of God"
@@ -755,12 +862,19 @@
 ]
 },
 "m:cityalight:hewillbelive": {
+"a": "CityAlight",
 "d": "2026-12-19",
+"ids": [
+"wRf25AoMxvY"
+],
+"k": "cityalight",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 8309750,
 "song": true,
 "src": "ai",
 "sum": "God has been faithful and gracious, His word never fails, and He will be the same to the end.",
+"t": "CityAlight - He Will Be (Live)",
 "tp": [
 "Faithfulness of God",
 "Grace",
@@ -798,12 +912,19 @@
 ]
 },
 "m:cityalight:wetoohaveovercomelive": {
+"a": "CityAlight",
 "d": "2026-12-19",
+"ids": [
+"kHLUvUtbp2I"
+],
+"k": "cityalight",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 2678697,
 "song": true,
 "src": "ai",
 "sum": "Take heart in trouble and failure: Jesus has overcome, paid it all, stormed death's prison and shares His victory with us.",
+"t": "CityAlight - We Too Have Overcome (Live)",
 "tp": [
 "Strength",
 "Grace",
@@ -887,12 +1008,19 @@
 ]
 },
 "m:crowder:still": {
+"a": "Crowder",
 "d": "2026-12-19",
+"ids": [
+"H3rcQA8mLj0"
+],
+"k": "crowder",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 3116868,
 "song": true,
 "src": "ai",
 "sum": "Crowder and Zach Williams admit their problems and failures, but God is still working on them piece by piece.",
+"t": "Crowder, Zach Williams - STILL",
 "tp": [
 "Grace",
 "Holiness",
@@ -959,12 +1087,19 @@
 ]
 },
 "m:dc3:iknow": {
+"a": "DC3",
 "d": "2026-12-19",
+"ids": [
+"2uVFlMJ5wP0"
+],
+"k": "dc3",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 2193607,
 "song": true,
 "src": "ai",
 "sum": "A hip-hop track about keeping his hands toward God instead of fighting snakes and haters, and blessing those who envy him.",
+"t": "DC3 - I KNOW.",
 "tp": [
 "Trust",
 "Forgiveness"
@@ -1010,12 +1145,19 @@
 ]
 },
 "m:dunsinoyekan:baruchhashemadonai": {
+"a": "Dunsin Oyekan",
 "d": "2026-12-19",
+"ids": [
+"ja343Erbpq0"
+],
+"k": "dunsinoyekan",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 8220912,
 "song": true,
 "src": "ai",
 "sum": "A Hebrew and English chant, 'blessed be the name of the Lord', calling every continent and generation to worship.",
+"t": "BARUCH HASHEM ADONAI - Dunsin Oyekan ft. @theophilussunday..",
 "tp": [
 "Worship & Praise",
 "The Name of Jesus"
@@ -1045,12 +1187,19 @@
 ]
 },
 "m:dunsinoyekan:elohimdunsinoyekandunsinoyekan": {
+"a": "Dunsin Oyekan",
 "d": "2026-12-19",
+"ids": [
+"9t5bnLscTho"
+],
+"k": "dunsinoyekan",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 2116474,
 "song": true,
 "src": "ai",
 "sum": "Dunsin Oyekan calls every knee, throne and power to bow before Elohim, the God of the universe, whose name is above every name.",
+"t": "ELOHIM - Dunsin Oyekan #dunsinoyekan",
 "tp": [
 "Majesty & Holiness of God",
 "Worship & Praise",
@@ -1081,12 +1230,19 @@
 ]
 },
 "m:dunsinoyekan:nagode": {
+"a": "Dunsin Oyekan",
 "d": "2026-12-19",
+"ids": [
+"LJA_g-_xlCs"
+],
+"k": "dunsinoyekan",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 9800196,
 "song": true,
 "src": "ai",
 "sum": "A Hausa and English song of thanks to the sovereign God who has been faithful from the cradle and will be to the end.",
+"t": "Nagode - Dunsin Oyekan Ft. @DavidDam",
 "tp": [
 "Thankfulness",
 "Faithfulness of God",
@@ -1117,12 +1273,19 @@
 ]
 },
 "m:dunsinoyekan:numberone": {
+"a": "Dunsin Oyekan",
 "d": "2026-12-19",
+"ids": [
+"H9KDjW3MV4U"
+],
+"k": "dunsinoyekan",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 1913721,
 "song": true,
 "src": "ai",
 "sum": "Dunsin Oyekan and John Wilds put God first: not an option but the treasure, removing every idol so He stays number one.",
+"t": "Number One - Dunsin Oyekan ft @JohnWilds #dunsinoyekan #johnwilds",
 "tp": [
 "Surrender",
 "Worship & Praise",
@@ -1203,12 +1366,19 @@
 ]
 },
 "m:eben:drown": {
+"a": "Eben",
 "d": "2026-12-19",
+"ids": [
+"TG0hau16dBw"
+],
+"k": "eben",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 4843118,
 "song": true,
 "src": "ai",
 "sum": "An honest song about a relationship breaking over small things, where the harder they try the further they drown.",
+"t": "EBEN - Drown (Lyric Video)",
 "tp": [
 "Suffering & Trials",
 "Family & Marriage"
@@ -1335,12 +1505,19 @@
 "v": []
 },
 "m:elevationrhythm:amazing": {
+"a": "Elevation Rhythm",
 "d": "2026-12-19",
+"ids": [
+"30lZMGp7KQI"
+],
+"k": "elevationrhythm",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 4936486,
 "song": true,
 "src": "ai",
 "sum": "Elevation Rhythm and Josiah Queen marvel that Jesus rescued them from hell and shame, died, rose on the third day and raised them too.",
+"t": "AMAZING! | ELEVATION RHYTHM & Josiah Queen",
 "tp": [
 "Salvation",
 "Resurrection",
@@ -1378,12 +1555,19 @@
 ]
 },
 "m:elevationrhythm:fathershouse": {
+"a": "Elevation Rhythm",
 "d": "2026-12-19",
+"ids": [
+"rOIqi2m89MA"
+],
+"k": "elevationrhythm",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 2638610,
 "song": true,
 "src": "ai",
 "sum": "In the Father's house we come to say I love You and I need You, and we'll worship forever, even after death.",
+"t": "FATHER'S HOUSE | ELEVATION RHYTHM",
 "tp": [
 "Worship & Praise",
 "God's Love"
@@ -1413,12 +1597,19 @@
 ]
 },
 "m:elevationrhythm:iwasbutgod": {
+"a": "Elevation Rhythm",
 "d": "2026-12-19",
+"ids": [
+"7ok8gF9Qrg0"
+],
+"k": "elevationrhythm",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 1899558,
 "song": true,
 "src": "ai",
 "sum": "A testimony song: I was sinking, drowning and bound, but God broke the bondage, raised me from the grave, and now I'm singing.",
+"t": "I Was, But God | ELEVATION RHYTHM",
 "tp": [
 "Testimony",
 "Deliverance & Freedom",
@@ -1449,12 +1640,19 @@
 ]
 },
 "m:elevationrhythm:takeover": {
+"a": "Elevation Rhythm",
 "d": "2026-12-19",
+"ids": [
+"6kMbQpJPKcI"
+],
+"k": "elevationrhythm",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 2560735,
 "song": true,
 "src": "ai",
 "sum": "A surrender song asking the breath and wind of God to carry us, baptize us in fire and take over.",
+"t": "TAKEOVER | ELEVATION RHYTHM & Jonathan Stamper",
 "tp": [
 "Holy Spirit",
 "Surrender"
@@ -1484,12 +1682,19 @@
 ]
 },
 "m:elevationrhythm:thankgodimfree": {
+"a": "Elevation Rhythm",
 "d": "2026-12-19",
+"ids": [
+"Ok3CunjHKLI"
+],
+"k": "elevationrhythm",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 7006254,
 "song": true,
 "src": "ai",
 "sum": "A celebration of freedom in Christ: shaking off heaviness, dancing out of regret, and never going back.",
+"t": "THANK GOD I’M FREE | ELEVATION RHYTHM & Lizzie Morgan",
 "tp": [
 "Deliverance & Freedom",
 "Celebration",
@@ -1577,12 +1782,19 @@
 ]
 },
 "m:elevationrhythm:welcomehome": {
+"a": "Elevation Rhythm",
 "d": "2026-12-19",
+"ids": [
+"q_T_-Lh8AFI"
+],
+"k": "elevationrhythm",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 1686225,
 "song": true,
 "src": "ai",
 "sum": "An invitation home: there is freedom in the house of God, the door is always open, and you're already forgiven.",
+"t": "WELCOME HOME | ELEVATION RHYTHM & SEU Worship",
 "tp": [
 "Grace",
 "Forgiveness",
@@ -1663,12 +1875,20 @@
 ]
 },
 "m:emersonday:getbehindme": {
+"a": "Emerson Day",
 "d": "2026-12-19",
+"ids": [
+"_4OjsLerc7o",
+"rs2J6t8XS_k"
+],
+"k": "emersonday",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 2241086,
 "song": true,
 "src": "ai",
 "sum": "When fear and worry strike, Emerson Day calls out the devil's lies in Jesus' name and tells him to get behind.",
+"t": "Emerson Day - Get Behind Me (feat. Zach Williams) [Official Music Video]",
 "tp": [
 "Spiritual Warfare",
 "Fear & Anxiety",
@@ -3423,32 +3643,54 @@
 ]
 },
 "m:jesusimage:bloodofchrist": {
+"a": "Jesus Image",
 "d": "2026-12-19",
+"ids": [
+"wMZXIJ7X1j0",
+"VAfweZyFPq0"
+],
+"k": "jesusimage",
 "ly": 0,
 "m": "claude-in-thread",
+"sc": 229275,
 "song": true,
 "src": "ai",
 "sum": "",
+"t": "Blood Of Christ | Jesus Image | Steffany Gretzinger",
 "tp": [],
 "v": []
 },
 "m:jesusimage:heisheremedley": {
+"a": "Jesus Image",
 "d": "2026-12-19",
+"ids": [
+"j0DBtHa7-60"
+],
+"k": "jesusimage",
 "ly": 0,
 "m": "claude-in-thread",
+"sc": 5317759,
 "song": true,
 "src": "ai",
 "sum": "",
+"t": "He is Here Medley | Jesus Image | John Wilds",
 "tp": [],
 "v": []
 },
 "m:jesusimage:howgreatthouart": {
+"a": "Jesus Image",
 "d": "2026-12-19",
+"ids": [
+"FeoZU_jmFqQ"
+],
+"k": "jesusimage",
 "ly": 1,
 "m": "claude-in-thread",
+"sc": 10570133,
 "song": true,
 "src": "ai",
 "sum": "The classic hymn of awe at God's creation, His Son dying for our sin, and the joy of Christ's return.",
+"t": "How Great Thou Art | Jesus Image",
 "tp": [
 "Worship & Praise",
 "Creation",
