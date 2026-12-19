@@ -426,7 +426,7 @@ def main():
     for k, a in artists.items():
         if a.get("hub"):
             continue
-        allv, views = {}, []
+        allv, views, vhist = {}, [], {}
         for s in snaps:
             vids = s["artists"].get(k) or []
             tot = 0
@@ -434,18 +434,25 @@ def main():
                 if not song_ok(v):
                     continue
                 allv[v["id"]] = {"id": v["id"], "t": v["t"], "p": v["p"], "v": v["v"]}
+                vhist.setdefault(v["id"], []).append([s["date"], v["v"]])
                 tot += v["v"]
             if vids:
                 views.append([s["date"], tot])
         g = a["genre"]
         tracks = []
+        # Song pages: rank history per chart, plus view history for charting songs and the 25 most viewed.
+        topv = {x["id"] for x in sorted(allv.values(), key=lambda x: -x["v"])[:25]}
         for v in sorted(allv.values(), key=lambda x: x["p"], reverse=True):
             c = {}
             for key, label in ((f"songs:{g}", f"{g} Hot 50"), ("songs:Christmas", "Christmas Hot 50"), ("songs:All", "Torch Hot 100")):
-                p = place(key, MID.get(v["id"], v["id"]))
+                i_d = MID.get(v["id"], v["id"])
+                p = place(key, i_d)
                 if p:
-                    c[label] = p
-            tracks.append({**v, "w": (v["v"] - pv[v["id"]]) if prev and v["id"] in pv else None, "c": c})
+                    c[label] = {**p, "h": series(key, i_d)[-52:]}
+            t = {**v, "w": (v["v"] - pv[v["id"]]) if prev and v["id"] in pv else None, "c": c}
+            if c or v["id"] in topv:
+                t["vh"] = vhist.get(v["id"], [])[-60:]
+            tracks.append(t)
         charts = {}
         for key, label in ((f"artists:{g}", f"Top {g} Artists"), ("artists:All", "Top Artists, all genres")):
             p = place(key, k)

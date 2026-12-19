@@ -104,6 +104,8 @@ a{color:var(--link)}button{font:inherit;color:inherit}
 <a href="#events" data-v="events">Events</a>
 <a href="#promote" data-v="promote">Promote</a>
 <a href="#submit" data-v="submit">Submit</a>
+<a href="#feed" data-v="feed" id="tbbell" class="bell" hidden aria-label="My TORCH">🔔<b hidden>0</b></a>
+<a href="#torchbearer" data-v="torchbearer" id="tbnav">Sign in</a>
 </nav>
 <form class="gs" id="gs" role="search"><input id="gq" type="search" placeholder="Search TORCH" aria-label="Search all of TORCH" autocomplete="off" enterkeyhint="search"></form>
 </div>
@@ -201,6 +203,25 @@ table.songs{width:100%;border-collapse:collapse;font-size:14px}
 .songs td{border-bottom:1px solid var(--line);padding:10px 6px;vertical-align:top}
 .songs td:nth-child(2),.songs td:nth-child(3){white-space:nowrap}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}.shc{display:grid;gap:4px;color:var(--ink);text-decoration:none}.shc img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:var(--line)}.shc b{font-size:14px}.shc span{font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bell{position:relative}.bell b{position:absolute;top:-2px;right:-8px;background:#FF3366;color:#fff;border-radius:99px;font:800 10px Inter,sans-serif;padding:2px 5px;min-width:16px;text-align:center}
+.tbav img{border-radius:50%}.rt{font-size:18px}.rt small{font-size:11px;color:var(--mute)}.rtavg{font:700 14px Inter,sans-serif;color:var(--mute);margin-left:8px}
+.rvl{list-style:none;padding:0;display:grid;gap:12px;max-width:880px}.rvl li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.rvl p,.rvb{margin:6px 0 0;white-space:pre-wrap}
+.fdl{list-style:none;padding:0;display:grid;gap:10px;max-width:880px}.fdi a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}.fdi.new a{border-color:#FF6600;box-shadow:0 0 0 1px #FF6600 inset}.fim{width:96px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--line);flex:none}.fim img{width:100%;height:100%;object-fit:cover}.fdi small{color:var(--flame2);font-weight:700;display:block}.fdi b{display:block}.fdi span{color:var(--mute);font-size:13px}
+.tbedit .avrow{display:flex;gap:14px;align-items:center}
+.fbw{margin:8px 0 4px}.fbtn{min-height:36px;padding:6px 16px;font-size:14px}.fbtn[aria-pressed=true]{background:linear-gradient(90deg,#FF3366,#FF6600);color:#fff;border-color:transparent}
+.row .fbtn{align-self:center;margin-left:auto}
+.sgbd{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.sgbd span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
+.vote{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden}.vote button{background:var(--card);color:var(--ink);border:0;padding:0 16px;min-height:44px;font:700 15px Inter,sans-serif;cursor:pointer}.vote button+button{border-left:1px solid var(--line)}.vote button[aria-pressed=true]{background:linear-gradient(90deg,#FF3366,#FF6600);color:#fff}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.lsn a{font-weight:700}
+.sgl{width:100%;max-width:880px;height:auto;display:block;margin:6px 0 10px}.sgl text{fill:var(--mute);font:600 11px Inter,sans-serif}
+.sgw{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}.sgw a{display:flex;gap:8px;align-items:baseline;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;text-decoration:none;color:var(--ink)}.sgw b{font-size:18px}.sgw span{font-size:13px;color:var(--mute)}
+.sgalb{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;max-width:520px}.sgalb img{width:84px;height:84px;border-radius:8px;object-fit:cover}.sgalb b{display:block}.sgalb span{color:var(--mute);font-size:13px}
+.sgcr{display:grid;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;max-width:880px}
+.tbneed{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:60;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 10px 40px #0008;display:flex;flex-wrap:wrap;gap:10px;align-items:center;max-width:min(520px,92vw)}.tbneed p{margin:0;flex:1 1 100%}
+.tbperks{line-height:1.9;padding-left:0;list-style:none;font-size:16px}
+.tbnl{display:flex;gap:10px;align-items:flex-start;max-width:640px}.tbnl input{width:20px;height:20px;margin-top:2px}
+.nlf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:0 0 22px}.nlf>div{flex:1 1 260px}.nlf b{display:block}.nlf span{color:var(--mute);font-size:14px}.nlf input{flex:1 1 200px;min-height:44px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 16px;font:500 16px Inter,sans-serif}.nlf .note{flex:1 1 100%;margin:0}
 .ytl{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000;max-width:880px}.ytl img,.ytl iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}.ytl button{position:absolute;inset:0;width:100%;height:100%;background:transparent;border:0;cursor:pointer;display:grid;place-items:center}.ytl button svg{width:72px;height:51px;filter:drop-shadow(0 2px 8px #0008);transition:transform .15s}.ytl button:hover svg,.ytl button:focus-visible svg{transform:scale(1.1)}
 .songpg h2{margin:16px 0 4px;font-size:clamp(22px,4vw,32px)}.songpg>.by{white-space:normal;overflow:visible}.songpg .acts{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0 6px}
 .vt{display:flex;gap:10px;align-items:flex-start;min-width:220px}.vt img{width:96px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;flex:none;background:var(--line)}
@@ -290,10 +311,11 @@ body:has(#ctot) #fbk{bottom:calc(196px + env(safe-area-inset-bottom))}@media(max
 </style>
 </main>
 <footer class="wrap">
+<form class="nlf" id="nlf"><div><b>✉️ The weekly TORCH email</b><span>The new chart, biggest movers, new releases, news and shows. Every Friday, free.</span></div><input type="email" name="e" required placeholder="Your email" aria-label="Your email" autocomplete="email"><button class="btn p">Sign up</button><p class="note" id="nlm"></p></form>
 <p><b>How the charts rank.</b> The chart week runs Friday to Thursday, the same as the music industry, so each week starts on New Music Friday. Every Thursday at 9 PM Central, before that week's new songs come out, the site takes a snapshot of each tracked artist's latest YouTube uploads, and the new chart goes up that night. Songs are ranked by views gained that week; top artists by views gained across all their songs. Shorts, podcasts, interviews, livestreams and reaction videos are left out.</p>
 <p>Chart week: <span id="asof"></span>. Genre tags are automatic in this beta, so a few artists may sit in the wrong lane.</p>
 <p>Paid placements are always labeled Promoted and never change a chart position.</p>
-<p class="fl"><a href="#about">About us</a> · <a href="#symbols">Chart symbols &amp; records</a> · <a href="#contact">Contact</a> · <a href="#submit">Submit an artist, song or outlet</a> · <a href="#promote">Promote</a> · <a href="#news">News</a> · <a href="#account">Artist sign in</a></p>
+<p class="fl"><a href="#about">About us</a> · <a href="#symbols">Chart symbols &amp; records</a> · <a href="#contact">Contact</a> · <a href="#submit">Submit an artist, song or outlet</a> · <a href="#promote">Promote</a> · <a href="#news">News</a> · <a href="#torchbearer">Torchbearer account</a> · <a href="#tip">Send a news tip</a> · <a href="#account">Artist sign in</a></p>
 </footer>
 
 <script>const UI='4bdb92413c';fetch('ui.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&UI!=='dev'&&v!==UI&&!sessionStorage.getItem('ui'+v)){try{sessionStorage.setItem('ui'+v,1)}catch(e){}location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
@@ -471,7 +493,7 @@ let NW=null,NWP=null;
 const nago=d=>{if(!d)return '';const m=(Date.now()-Date.parse(d+(d.length===16?':00Z':'')))/6e4;return m<60?Math.max(1,Math.round(m))+'m ago':m<1440?Math.round(m/60)+'h ago':m<2880?'Yesterday':Math.round(m/1440)+' days ago'};
 let EV=null,EVP=null;const IDX={};
 const idxFill=()=>{if(!IDX._&&typeof D!=='undefined'&&D&&D.index){D.index.forEach(x=>IDX[x.k]=x);IDX._=1}};
-function loadEV(){if(!EVP)EVP=fetch('events.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{events:[]}).catch(()=>({events:[]})).then(j=>{EV=j;if(st.v==='events')render();if(st.v==='artist')ashows(st.ak)});return EVP}
+function loadEV(){if(!EVP)EVP=fetch('events.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{events:[]}).catch(()=>({events:[]})).then(j=>{EV=j;bell();if(st.v==='events')render();if(st.v==='artist')ashows(st.ak)});return EVP}
 const evMon=d=>new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'long',year:'numeric'});
 const evRow=e=>{const dt=new Date(e.d+'T12:00:00');return `<li class="evr"><div class="evd"><b>${dt.getDate()}</b><span>${dt.toLocaleDateString('en-US',{month:'short'})}</span><small>${dt.toLocaleDateString('en-US',{weekday:'short'})}</small></div><a class="evim" href="${esc(e.k?'#artist-'+e.k:(e.u||'#events'))}"${!e.k&&e.u?' target="_blank" rel="noopener"':''} aria-hidden="true" tabindex="-1">${e.im?`<img class="evi" src="${esc(e.im)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}${avatar(e.k||e.a,e.a,' evav')}</a><div class="evt">${e.u?`<a class="ti" href="${esc(e.u)}" target="_blank" rel="noopener" title="Get tickets">${esc(e.a)}</a>`:e.k?`<a class="ti" href="#artist-${esc(e.k)}">${esc(e.a)}</a>`:`<span class="ti">${esc(e.a)}</span>`}${e.tour?`<div class="by">${e.u?`<a href="${esc(e.u)}" target="_blank" rel="noopener">${esc(e.tour)}</a>`:esc(e.tour)}</div>`:''}${(e.ks||[]).length?`<div class="by">With ${e.ks.map(k=>`<a href="#artist-${esc(k)}">${esc((IDX[k]||{}).a||k)}</a>`).join(', ')}</div>`:''}<div class="by">${[e.v,e.c,e.r,e.cn].filter(Boolean).map(esc).join(', ')}${e.tm?' · '+esc(e.tm):''}</div></div>${e.u?`<a class="btn p evb" href="${esc(e.u)}" target="_blank" rel="noopener">Tickets</a>`:''}</li>`};
 function ashows(k){idxFill();const el=document.getElementById('ashows');if(!el)return;if(!EV){loadEV();return}const L=(EV.events||[]).filter(e=>e.k===k||(e.ks||[]).includes(k)).slice(0,12);el.innerHTML=L.length?`<h3 class="sh">Upcoming shows</h3><ol class="evl">${L.map(evRow).join('')}</ol>`:''}
@@ -501,7 +523,7 @@ function concerts(){idxFill();
   <button class="btn p" type="submit">Submit event</button><p class="note">Free. Events go up after a quick check, usually within a day.</p></form>`;
   view.querySelectorAll('[data-cf]').forEach(b=>b.onclick=()=>{st.cf=b.dataset.cf;st.n=50;render()});
 }
-function loadNW(){if(!NWP)NWP=fetch('news.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]})).then(j=>{NW=j;if(st.v==='news')render();if(st.v==='outlet')onews(st.ok)});return NWP}
+function loadNW(){if(!NWP)NWP=fetch('news.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{items:[]}).catch(()=>({items:[]})).then(j=>{NW=j;bell();if(st.v==='news')render();if(st.v==='outlet')onews(st.ok)});return NWP}
 const nwCard=x=>`<article class="nwc"><a class="nwi" href="${esc(x.u)}" target="_blank" rel="noopener" style="background:${col(x.o)}" aria-hidden="true" tabindex="-1"><span>${esc(x.o[0])}</span>${x.im?`<img src="${esc(x.im)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</a><div class="nwb"><div class="nwm"><a href="#outlet-${esc(x.k)}">${esc(x.o)}</a>${x.d?' · '+nago(x.d):''}</div><h3><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a></h3>${x.s?`<p>${esc(x.s)}</p>`:''}${NSIG(x)}</div></article>`;
 const NSIG=x=>{const b=[];if(x.c>1)b.push(`${ic('mega',' xs')} ${x.c} outlets`+(x.al?` <span title="Also covered by ${esc(x.al.join(', '))}">(also ${esc(x.al.slice(0,2).join(', '))}${x.al.length>2?'…':''})</span>`:''));if(x.bs)b.push(`${x.bs} Bluesky post${x.bs>1?'s':''}`);if(x.rd)b.push(`${fmt(x.rd)} on Reddit`);return b.length?`<div class="nsig">${b.join(' · ')}</div>`:''};
 function onews(k,n){const el=document.getElementById('onews');if(!el)return;if(!NW){loadNW();return}n=n||6;const A=(NW.items||[]).filter(x=>x.k===k),L=A.slice(0,n);el.innerHTML=L.length?`<h3 class="sh">Latest news</h3><div class="nwg">${L.map(nwCard).join('')}</div>${A.length>n?`<div class="more"><button class="btn" id="nwmore">Load more stories</button></div>`:''}<p class="note">From this outlet's own RSS feed. Tap a story to read it on their site. <a href="#news">All news</a></p>`:'';const b=document.getElementById('nwmore');if(b)b.onclick=()=>onews(k,n+6)}
@@ -592,7 +614,7 @@ function artist(){
     const best=ch.length?ch[0][1]:null;
     st.hm=st.hm||'rank';
     view.innerHTML=`<a class="back" href="#artists">← Top artists</a>
-    <div class="ahead">${avatar(p.k,p.a,' big',p.im)}<div><h2 id="aname">${esc(p.a)}</h2><div class="by">${GL(p.g,p.s||p.g)}${p.c?' · '+CL(p.c):''}${p.ch?` · <a href="${esc(p.ch)}" target="_blank" rel="noopener">YouTube channel</a>`:' · No YouTube channel found yet'}<span id="alab"></span></div></div></div>
+    <div class="ahead">${avatar(p.k,p.a,' big',p.im)}<div><h2 id="aname">${esc(p.a)}</h2><div class="by">${GL(p.g,p.s||p.g)}${p.c?' · '+CL(p.c):''}${p.ch?` · <a href="${esc(p.ch)}" target="_blank" rel="noopener">YouTube channel</a>`:' · No YouTube channel found yet'}<span id="alab"></span></div><div class="fbw">${fbtn('artist',p.k)}</div></div></div>
     ${(()=>{const so=p.so||{};const L=[['ig','Instagram','https://www.instagram.com/'],['tt','TikTok','https://www.tiktok.com/@'],['x','X','https://x.com/'],['fb','Facebook','https://www.facebook.com/'],['web','Website','']].filter(([k])=>so[k]);return L.length?`<div class="slinks">${L.map(([k,n,u])=>`<a href="${esc(u+so[k])}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>`:''})()}<div id="vprof"></div><div id="aawards"></div>
     <div class="kpis">${ch.map(([n,c])=>`<div><b>${c.now?'#'+c.now:'–'}</b><span>${esc(n)}</span><small>Peak #${c.pk} · ${c.wk} wk${c.wk>1?'s':''}</small></div>`).join('')||'<div><b>–</b><span>Not on the artist charts this week</span></div>'}<div><b>${p.songs.length}</b><span>songs tracked</span></div></div>
     <section class="hist"><div class="hh"><h3>Chart history</h3><div class="pills"><button class="pill" data-hm="rank" aria-pressed="${st.hm==='rank'}">Rank</button><button class="pill" data-hm="views" aria-pressed="${st.hm==='views'}">Total views</button></div></div><svg id="hsvg" role="img" aria-label="Chart history"></svg><p class="note" id="hnote"></p></section>
@@ -637,13 +659,13 @@ function producers(){
 function producer(){
   if(!PR){view.innerHTML='<p class="empty">Loading…</p>';return}
   const p=PR.by[st.pk];if(p)T(p.n+' – producer');if(!p){view.innerHTML='<p class="empty">This producer has no songs on the charts this week. <a href="#producers">Back to Producers</a></p>';return}
-  view.innerHTML=`<a class="back" href="#producers">← Producers</a><div class="ahead"><div class="art big" style="background:${col(p.n)}" aria-hidden="true">${esc(p.n[0])}${p.im?`<img src="${esc(p.im)}" alt="" onerror="this.remove()">`:''}</div><div><h2>${esc(p.n)}</h2><div class="by">Producer${p.u?` · <a href="${esc(p.u)}" target="_blank" rel="noopener">Genius profile</a>`:''}</div></div></div>
+  view.innerHTML=`<a class="back" href="#producers">← Producers</a><div class="ahead"><div class="art big" style="background:${col(p.n)}" aria-hidden="true">${esc(p.n[0])}${p.im?`<img src="${esc(p.im)}" alt="" onerror="this.remove()">`:''}</div><div><h2>${esc(p.n)}</h2><div class="fbw">${fbtn('producer',p.k)}</div><div class="by">Producer${p.u?` · <a href="${esc(p.u)}" target="_blank" rel="noopener">Genius profile</a>`:''}</div></div></div>
   ${[['ig','Instagram','https://www.instagram.com/'],['x','X','https://x.com/'],['fb','Facebook','https://www.facebook.com/']].some(([k])=>p[k])?`<div class="slinks">${[['ig','Instagram','https://www.instagram.com/'],['x','X','https://x.com/'],['fb','Facebook','https://www.facebook.com/']].filter(([k])=>p[k]).map(([k,n,u])=>`<a href="${esc(u+p[k])}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>`:''}
   <div class="kpis"><div><b>${p.songs.length}</b><span>songs on the charts this week</span></div>${p.best?`<div><b>#${p.best}</b><span>best chart position</span></div>`:''}${p.aw?`<div><b>${p.aww||0}</b><span>award wins</span></div><div><b>${p.aw.length}</b><span>award nominations</span></div>`:''}</div>
   ${p.aw?`<h3 class="sh">Awards &amp; nominations</h3><ul class="pawl">${p.aw.map(e=>`<li><span class="cp">${e.r==='win'?'🏆 Won':'Nominated'}</span> <b>${esc(e.s)} ${e.y}</b> · ${esc(e.c)}${e.w?` · <i>${esc(e.w)}</i>`:''}${e.by?` by ${esc(e.by)}`:''}${e.u?` <a href="${esc(e.u)}" target="_blank" rel="noopener" class="note">source</a>`:''}</li>`).join('')}</ul><p class="note">Producer credits on Christian music award nominations, from Wikipedia's award lists.</p>`:''}
   ${p.songs.length?`<h3 class="sh">Songs on the charts</h3><div class="scroll"><table class="songs"><thead><tr><th>Song</th><th>Artist</th><th>Views</th><th>Charts</th></tr></thead><tbody>${p.songs.map(s=>`<tr><td><a class="vt" href="${yt(s.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(s.id)}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span>${esc(s.t)}${s.wr.length?`<br><small style="font-weight:400">Written by ${esc(s.wr.slice(0,4).join(', '))}</small>`:''}</span></a></td><td><a href="#artist-${esc(s.k)}">${esc(s.a)}</a></td><td>${fmt(s.v)}</td><td>${Object.entries(s.c).map(([n,r])=>`<span class="cp">#${r} ${esc(n)}</span>`).join(' ')}</td></tr>`).join('')}</tbody></table></div><p class="note">Credits come from Genius. Songs that aren't on Genius yet don't show here.</p>`:''}`;
 }
-const VT={home:'',songs:'Torch Hot 100 and song charts',artists:'Top Christian artists',rising:'Rising songs and artists',new:'New Christian releases',media:'Christian media charts',creators:'Top Christian YouTube creators',churches:'Top churches on YouTube',producers:'Top producers',labels:'Record labels',hymns:'Classic hymns',shorts:'Shorts chart',countries:'Countries and languages',news:'Christian music news',events:'Christian concerts, tours and festivals',promote:'Promote on TORCH',submit:'Submit to TORCH',contact:'Contact',account:'Your TORCH account',checkout:'Checkout',thanks:'Thank you',about:'About TORCH: our mission',symbols:'Chart symbols and records',album:'Album',campaign:'Build a campaign'};
+const VT={home:'',song:'Song',torchbearer:'Torchbearer account',feed:'My TORCH',tip:'Send a news tip',uprof:'Torchbearer',songs:'Torch Hot 100 and song charts',artists:'Top Christian artists',rising:'Rising songs and artists',new:'New Christian releases',media:'Christian media charts',creators:'Top Christian YouTube creators',churches:'Top churches on YouTube',producers:'Top producers',labels:'Record labels',hymns:'Classic hymns',shorts:'Shorts chart',countries:'Countries and languages',news:'Christian music news',events:'Christian concerts, tours and festivals',promote:'Promote on TORCH',submit:'Submit to TORCH',contact:'Contact',account:'Your TORCH account',checkout:'Checkout',thanks:'Thank you',about:'About TORCH: our mission',symbols:'Chart symbols and records',album:'Album',campaign:'Build a campaign'};
 const T=s=>{document.title=s?s+' | TORCH':'TORCH: Christian music and media charts'};
 let LB=null;fetch('labels.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;LB=j;LB.m={};j.labels.forEach(l=>LB.m[l.k]=l);if(['labels','label'].includes(st.v))render();if(st.v==='artist')labFill(st.ak)}).catch(()=>{});
 let AW=null,AWP=null;function loadAW(){if(!AWP)AWP=fetch('awards.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{a:{}}).catch(()=>({a:{}})).then(j=>AW=j);return AWP}
@@ -744,7 +766,7 @@ function label(){
   const rank=l.ind?0:LB.labels.filter(x=>!x.ind&&x.arts.length).indexOf(l)+1;
   const hot=LB.hot_total?Math.round(100*l.hot/LB.hot_total):0;
   const bars=(arr,lnk)=>{const m=Math.max(1,...arr.map(x=>x[1]));return `<div class="lbars">${arr.map(([n,c])=>`<div class="lbar"><span>${lnk(n)}</span><i style="width:${Math.max(4,100*c/m)}%"></i><b>${c}</b></div>`).join('')}</div>`};
-  view.innerHTML=`<a class="back" href="#labels">← Labels</a><div class="ahead">${lbLogo(l,' big')}<div><h2>${esc(l.n)}</h2><div class="by">${l.ind?'Artists releasing music on their own':'Record label'}${l.pa&&!l.ind?` · part of ${LB.m[slugify(l.pa)]?`<a href="#label-${esc(slugify(l.pa))}">${esc(l.pa)}</a>`:esc(l.pa)}`:''}${l.ws?` · <a href="${esc(l.ws)}" target="_blank" rel="noopener">Website</a>`:''}${l.yt?` · <a href="${esc(l.yt)}" target="_blank" rel="noopener">YouTube channel</a>`:''}</div></div></div>
+  view.innerHTML=`<a class="back" href="#labels">← Labels</a><div class="ahead">${lbLogo(l,' big')}<div><h2>${esc(l.n)}</h2><div class="fbw">${fbtn('label',l.k)}</div><div class="by">${l.ind?'Artists releasing music on their own':'Record label'}${l.pa&&!l.ind?` · part of ${LB.m[slugify(l.pa)]?`<a href="#label-${esc(slugify(l.pa))}">${esc(l.pa)}</a>`:esc(l.pa)}`:''}${l.ws?` · <a href="${esc(l.ws)}" target="_blank" rel="noopener">Website</a>`:''}${l.yt?` · <a href="${esc(l.yt)}" target="_blank" rel="noopener">YouTube channel</a>`:''}</div></div></div>
   <div class="kpis">${rank?`<div><b>#${rank}</b><span>label this week</span></div>`:''}<div><b>${l.arts.length}</b><span>artists on Torch</span></div><div><b>${l.songs.length}</b><span>songs on the charts</span></div><div><b>${l.hot}</b><span>on the Torch Hot 100 (${hot}%)</span></div><div><b>${l.best?'#'+l.best:'–'}</b><span>best chart position</span></div>${l.ones?`<div><b>${l.ones}</b><span>#1 song${l.ones>1?'s':''} right now</span></div>`:''}</div>
   ${l.gen.length?`<h3 class="sh">Genres</h3>${bars(l.gen,n=>`<a href="#genre-${encodeURIComponent(n)}">${esc(n)}</a>`)}`:''}
   ${l.cn.length?`<h3 class="sh">Where its artists are from</h3>${bars(l.cn,n=>CL(n))}`:''}
@@ -799,7 +821,7 @@ function outlet(){
   const sl=Object.entries(NET).filter(([k,[n,u,s]])=>o.links[k]||o.nets[s]).map(([k,[n,u,s]])=>{if(!o.links[k])return `<span>${n} <small>${fmt(o.nets[s])}</small></span>`;let h=o.links[k];if(k==='youtube'&&!/^(channel\/|@|c\/|user\/)/.test(h))h='@'+h;return `<a href="${esc(u+h)}" target="_blank" rel="noopener">${n}${o.nets[s]?` <small>${fmt(o.nets[s])}</small>`:''}</a>`}).join('');
   const PN={reach:'Followers',activity:'YouTube, last 30 days',growth:'Growth',traffic:'Website traffic',views:'Views, all videos',subs:'Subscribers'};const CRP=o.sec==='creators'||o.sec==='churches',WT=CRP?M.cweights:M.weights;
   view.innerHTML=`<a class="back" href="#${o.sec==='creators'?'creators':o.sec==='churches'?'churches':'media'}">← ${o.sec==='creators'?'Creators':o.sec==='churches'?'Churches':'Media charts'}</a>
-  <div class="ahead">${oav(o,' big')}<div><h2>${esc(o.n)}</h2><div class="by"><span class="gn">${esc(o.cat)}</span>${o.g?' · '+esc(o.g):''}${o.c?' · '+esc(o.c):''}${yrs(o)?' · '+yrs(o):''}</div></div></div>
+  <div class="ahead">${oav(o,' big')}<div><h2>${esc(o.n)}</h2><div class="fbw">${fbtn('outlet',o.k)}</div><div class="by"><span class="gn">${esc(o.cat)}</span>${o.g?' · '+esc(o.g):''}${o.c?' · '+esc(o.c):''}${yrs(o)?' · '+yrs(o):''}</div></div></div>
   <p class="bio">${esc(o.bio)}</p>${o.sec==='churches'?churchInfo(o):''}
   <div class="slinks">${o.web?`<a href="https://${esc(o.web)}" target="_blank" rel="noopener">Website <small>${esc(o.web)}</small></a>`:''}${sl}</div>
   <div class="kpis">${pos.map(([k,e])=>`<div><b>#${e[1]}</b><span>${esc(nm(k))}</span><small>Peak #${e[3]} · ${e[4]} wk${e[4]>1?'s':''}</small></div>`).join('')}<div><b>${o.sc.toFixed(1)}</b><span>Torch ${o.sec==='creators'?'Creator':o.sec==='churches'?'Church':'Media'} Score</span><small>out of 100</small></div>${CRP?`<div><b>${o.nets.yt?fmt(o.nets.yt):'–'}</b><span>subscribers</span><small>${o.gs!=null?(o.gs>=0?'+':'')+fmt(o.gs)+' in '+o.gd+' days':'YouTube'}</small></div><div><b>${o.tv?fmt(o.tv):'–'}</b><span>views</span><small>${o.gv!=null?'+'+fmt(o.gv)+' in '+o.gd+' days':o.nv?'on '+fmt(o.nv)+' videos':'all videos'}</small></div>`:`<div><b>${o.reach?fmt(o.reach):'–'}</b><span>followers</span><small>all platforms</small></div>`}</div>
@@ -854,22 +876,230 @@ function search(){
 document.getElementById('gs').addEventListener('submit',e=>{e.preventDefault();document.getElementById('gq').blur();if(location.hash!=='#search')location.hash='search';else{st.q=document.getElementById('gq').value;render();scrollTo(0,0)}});
 document.getElementById('gq').addEventListener('input',e=>{st.q=e.target.value;if(st.v!=='search'){history.replaceState(null,'','#search');st.v='search'}render()});
 let _lastPage='';
+/* ---------- Song pages (Dec 19): video, chart history, growth, where it charts, listen, share card, album, credits, news, shows, similar songs, votes, save. ---------- */
+const nrm=s=>String(s||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\(.*?\)|\[.*?\]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
+const RNAME=r=>r.startsWith('lang:')?r.slice(5):(RSH[r]||r);
+function sgWhere(id){const out=[];const add=(lst,lab,href)=>{const i=(lst||[]).findIndex(x=>x.id===id);if(i>=0)out.push([i+1,lab,href])};
+  Object.entries(D.songs||{}).forEach(([g,l])=>add(l,g==='All'?'Torch Hot 100':g+' Hot 50','#songs'));
+  Object.entries(D.rsongs||{}).forEach(([r,G])=>Object.entries(G).forEach(([g,l])=>add(l,(r.startsWith('lang:')?'🗣 ':(FL[r]||'')+' ')+RNAME(r)+(g==='All'?'':' · '+g),r.startsWith('lang:')?'#language-'+encodeURIComponent(r.slice(5)):'#country-'+encodeURIComponent(r))));
+  return out.sort((a,b)=>a[0]-b[0])}
+function sgLine(pts,inv,lab){pts=pts.filter(p=>p[1]!=null);if(pts.length<2)return '';const W=600,H=150,pl=40,pr=10,pt=10,pb=22;
+  const ys=pts.map(p=>p[1]),mn=Math.min(...ys),mx=Math.max(...ys),sp=mx-mn||1,X=i=>pl+(W-pl-pr)*i/(pts.length-1),Y=v=>inv?pt+(H-pt-pb)*(v-mn)/sp:pt+(H-pt-pb)*(1-(v-mn)/sp);
+  const d=pts.map((p,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');const f=v=>inv?'#'+v:fmt(v);
+  return `<svg class="sgl" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(lab)}"><text x="4" y="${(inv?Y(mn):Y(mx))+4}">${f(inv?mn:mx)}</text><text x="4" y="${(inv?Y(mx):Y(mn))+4}">${f(inv?mx:mn)}</text><text x="${pl}" y="${H-4}">${esc(fmtD(pts[0][0]))}</text><text x="${W-pr}" y="${H-4}" text-anchor="end">${esc(fmtD(pts[pts.length-1][0]))}</text><path d="${d}" fill="none" stroke="url(#sgg)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><defs><linearGradient id="sgg"><stop offset="0" stop-color="#FF3366"/><stop offset="1" stop-color="#FFB800"/></linearGradient></defs>${pts.map((p,i)=>`<circle cx="${X(i).toFixed(1)}" cy="${Y(p[1]).toFixed(1)}" r="3.5" fill="#FF6600"><title>${esc(fmtD(p[0]))}: ${f(p[1])}</title></circle>`).join('')}</svg>`}
+function sgBadges(x,where){const b=[],c=Object.values(x.c||{}),pk=Math.min(...c.map(v=>v.pk),...where.map(w=>w[0]),999),wk=Math.max(0,...c.map(v=>v.wk||0));
+  if(pk===1)b.push('👑 Reached No. 1');else if(pk<=10)b.push('🏆 Top 10 hit');else if(pk<=40)b.push('📈 Top 40');
+  if(wk>=10)b.push('⏳ '+wk+' weeks on the charts');if(where.some(w=>w[0]===1&&!/Torch Hot 100/.test(w[1])))b.push('🥇 No. 1 somewhere');
+  if(x.v>=1e8)b.push('💎 100M views');else if(x.v>=1e7)b.push('💿 10M views');else if(x.v>=1e6)b.push('🥇 1M views');
+  if(x.p&&(Date.now()-new Date(x.p+'T12:00:00'))/864e5<15)b.push('🆕 New this month');return b}
+function sgCredits(id){if(!PR)return null;const pr=[],wr=new Set();let gu='';(PR.producers||[]).forEach(p=>(p.songs||[]).forEach(s=>{if(s.id===id){pr.push(p);(s.wr||[]).forEach(w=>wr.add(w));if(s.gu)gu=s.gu}}));
+  const cr=Object.entries(PR.credits||{}).find(([k])=>k.endsWith(':'+id));const extra=cr?cr[1].filter(n=>!pr.some(p=>p.n===n)):[];return {pr,extra,wr:[...wr],gu}}
+async function sgCard(x,nm,top){const c=document.createElement('canvas');c.width=c.height=1080;const g=c.getContext('2d');
+  const bg=g.createLinearGradient(0,0,1080,1080);bg.addColorStop(0,'#0F172A');bg.addColorStop(1,'#2a0f1f');g.fillStyle=bg;g.fillRect(0,0,1080,1080);
+  const img=await new Promise(ok=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='https://i.ytimg.com/vi/'+x.id+'/hqdefault.jpg'});
+  if(img){try{g.save();g.beginPath();g.roundRect(90,150,900,506,28);g.clip();g.drawImage(img,0,45,480,270,90,150,900,506);g.restore()}catch(_){}}
+  const fl=g.createLinearGradient(0,0,1080,0);fl.addColorStop(0,'#FF3366');fl.addColorStop(.55,'#FF6600');fl.addColorStop(1,'#FFB800');
+  g.fillStyle=fl;g.font='900 64px Inter,Arial,sans-serif';g.fillText('TORCH',90,110);
+  g.font='800 120px Inter,Arial,sans-serif';g.fillText(top?'#'+top[0]:'▶',90,800);
+  g.fillStyle='#fff';g.font='700 40px Inter,Arial,sans-serif';g.fillText(top?'on '+top[1].replace(/^[^\w#]+/,''):'on TORCH',top?(90+g.measureText('#'+top[0]).width*3+40):230,790);
+  const fit=(t,f,max)=>{g.font=f;let s=t;while(g.measureText(s).width>max&&s.length>4)s=s.slice(0,-2);return s===t?t:s+'…'};
+  g.font='800 58px Inter,Arial,sans-serif';g.fillText(fit(nm,'800 58px Inter,Arial,sans-serif',900),90,890);
+  g.fillStyle='#cbd5e1';g.font='600 42px Inter,Arial,sans-serif';g.fillText(fit(x.a,'600 42px Inter,Arial,sans-serif',900),90,950);
+  g.fillStyle='#94a3b8';g.font='600 30px Inter,Arial,sans-serif';g.fillText('torchcharts.com',90,1020);
+  return new Promise(ok=>{try{c.toBlob(b=>ok(b),'image/png')}catch(_){ok(null)}})}
 function song(){const m=st.sg.match(/^(.+)\.([A-Za-z0-9_-]{6,})$/);if(!m){view.innerHTML='<p class="empty">Song not found.</p>';return}
-  const k=decodeURIComponent(m[1]),id=m[2];view.innerHTML='<p class="empty">Loading song…</p>';
+  const k=decodeURIComponent(m[1]),id=m[2],sg=st.sg;view.innerHTML='<p class="empty">Loading song…</p>';
   const all=[...Object.values(D.songs||{}).flat(),...(D.fresh||[])];const cx=all.find(x=>x.id===id)||{};
-  fetch('artists/'+encodeURIComponent(k)+'.json?v='+D.asof).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null).then(p=>{if(st.v!=='song')return;
+  fetch('artists/'+encodeURIComponent(k)+'.json?v='+D.asof).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(()=>null).then(p=>{if(st.v!=='song'||st.sg!==sg)return;
     const so=(p&&p.songs||[]).find(x=>x.id===id)||{};const x={...cx,...so,k,a:(p&&p.a)||cx.a||'',id};
     if(!x.t){view.innerHTML=`<p class="empty">Song not found. <a href="${yt(id)}" target="_blank" rel="noopener">Watch it on YouTube</a></p>`;return}
     const nm=songName(x);T(nm+' – '+x.a);
-    const ch=Object.entries(x.c||{});const g=x.g||(p&&p.g),sg=x.s||(p&&p.s);
+    const ch=Object.entries(x.c||{});const g=x.g||(p&&p.g),sgn=x.s||(p&&p.s);const where=sgWhere(id);const top=where[0];const wh=where.filter(w=>!ch.some(([n])=>n===w[1]));
+    const vh=x.vh||[],dd=vh.length>1?vh[vh.length-1][1]-vh[vh.length-2][1]:null;
     const more=(p&&p.songs||[]).filter(y=>y.id!==id).sort((a,b)=>(b.v||0)-(a.v||0)).slice(0,6);
+    const sim=[];{const seen=new Set([k]);for(const y of [...(D.songs[g]||[]),...(D.songs.All||[])])if(!seen.has(y.k)&&(y.s===sgn||y.g===g)){seen.add(y.k);sim.push(y);if(sim.length>=6)break}}
+    const q=encodeURIComponent(nm+' '+x.a);const bd=sgBadges(x,where);
+    const hist=ch.filter(([,c])=>(c.h||[]).filter(h=>h[1]!=null).length>1);
     view.innerHTML=`<div class="songpg"><a class="back" href="#artist-${esc(k)}">← ${esc(x.a)}</a>
     ${ytLite(id,nm)}
-    <h2>${esc(nm)}</h2><div class="by"><a href="#artist-${esc(k)}">${esc(x.a)}</a>${FT(x)}${g?' · '+GL(g,sg||g):''}${x.p?' · Released '+esc(fmtD(x.p)):''}${LY(x.a,x.t)}</div>
-    <div class="acts"><a class="btn" href="${yt(id)}" target="_blank" rel="noopener">Open on YouTube</a><button class="btn" type="button" id="sgsh">Share</button></div>
-    <div class="kpis"><div><b>${fmt(x.v||0)}</b><span>YouTube views</span></div>${x.w!=null?`<div><b>+${fmt(x.w)}</b><span>views this week</span></div>`:''}${ch.map(([n,c])=>`<div><b>${c.now?'#'+c.now:'–'}</b><span>${esc(n)}</span><small>Peak #${c.pk} · ${c.wk} wk${c.wk>1?'s':''}</small></div>`).join('')||(cx.r||cx.pk?`<div><b>#${cx.pk||cx.r}</b><span>Peak on the charts</span></div>`:'<div><b>–</b><span>Not on the charts this week</span></div>')}</div>
-    ${more.length?`<h3 class="sh">More from ${esc(x.a)}</h3><ol class="list" style="list-style:none">${more.map(y=>`<li class="row"><div class="rk" style="font-size:13px">▶</div>${thumb({...y,a:x.a})}<div><a class="ti" href="#song-${esc(k)}.${esc(y.id)}">${esc(songName({...y,a:x.a}))}</a><div class="by">${y.p?esc(fmtD(y.p)):''}</div></div><div class="nums"><b>${fmt(y.v)}</b>views</div></li>`).join('')}</ol>`:''}</div>`;
-    const sb=document.getElementById('sgsh');sb.onclick=async()=>{const u=location.href;try{if(navigator.share){await navigator.share({title:nm+' – '+x.a,url:u});return}await navigator.clipboard.writeText(u);sb.textContent='Link copied'}catch(_){}}})}
+    <h2>${esc(nm)}</h2><div class="by"><a href="#artist-${esc(k)}">${esc(x.a)}</a>${FT(x)}${g?' · '+GL(g,sgn||g):''}${x.p?' · Released '+esc(fmtD(x.p)):''}${LY(x.a,x.t)}</div>
+    ${bd.length?`<div class="sgbd">${bd.map(b=>`<span>${b}</span>`).join('')}</div>`:''}
+    <div class="acts"><span class="vote" id="sgvote"><button type="button" data-vv="1" aria-label="Vote up">▲ <b>–</b></button><button type="button" data-vv="-1" aria-label="Vote down">▼ <b>–</b></button></span>${fbtn('song',k+'.'+id)}<button class="btn" type="button" id="sgsh">Share</button><button class="btn g" type="button" id="sgcard">${top?'Share "#'+top[0]+' on TORCH" card':'Share card'}</button></div>
+    <p class="note" id="sgvn">Votes show what fans think. They never change the chart, which comes only from views.</p>
+    <h3 class="sh">Listen</h3><div class="slinks lsn"><a href="${yt(id)}" target="_blank" rel="noopener">▶ YouTube</a><a href="https://music.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">YouTube Music</a><a href="https://open.spotify.com/search/${q}" target="_blank" rel="noopener">Spotify</a><a href="https://music.apple.com/us/search?term=${q}" target="_blank" rel="noopener">Apple Music</a><a href="https://song.link/y/${esc(id)}" target="_blank" rel="noopener">All services</a></div>
+    <h3 class="sh">Views</h3><div class="kpis"><div><b>${fmt(x.v||0)}</b><span>all time</span></div>${x.w!=null?`<div><b>+${fmt(x.w)}</b><span>this week</span></div>`:''}${dd!=null&&dd>=0?`<div><b>+${fmt(dd)}</b><span>since yesterday</span></div>`:''}</div>
+    ${vh.length>2?sgLine(vh,false,'Total views over time'):''}
+    <h3 class="sh">Where it charts</h3>${where.length?`<div class="sgw">${wh.slice(0,24).map(([r,l,h])=>`<a href="${h}"><b>#${r}</b><span>${esc(l)}</span></a>`).join('')}</div>`:'<p class="note">Not on a chart this week.</p>'}
+    ${ch.length?`<div class="kpis">${ch.map(([n,c])=>`<div><b>${c.now?'#'+c.now:'–'}</b><span>${esc(n)}</span><small>Peak #${c.pk} · ${c.wk} wk${c.wk>1?'s':''}</small></div>`).join('')}</div>`:''}
+    ${hist.length?`<h3 class="sh">Chart history</h3>${hist.map(([n,c])=>`<p class="note">${esc(n)}</p>`+sgLine(c.h,true,n+' rank history')).join('')}`:''}
+    <div id="sgrev"></div><div id="sgalb"></div><div id="sgcr"></div><div id="sgnews"></div><div id="ashows"></div>
+    ${more.length?`<h3 class="sh">More from ${esc(x.a)}</h3><ol class="list" style="list-style:none">${more.map(y=>`<li class="row"><div class="rk" style="font-size:13px">▶</div>${thumb({...y,a:x.a})}<div><a class="ti" href="#song-${esc(k)}.${esc(y.id)}">${esc(songName({...y,a:x.a}))}</a><div class="by">${y.p?esc(fmtD(y.p)):''}</div></div><div class="nums"><b>${fmt(y.v)}</b>views</div></li>`).join('')}</ol>`:''}
+    ${sim.length?`<h3 class="sh">Similar songs</h3><ol class="list" style="list-style:none">${sim.map((y,i)=>songRow(y,i,false,'▶')).join('')}</ol>`:''}</div>`;
+    const S=()=>st.v==='song'&&st.sg===sg;
+    // Album it's on (Deezer discography)
+    loadDisco(k).then(j=>{const el=document.getElementById('sgalb');if(!el||!S()||!j||!j.al)return;const n=nrm(nm);
+      const r=j.al.filter(a=>(a.tr||[]).some(t=>nrm(t[0])===n)).sort((a,b)=>({album:0,ep:1,single:2,compile:3}[a.ty]??4)-({album:0,ep:1,single:2,compile:3}[b.ty]??4))[0];if(!r)return;
+      el.innerHTML=`<h3 class="sh">On the ${esc(DTY[r.ty]?DTY[r.ty].toLowerCase().replace(/s$/,''):'release')}</h3><a class="sgalb" href="#album-${r.id}-${esc(k)}">${r.c?`<img src="${DCV(r.c,250)}" alt="" loading="lazy" onerror="this.remove()">`:''}<div><b>${esc(r.ti)}</b><span>${esc((r.d||'').slice(0,4))}${r.lb?' · '+esc(r.lb):''}${r.n>1?' · '+r.n+' songs':''}</span></div></a>`});
+    // Credits (Genius) + official lyrics link
+    const crf=()=>{const el=document.getElementById('sgcr');if(!el||!S())return;const c=sgCredits(id);if(!c)return;const L=[];
+      if(c.pr.length||c.extra.length)L.push(`<div><b>Produced by</b> ${[...c.pr.map(p=>`<a href="#producer-${esc(p.k)}">${esc(p.n)}</a>`),...c.extra.map(esc)].join(', ')}</div>`);
+      if(c.wr.length)L.push(`<div><b>Written by</b> ${c.wr.map(esc).join(', ')}</div>`);
+      if(c.gu&&!hymnOf({a:x.a,t:x.t}))L.push(`<div><a class="lk" href="${esc(c.gu)}" target="_blank" rel="noopener">Official lyrics on Genius</a></div>`);
+      el.innerHTML=L.length?`<h3 class="sh">Credits</h3><div class="sgcr">${L.join('')}</div>`:''};
+    if(PR)crf();else{const t=setInterval(()=>{if(PR||!S()){clearInterval(t);crf()}},400)}
+    // Related news
+    const nwf=()=>{const el=document.getElementById('sgnews');if(!el||!S()||!NW)return;const a=nrm(x.a);if(a.length<3)return;const L=(NW.items||[]).filter(n=>(' '+nrm(n.t)+' ').includes(' '+a+' ')).slice(0,3);
+      el.innerHTML=L.length?`<h3 class="sh">In the news</h3><div class="nwg">${L.map(nwCard).join('')}</div>`:''};
+    if(NW)nwf();else loadNW().then(nwf);
+    // Upcoming shows
+    if(EV)ashows(k);else loadEV().then(()=>{if(S())ashows(k)});
+    // Share
+    const sb=document.getElementById('sgsh');sb.onclick=async()=>{const u=location.href;try{if(navigator.share){await navigator.share({title:nm+' – '+x.a,url:u});return}await navigator.clipboard.writeText(u);sb.textContent='Link copied'}catch(_){}};
+    const cb=document.getElementById('sgcard');cb.onclick=async()=>{cb.disabled=true;const b=await sgCard(x,nm,top);cb.disabled=false;if(!b)return;const f=new File([b],'torch-'+id+'.png',{type:'image/png'});
+      try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:nm+' on TORCH',url:location.href});return}}catch(_){return}
+      const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)};
+    tbVotes([id]).then(V=>{if(S())voteUI(id,V[id])});reviewsFill(id,k);
+  })}
+/* ---------- Torchbearer accounts (fans): sign in, name, follows + saved songs, song votes, newsletter ---------- */
+let TB=null,FOL=null;// TB={uid,email,name}; FOL=Set of "kind|key"
+function tbMe(){return sbLoad().then(sb=>sb.auth.getSession()).then(({data})=>{const s=data.session;if(!s){TB=null;FOL=new Set();return null}
+  if(TB&&TB.uid===s.user.id)return TB;return Promise.all([SBC.from('torchbearers').select(TBF+',alerts').eq('user_id',s.user.id),SBC.from('follows').select('kind,key')]).then(([{data:r},{data:f}])=>{const pr=(r&&r[0])||{};TB={...pr,uid:s.user.id,email:s.user.email,name:pr.name||''};FOL=new Set((f||[]).map(x=>x.kind+'|'+x.key));paintF();tbNav();return TB})}).catch(()=>null)}
+function tbNav(){const a=document.getElementById('tbnav');if(a)a.textContent=TB?(TB.name?'🔥 '+TB.name:'🔥 Account'):'Sign in';bell()}
+if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)))setTimeout(()=>tbMe(),800);
+function tbNeed(msg){const n=document.getElementById('tbneed');if(n)n.remove();const d=document.createElement('div');d.id='tbneed';d.className='tbneed';d.setAttribute('role','dialog');d.innerHTML=`<p>${esc(msg)}</p><a class="btn p" href="#torchbearer">Become a Torchbearer (free)</a><button class="btn g" type="button">Not now</button>`;document.body.appendChild(d);d.querySelector('button').onclick=()=>d.remove();d.querySelector('a').onclick=()=>d.remove()}
+const FKL={artist:'Follow',song:'Save',label:'Follow',producer:'Follow',outlet:'Follow'};
+const fbtn=(kind,key)=>`<button type="button" class="btn g fbtn" data-fk="${kind}" data-fkey="${esc(key)}">♡ ${FKL[kind]}</button>`;
+function paintF(){document.querySelectorAll('.fbtn').forEach(b=>{const on=!!(FOL&&FOL.has(b.dataset.fk+'|'+b.dataset.fkey));const t=on?(b.dataset.fk==='song'?'♥ Saved':'♥ Following'):'♡ '+FKL[b.dataset.fk];if(b.textContent!==t)b.textContent=t;if(b.getAttribute('aria-pressed')!==String(on))b.setAttribute('aria-pressed',on)})}
+let _fq=0;new MutationObserver(()=>{if(_fq)return;_fq=1;requestAnimationFrame(()=>{_fq=0;if(view.querySelector('.fbtn')){if(FOL)paintF();else tbMe()}})}).observe(view,{childList:true,subtree:true});
+document.addEventListener('click',async e=>{const b=e.target.closest('.fbtn');if(!b)return;const me=await tbMe();const kind=b.dataset.fk,key=b.dataset.fkey;
+  if(!me){tbNeed(kind==='song'?'Sign in as a Torchbearer to save songs to your favorites.':'Sign in as a Torchbearer to follow and get their news in one place.');return}
+  const id=kind+'|'+key,on=!FOL.has(id);on?FOL.add(id):FOL.delete(id);paintF();
+  const r=on?await SBC.from('follows').insert({user_id:me.uid,kind,key}):await SBC.from('follows').delete().eq('user_id',me.uid).eq('kind',kind).eq('key',key);
+  if(r.error&&!/duplicate/i.test(r.error.message)){on?FOL.delete(id):FOL.add(id);paintF()}else try{gtag('event',on?'follow':'unfollow',{kind})}catch(_){}});
+function tbVotes(ids){return sbRest('rpc/song_vote_counts',{method:'POST',body:JSON.stringify({ids})}).then(l=>{const o={};(l||[]).forEach(r=>o[r.song_id]=r);return o}).catch(()=>({}))}
+function voteUI(id,c){const el=document.getElementById('sgvote');if(!el)return;c=c||{up:0,down:0};let mine=0;
+  const paint=()=>{const [u,d]=el.querySelectorAll('button');u.querySelector('b').textContent=fmt(+c.up||0);d.querySelector('b').textContent=fmt(+c.down||0);u.setAttribute('aria-pressed',mine===1);d.setAttribute('aria-pressed',mine===-1)};paint();
+  tbMe().then(me=>{if(!me)return;SBC.from('song_votes').select('v').eq('song_id',id).then(({data})=>{mine=(data&&data[0]&&data[0].v)||0;paint()})});
+  el.querySelectorAll('button').forEach(b=>b.onclick=async()=>{const me=await tbMe();if(!me){tbNeed('Sign in as a Torchbearer to vote on songs.');return}
+    const v=+b.dataset.vv,was=mine;if(was===1)c.up--;if(was===-1)c.down--;
+    if(was===v){mine=0;paint();await SBC.from('song_votes').delete().eq('song_id',id).eq('user_id',me.uid)}
+    else{mine=v;if(v===1)c.up++;else c.down++;paint();const {error}=await SBC.from('song_votes').upsert({user_id:me.uid,song_id:id,v,updated_at:new Date().toISOString()});if(error){document.getElementById('sgvn').textContent='Voting is not switched on yet.'}}})}
+function tbSignIn(){return `<form class="sform" id="tbin"><label>Email<input type="email" name="e" required autocomplete="email"></label><button class="btn p">Email me a sign-in link</button><p class="note" id="tbmsg">No password. Open the link on this same device and browser. You'll also get the free weekly TORCH email (unsubscribe anytime).</p></form>`}
+function tbWire(){const f=document.getElementById('tbin');if(!f)return;f.onsubmit=e=>{e.preventDefault();const m=document.getElementById('tbmsg');m.textContent='Sending…';
+  SBC.auth.signInWithOtp({email:f.e.value.trim(),options:{emailRedirectTo:location.origin+location.pathname+'#torchbearer'}}).then(({error})=>{m.textContent=error?'That did not work: '+error.message:'Check your email for the sign-in link.'})}}
+const songById=id=>{for(const l of [D.songs.All||[],...Object.values(D.songs),D.fresh||[]]){const x=l.find(y=>y.id===id);if(x)return x}return null};
+const NAMEP='[A-Za-z0-9 ._\\-]{2,24}';
+function torchbearer(){view.innerHTML='<p class="empty">Loading…</p>';
+  tbMe().then(me=>{if(st.v!=='torchbearer')return;if(location.search.includes('code='))history.replaceState(null,'',location.pathname+location.hash);
+    if(!me){view.innerHTML=`<div class="vh"><div><h2>Become a Torchbearer</h2><p>A free TORCH account for fans of Christian music and media.</p></div></div>
+      <ul class="tbperks"><li>♥ Save songs to your favorites</li><li>🔥 Follow artists, record labels, producers, media outlets, creators and churches</li><li>▲▼ Vote on songs (votes never change the chart)</li><li>✉️ The weekly TORCH email: the new chart, biggest movers, new releases, news and shows</li></ul>${tbSignIn()}`;tbWire();return}
+    if(!me.name){view.innerHTML=`<div class="vh"><div><h2>Pick your Torchbearer name</h2><p>2 to 24 letters, numbers, spaces, dots, dashes or underscores. You can change it later.</p></div></div><form class="sform" id="tbn"><label>Display name<input name="n" required minlength="2" maxlength="24" pattern="${NAMEP}"></label><button class="btn p">Save</button><p class="note" id="tbnm"></p></form>`;
+      document.getElementById('tbn').onsubmit=e=>{e.preventDefault();const n=e.target.n.value.trim(),m=document.getElementById('tbnm');m.textContent='Saving…';SBC.from('torchbearers').upsert({user_id:me.uid,name:n}).then(({error})=>{if(error){m.textContent=/duplicate|unique/i.test(error.message)?'That name is taken. Try another.':/relation|schema|exist/i.test(error.message)?'Torchbearer accounts are not switched on yet. Check back soon.':'That did not work: '+error.message;return}TB.name=n;try{gtag('event','sign_up',{method:'torchbearer'})}catch(_){}render()})};return}
+    Promise.all([SBC.from('follows').select('kind,key,created_at').order('created_at',{ascending:false}),SBC.from('newsletter').select('subscribed').eq('user_id',me.uid)]).then(([{data:fl},{data:nl}])=>{if(st.v!=='torchbearer')return;fl=fl||[];
+      const of=k=>fl.filter(f=>f.kind===k).map(f=>f.key);
+      const arts=of('artist').map(k=>D.index.find(x=>x.k===k)).filter(Boolean);
+      const card=(h,n,img,sub)=>`<a href="${h}"><div class="ph"><div style="background:${col(n)}">${esc(n[0]||'?')}${img?`<img src="${esc(img)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div></div><b>${esc(n)}</b>${sub?`<span>${esc(sub)}</span>`:''}</a>`;
+      const grid=(L,empty)=>L.length?`<div class="harts">${L.join('')}</div>`:`<p class="note">${empty}</p>`;
+      const labs=of('label').map(k=>{const l=LB&&LB.m[k];return card('#label-'+esc(k),l?l.n:k,l&&l.lo,'Label')});
+      const prods=of('producer').map(k=>{const p=PR&&PR.by[k];return card('#producer-'+esc(k),p?p.n:k,p&&p.im,'Producer')});
+      const outs=of('outlet').map(k=>{const o=M&&M.outlets[k];return card('#outlet-'+esc(k),o?o.n:k,'',o?o.cat:'')});
+      const sgs=of('song');const sub=nl&&nl[0]?nl[0].subscribed:null;
+      view.innerHTML=`<div class="vh"><div><h2>🔥 ${esc(me.name)}</h2><p>Torchbearer · signed in as ${esc(me.email)} · <a class="lk" href="#" id="tbout">Sign out</a></p></div></div>
+      ${badgeRow(tbBadges(me,{saved:sgs.length,follows:fl.length-sgs.length}))}<div class="pills" style="margin:10px 0"><a class="pill" href="#feed">🔔 My TORCH feed</a><a class="pill" href="#u-${esc(encodeURIComponent(me.name))}">👤 Public profile</a></div>
+      <div class="kpis"><div><b>${sgs.length}</b><span>saved songs</span></div><div><b>${arts.length}</b><span>artists followed</span></div><div><b>${labs.length+prods.length+outs.length}</b><span>labels, producers and media followed</span></div></div>
+      <h3 class="sh">Saved songs</h3>${sgs.length?`<ol class="list" style="list-style:none">${sgs.map(key=>{const i=key.lastIndexOf('.'),ak=key.slice(0,i),id=key.slice(i+1);const x=songById(id)||{id,k:ak,a:(D.index.find(y=>y.k===ak)||{}).a||ak,t:'Saved song'};return `<li class="row"><div class="rk" style="font-size:13px">♥</div>${thumb(x)}<div><a class="ti" href="#song-${esc(ak)}.${esc(id)}">${esc(songName(x))}</a><div class="by"><a href="#artist-${esc(ak)}">${esc(x.a)}</a></div></div>${fbtn('song',key)}</li>`}).join('')}</ol>`:'<p class="note">Tap ♡ Save on any song page.</p>'}
+      <h3 class="sh">Artists</h3>${grid(arts.map(a=>card('#artist-'+esc(a.k),a.a,D.av&&D.av[a.k]?AVU(D.av[a.k],240):'',a.g)),'Tap ♡ Follow on any artist page.')}
+      <h3 class="sh">Record labels</h3>${grid(labs,'Tap ♡ Follow on any label page.')}
+      <h3 class="sh">Producers</h3>${grid(prods,'Tap ♡ Follow on any producer page.')}
+      <h3 class="sh">Media, creators and churches</h3>${grid(outs,'Tap ♡ Follow on any outlet, creator or church page.')}
+      <h3 class="sh">Weekly TORCH email</h3>${sub===null?'<p class="note">The newsletter list is not switched on yet.</p>':`<label class="tbnl"><input type="checkbox" id="tbnl" ${sub?'checked':''}> Send me the weekly TORCH email: the new chart, biggest movers, new releases, news and upcoming shows.</label><p class="note" id="tbnlm"></p>`}
+      <h3 class="sh">Your public profile</h3><p class="note">Anyone can see this at <a class="lk" href="#u-${esc(encodeURIComponent(me.name))}">your profile page</a>. Leave a box empty to keep it off.</p>
+      <form class="sform tbedit" id="tbn"><div class="avrow">${tbAv(me,1)}<label>Profile photo (JPG, PNG or WebP, up to 2 MB)<input type="file" name="ph" accept="image/jpeg,image/png,image/webp"></label></div>
+      <label>Username<input name="n" value="${esc(me.name)}" required minlength="2" maxlength="24" pattern="${NAMEP}"></label>
+      <label>Real name (optional, shown instead of your username if you add it)<input name="rn" value="${esc(me.real_name||'')}" maxlength="60" autocomplete="name"></label>
+      <label>About you<textarea name="bio" maxlength="300" rows="3">${esc(me.bio||'')}</textarea></label>
+      <label>Website (https://…)<input name="website" type="url" pattern="https://.*" maxlength="200" value="${esc(me.website||'')}"></label>
+      <label>Instagram handle<input name="instagram" maxlength="30" pattern="@?[A-Za-z0-9._]+" value="${esc(me.instagram||'')}"></label>
+      <label>TikTok handle<input name="tiktok" maxlength="31" pattern="@?[A-Za-z0-9._]+" value="${esc(me.tiktok||'')}"></label>
+      <label>X handle<input name="x" maxlength="16" pattern="@?[A-Za-z0-9_]+" value="${esc(me.x||'')}"></label>
+      <label>YouTube handle<input name="youtube" maxlength="61" pattern="@?[A-Za-z0-9._\-]+" value="${esc(me.youtube||'')}"></label>
+      <label class="tbnl"><input type="checkbox" name="al" ${me.alerts!==false?'checked':''}> Email me alerts when artists I follow drop a new song, chart, or announce a show</label>
+      <button class="btn p">Save profile</button><p class="note" id="tbnm"></p></form>`;
+      document.getElementById('tbout').onclick=e=>{e.preventDefault();TB=null;FOL=null;SBC.auth.signOut().then(()=>{tbNav();render()})};
+      const nb=document.getElementById('tbnl');if(nb)nb.onchange=()=>SBC.from('newsletter').update({subscribed:nb.checked,updated_at:new Date().toISOString()}).eq('user_id',me.uid).then(({error})=>{document.getElementById('tbnlm').textContent=error?'That did not save: '+error.message:nb.checked?'You are on the list.':'You are unsubscribed.'});
+      document.getElementById('tbn').onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById('tbnm');m.textContent='Saving…';
+        const h=v=>{v=f[v].value.trim().replace(/^@/,'');return v||null};const o={name:f.n.value.trim(),real_name:f.rn.value.trim()||null,bio:f.bio.value.trim()||null,website:f.website.value.trim()||null,instagram:h('instagram'),tiktok:h('tiktok'),x:h('x'),youtube:f.youtube.value.trim()||null,alerts:f.al.checked};
+        const file=f.ph.files[0];if(file){if(file.size>2097152){m.textContent='That photo is over 2 MB.';return}const path=me.uid+'/avatar-'+Date.now()+'.'+(file.type.split('/')[1]||'jpg');
+          const up=await SBC.storage.from('avatars').upload(path,file,{upsert:true,contentType:file.type});if(up.error){m.textContent='The photo did not upload: '+up.error.message;return}o.avatar=SB_URL+'/storage/v1/object/public/avatars/'+path}
+        const {error}=await SBC.from('torchbearers').update(o).eq('user_id',me.uid);if(error){m.textContent=/duplicate|unique/i.test(error.message)?'That username is taken.':'That did not save: '+error.message;return}Object.assign(TB,o);tbNav();m.textContent='Saved.';if(file)render()}})})}
+/* Newsletter sign-up for anyone (footer), no account needed. */
+function nlForm(){const f=document.getElementById('nlf');if(!f)return;f.onsubmit=e=>{e.preventDefault();const m=document.getElementById('nlm'),em=f.e.value.trim().toLowerCase();m.textContent='Adding you…';
+  sbRest('newsletter',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({email:em,source:'form'})}).then(()=>{m.textContent='You are on the list. See you Friday.';f.reset();try{gtag('event','newsletter_signup')}catch(_){}},s=>{m.textContent=s===409?'You are already on the list.':'That did not work. Try again in a minute.'})}}
+
+/* ---------- Public profiles, badges, reviews, My TORCH feed, alerts, news tips (Dec 19) ---------- */
+const TBF='user_id,name,real_name,avatar,bio,website,instagram,tiktok,x,youtube,created_at';
+function tbBadges(p,s){const b=[];s=s||{};if(p&&p.created_at&&p.created_at<'2027-04-01')b.push(['🔥','Founding Torchbearer','Joined TORCH during the beta']);
+  if(+s.saved>=10)b.push(['♥','Collector','10+ saved songs']);if(+s.follows>=25)b.push(['🧭','Superfan','Follows 25+ artists, labels, producers or outlets']);
+  if(+s.reviews>=25)b.push(['🏅','Top Critic','25+ song reviews']);else if(+s.reviews>=5)b.push(['✍️','Critic','5+ song reviews']);
+  if(+s.votes>=50)b.push(['📣','Voice of the People','50+ song votes']);return b}
+const badgeRow=b=>b.length?`<div class="sgbd">${b.map(([e,n,t])=>`<span title="${esc(t)}">${e} ${esc(n)}</span>`).join('')}</div>`:'';
+const tbAv=(p,big)=>`<div class="art${big?' big':''} tbav" style="background:${col(p.name||'?')}" aria-hidden="true">${esc((p.name||'?')[0].toUpperCase())}${p.avatar?`<img src="${esc(p.avatar)}" alt="" onerror="this.remove()">`:''}</div>`;
+const tbLinks=p=>{const L=[['website','Website',''],['instagram','Instagram','https://www.instagram.com/'],['tiktok','TikTok','https://www.tiktok.com/@'],['x','X','https://x.com/'],['youtube','YouTube','https://www.youtube.com/']].filter(([k])=>p[k]);return L.length?`<div class="slinks">${L.map(([k,n,u])=>`<a href="${esc(u+(k==='youtube'&&!/^@/.test(p[k])?'@':'')+p[k])}" target="_blank" rel="noopener nofollow ugc">${n}</a>`).join('')}</div>`:''};
+const stars=r=>`<b class="rt">${r}<small>/10</small></b>`;
+/* Song reviews */
+function reviewsFill(id,k){const el=document.getElementById('sgrev');if(!el)return;
+  sbRest('reviews?song_id=eq.'+encodeURIComponent(id)+'&select=user_id,rating,body,updated_at&order=updated_at.desc&limit=50').catch(()=>null).then(async R=>{if(!el.isConnected)return;
+    if(R===null){el.innerHTML='';return}const ids=[...new Set(R.map(r=>r.user_id))];
+    const P=ids.length?await sbRest('torchbearers?user_id=in.('+ids.join(',')+')&select=user_id,name,avatar').catch(()=>[]):[];const pm={};P.forEach(p=>pm[p.user_id]=p);
+    const me=await tbMe();const mine=me&&R.find(r=>r.user_id===me.uid);const avg=R.length?(R.reduce((a,r)=>a+r.rating,0)/R.length):0;
+    el.innerHTML=`<h3 class="sh">Fan reviews ${R.length?`<small class="rtavg">${avg.toFixed(1)}/10 · ${R.length} review${R.length>1?'s':''}</small>`:''}</h3>
+    <p class="note">Reviews are what Torchbearers think. They never change the chart.</p>
+    ${me&&me.name?`<form class="sform rvf" id="rvf"><label>Your rating<select name="r" required><option value="">Pick 1 to 10</option>${[10,9,8,7,6,5,4,3,2,1].map(n=>`<option${mine&&mine.rating===n?' selected':''}>${n}</option>`).join('')}</select></label><label>Your review (optional)<textarea name="b" maxlength="1500" rows="3" placeholder="What does this song mean to you?">${esc(mine&&mine.body||'')}</textarea></label><button class="btn p">${mine?'Update review':'Post review'}</button>${mine?' <button class="btn g" type="button" id="rvdel">Delete</button>':''}<p class="note" id="rvm"></p></form>`:`<p><button class="btn g" type="button" id="rvjoin">✍️ Rate this song</button></p>`}
+    ${R.length?`<ol class="rvl">${R.map(r=>{const p=pm[r.user_id]||{name:'Torchbearer'};return `<li>${tbAv(p)}<div><a class="ti" href="#u-${esc(encodeURIComponent(p.name))}">${esc(p.name)}</a> ${stars(r.rating)}<small> · ${esc(fmtD(r.updated_at.slice(0,10)))}</small>${r.body?`<p>${esc(r.body)}</p>`:''}</div></li>`}).join('')}</ol>`:''}`;
+    const j=document.getElementById('rvjoin');if(j)j.onclick=()=>tbNeed(me?'Pick your Torchbearer name first, then you can review songs.':'Sign in as a Torchbearer to rate and review songs.');
+    const f=document.getElementById('rvf');if(f)f.onsubmit=async e=>{e.preventDefault();const m=document.getElementById('rvm');m.textContent='Saving…';
+      const {error}=await SBC.from('reviews').upsert({user_id:me.uid,song_id:id,artist_key:k,rating:+f.r.value,body:f.b.value.trim()||null,updated_at:new Date().toISOString()});
+      if(error){m.textContent=/relation|schema|exist/i.test(error.message)?'Reviews are not switched on yet.':'That did not save: '+error.message;return}try{gtag('event','review',{rating:+f.r.value})}catch(_){}reviewsFill(id,k)};
+    const d=document.getElementById('rvdel');if(d)d.onclick=async()=>{await SBC.from('reviews').delete().eq('user_id',me.uid).eq('song_id',id);reviewsFill(id,k)}})}
+/* Public profile: #u-<name> */
+function uprof(){const nm=decodeURIComponent(st.un||'');view.innerHTML='<p class="empty">Loading profile…</p>';
+  sbRest('torchbearers?name=ilike.'+encodeURIComponent(nm.replace(/[%_*]/g,''))+'&select='+TBF).catch(()=>[]).then(async L=>{if(st.v!=='uprof')return;const p=L[0];
+    if(!p){view.innerHTML='<p class="empty">We could not find that Torchbearer.</p>';return}T(p.real_name||p.name);
+    const [s]=await sbRest('rpc/tb_stats',{method:'POST',body:JSON.stringify({uid:p.user_id})}).catch(()=>[{}]);
+    const R=await sbRest('reviews?user_id=eq.'+p.user_id+'&select=song_id,artist_key,rating,body,updated_at&order=updated_at.desc&limit=30').catch(()=>[]);if(st.v!=='uprof')return;
+    view.innerHTML=`<div class="ahead">${tbAv(p,1)}<div><h2>${esc(p.real_name||p.name)}</h2><div class="by">${p.real_name?'@'+esc(p.name)+' · ':''}Torchbearer since ${esc(fmtD(p.created_at.slice(0,10)))}</div></div></div>
+    ${badgeRow(tbBadges(p,s))}${p.bio?`<p class="bio">${esc(p.bio)}</p>`:''}${tbLinks(p)}
+    <div class="kpis"><div><b>${fmt(+(s&&s.reviews)||0)}</b><span>reviews</span></div><div><b>${fmt(+(s&&s.saved)||0)}</b><span>saved songs</span></div><div><b>${fmt(+(s&&s.follows)||0)}</b><span>following</span></div></div>
+    <h3 class="sh">Reviews</h3>${R.length?`<ol class="list" style="list-style:none">${R.map(r=>{const x=songById(r.song_id)||{id:r.song_id,k:r.artist_key,a:(D.index.find(y=>y.k===r.artist_key)||{}).a||r.artist_key,t:'Song'};return `<li class="row"><div class="rk">${stars(r.rating)}</div>${thumb(x)}<div><a class="ti" href="#song-${esc(r.artist_key)}.${esc(r.song_id)}">${esc(songName(x))}</a><div class="by">${esc(x.a)}</div>${r.body?`<p class="rvb">${esc(r.body)}</p>`:''}</div></li>`}).join('')}</ol>`:'<p class="note">No reviews yet.</p>'}`})}
+/* My TORCH feed + alerts */
+function feedItems(){if(!FOL)return [];const has=(k,x)=>FOL.has(k+'|'+x),out=[];const A=new Set([...FOL].filter(x=>x.startsWith('artist|')).map(x=>x.slice(7)));
+  const lab=k=>LB&&LB.by&&LB.by[k];const prodOf={};if(PR)(PR.producers||[]).forEach(p=>{if(has('producer',p.k))(p.songs||[]).forEach(s=>prodOf[s.id]=p)});
+  (D.fresh||[]).forEach(x=>{const why=A.has(x.k)?x.a:has('label',lab(x.k))?(LB.m[lab(x.k)]||{}).n:prodOf[x.id]?prodOf[x.id].n:null;if(why)out.push({d:x.p,ty:'🆕 New release',h:SPG(x),t:songName(x)+' – '+x.a,s:'Because you follow '+why,img:'https://i.ytimg.com/vi/'+x.id+'/mqdefault.jpg'})});
+  (D.songs.All||[]).forEach((x,i)=>{if(A.has(x.k)&&i<100)out.push({d:D.asof,ty:i===0?'👑 No. 1':'📊 On the chart',h:SPG(x),t:`#${i+1} ${songName(x)} – ${x.a}`,s:x.lw?(x.lw>i+1?`▲ up ${x.lw-i-1} on the Torch Hot 100`:x.lw<i+1?`▼ down ${i+1-x.lw} on the Torch Hot 100`:'Holding steady on the Torch Hot 100'):'New on the Torch Hot 100',img:'https://i.ytimg.com/vi/'+x.id+'/mqdefault.jpg'})});
+  if(NW){const names=[...A].map(k=>[k,(D.index.find(y=>y.k===k)||{}).a]).filter(x=>x[1]&&x[1].length>2);const onames=M?Object.values(M.outlets).filter(o=>has('outlet',o.k)).map(o=>o.n):[];
+    (NW.items||[]).forEach(n=>{const t=' '+nrm(n.t)+' ',a=names.find(([,nm])=>t.includes(' '+nrm(nm)+' '));const o=onames.includes(n.o);if(a||o)out.push({d:(n.d||'').slice(0,10),ty:'📰 News',h:n.u,ext:1,t:n.t,s:n.o+(a?' · about '+a[1]:''),img:n.im})})}
+  if(EV)(EV.events||[]).forEach(e=>{if(A.has(e.k)||(e.ks||[]).some(k=>A.has(k)))out.push({d:e.d,ty:'🎟 Show',h:e.u,ext:1,t:e.a+(e.tour?' – '+e.tour:''),s:[fmtD(e.d),e.v,e.c,e.r].filter(Boolean).join(' · '),img:e.im,fut:1})});
+  return out.sort((a,b)=>a.fut&&b.fut?String(a.d).localeCompare(String(b.d)):String(b.d).localeCompare(String(a.d)))}
+const FSEEN='torch-feed-seen';
+function alertCount(){const seen=localStorage.getItem(FSEEN)||'';return feedItems().filter(x=>!x.fut&&x.d&&x.d>seen&&x.ty!=='📊 On the chart').length}
+function bell(){const b=document.getElementById('tbbell');if(!b)return;if(!TB){b.hidden=true;return}b.hidden=false;const n=alertCount();b.querySelector('b').textContent=n>99?'99+':n;b.querySelector('b').hidden=!n;b.setAttribute('aria-label',n?n+' new for you':'My TORCH')}
+function feed(){view.innerHTML='<p class="empty">Loading your feed…</p>';
+  Promise.all([tbMe(),NW||loadNW(),EV||loadEV(),M||(MP||(MP=fetch('media.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{M=j}).catch(()=>{MP=null})))]).then(([me])=>{if(st.v!=='feed')return;
+    if(!me){view.innerHTML=`<div class="vh"><div><h2>My TORCH</h2><p>Your own feed: new releases, chart moves, news and shows from the artists, labels, producers and outlets you follow.</p></div></div>${tbSignIn()}`;tbWire();return}
+    const L=feedItems(),seen=localStorage.getItem(FSEEN)||'';const up=L.filter(x=>x.fut),rest=L.filter(x=>!x.fut);
+    const row=x=>`<li class="fdi${!x.fut&&x.d>seen&&x.ty!=='📊 On the chart'?' new':''}"><a href="${esc(x.h)}"${x.ext?' target="_blank" rel="noopener"':''}><span class="fim">${x.img?`<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span><div><small>${x.ty}${x.d&&!x.fut?' · '+esc(fmtD(x.d)):''}</small><b>${esc(x.t)}</b><span>${esc(x.s)}</span></div></a></li>`;
+    view.innerHTML=`<div class="vh"><div><h2>My TORCH</h2><p>New releases, chart moves, news and shows from everything you follow. <a class="lk" href="#torchbearer">Edit what you follow</a></p></div></div>
+    ${FOL.size?'':'<p class="empty">Follow some artists, labels, producers or outlets and their news shows up here.</p>'}
+    ${up.length?`<h3 class="sh">Upcoming shows</h3><ol class="fdl">${up.slice(0,12).map(row).join('')}</ol>`:''}
+    ${rest.length?`<h3 class="sh">Latest</h3><ol class="fdl">${rest.slice(0,80).map(row).join('')}</ol>`:FOL.size?'<p class="note">Nothing new from what you follow yet. Check back after the next chart.</p>':''}`;
+    localStorage.setItem(FSEEN,new Date().toISOString().slice(0,10)+'z');bell()})}
+/* News tips */
+function tip(){view.innerHTML=`<div class="vh"><div><h2>💡 Send TORCH a news tip</h2><p>New music coming, a tour, an award, a story the Christian music world should know about? Tell us. Every tip is read by a person before anything goes up.</p></div></div>
+  <form class="sform" id="tipf"><label>The tip<textarea name="t" required minlength="10" maxlength="3000" rows="6" placeholder="What happened, who it's about, and when"></textarea></label><label>Link (optional)<input name="u" type="url" maxlength="400" placeholder="https://"></label><label>Your email (so we can follow up)<input name="e" type="email" maxlength="200" autocomplete="email"></label><label class="tbnl"><input type="checkbox" name="anon"> Keep me anonymous if this is published</label><button class="btn p">Send tip</button><p class="note" id="tipm"></p></form>`;
+  tbMe().then(me=>{const f=document.getElementById('tipf');if(me&&f&&!f.e.value)f.e.value=me.email});
+  document.getElementById('tipf').onsubmit=e=>{e.preventDefault();const f=e.target,m=document.getElementById('tipm');m.textContent='Sending…';const d={tip:f.t.value.trim(),link:f.u.value.trim(),anonymous:f.anon.checked,torchbearer:TB&&TB.name||''};
+    Promise.allSettled([sbSave('Torch news tip',d,f.e.value.trim()),fetch('https://formsubmit.co/ajax/'+SUBMIT_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'TORCH news tip',...d,email:f.e.value.trim()})})]).then(r=>{if(r.some(x=>x.status==='fulfilled'&&(!x.value||x.value.ok!==false))){f.reset();m.textContent='Thank you. Your tip was sent to the TORCH team.';try{gtag('event','news_tip')}catch(_){}}else m.textContent='That did not send. Please try again in a minute.'})}}
+
 function render(){T(VT[st.v]);
   {const pg=st.v+location.hash;if(pg!==_lastPage){_lastPage=pg;if(!(st.v==='symbols'&&st.sy))scrollTo(0,0)}}
   document.querySelectorAll('.nav a').forEach(a=>{if(a.dataset.v===st.v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
@@ -887,6 +1117,7 @@ function render(){T(VT[st.v]);
   if(st.v==='artist'){document.getElementById('subs').innerHTML='';return artist()}
   if(st.v==='album'){document.getElementById('subs').innerHTML='';return album()}
   if(st.v==='song'){document.getElementById('subs').innerHTML='';return song()}
+  if(['torchbearer','uprof','feed','tip'].includes(st.v)){document.getElementById('ctl').style.display='none';document.getElementById('subs').innerHTML='';msClose();return ({torchbearer,uprof,feed,tip})[st.v]()}
   if(st.v==='search'){document.getElementById('subs').innerHTML='';return search()}
   ({songs,artists,new:fresh,promote,rising})[st.v]();
 }
@@ -1057,10 +1288,10 @@ function churchInfo(o){const c=o.ci||{},R=[];
   if(o.web)R.push(['Website',`<a href="https://${esc(o.web)}" target="_blank" rel="noopener">${esc(o.web)}</a>`]);
   if(o.nv)R.push(['Videos on YouTube',fmt(o.nv)]);
   return `<div class="cinfo">${R.map(([k,v])=>`<div><span>${k}</span><b>${v}</b></div>`).join('')}</div><p class="note">Is this your church? <a class="lk" href="#submit">Send us updates</a> for the pastor, address, service times and more.</p>`}
-function route(){const h=location.hash.slice(1);try{gtag('event','page_view',{page_location:location.href,page_path:location.pathname+(h?'#'+h:''),page_title:document.title})}catch(e){}if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}if(h==='account'||h.startsWith('account-')){st.v='account';st.ack=h.slice(8);render();scrollTo(0,0);return}if(h.startsWith('checkout-')){st.v='checkout';st.co=h.slice(9);render();scrollTo(0,0);return}if(h.startsWith('hymn-')){st.v='hymn';st.hy=h.slice(5);st.n=50;render();scrollTo(0,0);return}if(h.startsWith('label-')){st.v='label';st.lk=h.slice(6);render();scrollTo(0,0);return}if(h.startsWith('producer-')){st.v='producer';st.pk=h.slice(9);render();scrollTo(0,0);return}if(h.startsWith('outlet-')){st.v='outlet';st.ok=h.slice(7);render();scrollTo(0,0);return}if(/^(country|language|genre)-/.test(h)){const m=h.indexOf('-');st.v='insight';st.ins=[h.slice(0,m),decodeURIComponent(h.slice(m+1))];render();scrollTo(0,0);return}if(h.startsWith('song-')){st.v='song';st.sg=h.slice(5);render();scrollTo(0,0);return}if(h.startsWith('album-')){st.v='album';st.alb=h.slice(6);render();scrollTo(0,0);return}if(h==='symbols'||h.startsWith('symbols-')){st.v='symbols';st.sy=h.slice(8);render();if(!st.sy)scrollTo(0,0);return}if(h==='search'){st.v='search';st.q=document.getElementById('gq').value;render();return}msClose();st.v=['home','songs','artists','rising','new','media','creators','producers','promote','news','events','submit','contact','about','countries','thanks','shorts','churches','hymns','campaign','labels'].includes(h)?h:'home';st.n=50;render();scrollTo(0,0)}
+function route(){const h=location.hash.slice(1);try{gtag('event','page_view',{page_location:location.href,page_path:location.pathname+(h?'#'+h:''),page_title:document.title})}catch(e){}if(h.startsWith('artist-')){st.v='artist';st.ak=h.slice(7);render();scrollTo(0,0);return}if(h==='account'||h.startsWith('account-')){st.v='account';st.ack=h.slice(8);render();scrollTo(0,0);return}if(h.startsWith('checkout-')){st.v='checkout';st.co=h.slice(9);render();scrollTo(0,0);return}if(h.startsWith('hymn-')){st.v='hymn';st.hy=h.slice(5);st.n=50;render();scrollTo(0,0);return}if(h.startsWith('label-')){st.v='label';st.lk=h.slice(6);render();scrollTo(0,0);return}if(h.startsWith('producer-')){st.v='producer';st.pk=h.slice(9);render();scrollTo(0,0);return}if(h.startsWith('outlet-')){st.v='outlet';st.ok=h.slice(7);render();scrollTo(0,0);return}if(/^(country|language|genre)-/.test(h)){const m=h.indexOf('-');st.v='insight';st.ins=[h.slice(0,m),decodeURIComponent(h.slice(m+1))];render();scrollTo(0,0);return}if(h.startsWith('u-')){st.v='uprof';st.un=h.slice(2);render();scrollTo(0,0);return}if(h.startsWith('song-')){st.v='song';st.sg=h.slice(5);render();scrollTo(0,0);return}if(h.startsWith('album-')){st.v='album';st.alb=h.slice(6);render();scrollTo(0,0);return}if(h==='symbols'||h.startsWith('symbols-')){st.v='symbols';st.sy=h.slice(8);render();if(!st.sy)scrollTo(0,0);return}if(h==='search'){st.v='search';st.q=document.getElementById('gq').value;render();return}msClose();st.v=['home','songs','artists','rising','new','media','creators','producers','promote','news','events','submit','contact','about','countries','thanks','shorts','churches','hymns','campaign','labels','torchbearer','feed','tip'].includes(h)?h:'home';st.n=50;render();scrollTo(0,0)}
 function tabsOn(){const t=['home'].includes(st.v)?'home':['media','creators','churches','outlet'].includes(st.v)?'media':st.v==='search'?'search':['songs','artists','rising','new','shorts','producers','artist','producer','insight','countries','labels','label','hymn'].includes(st.v)?'songs':'more';document.querySelectorAll('.tabs a').forEach(a=>{if(a.dataset.t===t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')})}
 function msClose(){const m=document.getElementById('msheet');if(m)m.remove()}
-function msOpen(){if(document.getElementById('msheet')){msClose();return}const m=document.createElement('div');m.id='msheet';m.className='msheet';m.innerHTML=`<input id="mq" type="search" placeholder="Search TORCH" enterkeyhint="search">${[['songs','Songs'],['artists','Top artists'],['rising','Rising'],['new','New releases'],['shorts','Shorts'],['hymns','Classic hymns'],['creators','Creators'],['churches','Churches'],['producers','Producers'],['labels','Record labels'],['countries','Countries'],['news','News'],['events','Events'],['promote','Promote'],['submit','Submit'],['about','About us'],['contact','Contact'],['account','Artist sign in']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')}`;document.body.appendChild(m);m.querySelector('#mq').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value;msClose();document.getElementById('gq').value=q;st.q=q;location.hash='search';if(location.hash==='#search'){render();scrollTo(0,0)}}})}
+function msOpen(){if(document.getElementById('msheet')){msClose();return}const m=document.createElement('div');m.id='msheet';m.className='msheet';m.innerHTML=`<input id="mq" type="search" placeholder="Search TORCH" enterkeyhint="search">${[['songs','Songs'],['artists','Top artists'],['rising','Rising'],['new','New releases'],['shorts','Shorts'],['hymns','Classic hymns'],['creators','Creators'],['churches','Churches'],['producers','Producers'],['labels','Record labels'],['countries','Countries'],['news','News'],['events','Events'],['promote','Promote'],['submit','Submit'],['feed','🔔 My TORCH'],['torchbearer','🔥 Torchbearer account'],['tip','💡 Send a news tip'],['about','About us'],['contact','Contact'],['account','Artist sign in']].map(([h,t])=>`<a href="#${h}">${t}</a>`).join('')}`;document.body.appendChild(m);m.querySelector('#mq').addEventListener('keydown',e=>{if(e.key==='Enter'){const q=e.target.value;msClose();document.getElementById('gq').value=q;st.q=q;location.hash='search';if(location.hash==='#search'){render();scrollTo(0,0)}}})}
 function ddClose(){const m=document.getElementById('ddm');m.hidden=true;document.getElementById('ddb').setAttribute('aria-expanded','false')}
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ddClose()});
 document.addEventListener('click',e=>{
@@ -1082,7 +1313,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.hm){st.hm=b.dataset.hm;render()}
 });
 document.addEventListener('submit',e=>{if(e.target.id!=='find')return;e.preventDefault();const q=document.getElementById('q').value.trim().toLowerCase();const m=D.index.find(x=>x.a.toLowerCase()===q)||D.index.find(x=>x.a.toLowerCase().startsWith(q))||D.index.find(x=>x.a.toLowerCase().includes(q));if(m)location.hash='artist-'+m.k;else{const i=document.getElementById('q');i.value='';i.placeholder='No artist by that name yet'}});
-addEventListener('hashchange',route);
+addEventListener("hashchange",route);nlForm();
 fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
   D=d;
   document.getElementById('s-art').textContent=d.counts.artists.toLocaleString();
