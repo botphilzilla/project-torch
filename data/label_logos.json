@@ -3293,7 +3293,19 @@
 "punt-records": {
 "t": "2026-12-19"
 },
+"pure-noise-records": {
+"lo": "",
+"q": "Q15841246",
+"t": "2026-12-19",
+"ws": "http://www.purenoise.net"
+},
+"qu3": {
+"t": "2026-12-19"
+},
 "quincy-din-records": {
+"t": "2026-12-19"
+},
+"r-w-m-g": {
 "t": "2026-12-19"
 },
 "radar-records": {
@@ -3305,6 +3317,18 @@
 "radiate-music": {
 "t": "2026-12-19"
 },
+"rafael-caff-distribuido-por-zaniolo-music": {
+"t": "2026-12-19"
+},
+"rainbow-sound": {
+"t": "2026-12-19"
+},
+"raketenrecords": {
+"t": "2026-12-19"
+},
+"ram-entertainment": {
+"t": "2026-12-19"
+},
 "rapzilla-com": {
 "lo": "",
 "q": "Q7294409",
@@ -3314,11 +3338,20 @@
 "rapzion-records": {
 "t": "2026-12-19"
 },
+"rare-records-entertainment-humble-brag": {
+"t": "2026-12-19"
+},
+"rat-family-records": {
+"t": "2026-12-19"
+},
 "razor-tie": {
 "lo": "https://commons.wikimedia.org/wiki/Special:FilePath/Logo_of_Razor_%26_Tie.png?width=240",
 "q": "Q7299616",
 "t": "2026-12-19",
 "ws": "http://www.razorandtie.com"
+},
+"rbfcmg": {
+"t": "2026-12-19"
 },
 "rca-inspiration": {
 "lo": "https://commons.wikimedia.org/wiki/Special:FilePath/RCA_Inspiration_logo.svg?width=240",
@@ -3326,16 +3359,55 @@
 "t": "2026-12-19",
 "ws": "http://www.rcainspiration.com/"
 },
+"rca-legacy": {
+"t": "2026-12-19"
+},
+"re-incarnation-music": {
+"t": "2026-12-19"
+},
+"reach-record-545764479": {
+"t": "2026-12-19"
+},
 "reach-records": {
 "lo": "",
 "q": "Q13124744",
 "t": "2026-12-19",
 "ws": "http://www.reachrecords.com"
 },
+"real-art": {
+"t": "2026-12-19"
+},
+"real-fun-records": {
+"t": "2026-12-19"
+},
 "real-street-group": {
 "t": "2026-12-19"
 },
+"rebecca-st-james-exclusively": {
+"t": "2026-12-19"
+},
+"reclaim-records": {
+"t": "2026-12-19"
+},
+"recordjet": {
+"lo": "https://commons.wikimedia.org/wiki/Special:FilePath/RecordJet_Logo.png?width=240",
+"q": "Q29346507",
+"t": "2026-12-19",
+"ws": "https://www.recordjet.com/"
+},
+"red-song-music": {
+"t": "2026-12-19"
+},
 "red-street-records": {
+"t": "2026-12-19"
+},
+"redemption-records": {
+"t": "2026-12-19"
+},
+"redemption-skies-music": {
+"t": "2026-12-19"
+},
+"redemption-studios-music": {
 "t": "2026-12-19"
 },
 "redimi2-records": {
@@ -3344,10 +3416,49 @@
 "t": "2026-12-19",
 "ws": ""
 },
+"redline-entertainment": {
+"t": "2026-12-19"
+},
+"reel-music": {
+"lo": "",
+"q": "Q1932704",
+"t": "2026-12-19",
+"ws": ""
+},
+"reflection-media": {
+"t": "2026-12-19"
+},
+"reflection-music-group": {
+"lo": "",
+"q": "Q66085056",
+"t": "2026-12-19",
+"ws": ""
+},
+"reflections-media": {
+"t": "2026-12-19"
+},
 "reino-digital": {
 "t": "2026-12-19"
 },
+"rend-collective-iii": {
+"t": "2026-12-19"
+},
+"represent-records": {
+"t": "2026-12-19"
+},
+"rescate-rock": {
+"t": "2026-12-19"
+},
 "residence-music": {
+"t": "2026-12-19"
+},
+"resonate-records": {
+"t": "2026-12-19"
+},
+"resurrection-records": {
+"t": "2026-12-19"
+},
+"retribute-records": {
 "t": "2026-12-19"
 },
 "reunion-records": {
@@ -3359,13 +3470,70 @@
 "reverb-studios": {
 "t": "2026-12-19"
 },
+"reverb-worship": {
+"t": "2026-12-19"
+},
+"revered-musiq": {
+"t": "2026-12-19"
+},
+"revive-music-records": {
+"t": "2026-12-19"
+},
+"revolutionaries": {
+"t": "2026-12-19"
+},
+"rhema-productions": {
+"t": "2026-12-19"
+},
+"rhino-warner-records": {
+"t": "2026-12-19"
+},
+"rhythm-music": {
+"t": "2026-12-19"
+},
+"riak": {
+"t": "2026-12-19"
+},
+"rimas-entertainment": {
+"lo": "https://commons.wikimedia.org/wiki/Special:FilePath/Rimas_Entertainment_LLC_Logo.png?width=240",
+"q": "Q79060122",
+"t": "2026-12-19",
+"ws": "https://rimasmusic.com"
+},
+"rini": {
+"t": "2026-12-19"
+},
+"rip-stitch-records": {
+"t": "2026-12-19"
+},
 "rise-records": {
 "lo": "",
 "q": "Q2154708",
 "t": "2026-12-19",
 "ws": "http://www.riserecords.com/"
 },
+"ritchie-springbank-records": {
+"t": "2026-12-19"
+},
+"rivel-records": {
+"lo": "",
+"q": "Q137723266",
+"t": "2026-12-19",
+"ws": ""
+},
 "river-house-records": {
+"t": "2026-12-19"
+},
+"riverhill-music-group": {
+"t": "2026-12-19"
+},
+"riverside": {
+"lo": "",
+"q": "Q268612",
+"t": "2026-12-19",
+"ws": "https://riversideband.pl/en/"
+},
+"rize-n-shine": {
 "t": "2026-12-19"
 },
 "rmg": {
@@ -3389,8 +3557,50 @@
 "rock-city-media-group": {
 "t": "2026-12-19"
 },
+"rock-for-eternity-records": {
+"t": "2026-12-19"
+},
+"rock-garden-records": {
+"t": "2026-12-19"
+},
+"rocketown-records": {
+"lo": "",
+"q": "Q7355185",
+"t": "2026-12-19",
+"ws": ""
+},
 "rockfest-records": {
 "t": "2026-12-19"
+},
+"rockshots-records": {
+"lo": "",
+"q": "Q117885298",
+"t": "2026-12-19",
+"ws": "https://www.rockshots.eu/"
+},
+"rocktown-records": {
+"lo": "",
+"q": "Q123751085",
+"t": "2026-12-19",
+"ws": ""
+},
+"rode-dog-records": {
+"t": "2026-12-19"
+},
+"roger-rodriguez": {
+"t": "2026-12-19"
+},
+"roho-records": {
+"t": "2026-12-19"
+},
+"ronen-records": {
+"t": "2026-12-19"
+},
+"ropeadope": {
+"lo": "",
+"q": "Q7366722",
+"t": "2026-12-19",
+"ws": "http://www.ropeadope.com/"
 },
 "rottweiler-records": {
 "lo": "",
@@ -3398,19 +3608,148 @@
 "t": "2026-12-19",
 "ws": ""
 },
+"rowdiest-records": {
+"t": "2026-12-19"
+},
+"rown-records": {
+"t": "2026-12-19"
+},
+"royal-hustle-productions": {
+"t": "2026-12-19"
+},
+"royal-sound-studios": {
+"t": "2026-12-19"
+},
+"royal-thunder-records": {
+"t": "2026-12-19"
+},
 "royal-we": {
+"t": "2026-12-19"
+},
+"royalpriest-productions": {
+"t": "2026-12-19"
+},
+"royaltune-records": {
 "t": "2026-12-19"
 },
 "rpsmg": {
 "t": "2026-12-19"
 },
+"rs-music": {
+"lo": "https://commons.wikimedia.org/wiki/Special:FilePath/RS_MUSIC_Logo.svg?width=240",
+"q": "Q13024013",
+"t": "2026-12-19",
+"ws": "https://www.rs.co.th/music/"
+},
+"rs-producoes-artisticas": {
+"t": "2026-12-19"
+},
 "rula-music": {
+"t": "2026-12-19"
+},
+"ryt-path": {
+"t": "2026-12-19"
+},
+"sa-adah": {
 "t": "2026-12-19"
 },
 "sacramix": {
 "t": "2026-12-19"
 },
+"saga-egmont": {
+"t": "2026-12-19"
+},
+"saldido-international": {
+"t": "2026-12-19"
+},
+"salluz-productions": {
+"t": "2026-12-19"
+},
+"same-ole-records": {
+"t": "2026-12-19"
+},
+"samsco-entertainment": {
+"t": "2026-12-19"
+},
+"sanctuary-records": {
+"lo": "",
+"q": "Q1347984",
+"t": "2026-12-19",
+"ws": "http://www.sanctuaryrecords.com/"
+},
+"sandywater-music-group": {
+"t": "2026-12-19"
+},
+"sanjivani-music": {
+"t": "2026-12-19"
+},
+"saved-saints-ent": {
+"t": "2026-12-19"
+},
+"sawyer-editions": {
+"t": "2026-12-19"
+},
+"sayhi": {
+"t": "2026-12-19"
+},
+"saymon-cleiton": {
+"t": "2026-12-19"
+},
+"sazzertastics": {
+"t": "2026-12-19"
+},
+"sb-records": {
+"t": "2026-12-19"
+},
+"sbg-media": {
+"t": "2026-12-19"
+},
+"scm-hanssler": {
+"t": "2026-12-19"
+},
+"sdl-artistry": {
+"t": "2026-12-19"
+},
+"seam-sealer-entertainment": {
+"t": "2026-12-19"
+},
+"seaq-management": {
+"t": "2026-12-19"
+},
+"see-and-hear-creative": {
+"t": "2026-12-19"
+},
+"sekhorane-entertainments-and-project": {
+"t": "2026-12-19"
+},
+"selax": {
+"t": "2026-12-19"
+},
+"selboat-music-production": {
+"t": "2026-12-19"
+},
+"select-entertainment-group": {
+"t": "2026-12-19"
+},
+"serenity-records": {
+"t": "2026-12-19"
+},
 "sessions-live": {
+"t": "2026-12-19"
+},
+"set-you-free-productions": {
+"t": "2026-12-19"
+},
+"sfc": {
+"t": "2026-12-19"
+},
+"sferoom-distribution": {
+"t": "2026-12-19"
+},
+"sginci-media": {
+"t": "2026-12-19"
+},
+"shadow-mountain-records": {
 "t": "2026-12-19"
 },
 "shake-the-world": {
@@ -3419,10 +3758,43 @@
 "t": "2026-12-19",
 "ws": ""
 },
+"shaleea-hayes": {
+"t": "2026-12-19"
+},
+"shanachie": {
+"lo": "https://commons.wikimedia.org/wiki/Special:FilePath/Shanachie_logo.png?width=240",
+"q": "Q1503081",
+"t": "2026-12-19",
+"ws": "https://shanachie.com/"
+},
+"share-america-foundation": {
+"t": "2026-12-19"
+},
+"sharpe-music": {
+"lo": "",
+"q": "Q116478152",
+"t": "2026-12-19",
+"ws": ""
+},
+"sharptone": {
+"lo": "",
+"q": "Q24884453",
+"t": "2026-12-19",
+"ws": "http://sharptonerecords.co/"
+},
+"sheaf-records": {
+"t": "2026-12-19"
+},
+"shelter-sound-music": {
+"t": "2026-12-19"
+},
 "sherman-james-productions": {
 "t": "2026-12-19"
 },
 "shieldbearer-records": {
+"t": "2026-12-19"
+},
+"showlivre": {
 "t": "2026-12-19"
 },
 "signed-to-god": {
@@ -3431,10 +3803,28 @@
 "signum-music-world": {
 "t": "2026-12-19"
 },
+"silence-is-golden": {
+"lo": "",
+"q": "Q2742283",
+"t": "2026-12-19",
+"ws": ""
+},
+"simon-sayz": {
+"t": "2026-12-19"
+},
+"sincere-sense": {
+"t": "2026-12-19"
+},
+"sincere-soul-records": {
+"t": "2026-12-19"
+},
 "singin-in-the-reign-music": {
 "t": "2026-12-19"
 },
 "sis-music": {
+"t": "2026-12-19"
+},
+"six-records": {
 "t": "2026-12-19"
 },
 "sixsteps": {
@@ -3443,7 +3833,34 @@
 "sixstepsrecords-llc-and-capitol-cmg": {
 "t": "2026-12-19"
 },
+"skaggs-family-records": {
+"t": "2026-12-19"
+},
+"skimask-worldwide": {
+"t": "2026-12-19"
+},
+"skypierce-entertainment": {
+"t": "2026-12-19"
+},
 "slide-city-records": {
+"t": "2026-12-19"
+},
+"slope-records": {
+"lo": "",
+"q": "Q28228562",
+"t": "2026-12-19",
+"ws": ""
+},
+"sme-strategic-marketing-group": {
+"t": "2026-12-19"
+},
+"snafu-records": {
+"lo": "",
+"q": "Q141152288",
+"t": "2026-12-19",
+"ws": "https://snafurecords.com/"
+},
+"solar-vintage-media": {
 "t": "2026-12-19"
 },
 "solid-state-records": {
