@@ -308,6 +308,12 @@ def main():
                 res[k].append(e)
     n_hand = 0
     if HAND.exists():
+        # A show-year entered by hand from the official list (e.g. Dove Awards 2026) replaces everything else for that year.
+        OFFICIAL = ("gospelmusic.org", "doveawards.com", "57th-annual-gma-dove-awards")
+        official = {(r["award"].strip(), int(r["year"])) for r in csv.DictReader(open(HAND, encoding="utf-8"))
+                    if (r.get("year") or "").isdigit() and any(o in (r.get("source") or "") for o in OFFICIAL)}
+        for k in res:
+            res[k] = [x for x in res[k] if (x["s"], x["y"]) not in official]
         for r in csv.DictReader(open(HAND, encoding="utf-8")):
             k = (r.get("artist_key") or "").strip()
             if k not in keys or not r.get("award"):
