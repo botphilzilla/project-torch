@@ -153,6 +153,8 @@ jobs:
         with:
           path: ghp
       - id: deploy
+        # github.io is only a redirect now; a GitHub Pages hiccup must not stop the real (Cloudflare) deploy
+        continue-on-error: true
         uses: actions/deploy-pages@v4
       - name: Deploy to Cloudflare Pages (once CLOUDFLARE_API_TOKEN is saved)
         if: env.CF_ON == 'true'
