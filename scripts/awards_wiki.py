@@ -255,7 +255,8 @@ GENRE_OF = [(r"rap|hip hop", "Hip-Hop", ""), (r"rock|metal|hard music|alternativ
 
 
 CHRISTIAN_MUSIC = re.compile(r"(christian|gospel|worship|ccm|praise)[^,]*(music|musician|singer|band|group|rapper|hip hop|artist|songwriter|choir|vocal|quartet|ensemble|duo|performers|record label artists)|(christian|gospel) (music|rock|metal|hip hop|pop) |^(Christian|Gospel|Southern gospel|Urban contemporary gospel|Contemporary Christian music) .*(musicians|singers|groups|bands|performers)", re.I)
-MUSICIAN = re.compile(r"musician|singer|band|group|rapper|artist|choir|quartet|duo|vocal", re.I)
+MUSICIAN = re.compile(r"musicians|singers|bands|groups|rappers|performers|choirs|quartets|duos|vocalists|pianists|guitarists|songwriters", re.I)
+NOT_ACT = re.compile(r"record labels|songs|singles|albums|churches|megachurches|organizations|companies", re.I)
 NOT_MUSIC = re.compile(r"pastors|televangelist|evangelists|preachers|authors|writers\b|films|television series|companies|streaming|baseball|sports|actors", re.I)
 
 
@@ -295,8 +296,9 @@ def write_candidates(unmatched, have):
     for r in rows:
         cs = cats.get(r["wiki"], [])
         music = [c for c in cs if CHRISTIAN_MUSIC.search(c)]
-        if music and not any(NOT_MUSIC.search(c) for c in cs) or music and any(MUSICIAN.search(c) for c in music):
-            r["why"] = music[0]
+        acts = [c for c in music if MUSICIAN.search(c) and not NOT_ACT.search(c)]
+        if acts and not any(NOT_ACT.search(c) for c in cs):
+            r["why"] = acts[0]
             keep.append(r)
     print(f"awards_wiki: {len(keep)} of {len(rows)} award-list names are in a Christian/gospel music category")
     rows = keep
