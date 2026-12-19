@@ -288,6 +288,7 @@ foot,footer{display:block}
 footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 0 40px;color:var(--mute);font-size:14px}
 footer p{margin:6px 0;max-width:80ch}
 .fl{margin-top:14px!important;font-weight:600}.fl a{color:var(--ink)}
+#svk{position:fixed;right:16px;bottom:calc(68px + env(safe-area-inset-bottom));z-index:62;border:1px solid #FF6600;border-radius:99px;padding:9px 15px;font:800 13px "Inter Tight",system-ui,sans-serif;color:#fff;background:#0F172A;box-shadow:0 8px 26px rgba(0,0,0,.35);text-decoration:none}@media(max-width:900px){#svk{bottom:calc(136px + env(safe-area-inset-bottom));right:12px;padding:8px 13px;font-size:12px}}body:has(#msheet) #svk{display:none}body:has(#ctot) #svk{bottom:calc(246px + env(safe-area-inset-bottom))}@media(max-width:900px){body:has(#ctot) #svk{bottom:calc(250px + env(safe-area-inset-bottom))}}
 #fbk{position:fixed;right:16px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:62;border:0;border-radius:99px;padding:11px 17px;font:800 14px "Inter Tight",system-ui,sans-serif;color:#0F172A;background:linear-gradient(120deg,#FF3366,#FF6600,#FFB800);box-shadow:0 8px 26px rgba(255,102,0,.35);cursor:pointer}
 @media(max-width:900px){#fbk{bottom:calc(92px + env(safe-area-inset-bottom));right:12px;padding:9px 14px;font-size:13px}}
 body:has(#ctot) #fbk{bottom:calc(196px + env(safe-area-inset-bottom))}@media(max-width:900px){body:has(#ctot) #fbk{bottom:calc(206px + env(safe-area-inset-bottom))}}
@@ -1179,6 +1180,8 @@ function fbOpen(){if(document.getElementById('fbm'))return;let rate=0;const m=do
     try{await sbSave('Torch beta feedback (on-site)',data,data.tester_email);msg.textContent='';m.querySelector('.in').innerHTML='<h3>Thank you! 🔥</h3><p>Your feedback went straight to the TORCH team.</p><div class="row2"><span></span><button type="button" class="btn" id="fbx2">Close</button></div>';m.querySelector('#fbx2').onclick=close}
     catch(e){btn.disabled=false;btn.textContent='Send';msg.textContent='That did not send. Please try again in a minute.'}}}
 if(NDA){const b=document.createElement('button');b.id='fbk';b.type='button';b.textContent='Feedback';b.onclick=fbOpen;document.body.appendChild(b)}
+/* Survey button (Philip, Dec 19): testers sign the NDA, see the site, then take the beta survey from here. Hidden once they send it. */
+if(NDA&&!localStorage.getItem('torch-survey-done')){const a=document.createElement('a');a.id='svk';a.href='beta/';a.textContent='📝 Survey';document.body.appendChild(a)}
 document.addEventListener('submit',e=>{const f=e.target;if(e.defaultPrevented||!f.matches||!f.matches('form[action*="formsubmit.co"]'))return;e.preventDefault();if(f._honey&&f._honey.value)return;
   const fd=new FormData(f),all={},data={};for(const[k,v]of fd){if(typeof v!=='string')continue;all[k]=all[k]!=null?all[k]+', '+v:v;if(k[0]!=='_')data[k]=all[k]}
   const kind=all._subject||'Torch form',next=all._next||'#thanks',btn=f.querySelector('[type=submit]'),bt=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='Sending…'}

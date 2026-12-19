@@ -437,7 +437,8 @@
     sbPost("/rest/v1/submissions",{kind:"Torch beta NDA signed",email:String(LOGIN||data.email||"").slice(0,200),data:rec,page:"beta"},{Prefer:"return=minimal"}).catch(function(){});
     fetch(SUBMIT_TO,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(Object.assign({_subject:"Torch beta NDA signed: "+(data.name||""),_template:"table",_captcha:"false"},rec))}).catch(function(){});
     try{ localStorage.setItem("torch-nda",JSON.stringify({n:data.name,e:LOGIN||data.email,v:NDA_VERSION,at:data.nda_signed_at})); }catch(e){}
-    show(1); welcome();
+    /* Philip (Dec 19): signing the NDA goes straight into TORCH; the survey opens later from the Survey button on the site. */
+    location.replace("../"+NEXT);
   }
   /* Approved testers sign in through Cloudflare Access; its identity endpoint tells us their login email. */
   var LOGIN="";
@@ -509,7 +510,7 @@
     var anyOk=new Promise(function(ok,no){ var n=0; [sb,fs].forEach(function(p){ p.then(ok,function(){ if(++n===2) no(new Error("both failed")); }); }); });
     anyOk
       .then(function(){
-        try{ localStorage.removeItem(STORE_KEY); }catch(e){}
+        try{ localStorage.removeItem(STORE_KEY); localStorage.setItem("torch-survey-done",new Date().toISOString()); }catch(e){}
         document.getElementById("form").style.display="none";
         document.getElementById("nav").style.display="none";
         document.querySelector(".progress").style.display="none";
