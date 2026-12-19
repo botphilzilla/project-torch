@@ -1467,7 +1467,7 @@ const SBG=[['',[['home','Home','home','Start here'],['search','Search','search',
  ['TORCH',[['events','Events','ticket','Concerts & tours'],['torchbearer','Account','flame','Your Torchbearer profile']]]];
 const sbIco=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SBI[k]||''}</svg>`;
 (()=>{const a=document.createElement('aside');a.className='side';a.id='side';a.setAttribute('aria-label','Sections');
- a.innerHTML=SBG.map(([g,l])=>(g?`<div class="sbh">${g}</div>`:'')+l.map(([v,t,i,d,sub])=>sub?`<a class="sbsub" href="#${v}" data-v="${v}"><span><b>↳ ${t}</b></span></a>`:`<a href="#${v}" data-v="${v}"><i class="sbx">${sbIco(i)}</i><span><b>${t}</b>${d?`<small>${d}</small>`:''}</span></a>`).join('')).join('');
+ a.innerHTML=SBG.map(([g,l])=>(g?`<div class="sbh">${g}</div>`:'')+l.map(([v,t,i,d,sub])=>sub?`<a class="sbsub" href="#${v}" data-v="${v}"><span><b>↳ ${t}</b></span></a>`:`<a href="#${v}" data-v="${v}"><i class="sbx">${sbIco(i)}</i><span><b>${t}</b></span></a>`).join('')).join('');
  a.addEventListener('click',e=>{const x=e.target.closest('a[data-v="search"]');if(x){e.preventDefault();const q=document.getElementById('gq');if(q){q.focus();q.select()}}});
  /* move the real logo (its gradients break in a copy) into the side menu on wide screens, back to the header on narrow ones */
  const lg=document.querySelector('.top .logo'),home=lg&&lg.parentNode,mq=matchMedia('(min-width:1100px)');const place=()=>{if(!lg)return;if(mq.matches){if(lg.parentNode!==a)a.prepend(lg)}else if(lg.parentNode!==home)home.prepend(lg)};mq.addEventListener?mq.addEventListener('change',place):mq.addListener(place);setTimeout(place);
@@ -1659,6 +1659,7 @@ html,body{overflow-x:clip}.glow{max-width:100vw}.row .by{overflow-wrap:anywhere}
 .vth{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#111827}.vth img{width:100%;height:100%;object-fit:cover;display:block}.vth i{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;font-style:normal;font-size:18px;opacity:.9}.vcard:hover .vth i{background:var(--flame)}.vth em{position:absolute;left:8px;top:8px;background:rgba(0,0,0,.75);color:#fff;font:800 13px Inter,system-ui;font-style:normal;padding:3px 8px;border-radius:8px}
 @media(max-width:600px){.vgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.vth i{width:36px;height:36px;font-size:14px}}
 .side a.sbsub{min-height:30px;padding:2px 8px 2px 53px!important;margin-top:-2px}.side a.sbsub b{font-size:13px;font-weight:600;color:var(--mute)}.side a.sbsub[aria-current=page] b{color:var(--ink)}
+.side .sbx{width:26px!important;height:26px!important;border-radius:8px!important}.side .sbx svg{width:15px!important;height:15px!important}.side a{min-height:32px!important;padding:4px 8px!important;gap:10px!important}.side a b{font-size:14px}.side a.sbsub{padding-left:44px!important}
 </style>
 
 </body>
