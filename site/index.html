@@ -898,11 +898,12 @@ function sgCredits(id){if(!PR)return null;const pr=[],wr=new Set();let gu='';(PR
 async function sgCard(x,nm,top){const c=document.createElement('canvas');c.width=c.height=1080;const g=c.getContext('2d');
   const bg=g.createLinearGradient(0,0,1080,1080);bg.addColorStop(0,'#0F172A');bg.addColorStop(1,'#2a0f1f');g.fillStyle=bg;g.fillRect(0,0,1080,1080);
   const img=await new Promise(ok=>{const i=new Image();i.crossOrigin='anonymous';i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='https://i.ytimg.com/vi/'+x.id+'/hqdefault.jpg'});
-  if(img){try{g.save();g.beginPath();g.roundRect(90,150,900,506,28);g.clip();g.drawImage(img,0,45,480,270,90,150,900,506);g.restore()}catch(_){}}
+  let drew=false;if(img){try{g.save();g.beginPath();g.roundRect(90,150,900,506,28);g.clip();g.drawImage(img,0,45,480,270,90,150,900,506);g.restore();drew=true}catch(_){g.restore()}}
+  if(!drew){const ic=await new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='brand/torch-icon.svg'});if(ic){g.globalAlpha=.9;const h=420,w=h*(ic.naturalWidth/ic.naturalHeight||.8);g.drawImage(ic,540-w/2,190,w,h);g.globalAlpha=1}}
   const fl=g.createLinearGradient(0,0,1080,0);fl.addColorStop(0,'#FF3366');fl.addColorStop(.55,'#FF6600');fl.addColorStop(1,'#FFB800');
-  g.fillStyle=fl;g.font='900 64px Inter,Arial,sans-serif';g.fillText('TORCH',90,110);
+  const lg=await new Promise(ok=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src='brand/torch-logo-white.svg'});if(lg)g.drawImage(lg,90,36,359,100);else{g.fillStyle=fl;g.font='900 64px Inter,Arial,sans-serif';g.fillText('TORCH',90,110)}g.fillStyle=fl;
   g.font='800 120px Inter,Arial,sans-serif';g.fillText(top?'#'+top[0]:'▶',90,800);
-  g.fillStyle='#fff';g.font='700 40px Inter,Arial,sans-serif';g.fillText(top?'on '+top[1].replace(/^[^\w#]+/,''):'on TORCH',top?(90+g.measureText('#'+top[0]).width*3+40):230,790);
+  g.fillStyle='#fff';g.font='700 40px Inter,Arial,sans-serif';g.fillText(top?'on '+top[1].replace(/^[^\w#]+/,'').replace(/^Torch /,'the TORCH '):'on TORCH',top?(90+g.measureText('#'+top[0]).width*3+40):230,790);
   const fit=(t,f,max)=>{g.font=f;let s=t;while(g.measureText(s).width>max&&s.length>4)s=s.slice(0,-2);return s===t?t:s+'…'};
   g.font='800 58px Inter,Arial,sans-serif';g.fillText(fit(nm,'800 58px Inter,Arial,sans-serif',900),90,890);
   g.fillStyle='#cbd5e1';g.font='600 42px Inter,Arial,sans-serif';g.fillText(fit(x.a,'600 42px Inter,Arial,sans-serif',900),90,950);
