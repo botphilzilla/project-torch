@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><script>/* Private beta gate: testers sign the NDA at beta/ first. Soft gate: the data files stay public URLs. */
+<head><script>/* FormSubmit is OFF (Philip, Dec 19: its activation emails never worked). Forms still save to Supabase "submissions". Remove this when an email service is picked. */(function(){var f=window.fetch;window.fetch=function(u,o){return /formsubmit\.co/.test(String(u&&u.url||u))?Promise.reject(new Error("formsubmit off")):f.apply(this,arguments)}})();</script><script>/* Private beta gate: testers sign the NDA at beta/ first. Soft gate: the data files stay public URLs. */
 (function(){var GATE=true;try{if(GATE&&!localStorage.getItem('torch-nda'))location.replace('beta/?next='+encodeURIComponent(location.hash))}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-HRQDL5RCYD"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-HRQDL5RCYD",{send_page_view:false});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -580,7 +580,7 @@ function submit(){const nx=location.origin+location.pathname+'#thanks';view.inne
 <label>Your email (so we can reply)<input name="email" type="email" maxlength="200"></label>
 <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" name="priority_review" value="Yes, $10" style="margin-top:4px"><span><b>Priority Review, $10 (optional).</b> We look at your submission within 48 hours. Free submissions are reviewed within about a week. After you send this, we take you to a secure $10 checkout run by our partner store Feu de Dieu.</span></label>
 <button class="btn" type="submit">Send submission</button>
-</form><p class="note">To pay for a labeled spot, see <a href="#promote">Promote</a>. Questions? Email <a href="mailto:${CONTACT}">${CONTACT}</a>.</p>`;
+</form><p class="note">To pay for a labeled spot, see <a href="#promote">Promote</a>. Questions? Email <a href="mailto:info@feudedieu.com">info@feudedieu.com</a>.</p>`;
   const sf=document.getElementById('subf');sf.addEventListener('submit',()=>{if(sf.priority_review.checked)sf._next.value=coLink([VAR.priority],'Priority Review for '+sf.name.value)})}
 function about(){view.innerHTML=`<div class="vh"><div><h2>About TORCH</h2><p>Christian music and media, charted for the whole world.</p></div></div>
 <div class="pg abt">
