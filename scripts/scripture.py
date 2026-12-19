@@ -189,6 +189,48 @@ def sermon_refs(t, bible):
     return out[:6]
 
 
+TS_RX = re.compile(r"(?<![\d:])(?:(\d{1,2}):)?(\d{1,2}):(\d{2})(?![\d:])")
+READ_RX = re.compile(r"(?i)scripture|reading|lectura|leitura|text\b|passage|bible|biblia|bíblia|word of god|sermon|message|mensaje|mensagem|preaching|predica")
+
+
+def desc_marks(d, bible):
+    """Chapter marks in a video description, like "24:10 Scripture reading" or "Romans 8 - 31:05"."""
+    out = []
+    for ln in (d or "").splitlines()[:120]:
+        ms = list(TS_RX.finditer(ln))
+        if not ms:
+            continue
+        m = ms[0] if ms[0].start() < 4 else ms[-1]  # "24:10 Romans 8:28" or "Romans 8:28 - 31:05"
+        h, mi, se = int(m.group(1) or 0), int(m.group(2)), int(m.group(3))
+        if se > 59 or (h and mi > 59):
+            continue
+        sec = h * 3600 + mi * 60 + se
+        refs = sermon_refs(ln[:m.start()] + " " + ln[m.end():], bible)
+        out.append((sec, refs[0] if refs else None, ln))
+    return out
+
+
+def describe(cache):
+    """Fetch YouTube descriptions for church videos that don't have one yet (videos.list, 1 unit per 50).
+    Needs YOUTUBE_API_KEY; without it, sermons keep title-only passages and no start times."""
+    key = os.environ.get("YOUTUBE_API_KEY", "").strip()
+    todo = [v for v, c in cache.items() if "d" not in c][:1500]
+    if not key or not todo:
+        return
+    for i in range(0, len(todo), 50):
+        ids = todo[i:i + 50]
+        url = "https://www.googleapis.com/youtube/v3/videos?" + urllib.parse.urlencode({"part": "snippet", "id": ",".join(ids), "key": key})
+        try:
+            with urllib.request.urlopen(url, timeout=30) as f:
+                items = json.load(f).get("items", [])
+        except Exception as e:  # noqa: BLE001
+            print("scripture: descriptions failed", e)
+            return
+        got = {x["id"]: x["snippet"].get("description", "") for x in items}
+        for v in ids:
+            cache[v]["d"] = got.get(v, "")[:3000]
+
+
 def sermons(bible):
     """Every church video seen in the nightly outlet snapshots, kept forever in data/sermons.json, with
     the passages its title names (or ones added by hand in data/sermon_refs.csv)."""
@@ -205,6 +247,7 @@ def sermons(bible):
             for v in ((r.get("yt") or {}).get("vids") or []):
                 c = cache.setdefault(v["id"], {})
                 c.update({"k": k, "t": v["t"], "p": v.get("p", ""), "v": v.get("v", 0)})
+    describe(cache)
     hand = {}
     if HAND_SERMONS.exists():
         for r in csv.DictReader(HAND_SERMONS.open(encoding="utf-8")):
@@ -212,14 +255,36 @@ def sermons(bible):
             for part in (r.get("refs") or "").split(";"):
                 refs += sermon_refs(part.strip(), bible)
             hand[r["id"].strip()] = refs
+    # A passage in nearly every description from one church is boilerplate (a church motto verse), not the sermon text
+    from collections import Counter
+    per, seen = Counter(), Counter()
+    for c in cache.values():
+        if c.get("d"):
+            per[c.get("k")] += 1
+            for r in {tuple(x[:2]) for x in sermon_refs(c["d"], bible)}:
+                seen[(c.get("k"), r)] += 1
+    boiler = {kr for kr, n in seen.items() if n >= 3 and n >= 0.4 * per[kr[0]]}
     out = {}
     for vid, c in cache.items():
         if c.get("k") not in ch:
             continue
+        src = "hand" if vid in hand else "title"
         refs = hand.get(vid) if vid in hand else sermon_refs(c.get("t", ""), bible)
+        marks = desc_marks(c.get("d", ""), bible)  # [(seconds, ref or None, line)]
+        if not refs and vid not in hand:  # no passage in the title: take the ones the description names
+            refs = [r for _, r, _ in marks if r][:6] or sermon_refs(" ".join(c.get("d", "").splitlines()[:3]), bible)
+            refs = [r for r in refs if (c["k"], tuple(r[:2])) not in boiler]
+            src = "description" if refs else src
+        refs = [list(r[:4]) for r in refs]
+        for r in refs:  # start time: a chapter mark naming this passage, else a "Scripture reading" mark
+            hit = next((t for t, m, _ in marks if m and m[0] == r[0] and m[1] == r[1]), None)
+            if hit is None:
+                hit = next((t for t, m, ln in marks if not m and READ_RX.search(ln)), None)
+            if hit:
+                r.append(hit)
         c["r"] = refs
         if refs:
-            out[vid] = {"k": c["k"], "n": ch[c["k"]], "t": c["t"], "p": c.get("p", ""), "v": c.get("v", 0), "r": refs, "src": "hand" if vid in hand else "title"}
+            out[vid] = {"k": c["k"], "n": ch[c["k"]], "t": c["t"], "p": c.get("p", ""), "v": c.get("v", 0), "r": refs, "src": src}
     SERMONS.write_text(json.dumps(cache, ensure_ascii=False, sort_keys=True, indent=0), encoding="utf-8")
     return out
 

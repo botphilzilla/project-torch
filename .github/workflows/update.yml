@@ -111,6 +111,7 @@ jobs:
       - name: Bible verses and topics behind each song (Claude reads the words once ANTHROPIC_API_KEY is saved)
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: |
           if [ -n "$ANTHROPIC_API_KEY" ]; then pip install -q anthropic; fi
           python scripts/scripture.py || echo "scripture failed"
