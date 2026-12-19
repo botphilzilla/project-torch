@@ -817,7 +817,7 @@ function drawAV(){const el=document.getElementById('allv');if(!el||!AV)return;AV
   const tabs=`<div class="pills" role="group" aria-label="Video type"><button class="pill" aria-pressed="${AV.tab==='v'}" data-avt="v">Videos <small>${vids.length.toLocaleString()}</small></button>${shs.length?`<button class="pill" aria-pressed="${AV.tab==='s'}" data-avt="s">Shorts <small>${shs.length.toLocaleString()}</small></button>`:''}<span class="lbl" style="margin-left:10px">Sort</span> <button class="pill" aria-pressed="${AV.s==='new'}" data-av="new">Newest</button><button class="pill" aria-pressed="${AV.s==='top'}" data-av="top">Most viewed</button></div>`;
   const body=AV.tab==='s'?`<div class="sgrid">${l.slice(0,AV.n).map(v=>`<a class="shc" href="https://www.youtube.com/shorts/${esc(v.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(v.id)}/hqdefault.jpg" alt="" loading="lazy"><b>${fmt(v.v)}</b><span>${esc(v.t)}</span></a>`).join('')}</div>`
    :`<div class="scroll"><table class="songs"><thead><tr><th>Video</th><th>Posted</th><th>Views</th></tr></thead><tbody>${l.slice(0,AV.n).map(v=>`<tr><td><a class="vt" href="${yt(v.id)}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"><span>${esc(v.t)}</span></a></td><td>${esc(fmtD(v.p))}</td><td>${fmt(v.v)}</td></tr>`).join('')}</tbody></table></div>`;
-  el.innerHTML=`<h3 class="sh">All ${AV.l.length.toLocaleString()} uploads</h3>${tabs}${body}${AV.n<l.length?`<div class="more"><button class="btn" data-avm="1">Show 50 more</button></div>`:''}`;
+  el.innerHTML=`<h3 class="sh">All ${AV.l.length.toLocaleString()} uploads</h3>${tabs}${body}${AV.n<l.length?`<div class="more"><button class="btn" data-avm="1">See more (${Math.min(50,l.length-AV.n)} of ${(l.length-AV.n).toLocaleString()} left)</button></div>`:''}`;
   el.querySelectorAll('[data-avt]').forEach(b=>b.onclick=()=>{AV.tab=b.dataset.avt;AV.n=50;drawAV()});
   el.querySelectorAll('[data-av]').forEach(b=>b.onclick=()=>{AV.s=b.dataset.av;AV.n=50;drawAV()});const m=el.querySelector('[data-avm]');if(m)m.onclick=()=>{AV.n+=50;drawAV()}}
 function oav(o,cls=''){const l=OIM(o);return `<div class="art${cls}" style="background:${col(o.n)}" aria-hidden="true">${esc(o.n[0])}${l.length?`<img src="${esc(l[0])}" data-l="${esc(JSON.stringify(l.slice(1)))}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="nxtImg(this)" style="background:#fff">`:''}</div>`}
@@ -1464,7 +1464,7 @@ fetch('data.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(d=>{
 
 // Infinite scroll: when a "Show more" button comes into view, load the next batch automatically (Philip, Dec 18). The button stays as a fallback.
 (()=>{if(!('IntersectionObserver' in window))return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!e.target.dataset.done){e.target.dataset.done=1;io.unobserve(e.target);e.target.textContent='Loading more…';setTimeout(()=>e.target.click(),150)}}),{rootMargin:'600px 0px'});
-const scan=()=>document.querySelectorAll('.more > button:not([data-io])').forEach(b=>{b.dataset.io=1;io.observe(b)});new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()})();
+const scan=()=>document.querySelectorAll('.more > button:not([data-io]):not([data-avm])').forEach(b=>{b.dataset.io=1;io.observe(b)});new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});scan()})();
 </script>
 <style id="ember">
 /* TORCH Ember theme (Philip's pick, Dec 18). Overrides the base styles above. */
