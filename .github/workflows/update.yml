@@ -92,6 +92,8 @@ jobs:
         env:
           LABELS_BUDGET: ${{ github.event_name == 'push' && '0' || '150' }}
         run: python scripts/labels.py || echo "label lookup failed"
+      - name: Record label logos (Wikidata / Wikimedia Commons)
+        run: python scripts/label_logos.py || echo "label logos failed"
       - name: Awards and honors (Wikidata weekly, plus data/awards.csv and TORCH chart peaks)
         run: |
           python scripts/awards_wiki.py || echo "wikipedia awards failed"
