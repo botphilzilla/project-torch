@@ -331,7 +331,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const fmt=n=>n>=1e6?(n/1e6).toFixed(n>=1e7?0:1)+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1)+'K':String(n);
 const col=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return C[Math.abs(h)%C.length]};
 const st={g:'All',s:'All',n:50,v:'songs',r:'World',p:'week'};// Where the forms send. Change these two when the Torch domain is set up (submit@ and info@ the new domain).
-const CONTACT='info@feudedieu.com',SUBMIT_TO='info@feudedieu.com';
+const CONTACT='08c5b9db356231d31ed7cc03ab1e9b87',SUBMIT_TO='08c5b9db356231d31ed7cc03ab1e9b87'; // FormSubmit alias for info@feudedieu.com
 let D=null;
 const view=document.getElementById('view');
 const ago=d=>d<1?'today':d<2?'1 day ago':Math.round(d)+' days ago';
