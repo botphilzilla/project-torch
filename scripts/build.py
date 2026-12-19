@@ -189,6 +189,26 @@ def load(p):
 def main():
     artists = {r["key"]: r for r in csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8"))}
     snaps = [load(p) for p in sorted((ROOT / "data/snapshots").glob("*.json"))]
+    # Name changes (data/aliases.csv): an old name's own profile (old_key) folds into the current one, so its
+    # uploads, views and chart history stay with the artist. The old channel is still fetched (row kept in artists.csv).
+    alp = ROOT / "data/aliases.csv"
+    ALI = [r for r in csv.DictReader(open(alp, encoding="utf-8"))] if alp.exists() else []
+    FK, OLDK = {}, {}
+    for r in ALI:
+        if r["key"] not in artists:
+            continue
+        FK.setdefault(r["key"], []).append(r["former"])
+        o = r.get("old_key") or ""
+        if o and o in artists and o != r["key"]:
+            OLDK[o] = r["key"]
+    for o, n in OLDK.items():
+        for s_ in snaps:
+            ov = s_["artists"].pop(o, None)
+            if ov:
+                cur = s_["artists"].setdefault(n, [])
+                ids = {v["id"] for v in cur}
+                cur.extend(v for v in ov if v["id"] not in ids)
+        del artists[o]
     # Artists taken out of artists.csv (e.g. not Christian) drop out of every chart, past snapshots too.
     for s_ in snaps:
         s_["artists"] = {k: v for k, v in s_["artists"].items() if k in artists}
@@ -294,6 +314,16 @@ def main():
 
     hp = ROOT / "data/history.json"
     hist = json.loads(hp.read_text(encoding="utf-8")) if hp.exists() else {}
+    for key, days in hist.items():  # old-name keys in past artist charts now mean the current profile
+        if key.startswith(("artists:", "shorts:artists")):
+            for t, l in days.items():
+                if any(x in OLDK for x in l):
+                    out = []
+                    for x in l:
+                        x = OLDK.get(x, x)
+                        if x not in out:
+                            out.append(x)
+                    days[t] = out
     day = cur["date"]
 
     def chart(key, lst, idf, at=None):
@@ -458,10 +488,11 @@ def main():
             p = place(key, k)
             if p:
                 charts[label] = {**p, "h": series(key, k)}
-        page = {"so": SO.get(a["channel_id"], {}), "k": k, "a": a["artist"], "g": g, "s": sub(a), "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], ""), "charts": charts, "views": views, "songs": tracks}
+        page = {"fk": FK.get(k, []), "ok": [o for o, n in OLDK.items() if n == k], "so": SO.get(a["channel_id"], {}), "k": k, "a": a["artist"], "g": g, "s": sub(a), "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], ""), "charts": charts, "views": views, "songs": tracks}
         (adir / f"{k}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        index.append({"k": k, "a": a["artist"], "g": g, "c": CN[k], "l": LN[k], **({} if a["channel_id"] or tracks else {"nc": 1})})
+        index.append({"k": k, "a": a["artist"], "g": g, "c": CN[k], "l": LN[k], **({"fk": FK[k]} if FK.get(k) else {}), **({} if a["channel_id"] or tracks else {"nc": 1})})
     data["index"] = sorted(index, key=lambda x: x["a"].lower())
+    data["alk"] = OLDK  # old profile links (#artist-<old_key>) open the current profile
     # Every tracked song, for the site search (loaded only when someone searches).
     seen, sidx = set(), []
     for k, vids in latest["artists"].items():

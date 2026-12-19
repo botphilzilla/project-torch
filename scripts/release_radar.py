@@ -143,6 +143,11 @@ def main():
     rows = list(csv.DictReader(ART.open(encoding="utf-8")))
     fields = list(rows[0].keys())
     have = {norm(r["artist"]): r["key"] for r in rows}
+    # Former names (data/aliases.csv) point at the artist's current profile, never at a new one.
+    alp = ROOT / "data/aliases.csv"
+    if alp.exists():
+        for r in csv.DictReader(open(alp, encoding="utf-8")):
+            have[norm(r["former"])] = r["key"]
     keys = {r["key"] for r in rows}
     skip = {norm(l) for l in SKIP.read_text(encoding="utf-8").splitlines() if l.strip()} if SKIP.exists() else set()
     added_log = list(csv.DictReader(ADDED.open(encoding="utf-8"))) if ADDED.exists() else []

@@ -17,6 +17,7 @@ OUT = ROOT / "site/disco"
 LABELS = ROOT / "data/labels.json"
 MAX_SECONDS = int(os.environ.get("DISCO_SECONDS", "600"))
 SL_BUDGET = int(os.environ.get("DISCO_LINKS", "60"))
+SEARCH_BUDGET = int(os.environ.get("DISCO_SEARCH", "200"))
 REFRESH_DAYS = 30
 UA = {"User-Agent": "TorchCharts/1.0 (https://torchcharts.com)"}
 SL_PLAT = {"spotify": "sp", "appleMusic": "am", "youtubeMusic": "yt", "amazonMusic": "az", "tidal": "td"}
@@ -122,18 +123,35 @@ def main():
     keys = [k for k in charting if k in arts] + sorted(k for k in arts if k not in charting)
     today = date.today()
     todo = []
+    # Artists the label lookup never matched on Deezer (e.g. Lecrae, Andy Mineo): search Deezer by exact name here.
+    dzp = ROOT / "data/disco_dz.json"
+    DZ = json.loads(dzp.read_text(encoding="utf-8")) if dzp.exists() else {}
+    searched, t_s = 0, time.time()
     for k in keys:
-        dzid = (lab.get(k) or {}).get("dz")
+        if searched >= SEARCH_BUDGET or time.time() - t_s > MAX_SECONDS * 0.2:
+            break
+        if (lab.get(k) or {}).get("dz") or arts[k].get("hub") or k in DZ and (today - date.fromisoformat(DZ[k]["t"])).days < REFRESH_DAYS:
+            continue
+        r = dz("/search/artist?" + urllib.parse.urlencode({"q": arts[k]["artist"], "limit": 10}))
+        if r is None:
+            break
+        hits = [a for a in (r.get("data") or []) if norm(a.get("name")) == norm(arts[k]["artist"])]
+        DZ[k] = {"t": today.isoformat(), **({"dz": max(hits, key=lambda a: a.get("nb_fan") or 0)["id"]} if hits else {})}
+        searched += 1
+    dzp.write_text(json.dumps(DZ, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+    for k in keys:
+        dzid = (lab.get(k) or {}).get("dz") or (DZ.get(k) or {}).get("dz")
         if not dzid:
             continue
         f = OUT / f"{k}.json"
         old = json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
         age = (today - date.fromisoformat(old["t"])).days if old and old.get("t") else 999
-        if age >= REFRESH_DAYS:
-            todo.append((age < 999, k, dzid, old))
+        # An empty result is usually Deezer throttling us, not an artist with no releases: try again after 2 days.
+        if age >= REFRESH_DAYS or (old is not None and not old.get("al") and age >= 2):
+            todo.append((age < 999 and bool(old and old.get("al")), k, dzid, old))
     todo.sort(key=lambda x: x[0])  # never-fetched first, chart artists ahead (stable sort keeps chart order)
     t0 = time.time()
-    done = 0
+    done, empties = 0, 0
     for _, k, dzid, old in todo:
         if time.time() - t0 > MAX_SECONDS * 0.6:
             break
@@ -141,6 +159,15 @@ def main():
         if rel is None:
             print("discography: Deezer unreachable, stopping")
             break
+        if not rel:
+            empties += 1
+            if empties >= 25:
+                print("discography: 25 empty answers in a row, Deezer is likely throttling; stopping for today")
+                break
+            if old and old.get("al"):
+                continue  # keep what we had
+        else:
+            empties = 0
         for r in rel:
             links(r, (old or {}).get("al", []))
         (OUT / f"{k}.json").write_text(json.dumps({"k": k, "dz": dzid, "t": today.isoformat(), "al": rel}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
