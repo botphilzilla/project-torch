@@ -260,7 +260,7 @@ NOT_ACT = re.compile(r"record labels|songs|singles|albums|churches|megachurches|
 NOT_MUSIC = re.compile(r"pastors|televangelist|evangelists|preachers|authors|writers\b|films|television series|companies|streaming|baseball|sports|actors", re.I)
 
 
-def write_candidates(unmatched, have):
+def write_candidates(unmatched, have, credited=frozenset()):
     """Artists on the award lists who aren't on TORCH yet; discover.py checks them for an official channel.
     Kept only with a win or 2+ nominations, and a name specific enough to match a channel safely."""
     sp = ROOT / "data/discover_skip.txt"
@@ -269,7 +269,7 @@ def write_candidates(unmatched, have):
     for t, u in unmatched.items():
         n = re.sub(r"\s+", " ", html.unescape(u["n"])).strip()
         k = norm(n)
-        if not k or k in have or norm(t) in have or k in skip:
+        if not k or k in have or norm(t) in have or k in skip or k in credited:  # producers/songwriters go to Producers
             continue
         wins = sum(1 for e in u["e"] if e[3] == "win")
         if not wins and len(u["e"]) < 2:
@@ -375,7 +375,7 @@ def main():
         print("awards_wiki: nothing parsed, keeping the old cache")
         return
     write_credits(credits)
-    write_candidates(unmatched, set(by_name))
+    write_candidates(unmatched, set(by_name), {norm(n) for n in credits})
     OUT.write_text(json.dumps({"updated": date.today().isoformat(), "pages": len(ps), "items": items}, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     print(f"awards_wiki: {rows} rows read, {sum(len(v) for v in items.values())} entries for {len(items)} artists")
 
