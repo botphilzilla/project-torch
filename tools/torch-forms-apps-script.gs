@@ -26,7 +26,7 @@ function doPost(e) {
     if (who) { var n = Number(cache.get('w' + who) || 0); if (n >= 5) return ok(); cache.put('w' + who, String(n + 1), 3600); } // max 5 per email per hour
     var day = 'day' + Utilities.formatDate(new Date(), 'America/Chicago', 'yyyyMMdd');
     var sent = Number(cache.get(day) || 0); cache.put(day, String(sent + 1), 21600);
-    var emailIt = sent < 90;                                          // Gmail daily limit safety: after 90 emails/day, keep logging to the Sheet only
+    var LIMIT = 90, emailIt = sent < LIMIT, last = sent === LIMIT - 1;  // the 90th email of the day carries a warning                                          // Gmail daily limit safety: after 90 emails/day, keep logging to the Sheet only
     var fields = {};
     Object.keys(b).forEach(function (k) {
       if (k.charAt(0) !== '_' && k !== 'subject' && k !== 'access_key') fields[k] = String(b[k] == null ? '' : b[k]).slice(0, 5000);
@@ -50,6 +50,11 @@ function doPost(e) {
     var opts = {htmlBody: '<h2 style="font-family:sans-serif">' + esc(subject) + '</h2><table style="border-collapse:collapse;font-family:sans-serif;font-size:14px">' + rows +
                 '</table><p style="font-family:sans-serif;color:#666">All submissions: ' + ss.getUrl() + '</p>', name: 'TORCH forms'};
     if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(reply)) opts.replyTo = reply;
+    if (last) {
+      subject = '[Daily email limit reached] ' + subject;
+      opts.htmlBody = '<p style="font-family:sans-serif;background:#FFF4D6;border:1px solid #FFB800;padding:10px;border-radius:8px"><b>Heads up:</b> this is the 90th TORCH form email today, so emails pause until tomorrow. ' +
+        'Nothing is lost: every new submission still goes into the Google Sheet (' + ss.getUrl() + ') and Supabase.</p>' + opts.htmlBody;
+    }
     if (emailIt) MailApp.sendEmail(TO, subject, Object.keys(fields).map(function (k) { return k + ': ' + fields[k]; }).join('\n'), opts);
     out = {success: true};
   } catch (err) {
