@@ -441,9 +441,24 @@
   }
   /* Approved testers sign in through Cloudflare Access; its identity endpoint tells us their login email. */
   var LOGIN="";
+  var HAD_NDA=false; try{ HAD_NDA=!!localStorage.getItem("torch-nda"); }catch(e){}
+  var FROM_GATE=/[?&]next=/.test(location.search);
+  /* While we check the NDA record, keep the form hidden so a returning tester doesn't see it flash. */
+  if(FROM_GATE && !HAD_NDA) document.documentElement.style.visibility="hidden";
+  function unhide(){ document.documentElement.style.visibility=""; }
+  setTimeout(unhide, 3500);
   fetch("/cdn-cgi/access/get-identity",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null}).then(function(j){
     if(j&&j.email){ LOGIN=String(j.email).toLowerCase(); if(!data.email){ data.email=LOGIN; save(); var el=document.querySelector('[name="email"],#q_email,[data-q="email"] input'); if(el&&!el.value) el.value=LOGIN; } }
-  }).catch(function(){});
+    if(!LOGIN || HAD_NDA) return unhide();
+    /* Signed before on another device or browser? Then skip the NDA and go straight back into TORCH (supabase/beta_nda.sql). */
+    return sbPost("/rest/v1/rpc/beta_nda_signed",{e:LOGIN}).then(function(r){return r.ok?r.json():false}).then(function(ok){
+      if(ok!==true) return unhide();
+      try{ localStorage.setItem("torch-nda",JSON.stringify({n:data.name||"",e:LOGIN,v:NDA_VERSION,at:data.nda_signed_at||"",srv:1})); }catch(e){}
+      if(FROM_GATE){ location.replace("../"+NEXT); return; }
+      if(current===0) show(1);
+      unhide();
+    });
+  }).catch(unhide);
   try{ if(localStorage.getItem("torch-nda") && current===0) current=1; }catch(e){}
 
   /* ---------- Submit ---------- */
