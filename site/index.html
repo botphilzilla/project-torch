@@ -203,11 +203,14 @@ table.songs{width:100%;border-collapse:collapse;font-size:14px}
 .songs td{border-bottom:1px solid var(--line);padding:10px 6px;vertical-align:top}
 .songs td:nth-child(2),.songs td:nth-child(3){white-space:nowrap}
 .sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}.shc{display:grid;gap:4px;color:var(--ink);text-decoration:none}.shc img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:var(--line)}.shc b{font-size:14px}.shc span{font-size:13px;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.bell{position:relative}.bell b{position:absolute;top:-2px;right:-8px;background:#FF3366;color:#fff;border-radius:99px;font:800 10px Inter,sans-serif;padding:2px 5px;min-width:16px;text-align:center}
+.bell[hidden]{display:none!important}.bell{position:relative}.bell b{position:absolute;top:-2px;right:-8px;background:#FF3366;color:#fff;border-radius:99px;font:800 10px Inter,sans-serif;padding:2px 5px;min-width:16px;text-align:center}
 .tbav img{border-radius:50%}.rt{font-size:18px}.rt small{font-size:11px;color:var(--mute)}.rtavg{font:700 14px Inter,sans-serif;color:var(--mute);margin-left:8px}
 .rvl{list-style:none;padding:0;display:grid;gap:12px;max-width:880px}.rvl li{display:flex;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}.rvl p,.rvb{margin:6px 0 0;white-space:pre-wrap}
 .fdl{list-style:none;padding:0;display:grid;gap:10px;max-width:880px}.fdi a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px}.fdi.new a{border-color:#FF6600;box-shadow:0 0 0 1px #FF6600 inset}.fim{width:96px;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:var(--line);flex:none}.fim img{width:100%;height:100%;object-fit:cover}.fdi small{color:var(--flame2);font-weight:700;display:block}.fdi b{display:block}.fdi span{color:var(--mute);font-size:13px}
 .tbedit .avrow{display:flex;gap:14px;align-items:center}
+.votd{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.vtx{display:block;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,#2a0f1f,#0F172A);border:1px solid var(--line);border-radius:18px;padding:22px}.vtx .kjv{display:block;font:600 clamp(18px,2.4vw,24px)/1.45 Georgia,serif;color:#fff}.vtx b{display:block;margin-top:12px;color:#FFB800}.vtx small{color:#94a3b8;font-weight:600}
+@media (max-width:760px){.votd{grid-template-columns:1fr}}
+.tbhome{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;background:linear-gradient(90deg,#FF336622,#FF660022,#FFB80022);border:1px solid #FF660066;border-radius:18px;padding:18px 20px}.tbhome b{display:block;font-size:19px}.tbhome span{color:var(--mute)}.tbhome>div{flex:1 1 280px}
 .fbw{margin:8px 0 4px}.fbtn{min-height:36px;padding:6px 16px;font-size:14px}.fbtn[aria-pressed=true]{background:linear-gradient(90deg,#FF3366,#FF6600);color:#fff;border-color:transparent}
 .row .fbtn{align-self:center;margin-left:auto}
 .sgbd{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}.sgbd span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:13px;font-weight:700}
@@ -419,10 +422,13 @@ function home(){
   view.innerHTML=`<div class="hchips hreg" role="tablist" aria-label="Pick World or a country">${H.regs.map(r=>`<button type="button" role="tab" aria-selected="${r===hr}" data-hhr="${esc(r)}">${r==='World'?'🌍':(FL[r]||'')} ${esc(r==='World'?'World':(RSH[r]||r))}</button>`).join('')}</div><div class="hchips" role="tablist" aria-label="Pick a genre">${D.genres.filter(g=>g==='All'||(H.src[g]||[]).length).map(g=>`<button type="button" role="tab" aria-selected="${g===hg}" data-hhg="${esc(g)}">${GEM[g]||''} ${g==='All'?'All genres':esc(g)}</button>`).join('')}</div>
   <section class="hsec" id="hchart"><div class="shd"><h3>${esc(H.title)}</h3><a href="#songs" ${hr==='World'?(hg==='All'?'':`data-hg="${esc(hg)}"`):`data-hr="${esc(hr)}"`}>Full chart →</a></div><ol class="list h2col">${top.map((x,i)=>songRow(x,i,false)).join('')}</ol></section>
   <section class="hsec" id="hnews" hidden></section>
+  <section class="hsec" id="hvotd" hidden></section>
   ${promo('Home')}
   <section class="hsec"><div class="shd"><h3>Rising</h3><a href="#rising">All rising →</a></div>${rise.length?`<ol class="list h2col">${rise.map((x,j)=>songRow(x,j,false,j+1).replace('<div class="nums">',`<div class="nums"><b class="up">▲${x.lw-x.r}</b>was #${x.lw}</div><div hidden>`)).join('')}</ol>`:'<p class="empty">The biggest movers show up after the first full week of charts.</p>'}</section>
   <section class="hsec"><div class="shd"><h3>Top artists</h3><a href="#artists">All artists →</a></div><div class="harts">${ar.map((x,i)=>{const h=D.av&&D.av[x.k];return `<a href="#artist-${esc(x.k)}"><div class="ph"><div style="background:${col(x.a)}">${esc(x.a[0])}${h?`<img src="${AVU(h,240)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div></div><b>${esc(x.a)}</b><span>#${i+1} · ${esc(x.s||x.g)}</span></a>`}).join('')}</div></section>
-  <section class="hsec" id="hmedia"></section>`;
+  <section class="hsec" id="hfan" hidden></section>
+  <section class="hsec" id="htb"></section>
+  <section class="hsec" id="hmedia"></section>`;homeExtras();
   const fill=()=>{const el=document.getElementById('hmedia');if(!el||st.v!=='home'||!M)return;const L=(k,n)=>(M.charts[k]||[]).slice(0,n).map(([k])=>M.outlets[k]).filter(Boolean);
     const card=o=>`<a href="#outlet-${esc(o.k)}">${oav(o)}<div style="min-width:0"><b>${esc(o.n)}</b><span>${esc(o.cat)}</span></div><div class="s">${o.sc.toFixed(0)}</div></a>`;
     el.innerHTML=`<div class="shd"><h3>Media power ranking</h3><a href="#media">All media →</a></div><div class="hmed">${L('All',6).map(card).join('')}</div>
@@ -435,6 +441,19 @@ function home(){
   if(NW)fillN();else loadNW().then(fillN);
   if(M)fill();else{if(!MP)MP=fetch('media.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{M=j}).catch(()=>{MP=null});MP.then(fill)}
 }
+/* Home: Verse of the day (Bible feature), Torchbearer sign-up / My TORCH, fan favorites from reviews (Dec 19). */
+function homeExtras(){const ok=()=>st.v==='home';
+  loadSCR().then(()=>{const el=document.getElementById('hvotd');if(!el||!ok())return;let K=Object.keys(SCV).filter(k=>SCR.text[k]&&SCV[k].length);const K2=K.filter(k=>SCV[k].length>=3);if(K2.length>=20)K=K2;if(!K.length)return;
+    const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);K.sort();const k=K[(day*7919)%K.length];const [b,c,v]=k.split('.').map(Number);
+    el.hidden=false;el.innerHTML=`<div class="shd"><h3>📖 Verse of the day</h3><a href="#bible">The Bible on TORCH →</a></div><div class="votd"><a class="vtx" href="${bhref(b,c,v)}"><span class="kjv">“${vtext(b,c,v,v)}”</span><b>${esc(vref(b,c,v,v))} <small>KJV</small></b></a><div><p class="note">Songs on TORCH inspired by this verse</p>${scrSongList(SCV[k],3)}</div></div>`});
+  const tb=()=>{const el=document.getElementById('htb');if(!el||!ok())return;
+    if(TB&&TB.name){const n=alertCount();el.innerHTML=`<div class="tbhome"><div><b>🔥 Welcome back, ${esc(TB.name)}</b><span>${n?n+' new from the artists and outlets you follow.':'See what is new from everything you follow.'}</span></div><a class="btn p" href="#feed">Open My TORCH</a></div>`;return}
+    el.innerHTML=`<div class="tbhome"><div><b>🔥 Become a Torchbearer</b><span>Free account: save songs, follow artists, labels, producers and outlets, vote and review songs, and get the weekly TORCH email.</span></div><a class="btn p" href="#torchbearer">Join free</a></div>`};
+  tb();if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)))tbMe().then(tb);
+  sbRest('reviews?select=song_id,artist_key,rating&order=updated_at.desc&limit=1000').then(R=>{const el=document.getElementById('hfan');if(!el||!ok()||!R.length)return;const m={};
+    R.forEach(r=>{const x=m[r.song_id]=m[r.song_id]||{id:r.song_id,k:r.artist_key,n:0,s:0};x.n++;x.s+=r.rating});
+    const L=Object.values(m).sort((a,b)=>(b.s/b.n+Math.min(b.n,10)/10)-(a.s/a.n+Math.min(a.n,10)/10)).slice(0,6);
+    el.hidden=false;el.innerHTML=`<div class="shd"><h3>⭐ Fan favorites</h3><span class="note">Rated by Torchbearers. Never changes the chart.</span></div><ol class="list h2col">${L.map((y,i)=>{const x=songById(y.id)||{id:y.id,k:y.k,a:(D.index.find(z=>z.k===y.k)||{}).a||y.k,t:'Song'};return `<li class="row"><div class="rk">${i+1}</div>${thumb(x)}<div><a class="ti" href="#song-${esc(y.k)}.${esc(y.id)}">${esc(songName(x))}</a><div class="by">${esc(x.a)}</div></div><div class="nums"><b>${(y.s/y.n).toFixed(1)}</b>/10 · ${y.n}</div></li>`}).join('')}</ol>`}).catch(()=>{})}
 function rising(){st.rk=st.rk||'songs';const K=st.rk;
   const tabs=`<div class="pills" style="margin:4px 0 14px">${[['songs','Songs'],['artists','Artists'],['media','Media'],['media','Media'],['creators','Creators'],['churches','Churches']].map(([k,t])=>`<button class="pill" aria-pressed="${K===k}" data-rk="${k}">${t}</button>`).join('')}</div>`;
   const head=`<div class="vh"><div><h2>Rising${K==='songs'?' songs':K==='artists'?' artists':' '+K}</h2><p>The biggest movers: ranked by how many places they climbed since the last chart.</p></div></div>`+tabs;
