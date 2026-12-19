@@ -288,10 +288,10 @@ def main():
         if k in keys:
             res[k].extend(es)
     # Wikipedia award tables (scripts/awards_wiki.py): fuller Dove / GRAMMY gospel / Stellar lists, nominees included.
+    import unicodedata
+    nz = lambda t: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower())
     wp = ROOT / "data/awards_wiki.json"
     if wp.exists():
-        import unicodedata
-        nz = lambda t: re.sub(r"[^a-z0-9]", "", unicodedata.normalize("NFKD", t or "").encode("ascii", "ignore").decode().lower())
         for k, es in json.load(open(wp, encoding="utf-8")).get("items", {}).items():
             if k not in keys:
                 continue
@@ -316,7 +316,7 @@ def main():
             e = {"s": r["award"].strip(), "c": (r.get("category") or "").strip(), "y": y,
                  "r": (r.get("result") or "win").strip().lower(), "w": (r.get("work") or "").strip(), "u": (r.get("source") or "").strip()}
             # A hand entry replaces the same award from Wikidata (it is the checked one).
-            res[k] = [x for x in res[k] if not (x["s"] == e["s"] and x["c"].lower() == e["c"].lower() and x["y"] == e["y"] and x["w"].lower() == e["w"].lower())]
+            res[k] = [x for x in res[k] if not (x["s"] == e["s"] and nz(x["c"]) == nz(e["c"]) and x["y"] == e["y"] and (nz(x["w"]) == nz(e["w"]) or not x["w"] or not e["w"]))]
             res[k].append(e)
             n_hand += 1
     for k, es in torch_honors().items():

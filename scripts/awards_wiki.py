@@ -123,9 +123,30 @@ def credit_names(seg):
     return names
 
 
+def flatten_tables(h):
+    """Tables that put two category headings in one row (<th>A</th><th>B</th>) and both lists in the next row
+    (<td>listA</td><td>listB</td>): rewrite as heading, list, heading, list so each list gets its own category."""
+    def fix(m):
+        rows = re.findall(r"<tr[^>]*>(.*?)</tr>", m.group(0), re.S)
+        out, i = [], 0
+        while i < len(rows):
+            ths = re.findall(r"<th[^>]*>(.*?)</th>", rows[i], re.S)
+            tds = re.findall(r"<td[^>]*>(.*?)</td>", rows[i + 1], re.S) if i + 1 < len(rows) else []
+            if len(ths) >= 2 and len(tds) == len(ths) and not re.search(r"<td", rows[i]):
+                for th, td in zip(ths, tds):
+                    out.append(f"<p><b>{th}</b></p>{td}")
+                i += 2
+                continue
+            out.append(rows[i])  # leave other rows as they are (wrapped so the cell regexes still see them)
+            i += 1
+        return "".join(x if x.startswith("<p><b>") else f"<table><tr>{x}</tr></table>" for x in out)
+    return re.sub(r"<table[^>]*>.*?</table>", fix, h, flags=re.S)
+
+
 def parse_ceremony(h, page_year):
     """Ceremony page: entries are list items under category headings (h3/h4, <dt>, <p><b>, bold table cells).
     Performer links come first in an item; '(writers) ...' / 'Writers: ...' / '(producers) ...' parts are credits."""
+    h = flatten_tables(h)
     toks = re.finditer(r"<h2[^>]*>(.*?)</h2>|<h[34][^>]*>(.*?)</h[34]>|<dt>(.*?)</dt>|<th[^>]*>(.*?)</th>|<t[dh][^>]*>\s*(?:<div[^>]*>\s*)?<b>(.*?)</b>|<p>\s*<b>(.*?)</b>\s*</p>|<li>(.*?)(?=<li>|</li>|</ul>|</ol>)", h, re.S)
     has_award_h2 = bool(re.search(r"<h2[^>]*>(?:(?!</h2>).)*(?:nomin|winner|recipient|categor)", h, re.S | re.I))
     on = not has_award_h2
