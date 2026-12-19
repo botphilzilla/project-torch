@@ -254,14 +254,21 @@ GENRE_OF = [(r"rap|hip hop", "Hip-Hop", ""), (r"rock|metal|hard music|alternativ
             (r"worship|praise", "Praise & Worship", ""), (r"spanish|latin", "Latin", ""), (r"inspirational", "CCM / Pop", "Inspirational / AC")]
 
 
+CHRISTIAN_MUSIC = re.compile(r"(christian|gospel|worship|ccm|praise)[^,]*(music|musician|singer|band|group|rapper|hip hop|artist|songwriter|choir|vocal|quartet|ensemble|duo|performers|record label artists)|(christian|gospel) (music|rock|metal|hip hop|pop) |^(Christian|Gospel|Southern gospel|Urban contemporary gospel|Contemporary Christian music) .*(musicians|singers|groups|bands|performers)", re.I)
+MUSICIAN = re.compile(r"musician|singer|band|group|rapper|artist|choir|quartet|duo|vocal", re.I)
+NOT_MUSIC = re.compile(r"pastors|televangelist|evangelists|preachers|authors|writers\b|films|television series|companies|streaming|baseball|sports|actors", re.I)
+
+
 def write_candidates(unmatched, have):
     """Artists on the award lists who aren't on TORCH yet; discover.py checks them for an official channel.
     Kept only with a win or 2+ nominations, and a name specific enough to match a channel safely."""
+    sp = ROOT / "data/discover_skip.txt"
+    skip = {norm(l) for l in sp.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if sp.exists() else set()
     rows = []
     for t, u in unmatched.items():
         n = re.sub(r"\s+", " ", html.unescape(u["n"])).strip()
         k = norm(n)
-        if not k or k in have or norm(t) in have:
+        if not k or k in have or norm(t) in have or k in skip:
             continue
         wins = sum(1 for e in u["e"] if e[3] == "win")
         if not wins and len(u["e"]) < 2:
@@ -273,9 +280,29 @@ def write_candidates(unmatched, have):
         shows = sorted({e[0] for e in u["e"]})
         last = max(e[1] for e in u["e"])
         rows.append({"name": n, "wiki": t, "genre": genre, "subgenre": sub, "shows": "|".join(shows), "noms": len(u["e"]), "wins": wins, "last": last})
+    # Only Christian / gospel music acts: their Wikipedia page must sit in a Christian or gospel music category.
+    # (GRAMMY gospel and Dove lists also name crossover pop/country stars, pastors, films and TV shows.)
+    cats = {}
+    titles = [r["wiki"] for r in rows]
+    for i in range(0, len(titles), 40):
+        j = api({"action": "query", "prop": "categories", "titles": "|".join(titles[i:i + 40]), "cllimit": "max", "clshow": "!hidden", "redirects": "1"}) or {}
+        q = j.get("query", {})
+        back = {x["to"]: x["from"] for x in q.get("redirects", []) + q.get("normalized", [])}
+        for pg in q.get("pages", []):
+            t = back.get(pg.get("title"), pg.get("title"))
+            cats[t] = [c["title"][9:] for c in pg.get("categories", [])]
+    keep = []
+    for r in rows:
+        cs = cats.get(r["wiki"], [])
+        music = [c for c in cs if CHRISTIAN_MUSIC.search(c)]
+        if music and not any(NOT_MUSIC.search(c) for c in cs) or music and any(MUSICIAN.search(c) for c in music):
+            r["why"] = music[0]
+            keep.append(r)
+    print(f"awards_wiki: {len(keep)} of {len(rows)} award-list names are in a Christian/gospel music category")
+    rows = keep
     rows.sort(key=lambda r: (-r["last"], -r["wins"], -r["noms"]))
     with open(CAND_OUT, "w", encoding="utf-8", newline="") as f:
-        wr = csv.DictWriter(f, fieldnames=["name", "wiki", "genre", "subgenre", "shows", "noms", "wins", "last"])
+        wr = csv.DictWriter(f, fieldnames=["name", "wiki", "genre", "subgenre", "shows", "noms", "wins", "last", "why"])
         wr.writeheader()
         wr.writerows(rows)
     print(f"awards_wiki: {len(rows)} award-list artists not on TORCH yet (data/award_candidates.csv)")
