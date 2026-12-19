@@ -103,6 +103,92 @@ def won(h):
     return bool(re.search(r"<b>|background:\s*#?(?:FAEB86|faeb86|B0C4DE|b0c4de|gold|#ffd700)|‡|double-dagger|Winner", h))
 
 
+CREDIT = re.compile(r"\(?\b(writers?|producers?|songwriters?|arrangers?|publishers?|directors?|director & producer|engineers?|executive producers?)\b\)?\s*:?", re.I)
+ROLE = {"writer": "writer", "songwriter": "writer", "producer": "producer", "executive producer": "producer"}
+# h2 sections of a ceremony page that list winners/nominees (Performers, Presenters, Hosts etc. are skipped).
+AWARD_H2 = re.compile(r"nomin|winner|award|recipient|categor|honou?r|result", re.I)
+SKIP_H2 = re.compile(r"perform|present|host|multiple|most|ceremon|broadcast|televis|background|controvers|in memoriam|contents|announcement", re.I)
+SUBHEAD = re.compile(r"^(winners?|nominees?|nominations?|nominee)$", re.I)
+
+
+def credit_names(seg):
+    """Names in a credits segment such as 'Jason Ingram, Paul Mabury and Lauren Daigle' (linked or not)."""
+    t = text(seg)
+    t = re.sub(r"\[[^\]]*\]", "", t)
+    names = []
+    for n in re.split(r",|\band\b|&|/|;", t):
+        n = re.sub(r"\(.*?\)", "", n).strip(" .:-–\"'“”")
+        if 2 < len(n) < 40 and not re.search(r"\d|music|publishing|records|ascap|bmi|sesac|songs\b|entertainment|team", n, re.I) and len(n.split()) <= 4:
+            names.append(n)
+    return names
+
+
+def parse_ceremony(h, page_year):
+    """Ceremony page: entries are list items under category headings (h3/h4, <dt>, <p><b>, bold table cells).
+    Performer links come first in an item; '(writers) ...' / 'Writers: ...' / '(producers) ...' parts are credits."""
+    toks = re.finditer(r"<h2[^>]*>(.*?)</h2>|<h[34][^>]*>(.*?)</h[34]>|<dt>(.*?)</dt>|<th[^>]*>(.*?)</th>|<t[dh][^>]*>\s*(?:<div[^>]*>\s*)?<b>(.*?)</b>|<p>\s*<b>(.*?)</b>\s*</p>|<li>(.*?)(?=<li>|</li>|</ul>|</ol>)", h, re.S)
+    has_award_h2 = bool(re.search(r"<h2[^>]*>(?:(?!</h2>).)*(?:nomin|winner|recipient|categor)", h, re.S | re.I))
+    on = not has_award_h2
+    cat, win_sec, last = "", False, None
+    out = []
+    for tok in toks:
+        g = tok.groups()
+        if g[0] is not None:
+            t = text(g[0])
+            on = bool(AWARD_H2.search(t)) and not SKIP_H2.search(t) if has_award_h2 else not SKIP_H2.search(t)
+            cat, win_sec, last = "", False, None
+            continue
+        if not on:
+            continue
+        if g[6] is None:
+            c = re.sub(r"\[edit\]", "", text(next(x for x in g[1:6] if x is not None))).strip(" :")
+            if SUBHEAD.match(c):
+                win_sec = c.lower().startswith("winner")
+            elif 3 < len(c) < 120:
+                cat, win_sec, last = c, False, None
+            continue
+        li = g[6]
+        t = text(li)
+        if not t or not cat:
+            continue
+        bold = win_sec or won(li)
+        cat_role = "producer" if re.search(r"producer of the year", cat, re.I) else "writer" if re.search(r"songwriter of the year", cat, re.I) else ""
+        nm_ = CREDIT.match(t)
+        if nm_ and last:  # a nested credits line under the previous item
+            role = ROLE.get(nm_.group(1).lower().rstrip("s"), ROLE.get(nm_.group(1).lower(), ""))
+            if role:
+                for n in credit_names(re.split(r"\(publishers?\)", t[nm_.end():])[0]):
+                    out.append({"t": "", "x": n, "c": cat, "y": page_year, "r": "win" if (bold or last["r"] == "win") else "nom", "w": last["w"], "ro": role, "by": last["x"]})
+            continue
+        m = re.search(r"\((?:writers?|producers?|songwriters?|arrangers?|publishers?|directors?)\b", li, re.I)
+        head, creds = (li[:m.start()], li[m.start():]) if m else (li, "")
+        work = work_of(head)
+        perf = None
+        for lt, lx in links(head):
+            if work and norm(lx) == norm(work) or "/" in lt and lt.startswith("File:"):
+                continue
+            if re.search(r"\b(album|song|EP|soundtrack)\)$", lt):
+                continue
+            e = {"t": lt, "x": lx, "c": cat, "y": page_year, "r": "win" if bold else "nom", "w": work, "ro": cat_role}
+            out.append(e)
+            perf = perf or e
+        if not perf:
+            # unlinked performer: 'Title – Name, Label' or a bare name
+            rest = re.split(r"\s[–-]\s", text(head), 1)
+            nm = (rest[1] if len(rest) > 1 else ("" if work else rest[0])).split(",")[0].strip()
+            if 2 < len(nm) < 40:
+                perf = {"t": "", "x": nm, "c": cat, "y": page_year, "r": "win" if bold else "nom", "w": work, "ro": cat_role}
+                out.append(perf)
+        last = perf or {"x": "", "r": "win" if bold else "nom", "w": work}
+        # inline credits: '(writers) A, B, (producers) C'
+        for cm in re.finditer(r"\((writers?|producers?|songwriters?)\)\s*(.*?)(?=\(\w+\)|$)", creds, re.S | re.I):
+            role = ROLE[cm.group(1).lower().rstrip("s")]
+            for n in credit_names(cm.group(2)):
+                out.append({"t": "", "x": n, "c": cat, "y": page_year, "r": last["r"], "w": work, "ro": role, "by": last["x"]})
+    return out
+
+
+
 def parse_page(show, title, mode):
     j = api({"action": "parse", "page": title, "prop": "text", "redirects": "1"})
     if not j or "parse" not in j:
@@ -115,22 +201,7 @@ def parse_page(show, title, mode):
     if m:
         page_year = int(m.group(1))
     if mode == "li":
-        # Ceremony page: categories are headings (<b>, <th>, <h3>), each followed by a list whose bold item won.
-        cat = ""
-        for tok in re.finditer(r"<h[34][^>]*>(.*?)</h[34]>|<th[^>]*>(.*?)</th>|<t[dh][^>]*>\s*(?:<div[^>]*>\s*)?<b>(.*?)</b>|<p>\s*<b>(.*?)</b>|<li>(.*?)</li>", h, re.S):
-            if tok.group(5) is None:
-                c = text(next(g for g in tok.groups()[:4] if g is not None))
-                if 3 < len(c) < 120:
-                    cat = re.sub(r"\[edit\]", "", c).strip()
-                continue
-            li = tok.group(5)
-            if "<li" in li:
-                li = li.split("<ul")[0]
-            work = work_of(li)
-            for t, x in links(li):
-                if work and norm(x) == norm(work):
-                    continue
-                out.append({"t": t, "x": x, "c": cat, "y": page_year, "r": "win" if won(li) else "nom", "w": work})
+        out = parse_ceremony(h, page_year)
     else:
         # Category page: table rows, the year carries down across rowspans.
         cat = re.sub(r"^(?:GMA |Grammy |Stellar )?(?:Dove )?Awards? for ", "", title, flags=re.I)
@@ -155,14 +226,72 @@ def parse_page(show, title, mode):
     return out
 
 
+# Categories whose linked names are not recording artists (designers, film makers, choirs' arrangers...).
+NOT_ARTIST = re.compile(r"packaging|film|musical|choral|songwriter|producer|director|engineer|art direction|video|book|youth|children|special event|televis|broadcast|radio|lifetime|hall of fame", re.I)
+CRED_OUT = ROOT / "data/award_credits.json"
+CAND_OUT = ROOT / "data/award_candidates.csv"
+
+
+def write_credits(credits):
+    """Producers and songwriters credited on Christian award nominations (used by producers.py)."""
+    out = {}
+    for n, es in credits.items():
+        seen, keep = set(), []
+        for e in sorted(es, key=lambda e: (-(e["y"] or 0), e["r"] != "win")):
+            key = (e["s"], e["y"], norm(e["c"]), norm(e["w"]), e["ro"])
+            if key in seen or not e["y"]:
+                continue
+            seen.add(key)
+            keep.append(e)
+        if keep:
+            out[n] = keep
+    CRED_OUT.write_text(json.dumps(out, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    print(f"awards_wiki: {len(out)} producers/songwriters with award credits")
+
+
+GENRE_OF = [(r"rap|hip hop", "Hip-Hop", ""), (r"rock|metal|hard music|alternative", "Rock & Metal", ""), (r"southern gospel", "Country & Roots", "Southern Gospel"),
+            (r"bluegrass", "Country & Roots", "Bluegrass"), (r"country", "Country & Roots", "Christian Country"), (r"gospel|urban", "Gospel", ""),
+            (r"worship|praise", "Praise & Worship", ""), (r"spanish|latin", "Latin", ""), (r"inspirational", "CCM / Pop", "Inspirational / AC")]
+
+
+def write_candidates(unmatched, have):
+    """Artists on the award lists who aren't on TORCH yet; discover.py checks them for an official channel.
+    Kept only with a win or 2+ nominations, and a name specific enough to match a channel safely."""
+    rows = []
+    for t, u in unmatched.items():
+        n = re.sub(r"\s+", " ", html.unescape(u["n"])).strip()
+        k = norm(n)
+        if not k or k in have or norm(t) in have:
+            continue
+        wins = sum(1 for e in u["e"] if e[3] == "win")
+        if not wins and len(u["e"]) < 2:
+            continue
+        if len(k) < 6 and " " not in n:  # one short word ("Red", "Selah"): too easy to match the wrong channel
+            continue
+        cats = " ".join(e[2] for e in u["e"])
+        genre, sub = next(((g, sg) for rx, g, sg in GENRE_OF if re.search(rx, cats, re.I)), ("CCM / Pop", ""))
+        shows = sorted({e[0] for e in u["e"]})
+        last = max(e[1] for e in u["e"])
+        rows.append({"name": n, "wiki": t, "genre": genre, "subgenre": sub, "shows": "|".join(shows), "noms": len(u["e"]), "wins": wins, "last": last})
+    rows.sort(key=lambda r: (-r["last"], -r["wins"], -r["noms"]))
+    with open(CAND_OUT, "w", encoding="utf-8", newline="") as f:
+        wr = csv.DictWriter(f, fieldnames=["name", "wiki", "genre", "subgenre", "shows", "noms", "wins", "last"])
+        wr.writeheader()
+        wr.writerows(rows)
+    print(f"awards_wiki: {len(rows)} award-list artists not on TORCH yet (data/award_candidates.csv)")
+
+
 def dump(titles):
     """Debug: print the raw markup the li parser sees on some pages (AWARDS_DUMP="Title|Title")."""
     for title in titles:
         j = api({"action": "parse", "page": title, "prop": "text", "redirects": "1"})
         h = (j or {}).get("parse", {}).get("text", "")
         print("=" * 30, title, len(h))
-        for tok in re.finditer(r"<h[234][^>]*>.*?</h[234]>|<th[^>]*>.*?</th>|<td[^>]*>.{0,300}|<p>.{0,200}|<li>.{0,200}", h, re.S):
-            print(re.sub(r"\s+", " ", tok.group(0))[:300])
+        if os.environ.get("AWARDS_DUMP_RAW"):
+            for tok in re.finditer(r"<h[234][^>]*>.*?</h[234]>|<th[^>]*>.*?</th>|<td[^>]*>.{0,300}|<p>.{0,200}|<li>.{0,200}", h, re.S):
+                print(re.sub(r"\s+", " ", tok.group(0))[:300])
+        for e in parse_page("Dove Award", title, "li"):
+            print(json.dumps({k: e.get(k) for k in ("x", "t", "c", "y", "r", "w", "ro", "by")}, ensure_ascii=False))
 
 
 def main():
@@ -184,13 +313,23 @@ def main():
     items = defaultdict(list)
     seen = set()
     rows = 0
+    credits = defaultdict(list)   # producer / songwriter name -> award credits
+    unmatched = {}                # performer not on TORCH -> award entries (discovery candidates)
     for show, title, mode in ps:
         for e in parse_page(show, title, mode):
             rows += 1
+            if e.get("ro"):
+                n = re.sub(r"\s+", " ", html.unescape(e["x"])).strip()
+                if n:
+                    credits[n].append({"s": e["s"], "c": re.sub(r"\s+", " ", e["c"]).strip(" :"), "y": e["y"], "r": e["r"], "w": e["w"][:120], "ro": e["ro"], "by": e.get("by", ""), "u": e["u"]})
+                continue
             k = by_title.get(e["t"])
             if not k:
                 ks = by_name.get(norm(e["t"])) or by_name.get(norm(e["x"]))
                 k = ks[0] if ks and len(ks) == 1 else None
+            if not k and e["y"] and e["t"] and not NOT_ARTIST.search(e["c"]):
+                u = unmatched.setdefault(e["t"], {"n": e["x"], "t": e["t"], "e": []})
+                u["e"].append((e["s"], e["y"], e["c"], e["r"]))
             if not k or not e["y"]:
                 continue
             cat = re.sub(r"\s+", " ", e["c"]).strip(" :")
@@ -206,6 +345,8 @@ def main():
     if not items and old.get("items"):
         print("awards_wiki: nothing parsed, keeping the old cache")
         return
+    write_credits(credits)
+    write_candidates(unmatched, set(by_name))
     OUT.write_text(json.dumps({"updated": date.today().isoformat(), "pages": len(ps), "items": items}, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
     print(f"awards_wiki: {rows} rows read, {sum(len(v) for v in items.values())} entries for {len(items)} artists")
 

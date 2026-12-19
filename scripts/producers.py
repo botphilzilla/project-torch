@@ -153,11 +153,22 @@ def main():
     for d in prods.values():
         d["songs"].sort(key=lambda s: min(s["c"].values()))
         d["best"] = min(min(s["c"].values()) for s in d["songs"])
-    ranked = sorted(prods.values(), key=lambda d: (-len(d["songs"]), d["best"]))
+    # Producer credits on Christian award nominations (Dove, GRAMMY gospel, Stellar...; scripts/awards_wiki.py).
+    ap = ROOT / "data/award_credits.json"
+    award = json.loads(ap.read_text(encoding="utf-8")) if ap.exists() else {}
+    for n, es in award.items():
+        es = [{k: e[k] for k in ("s", "c", "y", "r", "w", "by", "u") if e.get(k)} for e in es if e.get("ro") == "producer"]
+        pk = nrm(n)
+        if not es or not pk or pk in BLOCK:
+            continue
+        d = prods.setdefault(pk, {"k": pk, "n": n, "u": "", "songs": [], "best": None})
+        d["aw"] = es
+        d["aww"] = sum(1 for e in es if e.get("r") == "win")
+    ranked = sorted(prods.values(), key=lambda d: (-len(d["songs"]), d["best"] or 999, -d.get("aww", 0), -len(d.get("aw", []))))
     credits = {f"{e['k']}:{e['id']}": [p["n"] for p in (cache.get(sk) or {}).get("p", [])] for sk, e in songs.items() if (cache.get(sk) or {}).get("p")}
     out = {"asof": data["asof"], "producers": ranked, "credits": credits}
     (ROOT / "site/producers.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"producers: {new} songs looked up on Genius, {len(cache)} cached, {len(ranked)} producers on this week's charts" + ("" if TOKEN else " (no GENIUS_ACCESS_TOKEN)"))
+    print(f"producers: {new} songs looked up on Genius, {len(cache)} cached, {sum(1 for d in ranked if d['songs'])} producers on this week's charts, {sum(1 for d in ranked if d.get('aw'))} with award credits" + ("" if TOKEN else " (no GENIUS_ACCESS_TOKEN)"))
 
 
 if __name__ == "__main__":

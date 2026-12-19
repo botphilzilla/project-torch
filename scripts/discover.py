@@ -171,6 +171,17 @@ def main():
             ok |= {unorm(a) + unorm(b) for a in [n] + al for b in [n] + al if a != b}
             extra[n] = (ok, {f: c.get(f, "") for f in ("subgenre", "country", "lang")}, al[0] if al and c.get("strict") == "yes" else n, c.get("url", "").strip())
             cands.append((n, "candidates: " + c.get("source", ""), c["genre"], ""))
+    # Artists from Christian award winner/nominee lists (scripts/awards_wiki.py), newest first.
+    AWC = ROOT / "data/award_candidates.csv"
+    if AWC.exists():
+        for c in csv.DictReader(open(AWC, encoding="utf-8")):
+            n = c["name"].strip()
+            k = norm(n)
+            if not n or k in have or k in skip or k in seen:
+                continue
+            seen.add(k)
+            extra[n] = ({unorm(n)}, {"subgenre": c.get("subgenre", ""), "country": "", "lang": ""}, n, "")
+            cands.append((n, f"award lists: {c.get('shows', '')} ({c.get('noms')} noms, {c.get('wins')} wins)", c["genre"], c.get("wiki", "")))
     for cat, genre in SOURCES:
         if time.time() - t0 > MAX_SECONDS / 3:
             break
