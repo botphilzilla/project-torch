@@ -88,6 +88,8 @@ jobs:
         run: python scripts/news.py || echo "news feed failed"
       - name: Breaking news and most shared stories
         run: python scripts/news_buzz.py || echo "news buzz failed"
+      - name: Release radar (new music reported by Christian outlets; adds new artists)
+        run: python scripts/release_radar.py || echo "release radar failed"
       - name: Record labels from Apple Music credits
         env:
           LABELS_BUDGET: ${{ github.event_name == 'push' && '0' || '150' }}
@@ -123,7 +125,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/records.json site/news.json site/disco site/disco_index.json site/events.json site/newsletter site/scripture.json site/bible; do [ -e "$f" ] && git add "$f"; done
+          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/records.json site/news.json site/radar.json site/disco site/disco_index.json site/events.json site/newsletter site/scripture.json site/bible; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
           git pull --rebase --autostash -X theirs origin main
           git push
