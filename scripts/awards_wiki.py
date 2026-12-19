@@ -108,7 +108,7 @@ ROLE = {"writer": "writer", "songwriter": "writer", "producer": "producer", "exe
 # h2 sections of a ceremony page that list winners/nominees (Performers, Presenters, Hosts etc. are skipped).
 AWARD_H2 = re.compile(r"nomin|winner|award|recipient|categor|honou?r|result", re.I)
 SKIP_H2 = re.compile(r"perform|present|host|multiple|most|ceremon|broadcast|televis|background|controvers|in memoriam|contents|announcement", re.I)
-SUBHEAD = re.compile(r"^(winners?|nominees?|nominations?|nominee)$", re.I)
+SUBHEAD = re.compile(r"^(winners?|nominees?|nominations?|nominee)( \(tied\))?$", re.I)
 
 
 def credit_names(seg):
