@@ -13,6 +13,10 @@ TOP = 100
 NON = re.compile(r"#shorts|#short\b|podcast|interview|live ?stream|livestream|vlog|reaction|episode|epis[oó]dio|\bep\.? ?\d|sermon|q ?& ?a|unboxing|behind the scenes|teaser|trailer|snippet|preview|announcement|giveaway|tutorial|breakdown|first time hearing|react|addresses|allegation|drama|explained|review|news|debate|pov:|#fanvideo|throwback|racing|stream|24/7|live show|🔴|my few cents|no ads|no ai|\(but |w/ |pr[eê]mio|award show|interview|entrevista|podcast|sermon|vlog|type beat|reaction", re.I)
 # DJ mixes, sets, hour-long playlists and full albums are not single songs, so they never chart (Philip, Dec 18).
 MIXES = re.compile(r"\bdj (?:mix|set)\b|\b(?:full|live|dj|festival|minute|min) set\b|\[full set\]|\bmix ?set\b|\bmegamix\b|\bminimix\b|\bcontinuous mix\b|\bnon-?stop\b|\bmix (?:vol|volume|#|no\.?|pt|part|series|20\d\d)\b|\b(?:\d+(?:\.\d+)?|one|two|three) ?hours?\b|(?<!:)\b(?:[2-9]\d|1\d\d) ?min(?:ute)?s?\b|\b(?:christian|gospel|worship|edm|praise|party|workout|gym|summer|best|club|dance|deep|progressive|melodic|tech|euphoric|playlist|beat)(?: \w+)? (?:house |edm |dance |club )?mix\b|\bmix\s*#?\d|\bfull album\b|\bcompilation\b|\bboiler room\b|\bradio show\b|\bguest mix\b|\bbeat tape\b", re.I)
+# Talk videos on artists' channels (Philip, Dec 20): interviews, podcast episodes and conversations. Never songs;
+# they get their own "Talks & podcasts" section on the profile and chart on the Creators page.
+TALK = re.compile(r"\bintroduces? ['\"‘“]|\bconvo\b|\ba conversation (?:with|about)\b|\bhave a [\w ]*conversation\b|\bsits? down with\b|\bsat down with\b|\bi asked\b|\bexposes?\b|\btalks? (?:about|with) [A-Z]|\bopens up\b|\bgets vulnerable\b|\bthe story (?:he|she|they) never\b|\bstory behind\b|\bbehind the song\b|^[A-Z][\w.'’ -]{2,40}: (?:why|what|how|who|when|where|is|are|can|does|did|should)\b|\bwhy i became\b|podcast|interview|entrevista|\bepisode\b|epis[oó]dio|\bq ?& ?a\b|sermon|bible study|\bdiscussion with\b|\bS\d\dE\d\d\b")
+SONGY = re.compile(r"lyric|official (?:music )?video|\(audio\)|visuali[sz]er|freestyle|remix|cover\b|\(live", re.I)
 MUS = re.compile(r"official|video|lyric|audio|visuali[sz]er|ft\.|feat|prod\.|remix|freestyle| - | – |\| ", re.I)
 SUBS = {
     "Praise & Worship": ["Church Worship", "Independent / Folk"],
@@ -179,7 +183,7 @@ def merge(songs):
 
 def song_ok(v):
     # Topic art tracks (YouTube Music) are always songs, titled with just the song name.
-    return not v["sh"] and not NON.search(v["t"]) and not MIXES.search(v["t"]) and (MUS.search(v["t"]) or v.get("tp"))
+    return not v["sh"] and not NON.search(v["t"]) and not (TALK.search(v["t"]) and not SONGY.search(v["t"])) and not MIXES.search(v["t"]) and (MUS.search(v["t"]) or v.get("tp"))
 
 
 def load(p):
@@ -453,15 +457,18 @@ def main():
     avp = ROOT / "data/avatars.json"
     AV = json.loads(avp.read_text()) if avp.exists() else {}
     data["av"] = {k: AV[a["channel_id"]] for k, a in artists.items() if AV.get(a["channel_id"])}
+    ALLTALK = []
     for k, a in artists.items():
         if a.get("hub"):
             continue
-        allv, views, vhist = {}, [], {}
+        allv, views, vhist, talks = {}, [], {}, {}
         for s in snaps:
             vids = s["artists"].get(k) or []
             tot = 0
             for v in vids:
                 if not song_ok(v):
+                    if not v["sh"] and not MIXES.search(v["t"]) and (TALK.search(v["t"]) or re.search(r"\?|\bw/ |\b(?:explains?|answers?|addresses|challenged|shares|says|asked|reacts?|vlog)\b", v["t"], re.I)) and not re.search(r"lyric|official (?:music )?video|\(audio\)|visuali[sz]er|acoustic|\(live", v["t"], re.I):
+                        talks[v["id"]] = {"id": v["id"], "t": v["t"][:140], "p": v["p"], "v": v["v"], "w": (v["v"] - pv[v["id"]]) if prev and v["id"] in pv else None}
                     continue
                 allv[v["id"]] = {"id": v["id"], "t": v["t"], "p": v["p"], "v": v["v"]}
                 vhist.setdefault(v["id"], []).append([s["date"], v["v"]])
@@ -488,10 +495,16 @@ def main():
             p = place(key, k)
             if p:
                 charts[label] = {**p, "h": series(key, k)}
-        page = {"fk": FK.get(k, []), "ok": [o for o, n in OLDK.items() if n == k], "so": SO.get(a["channel_id"], {}), "k": k, "a": a["artist"], "g": g, "s": sub(a), "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], ""), "charts": charts, "views": views, "songs": tracks}
+        tl = sorted(talks.values(), key=lambda x: x["p"], reverse=True)[:60]
+        for x in tl:
+            ALLTALK.append({**x, "k": k, "a": a["artist"]})
+        page = {"tk": tl, "fk": FK.get(k, []), "ok": [o for o, n in OLDK.items() if n == k], "so": SO.get(a["channel_id"], {}), "k": k, "a": a["artist"], "g": g, "s": sub(a), "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], ""), "charts": charts, "views": views, "songs": tracks}
         (adir / f"{k}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         index.append({"k": k, "a": a["artist"], "g": g, "c": CN[k], "l": LN[k], **({"fk": FK[k]} if FK.get(k) else {}), **({} if a["channel_id"] or tracks else {"nc": 1})})
     data["index"] = sorted(index, key=lambda x: x["a"].lower())
+    # Artist talks & podcasts chart for the Creators page: views gained this week (total views on the first week).
+    rec = [x for x in ALLTALK if (today - d(x["p"])).days <= 120]
+    data["talks"] = sorted(rec, key=lambda x: -(x["w"] if x["w"] is not None else x["v"]))[:100]
     data["alk"] = OLDK  # old profile links (#artist-<old_key>) open the current profile
     # Every tracked song, for the site search (loaded only when someone searches).
     seen, sidx = set(), []
