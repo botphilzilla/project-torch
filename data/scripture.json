@@ -17091,6 +17091,29 @@
 "tp": [],
 "v": []
 },
+"m:gungor:redlettermeditationsjohn13539whatdoyouwant": {
+"a": "Gungor",
+"d": "2026-12-20",
+"ids": [
+"4gGAdiIS1EM"
+],
+"k": "gungor",
+"sc": 649,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Red Letter Meditations — John 1:35–39 · \"What do you want?\"",
+"tp": [],
+"v": [
+{
+"book": "JHN",
+"chapter": 1,
+"to": 39,
+"verse": 35,
+"why": "Named in the song's title."
+}
+]
+},
 "m:gungor:redlettermeditationsjohn14951youbelievebecause": {
 "a": "Gungor",
 "d": "2026-12-19",
