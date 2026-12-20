@@ -76,3 +76,7 @@ language sql stable security definer set search_path = public as $$
   from ar where ar.user_id = uid
 $$;
 grant execute on function public.game_me(uuid) to anon, authenticated;
+
+-- Table permissions (new Supabase projects don't grant these by default; RLS above still guards every row)
+grant select, insert on public.game_scores to authenticated;
+grant usage, select on sequence public.game_scores_id_seq to authenticated;
