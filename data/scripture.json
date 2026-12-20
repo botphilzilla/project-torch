@@ -43,15 +43,33 @@
 "sJZSU4Yo1Hg"
 ],
 "k": "1kphew",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 357415,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Running from danger and getting shot at on the highway, I was praying: God kept me safe.",
 "t": "1K Phew, Timbaland - SAFE! (Official Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Testimony",
+"Deliverance & Freedom"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 91,
+"to": 7,
+"verse": 1,
+"why": "He that dwelleth in the secret place; a thousand shall fall at thy side."
+},
+{
+"book": "PSA",
+"chapter": 4,
+"to": 8,
+"verse": 8,
+"why": "Thou, Lord, only makest me dwell in safety."
+}
+]
 },
 "m:1kphew:walkonwater": {
 "a": "1K Phew",
@@ -219,15 +237,34 @@
 "SIL3o5yAZJY"
 ],
 "k": "abbiegamboa",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 1118122,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "You asked me to lay my wounded heart to rest; all I lost is found in You; there goes that Man, always moving.",
 "t": "Abbie Gamboa - There Goes That Man (Official Audio)",
-"tp": [],
-"v": []
+"tp": [
+"Healing",
+"Surrender",
+"Testimony"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 147,
+"to": 3,
+"verse": 3,
+"why": "He healeth the broken in heart."
+},
+{
+"book": "PHP",
+"chapter": 3,
+"to": 8,
+"verse": 8,
+"why": "I count all things but loss."
+}
+]
 },
 "m:abelzavala:atisealagloria": {
 "a": "Abel Zavala",
@@ -330,15 +367,40 @@
 "IE9lv-25R9M"
 ],
 "k": "aftrthght",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 164415,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Soldier stepping up, gripping the sword, telling the devil to get back; intercepting the darts; Jesus is coming back.",
 "t": "aftrthght - SOLDIER (Official Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Spiritual Warfare",
+"The Return of Jesus"
+],
+"v": [
+{
+"book": "EPH",
+"chapter": 6,
+"to": 17,
+"verse": 16,
+"why": "The fiery darts; the sword of the Spirit."
+},
+{
+"book": "JAS",
+"chapter": 4,
+"to": 7,
+"verse": 7,
+"why": "Resist the devil, and he will flee from you."
+},
+{
+"book": "2TI",
+"chapter": 2,
+"to": 3,
+"verse": 3,
+"why": "A good soldier of Jesus Christ."
+}
+]
 },
 "m:alexcampos:aquiestoy": {
 "a": "Alex Campos",
@@ -477,15 +539,34 @@
 "mfWgqxFoV64"
 ],
 "k": "alexcampos",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 278582,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "What couldn't be today and won't be tomorrow, I don't understand; but heaven has a reason; don't let go of my hand.",
 "t": "Lo Que Hoy No Pudo Ser - Alex Campos (Versión extendida)",
-"tp": [],
-"v": []
+"tp": [
+"Grief & Loss",
+"Trust",
+"God's Sovereignty"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 55,
+"to": 9,
+"verse": 8,
+"why": "My thoughts are not your thoughts."
+},
+{
+"book": "ROM",
+"chapter": 8,
+"to": 28,
+"verse": 28,
+"why": "All things work together for good."
+}
+]
 },
 "m:alexcampos:micruz": {
 "a": "Alex Campos",
@@ -494,15 +575,34 @@
 "clmrdEX1uUY"
 ],
 "k": "alexcampos",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 619515,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "My instinct is to flee at the least discomfort, but seeing what it cost You, I take up my cross.",
 "t": "Alex Campos - Mi Cruz (Video Oficial)",
-"tp": [],
-"v": []
+"tp": [
+"The Cross",
+"Surrender",
+"Purpose & Calling"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 9,
+"to": 23,
+"verse": 23,
+"why": "Take up his cross daily, and follow me."
+},
+{
+"book": "ROM",
+"chapter": 5,
+"to": 8,
+"verse": 8,
+"why": "While we were yet sinners, Christ died for us."
+}
+]
 },
 "m:alexcampos:mostrarajesussinjuzgaralosdemasalexcamposcafecondios": {
 "a": "Alex Campos",
@@ -606,15 +706,33 @@
 "N5_EwpAkzk8"
 ],
 "k": "alexjean",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 545539,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "If it doesn't matter to Christ it doesn't matter to me; sick of the devil's lies; deep in the Word: seek first the kingdom.",
 "t": "Alex Jean - It's Hot (Official Video)",
-"tp": [],
-"v": []
+"tp": [
+"The Kingdom of God",
+"Spiritual Warfare"
+],
+"v": [
+{
+"book": "MAT",
+"chapter": 6,
+"to": 33,
+"verse": 33,
+"why": "Seek ye first the kingdom of God."
+},
+{
+"book": "JHN",
+"chapter": 8,
+"to": 44,
+"verse": 44,
+"why": "The devil is a liar."
+}
+]
 },
 "m:alexjean:matthew1820": {
 "a": "Alex Jean",
@@ -702,15 +820,34 @@
 "qy4EKG2v_tk"
 ],
 "k": "alexjean",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 550524,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Free to dance all night; many times I thought I wouldn't make it, but God came through and saved me.",
 "t": "Alex Jean - POWER (Official Video) Feat, Kijan Boone",
-"tp": [],
-"v": []
+"tp": [
+"Deliverance & Freedom",
+"Testimony",
+"Celebration"
+],
+"v": [
+{
+"book": "JHN",
+"chapter": 8,
+"to": 36,
+"verse": 36,
+"why": "Free indeed."
+},
+{
+"book": "PSA",
+"chapter": 30,
+"to": 11,
+"verse": 11,
+"why": "Thou hast turned my mourning into dancing."
+}
+]
 },
 "m:alexjean:standfirmyoullwin": {
 "a": "Alex Jean",
@@ -822,15 +959,34 @@
 "4rTvlWWxp4g"
 ],
 "k": "alexxander",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 264969,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "How many times did I leave You waiting and not answer, yet You never stopped calling and still had a plan.",
 "t": "Alexxander, Musiko - Suma (Video Oficial)",
-"tp": [],
-"v": []
+"tp": [
+"God's Love",
+"Grace",
+"Repentance"
+],
+"v": [
+{
+"book": "REV",
+"chapter": 3,
+"to": 20,
+"verse": 20,
+"why": "I stand at the door, and knock."
+},
+{
+"book": "JER",
+"chapter": 29,
+"to": 11,
+"verse": 11,
+"why": "I know the thoughts that I think toward you."
+}
+]
 },
 "m:alexxander:unavida": {
 "a": "Alexxander",
@@ -932,15 +1088,41 @@
 "f9sG7q3FOZ0"
 ],
 "k": "alinebarros",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 152698,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "My soul is quiet, surrendered to Your presence; You only want my attention; to dwell in communion with You: Christ and nothing more.",
 "t": "Cristo Y Nada Más (feat. Daniel Calveti) – Aline Barros",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"Surrender",
+"Peace"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 62,
+"to": 1,
+"verse": 1,
+"why": "Truly my soul waiteth upon God."
+},
+{
+"book": "LUK",
+"chapter": 10,
+"to": 42,
+"verse": 41,
+"why": "One thing is needful."
+},
+{
+"book": "PHP",
+"chapter": 1,
+"to": 21,
+"verse": 21,
+"why": "For to me to live is Christ."
+}
+]
 },
 "m:alinebarros:emmeioatuagloriaclipeoficial": {
 "a": "Aline Barros",
@@ -1416,15 +1598,41 @@
 "VqKyZbiaBCU"
 ],
 "k": "amandalindseycook",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 397766,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I bow before Your majesty; Your love crashes over me wave after wave; You are for us, not against us; You make me brave.",
 "t": "YOU MAKE ME BRAVE - Live",
-"tp": [],
-"v": []
+"tp": [
+"Fear & Anxiety",
+"God's Love",
+"Strength"
+],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 31,
+"verse": 31,
+"why": "If God be for us, who can be against us?"
+},
+{
+"book": "PSA",
+"chapter": 42,
+"to": 7,
+"verse": 7,
+"why": "All thy waves and thy billows are gone over me."
+},
+{
+"book": "JOS",
+"chapter": 1,
+"to": 9,
+"verse": 9,
+"why": "Be strong and of a good courage."
+}
+]
 },
 "m:amitkamble:kurbaanlive": {
 "a": "Amit Kamble",
@@ -1450,15 +1658,41 @@
 "Se5pUTFnwx0"
 ],
 "k": "amitkamble",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 1154644,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "More beautiful than I imagine, my rock and strength: You are King of kings, King of the whole world, relief in trouble.",
 "t": "RAJAON KE RAJA (LIVE) | BADSHAH | Peter Torne | Amit Kamble | Worship Night Delhi 2.0",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"Majesty & Holiness of God",
+"Strength"
+],
+"v": [
+{
+"book": "REV",
+"chapter": 19,
+"to": 16,
+"verse": 16,
+"why": "King of kings."
+},
+{
+"book": "PSA",
+"chapter": 18,
+"to": 2,
+"verse": 2,
+"why": "The Lord is my rock."
+},
+{
+"book": "PSA",
+"chapter": 46,
+"to": 1,
+"verse": 1,
+"why": "A very present help in trouble."
+}
+]
 },
 "m:amitkamble:tareef": {
 "a": "Amit Kamble",
@@ -2590,15 +2824,33 @@
 "1P4TAZFpROc"
 ],
 "k": "augustburnsred",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 646920,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Haunted by what I've done, yet He claimed me as His son and called me beloved.",
 "t": "August Burns Red - Behemoth (Official Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Identity in Christ",
+"Forgiveness"
+],
+"v": [
+{
+"book": "1JN",
+"chapter": 3,
+"to": 1,
+"verse": 1,
+"why": "That we should be called the sons of God."
+},
+{
+"book": "JOB",
+"chapter": 40,
+"to": 19,
+"verse": 15,
+"why": "Behold now behemoth."
+}
+]
 },
 "m:augustburnsred:cerebralmalfunction": {
 "a": "August Burns Red",
@@ -2607,15 +2859,26 @@
 "33lGwGz3heo"
 ],
 "k": "augustburnsred",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 169018,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Self-sabotage: I destroy what I love; ruin is in my DNA; how human of me.",
 "t": "August Burns Red - Cerebral Malfunction (ft. Make Them Suffer) (Official Lyric Video)",
-"tp": [],
-"v": []
+"tp": [
+"Sin & Temptation",
+"Depression & Mental Health"
+],
+"v": [
+{
+"book": "ROM",
+"chapter": 7,
+"to": 19,
+"verse": 15,
+"why": "What I would, that do I not."
+}
+]
 },
 "m:augustburnsred:winterwildernessepsnowglobeambience": {
 "a": "August Burns Red",
@@ -3585,12 +3848,12 @@
 "o0KClsanzYY"
 ],
 "k": "blessthefall",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 308718,
-"song": true,
+"song": false,
 "src": "ai",
-"sum": "",
+"sum": "A secular love song.",
 "t": "blessthefall - \"Fell So Hard, Felt So Right\" feat Story Of The Year (Official Music Video)",
 "tp": [],
 "v": []
@@ -3807,15 +4070,34 @@
 "wRDBzzZdaDQ"
 ],
 "k": "brandonlake",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 567947,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Who do you call King when the sky falls? Only one Man wears that crown; no idols; praying for revival.",
 "t": "Brandon Lake, Skema Boy - No Idols (Lyric Video)",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"Revival",
+"Holiness"
+],
+"v": [
+{
+"book": "EXO",
+"chapter": 20,
+"to": 3,
+"verse": 3,
+"why": "Thou shalt have no other gods before me."
+},
+{
+"book": "1JN",
+"chapter": 5,
+"to": 21,
+"verse": 21,
+"why": "Keep yourselves from idols."
+}
+]
 },
 "m:brandonlake:theauthor": {
 "a": "Brandon Lake",
@@ -4324,15 +4606,34 @@
 "it4Dusu2Hl0"
 ],
 "k": "bridgemusic",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 1562716,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "When I wasn't enough in the world's eyes, Your love made me worthy; I'll sit at Your feet and listen; You are my precious treasure.",
 "t": "Khazana (Live) - Bridge Music ft. Sam Alex Pasula & Phebe Bright",
-"tp": [],
-"v": []
+"tp": [
+"God's Love",
+"Identity in Christ",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 10,
+"to": 42,
+"verse": 39,
+"why": "Mary sat at Jesus' feet."
+},
+{
+"book": "MAT",
+"chapter": 13,
+"to": 44,
+"verse": 44,
+"why": "Treasure hid in a field."
+}
+]
 },
 "m:bridgemusic:nayibaatacoustic": {
 "a": "Bridge Music",
@@ -4392,15 +4693,41 @@
 "zkV8b6jgZ_g"
 ],
 "k": "bridgemusic",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 380245,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I wondered what would become of me, but You changed everything: my defeat, fear, sickness, pain and curse were defeated on the cross; when Jesus rose I rose, filled with the Holy Spirit; I am an heir.",
 "t": "Waaris (Live) - Bridge Music ft. Shravan Seytee, Vishal Nathaniel & Karen George",
-"tp": [],
-"v": []
+"tp": [
+"The Cross",
+"Resurrection",
+"Identity in Christ"
+],
+"v": [
+{
+"book": "GAL",
+"chapter": 3,
+"to": 13,
+"verse": 13,
+"why": "Christ hath redeemed us from the curse."
+},
+{
+"book": "ROM",
+"chapter": 8,
+"to": 11,
+"verse": 11,
+"why": "He that raised up Christ shall quicken you."
+},
+{
+"book": "ROM",
+"chapter": 8,
+"to": 17,
+"verse": 17,
+"why": "Heirs of God, and joint-heirs with Christ."
+}
+]
 },
 "m:bridgemusic:wafadarliveatthegardenhyderabad": {
 "a": "Bridge Music",
@@ -4656,15 +4983,33 @@
 "WrsXAfnTAdA"
 ],
 "k": "cain",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 926095,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I could drink from the world's well and still be empty; just one drop from Your river of living water.",
 "t": "CAIN - Living Water (Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Salvation",
+"Holy Spirit"
+],
+"v": [
+{
+"book": "JHN",
+"chapter": 4,
+"to": 14,
+"verse": 13,
+"why": "Whosoever drinketh of the water that I shall give him shall never thirst."
+},
+{
+"book": "JHN",
+"chapter": 7,
+"to": 38,
+"verse": 37,
+"why": "Rivers of living water."
+}
+]
 },
 "m:cain:thankyouformywholelife": {
 "a": "CAIN",
@@ -4673,15 +5018,33 @@
 "UZe83RtVtss"
 ],
 "k": "cain",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 399771,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "For the light after sleepless nights, the times You made a way, the good and the bad: Jesus, thank You for my whole life.",
 "t": "CAIN - Thank You For My Whole Life (Lyric Video)",
-"tp": [],
-"v": []
+"tp": [
+"Thankfulness",
+"Faithfulness of God"
+],
+"v": [
+{
+"book": "1TH",
+"chapter": 5,
+"to": 18,
+"verse": 18,
+"why": "In every thing give thanks."
+},
+{
+"book": "LAM",
+"chapter": 3,
+"to": 23,
+"verse": 22,
+"why": "New every morning."
+}
+]
 },
 "m:cain:thechipmunksongchristmasdontbelate": {
 "a": "CAIN",
@@ -4725,15 +5088,40 @@
 "-04Xa9tEY8U"
 ],
 "k": "calebgordon",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 349083,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "C for Christ, H for hope, I for the I Am, L for the living truth, D for deliverer: I'm a child of God.",
 "t": "Caleb Gordon - CHILD OF GOD",
-"tp": [],
-"v": []
+"tp": [
+"Identity in Christ",
+"Celebration"
+],
+"v": [
+{
+"book": "JHN",
+"chapter": 1,
+"to": 12,
+"verse": 12,
+"why": "Power to become the sons of God."
+},
+{
+"book": "1JN",
+"chapter": 3,
+"to": 1,
+"verse": 1,
+"why": "That we should be called the sons of God."
+},
+{
+"book": "JHN",
+"chapter": 14,
+"to": 6,
+"verse": 6,
+"why": "I am the truth."
+}
+]
 },
 "m:calebgordon:godisbymyside": {
 "a": "Caleb Gordon",
@@ -4742,15 +5130,34 @@
 "ZYytcC2iD48"
 ],
 "k": "calebgordon",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 391987,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "God is by my side through darkness and light; the devil is a liar; I pray every night: everything's gonna be alright.",
 "t": "Caleb Gordon - God is by My Side (Official Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Trust",
+"Comfort",
+"Prayer"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 118,
+"to": 6,
+"verse": 6,
+"why": "The Lord is on my side; I will not fear."
+},
+{
+"book": "DEU",
+"chapter": 31,
+"to": 6,
+"verse": 6,
+"why": "He will not fail thee."
+}
+]
 },
 "m:calebgordon:janiceremixbydrake": {
 "a": "Caleb Gordon",
@@ -5560,15 +5967,41 @@
 "-sqZpOg8LeM"
 ],
 "k": "cecewinans",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 252002,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Blessed assurance, Jesus is mine; heir of salvation, born of His Spirit, washed in His blood; this is my story, this is my song.",
 "t": "CeCe Winans - Blessed Assurance (Official Lyric Video)",
-"tp": [],
-"v": []
+"tp": [
+"Salvation",
+"The Blood of Jesus",
+"Testimony"
+],
+"v": [
+{
+"book": "HEB",
+"chapter": 10,
+"to": 22,
+"verse": 22,
+"why": "Full assurance of faith."
+},
+{
+"book": "ROM",
+"chapter": 8,
+"to": 17,
+"verse": 16,
+"why": "Heirs of God."
+},
+{
+"book": "REV",
+"chapter": 1,
+"to": 5,
+"verse": 5,
+"why": "Washed us from our sins in his own blood."
+}
+]
 },
 "m:cecewinans:christmasremindsushowdeeplyweareloved": {
 "a": "CeCe Winans",
@@ -5612,15 +6045,34 @@
 "ybZ9Z2nbU40"
 ],
 "k": "cecewinans",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 638920,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Great is Thy faithfulness; morning by morning new mercies I see; all I have needed Thy hand hath provided.",
 "t": "CeCe Winans - Great Is Thy Faithfulness (Official Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Faithfulness of God",
+"Provision",
+"Thankfulness"
+],
+"v": [
+{
+"book": "LAM",
+"chapter": 3,
+"to": 23,
+"verse": 22,
+"why": "They are new every morning: great is thy faithfulness."
+},
+{
+"book": "JAS",
+"chapter": 1,
+"to": 17,
+"verse": 17,
+"why": "No variableness, neither shadow of turning."
+}
+]
 },
 "m:cecewinans:howgreatthouart": {
 "a": "CeCe Winans",
@@ -5629,15 +6081,41 @@
 "6eqbRFaXy-A"
 ],
 "k": "cecewinans",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 244756,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "O Lord my God, when I consider all the worlds Thy hands have made, my soul sings: how great Thou art.",
 "t": "CeCe Winans - How Great Thou Art (Official Lyric Video)",
-"tp": [],
-"v": []
+"tp": [
+"Majesty & Holiness of God",
+"Creation",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 8,
+"to": 4,
+"verse": 3,
+"why": "When I consider thy heavens."
+},
+{
+"book": "PSA",
+"chapter": 145,
+"to": 3,
+"verse": 3,
+"why": "Great is the Lord."
+},
+{
+"book": "PSA",
+"chapter": 19,
+"to": 1,
+"verse": 1,
+"why": "The heavens declare the glory of God."
+}
+]
 },
 "m:cecewinans:iamthineolord": {
 "a": "CeCe Winans",
@@ -5646,15 +6124,34 @@
 "4ewaN-Iyn60"
 ],
 "k": "cecewinans",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 141877,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I am Thine, O Lord; I've heard Thy voice; draw me nearer to the cross where Thou hast died.",
 "t": "CeCe Winans - I Am Thine, O Lord (Official Lyric Video)",
-"tp": [],
-"v": []
+"tp": [
+"Prayer",
+"The Cross",
+"Surrender"
+],
+"v": [
+{
+"book": "JAS",
+"chapter": 4,
+"to": 8,
+"verse": 8,
+"why": "Draw nigh to God, and he will draw nigh to you."
+},
+{
+"book": "HEB",
+"chapter": 10,
+"to": 22,
+"verse": 22,
+"why": "Let us draw near."
+}
+]
 },
 "m:cecewinans:ihavedecidedtofollowjesus": {
 "a": "CeCe Winans",
@@ -5663,15 +6160,40 @@
 "-BShQVBukQk"
 ],
 "k": "cecewinans",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 188197,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I have decided to follow Jesus, no turning back; the world behind me, the cross before me.",
 "t": "CeCe Winans - I Have Decided To Follow Jesus (Official Lyric Video)",
-"tp": [],
-"v": []
+"tp": [
+"Surrender",
+"Purpose & Calling"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 9,
+"to": 23,
+"verse": 23,
+"why": "Take up his cross daily, and follow me."
+},
+{
+"book": "LUK",
+"chapter": 9,
+"to": 62,
+"verse": 62,
+"why": "No man, having put his hand to the plough, and looking back."
+},
+{
+"book": "JOS",
+"chapter": 24,
+"to": 15,
+"verse": 15,
+"why": "As for me and my house."
+}
+]
 },
 "m:cecewinans:isurrenderall": {
 "a": "CeCe Winans",
@@ -5680,15 +6202,33 @@
 "3V-OMl-Nxeo"
 ],
 "k": "cecewinans",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 259976,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "All to Jesus I surrender, all to Him I freely give; take me, Jesus, take me now.",
 "t": "CeCe Winans - I Surrender All (Official Lyric Video)",
-"tp": [],
-"v": []
+"tp": [
+"Surrender",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "ROM",
+"chapter": 12,
+"to": 1,
+"verse": 1,
+"why": "Present your bodies a living sacrifice."
+},
+{
+"book": "LUK",
+"chapter": 14,
+"to": 33,
+"verse": 33,
+"why": "Forsaketh not all that he hath."
+}
+]
 },
 "m:cecewinans:itiswell": {
 "a": "CeCe Winans",
@@ -5767,15 +6307,33 @@
 "Oe10G8KXwlI"
 ],
 "k": "cecewinans",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 483115,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "All saints and angels bow before Your throne; the elders cast their crowns before the Lamb: You are worthy of it all; from You and to You are all things.",
 "t": "CeCe Winans - Worthy Of It All (Worthy) (feat. Elevation Worship) [Official Lyric Video]",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"Majesty & Holiness of God"
+],
+"v": [
+{
+"book": "REV",
+"chapter": 4,
+"to": 11,
+"verse": 10,
+"why": "Cast their crowns before the throne: Thou art worthy."
+},
+{
+"book": "ROM",
+"chapter": 11,
+"to": 36,
+"verse": 36,
+"why": "Of him, and through him, and to him, are all things."
+}
+]
 },
 "m:cellushamilton:alldressedupandnowheretogomatthew23marcelliushamilton": {
 "a": "Cellus Hamilton",
@@ -6052,15 +6610,41 @@
 "64EXBa884w8"
 ],
 "k": "charitygayle",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 279065,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "From glory to a manger, the Word made flesh dwelling among us, Prince of Peace, mighty God, bright and morning star: repeat the sounding joy.",
 "t": "Charity Gayle - Repeat The Sounding Joy (Official Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Christmas & the Birth of Jesus",
+"Worship & Praise",
+"Joy"
+],
+"v": [
+{
+"book": "JHN",
+"chapter": 1,
+"to": 14,
+"verse": 14,
+"why": "The Word was made flesh, and dwelt among us."
+},
+{
+"book": "ISA",
+"chapter": 9,
+"to": 6,
+"verse": 6,
+"why": "Mighty God, Prince of Peace."
+},
+{
+"book": "REV",
+"chapter": 22,
+"to": 16,
+"verse": 16,
+"why": "The bright and morning star."
+}
+]
 },
 "m:charitygayle:whatkindofgod": {
 "a": "Charity Gayle",
@@ -6069,15 +6653,41 @@
 "67_dxU360HI"
 ],
 "k": "charitygayle",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 206724,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "What kind of God puts on humility, born in a manger? What King gives up His throne for me? This is love, this is Jesus.",
 "t": "Charity Gayle - What Kind of God (Official Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Christmas & the Birth of Jesus",
+"God's Love",
+"The Cross"
+],
+"v": [
+{
+"book": "PHP",
+"chapter": 2,
+"to": 8,
+"verse": 6,
+"why": "He humbled himself."
+},
+{
+"book": "2CO",
+"chapter": 8,
+"to": 9,
+"verse": 9,
+"why": "Though he was rich, yet for your sakes he became poor."
+},
+{
+"book": "1JN",
+"chapter": 4,
+"to": 10,
+"verse": 10,
+"why": "Herein is love."
+}
+]
 },
 "m:christianedmcentral:christianedmcentraltakeittothecross": {
 "a": "Christian EDM Central",
@@ -6137,15 +6747,27 @@
 "i0HWrBi-_1g"
 ],
 "k": "christinedclario",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 470617,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "We enter His gates with thanksgiving; Your love is eternal and You've been good: there's a party in this place.",
 "t": "Hay Fiesta En Este Lugar | Christine D’Clario (Video Oficial)",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"Celebration",
+"Thankfulness"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 100,
+"to": 5,
+"verse": 4,
+"why": "Enter into his gates with thanksgiving; his mercy is everlasting."
+}
+]
 },
 "m:christinedclario:hemeaqui": {
 "a": "Christine D'Clario",
@@ -6154,15 +6776,41 @@
 "QaP8CNDuj04"
 ],
 "k": "christinedclario",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 263431,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Make me a new vessel; fill me till I overflow; I want to know You more; here I am.",
 "t": "Heme Aquí | Christine D’Clario (Video Oficial)",
-"tp": [],
-"v": []
+"tp": [
+"Surrender",
+"Holy Spirit",
+"Prayer"
+],
+"v": [
+{
+"book": "JER",
+"chapter": 18,
+"to": 6,
+"verse": 4,
+"why": "He made it again another vessel."
+},
+{
+"book": "ISA",
+"chapter": 6,
+"to": 8,
+"verse": 8,
+"why": "Here am I."
+},
+{
+"book": "PSA",
+"chapter": 23,
+"to": 5,
+"verse": 5,
+"why": "My cup runneth over."
+}
+]
 },
 "m:christinedclario:jesusvenya": {
 "a": "Christine D'Clario",
@@ -6171,15 +6819,34 @@
 "ioBWMJ8bT7s"
 ],
 "k": "christinedclario",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 187004,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I fall to my knees to pray: what if today were the day of Your return? My hope is in You; Jesus, come now and restore all things.",
 "t": "Jesús Ven Ya | Christine D’Clario (Video Oficial)",
-"tp": [],
-"v": []
+"tp": [
+"The Return of Jesus",
+"Hope",
+"Prayer"
+],
+"v": [
+{
+"book": "REV",
+"chapter": 22,
+"to": 20,
+"verse": 20,
+"why": "Even so, come, Lord Jesus."
+},
+{
+"book": "ACT",
+"chapter": 3,
+"to": 21,
+"verse": 21,
+"why": "The times of restitution of all things."
+}
+]
 },
 "m:christinedclario:romancedefe": {
 "a": "Christine D'Clario",
@@ -6223,15 +6890,34 @@
 "91l1Wg5Wzbg"
 ],
 "k": "christinedclario",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 618967,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Lord, I have so many stories of Your faithful love; if others abandon me You'll always be there; You never fail.",
 "t": "Tantas Historias - La Novia Live | Christine D’Clario (Video Oficial)",
-"tp": [],
-"v": []
+"tp": [
+"Faithfulness of God",
+"Testimony",
+"God's Love"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 89,
+"to": 1,
+"verse": 1,
+"why": "I will sing of the mercies of the Lord for ever."
+},
+{
+"book": "PSA",
+"chapter": 27,
+"to": 10,
+"verse": 10,
+"why": "When my father and my mother forsake me."
+}
+]
 },
 "m:christinedclario:tumbasajardines": {
 "a": "Christine D'Clario",
@@ -6665,15 +7351,41 @@
 "QwGnEwFxwH8"
 ],
 "k": "cityalight",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 570278,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Father, may I serve and love like my Savior; humble my heart; let me be Your hands and feet and work for justice and mercy.",
 "t": "CityAlight - All to Honour Jesus (Live)",
-"tp": [],
-"v": []
+"tp": [
+"Holiness",
+"Justice & the Poor",
+"Purpose & Calling"
+],
+"v": [
+{
+"book": "PHP",
+"chapter": 2,
+"to": 8,
+"verse": 3,
+"why": "Let this mind be in you."
+},
+{
+"book": "MIC",
+"chapter": 6,
+"to": 8,
+"verse": 8,
+"why": "Do justly, love mercy, walk humbly."
+},
+{
+"book": "MRK",
+"chapter": 10,
+"to": 45,
+"verse": 45,
+"why": "Came not to be ministered unto, but to minister."
+}
+]
 },
 "m:cityalight:hearthehallelujahsroarlive": {
 "a": "CityAlight",
@@ -6682,15 +7394,41 @@
 "9e_MRWXV08Q"
 ],
 "k": "cityalight",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 407401,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "The whole earth waits for the dawn when Christ comes again; we'll walk in endless days beside our God who dwells with us; hear the hallelujahs roar.",
 "t": "CityAlight - Hear the Hallelujahs Roar (Live)",
-"tp": [],
-"v": []
+"tp": [
+"The Return of Jesus",
+"Heaven & Eternity",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "REV",
+"chapter": 21,
+"to": 4,
+"verse": 3,
+"why": "God himself shall be with them."
+},
+{
+"book": "REV",
+"chapter": 19,
+"to": 6,
+"verse": 6,
+"why": "Alleluia: for the Lord God omnipotent reigneth."
+},
+{
+"book": "ROM",
+"chapter": 8,
+"to": 22,
+"verse": 19,
+"why": "The creation waiteth."
+}
+]
 },
 "m:cityalight:hewillbelive": {
 "a": "CityAlight",
@@ -6749,15 +7487,34 @@
 "nNv8OweQ6VM"
 ],
 "k": "cityalight",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 635293,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "My work in Christ is not in vain; when I toil in Jesus' name His purpose will prevail; I trust Your sovereign hand.",
 "t": "CityAlight - My Labour is Not in Vain (Live)",
-"tp": [],
-"v": []
+"tp": [
+"Purpose & Calling",
+"Perseverance",
+"God's Sovereignty"
+],
+"v": [
+{
+"book": "1CO",
+"chapter": 15,
+"to": 58,
+"verse": 58,
+"why": "Your labour is not in vain in the Lord."
+},
+{
+"book": "COL",
+"chapter": 3,
+"to": 23,
+"verse": 23,
+"why": "Whatsoever ye do, do it heartily, as to the Lord."
+}
+]
 },
 "m:cityalight:risewiththesun": {
 "a": "CityAlight",
@@ -6766,15 +7523,41 @@
 "UG-Fz6ilo44"
 ],
 "k": "cityalight",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 372094,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "A song of joyful thanks to the King sung through the nations, from the islands to every land, by saints He set free.",
 "t": "CityAlight - Rise With The Sun",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"Evangelism & Mission",
+"The Church & Unity"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 113,
+"to": 3,
+"verse": 3,
+"why": "From the rising of the sun unto the going down."
+},
+{
+"book": "REV",
+"chapter": 7,
+"to": 10,
+"verse": 9,
+"why": "A multitude of all nations."
+},
+{
+"book": "ISA",
+"chapter": 42,
+"to": 12,
+"verse": 10,
+"why": "Sing unto the Lord a new song, ye isles."
+}
+]
 },
 "m:cityalight:thegodwelovenicenecreed": {
 "a": "CityAlight",
@@ -8120,15 +8903,34 @@
 "X_AJJohK-iw"
 ],
 "k": "dannygokey",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 674441,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Every December I remember our King's humble entrance; in one night the whole world changed as the heavenly host proclaimed glory to God and peace on earth.",
 "t": "Danny Gokey - The Moment The Whole World Changed (Official Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Christmas & the Birth of Jesus",
+"Worship & Praise",
+"Peace"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 2,
+"to": 14,
+"verse": 13,
+"why": "Glory to God in the highest, and on earth peace."
+},
+{
+"book": "LUK",
+"chapter": 2,
+"to": 7,
+"verse": 7,
+"why": "Laid him in a manger."
+}
+]
 },
 "m:dantebowe:rainlive": {
 "a": "Dante Bowe",
@@ -8171,15 +8973,34 @@
 "Jgucr2Xx0Ds"
 ],
 "k": "dbennetchristopher",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 2231238,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Your presence is joy and bliss; we gather in Your presence to rejoice; You said I AM, so I give thanks.",
 "t": "Unga Samugathilae | Bennet Christopher | Immanuel Jacob",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"Joy",
+"Thankfulness"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 16,
+"to": 11,
+"verse": 11,
+"why": "In thy presence is fulness of joy."
+},
+{
+"book": "EXO",
+"chapter": 3,
+"to": 14,
+"verse": 14,
+"why": "I AM THAT I AM."
+}
+]
 },
 "m:dc3:billiejeanfreestylemichealjacksoncover": {
 "a": "DC3",
@@ -8291,15 +9112,25 @@
 "xwoSt49hjcM"
 ],
 "k": "dc3",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 161087,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "You ain't got no right to judge.",
 "t": "DC3 - JUDGE (Audio)",
-"tp": [],
-"v": []
+"tp": [
+"Forgiveness"
+],
+"v": [
+{
+"book": "MAT",
+"chapter": 7,
+"to": 5,
+"verse": 1,
+"why": "Judge not, that ye be not judged."
+}
+]
 },
 "m:dc3:kuntainuk": {
 "a": "DC3",
@@ -8308,15 +9139,34 @@
 "mv6KJ7XGfc4"
 ],
 "k": "dc3",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 223747,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Lord, I know we'll fly back home; they took our freedom but not our soul; this world is cold but soon we'll be home.",
 "t": "DC3 - Kunta In UK",
-"tp": [],
-"v": []
+"tp": [
+"Heaven & Eternity",
+"Hope",
+"Justice & the Poor"
+],
+"v": [
+{
+"book": "PHP",
+"chapter": 3,
+"to": 20,
+"verse": 20,
+"why": "Our conversation is in heaven."
+},
+{
+"book": "MAT",
+"chapter": 10,
+"to": 28,
+"verse": 28,
+"why": "Fear not them which kill the body, but are not able to kill the soul."
+}
+]
 },
 "m:dc3:noidfreestyletylerthecreatorcover": {
 "a": "DC3",
@@ -8396,15 +9246,33 @@
 "GQLciY_ityU"
 ],
 "k": "dc3",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 187868,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Blessed despite the talk; Yah told me to wake up; seek Him.",
 "t": "DC3 - SEEK (Lyric Video)",
-"tp": [],
-"v": []
+"tp": [
+"Purpose & Calling",
+"Spiritual Warfare"
+],
+"v": [
+{
+"book": "MAT",
+"chapter": 6,
+"to": 33,
+"verse": 33,
+"why": "Seek ye first the kingdom of God."
+},
+{
+"book": "EPH",
+"chapter": 5,
+"to": 14,
+"verse": 14,
+"why": "Awake thou that sleepest."
+}
+]
 },
 "m:dc3:sendtosomeonewhoneedsitquotesmotivationinspiration": {
 "a": "DC3",
@@ -9338,15 +10206,41 @@
 "Edxj2CpFuPg"
 ],
 "k": "discopraise",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 225798,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I cried alone in the dark, but He is the God who heals every disease, breaks walls and strongholds; His hand snatched me from death: I shout.",
 "t": "DISCOPRAISE | Eu Grito (Ao Vivo)",
-"tp": [],
-"v": []
+"tp": [
+"Healing",
+"Deliverance & Freedom",
+"Testimony"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 103,
+"to": 4,
+"verse": 3,
+"why": "Who healeth all thy diseases; who redeemeth thy life from destruction."
+},
+{
+"book": "2CO",
+"chapter": 10,
+"to": 4,
+"verse": 4,
+"why": "Mighty through God to the pulling down of strong holds."
+},
+{
+"book": "JOS",
+"chapter": 6,
+"to": 20,
+"verse": 20,
+"why": "The wall fell down flat."
+}
+]
 },
 "m:discopraise:paodavidaaovivo": {
 "a": "DiscoPraise",
@@ -9772,15 +10666,33 @@
 "uobLkWraHGw"
 ],
 "k": "dunsinoyekan",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 755351,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "There is no one like You; only You stand alone, Yeshua; there is none like Jehovah.",
 "t": "Only You - Dunsin Oyekan #dunsinoyekan #worshipmusic",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"Majesty & Holiness of God"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 45,
+"to": 5,
+"verse": 5,
+"why": "There is none else, there is no God beside me."
+},
+{
+"book": "EXO",
+"chapter": 15,
+"to": 11,
+"verse": 11,
+"why": "Who is like unto thee, O Lord?"
+}
+]
 },
 "m:dunsinoyekan:praisethelorddunsinoyekandunsinoyekanpraisethelord": {
 "a": "Dunsin Oyekan",
@@ -9789,15 +10701,39 @@
 "-HVvMR6T1ns"
 ],
 "k": "dunsinoyekan",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 462882,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "No rock will cry out in my place: praise the Lord, O my soul; if you have breath in your lungs, praise Him.",
 "t": "Praise The Lord - Dunsin Oyekan #dunsinoyekan #praisethelord",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 19,
+"to": 40,
+"verse": 40,
+"why": "The stones would immediately cry out."
+},
+{
+"book": "PSA",
+"chapter": 103,
+"to": 1,
+"verse": 1,
+"why": "Bless the Lord, O my soul."
+},
+{
+"book": "PSA",
+"chapter": 150,
+"to": 6,
+"verse": 6,
+"why": "Every thing that hath breath."
+}
+]
 },
 "m:dunsinoyekan:runtoyou": {
 "a": "Dunsin Oyekan",
@@ -11149,15 +12085,33 @@
 "voAR5oUmAm0"
 ],
 "k": "elisoares",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 185008,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Wonderful Counselor, mighty God, everlasting Father, Prince of Peace, who wins every battle; angels and the church praise You.",
 "t": "Eli Soares - Os Anjos Te Louvam",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"Majesty & Holiness of God"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 9,
+"to": 6,
+"verse": 6,
+"why": "Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace."
+},
+{
+"book": "REV",
+"chapter": 5,
+"to": 12,
+"verse": 11,
+"why": "The voice of many angels."
+}
+]
 },
 "m:elisoares:quecollabeessa": {
 "a": "Eli Soares",
@@ -11183,15 +12137,34 @@
 "6bKYUgNqPeg"
 ],
 "k": "elisoares",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 187826,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "More than anything I want to praise You every day and thank You for Your love and forgiveness; care for my heart.",
 "t": "Eli Soares - Quero Louvar",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"Thankfulness",
+"Forgiveness"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 34,
+"to": 1,
+"verse": 1,
+"why": "I will bless the Lord at all times."
+},
+{
+"book": "PSA",
+"chapter": 103,
+"to": 3,
+"verse": 2,
+"why": "Who forgiveth all thine iniquities."
+}
+]
 },
 "m:ellieholcomb:againandagainwithchrisrenzema": {
 "a": "Ellie Holcomb",
@@ -11939,15 +12912,41 @@
 "R86g3gg_C3E"
 ],
 "k": "esthersmith",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 313796,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Lord Jesus is King: He gave His life for us who didn't deserve it, and sits at the Father's right hand reigning.",
 "t": "Esther Smith - Yesu Ye Ohene (Performance Video)",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"The Cross",
+"Majesty & Holiness of God"
+],
+"v": [
+{
+"book": "HEB",
+"chapter": 1,
+"to": 3,
+"verse": 3,
+"why": "Sat down on the right hand of the Majesty on high."
+},
+{
+"book": "ROM",
+"chapter": 5,
+"to": 8,
+"verse": 8,
+"why": "While we were yet sinners."
+},
+{
+"book": "PHP",
+"chapter": 2,
+"to": 11,
+"verse": 9,
+"why": "Every knee should bow."
+}
+]
 },
 "m:evancraft:agradecidoestoy": {
 "a": "Evan Craft",
@@ -13028,15 +14027,40 @@
 "WH_jwJA29iA"
 ],
 "k": "fhopmusic",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 238416,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I clung to the law, but the Word found me; the unsearchable riches and treasures are in Christ; I saw someone more beautiful.",
 "t": "EU VI ALGUÉM MAIS BELO (Acústico) | fhop music 10 anos",
-"tp": [],
-"v": []
+"tp": [
+"Grace",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "EPH",
+"chapter": 3,
+"to": 8,
+"verse": 8,
+"why": "The unsearchable riches of Christ."
+},
+{
+"book": "COL",
+"chapter": 2,
+"to": 3,
+"verse": 3,
+"why": "In whom are hid all the treasures."
+},
+{
+"book": "GAL",
+"chapter": 2,
+"to": 16,
+"verse": 16,
+"why": "Not justified by the works of the law."
+}
+]
 },
 "m:fhopmusic:herancapromessamaioraovivo": {
 "a": "Fhop Music",
@@ -13045,15 +14069,40 @@
 "fXcG6o5Z6EE"
 ],
 "k": "fhopmusic",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 977604,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I can't hide from You; I won't offer what costs me nothing; to gain life you must die, so I give You my heart.",
 "t": "HERANÇA + PROMESSA MAIOR (Ao Vivo) | fhop music & Thamires Garcia",
-"tp": [],
-"v": []
+"tp": [
+"Surrender",
+"Holiness"
+],
+"v": [
+{
+"book": "2SA",
+"chapter": 24,
+"to": 24,
+"verse": 24,
+"why": "Neither will I offer unto the Lord that which doth cost me nothing."
+},
+{
+"book": "JHN",
+"chapter": 12,
+"to": 25,
+"verse": 24,
+"why": "Except a corn of wheat die."
+},
+{
+"book": "PSA",
+"chapter": 139,
+"to": 8,
+"verse": 1,
+"why": "Thou hast searched me."
+}
+]
 },
 "m:fhopmusic:meianoiteaovivo": {
 "a": "Fhop Music",
@@ -13062,15 +14111,41 @@
 "hRJUcvsnqKs"
 ],
 "k": "fhopmusic",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 15086350,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "One day the Son of Man will return in power and glory; no one knows the day or hour, so watch and pray; behold, the Bridegroom.",
 "t": "Meia Noite (Ao Vivo) | fhop music",
-"tp": [],
-"v": []
+"tp": [
+"The Return of Jesus",
+"Prayer",
+"Hope"
+],
+"v": [
+{
+"book": "MAT",
+"chapter": 24,
+"to": 30,
+"verse": 30,
+"why": "The Son of man coming with power and great glory."
+},
+{
+"book": "MAT",
+"chapter": 24,
+"to": 36,
+"verse": 36,
+"why": "Of that day and hour knoweth no man."
+},
+{
+"book": "MAT",
+"chapter": 25,
+"to": 6,
+"verse": 6,
+"why": "Behold, the bridegroom cometh."
+}
+]
 },
 "m:fhopmusic:ondeestaafome": {
 "a": "Fhop Music",
@@ -13079,15 +14154,41 @@
 "Rnd7qq-k-qU"
 ],
 "k": "fhopmusic",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 186383,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "A table is set, but where is the hunger, the desperation for more of You? I hear You say, seek My face.",
 "t": "ONDE ESTÁ A FOME | fhop music",
-"tp": [],
-"v": []
+"tp": [
+"Revival",
+"Prayer",
+"Repentance"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 27,
+"to": 8,
+"verse": 8,
+"why": "Seek ye my face; thy face, Lord, will I seek."
+},
+{
+"book": "MAT",
+"chapter": 5,
+"to": 6,
+"verse": 6,
+"why": "Blessed are they which do hunger and thirst."
+},
+{
+"book": "REV",
+"chapter": 3,
+"to": 17,
+"verse": 15,
+"why": "Neither cold nor hot."
+}
+]
 },
 "m:fhopmusic:osqueolhamparatiacusticofhopmusic10anos": {
 "a": "Fhop Music",
@@ -13096,15 +14197,33 @@
 "QIhJA1dxUcU"
 ],
 "k": "fhopmusic",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 154947,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I found a love without end, patient and merciful, that never fails or changes; those who look to You are radiant.",
 "t": "OS QUE OLHAM PARA TI (Acústico) | fhop music 10 anos",
-"tp": [],
-"v": []
+"tp": [
+"God's Love",
+"Faithfulness of God"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 34,
+"to": 5,
+"verse": 5,
+"why": "They looked unto him, and were lightened."
+},
+{
+"book": "1CO",
+"chapter": 13,
+"to": 8,
+"verse": 4,
+"why": "Charity suffereth long; never faileth."
+}
+]
 },
 "m:fhopmusic:santoespirito": {
 "a": "Fhop Music",
@@ -13113,15 +14232,41 @@
 "2GE7fbwTZiw"
 ],
 "k": "fhopmusic",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 144733,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Holy Spirit, come upon us; do Your will in our hearts; purify and shake us so we stand before You on that day.",
 "t": "SANTO ESPÍRITO | fhop music",
-"tp": [],
-"v": []
+"tp": [
+"Holy Spirit",
+"Holiness",
+"Revival"
+],
+"v": [
+{
+"book": "ACT",
+"chapter": 1,
+"to": 8,
+"verse": 8,
+"why": "The Holy Ghost is come upon you."
+},
+{
+"book": "MAL",
+"chapter": 3,
+"to": 3,
+"verse": 2,
+"why": "He is like a refiner's fire."
+},
+{
+"book": "PHP",
+"chapter": 1,
+"to": 6,
+"verse": 6,
+"why": "He which hath begun a good work in you."
+}
+]
 },
 "m:fhopmusic:sublimeaovivo": {
 "a": "Fhop Music",
@@ -13130,15 +14275,40 @@
 "7GWZwO0MdsY"
 ],
 "k": "fhopmusic",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 56132818,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Who is like You, Jesus, meek and humble? Your presence is more desirable than gold; Your love is better than life.",
 "t": "Sublime (Ao Vivo) | fhop music",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"God's Love"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 63,
+"to": 3,
+"verse": 3,
+"why": "Thy lovingkindness is better than life."
+},
+{
+"book": "MAT",
+"chapter": 11,
+"to": 29,
+"verse": 29,
+"why": "I am meek and lowly in heart."
+},
+{
+"book": "PSA",
+"chapter": 19,
+"to": 10,
+"verse": 10,
+"why": "More to be desired than gold."
+}
+]
 },
 "m:fhopmusic:tenhastudo": {
 "a": "Fhop Music",
@@ -13147,15 +14317,33 @@
 "Lwo6dchnXqE"
 ],
 "k": "fhopmusic",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 323269,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Everything in me desires You; I was made to be in You; You have my gaze, my heart, my attention and affections.",
 "t": "TENHAS TUDO | fhop music",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"Surrender"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 73,
+"to": 26,
+"verse": 25,
+"why": "Whom have I in heaven but thee?"
+},
+{
+"book": "COL",
+"chapter": 1,
+"to": 16,
+"verse": 16,
+"why": "All things were created by him, and for him."
+}
+]
 },
 "m:fhopmusic:tueseeleaovivofhopmusicpaulorebecaemisousa": {
 "a": "Fhop Music",
@@ -15285,15 +16473,26 @@
 "zhW1-Hu4yOI"
 ],
 "k": "gabrielemc",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 308722,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Ice on the neck can't hide the scars or a frozen heart; the costliest brands don't cover the fear.",
 "t": "Gabriel EMC & ELIKEMUSIC - ARANCELES | Live Performance",
-"tp": [],
-"v": []
+"tp": [
+"Sin & Temptation",
+"Identity in Christ"
+],
+"v": [
+{
+"book": "MRK",
+"chapter": 8,
+"to": 36,
+"verse": 36,
+"why": "What shall it profit a man, if he gain the whole world?"
+}
+]
 },
 "m:gabrielemc:enmisoraciones": {
 "a": "Gabriel EMC",
@@ -15302,14 +16501,17 @@
 "dHGcwS0Nl3M"
 ],
 "k": "gabrielemc",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 449067,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "A love song: I think of you in silence and keep you in my prayers.",
 "t": "Gabriel EMC - En Mis Oraciones (Video Oficial)",
-"tp": [],
+"tp": [
+"Family & Marriage",
+"Prayer"
+],
 "v": []
 },
 "m:gabrielemc:nosoyigual": {
@@ -15319,15 +16521,41 @@
 "Dloh0gQpLi8"
 ],
 "k": "gabrielemc",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 167033,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I'll follow Your footsteps to the light that saves my life; don't let go of me; You're my only way out; I'm not the same since I found You.",
 "t": "Gabriel EMC X Musiko - No Soy Igual | Un Dia Contigo",
-"tp": [],
-"v": []
+"tp": [
+"Testimony",
+"Salvation",
+"Identity in Christ"
+],
+"v": [
+{
+"book": "2CO",
+"chapter": 5,
+"to": 17,
+"verse": 17,
+"why": "A new creature."
+},
+{
+"book": "JHN",
+"chapter": 14,
+"to": 6,
+"verse": 6,
+"why": "I am the way."
+},
+{
+"book": "1PE",
+"chapter": 2,
+"to": 21,
+"verse": 21,
+"why": "That ye should follow his steps."
+}
+]
 },
 "m:gabrielemc:pintandote": {
 "a": "Gabriel EMC",
@@ -15336,15 +16564,34 @@
 "nXXfLZV90J8"
 ],
 "k": "gabrielemc",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 639482,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "You changed my heart; it doesn't beat the same; You gave colors to my life and with my life I paint You.",
 "t": "Gabriel EMC, Alex Zurdo, Musiko - Pintándote (Video Oficial)",
-"tp": [],
-"v": []
+"tp": [
+"Testimony",
+"Worship & Praise",
+"Identity in Christ"
+],
+"v": [
+{
+"book": "EZK",
+"chapter": 36,
+"to": 26,
+"verse": 26,
+"why": "A new heart also will I give you."
+},
+{
+"book": "2CO",
+"chapter": 5,
+"to": 17,
+"verse": 17,
+"why": "A new creature."
+}
+]
 },
 "m:gabrielemc:unavidacontigo": {
 "a": "Gabriel EMC",
@@ -15353,15 +16600,34 @@
 "px6RIAhk09s"
 ],
 "k": "gabrielemc",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 134816,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I thought You weren't necessary, now I can't live without Your voice; when I was on the ground You brought heaven down: a life with You.",
 "t": "Gabriel EMC - Una Vida Contigo (Video Oficial)",
-"tp": [],
-"v": []
+"tp": [
+"Testimony",
+"God's Love",
+"Salvation"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 40,
+"to": 2,
+"verse": 1,
+"why": "He inclined unto me; he brought me up."
+},
+{
+"book": "JHN",
+"chapter": 10,
+"to": 27,
+"verse": 27,
+"why": "My sheep hear my voice."
+}
+]
 },
 "m:gaisebaba:fire": {
 "a": "Gaise Baba",
@@ -16821,15 +18087,48 @@
 "jIP-b3aZ9IU"
 ],
 "k": "gerssonedinbaro",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 4951684,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "With Christ as my strength I have no fear; He stands at my right hand; El Shaddai, El Roi, Jehovah Nissi chases the enemy and gives victory.",
 "t": "Elshaddai | Gersson Edinbaro | New Tamil Christian Song",
-"tp": [],
-"v": []
+"tp": [
+"Strength",
+"Spiritual Warfare",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "GEN",
+"chapter": 17,
+"to": 1,
+"verse": 1,
+"why": "I am the Almighty God (El Shaddai)."
+},
+{
+"book": "GEN",
+"chapter": 16,
+"to": 13,
+"verse": 13,
+"why": "Thou God seest me (El Roi)."
+},
+{
+"book": "EXO",
+"chapter": 17,
+"to": 15,
+"verse": 15,
+"why": "Jehovah-nissi."
+},
+{
+"book": "PSA",
+"chapter": 16,
+"to": 8,
+"verse": 8,
+"why": "He is at my right hand."
+}
+]
 },
 "m:gerssonedinbaro:seidhumudippaar": {
 "a": "Gersson Edinbaro",
@@ -19206,15 +20505,34 @@
 "K23LL0Cim4g"
 ],
 "k": "greatmantakit",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 2427151,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "They fired arrows at me but God blocked them; I survived the valley because I have a God I call on.",
 "t": "Greatman Takit - ADML (Official Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Spiritual Warfare",
+"Deliverance & Freedom",
+"Testimony"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 91,
+"to": 5,
+"verse": 5,
+"why": "The arrow that flieth by day."
+},
+{
+"book": "ISA",
+"chapter": 54,
+"to": 17,
+"verse": 17,
+"why": "No weapon formed against thee shall prosper."
+}
+]
 },
 "m:greatmantakit:allthepraise": {
 "a": "Greatman Takit",
@@ -19223,15 +20541,34 @@
 "7JLwBiYli7w"
 ],
 "k": "greatmantakit",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 657395,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Enemies come, but I cast the demons out; my cup runs over; goodness and mercy follow me: all the praise to God.",
 "t": "Greatman Takit - ALL THE PRAISE (Official video)",
-"tp": [],
-"v": []
+"tp": [
+"Worship & Praise",
+"Spiritual Warfare",
+"Thankfulness"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 5,
+"why": "My cup runneth over; goodness and mercy shall follow me."
+},
+{
+"book": "MRK",
+"chapter": 16,
+"to": 17,
+"verse": 17,
+"why": "In my name shall they cast out devils."
+}
+]
 },
 "m:greatmantakit:babasaanu": {
 "a": "Greatman Takit",
@@ -19240,15 +20577,33 @@
 "F5p-ckp_9pU"
 ],
 "k": "greatmantakit",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 722656,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Father, have mercy on me: in the middle of tribulation, many things on my mind I need to tell You.",
 "t": "Greatman Takit - BABA SAANU (music video)",
-"tp": [],
-"v": []
+"tp": [
+"Prayer",
+"Suffering & Trials"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 51,
+"to": 1,
+"verse": 1,
+"why": "Have mercy upon me, O God."
+},
+{
+"book": "PSA",
+"chapter": 62,
+"to": 8,
+"verse": 8,
+"why": "Pour out your heart before him."
+}
+]
 },
 "m:greatmantakit:nolele": {
 "a": "Greatman Takit",
@@ -19257,15 +20612,33 @@
 "VjzXURRE2Xg"
 ],
 "k": "greatmantakit",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 421472,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I cherish Your name above gold and silver; when trouble comes Jehovah delivers; angels stand watch beside me.",
 "t": "Greatman Takit - No Lele (music video)",
-"tp": [],
-"v": []
+"tp": [
+"Deliverance & Freedom",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 34,
+"to": 7,
+"verse": 7,
+"why": "The angel of the Lord encampeth round about them."
+},
+{
+"book": "PSA",
+"chapter": 34,
+"to": 19,
+"verse": 19,
+"why": "The Lord delivereth him out of them all."
+}
+]
 },
 "m:greatmantakit:wys": {
 "a": "Greatman Takit",
@@ -19274,15 +20647,34 @@
 "Yts11xdPs1s"
 ],
 "k": "greatmantakit",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 512763,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Father, my friend, Your violent love: arm me with Your weapon through the storm and all the highs and lows.",
 "t": "Greatman Takit & Anendlessocean - WYS (Official Video)",
-"tp": [],
-"v": []
+"tp": [
+"God's Love",
+"Spiritual Warfare",
+"Strength"
+],
+"v": [
+{
+"book": "EPH",
+"chapter": 6,
+"to": 17,
+"verse": 10,
+"why": "The whole armour of God."
+},
+{
+"book": "ISA",
+"chapter": 43,
+"to": 2,
+"verse": 2,
+"why": "When thou passest through the waters."
+}
+]
 },
 "m:greatmantakit:youaregood": {
 "a": "Greatman Takit",
@@ -19291,15 +20683,34 @@
 "OvKO_FIeZtw"
 ],
 "k": "greatmantakit",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 8422498,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "God, my Father lifted me; a love that never disappoints; Your will for me is sure: You are good.",
 "t": "Greatman Takit ft. Nathaniel Bassey - You Are Good (Official Video)",
-"tp": [],
-"v": []
+"tp": [
+"God's Love",
+"Faithfulness of God",
+"Thankfulness"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 34,
+"to": 8,
+"verse": 8,
+"why": "O taste and see that the Lord is good."
+},
+{
+"book": "JER",
+"chapter": 29,
+"to": 11,
+"verse": 11,
+"why": "Thoughts of peace."
+}
+]
 },
 "m:gregoryturpin:pourquelemondeaitlaviegregoryturpinetnatashastpier": {
 "a": "Grégory Turpin",
@@ -33468,15 +34879,26 @@
 "iygSNAmbr1A"
 ],
 "k": "madiellara",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 2003546,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Life gave me lemons and God added sugar; God gave me colors and brought the crayons.",
 "t": "Madiel Lara - DIOS me dio colores (Video Oficial)",
-"tp": [],
-"v": []
+"tp": [
+"Joy",
+"Testimony"
+],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 28,
+"verse": 28,
+"why": "All things work together for good."
+}
+]
 },
 "m:madiellara:elladijoqueno": {
 "a": "Madiel Lara",
@@ -33504,15 +34926,34 @@
 "eh3q56XvfYA"
 ],
 "k": "madiellara",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 6105301,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "This life is only one, so live it like your last hour; it makes sense when God lives in your heart.",
 "t": "Esta VIDA es una SOLA - Madiel Lara  (Video Oficial)",
-"tp": [],
-"v": []
+"tp": [
+"Purpose & Calling",
+"Joy",
+"Thankfulness"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 90,
+"to": 12,
+"verse": 12,
+"why": "Teach us to number our days."
+},
+{
+"book": "JAS",
+"chapter": 4,
+"to": 14,
+"verse": 14,
+"why": "What is your life? It is even a vapour."
+}
+]
 },
 "m:madiellara:estoytranquilo": {
 "a": "Madiel Lara",
@@ -33522,15 +34963,33 @@
 "gjd4oN9-M30"
 ],
 "k": "madiellara",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 8082962,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "God is the one who knows; when things go well He's responsible; He tells me, I got it: I'm at peace.",
 "t": "Madiel Lara - Estoy TRANQUILO  (Video Oficial)",
-"tp": [],
-"v": []
+"tp": [
+"Trust",
+"Peace"
+],
+"v": [
+{
+"book": "PRO",
+"chapter": 3,
+"to": 6,
+"verse": 5,
+"why": "Trust in the Lord with all thine heart."
+},
+{
+"book": "PHP",
+"chapter": 4,
+"to": 7,
+"verse": 6,
+"why": "The peace of God."
+}
+]
 },
 "m:madiellara:midios": {
 "a": "Madiel Lara",
@@ -33539,15 +34998,34 @@
 "in2RYkwEfpQ"
 ],
 "k": "madiellara",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 1566562,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "You love me like no one, even when I slip; guide me so I don't fail; hold my hand and live in my soul and mind.",
 "t": "Madiel Lara - mi DIOS.",
-"tp": [],
-"v": []
+"tp": [
+"God's Love",
+"Prayer",
+"Surrender"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 37,
+"to": 24,
+"verse": 24,
+"why": "The Lord upholdeth him with his hand."
+},
+{
+"book": "PSA",
+"chapter": 119,
+"to": 105,
+"verse": 105,
+"why": "Thy word is a lamp."
+}
+]
 },
 "m:madiellara:worktrabajandoyjoseando": {
 "a": "Madiel Lara",
@@ -41590,15 +43068,41 @@
 "n-DrMAIyMfk"
 ],
 "k": "neemagospelchoir",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 3730753,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "When He promises, believe; through every trial He leads me in the valley of death's shadow; like gold through fire I am refined.",
 "t": "Neema Gospel Choir - Dhahabu (Live Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Suffering & Trials",
+"Faithfulness of God",
+"Trust"
+],
+"v": [
+{
+"book": "1PE",
+"chapter": 1,
+"to": 7,
+"verse": 7,
+"why": "The trial of your faith, more precious than gold, tried with fire."
+},
+{
+"book": "JOB",
+"chapter": 23,
+"to": 10,
+"verse": 10,
+"why": "I shall come forth as gold."
+},
+{
+"book": "PSA",
+"chapter": 23,
+"to": 4,
+"verse": 4,
+"why": "The valley of the shadow of death."
+}
+]
 },
 "m:neemagospelchoir:iendembele": {
 "a": "Neema Gospel Choir",
@@ -41624,15 +43128,34 @@
 "e9glPMbC6Rc"
 ],
 "k": "neemagospelchoir",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 3384520,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "There is one open gate to heaven, and Jesus is that gate, open to great and small, rich and poor.",
 "t": "Neema Gospel Choir - Lango (Live Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Salvation",
+"Heaven & Eternity",
+"Evangelism & Mission"
+],
+"v": [
+{
+"book": "JHN",
+"chapter": 10,
+"to": 9,
+"verse": 9,
+"why": "I am the door: by me if any man enter in, he shall be saved."
+},
+{
+"book": "JHN",
+"chapter": 14,
+"to": 6,
+"verse": 6,
+"why": "I am the way."
+}
+]
 },
 "m:neemagospelchoir:langoliveinarusha": {
 "a": "Neema Gospel Choir",
@@ -41777,15 +43300,41 @@
 "jXt4fVLW48U"
 ],
 "k": "neemagospelchoir",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 4644170,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "He is on my side, He revives my soul; He is my Father; His love paid the price of my life, He loved me first; no darkness will overtake me.",
 "t": "Neema Gospel Choir - Yu Upande Wangu // Daddy (Live Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"God's Love",
+"Comfort",
+"Identity in Christ"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 118,
+"to": 6,
+"verse": 6,
+"why": "The Lord is on my side."
+},
+{
+"book": "PSA",
+"chapter": 23,
+"to": 3,
+"verse": 3,
+"why": "He restoreth my soul."
+},
+{
+"book": "1JN",
+"chapter": 4,
+"to": 19,
+"verse": 19,
+"why": "He first loved us."
+}
+]
 },
 "m:neonadejo:adonailive": {
 "a": "Neon Adejo",
@@ -42428,15 +43977,33 @@
 "lLFoLJIXayk"
 ],
 "k": "nf",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 30546510,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Fear knocks again like an old friend; OCD and anxiety, and the fight to keep the door shut.",
 "t": "NF - FEAR",
-"tp": [],
-"v": []
+"tp": [
+"Fear & Anxiety",
+"Depression & Mental Health"
+],
+"v": [
+{
+"book": "2TI",
+"chapter": 1,
+"to": 7,
+"verse": 7,
+"why": "God hath not given us the spirit of fear."
+},
+{
+"book": "PSA",
+"chapter": 56,
+"to": 3,
+"verse": 3,
+"why": "What time I am afraid, I will trust in thee."
+}
+]
 },
 "m:nf:givemeareason": {
 "a": "NF",
@@ -42445,14 +44012,16 @@
 "ljh8Uo2tLQ0"
 ],
 "k": "nf",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 4425444,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "A rapper asking to be doubted again so the hunger comes back.",
 "t": "NF - GIVE ME A REASON (Audio)",
-"tp": [],
+"tp": [
+"Perseverance"
+],
 "v": []
 },
 "m:nf:home": {
@@ -42462,15 +44031,25 @@
 "VoH21Knbx0U"
 ],
 "k": "nf",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 5084075,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Crying alone after the text that you died; what's life without you? Goodbye.",
 "t": "NF - HOME (Audio)",
-"tp": [],
-"v": []
+"tp": [
+"Grief & Loss"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 34,
+"to": 18,
+"verse": 18,
+"why": "The Lord is nigh unto them that are of a broken heart."
+}
+]
 },
 "m:nf:sorry": {
 "a": "NF",
@@ -42479,14 +44058,17 @@
 "VsSR52-yIXA"
 ],
 "k": "nf",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 6302343,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "An apology for breaking a promise and blaming someone for things that weren't their fault.",
 "t": "NF, James Arthur - SORRY (Audio)",
-"tp": [],
+"tp": [
+"Forgiveness",
+"Repentance"
+],
 "v": []
 },
 "m:nf:washedup": {
@@ -42496,14 +44078,17 @@
 "Kyng8yYwvwg"
 ],
 "k": "nf",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 5894153,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Wondering if I lost the hunger and drive I had before success.",
 "t": "NF - WASHED UP",
-"tp": [],
+"tp": [
+"Doubt & Questions",
+"Purpose & Calling"
+],
 "v": []
 },
 "m:nf:whoiwas": {
@@ -42513,15 +44098,26 @@
 "J7nwTWxdJbw"
 ],
 "k": "nf",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 7917710,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Everything I cared about burns to ash and dust; nothing left of who I thought I was, searching for a home I've never known.",
 "t": "NF, mgk - WHO I WAS (Audio)",
-"tp": [],
-"v": []
+"tp": [
+"Identity in Christ",
+"Doubt & Questions"
+],
+"v": [
+{
+"book": "2CO",
+"chapter": 5,
+"to": 17,
+"verse": 17,
+"why": "Old things are passed away."
+}
+]
 },
 "m:niaallen:justyouwait": {
 "a": "Nia Allen",
@@ -43209,15 +44805,34 @@
 "ThuvAp9pATQ"
 ],
 "k": "nontokozomkhize",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 529216,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Without You I'd have perished on the way; I'm amazed, thankful for my life; You lifted me where I never imagined: all the glory.",
 "t": "Nontokozo Mkhize - All The glory (Official Audio)",
-"tp": [],
-"v": []
+"tp": [
+"Thankfulness",
+"Testimony",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 113,
+"to": 8,
+"verse": 7,
+"why": "He raiseth up the poor out of the dust."
+},
+{
+"book": "PSA",
+"chapter": 115,
+"to": 1,
+"verse": 1,
+"why": "Not unto us, O Lord, but unto thy name give glory."
+}
+]
 },
 "m:nontokozomkhize:buyelekhaya": {
 "a": "Nontokozo Mkhize",
@@ -43260,15 +44875,27 @@
 "RhmAewT4_ZI"
 ],
 "k": "nontokozomkhize",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 990244,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "My prayer: Lord, let me stay with You and be kept; we are held in the hand of grace; the Father keeps us well.",
 "t": "Nontokozo Mkhize - Esandleni (Acoustic Video)",
-"tp": [],
-"v": []
+"tp": [
+"Prayer",
+"Comfort",
+"Grace"
+],
+"v": [
+{
+"book": "JHN",
+"chapter": 10,
+"to": 29,
+"verse": 28,
+"why": "None shall pluck them out of my hand."
+}
+]
 },
 "m:nontokozomkhize:esandlenilive": {
 "a": "Nontokozo Mkhize",
@@ -43277,15 +44904,27 @@
 "szVomHcVhZo"
 ],
 "k": "nontokozomkhize",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 216079,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "My prayer: Lord, let me stay with You and be kept; we are held in the hand of grace.",
 "t": "Nontokozo Mkhize - Esandleni (Live) (Official Visualizer)",
-"tp": [],
-"v": []
+"tp": [
+"Prayer",
+"Comfort",
+"Grace"
+],
+"v": [
+{
+"book": "JHN",
+"chapter": 10,
+"to": 29,
+"verse": 28,
+"why": "None shall pluck them out of my hand."
+}
+]
 },
 "m:nontokozomkhize:glory": {
 "a": "Nontokozo Mkhize",
@@ -43329,15 +44968,33 @@
 "SQUIMiEXLbs"
 ],
 "k": "nontokozomkhize",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 736089,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Heaven is my home where I work toward my Father's place; we are travelers on earth, and I am awaited there. Amen.",
 "t": "Nontokozo Mkhize & Kelvin Momo - Lindiwe (Official Audio) (feat. Da Muziqal Chef)",
-"tp": [],
-"v": []
+"tp": [
+"Heaven & Eternity",
+"Hope"
+],
+"v": [
+{
+"book": "JHN",
+"chapter": 14,
+"to": 3,
+"verse": 2,
+"why": "In my Father's house are many mansions."
+},
+{
+"book": "HEB",
+"chapter": 11,
+"to": 16,
+"verse": 13,
+"why": "Strangers and pilgrims on the earth."
+}
+]
 },
 "m:nontokozomkhize:ngihole": {
 "a": "Nontokozo Mkhize",
@@ -43397,15 +45054,25 @@
 "9cDNmeu6xgA"
 ],
 "k": "nontokozomkhize",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 619427,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Watch and pray.",
 "t": "Nontokozo Mkhize - Nilinde Nithandaze (Live) (Official Visualizer)",
-"tp": [],
-"v": []
+"tp": [
+"Prayer"
+],
+"v": [
+{
+"book": "MAT",
+"chapter": 26,
+"to": 41,
+"verse": 41,
+"why": "Watch and pray, that ye enter not into temptation."
+}
+]
 },
 "m:nontokozomkhize:uyamanomuntu": {
 "a": "Nontokozo Mkhize",
@@ -43414,15 +45081,34 @@
 "KvpiziU96jw"
 ],
 "k": "nontokozomkhize",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 2670571,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "He split the sea and made a way; the waters opened; I know Him, He carried me: Jesus stays with a person.",
 "t": "Nontokozo Mkhize - Uyama Nomuntu (Official Audio)",
-"tp": [],
-"v": []
+"tp": [
+"Faithfulness of God",
+"Deliverance & Freedom",
+"Testimony"
+],
+"v": [
+{
+"book": "EXO",
+"chapter": 14,
+"to": 22,
+"verse": 21,
+"why": "The waters were divided."
+},
+{
+"book": "ISA",
+"chapter": 43,
+"to": 16,
+"verse": 16,
+"why": "Which maketh a way in the sea."
+}
+]
 },
 "m:ntokozombambo:gloryoverflow": {
 "a": "Ntokozo Mbambo",
@@ -44003,15 +45689,34 @@
 "4yHLRLaVdOs"
 ],
 "k": "oasisministry",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 1050247,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "A sheep left her Shepherd, confusing pleasure with happiness, but He went after her with unconditional love.",
 "t": "La Oveja - Oasis Ministry Ft La Ross María",
-"tp": [],
-"v": []
+"tp": [
+"Redemption",
+"God's Love",
+"Repentance"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 15,
+"to": 7,
+"verse": 4,
+"why": "The lost sheep."
+},
+{
+"book": "ISA",
+"chapter": 53,
+"to": 6,
+"verse": 6,
+"why": "All we like sheep have gone astray."
+}
+]
 },
 "m:oasisministry:qbelv": {
 "a": "OASIS MINISTRY",
@@ -44037,15 +45742,27 @@
 "33iEWlfiGYc"
 ],
 "k": "oasisministry",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 4143141,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Lazarus heard Your sweet voice and the stone was rolled away: remove in me what keeps me from living in You.",
 "t": "Tu Dulce Voz (Lázaro) - Oasis Ministry",
-"tp": [],
-"v": []
+"tp": [
+"Resurrection",
+"Deliverance & Freedom",
+"Prayer"
+],
+"v": [
+{
+"book": "JHN",
+"chapter": 11,
+"to": 44,
+"verse": 39,
+"why": "Take ye away the stone; Lazarus, come forth."
+}
+]
 },
 "m:oasisministry:vientodelnorte": {
 "a": "OASIS MINISTRY",
@@ -45237,15 +46954,34 @@
 "CwRcyydW4jk"
 ],
 "k": "pabloolivares",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 153155,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "You're on the ledge, the world pushed you, faking a smile: don't run anymore; come back to the refuge in Me.",
 "t": "En la Cornisa - Teatro Flores en Vivo",
-"tp": [],
-"v": []
+"tp": [
+"Depression & Mental Health",
+"Comfort",
+"Hope"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 46,
+"to": 1,
+"verse": 1,
+"why": "God is our refuge."
+},
+{
+"book": "MAT",
+"chapter": 11,
+"to": 28,
+"verse": 28,
+"why": "Come unto me, all ye that labour."
+}
+]
 },
 "m:pabloolivares:luzenmividateatrofloresenvivo": {
 "a": "Pablo Olivares",
@@ -45254,15 +46990,34 @@
 "0XiNJSM8AG4"
 ],
 "k": "pabloolivares",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 214167,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I lived in doubt and fear, imprisoned by vices; only You gave me redemption and took me by the hand: light in my life.",
 "t": "Luz En Mi Vida - Teatro Flores en Vivo",
-"tp": [],
-"v": []
+"tp": [
+"Redemption",
+"Deliverance & Freedom",
+"Testimony"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 27,
+"to": 1,
+"verse": 1,
+"why": "The Lord is my light and my salvation."
+},
+{
+"book": "JHN",
+"chapter": 8,
+"to": 12,
+"verse": 12,
+"why": "I am the light of the world."
+}
+]
 },
 "m:pabloolivares:nomeolvidesteatrofloresenvivo": {
 "a": "Pablo Olivares",
@@ -45271,15 +47026,34 @@
 "r0KbCFDhVFw"
 ],
 "k": "pabloolivares",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 141877,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I did it all wrong and my sentence is dictated; there's nowhere to hide my shame; I don't deserve Your love: don't forget me.",
 "t": "No Me Olvides - Teatro Flores en Vivo",
-"tp": [],
-"v": []
+"tp": [
+"Repentance",
+"Grace",
+"Forgiveness"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 23,
+"to": 43,
+"verse": 42,
+"why": "Lord, remember me."
+},
+{
+"book": "PSA",
+"chapter": 51,
+"to": 3,
+"verse": 1,
+"why": "Have mercy upon me."
+}
+]
 },
 "m:pabloolivares:voyaentregarmicorazonteatrofloresenvivo": {
 "a": "Pablo Olivares",
@@ -45288,15 +47062,40 @@
 "ELthdTF7ToE"
 ],
 "k": "pabloolivares",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 171658,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I saw Your footsteps and found meaning; afraid of the narrow way, I kept looking at You and ran; I will give You my heart.",
 "t": "Voy a Entregar Mi Corazón - Teatro Flores en Vivo",
-"tp": [],
-"v": []
+"tp": [
+"Surrender",
+"Purpose & Calling"
+],
+"v": [
+{
+"book": "MAT",
+"chapter": 7,
+"to": 14,
+"verse": 13,
+"why": "Narrow is the way."
+},
+{
+"book": "PRO",
+"chapter": 23,
+"to": 26,
+"verse": 26,
+"why": "My son, give me thine heart."
+},
+{
+"book": "HEB",
+"chapter": 12,
+"to": 2,
+"verse": 2,
+"why": "Looking unto Jesus."
+}
+]
 },
 "m:pabloolivares:yoquieroamartemasteatrofloresenvivo": {
 "a": "Pablo Olivares",
@@ -45305,15 +47104,34 @@
 "wuFKHDojSQk"
 ],
 "k": "pabloolivares",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 239442,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "I seek You in prayer every morning; I want the day to come when I'm with You forever: I want to love You more.",
 "t": "Yo Quiero Amarte Más - Teatro Flores en Vivo",
-"tp": [],
-"v": []
+"tp": [
+"Prayer",
+"Worship & Praise",
+"Heaven & Eternity"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 5,
+"to": 3,
+"verse": 3,
+"why": "In the morning will I direct my prayer unto thee."
+},
+{
+"book": "PSA",
+"chapter": 63,
+"to": 1,
+"verse": 1,
+"why": "Early will I seek thee."
+}
+]
 },
 "m:padrealessandrocampos:caboclatereza": {
 "a": "Padre Alessandro Campos",
@@ -46364,15 +48182,33 @@
 "MBff82EwCmc"
 ],
 "k": "paulclement",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 4110341,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "My life's assurance is that I trust God; You won't leave me alone; in thick darkness You became light; I rely on You, not man, my Savior.",
 "t": "Paul Clement - Mwokozi ( Official Video )",
-"tp": [],
-"v": []
+"tp": [
+"Trust",
+"Hope"
+],
+"v": [
+{
+"book": "JER",
+"chapter": 17,
+"to": 8,
+"verse": 5,
+"why": "Cursed is the man that trusteth in man; blessed is he that trusteth in the Lord."
+},
+{
+"book": "PSA",
+"chapter": 118,
+"to": 8,
+"verse": 8,
+"why": "Better to trust in the Lord than in man."
+}
+]
 },
 "m:paulclement:unawezanatakatakasika": {
 "a": "Paul Clement",
@@ -46595,15 +48431,34 @@
 "4iTzkn2kgGU"
 ],
 "k": "petersonokopi",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 2264914,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Congratulations: your promotion, marriage and baby are coming; in fact it has already happened.",
 "t": "Peterson Okopi - CONGRATULATIONS || ONYE KWURU THAT THING O",
-"tp": [],
-"v": []
+"tp": [
+"Provision",
+"Hope",
+"Celebration"
+],
+"v": [
+{
+"book": "HAB",
+"chapter": 2,
+"to": 3,
+"verse": 3,
+"why": "The vision is yet for an appointed time; it will surely come."
+},
+{
+"book": "MRK",
+"chapter": 11,
+"to": 24,
+"verse": 24,
+"why": "Believe that ye receive them."
+}
+]
 },
 "m:petrosgaitanos:petrosgaitanosnoel": {
 "a": "Petros Gaitanos",
@@ -64243,15 +66098,40 @@
 "ecSvzB8O1Ew"
 ],
 "k": "upendonkone",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 1979171,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Lead me, Jesus, good leader; You said call on You when I fail; don't go far from me or leave me alone.",
 "t": "Upendo Nkone - Uniongoze Yesu (Official Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Prayer",
+"Trust"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 31,
+"to": 3,
+"verse": 3,
+"why": "For thy name's sake lead me, and guide me."
+},
+{
+"book": "HEB",
+"chapter": 13,
+"to": 5,
+"verse": 5,
+"why": "I will never leave thee."
+},
+{
+"book": "PSA",
+"chapter": 50,
+"to": 15,
+"verse": 15,
+"why": "Call upon me in the day of trouble."
+}
+]
 },
 "m:upendonkone:upendowayesu": {
 "a": "Upendo Nkone",
@@ -64277,15 +66157,27 @@
 "vEFDVe77Tdk"
 ],
 "k": "upendonkone",
-"ly": 0,
+"ly": 1,
 "m": "claude-in-thread",
 "sc": 1809195,
 "song": true,
 "src": "ai",
-"sum": "",
+"sum": "Don't rejoice over me, my enemy: when I fall I will rise again; when I sit in darkness the Lord is my light.",
 "t": "Upendo Nkone - Usifurahi Juu Yangu (Official Music Video)",
-"tp": [],
-"v": []
+"tp": [
+"Hope",
+"Perseverance",
+"Spiritual Warfare"
+],
+"v": [
+{
+"book": "MIC",
+"chapter": 7,
+"to": 8,
+"verse": 8,
+"why": "Rejoice not against me, O mine enemy: when I fall, I shall arise."
+}
+]
 },
 "m:upperroom:restonusvendescansa": {
 "a": "UPPERROOM",
