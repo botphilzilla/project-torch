@@ -1246,7 +1246,7 @@ function tbWire(){view.querySelectorAll('[data-tbm]').forEach(b=>b.onclick=()=>{
 // After the email link: make the profile from the sign-up form (or ask for a username if there was none)
 async function tbFinish(me){let su=null;try{su=JSON.parse(localStorage.getItem('torch-signup')||'null')}catch(_){}if(!su||!su.name)return false;
   const o={user_id:me.uid,name:su.name,real_name:su.real_name||null};
-  if(su.photo){try{const blob=await (await fetch(su.photo)).blob();const path=me.uid+'/avatar-'+Date.now()+'.jpg';const up=await SBC.storage.from('avatars').upload(path,blob,{upsert:true,contentType:'image/jpeg'});if(!up.error)o.avatar=SB_URL+'/storage/v1/object/public/avatars/'+path}catch(_){}}
+  if(su.photo){try{const blob=await (await fetch(su.photo)).blob();const path=me.uid+'/avatar-'+Date.now()+'.jpg';const up=await SBC.storage.from('avatars').upload(path,blob,{contentType:'image/jpeg'});if(!up.error)o.avatar=SB_URL+'/storage/v1/object/public/avatars/'+path}catch(_){}}
   const {error}=await SBC.from('torchbearers').upsert(o);if(error)return error.message;
   if(su.nl===false)await SBC.from('newsletter').update({subscribed:false,updated_at:new Date().toISOString()}).eq('user_id',me.uid);
   localStorage.removeItem('torch-signup');Object.assign(TB,o);tbNav();try{gtag('event','sign_up',{method:'torchbearer'})}catch(_){}return true}
@@ -1294,7 +1294,7 @@ function torchbearer(){view.innerHTML='<p class="empty">Loading…</p>';
       document.getElementById('tbn').onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById('tbnm');m.textContent='Saving…';
         const h=v=>{v=f[v].value.trim().replace(/^@/,'');return v||null};const o={name:f.n.value.trim(),real_name:f.rn.value.trim()||null,bio:f.bio.value.trim()||null,website:f.website.value.trim()||null,instagram:h('instagram'),tiktok:h('tiktok'),x:h('x'),youtube:f.youtube.value.trim()||null,alerts:f.al.checked};
         const file=f.ph.files[0];if(file){if(file.size>2097152){m.textContent='That photo is over 2 MB.';return}const path=me.uid+'/avatar-'+Date.now()+'.'+(file.type.split('/')[1]||'jpg');
-          const up=await SBC.storage.from('avatars').upload(path,file,{upsert:true,contentType:file.type});if(up.error){m.textContent='The photo did not upload: '+up.error.message;return}o.avatar=SB_URL+'/storage/v1/object/public/avatars/'+path}
+          const up=await SBC.storage.from('avatars').upload(path,file,{contentType:file.type});if(up.error){m.textContent='The photo did not upload: '+up.error.message;return}o.avatar=SB_URL+'/storage/v1/object/public/avatars/'+path}
         const {error}=await SBC.from('torchbearers').update(o).eq('user_id',me.uid);if(error){m.textContent=/duplicate|unique/i.test(error.message)?'That username is taken.':'That did not save: '+error.message;return}Object.assign(TB,o);tbNav();m.textContent='Saved.';if(file)render()}})})}
 /* Newsletter sign-up for anyone (footer), no account needed. */
 function nlForm(){const f=document.getElementById('nlf');if(!f)return;f.onsubmit=e=>{e.preventDefault();const m=document.getElementById('nlm'),em=f.e.value.trim().toLowerCase();m.textContent='Adding you…';
