@@ -82,6 +82,9 @@ def fetch_artist(dzid, name):
         r["lb"] = (d.get("label") or "")[:80]
         r["n"] = d.get("nb_tracks") or 0
         r["up"] = d.get("upc") or ""
+        ar = [c.get("name") for c in d.get("contributors") or [] if c.get("role") == "Main" and c.get("name")]
+        if len(ar) > 1:
+            r["ar"] = ar[:6]  # joint albums: every main artist gets credit
         r["tr"] = [[t.get("title", "")[:120], t.get("duration") or 0] for t in (d.get("tracks") or {}).get("data") or []]
     return [r for r in rel if not r.get("skip")]
 

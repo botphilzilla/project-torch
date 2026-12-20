@@ -91,6 +91,8 @@ jobs:
         run: python scripts/similar.py || echo "similar failed"
       - name: Embeddable chart widgets (small data files in site/embed)
         run: python scripts/embed.py || echo "embed failed"
+      - name: Features (songs each artist appears on, old names included)
+        run: python scripts/appears.py || echo "appears failed"
       - name: Tour dates from artists' own websites and Christian tour promoters (schema.org event data, robots.txt respected)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python scripts/tour_pages.py || echo "tour pages failed"
