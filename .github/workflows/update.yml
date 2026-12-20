@@ -160,10 +160,17 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/records.json site/news.json site/radar.json site/mixtapes.json site/apple.json site/disco site/disco_index.json site/events.json site/newsletter site/scripture.json site/church_songs.json site/pulse.json site/bible; do [ -e "$f" ] && git add "$f"; done
+          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/records.json site/news.json site/radar.json site/mixtapes.json site/apple.json site/disco site/disco_index.json site/events.json site/newsletter site/scripture.json site/church_songs.json site/pulse.json site/bible site/appears.json; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
           git pull --rebase --autostash -X theirs origin main
           git push
+      - name: Never deploy half-merged files (rebuild anything the pull left with conflict markers)
+        run: |
+          if grep -rlI --include=*.json --include=*.html '^<<<<<<< ' site >/dev/null; then
+            echo "conflict markers found after pull, rebuilding"; git checkout -- site 2>/dev/null || true
+            python scripts/build.py && python scripts/build_media.py && python scripts/similar.py && python scripts/embed.py && python scripts/appears.py
+          fi
+          if grep -rlI --include=*.json --include=*.html '^<<<<<<< ' site; then echo "still broken"; exit 1; fi
       - name: SEO pages and sitemap (built for the deploy only, not saved to the repo)
         run: python scripts/seo.py || echo "seo pages failed"
       - uses: actions/configure-pages@v5
