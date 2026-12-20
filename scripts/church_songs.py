@@ -88,6 +88,33 @@ def catalog():
     return best, hy
 
 
+TS = re.compile(r"(?:(\d{1,2}):)?(\d{1,2}):(\d\d)")
+
+
+def song_times(desc):
+    """normalized title -> start second, from chapter lines like "12:30 Build My Life" or "Way Maker - 1:02:10"."""
+    out = {}
+    for ln in (desc or "").split("\n"):
+        m = TS.search(ln)
+        if not m:
+            continue
+        sec = int(m.group(1) or 0) * 3600 + int(m.group(2)) * 60 + int(m.group(3))
+        rest = nt(TS.sub(" ", ln))
+        if len(rest) >= 3:
+            out.setdefault(rest, sec)
+    return out
+
+
+def find_time(times, title):
+    k = nt(title)
+    if k in times:
+        return times[k]
+    for r, sec in times.items():  # "12:30 Worship: Build My Life (Elevation)" still names the song
+        if len(k) >= 5 and k in r and len(r) <= len(k) + 30:
+            return sec
+    return None
+
+
 def setlist(desc, known, hymns=()):
     """[(title, writers, ccli)] read from one video description."""
     out, lines = [], (desc or "").replace("\r", "").split("\n")
@@ -141,6 +168,8 @@ def main():
         if c.get("k") not in ch or not c.get("d"):
             continue
         songs = setlist(c["d"], known, hy)
+        times = song_times(c["d"])
+        songs = [list(x) + [find_time(times, x[0])] for x in songs]
         if songs:
             log[vid] = {"k": c["k"], "p": c.get("p", ""), "t": c.get("t", ""), "s": songs}
         else:
@@ -151,13 +180,13 @@ def main():
     seen = defaultdict(dict)  # song key -> {(church, day): video id}
     info = {}
     for vid, e in log.items():
-        for t, w, cc in e["s"]:
+        for t, w, cc, *ts in e["s"]:
             k = nt(t)
             if k in fix:
                 if not fix[k]:
                     continue
                 t, k = fix[k], nt(fix[k])
-            seen[k].setdefault((e["k"], e["p"]), vid)
+            seen[k].setdefault((e["k"], e["p"]), [vid, ts[0] if ts else None])
             i = info.setdefault(k, {"t": t, "w": w, "c": cc})
             i["w"] = i["w"] or w
             i["c"] = i["c"] or cc
@@ -173,7 +202,13 @@ def main():
             churches = sorted({c for c, _, _ in hits})
             i = info[k]
             x = {"t": i["t"], "w": i["w"], "n": len(churches), "x": len(hits), "ch": churches,
-                 "last": max(p for _, p, _ in hits), "sv": sorted(hits, key=lambda h: h[1], reverse=True)[0][2]}
+                 "last": max(p for _, p, _ in hits)}
+            top = sorted(hits, key=lambda h: h[1], reverse=True)[0][2]
+            x["sv"] = top[0]
+            if top[1]:
+                x["st"] = top[1]
+            elif k and k in nt(log[top[0]]["t"]):  # the video is that one song (City Harvest style)
+                x["st"] = 0
             if i["c"]:
                 x["cc"] = i["c"]
             b = pick(best[k], i["w"], i["t"]) if k in best else None
