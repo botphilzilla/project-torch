@@ -174,6 +174,18 @@ def main():
             log[vid] = {"k": c["k"], "p": c.get("p", ""), "t": c.get("t", ""), "s": songs}
         else:
             log.pop(vid, None)
+    # Setlists from reports Philip shares (scripts/church_report.py checks every video first)
+    rep = ROOT / "data/church_report_setlists.json"
+    if rep.exists():
+        for vid, e in json.loads(rep.read_text(encoding="utf-8")).items():
+            if e["k"] not in ch:
+                continue
+            cur = log.get(vid)
+            if cur:
+                names = {nt(x[0]) for x in cur["s"]}
+                cur["s"] += [x for x in e["s"] if nt(x[0]) not in names]
+            else:
+                log[vid] = e
     LOG.write_text(json.dumps(log, ensure_ascii=False, sort_keys=True, indent=0), encoding="utf-8")
 
     # One sighting per song per church per day

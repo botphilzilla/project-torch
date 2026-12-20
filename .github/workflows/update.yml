@@ -52,6 +52,10 @@ jobs:
       - name: Look up new artist photos
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
         run: python scripts/avatars.py && python scripts/countries.py && python scripts/socials.py
+      - name: Churches and songs from setlist reports Philip shares (data/church_report.csv, videos checked first)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/church_report.py || echo "church report failed"
       - name: Take the media and creator snapshot (daily, so creator growth can be measured)
         if: github.event_name != 'push'
         env:
