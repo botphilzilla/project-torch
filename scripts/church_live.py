@@ -97,6 +97,12 @@ def main():
             continue
         sn, ls = x["snippet"], x.get("liveStreamingDetails") or {}
         b = sn.get("liveBroadcastContent", "none")
+        started = ls.get("actualStartTime", "")
+        loop = re.search(r"24/7|24-7|24 hours|nonstop|non-stop", sn.get("title", ""), re.I) or (
+            started and datetime.fromisoformat(started.replace("Z", "+00:00")) < now - timedelta(hours=10))
+        if b == "live" and loop:  # an always-on worship stream, not a service
+            s.update({"s": "none", "c": stamp})
+            continue
         if b == "live" and not ls.get("actualEndTime"):
             n = ls.get("concurrentViewers")
             n = int(n) if n is not None else None
