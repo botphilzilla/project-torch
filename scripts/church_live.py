@@ -154,7 +154,10 @@ def main():
     days = {}
     for v, h in hist.items():
         try:
-            day = datetime.fromisoformat(h["s"].replace("Z", "+00:00")).astimezone(ct).date().isoformat()
+            t0 = datetime.fromisoformat(h["s"].replace("Z", "+00:00"))
+            if h.get("last") and datetime.fromisoformat(h["last"].replace("Z", "+00:00")) - t0 > timedelta(hours=10):
+                continue  # an always-on loop seen before loops were skipped
+            day = t0.astimezone(ct).date().isoformat()
         except ValueError:
             continue
         x = days.setdefault(day, {"us": 0, "us_n": 0, "all": 0, "all_n": 0})
