@@ -14,7 +14,7 @@ site/hymns.json. Writes data/church_songs.json (every sighting, kept forever) an
 Fix by hand: data/church_songs_fix.csv  (from,to)  renames a song title (to empty = drop it).
 """
 import csv, json, re, sys
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -204,6 +204,17 @@ def main():
             i["c"] = i["c"] or cc
     today = date.today()
 
+    # Each church's latest services with their songs and start times (church profile pages)
+    def link(t, w):
+        k = nt(t)
+        if k in hy:
+            return {"hy": hy[k]}
+        b = pick(best[k], w, t) if k in best else None
+        # Link a TORCH upload only when that artist wrote it, or the title is long enough to be one song
+        # (so a carol is never credited to whoever happened to upload a cover)
+        if b and ((w and len(nrm(b[4])) >= 4 and nrm(b[4]) in nrm(w)) or (len(k) >= 14 and len(t.split()) >= 3 and "public domain" not in (w or "").lower())):
+            return {"v": b[0], "k": b[2], "a": b[4]}
+        return {}
     def chart(days):
         since = (today - timedelta(days=days)).isoformat() if days else ""
         out = []
@@ -223,11 +234,7 @@ def main():
                 x["st"] = 0
             if i["c"]:
                 x["cc"] = i["c"]
-            b = pick(best[k], i["w"], i["t"]) if k in best else None
-            if b:
-                x.update({"v": b[0], "k": b[2], "a": b[4]})
-            if k in hy:
-                x["hy"] = hy[k]
+            x.update(link(i["t"], i["w"]))
             out.append(x)
         out.sort(key=lambda x: (x["n"], x["x"], x["last"]), reverse=True)
         return out[:100]
@@ -245,9 +252,67 @@ def main():
             if long or (len(nrm(v[4])) >= 4 and nrm(v[4]) in w) or v[0] == x.get("v"):
                 by_vid[v[0]] = [x["n"], month.get(x["t"], 0), x["t"]]
     readers = sorted({e["k"] for e in log.values()})
+
+    sets = defaultdict(list)
+    for vid, e in sorted(log.items(), key=lambda kv: kv[1].get("p", ""), reverse=True):
+        if len(sets[e["k"]]) >= 12:
+            continue
+        songs = []
+        for t, w, cc, *ts in e["s"]:
+            k = nt(t)
+            if k in fix:
+                if not fix[k]:
+                    continue
+                t = fix[k]
+            x = {"t": t, **link(t, w)}
+            if ts and ts[0] is not None:
+                x["st"] = ts[0]
+            songs.append(x)
+        if songs:
+            sets[e["k"]].append({"v": vid, "p": e.get("p", ""), "t": e.get("t", ""), "s": songs})
+
+    # Insights for the Sung in Church page (Philip, Dec 20)
+    info_rows = {}
+    ip = ROOT / "data/church_info.csv"
+    if ip.exists():
+        info_rows = {r["key"]: r for r in csv.DictReader(ip.open(encoding="utf-8"))}
+    art = Counter()
+    hymn_n = modern_n = 0
+    per_service = []
+    den = defaultdict(Counter)
+    first = {}
+    for vid, e in log.items():
+        per_service.append(len(e["s"]))
+        d = (info_rows.get(e["k"], {}).get("denomination") or "Other").strip() or "Other"
+        d = {"non-denominational": "Non-denominational", "nondenominational": "Non-denominational"}.get(d.lower(), d)
+        for t, w, cc, *ts in e["s"]:
+            k = nt(t)
+            if k in fix and not fix[k]:
+                continue
+            l = link(t, w)
+            if l.get("hy"):
+                hymn_n += 1
+            else:
+                modern_n += 1
+            if l.get("a"):
+                art[(l["k"], l["a"])] += 1
+            den[d][info.get(k, {}).get("t", t)] += 1
+            p = e.get("p", "")
+            if p and (k not in first or p < first[k][0]):
+                first[k] = (p, info.get(k, {}).get("t", t))
+    week_ago = (today - timedelta(days=7)).isoformat()
+    ins = {
+        "songs": len(seen),
+        "avg": round(sum(per_service) / len(per_service), 1) if per_service else 0,
+        "hymn_share": round(100 * hymn_n / (hymn_n + modern_n)) if hymn_n + modern_n else 0,
+        "artists": [{"k": k, "a": a, "n": n} for (k, a), n in art.most_common(10)],
+        "denoms": [{"d": d, "n": sum(c.values()), "top": [t for t, _ in c.most_common(3)]}
+                   for d, c in sorted(den.items(), key=lambda kv: -sum(kv[1].values()))[:8]],
+        "new": sorted({t for p, t in first.values() if p >= week_ago})[:20],
+    }
     res = {"asof": today.isoformat(), "charts": charts, "vid": by_vid,
            "churches": {k: ch[k]["name"] for k in readers}, "tracked": len(ch),
-           "services": len(log)}
+           "services": len(log), "sets": sets, "ins": ins}
     OUT.write_text(json.dumps(res, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"church songs: {len(log)} videos with setlists from {len(readers)} of {len(ch)} churches, "
           f"{len(seen)} songs; week {len(charts['week'])}, month {len(charts['month'])}")
