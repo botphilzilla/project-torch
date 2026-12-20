@@ -474,6 +474,23 @@
 "tp": [],
 "v": []
 },
+"m:adedoyinoseni:playthiswhenlifegetsloudreflection": {
+"a": "Adedoyin Oseni",
+"d": "2026-12-20",
+"ids": [
+"KNbnRpjLH90"
+],
+"k": "adedoyinoseni",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 29,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Play This When Life Gets Loud 🎷 | REFLECTION",
+"tp": [],
+"v": []
+},
 "m:adedoyinoseni:rahamabykaestringssaxcoverbyadedoyinoseni": {
 "a": "Adedoyin Oseni",
 "d": "2026-12-20",
@@ -488,6 +505,23 @@
 "src": "ai",
 "sum": "",
 "t": "Rahama by Kaestrings | Sax Cover by Adedoyin Oseni",
+"tp": [],
+"v": []
+},
+"m:adedoyinoseni:rebuildingtakesstrengthreflection": {
+"a": "Adedoyin Oseni",
+"d": "2026-12-20",
+"ids": [
+"3l4F_B34IDY"
+],
+"k": "adedoyinoseni",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 31,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Rebuilding Takes Strength 🎷 | REFLECTION",
 "tp": [],
 "v": []
 },
@@ -523,6 +557,23 @@
 "src": "ai",
 "sum": "",
 "t": "Relaxing Saxophone Worship Instrumental for Prayer & Meditation | Breathe Vol. 1",
+"tp": [],
+"v": []
+},
+"m:adedoyinoseni:saxophoneinstrumentallofirelaxationinstrumentalworshipiba": {
+"a": "Adedoyin Oseni",
+"d": "2026-12-20",
+"ids": [
+"EG-RDRwztuE"
+],
+"k": "adedoyinoseni",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 25,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Saxophone Instrumental | Lofi | Relaxation Instrumental | Worship | Iba",
 "tp": [],
 "v": []
 },
@@ -758,6 +809,23 @@
 "tp": [],
 "v": []
 },
+"m:agbanihorsfall:apealvideo": {
+"a": "Agbani Horsfall",
+"d": "2026-12-20",
+"ids": [
+"7YoEmVKK2Sc"
+],
+"k": "agbanihorsfall",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 10,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "APEAL VIDEO",
+"tp": [],
+"v": []
+},
 "m:agbanihorsfall:giveyouglory": {
 "a": "Agbani Horsfall",
 "d": "2026-12-20",
@@ -858,6 +926,23 @@
 "src": "ai",
 "sum": "",
 "t": "Clear My Mind - Akeem Washington (Lyric Video)  ",
+"tp": [],
+"v": []
+},
+"m:akeemwashington:whispermynamedrakeremix": {
+"a": "Akeem Washington",
+"d": "2026-12-20",
+"ids": [
+"JrBh9QU9D9c"
+],
+"k": "akeemwashington",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 3,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Whisper My Name - Drake (remix)",
 "tp": [],
 "v": []
 },
@@ -2845,6 +2930,23 @@
 }
 ]
 },
+"m:allenomoregie:clapandtakeit": {
+"a": "Allen Omoregie",
+"d": "2026-12-20",
+"ids": [
+"BHI8LxIJgrU"
+],
+"k": "allenomoregie",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 27,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "CLAP AND TAKE IT (VISUALIZER) - ALLEN OMOREGIE.",
+"tp": [],
+"v": []
+},
 "m:allenomoregie:godofmiracles": {
 "a": "Allen Omoregie",
 "d": "2026-12-20",
@@ -4346,6 +4448,41 @@
 "t": "Lázaro | Andrea Fontes",
 "tp": [],
 "v": []
+},
+"m:andrewmarcus:gotellitonthemountainswheretheyneeduslyricvideo": {
+"a": "Andrew Marcus",
+"d": "2026-12-20",
+"ids": [
+"icANCaGlRaQ"
+],
+"k": "andrewmarcus",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 66,
+"song": true,
+"src": "ai",
+"sum": "Go tell it on the mountain that Jesus Christ is born.",
+"t": "GO TELL IT ON THE MOUNTAINS / WHERE THEY NEED US LYRIC VIDEO | ANDREW MARCUS",
+"tp": [
+"Christmas & the Birth of Jesus",
+"Evangelism & Mission"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 40,
+"to": 9,
+"verse": 9,
+"why": "Get thee up into the high mountain."
+},
+{
+"book": "LUK",
+"chapter": 2,
+"to": 17,
+"verse": 17,
+"why": "They made known abroad the saying."
+}
+]
 },
 "m:andrewmarcus:ocomeallyefaithfulabideinme": {
 "a": "Andrew Marcus",
@@ -6023,6 +6160,57 @@
 }
 ]
 },
+"m:apostlerwothomio:herbabywashealedthroughprayerfaithstestimony": {
+"a": "Apostle Rwothomio",
+"d": "2026-12-20",
+"ids": [
+"lbePgeJu-QA"
+],
+"k": "apostlerwothomio",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 9,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Her Baby Was Healed Through Prayer - Faith's Testimony",
+"tp": [],
+"v": []
+},
+"m:apostlerwothomio:howifoundhopeinmydarkestmoment": {
+"a": "Apostle Rwothomio",
+"d": "2026-12-20",
+"ids": [
+"HrxW1XVZeBc"
+],
+"k": "apostlerwothomio",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 18,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "How I Found Hope in My Darkest Moment | Apostle Rwothomio",
+"tp": [],
+"v": []
+},
+"m:apostlerwothomio:howprayerbroughthealingatworkmonicastestimony": {
+"a": "Apostle Rwothomio",
+"d": "2026-12-20",
+"ids": [
+"EUfFs8TZOOQ"
+],
+"k": "apostlerwothomio",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 6,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "How Prayer Brought Healing at Work - Monica's Testimony",
+"tp": [],
+"v": []
+},
 "m:apostlerwothomio:myspouseisnotachristianshouldileave": {
 "a": "Apostle Rwothomio",
 "d": "2026-12-20",
@@ -6241,6 +6429,23 @@
 "src": "ai",
 "sum": "",
 "t": "ASAP Preach x Adrion Butler - Caller ID (Official Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:asappreach:checkyourheart": {
+"a": "ASAP Preach",
+"d": "2026-12-20",
+"ids": [
+"aO1mdRBtTis"
+],
+"k": "asappreach",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 20,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "ASAP Preach X @isaiahrobin - Check Your Heart (Official Music Video)",
 "tp": [],
 "v": []
 },
@@ -6947,6 +7152,23 @@
 "src": "ai",
 "sum": "",
 "t": "Save Me (Official Music Video)",
+"tp": [],
+"v": []
+},
+"m:averystafford:always": {
+"a": "Avery Stafford",
+"d": "2026-12-20",
+"ids": [
+"tMh50lxLWbs"
+],
+"k": "averystafford",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 55,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Avery Stafford - Always (feat. Sonrise Church Worship Team) [Kristian Stanfill Cover]",
 "tp": [],
 "v": []
 },
@@ -11013,6 +11235,23 @@
 "tp": [],
 "v": []
 },
+"m:brillakids:brillaluzdejesus": {
+"a": "Brilla Kids",
+"d": "2026-12-20",
+"ids": [
+"n2SIAzdcNTs"
+],
+"k": "brillakids",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 0,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Brilla, Luz de Jesús ☀️ | Canción Cristiana Infantil con LUMI | Brilla Kids",
+"tp": [],
+"v": []
+},
 "m:brillakids:elburritoquequeriaayudar": {
 "a": "Brilla Kids",
 "d": "2026-12-20",
@@ -11323,6 +11562,23 @@
 "tp": [],
 "v": []
 },
+"m:brunoramos:enoughslowedreverb": {
+"a": "Bruno Ramos",
+"d": "2026-12-20",
+"ids": [
+"voP49A3i8tM"
+],
+"k": "brunoramos",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 45,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Bruno Ramos - Enough SLOWED & REVERB",
+"tp": [],
+"v": []
+},
 "m:brunoramos:forever": {
 "a": "Bruno Ramos",
 "d": "2026-12-20",
@@ -11337,6 +11593,23 @@
 "src": "ai",
 "sum": "",
 "t": "Bruno Ramos | Forever (Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:brunoramos:lasttime": {
+"a": "Bruno Ramos",
+"d": "2026-12-20",
+"ids": [
+"je6t3QHrIKI"
+],
+"k": "brunoramos",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 43,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Bruno Ramos - Last Time [Lyrics]",
 "tp": [],
 "v": []
 },
@@ -11371,6 +11644,57 @@
 "src": "ai",
 "sum": "",
 "t": "Bruno Ramos - Stay Right Here [Lyrics]",
+"tp": [],
+"v": []
+},
+"m:brunoramos:whereveryouareitschristmas": {
+"a": "Bruno Ramos",
+"d": "2026-12-20",
+"ids": [
+"3vKeXpiO2Bc"
+],
+"k": "brunoramos",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 33,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Bruno Ramos - Wherever You Are (it's Christmas) [Lyrics]",
+"tp": [],
+"v": []
+},
+"m:brunoramos:writemeback": {
+"a": "Bruno Ramos",
+"d": "2026-12-20",
+"ids": [
+"bgfAuoSGJ8E"
+],
+"k": "brunoramos",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 30,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Bruno Ramos - Write Me Back [Lyrics]",
+"tp": [],
+"v": []
+},
+"m:brunoramos:writemebackslowedreverb": {
+"a": "Bruno Ramos",
+"d": "2026-12-20",
+"ids": [
+"BnWdn1chnDY"
+],
+"k": "brunoramos",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 38,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Bruno Ramos - Write Me Back SLOWED & REVERB",
 "tp": [],
 "v": []
 },
@@ -11492,6 +11816,40 @@
 "src": "ai",
 "sum": "",
 "t": "🤯🔥 Thank You Chant Pt. 1 & 2 || BrvndonP, Anthem Night Music & Lisa Knowles-Smith",
+"tp": [],
+"v": []
+},
+"m:bryanterrell:theanswer": {
+"a": "Bryan Terrell",
+"d": "2026-12-20",
+"ids": [
+"pMPq20mds6Y"
+],
+"k": "bryanterrell",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 26,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Bryan Terrell - The Answer ",
+"tp": [],
+"v": []
+},
+"m:btee:gospel": {
+"a": "B. Tee",
+"d": "2026-12-20",
+"ids": [
+"xEDCBB9swxQ"
+],
+"k": "btee",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 37,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "B. Tee - G.O.S.P.E.L. [Official Lyric Video]",
 "tp": [],
 "v": []
 },
@@ -12338,6 +12696,23 @@
 "src": "ai",
 "sum": "",
 "t": "22.11.26 | Henry Sánchez | Puesto los ojos en Jesús | Campus Miraflores Noches cdv",
+"tp": [],
+"v": []
+},
+"m:caminodevidamusica:221126pedroinfantasgraciasaunquetodavianoentiendocampusorlandoam": {
+"a": "caminodevida música",
+"d": "2026-12-20",
+"ids": [
+"P5rk7Tc1fpc"
+],
+"k": "caminodevidamusica",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 51,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "22.11.26 | Pedro Infantas | Gracias, aunque todavía no entiendo | Campus Orlando AM",
 "tp": [],
 "v": []
 },
@@ -15430,6 +15805,41 @@
 }
 ]
 },
+"m:christophoros:beginningofwisdom": {
+"a": "CHRISTOPHOROS",
+"d": "2026-12-20",
+"ids": [
+"Ga7eSfxUvp0",
+"QmUnZ9EUzCc"
+],
+"k": "christophoros",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 65,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Beginning of Wisdom | Heavy Christian Deep House | CHRISTOPHOROS",
+"tp": [],
+"v": []
+},
+"m:christophoros:blessedintheashes": {
+"a": "CHRISTOPHOROS",
+"d": "2026-12-20",
+"ids": [
+"qKA0R2aw-mw"
+],
+"k": "christophoros",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 34,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Blessed In The Ashes | Official Video | Christian Deep House | CHRISTOPHOROS",
+"tp": [],
+"v": []
+},
 "m:christophoros:callonhisnamedeephousechristianedmworship": {
 "a": "CHRISTOPHOROS",
 "d": "2026-12-20",
@@ -15444,6 +15854,40 @@
 "src": "ai",
 "sum": "",
 "t": "CALL ON HIS NAME ✨ | Deep House Christian EDM Worship",
+"tp": [],
+"v": []
+},
+"m:christophoros:christbearerofficiallyricvideobychristophoros": {
+"a": "CHRISTOPHOROS",
+"d": "2026-12-20",
+"ids": [
+"WTsycJwmcKE"
+],
+"k": "christophoros",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 27,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "CHRIST BEARER Official Lyric Video by CHRISTOPHOROS",
+"tp": [],
+"v": []
+},
+"m:christophoros:cleanheartnewstart": {
+"a": "CHRISTOPHOROS",
+"d": "2026-12-20",
+"ids": [
+"cW6NHxEugZA"
+],
+"k": "christophoros",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 11,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Clean Heart, New Start (Official Lyric Video) | CHRISTOPHOROS",
 "tp": [],
 "v": []
 },
@@ -15499,6 +15943,23 @@
 "tp": [],
 "v": []
 },
+"m:christophoros:keepmeinyourloveupbeatchristianedmelectropopanthem": {
+"a": "CHRISTOPHOROS",
+"d": "2026-12-20",
+"ids": [
+"_AhNVbPitLc"
+],
+"k": "christophoros",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 66,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Keep Me In Your Love ✨ | Upbeat Christian EDM / Electro Pop Anthem",
+"tp": [],
+"v": []
+},
 "m:christophoros:makemewhole": {
 "a": "CHRISTOPHOROS",
 "d": "2026-12-20",
@@ -15516,6 +15977,57 @@
 "tp": [],
 "v": []
 },
+"m:christophoros:neverthesamechristophorosofficialaudio": {
+"a": "CHRISTOPHOROS",
+"d": "2026-12-20",
+"ids": [
+"qJAy8tjlBIc"
+],
+"k": "christophoros",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 24,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Never The Same / CHRISTOPHOROS / Official Audio",
+"tp": [],
+"v": []
+},
+"m:christophoros:newagain": {
+"a": "CHRISTOPHOROS",
+"d": "2026-12-20",
+"ids": [
+"2YReJ_m_TYA"
+],
+"k": "christophoros",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 45,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "New Again (Official Lyric Video) | CHRISTOPHOROS | Christ Bearer Album",
+"tp": [],
+"v": []
+},
+"m:christophoros:raveforjesus": {
+"a": "CHRISTOPHOROS",
+"d": "2026-12-20",
+"ids": [
+"tVpmhuysAAk"
+],
+"k": "christophoros",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 58,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "CHRISTOPHOROS – Rave For Jesus | Christian EDM",
+"tp": [],
+"v": []
+},
 "m:christophoros:savedbygraceupliftingchristianedmelectropopanthem": {
 "a": "CHRISTOPHOROS",
 "d": "2026-12-20",
@@ -15530,6 +16042,57 @@
 "src": "ai",
 "sum": "",
 "t": "SAVED BY GRACE ✨ | Uplifting Christian EDM Electro-Pop Anthem",
+"tp": [],
+"v": []
+},
+"m:christophoros:sharperthantheshadows": {
+"a": "CHRISTOPHOROS",
+"d": "2026-12-20",
+"ids": [
+"GBHlgmzxG5c"
+],
+"k": "christophoros",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 21,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Sharper Than The Shadows (Official Lyric Video) | CHRISTOPHOROS",
+"tp": [],
+"v": []
+},
+"m:christophoros:thornsandthunder": {
+"a": "CHRISTOPHOROS",
+"d": "2026-12-20",
+"ids": [
+"Us8jR_LhsNA"
+],
+"k": "christophoros",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 10,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "🌩️ THORNS AND THUNDER | Official Lyric Video | CHRISTOPHOROS",
+"tp": [],
+"v": []
+},
+"m:christophoros:youaremygod": {
+"a": "CHRISTOPHOROS",
+"d": "2026-12-20",
+"ids": [
+"tqcI0s5gqiM"
+],
+"k": "christophoros",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 42,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "You Are My God | Christian Deep House EDM | Official Visualizer | CHRISTOPHOROS",
 "tp": [],
 "v": []
 },
@@ -19572,19 +20135,39 @@
 "0XOU72f2glI"
 ],
 "k": "deadnoble",
+"ly": 0,
+"m": "claude-in-thread",
 "sc": 6,
 "song": true,
-"src": "title",
-"sum": "",
+"src": "ai",
+"sum": "Psalms 1 to 3: blessed is the man; why do the nations rage; Lord, how are they increased that trouble me.",
 "t": "Deadnoble - \"Triumph (Psalms 1-3) (Rock Remix)\" | Linkin Park Style | Alternative Metal",
-"tp": [],
+"tp": [
+"Spiritual Warfare",
+"Trust",
+"Holiness"
+],
 "v": [
 {
 "book": "PSA",
 "chapter": 1,
 "to": 6,
 "verse": 1,
-"why": "Named in the song's title."
+"why": "Psalm 1."
+},
+{
+"book": "PSA",
+"chapter": 2,
+"to": 8,
+"verse": 1,
+"why": "Psalm 2."
+},
+{
+"book": "PSA",
+"chapter": 3,
+"to": 8,
+"verse": 1,
+"why": "Psalm 3."
 }
 ]
 },
@@ -20698,6 +21281,23 @@
 "tp": [],
 "v": []
 },
+"m:dericksing:likegod": {
+"a": "Dericksing",
+"d": "2026-12-20",
+"ids": [
+"he6vePN4Ves"
+],
+"k": "dericksing",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 31,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Like God feat Misfts D'artiste",
+"tp": [],
+"v": []
+},
 "m:dewaynewoods:letgo": {
 "a": "DeWayne Woods",
 "d": "2026-12-20",
@@ -21088,6 +21688,23 @@
 "tp": [],
 "v": []
 },
+"m:diantedotrono:segurancaanapaulavaladaodiantedotrono": {
+"a": "Diante do Trono",
+"d": "2026-12-20",
+"ids": [
+"-ZSO7aR2Lh0"
+],
+"k": "diantedotrono",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 2,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Segurança - Ana Paula Valadão & Diante do Trono",
+"tp": [],
+"v": []
+},
 "m:diantedotrono:soufelizanapaulavaladaoisaquediantedotrono": {
 "a": "Diante do Trono",
 "d": "2026-12-20",
@@ -21430,6 +22047,23 @@
 "tp": [],
 "v": []
 },
+"m:djjarvis:djjarviswinbackmusicaustraliasydneygalileechurch": {
+"a": "DJ JARVIS",
+"d": "2026-12-20",
+"ids": [
+"OTWAe6B_tW0"
+],
+"k": "djjarvis",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 49,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "호주 시드니 갈릴리 교회 특순 | #DJ JARVIS & #WinBackMusic @Australia Sydney Galilee Church",
+"tp": [],
+"v": []
+},
 "m:djjarvis:inwinbackmusicinsydneyau": {
 "a": "DJ JARVIS",
 "d": "2026-12-20",
@@ -21580,6 +22214,23 @@
 "src": "ai",
 "sum": "",
 "t": "Wise as a Serpent by @DJNicholasofficial (Performance Video)",
+"tp": [],
+"v": []
+},
+"m:doneyelo:checkmateflamemate": {
+"a": "doneyelo",
+"d": "2026-12-20",
+"ids": [
+"T__0FtP35hA"
+],
+"k": "doneyelo",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 4,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "doneyelo - Checkmate (Flamemate) [Official Lyric Video]",
 "tp": [],
 "v": []
 },
@@ -21736,6 +22387,23 @@
 "tp": [],
 "v": []
 },
+"m:doriderrell:fredhammondacloserwalkdoriderrellcover": {
+"a": "Dori Derrell",
+"d": "2026-12-20",
+"ids": [
+"0I7f0j5_0tw"
+],
+"k": "doriderrell",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 0,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Fred Hammond - A Closer Walk (Dori Derrell Cover)",
+"tp": [],
+"v": []
+},
 "m:doriderrell:fredhammonddrawnighjapanesecover": {
 "a": "Dori Derrell",
 "d": "2026-12-20",
@@ -21852,6 +22520,23 @@
 "src": "ai",
 "sum": "",
 "t": "Drakare, A Tribe Apart - Love",
+"tp": [],
+"v": []
+},
+"m:drakare:lovebyjadarmstrong": {
+"a": "Drakare",
+"d": "2026-12-20",
+"ids": [
+"ahdqvMVe-oI"
+],
+"k": "drakare",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 54,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Drakare,@atribeapart  - Love (Dance Video) by Jad Armstrong",
 "tp": [],
 "v": []
 },
@@ -23043,6 +23728,23 @@
 "tp": [],
 "v": []
 },
+"m:echoedge:enchantedveilwitchiwasntbornawitchdarkedm": {
+"a": "ECHO EDGE",
+"d": "2026-12-20",
+"ids": [
+"fPdj_JSdqfk"
+],
+"k": "echoedge",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 55,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Enchanted Veil – Witch🔮 | I Wasn’t Born a Witch🐈‍⬛ | Dark EDM",
+"tp": [],
+"v": []
+},
 "m:echoedge:eternalpharaohmummyacidtechnomusicvideo": {
 "a": "ECHO EDGE",
 "d": "2026-12-20",
@@ -23111,6 +23813,23 @@
 "tp": [],
 "v": []
 },
+"m:echoedge:idontwanttobeawakefrankensteinslamentdarkedmofficialmusicvideo": {
+"a": "ECHO EDGE",
+"d": "2026-12-20",
+"ids": [
+"wAz9AyeU42Y"
+],
+"k": "echoedge",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 65,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "I Don’t Want to Be Awake – Frankenstein’s Lament | Dark EDM  | Official Music Video",
+"tp": [],
+"v": []
+},
 "m:echoedge:ilostyouemotionaledmxcountryheartbreakstorysong": {
 "a": "ECHO EDGE",
 "d": "2026-12-20",
@@ -23128,6 +23847,23 @@
 "tp": [],
 "v": []
 },
+"m:echoedge:inthecalm": {
+"a": "ECHO EDGE",
+"d": "2026-12-20",
+"ids": [
+"5reSWSmipUk"
+],
+"k": "echoedge",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 57,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "IN THE CALM✨ – Echo Edge | Dream Pop & EDM (Official Music Video)",
+"tp": [],
+"v": []
+},
 "m:echoedge:jaguareagleaztecwarriorsguerrerosaztecasheavymetalthrashmetaltenochtitlan": {
 "a": "ECHO EDGE",
 "d": "2026-12-20",
@@ -23142,6 +23878,23 @@
 "src": "ai",
 "sum": "",
 "t": "JAGUAR EAGLE – Aztec Warriors | Guerreros Aztecas 🔥 | Heavy Metal & Thrash Metal | Tenochtitlán",
+"tp": [],
+"v": []
+},
+"m:echoedge:templeglitchanimeedmmusicvideofuturehousedisco": {
+"a": "ECHO EDGE",
+"d": "2026-12-20",
+"ids": [
+"vkAQHxCxM4Q"
+],
+"k": "echoedge",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 51,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Temple Glitch | Anime EDM Music Video (Future House × Disco)",
 "tp": [],
 "v": []
 },
@@ -25483,6 +26236,108 @@
 "tp": [],
 "v": []
 },
+"m:emceenice:christmasfeelssogood": {
+"a": "Emcee N.I.C.E.",
+"d": "2026-12-20",
+"ids": [
+"XGAqx9oSGjc"
+],
+"k": "emceenice",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 42,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Emcee N.I.C.E. - Christmas Feels So Good (Official Visualizer)",
+"tp": [],
+"v": []
+},
+"m:emceenice:dearchristmasletter": {
+"a": "Emcee N.I.C.E.",
+"d": "2026-12-20",
+"ids": [
+"7GvX_wRr07Q"
+],
+"k": "emceenice",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 23,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Emcee N.I.C.E. - Dear Christmas (Letter) (Official Visualizer)",
+"tp": [],
+"v": []
+},
+"m:emceenice:jinglebellsweridin": {
+"a": "Emcee N.I.C.E.",
+"d": "2026-12-20",
+"ids": [
+"CTC08ez55Tw"
+],
+"k": "emceenice",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 23,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Emcee N.I.C.E. - Jingle Bells We Ridin' (Official Visualizer)",
+"tp": [],
+"v": []
+},
+"m:emceenice:thischristmaswithyou": {
+"a": "Emcee N.I.C.E.",
+"d": "2026-12-20",
+"ids": [
+"8FIcvbVKsVE"
+],
+"k": "emceenice",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 33,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Emcee N.I.C.E. ft. Emanuelle Officer - This Christmas With You (Official Visualizer)",
+"tp": [],
+"v": []
+},
+"m:emceenice:thischristmaswithyouprelude": {
+"a": "Emcee N.I.C.E.",
+"d": "2026-12-20",
+"ids": [
+"TGYgZ_EqGNc"
+],
+"k": "emceenice",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 8,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Emcee N.I.C.E. - This Christmas With You (Prelude) (Official Visualizer)",
+"tp": [],
+"v": []
+},
+"m:emceenice:wewishyouamerrychristmas": {
+"a": "Emcee N.I.C.E.",
+"d": "2026-12-20",
+"ids": [
+"Wdnpggt8dro"
+],
+"k": "emceenice",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 18,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Emcee N.I.C.E. - We Wish You A Merry Christmas (Official Visualizer)",
+"tp": [],
+"v": []
+},
 "m:emersonday:getbehindme": {
 "a": "Emerson Day",
 "d": "2026-12-20",
@@ -27774,6 +28629,40 @@
 "tp": [],
 "v": []
 },
+"m:feedem:gospelgrindfeedemlive": {
+"a": "Feed'em",
+"d": "2026-12-20",
+"ids": [
+"qNBTuuf_Bbw"
+],
+"k": "feedem",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 29,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "GOSPEL GRIND - FEED'EM LIVE",
+"tp": [],
+"v": []
+},
+"m:feedem:jcoefeedemlive": {
+"a": "Feed'em",
+"d": "2026-12-20",
+"ids": [
+"zfny0jRZE68"
+],
+"k": "feedem",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 20,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "JCOE - FEED'EM LIVE",
+"tp": [],
+"v": []
+},
 "m:feedem:maitrevisha": {
 "a": "Feed'em",
 "d": "2026-12-20",
@@ -27788,6 +28677,23 @@
 "src": "ai",
 "sum": "",
 "t": "Feed'Em - Maitre Visha",
+"tp": [],
+"v": []
+},
+"m:feedem:maitrevishafeedemlive": {
+"a": "Feed'em",
+"d": "2026-12-20",
+"ids": [
+"dXBeuHqzZMw"
+],
+"k": "feedem",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 64,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "MAITRE VISHA - FEED'EM LIVE",
 "tp": [],
 "v": []
 },
@@ -27822,6 +28728,23 @@
 "src": "ai",
 "sum": "",
 "t": "Feed’Em - Sacrifice ",
+"tp": [],
+"v": []
+},
+"m:feedem:themottofeedemlive": {
+"a": "Feed'em",
+"d": "2026-12-20",
+"ids": [
+"lV2FyzWfiGU"
+],
+"k": "feedem",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 19,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "THE MOTTO - FEED'EM LIVE",
 "tp": [],
 "v": []
 },
@@ -30181,6 +31104,41 @@
 }
 ]
 },
+"m:franklinmckay:allthatmatters": {
+"a": "Franklin McKay",
+"d": "2026-12-20",
+"ids": [
+"h7mLwZjl7-I"
+],
+"k": "franklinmckay",
+"ly": 1,
+"m": "claude-in-thread",
+"sc": 42,
+"song": true,
+"src": "ai",
+"sum": "Hitting forty, facing the crisis: did I do enough, was I half the man? What matters in the end.",
+"t": "Franklin McKay - All That Matters (Official Lyric Video)",
+"tp": [
+"Purpose & Calling",
+"Doubt & Questions"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 90,
+"to": 12,
+"verse": 12,
+"why": "Teach us to number our days."
+},
+{
+"book": "MRK",
+"chapter": 8,
+"to": 36,
+"verse": 36,
+"why": "What shall it profit a man?"
+}
+]
+},
 "m:franklinmckay:christmasaintthesamewithoutyou": {
 "a": "Franklin McKay",
 "d": "2026-12-20",
@@ -30195,6 +31153,23 @@
 "src": "ai",
 "sum": "",
 "t": "Christmas Ain't the Same (Without You) – Franklin McKay",
+"tp": [],
+"v": []
+},
+"m:franklinmckay:givemeasign": {
+"a": "Franklin McKay",
+"d": "2026-12-20",
+"ids": [
+"1zBRgBzpYoE"
+],
+"k": "franklinmckay",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 53,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Franklin McKay - Give Me a Sign (Official Video)",
 "tp": [],
 "v": []
 },
@@ -34042,6 +35017,23 @@
 "tp": [],
 "v": []
 },
+"m:geoffbullock:showmethewaynewfromgeoffbullock": {
+"a": "Geoff Bullock",
+"d": "2026-12-20",
+"ids": [
+"t-Y--LM5kEw"
+],
+"k": "geoffbullock",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 61,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Show Me The Way - NEW from Geoff Bullock",
+"tp": [],
+"v": []
+},
 "m:geoffbullock:youaretheonenewfromgeoffbullock": {
 "a": "Geoff Bullock",
 "d": "2026-12-20",
@@ -36217,6 +37209,23 @@
 "tp": [],
 "v": []
 },
+"m:godzone:zaceskynarod": {
+"a": "Godzone",
+"d": "2026-12-20",
+"ids": [
+"2TQL6noMKZ0"
+],
+"k": "godzone",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 0,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "ZA ČESKÝ NÁROD - Godzone ft. Martin Mitro | Godzone tour 2026",
+"tp": [],
+"v": []
+},
 "m:godzone:zaslovenskynarod": {
 "a": "Godzone",
 "d": "2026-12-20",
@@ -36781,6 +37790,23 @@
 "tp": [],
 "v": []
 },
+"m:gracedistrict:allthingsnew": {
+"a": "Grace District",
+"d": "2026-12-20",
+"ids": [
+"6vkAwnLi_2Y"
+],
+"k": "gracedistrict",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 65,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "✝️🌱 ALL THINGS NEW — GRACE DISTRICT - Official Lyrics Video",
+"tp": [],
+"v": []
+},
 "m:gracedistrict:allthingsnewgracedistrictofficialmusicvideo": {
 "a": "Grace District",
 "d": "2026-12-20",
@@ -36795,6 +37821,40 @@
 "src": "ai",
 "sum": "",
 "t": "🔥 ALL THINGS NEW ✝️ | GRACE DISTRICT 🎤 Official Music Video",
+"tp": [],
+"v": []
+},
+"m:gracedistrict:cantcancelgrace": {
+"a": "Grace District",
+"d": "2026-12-20",
+"ids": [
+"6ryYi8t_1Ww"
+],
+"k": "gracedistrict",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 56,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "✝️ CAN’T CANCEL GRACE — GRACE DISTRICT - Official Lyrics Video",
+"tp": [],
+"v": []
+},
+"m:gracedistrict:different": {
+"a": "Grace District",
+"d": "2026-12-20",
+"ids": [
+"epZfk1G4J9Y"
+],
+"k": "gracedistrict",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 57,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "✝️ DIFFERENT — GRACE DISTRICT - Official Lyrics Video",
 "tp": [],
 "v": []
 },
@@ -36830,6 +37890,57 @@
 "src": "ai",
 "sum": "",
 "t": "🔥 GIGANTES ✝️ | GRACE DISTRICT 🎤 Official Music Video",
+"tp": [],
+"v": []
+},
+"m:gracedistrict:gracefoundme": {
+"a": "Grace District",
+"d": "2026-12-20",
+"ids": [
+"4FQIQBllG7M"
+],
+"k": "gracedistrict",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 55,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "✝️ GRACE FOUND ME — GRACE DISTRICT - Official Lyrics Video",
+"tp": [],
+"v": []
+},
+"m:gracedistrict:lastword": {
+"a": "Grace District",
+"d": "2026-12-20",
+"ids": [
+"d7uQy_UfaKc"
+],
+"k": "gracedistrict",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 50,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "✝️ LAST WORD — GRACE DISTRICT - Official Lyrics Video",
+"tp": [],
+"v": []
+},
+"m:gracedistrict:nochains": {
+"a": "Grace District",
+"d": "2026-12-20",
+"ids": [
+"KMB55DX65OI"
+],
+"k": "gracedistrict",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 59,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "⛓️‍💥 NO CHAINS — GRACE DISTRICT - Official Lyrics Video",
 "tp": [],
 "v": []
 },
@@ -36884,6 +37995,40 @@
 "tp": [],
 "v": []
 },
+"m:gracedistrict:scars": {
+"a": "Grace District",
+"d": "2026-12-20",
+"ids": [
+"AZS69nLsUFk"
+],
+"k": "gracedistrict",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 65,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "✝️ SCARS — GRACE DISTRICT - Official Lyrics Video",
+"tp": [],
+"v": []
+},
+"m:gracedistrict:secondchance": {
+"a": "Grace District",
+"d": "2026-12-20",
+"ids": [
+"K2Udlmdcz1M"
+],
+"k": "gracedistrict",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 62,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "🌅📖 SECOND CHANCE — GRACE DISTRICT - Official Lyrics Video",
+"tp": [],
+"v": []
+},
 "m:gracedistrict:stillirise": {
 "a": "Grace District",
 "d": "2026-12-20",
@@ -36898,6 +38043,23 @@
 "src": "ai",
 "sum": "",
 "t": "🙌✝️ STILL I RISE — GRACE DISTRICT - Official Lyrics Video",
+"tp": [],
+"v": []
+},
+"m:gracedistrict:theprodigal": {
+"a": "Grace District",
+"d": "2026-12-20",
+"ids": [
+"UibO6FhFxMI"
+],
+"k": "gracedistrict",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 64,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "🏠🫂 THE PRODIGAL — GRACE DISTRICT - Official Lyrics Video",
 "tp": [],
 "v": []
 },
@@ -36949,6 +38111,23 @@
 "src": "ai",
 "sum": "",
 "t": "🔥 WALLS DOWN ✝️ | GRACE DISTRICT 🎤🚘 Official Music Video",
+"tp": [],
+"v": []
+},
+"m:gracedistrict:whenifall": {
+"a": "Grace District",
+"d": "2026-12-20",
+"ids": [
+"NiQ-9MDNpOY"
+],
+"k": "gracedistrict",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 59,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "🙏WHEN I FALL — GRACE DISTRICT - Official Lyrics Video",
 "tp": [],
 "v": []
 },
@@ -38213,6 +39392,57 @@
 "src": "ai",
 "sum": "",
 "t": "Grupo Barak - Dios Fuerte (Lyric Oficial)",
+"tp": [],
+"v": []
+},
+"m:guardianangel:calluponyouinmyneedgospelworshipsonghehearsyou": {
+"a": "Guardian Angel",
+"d": "2026-12-20",
+"ids": [
+"XXfSmtN5e80"
+],
+"k": "guardianangel",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 53,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Call Upon You In My Need | Gospel Worship Song | He Hears You",
+"tp": [],
+"v": []
+},
+"m:guardianangel:imnotgoingtohellfromchurchapastorswarningtothelukewarmgospelwarningsong": {
+"a": "Guardian Angel",
+"d": "2026-12-20",
+"ids": [
+"XIEZMO4J0XU"
+],
+"k": "guardianangel",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 11,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "I'm Not Going to Hell From Church! A Pastor's Warning to the Lukewarm | Gospel Warning Song",
+"tp": [],
+"v": []
+},
+"m:guardianangel:yahwehreignsmylifeamendsreggae": {
+"a": "Guardian Angel",
+"d": "2026-12-20",
+"ids": [
+"rgkbNB1spZY"
+],
+"k": "guardianangel",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 41,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Yahweh Reigns My Life Amends | Reggae",
 "tp": [],
 "v": []
 },
@@ -39786,6 +41016,23 @@
 "src": "ai",
 "sum": "",
 "t": "Top Spiritual Songs & Insights | Worship, Healing, & Growth Music | Gospel country music",
+"tp": [],
+"v": []
+},
+"m:heistheartist:atyourbestyouarelovecover": {
+"a": "Heistheartist",
+"d": "2026-12-20",
+"ids": [
+"KK8aQOgXGdU"
+],
+"k": "heistheartist",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 0,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Heistheartist - At Your Best (You Are Love) (Cover) [Lyric Video]",
 "tp": [],
 "v": []
 },
@@ -43542,6 +44789,23 @@
 }
 ]
 },
+"m:isaiassaad:infinitoamor": {
+"a": "Isaias Saad",
+"d": "2026-12-20",
+"ids": [
+"e-9fZ_wopHM"
+],
+"k": "isaiassaad",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 3,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "ISAIAS SAAD, DÉBORA BUZAS - INFINITO AMOR",
+"tp": [],
+"v": []
+},
 "m:isaiassaad:minhaseguranca": {
 "a": "Isaias Saad",
 "d": "2026-12-20",
@@ -43627,6 +44891,65 @@
 "why": "They that know Thy name will trust."
 }
 ]
+},
+"m:isaiassaad:ousadoamor": {
+"a": "Isaias Saad",
+"d": "2026-12-20",
+"ids": [
+"ieCmGuySaSc"
+],
+"k": "isaiassaad",
+"ly": 1,
+"m": "claude-in-thread",
+"sc": 3,
+"song": true,
+"src": "ai",
+"sum": "Before I spoke You sang over me; before I breathed You breathed Your life in me: the reckless, infinite love of God that leaves the ninety-nine.",
+"t": "ISAIAS SAAD - OUSADO AMOR",
+"tp": [
+"God's Love",
+"Grace"
+],
+"v": [
+{
+"book": "ZEP",
+"chapter": 3,
+"to": 17,
+"verse": 17,
+"why": "He will joy over thee with singing."
+},
+{
+"book": "LUK",
+"chapter": 15,
+"to": 6,
+"verse": 4,
+"why": "Leave the ninety and nine."
+},
+{
+"book": "GEN",
+"chapter": 2,
+"to": 7,
+"verse": 7,
+"why": "Breathed into his nostrils."
+}
+]
+},
+"m:isaiassaad:prodigo": {
+"a": "Isaias Saad",
+"d": "2026-12-20",
+"ids": [
+"2qGwpjlyH3M"
+],
+"k": "isaiassaad",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 2,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "ISAIAS SAAD - PRÓDIGO",
+"tp": [],
+"v": []
 },
 "m:isaiassaad:sobreasaguas": {
 "a": "Isaias Saad",
@@ -44115,6 +45438,23 @@
 "src": "ai",
 "sum": "",
 "t": "My Own Pace (Official Video + lyrics)",
+"tp": [],
+"v": []
+},
+"m:iworshipmusic:restaura": {
+"a": "iWorship Music",
+"d": "2026-12-20",
+"ids": [
+"g_R_ZguvOgc"
+],
+"k": "iworshipmusic",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 12,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "iWorship Music - Restaura (Video Oficial de Letras) | Música Cristiana 2026",
 "tp": [],
 "v": []
 },
@@ -44706,6 +46046,23 @@
 "tp": [],
 "v": []
 },
+"m:jahlive:jahliveaovivoembsbcompleto": {
+"a": "Jah Live",
+"d": "2026-12-20",
+"ids": [
+"YXJtdcLHXGY"
+],
+"k": "jahlive",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 0,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "JAH LIVE AO VIVO EM BSB - COMPLETO",
+"tp": [],
+"v": []
+},
 "m:jahlive:livresnacidadepartmarcelomiraalmadjemjahliveaovivoembsb": {
 "a": "Jah Live",
 "d": "2026-12-20",
@@ -44994,6 +46351,23 @@
 "src": "ai",
 "sum": "",
 "t": "Ziggy Ranking - I Wanna Love You - Love Sound Riddim ",
+"tp": [],
+"v": []
+},
+"m:jamesjohnson:whenthehousegetsquiet": {
+"a": "James Johnson",
+"d": "2026-12-20",
+"ids": [
+"aNYQnOxZ8LI"
+],
+"k": "jamesjohnson",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 19,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "James Johnson - When the house gets quiet",
 "tp": [],
 "v": []
 },
@@ -45379,6 +46753,23 @@
 "tp": [],
 "v": []
 },
+"m:jamismith:untousachildisborn": {
+"a": "Jami Smith",
+"d": "2026-12-20",
+"ids": [
+"TRHIwma8Rlk"
+],
+"k": "jamismith",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 29,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Jami Smith – Unto Us a Child Is Born | Living Room Sessions",
+"tp": [],
+"v": []
+},
 "m:janetotieno:amefanya": {
 "a": "Janet Otieno",
 "d": "2026-12-20",
@@ -45720,6 +47111,23 @@
 "tp": [],
 "v": []
 },
+"m:jayana:jayanamusicyoumadeaway": {
+"a": "Jayana",
+"d": "2026-12-20",
+"ids": [
+"k3QibzEnDdY"
+],
+"k": "jayana",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 37,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "JAYANAMUSIC || YOU MADE A WAY ",
+"tp": [],
+"v": []
+},
 "m:jayana:merryandmelodic": {
 "a": "Jayana",
 "d": "2026-12-20",
@@ -46043,6 +47451,23 @@
 "tp": [],
 "v": []
 },
+"m:jdia:christianedmfeedback2025": {
+"a": "J-DiA",
+"d": "2026-12-20",
+"ids": [
+"2vDg4HkGcBw"
+],
+"k": "jdia",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 52,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Christian EDM Feedback 2025 | J-DiA | Free Song Download ",
+"tp": [],
+"v": []
+},
 "m:jdia:jesusweptforme": {
 "a": "J-DiA",
 "d": "2026-12-20",
@@ -46108,6 +47533,23 @@
 "src": "ai",
 "sum": "",
 "t": "Don't Faint  Jekalyn Carr Lyric Video",
+"tp": [],
+"v": []
+},
+"m:jentupiez:jentupiezannouncingjahlivesofficialmusicvideounderway": {
+"a": "JENTUPIEZ",
+"d": "2026-12-20",
+"ids": [
+"PYwUzyD_qQM"
+],
+"k": "jentupiez",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 39,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Jentupiez Announcing #Jahlives #Official #Musicvideo #Underway",
 "tp": [],
 "v": []
 },
@@ -47687,6 +49129,23 @@
 "tp": [],
 "v": []
 },
+"m:johnsonrays:ispeakintongues": {
+"a": "Johnson Rays",
+"d": "2026-12-20",
+"ids": [
+"VVKR1iqSDrw"
+],
+"k": "johnsonrays",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 35,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "I SPEAK IN TONGUES — LYRIC VIDEO | JOHNSON RAYS",
+"tp": [],
+"v": []
+},
 "m:johnsoto:agregarcantossubiendopdffacilyrapidoenensayo": {
 "a": "John Soto",
 "d": "2026-12-20",
@@ -48126,6 +49585,23 @@
 "src": "ai",
 "sum": "A film, not a song.",
 "t": "Crucify the bitch within. | A film by Jonathan Nelson (4K)",
+"tp": [],
+"v": []
+},
+"m:jonbuller:fantastic": {
+"a": "Jon Buller",
+"d": "2026-12-20",
+"ids": [
+"CoUvSwIiXZw"
+],
+"k": "jonbuller",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 21,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Fantastic (Feat Fresh.i.e)",
 "tp": [],
 "v": []
 },
@@ -56460,6 +57936,23 @@
 "tp": [],
 "v": []
 },
+"m:kingofkingsarabicchurch:QW-ZbAiCjN0": {
+"a": "King of Kings Arabic Church",
+"d": "2026-12-20",
+"ids": [
+"QW-ZbAiCjN0"
+],
+"k": "kingofkingsarabicchurch",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 63,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "ترنيمة احبك معني كل وجود +  أنا حي بيك - المرنم ماهر عزت",
+"tp": [],
+"v": []
+},
 "m:kingofkingsarabicchurch:V-i5uX2_igo": {
 "a": "King of Kings Arabic Church",
 "d": "2026-12-20",
@@ -56508,6 +58001,23 @@
 "src": "ai",
 "sum": "",
 "t": "ترنیمة حبيبي خلي قلبي يغني - المرنم ماهر عزت",
+"tp": [],
+"v": []
+},
+"m:kingofkingsarabicchurch:a05pMDKp0Rk": {
+"a": "King of Kings Arabic Church",
+"d": "2026-12-20",
+"ids": [
+"a05pMDKp0Rk"
+],
+"k": "kingofkingsarabicchurch",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 62,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "ترنیمة بقلوب فرحانة - المرنم ماهر عزت",
 "tp": [],
 "v": []
 },
@@ -58415,6 +59925,23 @@
 "tp": [],
 "v": []
 },
+"m:ladymaryewere:takingmytimewithyou": {
+"a": "Lady Mary Ewere",
+"d": "2026-12-20",
+"ids": [
+"5WFLWxMvA1M"
+],
+"k": "ladymaryewere",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 48,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "TAKING MY TIME WITH YOU | A Beautiful Expression of Intimacy With God | Lady Mary Ewere",
+"tp": [],
+"v": []
+},
 "m:lalparzosanate:adventchristmasprogrammevlog5122026tuibuong": {
 "a": "Lalparzo Sanate",
 "d": "2026-12-20",
@@ -59240,6 +60767,23 @@
 "src": "ai",
 "sum": "",
 "t": "This Bible Scholar Just Challenged Me...",
+"tp": [],
+"v": []
+},
+"m:legin:darknessmusicvideopart2outsoon": {
+"a": "Legin",
+"d": "2026-12-20",
+"ids": [
+"s3OdybRi_Uc"
+],
+"k": "legin",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 21,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Darkness Music Video |Part 2 Out Soon!",
 "tp": [],
 "v": []
 },
@@ -61307,6 +62851,23 @@
 "tp": [],
 "v": []
 },
+"m:lucianoclaw:firmefundamentoaigrejacantapraylistfirmfoundation": {
+"a": "Luciano Claw",
+"d": "2026-12-20",
+"ids": [
+"lQx03Hd6Kyc"
+],
+"k": "lucianoclaw",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 27,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Firme Fundamento - #aIgrejaCanta - #PrayList - #firmfoundation",
+"tp": [],
+"v": []
+},
 "m:lucianoclaw:tuqueestasassentadoaigrejacantalouvoreadoracaovida": {
 "a": "Luciano Claw",
 "d": "2026-12-20",
@@ -61595,6 +63156,23 @@
 "src": "ai",
 "sum": "",
 "t": "Lul DreDay & Babyface Vis - You Wildin’ (Official Music Video)",
+"tp": [],
+"v": []
+},
+"m:lulongalongangengelej:lulongalongangengelejadonai": {
+"a": "LULONGALONGA Ngengele J",
+"d": "2026-12-20",
+"ids": [
+"OkqfUtld8AU"
+],
+"k": "lulongalongangengelej",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 60,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "LULONGALONGA Ngengele J_Adonai (Official Video)",
 "tp": [],
 "v": []
 },
@@ -62941,6 +64519,23 @@
 "tp": [],
 "v": []
 },
+"m:malcolmrue:lookitsgreen": {
+"a": "Malcolm Rue",
+"d": "2026-12-20",
+"ids": [
+"SbB6T-5X-m0"
+],
+"k": "malcolmrue",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 58,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Malcolm Rue - Look, it's Green (Official Audio)",
+"tp": [],
+"v": []
+},
 "m:malcolmrue:loveliftedme": {
 "a": "Malcolm Rue",
 "d": "2026-12-20",
@@ -62992,6 +64587,23 @@
 "tp": [],
 "v": []
 },
+"m:malcolmrue:thinkingaloud": {
+"a": "Malcolm Rue",
+"d": "2026-12-20",
+"ids": [
+"HZRN720rtRc"
+],
+"k": "malcolmrue",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 30,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Malcolm Rue and Ruthie Namaganda - Thinking Aloud (Official Audio)",
+"tp": [],
+"v": []
+},
 "m:malcolmrue:wepray": {
 "a": "Malcolm Rue",
 "d": "2026-12-20",
@@ -63006,6 +64618,23 @@
 "src": "ai",
 "sum": "",
 "t": "Malcolm Rue, A Tribe Apart, Ruthie Namaganda and Nicole Muwanguzi - We Pray (Official Audio)",
+"tp": [],
+"v": []
+},
+"m:malcolmrue:wildfield": {
+"a": "Malcolm Rue",
+"d": "2026-12-20",
+"ids": [
+"ij9GvBvW7mg"
+],
+"k": "malcolmrue",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 45,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Malcolm Rue - Wild Field (Official Audio)",
 "tp": [],
 "v": []
 },
@@ -65088,6 +66717,40 @@
 "tp": [],
 "v": []
 },
+"m:martyrsshrine:colddarkmoon": {
+"a": "Martyrs Shrine",
+"d": "2026-12-20",
+"ids": [
+"CxYsytnqTjY"
+],
+"k": "martyrsshrine",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 37,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Martyrs Shrine - Cold Dark Moon",
+"tp": [],
+"v": []
+},
+"m:martyrsshrine:starfighterii": {
+"a": "Martyrs Shrine",
+"d": "2026-12-20",
+"ids": [
+"6uM8lTeN7Qw"
+],
+"k": "martyrsshrine",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 54,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Martyrs Shrine - Starfighter II",
+"tp": [],
+"v": []
+},
 "m:marvinnez:aquiestastu": {
 "a": "Marvin Núñez",
 "d": "2026-12-20",
@@ -65465,6 +67128,23 @@
 "tp": [],
 "v": []
 },
+"m:maserafichoirkasese:janetintroducesgoodluck": {
+"a": "Maserafi Choir Kasese",
+"d": "2026-12-20",
+"ids": [
+"oW0QJefz6YM"
+],
+"k": "maserafichoirkasese",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 44,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Maserafi Choir Kasese - Janet Introduces Goodluck [official Audio]",
+"tp": [],
+"v": []
+},
 "m:maserafichoirkasese:maserafichoirkaseseatatenda": {
 "a": "Maserafi Choir Kasese",
 "d": "2026-12-20",
@@ -65482,6 +67162,23 @@
 "tp": [],
 "v": []
 },
+"m:maserafichoirkasese:munguakiwaupande": {
+"a": "Maserafi Choir Kasese",
+"d": "2026-12-20",
+"ids": [
+"Us0R1N7yzn0"
+],
+"k": "maserafichoirkasese",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 60,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Maserafi Choir Kasese - Mungu akiwa upande [official Audio]",
+"tp": [],
+"v": []
+},
 "m:maserafichoirkasese:musalaba": {
 "a": "Maserafi Choir Kasese",
 "d": "2026-12-20",
@@ -65496,6 +67193,23 @@
 "src": "ai",
 "sum": "",
 "t": "Maserafi Choir Kasese - MUSALABA. [Official Audio]",
+"tp": [],
+"v": []
+},
+"m:maserafichoirkasese:syloviawedsexeviour": {
+"a": "Maserafi Choir Kasese",
+"d": "2026-12-20",
+"ids": [
+"q0h6ql8SiOk"
+],
+"k": "maserafichoirkasese",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 36,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Maserafi Choir Kasese | Sylovia Weds Exeviour - our Alumni Sylovia. [Official audio]",
 "tp": [],
 "v": []
 },
@@ -68816,6 +70530,23 @@
 "src": "ai",
 "sum": "",
 "t": "Minister Blessed - Fun Inna Di Son (Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:ministerblessed:ministerblessedperformingathiseplaunchpt1oct2026": {
+"a": "Minister Blessed",
+"d": "2026-12-20",
+"ids": [
+"TxieT6cDjpU"
+],
+"k": "ministerblessed",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 48,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Minister Blessed Performing at his EP Launch Pt 1 - Oct 2026 ",
 "tp": [],
 "v": []
 },
@@ -74399,6 +76130,23 @@
 "tp": [],
 "v": []
 },
+"m:neonadejo:ezeebubeiiilive": {
+"a": "Neon Adejo",
+"d": "2026-12-20",
+"ids": [
+"DA72ceZcuRM"
+],
+"k": "neonadejo",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 0,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Neon Adejo and Joe Mettle - Eze Ebube III (Live) [Official Video]",
+"tp": [],
+"v": []
+},
 "m:neonadejo:ezemolive": {
 "a": "Neon Adejo",
 "d": "2026-12-20",
@@ -76447,6 +78195,23 @@
 "src": "ai",
 "sum": "",
 "t": "In The Forever (The Neighbourhood of God) - Tricia Richards & Caroline Bonnett",
+"tp": [],
+"v": []
+},
+"m:noelrichards:mentorstheunsungheroes": {
+"a": "Noel Richards",
+"d": "2026-12-20",
+"ids": [
+"Dr16PrP3CYs"
+],
+"k": "noelrichards",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 47,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Mentors - the unsung heroes",
 "tp": [],
 "v": []
 },
@@ -78896,6 +80661,67 @@
 "tp": [],
 "v": []
 },
+"m:opeyemidaniel:hossanainthehighestopeyemidanieldinaglyphscoprodmixpsalmyblaq": {
+"a": "Opeyemi Daniel",
+"d": "2026-12-20",
+"ids": [
+"GWHIsRwywxk"
+],
+"k": "opeyemidaniel",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 11,
+"song": true,
+"src": "ai",
+"sum": "Hosanna in the highest.",
+"t": "Hossana in the highest.🎤🥁🎹⌨️- Opeyemi Daniel @dinaglyphsCo-prod & Mix - Psalmyblaq",
+"tp": [
+"Worship & Praise"
+],
+"v": [
+{
+"book": "MAT",
+"chapter": 21,
+"to": 9,
+"verse": 9,
+"why": "Hosanna in the highest."
+}
+]
+},
+"m:opeyemidaniel:iwolobaawonobaopeyemidanielcover": {
+"a": "Opeyemi Daniel",
+"d": "2026-12-20",
+"ids": [
+"7eHBTGF1lz8"
+],
+"k": "opeyemidaniel",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 4,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Iwo loba awon oba - Opeyemi Daniel (Cover)",
+"tp": [],
+"v": []
+},
+"m:opeyemidaniel:yournamebyopeyemidaniel": {
+"a": "Opeyemi Daniel",
+"d": "2026-12-20",
+"ids": [
+"ZfrMFZSxiNs"
+],
+"k": "opeyemidaniel",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 26,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Your Name by Opeyemi Daniel (Official Lyrics Video)",
+"tp": [],
+"v": []
+},
 "m:opwekking:916hetiszogoed": {
 "a": "Opwekking",
 "d": "2026-12-20",
@@ -80437,6 +82263,23 @@
 "src": "ai",
 "sum": "",
 "t": "PDA-Hit Me – Easy Love feat. Jessie B (Lyric Audio)",
+"tp": [],
+"v": []
+},
+"m:pajam:pdahitmepulluponmeremix": {
+"a": "PAJAM",
+"d": "2026-12-20",
+"ids": [
+"bpHJiUWuxtI"
+],
+"k": "pajam",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 24,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "PDA Hit Me – Pull Up On Me (REMIX) ft. Jessi B & J Moss | Official Audio",
 "tp": [],
 "v": []
 },
@@ -82075,6 +83918,23 @@
 "tp": [],
 "v": []
 },
+"m:paulpayne837:merrychristmas": {
+"a": "PAUL PAYNE837",
+"d": "2026-12-20",
+"ids": [
+"CZOaXGc-Nuk"
+],
+"k": "paulpayne837",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 33,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Paul Payne837 — Merry Christmas (Official Visualizer)",
+"tp": [],
+"v": []
+},
 "m:pescaovivo:amodios": {
 "a": "Pescao Vivo",
 "d": "2026-12-20",
@@ -82409,6 +84269,23 @@
 "why": "Believe that ye receive them."
 }
 ]
+},
+"m:petersonokopi:oyoma": {
+"a": "Peterson Okopi",
+"d": "2026-12-20",
+"ids": [
+"kclfcGGn9LA"
+],
+"k": "petersonokopi",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 2,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Peterson Okopi & Efe Nathan - Oyoma (Official video)",
+"tp": [],
+"v": []
 },
 "m:petersonokopi:petersonokopiatunusualpraiseeveryonegetscaughtupinworship": {
 "a": "Peterson Okopi",
@@ -85000,6 +86877,23 @@
 "tp": [],
 "v": []
 },
+"m:precise:zaveforeverdubstepremix": {
+"a": "Precise",
+"d": "2026-12-20",
+"ids": [
+"zAR4bLXKFFM"
+],
+"k": "precise",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 44,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Zave - Forever (Dubstep Remix)",
+"tp": [],
+"v": []
+},
 "m:pregadorluo:2avindaacuraaovivoemsp": {
 "a": "Pregador Luo",
 "d": "2026-12-20",
@@ -85262,26 +87156,37 @@
 },
 "m:princeamirii:proverbs18": {
 "a": "Prince Amirii",
-"d": "2026-12-19",
+"d": "2026-12-20",
 "ids": [
 "ttfKUROfgls"
 ],
 "k": "princeamirii",
+"ly": 0,
+"m": "claude-in-thread",
 "sc": 50,
 "song": true,
-"src": "title",
+"src": "ai",
 "sum": "",
 "t": "Prince Amirii - Proverbs 18(LYRIC VIDEO)",
 "tp": [],
-"v": [
-{
-"book": "PRO",
-"chapter": 18,
-"to": 6,
-"verse": 1,
-"why": "Named in the song's title."
-}
-]
+"v": []
+},
+"m:princeamirii:reflectionsinnicosia": {
+"a": "Prince Amirii",
+"d": "2026-12-20",
+"ids": [
+"jGvNeiwmZXs"
+],
+"k": "princeamirii",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 46,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Prince Amirii - Reflections In Nicosia (OFFICIAL LYRIC VIDEO)",
+"tp": [],
+"v": []
 },
 "m:princeamirii:theoath": {
 "a": "Prince Amirii",
@@ -85298,6 +87203,23 @@
 "src": "ai",
 "sum": "",
 "t": "Prince Amirii - The Oath (VISUALIZER)",
+"tp": [],
+"v": []
+},
+"m:princeamirii:tookachance": {
+"a": "Prince Amirii",
+"d": "2026-12-20",
+"ids": [
+"goybpvp24qk"
+],
+"k": "princeamirii",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 51,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Prince Amirii - Took A Chance(LYRIC VIDEO)",
 "tp": [],
 "v": []
 },
@@ -86346,6 +88268,23 @@
 "tp": [],
 "v": []
 },
+"m:randallfranks:letsliveeverydaylikeitwaschristmas": {
+"a": "Randall Franks",
+"d": "2026-12-20",
+"ids": [
+"mKRu0_H-O1w"
+],
+"k": "randallfranks",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 21,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Let’s Live Every Day Like It Was Christmas - Randall Franks and The HHJ  Appalachian Sounds",
+"tp": [],
+"v": []
+},
 "m:randymatthews:randymatthewssinginghereintherealworldvideotakenonnov252026": {
 "a": "Randy Matthews",
 "d": "2026-12-20",
@@ -86552,70 +88491,85 @@
 },
 "m:raquelamparo:unpoquitoparacadadiaconsejo9salmos37": {
 "a": "Raquel Amparo",
-"d": "2026-12-19",
+"d": "2026-12-20",
 "ids": [
 "L_fEm11iYlI"
 ],
 "k": "raquelamparo",
+"ly": 0,
+"m": "claude-in-thread",
 "sc": 52,
 "song": true,
-"src": "title",
-"sum": "",
+"src": "ai",
+"sum": "Psalm 37: fret not because of evildoers; trust in the Lord, delight in Him, commit your way to Him.",
 "t": "Raquel Amparo - Un Poquito Para Cada Dia.  Consejo 9.  Salmos 37.",
-"tp": [],
+"tp": [
+"Trust",
+"Peace"
+],
 "v": [
 {
 "book": "PSA",
 "chapter": 37,
-"to": 6,
+"to": 8,
 "verse": 1,
-"why": "Named in the song's title."
+"why": "Psalm 37."
 }
 ]
 },
 "m:raquelamparo:unpoquitoparacadadiasalmos37consejo10": {
 "a": "Raquel Amparo",
-"d": "2026-12-19",
+"d": "2026-12-20",
 "ids": [
 "rdj9urg-0bE"
 ],
 "k": "raquelamparo",
+"ly": 0,
+"m": "claude-in-thread",
 "sc": 44,
 "song": true,
-"src": "title",
-"sum": "",
+"src": "ai",
+"sum": "Psalm 37: fret not because of evildoers; trust in the Lord, delight in Him, commit your way to Him.",
 "t": "Raquel Amparo - Un Poquito Para Cada Dia.  Salmos 37. Consejo 10",
-"tp": [],
+"tp": [
+"Trust",
+"Peace"
+],
 "v": [
 {
 "book": "PSA",
 "chapter": 37,
-"to": 6,
+"to": 8,
 "verse": 1,
-"why": "Named in the song's title."
+"why": "Psalm 37."
 }
 ]
 },
 "m:raquelamparo:unpoquitoparacadadiasalmos37consejo4": {
 "a": "Raquel Amparo",
-"d": "2026-12-19",
+"d": "2026-12-20",
 "ids": [
 "Ah-jHsAPgCM"
 ],
 "k": "raquelamparo",
+"ly": 0,
+"m": "claude-in-thread",
 "sc": 63,
 "song": true,
-"src": "title",
-"sum": "",
+"src": "ai",
+"sum": "Psalm 37: fret not because of evildoers; trust in the Lord, delight in Him, commit your way to Him.",
 "t": "Raquel Amparo - Un Poquito Para Cada Dia.  Salmos 37. Consejo 4.",
-"tp": [],
+"tp": [
+"Trust",
+"Peace"
+],
 "v": [
 {
 "book": "PSA",
 "chapter": 37,
-"to": 6,
+"to": 8,
 "verse": 1,
-"why": "Named in the song's title."
+"why": "Psalm 37."
 }
 ]
 },
@@ -86649,47 +88603,57 @@
 },
 "m:raquelamparo:unpoquitoparacadadiasalmos37consejo6": {
 "a": "Raquel Amparo",
-"d": "2026-12-19",
+"d": "2026-12-20",
 "ids": [
 "96uke76uGuo"
 ],
 "k": "raquelamparo",
+"ly": 0,
+"m": "claude-in-thread",
 "sc": 45,
 "song": true,
-"src": "title",
-"sum": "",
+"src": "ai",
+"sum": "Psalm 37: fret not because of evildoers; trust in the Lord, delight in Him, commit your way to Him.",
 "t": "Raquel Amparo - Un Poquito Para Cada Dia.  Salmos 37.  Consejo 6",
-"tp": [],
+"tp": [
+"Trust",
+"Peace"
+],
 "v": [
 {
 "book": "PSA",
 "chapter": 37,
-"to": 6,
+"to": 8,
 "verse": 1,
-"why": "Named in the song's title."
+"why": "Psalm 37."
 }
 ]
 },
 "m:raquelamparo:unpoquitoparacadadiasalmos37consejo7": {
 "a": "Raquel Amparo",
-"d": "2026-12-19",
+"d": "2026-12-20",
 "ids": [
 "e9nSf2Gq8JA"
 ],
 "k": "raquelamparo",
+"ly": 0,
+"m": "claude-in-thread",
 "sc": 28,
 "song": true,
-"src": "title",
-"sum": "",
+"src": "ai",
+"sum": "Psalm 37: fret not because of evildoers; trust in the Lord, delight in Him, commit your way to Him.",
 "t": "Raquel Amparo - Un Poquito Para Cada Dia.  Salmos 37.  Consejo 7",
-"tp": [],
+"tp": [
+"Trust",
+"Peace"
+],
 "v": [
 {
 "book": "PSA",
 "chapter": 37,
-"to": 6,
+"to": 8,
 "verse": 1,
-"why": "Named in the song's title."
+"why": "Psalm 37."
 }
 ]
 },
@@ -87200,6 +89164,23 @@
 "src": "ai",
 "sum": "",
 "t": "Rawy Torres | I Remember You | Skid Row (Cover)",
+"tp": [],
+"v": []
+},
+"m:rawytorres:marydidyouknowchristmassong": {
+"a": "Rawy Torres",
+"d": "2026-12-20",
+"ids": [
+"msvQRONOFtQ"
+],
+"k": "rawytorres",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 62,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Rawy Torres | Mary Did You Know (Christmas Song)",
 "tp": [],
 "v": []
 },
@@ -88970,6 +90951,108 @@
 "src": "ai",
 "sum": "",
 "t": "RESCATE - Viene- Penny Lane Session",
+"tp": [],
+"v": []
+},
+"m:residuummors:congratulationsyoumadeit": {
+"a": "Residuum Mors",
+"d": "2026-12-20",
+"ids": [
+"XZAL8Rc8qmE"
+],
+"k": "residuummors",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 32,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Residuum Mors - Congratulations You Made It (Official Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:residuummors:counterfeitprayers": {
+"a": "Residuum Mors",
+"d": "2026-12-20",
+"ids": [
+"S1SSc9TSPgc"
+],
+"k": "residuummors",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 27,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Residuum Mors - Counterfeit Prayers (Official Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:residuummors:glasshousereflections": {
+"a": "Residuum Mors",
+"d": "2026-12-20",
+"ids": [
+"mpB8R4Rji_A"
+],
+"k": "residuummors",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 40,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Residuum Mors - Glass House Reflections (Official Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:residuummors:goddisruptmyroutine": {
+"a": "Residuum Mors",
+"d": "2026-12-20",
+"ids": [
+"mLfJKpmLxxE"
+],
+"k": "residuummors",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 44,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Residuum Mors - God Disrupt My Routine (Official Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:residuummors:poisontongue": {
+"a": "Residuum Mors",
+"d": "2026-12-20",
+"ids": [
+"BjY7ehPrNDs"
+],
+"k": "residuummors",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 35,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Residuum Mors - Poison Tongue (Official Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:residuummors:undonepraise": {
+"a": "Residuum Mors",
+"d": "2026-12-20",
+"ids": [
+"1Ec9wkaLIgw"
+],
+"k": "residuummors",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 52,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Residuum Mors - Undone Praise (Official Lyric Video)",
 "tp": [],
 "v": []
 },
@@ -92017,6 +94100,23 @@
 "tp": [],
 "v": []
 },
+"m:saintjones:miyamotomusashiprodbykoficooks": {
+"a": "Saint Jones",
+"d": "2026-12-20",
+"ids": [
+"HKy41b1GJBY"
+],
+"k": "saintjones",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 63,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Saint Jones - Miyamoto Musashi- Prod. By Kofi Cooks ",
+"tp": [],
+"v": []
+},
 "m:samanthaebert:flowers": {
 "a": "Samantha Ebert",
 "d": "2026-12-20",
@@ -93996,6 +96096,78 @@
 "tp": [],
 "v": []
 },
+"m:scootiewop:boom": {
+"a": "Scootie Wop",
+"d": "2026-12-20",
+"ids": [
+"r9RiumR7ZzY"
+],
+"k": "scootiewop",
+"ly": 1,
+"m": "claude-in-thread",
+"sc": 20,
+"song": true,
+"src": "ai",
+"sum": "They're mad, but I can't step out of covenant.",
+"t": "Scootie Wop - BOOM (Official Music Video)",
+"tp": [
+"Holiness",
+"Sin & Temptation"
+],
+"v": [
+{
+"book": "1CO",
+"chapter": 10,
+"to": 13,
+"verse": 13,
+"why": "God will with the temptation also make a way to escape."
+}
+]
+},
+"m:scootiewop:lastprayer": {
+"a": "Scootie Wop",
+"d": "2026-12-20",
+"ids": [
+"W2E_ShbpuMI"
+],
+"k": "scootiewop",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 13,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Scootie Wop & TJ Carrol - LAST PRAYER (Official Music Video)",
+"tp": [],
+"v": []
+},
+"m:scootiewop:spinback": {
+"a": "Scootie Wop",
+"d": "2026-12-20",
+"ids": [
+"7nx67hn8A1c"
+],
+"k": "scootiewop",
+"ly": 1,
+"m": "claude-in-thread",
+"sc": 30,
+"song": true,
+"src": "ai",
+"sum": "The devil tried to get me but I'm not with that: spin back.",
+"t": "Scootie Wop - SPIN BACK (Official Music Video)",
+"tp": [
+"Spiritual Warfare"
+],
+"v": [
+{
+"book": "JAS",
+"chapter": 4,
+"to": 7,
+"verse": 7,
+"why": "Resist the devil, and he will flee from you."
+}
+]
+},
 "m:scottevans:isjoshjohnsonourfunniesthouseguestyet": {
 "a": "Scott Evans",
 "d": "2026-12-20",
@@ -95736,6 +97908,23 @@
 "src": "ai",
 "sum": "",
 "t": "Terminator Theme x Carol of the Bells (Metal Christmas) | Shieldbearer - Redemption",
+"tp": [],
+"v": []
+},
+"m:shieldbearer:tidingsofcomfortandjoy": {
+"a": "Shieldbearer",
+"d": "2026-12-20",
+"ids": [
+"Bx2gtlscpS8"
+],
+"k": "shieldbearer",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 38,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Shieldbearer - Tidings of Comfort and Joy (Official Video) | A Cinematic Metal Christmas",
 "tp": [],
 "v": []
 },
@@ -98419,6 +100608,23 @@
 "tp": [],
 "v": []
 },
+"m:sonofthehighest:allesschongetandancehalldeutsch": {
+"a": "Son of the Highest",
+"d": "2026-12-20",
+"ids": [
+"nNf7qaJweuk"
+],
+"k": "sonofthehighest",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 40,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Son of the Highest | Alles schon getan (Dancehall, Deutsch)",
+"tp": [],
+"v": []
+},
 "m:sonofthehighest:dankedankejesus": {
 "a": "Son of the Highest",
 "d": "2026-12-20",
@@ -98450,6 +100656,23 @@
 "src": "ai",
 "sum": "",
 "t": "Jesus ist genug – Deutscher Worship | Son of the Highest",
+"tp": [],
+"v": []
+},
+"m:sonofthehighest:nomorechainsunstoppable": {
+"a": "Son of the Highest",
+"d": "2026-12-20",
+"ids": [
+"UIR0J2_AId0"
+],
+"k": "sonofthehighest",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 30,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "No More Chains! | UNSTOPPABLE (Lyric Video)",
 "tp": [],
 "v": []
 },
@@ -98953,6 +101176,23 @@
 "why": "The people in darkness have seen a great light."
 }
 ]
+},
+"m:sovereigngracemusic:preparehimroomliveofficialfulllengthconcert": {
+"a": "Sovereign Grace Music",
+"d": "2026-12-20",
+"ids": [
+"Dvl2VicI3lk"
+],
+"k": "sovereigngracemusic",
+"ly": 1,
+"m": "claude-in-thread",
+"sc": 0,
+"song": false,
+"src": "ai",
+"sum": "A full-length concert.",
+"t": "Prepare Him Room Live • Official Full Length Concert",
+"tp": [],
+"v": []
 },
 "m:sovereigngracemusic:preparehimroomliveofficialvideo": {
 "a": "Sovereign Grace Music",
@@ -103902,6 +106142,23 @@
 }
 ]
 },
+"m:theblamed:theblamedolivideo": {
+"a": "The Blamed",
+"d": "2026-12-20",
+"ids": [
+"kXAX77xxwnI"
+],
+"k": "theblamed",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 12,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "the blamed O L I video",
+"tp": [],
+"v": []
+},
 "m:thecollingsworthfamily:anoldfashionedchristmas": {
 "a": "The Collingsworth Family",
 "d": "2026-12-20",
@@ -106007,6 +108264,23 @@
 "tp": [],
 "v": []
 },
+"m:thre:ihadaprayingmothermytestimony77thre": {
+"a": "Thre",
+"d": "2026-12-20",
+"ids": [
+"XBp53yYzrM8"
+],
+"k": "thre",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 59,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "I Had a Praying Mother | My Testimony @77Thre ",
+"tp": [],
+"v": []
+},
 "m:tikilau:gloriousforever": {
 "a": "Tiki Lau",
 "d": "2026-12-20",
@@ -107660,6 +109934,23 @@
 "src": "ai",
 "sum": "",
 "t": "THROUGH THIS KING (A SPOKEN WORD) - Tommee Profitt x Beacon Light",
+"tp": [],
+"v": []
+},
+"m:tommygreen:malpaarbarsnr5": {
+"a": "tommy green",
+"d": "2026-12-20",
+"ids": [
+"0fqrVKbz67A"
+],
+"k": "tommygreen",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 53,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Tommy Green - #malpaarbars nr. 5",
 "tp": [],
 "v": []
 },
@@ -111003,6 +113294,23 @@
 "tp": [],
 "v": []
 },
+"m:vssls:allmylifetoyouibring": {
+"a": "vssls",
+"d": "2026-12-20",
+"ids": [
+"f8qjtIKwHM4"
+],
+"k": "vssls",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 59,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "All My Life (To You I Bring) — vssls (official audio)",
+"tp": [],
+"v": []
+},
 "m:vssls:friendtome": {
 "a": "vssls",
 "d": "2026-12-20",
@@ -111017,6 +113325,23 @@
 "src": "ai",
 "sum": "",
 "t": "Friend to me — vssls (official audio)",
+"tp": [],
+"v": []
+},
+"m:vssls:peacefortomorrowprayer": {
+"a": "vssls",
+"d": "2026-12-20",
+"ids": [
+"VwO6BH7GmaY"
+],
+"k": "vssls",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 54,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "peace for tomorrow (prayer) — vssls (official audio)",
 "tp": [],
 "v": []
 },
@@ -113861,6 +116186,23 @@
 "tp": [],
 "v": []
 },
+"m:yemialafifuni:worshipisnotasongitsarelationship": {
+"a": "Yemi Alafifuni",
+"d": "2026-12-20",
+"ids": [
+"i1yXPmVniHQ"
+],
+"k": "yemialafifuni",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 33,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Worship Is Not a Song… It's a Relationship - Raw, Vulnerable Worship - Yemi Alafifuni",
+"tp": [],
+"v": []
+},
 "m:yemialafifuni:yhwh": {
 "a": "Yemi Alafifuni",
 "d": "2026-12-20",
@@ -113892,6 +116234,23 @@
 "src": "ai",
 "sum": "",
 "t": "Yemi Alafifuni - YHWH Lyric Video - Worship music",
+"tp": [],
+"v": []
+},
+"m:youngbezzel:letgoperformancevideo": {
+"a": "Young Bezzel",
+"d": "2026-12-20",
+"ids": [
+"zLV90mC738U"
+],
+"k": "youngbezzel",
+"ly": 0,
+"m": "claude-in-thread",
+"sc": 29,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Let Go performance video ",
 "tp": [],
 "v": []
 },
