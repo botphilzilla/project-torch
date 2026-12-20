@@ -21,6 +21,8 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+_sp = ROOT / "data/socials.json"
+SOC = json.loads(_sp.read_text(encoding="utf-8")) if _sp.exists() else {}  # Patreon etc. found on channel pages (socials.py)
 W = {"reach": 40, "activity": 30, "growth": 15, "traffic": 15}
 CW = {"views": 80, "subs": 20}
 CATS = ["Music news & reviews", "Radio", "Social pages", "Worship resources", "Christian news & culture", "TV & streaming", "Industry"]
@@ -81,6 +83,9 @@ def main():
                 links[k] = o[k]
         if y.get("id"):
             links["youtube"] = "channel/" + y["id"]
+        pt = (SOC.get(o.get("youtube") or "") or {}).get("pt")
+        if pt and not links.get("patreon"):
+            links["patreon"] = pt
         out.append({"k": o["key"], "n": o["name"], "cat": o["category"], "g": o["genre"], "c": o["country"], "web": o["website"],
                     "f": i(o["founded"]), "e": i(o["ended"]), "bio": o["bio"], "links": links, "nets": nets, "reach": reach,
                     "act": act, "up": len(recent), "gr": growth, "tr": rec.get("tranco"), "im": y.get("im", ""), "logo": rec.get("logo", ""),

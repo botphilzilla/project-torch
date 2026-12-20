@@ -1,4 +1,4 @@
-"""Find each tracked artist's Instagram, TikTok, X, Facebook and website from the links on their
+"""Find each tracked artist's (and creator, media outlet and church channel's) Instagram, TikTok, X, Facebook, Patreon and website from the links on their
 YouTube channel (links and description), then from their website or link-in-bio page (Linktree,
 Beacons and similar) when TikTok or another network is still missing. Cached in data/socials.json,
 so each channel is read once (re-read after 60 days)."""
@@ -8,13 +8,15 @@ from datetime import date
 
 P = "data/socials.json"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept-Language": "en"}
-SITES = {"instagram.com": "ig", "tiktok.com": "tt", "twitter.com": "x", "x.com": "x", "facebook.com": "fb"}
+SITES = {"instagram.com": "ig", "tiktok.com": "tt", "twitter.com": "x", "x.com": "x", "facebook.com": "fb", "patreon.com": "pt"}
+VER = 2  # 2 = Patreon added (Dec 20): channels read before that are read again
 LINKHUB = re.compile(r"linktr\.ee|beacons\.ai|hoo\.be|solo\.to|campsite\.bio|lnk\.bio|bio\.link|linkin\.bio|fanlink\.(?:to|tv)|lnk\.to|ffm\.to|smarturl\.it|tap\.bio|stan\.store|komi\.io|allmylinks|carrd\.co", re.I)
-SKIP = {"p", "reel", "explore", "share", "sharer", "intent", "hashtag", "watch", "groups", "events"}
+SKIP = {"p", "reel", "explore", "share", "sharer", "intent", "hashtag", "watch", "groups", "events", "join", "login", "signup", "posts", "c", "home", "user", "checkout", "bePatron", "becomepatron"}
 today = date.today()
 cache = json.load(open(P)) if os.path.exists(P) else {}
 rows = [r for r in csv.DictReader(open("data/artists.csv", encoding="utf-8")) if r["channel_id"]]
-todo = [r["channel_id"] for r in rows if r["channel_id"] not in cache or (today - date.fromisoformat(cache[r["channel_id"]].get("d", "2000-01-01"))).days > 60][:3000]
+rows += [{"channel_id": o["youtube"]} for o in csv.DictReader(open("data/outlets.csv", encoding="utf-8")) if (o.get("youtube") or "").startswith("UC")]
+todo = list(dict.fromkeys(r["channel_id"] for r in rows if r["channel_id"] not in cache or cache[r["channel_id"]].get("v", 1) < VER or (today - date.fromisoformat(cache[r["channel_id"]].get("d", "2000-01-01"))).days > 60))[:3000]
 
 
 def one(cid):
@@ -26,21 +28,24 @@ def one(cid):
             time.sleep(3)
     else:
         return cid, None
-    out = {"d": today.isoformat()}
+    out = {"d": today.isoformat(), "v": VER}
     urls = [urllib.parse.unquote(m) for m in re.findall(r"q=(https?%3A%2F%2F[^\"&\\\\]+)", h)]
-    urls += re.findall(r'"(?:url|webCommandMetadata)"[^"]*"(https?://(?:www\.)?(?:instagram|tiktok|twitter|x|facebook)\.com/[^"]+)"', h)
+    urls += re.findall(r'"(?:url|webCommandMetadata)"[^"]*"(https?://(?:www\.)?(?:instagram|tiktok|twitter|x|facebook|patreon)\.com/[^"]+)"', h)
     for u in urls:
         m = re.match(r"https?://(?:www\.|m\.)?([\w.]+\.com)/@?([\w.\-]+)", u)
         if m and m.group(1) in SITES and m.group(2).lower() not in SKIP:
             out.setdefault(SITES[m.group(1)], m.group(2))
         elif LINKHUB.search(u):
             out.setdefault("lt", u.split("?")[0])
-        elif "web" not in out and not re.search(r"youtube|youtu\.be|google|spotify|apple|instagram|tiktok|twitter|x\.com|facebook|linktr\.ee", u):
+        elif "web" not in out and not re.search(r"youtube|youtu\.be|google|spotify|apple|instagram|tiktok|twitter|x\.com|facebook|patreon|linktr\.ee", u):
             out["web"] = u.split("?")[0]
     # Handles written in the channel description, e.g. "TikTok: tiktok.com/@name".
     m = re.search(r"tiktok\.com(?:/|\\u002F|%2F)(?:@|%40)([\w.]+)", h)
     if m and "tt" not in out:
         out["tt"] = m.group(1).rstrip(".")
+    m = re.search(r"patreon\.com(?:/|\\u002F|%2F)(?!c/|join|login|posts|user|bePatron)([A-Za-z0-9_\-]{2,60})", h)
+    if m and "pt" not in out:
+        out["pt"] = m.group(1)
     return cid, out
 
 

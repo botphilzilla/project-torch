@@ -453,7 +453,7 @@ def main():
 
     index = []
     sop = ROOT / "data/socials.json"
-    SO = {c: {k: v for k, v in x.items() if k not in ("d", "e", "lt")} for c, x in (json.loads(sop.read_text()) if sop.exists() else {}).items()}
+    SO = {c: {k: v for k, v in x.items() if k not in ("d", "e", "lt", "v")} for c, x in (json.loads(sop.read_text()) if sop.exists() else {}).items()}
     avp = ROOT / "data/avatars.json"
     AV = json.loads(avp.read_text()) if avp.exists() else {}
     data["av"] = {k: AV[a["channel_id"]] for k, a in artists.items() if AV.get(a["channel_id"])}
