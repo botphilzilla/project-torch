@@ -9,6 +9,10 @@ on:
         description: "Only refresh the media outlets (skip the artist snapshot)"
         type: boolean
         default: false
+      no_views:
+        description: "Run everything except the view snapshots (keeps the daily view numbers for the 9 PM run)"
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ["site/**", "scripts/**", "data/artists.csv", "data/outlets.csv", "data/church_info.csv", "data/labels.csv", "data/events.csv", "data/awards.csv", "data/awards_qid.csv"]
@@ -45,7 +49,7 @@ jobs:
           DISCOVER_SECONDS: "900"
         run: python scripts/discover.py || echo "artist discovery failed"
       - name: Take this week's snapshot
-        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only && !inputs.no_views)
         run: |
           python scripts/topics.py || echo "topic channel lookup failed"
           python scripts/resolve.py && python scripts/fetch.py
@@ -57,7 +61,7 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/church_report.py || echo "church report failed"
       - name: Take the media and creator snapshot (daily, so creator growth can be measured)
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && !inputs.no_views
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/outlets.py
@@ -66,12 +70,12 @@ jobs:
           mkdir -p site/videos
           (git fetch -q --depth=1 origin videos && git archive FETCH_HEAD | tar -x -C site/videos) || echo "no videos branch yet"
       - name: Every video on each profile's channel (YouTube API, within the daily quota)
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && !inputs.no_views
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/allvideos.py
       - name: Save the full video lists to the videos branch
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' && !inputs.no_views
         env:
           TOKEN: ${{ github.token }}
         run: |
