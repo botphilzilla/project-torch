@@ -1,6 +1,7 @@
 {
 "0h6FWxf6Zn8": {
 "cnt": 3,
+"e": "2026-12-20T18:35:44Z",
 "k": "vous-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 467,
@@ -10,6 +11,7 @@
 },
 "2Nm3PXidYGc": {
 "cnt": 3,
+"e": "2026-12-20T18:31:42Z",
 "k": "life-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 179,
@@ -19,6 +21,7 @@
 },
 "3_R-utYP1uo": {
 "cnt": 3,
+"e": "2026-12-20T19:02:03Z",
 "k": "kingdom-fellowship-ame-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 261,
@@ -74,6 +77,7 @@
 },
 "8nCrkxlnJEw": {
 "cnt": 1,
+"e": "2026-12-20T20:08:12Z",
 "k": "kensington-temple",
 "last": "2026-12-20T17:55:32Z",
 "pk": 5,
@@ -83,6 +87,7 @@
 },
 "B3VjsIRo-oo": {
 "cnt": 3,
+"e": "2026-12-20T18:46:08Z",
 "k": "lakewood-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 4859,
@@ -101,6 +106,7 @@
 },
 "Eq1IdZ7rjQU": {
 "cnt": 3,
+"e": "2026-12-20T18:50:44Z",
 "k": "victory-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 301,
@@ -110,6 +116,7 @@
 },
 "FUPIr-QHTM0": {
 "cnt": 3,
+"e": "2026-12-20T18:23:39Z",
 "k": "bethany-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 169,
@@ -119,6 +126,7 @@
 },
 "I5GRFIlVNns": {
 "cnt": 3,
+"e": "2026-12-20T19:03:29Z",
 "k": "faithful-central-bible-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 815,
@@ -128,6 +136,7 @@
 },
 "Oel2mXhyNPU": {
 "cnt": 1,
+"e": "2026-12-20T19:10:29Z",
 "k": "mariners-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 24,
@@ -146,6 +155,7 @@
 },
 "PblTWoBOL6U": {
 "cnt": 3,
+"e": "2026-12-20T18:11:41Z",
 "k": "central-christian-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 597,
@@ -162,8 +172,18 @@
 "sum": 988,
 "t": "The Belonging Co LIVE"
 },
+"WnKiGJfS10g": {
+"cnt": 1,
+"k": "mosaic-church",
+"last": "2026-12-20T21:20:02Z",
+"pk": 54,
+"s": "2026-12-20T20:04:21Z",
+"sum": 54,
+"t": "Keep Showing Up | Erwin McManus  - 12:00 PM Gathering - Mosaic"
+},
 "XfdtZJC_rRU": {
 "cnt": 3,
+"e": "2026-12-20T19:15:31Z",
 "k": "the-village-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 205,
@@ -173,6 +193,7 @@
 },
 "Y77EqTrnQiY": {
 "cnt": 3,
+"e": "2026-12-20T19:09:41Z",
 "k": "brooklyn-tabernacle",
 "last": "2026-12-20T17:55:32Z",
 "pk": 3334,
@@ -182,6 +203,7 @@
 },
 "YXXBoM9_ZUU": {
 "cnt": 3,
+"e": "2026-12-20T18:16:22Z",
 "k": "guts-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 47,
@@ -191,6 +213,7 @@
 },
 "dkDTGLDZt7o": {
 "cnt": 3,
+"e": "2026-12-20T18:53:13Z",
 "k": "trinity-united-church-of-christ",
 "last": "2026-12-20T17:55:32Z",
 "pk": 691,
@@ -200,6 +223,7 @@
 },
 "em9cEP4r860": {
 "cnt": 3,
+"e": "2026-12-20T18:38:38Z",
 "k": "the-rock-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 1313,
@@ -209,6 +233,7 @@
 },
 "ff1GWwsxpgQ": {
 "cnt": 3,
+"e": "2026-12-20T18:20:33Z",
 "k": "transformation-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 9990,
@@ -227,6 +252,7 @@
 },
 "h3LBsGQBUD8": {
 "cnt": 3,
+"e": "2026-12-20T19:51:52Z",
 "k": "relentless-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 531,
@@ -236,6 +262,7 @@
 },
 "h9mT63RMKg4": {
 "cnt": 3,
+"e": "2026-12-20T19:08:00Z",
 "k": "living-word-mn",
 "last": "2026-12-20T17:55:32Z",
 "pk": 216,
@@ -245,6 +272,7 @@
 },
 "hKb75L5FQPU": {
 "cnt": 3,
+"e": "2026-12-20T18:31:45Z",
 "k": "willow-creek-community-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 509,
@@ -254,6 +282,7 @@
 },
 "iNHp-vNE8V4": {
 "cnt": 1,
+"e": "2026-12-20T19:08:34Z",
 "k": "st-aldates-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 54,
@@ -263,6 +292,7 @@
 },
 "l079NK0fKhg": {
 "cnt": 3,
+"e": "2026-12-20T19:11:45Z",
 "k": "shiloh-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 85,
@@ -279,8 +309,18 @@
 "sum": 6,
 "t": "24/7 Planetshakers Praise: Praise God Anytime, Anywhere."
 },
+"pUMA2YEgjQ8": {
+"cnt": 1,
+"k": "zoe-church",
+"last": "2026-12-20T21:20:02Z",
+"pk": 34,
+"s": "2026-12-20T20:07:03Z",
+"sum": 34,
+"t": "JOIN US FOR OUR SUNDAY SERVICE (12:15 PM)"
+},
 "paCsUXyTgw4": {
 "cnt": 3,
+"e": "2026-12-20T18:05:39Z",
 "k": "friendship-west-baptist-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 3452,
@@ -288,8 +328,18 @@
 "sum": 9811,
 "t": "\"I Hope You Got The Memo\" - Rev. Frederick D. Haynes III, Ph.D"
 },
+"phzwkHOl8Tg": {
+"cnt": 1,
+"k": "one-church",
+"last": "2026-12-20T21:20:02Z",
+"pk": 307,
+"s": "2026-12-20T19:29:34Z",
+"sum": 307,
+"t": "We are LIVE! Join us for Sunday Service"
+},
 "qSAbybRJ1vs": {
 "cnt": 3,
+"e": "2026-12-20T18:11:28Z",
 "k": "mosaic-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 202,
@@ -299,6 +349,7 @@
 },
 "rYbI00YDGsk": {
 "cnt": 3,
+"e": "2026-12-20T18:29:36Z",
 "k": "cornerstone-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 2435,
@@ -308,6 +359,7 @@
 },
 "rtBV6H3E-5Y": {
 "cnt": 3,
+"e": "2026-12-20T18:36:32Z",
 "k": "grace-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 259,
@@ -317,6 +369,7 @@
 },
 "xGjZNLbuMdE": {
 "cnt": 3,
+"e": "2026-12-20T18:10:25Z",
 "k": "destiny-christian-church",
 "last": "2026-12-20T17:55:32Z",
 "pk": 486,
@@ -344,6 +397,7 @@
 },
 "zbk_yRScFE0": {
 "cnt": 3,
+"e": "2026-12-20T17:56:09Z",
 "k": "calvary-chapel-costa-mesa",
 "last": "2026-12-20T17:55:32Z",
 "pk": 43,
