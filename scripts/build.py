@@ -515,13 +515,26 @@ if __name__ == "__main__":
 
 
 def stamp_ui():
-    """Stamp the page with a version so open copies reload when it changes."""
+    """Stamp the page with a version so open copies reload when it changes, and count site versions:
+    every time the page's code changes, the beta number goes up by one (Beta 0.6.1, 0.6.2 ...), shown on the
+    logo, in the footer and on every feedback report. data/version.json keeps the count. Nightly chart data
+    alone doesn't change the number."""
     import hashlib, re as _re
     f = ROOT / "site/index.html"
     h = f.read_text(encoding="utf-8")
     base = _re.sub(r"const UI='[^']*'", "const UI='dev'", h, count=1)
+    base = _re.sub(r"const VER='[^']*'", "const VER='dev'", base, count=1)
+    base = _re.sub(r'<small id="bver">[^<]*</small>', '<small id="bver">Beta</small>', base, count=1)
     v = hashlib.sha1(base.encode()).hexdigest()[:10]
-    f.write_text(base.replace("const UI='dev'", f"const UI='{v}'", 1), encoding="utf-8")
+    vp = ROOT / "data/version.json"
+    ver = json.loads(vp.read_text(encoding="utf-8")) if vp.exists() else {"major": "0.6", "n": 0, "ui": ""}
+    if ver.get("ui") != v:
+        ver = {**ver, "n": ver.get("n", 0) + 1, "ui": v, "since": date.today().isoformat()}
+        vp.write_text(json.dumps(ver, indent=1), encoding="utf-8")
+    label = f"{ver['major']}.{ver['n']}"
+    out = base.replace("const UI='dev'", f"const UI='{v}'", 1).replace("const VER='dev'", f"const VER='{label}'", 1)
+    out = out.replace('<small id="bver">Beta</small>', f'<small id="bver">Beta {label}</small>', 1)
+    f.write_text(out, encoding="utf-8")
     (ROOT / "site/ui.txt").write_text(v, encoding="utf-8")
 
 

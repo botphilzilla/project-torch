@@ -496,6 +496,7 @@
     p["Came from"]=document.referrer||"(direct)";
     p["Minutes spent"]=String(Math.round((Date.now()-startedAt)/60000));
     p["Submitted at (UTC)"]=new Date().toISOString();
+    try{ p["TORCH version"]="Beta "+(localStorage.getItem("torch-ver")||"?"); }catch(e){}
     return p;
   }
 
