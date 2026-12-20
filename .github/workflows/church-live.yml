@@ -1,0 +1,48 @@
+name: Church LIVE badges
+# Every 15 minutes around service times (UTC): Saturday evening UTC = Sunday morning in Asia and Australia,
+# all of Sunday, Monday early UTC = Sunday evening in the Americas, Wednesday night in the Americas.
+# Hourly the rest of the week. Results go to the "live" branch, which the site reads directly
+# (https://raw.githubusercontent.com/botphilzilla/project-torch/live/live.json), so main and the site deploy are untouched.
+on:
+  schedule:
+    - cron: "*/15 20-23 * * 6"
+    - cron: "*/15 * * * 0"
+    - cron: "*/15 0-5 * * 1"
+    - cron: "*/15 22-23 * * 3"
+    - cron: "*/15 0-3 * * 4"
+    - cron: "40 * * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: church-live
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Last run's files
+        run: |
+          mkdir -p live
+          if git fetch -q --depth 1 origin live; then
+            for f in state.json history.json live.json; do git show origin/live:$f > live/$f 2>/dev/null || rm -f live/$f; done
+          fi
+      - name: Check which churches are live
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/church_live.py live
+      - name: Save to the live branch (one commit, history not kept)
+        run: |
+          cd live
+          git init -q -b live
+          git config user.name "torch-bot"
+          git config user.email "torch-bot@users.noreply.github.com"
+          git add -A && git commit -qm "Church live $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" live

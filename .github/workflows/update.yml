@@ -133,6 +133,8 @@ jobs:
         run: python scripts/church_songs.py || echo "church songs failed"
       - name: Weekly TORCH email issue (preview page until an email service is picked)
         run: python scripts/newsletter.py || echo "newsletter failed"
+      - name: Church livestream viewer history (from the live branch, kept for later reports)
+        run: git fetch -q --depth 1 origin live && git show origin/live:history.json > data/church_live.json || echo "no live history yet"
       - name: Shrink older daily snapshots
         run: python scripts/prune.py
       - name: Save snapshot and history
