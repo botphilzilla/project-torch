@@ -129,6 +129,8 @@ jobs:
         run: |
           if [ -n "$ANTHROPIC_API_KEY" ]; then pip install -q anthropic; fi
           python scripts/scripture.py || echo "scripture failed"
+      - name: Sung in Church chart (song credits in church service videos)
+        run: python scripts/church_songs.py || echo "church songs failed"
       - name: Weekly TORCH email issue (preview page until an email service is picked)
         run: python scripts/newsletter.py || echo "newsletter failed"
       - name: Shrink older daily snapshots
@@ -137,7 +139,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/records.json site/news.json site/radar.json site/mixtapes.json site/apple.json site/disco site/disco_index.json site/events.json site/newsletter site/scripture.json site/bible; do [ -e "$f" ] && git add "$f"; done
+          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/records.json site/news.json site/radar.json site/mixtapes.json site/apple.json site/disco site/disco_index.json site/events.json site/newsletter site/scripture.json site/church_songs.json site/bible; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
           git pull --rebase --autostash -X theirs origin main
           git push
