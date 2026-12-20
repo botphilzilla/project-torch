@@ -83,6 +83,9 @@ jobs:
           rm -rf .git
       - name: Build the charts
         run: python scripts/build.py && python scripts/build_media.py
+      - name: Tour dates from artists' own websites and Christian tour promoters (schema.org event data, robots.txt respected)
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python scripts/tour_pages.py || echo "tour pages failed"
       - name: Upcoming events (submitted shows, plus Ticketmaster once its key is saved)
         env:
           TICKETMASTER_API_KEY: ${{ secrets.TICKETMASTER_API_KEY }}

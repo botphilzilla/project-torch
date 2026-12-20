@@ -5,6 +5,7 @@ Two sources:
   Philip approves them (approved=yes).
 - Ticketmaster's Discovery API, for artists on this week's charts, once the free key is saved as
   the GitHub secret TICKETMASTER_API_KEY. Without the key this part is skipped.
+- data/tour_events.json: shows from artists' own websites and promoters (scripts/tour_pages.py).
 - Bandsintown's Events API, for the same artists, once Bandsintown approves an app ID and it is
   saved as the GitHub secret BANDSINTOWN_APP_ID. Without it this part is skipped.
 The same show from two sources (same artist, date and city) is listed once.
@@ -97,6 +98,12 @@ def main():
             cache[u] = og_image(u)
         e["im"] = cache[u]
     cp.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+    # Shows from artists' own websites and Christian tour promoters (scripts/tour_pages.py, schema.org data)
+    tp = ROOT / "data/tour_events.json"
+    if tp.exists():
+        tl = [e for e in json.loads(tp.read_text(encoding="utf-8")) if e.get("d", "") >= today]
+        out += tl
+        print(f"Artist and promoter sites: {len(tl)} shows")
     seen, ks = set(), []
     if KEY or BIT:
         for g in ("All",) + tuple(k for k in data["artists"] if k != "All"):
