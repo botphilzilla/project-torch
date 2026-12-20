@@ -458,7 +458,7 @@ def main():
                 S[i] = ids[0]  # other uploads of the same song point to the first
     SM = sermons(bible)
     for r in SM.values():
-        for b, c, v, to in r["r"]:
+        for b, c, v, to, *_ in r["r"]:
             for n in range(v, to + 1):
                 if v:
                     X[f"{b}.{c}.{n}"] = bible[b][c - 1][n - 1]
