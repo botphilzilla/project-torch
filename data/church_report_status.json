@@ -1,0 +1,171 @@
+{
+ "added": [
+  "bellevue-baptist-church",
+  "immanuel-presbyterian-deland",
+  "liberty-evangelical-free-church",
+  "living-evidence-church",
+  "grace-hills-church",
+  "trinity-lutheran-tlc4u",
+  "house-of-prayer-evangelical-lutheran-church",
+  "basilica-of-the-national-shrine",
+  "heritage-baptist-arlington",
+  "the-river-new-kensington",
+  "first-baptist-church-sour-lake",
+  "faith-promise-church",
+  "first-presbyterian-church-of-charlotte",
+  "first-baptist-church-new-port-richey",
+  "palma-ceia-presbyterian-church",
+  "south-park-baptist-church",
+  "groveport-united-methodist-church",
+  "st-francis-of-assisi-episcopal-church",
+  "st-lukes-lutheran-middleton",
+  "victor-community-church",
+  "heart-of-man-spirit-fire-church",
+  "washington-national-cathedral",
+  "christ-the-servant-catholic-church",
+  "ebenezer-baptist-greensboro",
+  "st-mark-lutheran-church",
+  "sugar-creek-lutheran-church",
+  "first-united-methodist-church-of-ann-arbor",
+  "strawbridge-united-methodist-church",
+  "napa-united-methodist-church",
+  "concord-baptist-farmville",
+  "trinity-church-boyertown",
+  "hope-city-church-staunton",
+  "jesus-image",
+  "alfred-street-baptist-church",
+  "living-word-forest-park",
+  "archdiocese-of-denver",
+  "first-baptist-dallas",
+  "ebenezer-baptist-atlanta",
+  "grace-chapel-lexington",
+  "quail-springs-baptist-church",
+  "paradise-valley-baptist-church"
+ ],
+ "same_channel_as": {},
+ "missing": [
+  {
+   "key": "christ-church-pelham",
+   "name": "Christ Church Pelham",
+   "city": "Pelham",
+   "state": "NY",
+   "why": "no video link"
+  },
+  {
+   "key": "the-basilica-of-saint-mary",
+   "name": "The Basilica of Saint Mary",
+   "city": "Minneapolis",
+   "state": "MN",
+   "why": "no video link"
+  },
+  {
+   "key": "st-marys-antiochian-orthodox-brooklyn",
+   "name": "St. Mary's Antiochian Orthodox Church",
+   "city": "Brooklyn",
+   "state": "NY",
+   "why": "no video link"
+  },
+  {
+   "key": "asbury-united-methodist-church",
+   "name": "Asbury United Methodist Church",
+   "city": "Washington",
+   "state": "D.C.",
+   "why": "no video link"
+  },
+  {
+   "key": "abyssinian-baptist-church",
+   "name": "The Abyssinian Baptist Church",
+   "city": "Harlem / New York",
+   "state": "NY",
+   "why": "no video link"
+  },
+  {
+   "key": "first-presbyterian-church-of-san-bernardino",
+   "name": "First Presbyterian Church of San Bernardino",
+   "city": "San Bernardino",
+   "state": "CA",
+   "why": "no video link"
+  },
+  {
+   "key": "congregational-church-ucc-tryon",
+   "name": "The Congregational Church, UCC",
+   "city": "Tryon",
+   "state": "NC",
+   "why": "no video link"
+  },
+  {
+   "key": "south-freeport-church-ucc",
+   "name": "South Freeport Church, UCC",
+   "city": "South Freeport",
+   "state": "ME",
+   "why": "no video link"
+  },
+  {
+   "key": "first-baptist-church-sulphur",
+   "name": "First Baptist Church Sulphur",
+   "city": "Sulphur",
+   "state": "LA",
+   "why": "no video link"
+  },
+  {
+   "key": "goodlettsville-pentecostal-church",
+   "name": "Goodlettsville Pentecostal Church",
+   "city": "Goodlettsville",
+   "state": "TN",
+   "why": "no video link"
+  },
+  {
+   "key": "trinity-temple-assembly-of-god",
+   "name": "Trinity Temple Assembly of God",
+   "city": "United States",
+   "state": "city unspecified",
+   "why": "no video link"
+  },
+  {
+   "key": "morning-star-fellowship-church",
+   "name": "Morning Star Fellowship Church",
+   "city": "Bowling Green",
+   "state": "MO",
+   "why": "no video link"
+  },
+  {
+   "key": "princetown-church",
+   "name": "Princetown Church",
+   "city": "Princetown / Schenectady",
+   "state": "NY",
+   "why": "no video link"
+  },
+  {
+   "key": "st-patricks-cathedral",
+   "name": "St. Patrick's Cathedral",
+   "city": "New York",
+   "state": "NY",
+   "why": "no video link"
+  },
+  {
+   "key": "wheeler-avenue-baptist-church",
+   "name": "Wheeler Avenue Baptist Church",
+   "city": "Houston",
+   "state": "TX",
+   "why": "no video link"
+  },
+  {
+   "key": "holy-name-cathedral",
+   "name": "Holy Name Cathedral",
+   "city": "Chicago",
+   "state": "IL",
+   "why": "no video link"
+  },
+  {
+   "key": "saint-thomas-church-fifth-avenue",
+   "name": "Saint Thomas Church Fifth Avenue",
+   "city": "New York",
+   "state": "NY",
+   "why": "no video link"
+  }
+ ],
+ "songs_dropped": [
+  "First Presbyterian Church of Charlotte: O Come, All Ye Faithful",
+  "First Presbyterian Church of Charlotte: It Came Upon the Midnight Clear"
+ ]
+}
