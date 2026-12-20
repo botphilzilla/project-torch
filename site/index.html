@@ -627,15 +627,27 @@ async function gSave(g,score){const m=document.getElementById('gsave');if(!m)ret
   if(!me||!me.name){m.innerHTML=`<button class="btn p" type="button" id="gjoin">Save my score to the leaderboard</button>`;document.getElementById('gjoin').onclick=()=>tbNeed(me?'Pick your Torchbearer name first, then your scores count.':'Sign in as a Torchbearer (free) to save scores and earn Top 10 medals.');return}
   m.textContent='Saving your score…';const {error}=await SBC.from('game_scores').insert({user_id:me.uid,game:g,score:Math.round(score)});
   if(error){m.textContent=/duplicate|unique/i.test(error.message)?'You already played the Weekly 10 this week. Your first score counts.':/relation|exist|schema/i.test(error.message)?'Leaderboards open soon.':error.message;return}
-  m.innerHTML='✅ Saved as <b>'+esc(me.name)+'</b>.';try{gtag('event','game_score',{game:g,score})}catch(_){}const el=document.getElementById('gtl');if(el)gTopFill(el,g,'week')}
-const gEnd=(g,score,line,again)=>`<div class="gend"><span class="ge">${GAMES[g==='trivia_ot'||g==='trivia_nt'?'trivia':g][0]}</span><h3>${fmt(score)} points</h3><p>${line}</p><div id="gsave"></div><div class="acts"><button class="btn p" type="button" id="gagain">${again||'Play again'}</button><a class="btn g" href="#games">All games</a></div></div>`;
+  m.innerHTML='✅ Saved as <b>'+esc(me.name)+'</b>. Your best score is the one on the leaderboard.';SBC.from('game_scores').select('score').eq('user_id',me.uid).eq('game',g).order('score',{ascending:false}).limit(1).then(({data})=>{const b=document.getElementById('gbest');if(b&&data&&data[0])b.innerHTML=data[0].score<=Math.round(score)?'🎉 New personal best!':'Your best: <b>'+fmt(data[0].score)+'</b> points'});try{gtag('event','game_score',{game:g,score})}catch(_){}const el=document.getElementById('gtl');if(el)gTopFill(el,g,'week')}
+const gEnd=(g,score,line,again)=>`<div class="gend"><span class="ge">${GAMES[g==='trivia_ot'||g==='trivia_nt'?'trivia':g][0]}</span><h3>${fmt(score)} points</h3><p>${line}</p><p class="gbest" id="gbest">${gBestLocal(g,score)}</p><div id="gsave"></div><div class="acts"><button class="btn p" type="button" id="gagain">${again||'Play again'}</button><a class="btn g" href="#games">All games</a></div></div>`;
+// Personal best kept on this device too (the leaderboard always uses each player's best, never their last game)
+function gBestLocal(g,score){let b={};try{b=JSON.parse(localStorage.getItem('torch-gbest')||'{}')}catch(_){}const old=b[g]||0;if(score>old){b[g]=Math.round(score);try{localStorage.setItem('torch-gbest',JSON.stringify(b))}catch(_){}}
+  return score>old&&old?'🎉 New personal best!':old>score?'Your best: <b>'+fmt(old)+'</b> points':''}
+// Song samples for Guess the Artist: Deezer's free 30-second previews (JSONP, no key)
+let GAU=null;const GPV={};
+function gStop(){if(GAU){GAU.pause();GAU=null}}
+function gSample([a,t],btn){gStop();const k=a+'|'+t;const play=u=>{if(!u){if(btn){btn.textContent='No sample for this one';btn.disabled=true}return}gStop();GAU=new Audio(u);GAU.volume=.8;GAU.play().then(()=>{if(btn)btn.textContent='🔊 Playing… tap to replay'}).catch(()=>{if(btn)btn.textContent='🔊 Tap to hear a sample'})};
+  if(k in GPV){play(GPV[k]);return}if(btn)btn.textContent='Loading sample…';const cb='gdz'+Math.random().toString(36).slice(2);const sc=document.createElement('script');
+  const clean=String(t).replace(/\s*[\(\[].*?[\)\]]/g,'').replace(/["]/g,'');
+  window[cb]=j=>{delete window[cb];sc.remove();const L=(j&&j.data)||[];const f=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');const hit=L.find(x=>f(x.artist&&x.artist.name)===f(a)&&x.preview)||L.find(x=>x.preview&&f(x.artist&&x.artist.name).includes(f(a).slice(0,5)));GPV[k]=hit?hit.preview:'';play(GPV[k])};
+  sc.src='https://api.deezer.com/search?q='+encodeURIComponent(`artist:"${a}" track:"${clean}"`)+'&limit=5&output=jsonp&callback='+cb;sc.onerror=()=>{delete window[cb];GPV[k]='';play('')};document.head.appendChild(sc)}
 /* Quiz engine for trivia, weekly and artist: items [{q,a,w,img,after}] */
 function gQuiz(g,items,title,onEnd){let i=0,score=0,right=0,t0=0,tm=null;const head=`<a class="back" href="#games">← Games</a><div class="vh"><div><h2>${title}</h2></div></div>`;
-  const show=()=>{clearInterval(tm);if(st.v!=='games')return;if(i>=items.length){view.innerHTML=head+gEnd(g,score,`${right} of ${items.length} right.`)+gBoard(g);gBoardWire(g);gSave(g,score);document.getElementById('gagain').onclick=onEnd;return}
+  const show=()=>{clearInterval(tm);gStop();if(st.v!=='games')return;if(i>=items.length){view.innerHTML=head+gEnd(g,score,`${right} of ${items.length} right.`)+gBoard(g);gBoardWire(g);gSave(g,score);document.getElementById('gagain').onclick=onEnd;return}
     const it=items[i],opts=shuf([it.a,...it.w]);t0=Date.now();
-    view.innerHTML=head+`<div class="gq"><div class="gqh"><span>Question ${i+1} of ${items.length}</span><span>${fmt(score)} pts</span></div><div class="gbar"><i id="gtm"></i></div>${it.img?`<img class="gimg" src="${it.img}" alt="" onerror="this.remove()">`:''}<h3>${esc(it.q)}</h3><div class="gopts">${opts.map(o=>`<button type="button" class="gopt">${esc(o)}</button>`).join('')}</div><div id="gafter"></div></div>`;
+    view.innerHTML=head+`<div class="gq"><div class="gqh"><span>Question ${i+1} of ${items.length}</span><span>${fmt(score)} pts</span></div><div class="gbar"><i id="gtm"></i></div>${it.img?`<img class="gimg" src="${it.img}" alt="" onerror="this.remove()">`:''}${it.snd?`<p><button class="btn g" type="button" id="gsnd">🔊 Hear a sample</button></p>`:''}<h3>${esc(it.q)}</h3><div class="gopts">${opts.map(o=>`<button type="button" class="gopt">${esc(o)}</button>`).join('')}</div><div id="gafter"></div></div>`;
+    if(it.snd){const sb=document.getElementById('gsnd');sb.onclick=()=>gSample(it.snd,sb);gSample(it.snd,sb)}
     const bar=document.getElementById('gtm');tm=setInterval(()=>{const s=(Date.now()-t0)/1000;if(bar)bar.style.width=Math.max(0,100-s/15*100)+'%';if(s>=15)pick(null)},100);
-    const pick=b=>{clearInterval(tm);const s=(Date.now()-t0)/1000,ok=b&&b.textContent===it.a;if(ok){right++;score+=100+Math.max(0,Math.round((15-s)/15*50))}
+    const pick=b=>{clearInterval(tm);gStop();const s=(Date.now()-t0)/1000,ok=b&&b.textContent===it.a;if(ok){right++;score+=100+Math.max(0,Math.round((15-s)/15*50))}
       view.querySelectorAll('.gopt').forEach(x=>{x.disabled=true;if(x.textContent===it.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});
       document.getElementById('gafter').innerHTML=`<p class="gres">${ok?'✅ Right!':b?'❌ Not quite.':'⏰ Time is up.'} ${it.after||''}</p><button class="btn p" type="button" id="gnext">${i+1<items.length?'Next':'See my score'}</button>`;
       document.getElementById('gnext').onclick=()=>{i++;show()}};
@@ -655,11 +667,11 @@ function gWeekly(){view.innerHTML='<p class="empty">Loading this week&#39;s ques
   view.innerHTML=`<a class="back" href="#games">← Games</a><div class="vh"><div><h2>🗓 Weekly 10</h2><p>The same 10 questions for everyone, week of ${esc(fmtD(wk))}. New questions every Monday. Your first try is the one that counts for the Top 10.</p></div></div>
   <p><button class="btn p" type="button" id="gstart">${done?'Play again (practice)':'Start the Weekly 10'}</button></p>`+gBoard('weekly');gBoardWire('weekly');
   document.getElementById('gstart').onclick=()=>{localStorage.setItem('torch-weekly',wk);gQuiz('weekly',items,'🗓 Weekly 10',gWeekly)}})}
-function gPool(){const seen=new Set(),L=[];for(const l of Object.values(D.songs||{}))for(const x of l)if(x.v>=100000&&!seen.has(x.id)){seen.add(x.id);L.push(x)}return L.sort((a,b)=>b.v-a.v)}
+function gPool(){const seen=new Set(),L=[];for(const l of Object.values(D.songs||{}))for(const x of l)if(x.v>=100000&&x.cn==='United States'&&!seen.has(x.id)){seen.add(x.id);L.push(x)}return L.sort((a,b)=>b.v-a.v)}
 function gHigher(){const P=gPool();if(P.length<10){view.innerHTML='<p class="empty">Songs are loading…</p>';return}let streak=0,a=P[Math.floor(Math.random()*P.length)];
   const card=(x,hide)=>`<div class="hlc">${thumb(x)}<b>${esc(songName(x))}</b><small>${esc(x.a)}</small><span class="hlv">${hide?'? views':fmt(x.v)+' views'}</span></div>`;
   const round=()=>{if(st.v!=='games')return;let b;do{b=P[Math.floor(Math.random()*P.length)]}while(b.id===a.id||Math.abs(Math.log((b.v||1)/(a.v||1)))<.05);
-    view.innerHTML=`<a class="back" href="#games">← Games</a><div class="vh"><div><h2>⬆️ Higher or Lower</h2><p>Does the second song have more or fewer YouTube views? Streak: <b>${streak}</b></p></div></div>
+    view.innerHTML=`<a class="back" href="#games">← Games</a><div class="vh"><div><h2>⬆️ Higher or Lower</h2><p>US songs on the TORCH charts. Does the second one have more or fewer YouTube views? Streak: <b>${streak}</b></p></div></div>
     <div class="hlw">${card(a)}<span class="hlvs">VS</span>${card(b,1)}</div><div class="hlb"><button class="btn p" type="button" data-hl="1">⬆ Higher</button><button class="btn p" type="button" data-hl="0">⬇ Lower</button></div><div id="gafter"></div>`;
     view.querySelectorAll('[data-hl]').forEach(btn=>btn.onclick=()=>{const ok=(b.v>a.v)===(btn.dataset.hl==='1');view.querySelectorAll('[data-hl]').forEach(x=>x.disabled=true);view.querySelectorAll('.hlv')[1].textContent=fmt(b.v)+' views';
       if(ok){streak++;document.getElementById('gafter').innerHTML=`<p class="gres">✅ Right! Streak ${streak}.</p><button class="btn p" type="button" id="gnext">Next</button>`;document.getElementById('gnext').onclick=()=>{a=b;round()}}
@@ -667,8 +679,8 @@ function gHigher(){const P=gPool();if(P.length<10){view.innerHTML='<p class="emp
 function gArtist(){const P=gPool().filter(x=>x.a&&!/various/i.test(x.a));if(P.length<40){view.innerHTML='<p class="empty">Songs are loading…</p>';return}
   const top=shuf(P.slice(0,300)).filter((x,i,l)=>l.findIndex(y=>y.k===x.k)===i).slice(0,10);
   const items=top.map(x=>{const same=shuf([...new Set(P.filter(y=>y.k!==x.k&&(y.g===x.g)).map(y=>y.a))]).filter(n=>n!==x.a).slice(0,3);const w=same.length===3?same:shuf([...new Set(P.map(y=>y.a))].filter(n=>n!==x.a)).slice(0,3);
-    return {q:`Who sings "${songName(x)}"?`,a:x.a,w,after:`<a href="${SPG(x)}">Open the song page</a>`}});
-  view.innerHTML=`<a class="back" href="#games">← Games</a><div class="vh"><div><h2>🎤 Guess the Artist</h2><p>10 songs from the TORCH charts. Pick who sings each one. 15 seconds a song.</p></div></div><p><button class="btn p" type="button" id="gstart">Start</button></p>`+gBoard('artist');gBoardWire('artist');
+    return {q:`Who sings "${songName(x)}"?`,a:x.a,w,snd:[x.a,songName(x)],after:`<a href="${SPG(x)}">Open the song page</a>`}});
+  view.innerHTML=`<a class="back" href="#games">← Games</a><div class="vh"><div><h2>🎤 Guess the Artist</h2><p>10 US songs from the TORCH charts. Listen to the sample and pick who sings it. 15 seconds a song.</p></div></div><p><button class="btn p" type="button" id="gstart">Start</button></p>`+gBoard('artist');gBoardWire('artist');
   document.getElementById('gstart').onclick=()=>gQuiz('artist',items,'🎤 Guess the Artist',gArtist)}
 /* Manna Catch: an original phone game. Drag (or arrow keys) to move the basket. */
 function gManna(){view.innerHTML=`<a class="back" href="#games">← Games</a><div class="vh"><div><h2>🍞 Manna Catch</h2><p>Drag the basket to catch the manna (10 points) and golden quail (50). Dodge the stones: 3 hits and it&#39;s over. It gets faster as you go.</p></div></div>
@@ -684,7 +696,7 @@ function gManna(){view.innerHTML=`<a class="back" href="#games">← Games</a><di
     spawn-=dt;if(spawn<=0){spawn=Math.max(260,700-t/60);const r=Math.random();items.push({x:20+Math.random()*(W-40),y:-12,k:r<.07?'q':r<.32+Math.min(.18,t/200000)?'s':'m',v:(0.12+Math.random()*0.08)*sp})}
     for(const it of items){it.y+=it.v*dt;if(it.y>H-50&&it.y<H-14&&Math.abs(it.x-bx)<42){it.hit=1;if(it.k==='s'){lives--;if(navigator.vibrate)navigator.vibrate(80)}else score+=it.k==='q'?50:10}}
     items=items.filter(it=>!it.hit&&it.y<H+20);draw();if(lives<=0){run=false;end();return}requestAnimationFrame(step)};
-  const end=()=>{const sc=Math.min(20000,score);document.getElementById('mov').hidden=false;document.getElementById('mov').innerHTML=`<div class="gend"><h3>${fmt(sc)} points</h3><div id="gsave"></div><button class="btn p" type="button" id="gstart">▶ Play again</button></div>`;document.getElementById('gstart').onclick=start;gSave('manna',sc)};
+  const end=()=>{const sc=Math.min(20000,score);document.getElementById('mov').hidden=false;document.getElementById('mov').innerHTML=`<div class="gend"><h3>${fmt(sc)} points</h3><p class="gbest" id="gbest">${gBestLocal('manna',sc)}</p><div id="gsave"></div><button class="btn p" type="button" id="gstart">▶ Play again</button></div>`;document.getElementById('gstart').onclick=start;gSave('manna',sc)};
   const start=()=>{items=[];score=0;lives=3;t=0;last=0;spawn=0;bx=W/2;run=true;document.getElementById('mov').hidden=true;requestAnimationFrame(step)};
   const mv=e=>{const r=c.getBoundingClientRect(),p=e.touches?e.touches[0]:e;bx=(p.clientX-r.left)/r.width*W};
   c.addEventListener('pointermove',mv);c.addEventListener('touchmove',e=>{e.preventDefault();mv(e)},{passive:false});c.addEventListener('pointerdown',mv);
@@ -1419,7 +1431,7 @@ function tip(){view.innerHTML=`<div class="vh"><div><h2>💡 Send TORCH a news t
   document.getElementById('tipf').onsubmit=e=>{e.preventDefault();const f=e.target,m=document.getElementById('tipm');m.textContent='Sending…';const d={tip:f.t.value.trim(),link:f.u.value.trim(),anonymous:f.anon.checked,torchbearer:TB&&TB.name||''};
     Promise.allSettled([sbSave('Torch news tip',d,f.e.value.trim()),fetch('https://formsubmit.co/ajax/'+SUBMIT_TO,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'TORCH news tip',...d,email:f.e.value.trim()})})]).then(r=>{if(r.some(x=>x.status==='fulfilled'&&(!x.value||x.value.ok!==false))){f.reset();m.textContent='Thank you. Your tip was sent to the TORCH team.';try{gtag('event','news_tip')}catch(_){}}else m.textContent='That did not send. Please try again in a minute.'})}}
 
-function render(){T(VT[st.v]);
+function render(){if(typeof gStop==="function")gStop();T(VT[st.v]);
   {const pg=st.v+location.hash;if(pg!==_lastPage){_lastPage=pg;if(!(st.v==='symbols'&&st.sy))scrollTo(0,0)}}
   document.querySelectorAll('.nav a,.side a[data-v]').forEach(a=>{if(a.dataset.v===st.v||(a.dataset.v==='songs'&&st.v==='song')||(a.dataset.v==='news'&&(st.v==='media'||st.v==='outlet')&&a.closest('.side')))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   const CV=['album','song','songs','artists','rising','new','media','creators','producers','labels','label','shorts','churches','hymns','hymn','countries','artist','outlet','producer'];if(CV.includes(st.v))document.getElementById('ddb').dataset.on=1;else delete document.getElementById('ddb').dataset.on;
