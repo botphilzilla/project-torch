@@ -6,6 +6,9 @@ Deezer never carried. Two sources:
   Hip-Hop artists are read, about 150 a night, each refreshed monthly. Cache: data/mixtapes_wiki.json.
 - data/mixtapes.csv: hand-added mixtapes (key,title,year,as,url), for ones Wikipedia doesn't list.
 A mixtape released under a former name (data/aliases.csv) shows "as <name>" when the source says so.
+Philip (Dec 20): list a mixtape only when it is NOT on streaming. Each title is checked on Deezer's album search
+(cache data/mixtapes_stream.json, rechecked monthly); a match by the same artist drops it. Magazine names that
+Wikipedia tables put in italics (Billboard, XXL...) are not mixtapes and are dropped, and so are links to other pages.
 """
 import csv, json, os, re, time, unicodedata, urllib.parse, urllib.request
 from datetime import date
@@ -20,6 +23,10 @@ UA = {"User-Agent": "TorchChartsBot/1.0 (https://torchcharts.com; discographies)
 BUDGET = int(os.environ.get("MIXTAPE_BUDGET", "150"))
 SECONDS = int(os.environ.get("MIXTAPE_SECONDS", "300"))
 REFRESH_DAYS = 30
+STREAM = ROOT / "data/mixtapes_stream.json"
+JUNK = {norm_ for norm_ in ["billboard", "rollingstone", "hiphopdx", "xxl", "rapzilla", "pitchfork", "allmusic", "complex",
+        "vibe", "thesource", "jesusfreakhideout", "crossrhythms", "christianitytoday", "newreleasetoday", "cmcentral",
+        "rapreviews", "exclaim", "spin", "theguardian", "uproxx", "datpiff", "livemixtapes", "billboard200", "topgospelalbums"]}
 
 
 def api(params):
@@ -111,6 +118,26 @@ def relevant(text):
     return bool(re.search(r"rapper|hip[ -]hop", text, re.I) and re.search(r"christian|gospel|reach records|116|holy hip", text, re.I))
 
 
+def on_streaming(artist, title, cache, today):
+    """True if Deezer has an album/EP/single with this title by this artist (so it isn't a free-only mixtape)."""
+    key = norm(artist) + "|" + norm(title)
+    c = cache.get(key)
+    if c and (today - date.fromisoformat(c["t"])).days < REFRESH_DAYS:
+        return c["s"]
+    q = urllib.parse.urlencode({"q": f'artist:"{artist}" album:"{title}"', "limit": 10})
+    try:
+        j = json.loads(urllib.request.urlopen(urllib.request.Request("https://api.deezer.com/search/album?" + q, headers=UA), timeout=20).read())
+        time.sleep(0.15)
+    except Exception:
+        return c["s"] if c else None
+    t = norm(re.sub(r"\s*[\(\[].*?[\)\]]", "", title))
+    hit = any(norm((a.get("artist") or {}).get("name")) == norm(artist)
+              and (norm(re.sub(r"\s*[\(\[].*?[\)\]]", "", a.get("title") or "")) == t or norm(a.get("title")) == norm(title))
+              for a in j.get("data") or [])
+    cache[key] = {"t": today.isoformat(), "s": hit}
+    return hit
+
+
 def main():
     arts = {r["key"]: r for r in csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8"))}
     ali = list(csv.DictReader(open(ROOT / "data/aliases.csv", encoding="utf-8"))) if (ROOT / "data/aliases.csv").exists() else []
@@ -173,6 +200,30 @@ def main():
             if (r.get("url") or "").strip():
                 it["u"] = r["url"].strip()
             l.append(it)
+    # Drop magazine names, wrong links, and anything that is on streaming services.
+    sc = json.loads(STREAM.read_text(encoding="utf-8")) if STREAM.exists() else {}
+    dropped = 0
+    for k in list(out):
+        keep = []
+        for x in out[k]:
+            if norm(x["ti"]) in JUNK:
+                dropped += 1
+                continue
+            if x.get("u") and x["src"] == "Wikipedia":
+                page = norm(urllib.parse.unquote(x["u"].rsplit("/wiki/", 1)[-1]).split("(")[0])
+                if not (page and (page in norm(x["ti"]) or norm(x["ti"]) in page)):
+                    x.pop("u")
+            names = [arts[k]["artist"]] + FK.get(k, [])
+            if any(on_streaming(n, x["ti"], sc, today) for n in names):
+                dropped += 1
+                continue
+            keep.append(x)
+        if keep:
+            out[k] = keep
+        else:
+            del out[k]
+    STREAM.write_text(json.dumps(sc, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+    print(f"mixtapes: dropped {dropped} (on streaming or not a mixtape)")
     for l in out.values():
         l.sort(key=lambda x: -(x.get("y") or 0))
         for x in l:
