@@ -134,14 +134,16 @@ jobs:
       - name: Weekly TORCH email issue (preview page until an email service is picked)
         run: python scripts/newsletter.py || echo "newsletter failed"
       - name: Church livestream viewer history (from the live branch, kept for later reports)
-        run: git fetch -q --depth 1 origin live && git show origin/live:history.json > data/church_live.json || echo "no live history yet"
+        run: git fetch -q --depth 1 origin live && { git show origin/live:history.json > data/church_live.json; git show origin/live:totals.json > data/church_live_totals.json; } || echo "no live history yet"
+      - name: TORCH Pulse grand totals (music views, church livestream viewers)
+        run: python scripts/totals.py || echo "totals failed"
       - name: Shrink older daily snapshots
         run: python scripts/prune.py
       - name: Save snapshot and history
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/records.json site/news.json site/radar.json site/mixtapes.json site/apple.json site/disco site/disco_index.json site/events.json site/newsletter site/scripture.json site/church_songs.json site/bible; do [ -e "$f" ] && git add "$f"; done
+          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/records.json site/news.json site/radar.json site/mixtapes.json site/apple.json site/disco site/disco_index.json site/events.json site/newsletter site/scripture.json site/church_songs.json site/pulse.json site/bible; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
           git pull --rebase --autostash -X theirs origin main
           git push

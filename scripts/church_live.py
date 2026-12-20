@@ -16,6 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 API = "https://www.googleapis.com/youtube/v3/"
+US = set()  # churches in the United States, for the America totals
 UA = {"User-Agent": "TORCH charts (https://torchcharts.com)"}
 
 
@@ -28,6 +29,7 @@ def get(url, raw=False):
 def churches():
     """church key -> YouTube channel id, from outlets.csv and the newest outlet snapshot."""
     rows = [r for r in csv.DictReader((ROOT / "data/outlets.csv").open(encoding="utf-8")) if r.get("section") == "churches"]
+    US.update(r["key"] for r in rows if r.get("country") == "United States")
     out = {r["key"]: r["youtube"].strip() for r in rows if r.get("youtube", "").strip().startswith("UC")}
     snaps = sorted((ROOT / "data/outlet_snapshots").glob("*.json"))
     if snaps:
@@ -140,7 +142,35 @@ def main():
         soon.pop(k, None)
     (d / "state.json").write_text(json.dumps(state, sort_keys=True, indent=0), encoding="utf-8")
     (d / "history.json").write_text(json.dumps(hist, ensure_ascii=False, sort_keys=True, indent=0), encoding="utf-8")
-    (d / "live.json").write_text(json.dumps({"asof": stamp, "live": live, "soon": soon}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # Grand totals (never per church): everyone watching church live right now, and each day's viewership count,
+    # the sum of every stream's peak viewers that day (Central time), for the US and for all churches.
+    tot = load("totals.json", {"pts": [], "days": {}})
+    us = sum(l["n"] or 0 for k, l in live.items() if k in US)
+    al = sum(l["n"] or 0 for l in live.values())
+    tot["pts"] = [p for p in tot["pts"] if p[0] >= (now - timedelta(days=60)).strftime("%Y-%m-%dT%H:%M:%SZ")]
+    tot["pts"].append([stamp, us, sum(1 for k in live if k in US), al, len(live)])
+    from zoneinfo import ZoneInfo
+    ct = ZoneInfo("America/Chicago")
+    days = {}
+    for v, h in hist.items():
+        try:
+            day = datetime.fromisoformat(h["s"].replace("Z", "+00:00")).astimezone(ct).date().isoformat()
+        except ValueError:
+            continue
+        x = days.setdefault(day, {"us": 0, "us_n": 0, "all": 0, "all_n": 0})
+        x["all"] += h["pk"]
+        x["all_n"] += 1
+        if h["k"] in US:
+            x["us"] += h["pk"]
+            x["us_n"] += 1
+    for p in tot["pts"]:  # the most people watching at once that day
+        day = datetime.fromisoformat(p[0].replace("Z", "+00:00")).astimezone(ct).date().isoformat()
+        if day in days:
+            days[day]["us_max"] = max(days[day].get("us_max", 0), p[1])
+            days[day]["all_max"] = max(days[day].get("all_max", 0), p[3])
+    tot["days"] = days
+    (d / "totals.json").write_text(json.dumps(tot, separators=(",", ":")), encoding="utf-8")
+    (d / "live.json").write_text(json.dumps({"asof": stamp, "live": live, "soon": soon, "tot": {"us": us, "us_n": sum(1 for k in live if k in US), "all": al, "all_n": len(live)}}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"church live: {len(ch)} churches, {len(todo)} videos checked, {len(live)} live now, {len(soon)} starting within 24h")
 
 
