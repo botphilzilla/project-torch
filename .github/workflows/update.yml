@@ -87,6 +87,8 @@ jobs:
           rm -rf .git
       - name: Build the charts
         run: python scripts/build.py && python scripts/build_media.py
+      - name: Fans also like (similar artists from collabs, label, subgenre, country and size)
+        run: python scripts/similar.py || echo "similar failed"
       - name: Tour dates from artists' own websites and Christian tour promoters (schema.org event data, robots.txt respected)
         if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
         run: python scripts/tour_pages.py || echo "tour pages failed"
