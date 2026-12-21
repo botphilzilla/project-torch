@@ -1927,7 +1927,11 @@ const sbSave=(kind,data,email)=>fetch(SB_URL+'/rest/v1/submissions',{method:'POS
 /* Beta activity: log each page a tester opens, by their Cloudflare Access login email (supabase/beta_seen.sql). Access itself is the lock. */
 (()=>{let N=null;try{N=JSON.parse(localStorage.getItem('torch-nda')||'null')}catch(e){}let em=N&&N.e||'',last='';
 const ping=()=>{if(!em)return;const pg=location.hash||'#home';if(pg===last)return;last=pg;fetch(SB_URL+'/rest/v1/rpc/beta_seen',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({e:em,p:pg,s:innerWidth+'x'+innerHeight})}).catch(()=>{})};
-fetch('/cdn-cgi/access/get-identity',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.email)em=String(j.email).toLowerCase()}).catch(()=>{}).finally(()=>{ping();addEventListener('hashchange',ping)})})();
+fetch('/cdn-cgi/access/get-identity',{credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.email)em=String(j.email).toLowerCase();
+/* Philip (Dec 21): everyone MUST sign the NDA. The local flag isn't enough: check the signed record for this login, and send them to sign if there's none. */
+if(!em||(N&&N.ok===em))return;return fetch(SB_URL+'/rest/v1/rpc/beta_nda_signed',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({e:em})}).then(r=>r.ok?r.json():null).then(ok=>{
+if(ok===true){try{localStorage.setItem('torch-nda',JSON.stringify(Object.assign({},N||{},{e:em,ok:em})))}catch(e){}}
+else if(ok===false){try{localStorage.removeItem('torch-nda')}catch(e){}location.replace('beta/?next='+encodeURIComponent(location.hash))}})}).catch(()=>{}).finally(()=>{ping();addEventListener('hashchange',ping)})})();
 /* Beta Feedback button: on every page, saves to Supabase submissions (+ optional screenshot to the private "feedback" bucket). */
 const NDA=(()=>{try{return JSON.parse(localStorage.getItem('torch-nda')||'null')}catch(e){return null}})();
 function fbOpen(){if(document.getElementById('fbm'))return;let rate=0;const m=document.createElement('div');m.id='fbm';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Beta feedback');
