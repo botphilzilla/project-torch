@@ -637,6 +637,44 @@ null
 ],
 "t": "CityWorship: The Joy // Leonard Fang @City Harvest Church"
 },
+"AEviI0jUICo": {
+"k": "liberty-evangelical-free-church",
+"p": "2026-12-13",
+"s": [
+[
+"Joy to the World / Shout for Joy",
+"Lincoln Brewster",
+""
+],
+[
+"O Come, O Come, Emmanuel",
+"Traditional",
+""
+],
+[
+"What Child Is This?",
+"William Chatterton Dix",
+""
+],
+[
+"O Come, All Ye Faithful",
+"John Francis Wade",
+""
+],
+[
+"Glory to God Forever",
+"Steve Fee",
+""
+],
+[
+"Doxology",
+"Thomas Ken",
+""
+]
+],
+"src": "gemini",
+"t": "12-13-26 Worship Service"
+},
 "AJAjvtPasKQ": {
 "k": "christ-the-servant-catholic-church",
 "p": "2026-10-24",
@@ -841,6 +879,44 @@ null
 ],
 "t": "Sunday, November 22, 2026"
 },
+"CJxzW-sYwGw": {
+"k": "strawbridge-united-methodist-church",
+"p": "2026-12-13",
+"s": [
+[
+"Angels We Have Heard On High",
+"Arnold Sherman",
+""
+],
+[
+"There's a Time",
+"",
+""
+],
+[
+"Of the Father's Love Begotten",
+"",
+""
+],
+[
+"O Come, All You Unfaithful",
+"",
+""
+],
+[
+"Peace Will Come",
+"Lloyd Larson",
+""
+],
+[
+"Jesus, Oh What a Wonderful Child",
+"Traditional",
+""
+]
+],
+"src": "gemini",
+"t": "Sunday Worship 11:05 AM | December 13, 2026 | Strawbridge UMC | Kingwood, TX"
+},
 "CjrxmmZSuws": {
 "k": "first-baptist-church-new-port-richey",
 "p": "2026-12-20",
@@ -885,6 +961,34 @@ null
 ]
 ],
 "t": "You Can Have Everything You Ever Wanted and Still Feel Empty"
+},
+"EKBcw9Nc9ig": {
+"k": "heritage-baptist-arlington",
+"p": "2026-12-20",
+"s": [
+[
+"Beautiful Star of Bethlehem",
+"R. Fisher",
+""
+],
+[
+"Away in a Manger",
+"James R. Murray",
+""
+],
+[
+"Me on Your Mind",
+"Matthew West",
+""
+],
+[
+"O Holy Night",
+"Adolphe Adam",
+""
+]
+],
+"src": "gemini",
+"t": "\"Jesus the Lamb of God\": 12/20/26 Sunday AM Service at Heritage Baptist Church"
 },
 "Eq1IdZ7rjQU": {
 "k": "victory-church",
@@ -953,6 +1057,19 @@ null
 ]
 ],
 "t": "CityWorship: Reasons // Serina Perera @City Harvest Church"
+},
+"G2EWVIOddmM": {
+"k": "the-river-new-kensington",
+"p": "2026-12-13",
+"s": [
+[
+"Praise the Father, Praise the Son",
+"Chris Tomlin",
+""
+]
+],
+"src": "gemini",
+"t": "The River 15068 Online Service for December 13, 2026"
 },
 "GKkbXObn2og": {
 "k": "trinity-church-boyertown",
@@ -1246,6 +1363,24 @@ null
 ],
 "t": "\"A Baby Has Come\" - the Praise Band at Palma Ceia Presbyterian Church"
 },
+"K8sYt_oEEHQ": {
+"k": "heritage-baptist-arlington",
+"p": "2026-12-13",
+"s": [
+[
+"Go Tell It on the Mountain",
+"John Wesley Work Jr.",
+""
+],
+[
+"Hark! The Herald Angels Sing",
+"Charles Wesley",
+""
+]
+],
+"src": "gemini",
+"t": "\"The Savior's Promise\": 12/13/26 Sunday PM Service at Heritage Baptist Church"
+},
 "KaIbwIWjD7g": {
 "k": "washington-national-cathedral",
 "p": "2026-12-20",
@@ -1393,6 +1528,19 @@ null
 ]
 ],
 "t": "Listen to Him — September 20, 2026"
+},
+"LG-tskq9c_Q": {
+"k": "world-changers-church-international",
+"p": "2026-12-16",
+"s": [
+[
+"Holy Forever",
+"Bethel Music",
+""
+]
+],
+"src": "gemini",
+"t": "The Power of Intimacy - Wednesday Service"
 },
 "LIA0VGvolRM": {
 "k": "concord-baptist-farmville",
@@ -1882,6 +2030,11 @@ null
 "",
 "",
 3230
+],
+[
+"Away in a Manger",
+"James R. Murray",
+""
 ]
 ],
 "t": "\"Christmas Program: Bethlehem Census Chaos\": 12/20/26 Sunday PM Service at Heritage Baptist Church"
@@ -2279,6 +2432,47 @@ null
 ],
 "t": "The Christmas Question | Part 1 | Andy Stanley"
 },
+"WUJPulajHdU": {
+"k": "strawbridge-united-methodist-church",
+"p": "2026-12-20",
+"s": [
+[
+"Sing to the King",
+"Billy Foote and Charles Silvester Horne",
+""
+],
+[
+"Yes He Can",
+"Cain",
+""
+],
+[
+"There's Nothing That Our God Can't Do",
+"Passion",
+""
+],
+[
+"Come, Thou Long-Expected Jesus",
+"Charles Wesley",
+""
+]
+],
+"src": "gemini",
+"t": "Sunday Worship 11:05 AM | December 20, 2026 | Strawbridge UMC | Kingwood, TX"
+},
+"WrkRTwC7GUg": {
+"k": "world-changers-church-international",
+"p": "2026-12-13",
+"s": [
+[
+"He Lives",
+"Alfred Henry Ackley",
+""
+]
+],
+"src": "gemini",
+"t": "How to Continue in Communion with God Pt. 3 - Sunday Service"
+},
 "XZ2KnMI-QYU": {
 "k": "north-point",
 "p": "2026-11-09",
@@ -2365,6 +2559,29 @@ null
 ]
 ],
 "t": "Sunday Service - 12/20/2026 - 11:15 am"
+},
+"Y1oQT9sJFjY": {
+"k": "ebenezer-baptist-greensboro",
+"p": "2026-12-13",
+"s": [
+[
+"There Is None Like You",
+"Lenny LeBlanc",
+""
+],
+[
+"Alpha and Omega",
+"Erasmus Mutambira",
+""
+],
+[
+"Emmanuel",
+"Norman Hutchins",
+""
+]
+],
+"src": "gemini",
+"t": "Sunday Service December 13, 2026 \"Walk Worthy\""
 },
 "Y77EqTrnQiY": {
 "k": "brooklyn-tabernacle",
@@ -2655,6 +2872,21 @@ null
 "",
 "",
 1588
+],
+[
+"Every Praise",
+"Hezekiah Walker",
+""
+],
+[
+"Cornerstone",
+"Hillsong Worship",
+""
+],
+[
+"O Come, All Ye Faithful",
+"John Francis Wade",
+""
 ]
 ],
 "t": "Nine Life-Changing Words | Pastor Jim Cymbala | Sunday Service | The Brooklyn Tabernacle"
@@ -2740,6 +2972,44 @@ null
 ],
 "t": "Christmas Chill Vol.2 | Planetshakers Official Video"
 },
+"bl1X52oVNPo": {
+"k": "strawbridge-united-methodist-church",
+"p": "2026-12-13",
+"s": [
+[
+"Angels We Have Heard on High",
+"Arnold Sherman",
+""
+],
+[
+"We Will Walk",
+"",
+""
+],
+[
+"Of the Father's Love Begotten",
+"",
+""
+],
+[
+"O Come, O Come, Emmanuel",
+"",
+""
+],
+[
+"Peace Will Come",
+"Lloyd Larson",
+""
+],
+[
+"Jesus, Oh What a Wonderful Child",
+"Traditional",
+""
+]
+],
+"src": "gemini",
+"t": "Sunday Worship 9:00 AM | December 13, 2026 | Strawbridge UMC | Kingwood, TX"
+},
 "c8C9_6x0PXk": {
 "k": "rhema-bible-church",
 "p": "2026-12-20",
@@ -2762,6 +3032,57 @@ null
 ],
 "src": "gemini",
 "t": "Sunday Service | Pastor Kabelo Mabalane | 20 December 2026 | Rhema Bible Church"
+},
+"cZt1xshNJBs": {
+"k": "living-evidence-church",
+"p": "2026-12-13",
+"s": [
+[
+"Hark! The Herald Angels Sing",
+"Charles Wesley",
+""
+],
+[
+"King of Heaven",
+"Paul Baloche",
+""
+],
+[
+"Here's My Heart",
+"Crowder",
+""
+],
+[
+"Honey in the Rock",
+"Brooke Ligertwood",
+""
+]
+],
+"src": "gemini",
+"t": "Worship Service | 12-13-26 | Living Evidence Church"
+},
+"cn__4hxQ2d4": {
+"k": "heart-of-man-spirit-fire-church",
+"p": "2026-12-13",
+"s": [
+[
+"I'll Praise in the Valley",
+"The Erwins",
+""
+],
+[
+"10,000 Reasons (Bless the Lord)",
+"Matt Redman",
+""
+],
+[
+"O Little Town of Bethlehem",
+"Phillips Brooks",
+""
+]
+],
+"src": "gemini",
+"t": "12-13-26 Sunday Full Service"
 },
 "dkDTGLDZt7o": {
 "k": "trinity-united-church-of-christ",
@@ -2913,6 +3234,112 @@ null
 ]
 ],
 "t": "10-4-26 Service Flow"
+},
+"f4KQ1p_crVw": {
+"k": "st-francis-of-assisi-episcopal-church",
+"p": "2026-12-20",
+"s": [
+[
+"O Come, All Ye Faithful",
+"John Francis Wade",
+""
+],
+[
+"Angels We Have Heard on High",
+"James Chadwick",
+""
+],
+[
+"Hark! The Herald Angels Sing",
+"Charles Wesley",
+""
+],
+[
+"Silent Night",
+"Franz Xaver Gruber",
+""
+],
+[
+"Joy to the World",
+"Isaac Watts",
+""
+],
+[
+"Away in a Manger",
+"James R. Murray",
+""
+],
+[
+"The First Noel",
+"William Sandys",
+""
+],
+[
+"It Came Upon the Midnight Clear",
+"Edmund Sears",
+""
+],
+[
+"O Little Town of Bethlehem",
+"Phillips Brooks",
+""
+],
+[
+"What Child Is This?",
+"William Chatterton Dix",
+""
+],
+[
+"God Rest Ye Merry, Gentlemen",
+"Traditional",
+""
+],
+[
+"We Three Kings",
+"John Henry Hopkins Jr.",
+""
+],
+[
+"Good Christian Men, Rejoice",
+"John Mason Neale",
+""
+],
+[
+"O Holy Night",
+"Adolphe Adam",
+""
+],
+[
+"Go Tell It on the Mountain",
+"John Wesley Work Jr.",
+""
+]
+],
+"src": "gemini",
+"t": "Carol's Carols on the Carillon - Dec. 2026"
+},
+"fJbAvfqeSiE": {
+"k": "groveport-united-methodist-church",
+"p": "2026-12-13",
+"s": [
+[
+"O Little Town of Bethlehem",
+"Phillips Brooks",
+""
+],
+[
+"What Child Is This",
+"William Chatterton Dix",
+""
+],
+[
+"Sanctuary",
+"John W. Thompson and Randy Scruggs",
+""
+]
+],
+"src": "gemini",
+"t": "December 13 Service"
 },
 "fMVdOVSqZw4": {
 "k": "trinity-church-boyertown",
@@ -3531,6 +3958,39 @@ null
 ],
 "t": "Carols at Hillsong: The Christmas Story"
 },
+"l079NK0fKhg": {
+"k": "shiloh-church",
+"p": "2026-12-20",
+"s": [
+[
+"King of Glory",
+"Todd Dulaney",
+""
+],
+[
+"O Come, O Come, Emmanuel",
+"Traditional",
+""
+],
+[
+"Living Word",
+"Shiloh Church",
+""
+],
+[
+"O Come, All Ye Faithful",
+"John Francis Wade",
+""
+],
+[
+"O Holy Night",
+"Adolphe Adam",
+""
+]
+],
+"src": "gemini",
+"t": "9:30am Shiloh Church Oakland Service"
+},
 "lO_YdbUMNe4": {
 "k": "city-harvest-church",
 "p": "2026-12-16",
@@ -3556,6 +4016,39 @@ null
 ]
 ],
 "t": "Emerge: Thank God I’m Free // Charmaine Teo @City Harvest Church"
+},
+"leKUCpH9G50": {
+"k": "heart-of-man-spirit-fire-church",
+"p": "2026-12-20",
+"s": [
+[
+"O Come, All Ye Faithful",
+"John Francis Wade",
+""
+],
+[
+"Angels We Have Heard on High",
+"James Chadwick",
+""
+],
+[
+"I'll Praise in the Valley",
+"The Erwins",
+""
+],
+[
+"Here I Am to Worship",
+"Tim Hughes",
+""
+],
+[
+"Lord, You Are More Precious Than Silver",
+"Lynn DeShazo",
+""
+]
+],
+"src": "gemini",
+"t": "12-20-26 Sunday Full Service"
 },
 "mCg3jL8qppE": {
 "k": "first-baptist-church-new-port-richey",
@@ -4038,6 +4531,24 @@ null
 ],
 "t": "Worship Service | 12-20-26 | Living Evidence Church"
 },
+"qnIy2gBi5bw": {
+"k": "paradise-valley-baptist-church",
+"p": "2026-12-20",
+"s": [
+[
+"Come, Thou Long-Expected Jesus",
+"Charles Wesley",
+""
+],
+[
+"O Come, All Ye Faithful",
+"John Francis Wade",
+""
+]
+],
+"src": "gemini",
+"t": "Sunday Church Service | Phoenix, AZ | December 20, 2026 \"Born To Be With Us\" (Matthew 1:18-23)"
+},
 "rYbI00YDGsk": {
 "k": "cornerstone-church",
 "p": "2026-12-20",
@@ -4462,6 +4973,69 @@ null
 "src": "gemini",
 "t": "Sunday Morning LIVE at Cornerstone Church - 8:30 am- December 20th 2026"
 },
+"vOGE9MgKleE": {
+"k": "church-of-pentecost",
+"p": "2026-12-18",
+"s": [
+[
+"Yeda Wo Ase Nyame",
+"The Church of Pentecost",
+""
+],
+[
+"It Is Raining All Around Me",
+"The Church of Pentecost",
+""
+],
+[
+"One Thing We Ask Of You",
+"The Church of Pentecost",
+""
+],
+[
+"Glory Glory Lord",
+"The Church of Pentecost",
+""
+],
+[
+"The Glory Of The Lord Is Coming Down",
+"The Church of Pentecost",
+""
+],
+[
+"Hallelujah To God Most High",
+"The Church of Pentecost",
+""
+],
+[
+"Ewo Ho Ma Yen Wo Akwan Nyina Mu",
+"The Church of Pentecost",
+""
+],
+[
+"Obiaa",
+"The Church of Pentecost",
+""
+],
+[
+"Bless The Lord O My Soul",
+"The Church of Pentecost",
+""
+],
+[
+"Your Name Is Great",
+"The Church of Pentecost",
+""
+],
+[
+"What A Mighty God We Serve",
+"The Church of Pentecost",
+""
+]
+],
+"src": "gemini",
+"t": "Special Sunday Evening Service | 13 DECEMBER 2026"
+},
 "vjW_CSiJnR0": {
 "k": "faithful-central-bible-church",
 "p": "2026-12-20",
@@ -4703,6 +5277,24 @@ null
 ],
 "t": "Worship for September 27 at Napa United Methodist Church"
 },
+"yD6r479_liY": {
+"k": "faith-promise-church",
+"p": "2026-12-15",
+"s": [
+[
+"All Creation Sing (Joy To The World)",
+"Faith Promise",
+""
+],
+[
+"O Come All Ye Faithful",
+"Faith Promise",
+""
+]
+],
+"src": "gemini",
+"t": "Christmas Eve Service Flow 2026"
+},
 "yQG2QvyyAdc": {
 "k": "grace-hills-church",
 "p": "2026-11-29",
@@ -4835,6 +5427,39 @@ null
 ],
 "src": "gemini",
 "t": "Christmas With Flatirons 2026"
+},
+"zWA1yRjU6gY": {
+"k": "groveport-united-methodist-church",
+"p": "2026-12-20",
+"s": [
+[
+"O Come, All Ye Faithful",
+"John Francis Wade",
+""
+],
+[
+"Hark! The Herald Angels Sing",
+"Charles Wesley",
+""
+],
+[
+"Sanctuary",
+"John Thompson and Randy Scruggs",
+""
+],
+[
+"Praise God, from Whom All Blessings Flow",
+"Thomas Ken",
+""
+],
+[
+"Soon and Very Soon",
+"Andraé Crouch",
+""
+]
+],
+"src": "gemini",
+"t": "December 20 Service"
 },
 "zbk_yRScFE0": {
 "k": "calvary-chapel-costa-mesa",
