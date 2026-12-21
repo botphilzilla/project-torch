@@ -1,18 +1,110 @@
 {
- "4Qa2GH7GzV8": {
-  "at": "2026-12-21",
-  "m": "gemini-3.5-flash",
-  "n": 5,
-  "tok": 183946
- },
- "B3VjsIRo-oo": {
-  "at": "2026-12-21",
-  "m": "gemini-3.5-flash",
-  "n": 5,
-  "tok": 184070
- },
- "XfdtZJC_rRU": {
-  "at": "2026-12-21",
-  "n": "skip: description already lists the songs"
- }
+"1tkgnqED6vU": {
+"at": "2026-12-21",
+"n": "skip: description already lists the songs"
+},
+"3_R-utYP1uo": {
+"at": "2026-12-21",
+"n": "skip: not public on YouTube"
+},
+"4Qa2GH7GzV8": {
+"at": "2026-12-21",
+"m": "gemini-3.5-flash",
+"n": 5,
+"tok": 183946
+},
+"8nCrkxlnJEw": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 3,
+"tok": 183934
+},
+"B3VjsIRo-oo": {
+"at": "2026-12-21",
+"m": "gemini-3.5-flash",
+"n": 5,
+"tok": 184070
+},
+"I5GRFIlVNns": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 3,
+"tok": 183861
+},
+"Oel2mXhyNPU": {
+"at": "2026-12-21",
+"n": "skip: not public on YouTube"
+},
+"T1llHxLCwso": {
+"at": "2026-12-21",
+"n": "skip: description already lists the songs"
+},
+"XfdtZJC_rRU": {
+"at": "2026-12-21",
+"n": "skip: description already lists the songs"
+},
+"Y77EqTrnQiY": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 11,
+"tok": 184320
+},
+"dkDTGLDZt7o": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 6,
+"tok": 184029
+},
+"fMVdOVSqZw4": {
+"at": "2026-12-21",
+"n": "skip: description already lists the songs"
+},
+"h3LBsGQBUD8": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 3,
+"tok": 183895
+},
+"h9mT63RMKg4": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 3,
+"tok": 183864
+},
+"iNHp-vNE8V4": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 5,
+"tok": 180158
+},
+"ka8554uK0js": {
+"at": "2026-12-21",
+"n": "skip: description already lists the songs"
+},
+"p49PH93oXoc": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 2,
+"tok": 183847
+},
+"p5CYjDh1eXE": {
+"at": "2026-12-21",
+"n": "skip: description already lists the songs"
+},
+"pUMA2YEgjQ8": {
+"at": "2026-12-21",
+"n": "skip: not public on YouTube"
+},
+"qaep0lPmlCw": {
+"at": "2026-12-21",
+"n": "skip: description already lists the songs"
+},
+"tB1t2GQyJo4": {
+"at": "2026-12-21",
+"n": "skip: description already lists the songs"
+},
+"xF_597rwSJE": {
+"at": "2026-12-21",
+"n": "skip: description already lists the songs"
+}
 }
