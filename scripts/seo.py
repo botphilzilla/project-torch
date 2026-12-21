@@ -1,154 +1,230 @@
-"""Static pages for search engines and link previews, plus sitemap.xml and robots.txt.
+"""Clean links + search-engine pages (Philip, Dec 21): torchcharts.com/skillet, torchcharts.com/skillet/monster, ...
 
-The site itself is one page with #routes, which search engines don't index one by one. This
-writes a small real page for each artist, hymn, record label, media outlet and the events list
-under site/p/, with its own title, description, Open Graph tags and schema.org JSON-LD, and a
-button into the full page on Torch.
+Search engines and AI crawlers mostly treat "#" links as one page, so every artist, song, chart, hymn, record label,
+media outlet, creator, church and the events list gets a real address. The pages are made on request by the Cloudflare
+Pages Function in functions/[[path]].js: it looks the address up in small route files written here, fills the normal
+TORCH page with that page's title, description, preview image, schema.org data and the facts as plain HTML (so a
+crawler reads them without running the app), and the app then opens the same page for people.
 
-While Torch is in beta (INDEX = False) the pages carry noindex like the main site. Flip INDEX
-to True once the domain is live and set BASE to it.
+Written for the deploy only (not saved to the repo):
+  site/seo/r/<xx>.json  address -> what it is (256 shards, so a page loads only a few KB)
+  site/seo/k/<xx>.json  artist key -> [artist address, {video id: song address}] (Share buttons + old /p/ links)
+  site/seo/c/<chart>.json  chart pages
+  site/sitemap.xml (+ sitemap-N.xml), robots.txt, llms.txt
+
+While TORCH is in beta, INDEX = False: index.html keeps noindex, so every page does too, and Cloudflare Access still
+locks the site. At launch set INDEX = True here and remove the robots noindex tag in site/index.html.
 """
-import html, json, re
+import json, re, shutil, unicodedata
+from urllib.parse import quote
+from collections import defaultdict
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 BASE = "https://torchcharts.com/"
 INDEX = False
-OUT = SITE / "p"
-
-
-def e(s):
-    return html.escape(str(s or ""), quote=True)
+OUT = SITE / "seo"
+# Top-level names used by files, folders or other page types: an artist with one of these names gets "-music"
+RESERVED = {"seo", "app", "p", "artists", "disco", "videos", "brand", "beta", "request", "shop", "games", "design", "embed",
+            "bible", "newsletter", "vendor", "awlogos", "xr", "charts", "hymns", "labels", "media", "creators", "churches",
+            "events", "news", "song", "songs", "artist", "album", "albums", "search", "about", "contact", "submit", "promote",
+            "account", "torchbearer", "feed", "tip", "videos", "lyrics", "shorts", "producers", "rising", "new", "pulse",
+            "buzz", "podcasts", "versus", "compare", "admin", "index", "sitemap", "robots", "llms", "favicon", "manifest",
+            "checkout", "campaign", "countries", "insight", "thanks", "symbols", "churchsongs", "topic", "home", "api", "cdn-cgi"}
+VERSION_TAGS = ["live", "acoustic", "remix", "radio-edit", "extended", "reprise", "instrumental", "lyric", "visualizer",
+                "spanish", "espanol", "piano", "demo", "cover", "audio", "performance", "session", "medley", "karaoke"]
 
 
 def slug(t):
+    t = unicodedata.normalize("NFKD", str(t or "")).encode("ascii", "ignore").decode()
+    t = t.replace("&", " and ").replace("'", "").replace("’", "")
+    return re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")[:80].strip("-")
+
+
+def hslug(t):  # same as the app's hymn links
     return re.sub(r"[^a-z0-9]+", "-", str(t).lower()).strip("-")
 
 
-def fmt(n):
-    n = n or 0
-    for d, s in ((1e9, "B"), (1e6, "M"), (1e3, "K")):
-        if n >= d:
-            return f"{n / d:.1f}".rstrip("0").rstrip(".") + s
-    return str(int(n))
+def song_name(t, a):
+    """Same as the app's songName(): drop '(Official Video)' etc. and the 'Artist - ' in front."""
+    c = re.sub(r"\s*[\(\[][^\)\]]*(official|video|lyric|audio|visuali|ao vivo|live|clipe)[^\)\]]*[\)\]]", "", str(t), flags=re.I)
+    c = re.split(r"\s+[-–|]\s+", c)
+    return (" - ".join(c[1:]) if len(c) > 1 and str(a).lower()[:4] in c[0].lower() else c[0]).strip() or str(t)
 
 
-CSS = """body{margin:0;background:#0F172A;color:#F8FAFC;font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-a{color:#FFB800}.w{max-width:860px;margin:0 auto;padding:22px 20px 60px}header{display:flex;align-items:center;gap:10px;margin-bottom:26px}
-header img{height:34px}header b{font-size:22px;letter-spacing:.06em}h1{font-size:40px;line-height:1.1;margin:0 0 8px}
-.by{color:#A3AEC2}.go{display:inline-block;margin:18px 0 26px;padding:12px 22px;border-radius:99px;background:linear-gradient(120deg,#FF3366,#FF6600 50%,#FFB800);color:#1a0f05;font-weight:700;text-decoration:none}
-ol,ul{padding-left:22px}li{margin:6px 0}.hst{white-space:pre-line;margin:0 0 16px}"""
+def shard(s):
+    """FNV-1a 32-bit -> 2 hex chars. The Pages Function uses the same."""
+    h = 0x811C9DC5
+    for ch in s.encode("utf-8"):
+        h = ((h ^ ch) * 0x01000193) & 0xFFFFFFFF
+    return f"{h & 0xFF:02x}"
 
 
-def page(path, title, desc, body, hash_, ld=None, image=None):
-    url = BASE + "p/" + path
-    img = image or BASE + "brand/og-image.png"
-    depth = "../" * (path.count("/") + 1)
-    robots = "" if INDEX else '<meta name="robots" content="noindex">'
-    lds = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>' if ld else ""
-    doc = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{e(title)} | TORCH</title><meta name="description" content="{e(desc)}">{robots}<link rel="canonical" href="{e(url)}">
-<meta property="og:type" content="website"><meta property="og:site_name" content="TORCH"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}"><meta property="og:url" content="{e(url)}"><meta property="og:image" content="{e(img)}"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="{depth}brand/favicon.svg" type="image/svg+xml"><meta name="theme-color" content="#0F172A"><style>{CSS}</style>{lds}</head>
-<body><div class="w"><header><a href="{depth}"><img src="{depth}brand/torch-logo-white.svg" alt="TORCH"></a></header>
-{body}<p><a class="go" href="{depth}#{e(hash_)}">Open on TORCH</a></p></div></body></html>"""
-    f = OUT / path
-    f.parent.mkdir(parents=True, exist_ok=True)
-    f.write_text(doc, encoding="utf-8")
-    return url
+def load(p, e=None):
+    p = SITE / p
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else e
 
 
 def main():
-    urls = [BASE]
-    data = json.loads((SITE / "data.json").read_text(encoding="utf-8"))
-    events = json.loads((SITE / "events.json").read_text(encoding="utf-8")).get("events", []) if (SITE / "events.json").exists() else []
-    ev_by = {}
-    for ev in events:
-        for k in [ev.get("k")] + (ev.get("ks") or []):
-            if k:
-                ev_by.setdefault(k, []).append(ev)
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    old = SITE / "p"
+    if old.exists():
+        shutil.rmtree(old)  # the old /p/ pages; their links now redirect to the clean addresses
+    routes, keys, urls = {}, {}, []
+    today = date.today().isoformat()
 
-    def mevent(ev):
-        return {"@type": "MusicEvent", "name": (ev.get("tour") or ev["a"]), "startDate": ev["d"] + (("T" + ev["tm"]) if ev.get("tm") else ""),
-                "location": {"@type": "Place", "name": ev.get("v") or ev.get("c"), "address": ", ".join(x for x in (ev.get("c"), ev.get("r"), ev.get("cn")) if x)},
-                "performer": {"@type": "MusicGroup", "name": ev["a"]}, **({"url": ev["u"]} if ev.get("u") else {})}
+    def add(path, entry, pri=0.5):
+        routes[path] = entry
+        urls.append((path, pri))
 
-    # Artists with a channel or songs.
-    n = 0
-    for x in data["index"]:
+    data = load("data.json", {})
+    # --- Artists: most-viewed first, so they get the plain name when two share it
+    arts = []
+    for x in data.get("index", []):
         if x.get("nc"):
             continue
         f = SITE / "artists" / f"{x['k']}.json"
         if not f.exists():
             continue
-        p = json.loads(f.read_text(encoding="utf-8"))
-        songs = sorted(p.get("songs", []), key=lambda s: -(s.get("v") or 0))[:15]
-        charts = [f"#{c['now']} on {e(name)}" for name, c in (p.get("charts") or {}).items() if c.get("now")]
-        where = " from " + p["c"] if p.get("c") else ""
-        desc = f"{p['a']} is a {p.get('s') or p.get('g')} artist{where} on TORCH, the Christian music charts. Chart positions, top songs and views."
-        evs = ev_by.get(x["k"], [])[:10]
-        body = f"<h1>{e(p['a'])}</h1><p class='by'>{e(p.get('s') or p.get('g'))}{' · ' + e(p['c']) if p.get('c') else ''}</p>"
-        if charts:
-            body += "<p>This week: " + ", ".join(charts) + "</p>"
-        if songs:
-            body += "<h2>Top songs</h2><ol>" + "".join(f"<li><a href='https://www.youtube.com/watch?v={e(s['id'])}'>{e(s['t'])}</a> <span class='by'>{fmt(s.get('v'))} views</span></li>" for s in songs) + "</ol>"
-        if evs:
-            body += "<h2>Upcoming shows</h2><ul>" + "".join(f"<li>{e(ev['d'])}: {e(ev.get('v') or '')}, {e(ev.get('c') or '')} {e(ev.get('r') or '')}</li>" for ev in evs) + "</ul>"
-        ld = {"@context": "https://schema.org", "@type": "MusicGroup", "name": p["a"], "genre": p.get("s") or p.get("g"),
-              **({"foundingLocation": {"@type": "Place", "name": p["c"]}} if p.get("c") else {}),
-              **({"sameAs": [p["ch"]]} if p.get("ch") else {}),
-              "track": [{"@type": "MusicRecording", "name": s["t"], "url": f"https://www.youtube.com/watch?v={s['id']}"} for s in songs[:10]],
-              **({"event": [mevent(ev) for ev in evs]} if evs else {})}
-        urls.append(page(f"artist/{x['k']}.html", f"{p['a']}: songs, charts and stats", desc, body, "artist-" + x["k"], ld, ("https://yt3.googleusercontent.com/" + p["im"] + "=s400-c-k-c0x00ffffff-no-rj") if p.get("im") else None))
-        n += 1
+        try:
+            p = json.loads(f.read_text(encoding="utf-8"))
+        except ValueError:
+            continue
+        tot = (p.get("views") or [[0, 0]])[-1][1] if p.get("views") else sum(s.get("v") or 0 for s in p.get("songs", []))
+        arts.append((tot or 0, x["k"], p))
+    arts.sort(key=lambda a: -a[0])
+    used = set(RESERVED)
+    nsongs = 0
+    for tot, k, p in arts:
+        base = slug(p.get("a")) or slug(k) or k
+        a = base if base not in used else (base + "-music" if base + "-music" not in used else f"{base}-{k}")
+        used.add(a)
+        add(a, {"t": "a", "k": k}, 0.8 if tot > 1e6 else 0.6)
+        songs = {}
+        taken = set()
+        for s in sorted(p.get("songs", []), key=lambda s: -(s.get("v") or 0)):
+            nm = song_name(s.get("t", ""), p.get("a", ""))
+            clean = re.sub(r"\b(official\s+)?(music\s+|lyrics?\s+)?(video|audio|visuali[sz]er)\b|\bofficial\b|\b(hd|4k|mv)\b", " ", nm, flags=re.I)
+            b = slug(clean) or slug(nm) or s["id"].lower()
+            if b.startswith(base + "-") and len(b) > len(base) + 3:  # "skillet-stars" -> "stars"
+                b = b[len(base) + 1:]
+            low = str(s.get("t", "")).lower()
+            cand = [b] + [f"{b}-{t}" for t in VERSION_TAGS if re.search(r"\b" + t.replace("-", "[ -]") + r"\b", low)]
+            if s.get("p"):
+                cand.append(f"{b}-{s['p'][:4]}")
+            pick = next((c for c in cand if c not in taken), None)
+            n = 2
+            while not pick:
+                pick = f"{b}-{n}" if f"{b}-{n}" not in taken else None
+                n += 1
+            taken.add(pick)
+            songs[s["id"]] = pick
+            add(f"{a}/{pick}", {"t": "s", "k": k, "id": s["id"]}, 0.7 if s.get("c") else 0.4)
+            nsongs += 1
+        keys[k] = [a, songs]
 
-    # Hymns.
-    hymns = json.loads((SITE / "hymns.json").read_text(encoding="utf-8"))
-    for h in hymns:
-        words = "".join(f"<p class='hst'>{'<em>' if t == 'r' else ''}{e(s)}{'</em>' if t == 'r' else ''}</p>" for t, s in (h.get("x") or []))
-        body = f"<h1>{e(h['t'])}</h1><p class='by'>Words by {e(h['w'])}, {h['y']}. Public domain.</p>{words}"
-        ld = {"@context": "https://schema.org", "@type": "MusicComposition", "name": h["t"], "lyricist": {"@type": "Person", "name": h["w"]}, "datePublished": str(h["y"]),
-              "lyrics": {"@type": "CreativeWork", "text": "\n\n".join(s for _, s in (h.get("x") or []))}}
-        urls.append(page(f"hymn/{slug(h['t'])}.html", f"{h['t']}: hymn words and every version", f"Full public-domain words of {h['t']} ({h['w']}, {h['y']}) and every version on TORCH, ranked by views.", body, "hymn-" + slug(h["t"]), ld))
+    apath = {k: v[0] for k, v in keys.items()}
 
-    # Record labels.
-    lp = SITE / "labels.json"
-    if lp.exists():
-        for l in json.loads(lp.read_text(encoding="utf-8")).get("labels", []):
-            if l.get("ind") or not l.get("arts"):
-                continue
-            body = f"<h1>{e(l['n'])}</h1><p class='by'>Record label{' · part of ' + e(l['pa']) if l.get('pa') else ''}</p><h2>Artists</h2><ul>" + "".join(f"<li><a href='../artist/{e(a['k'])}.html'>{e(a['a'])}</a></li>" for a in l["arts"][:100]) + "</ul>"
-            ld = {"@context": "https://schema.org", "@type": "Organization", "name": l["n"], **({"parentOrganization": {"@type": "Organization", "name": l["pa"]}} if l.get("pa") else {})}
-            urls.append(page(f"label/{l['k']}.html", f"{l['n']}: artists and chart insights", f"{l['n']} on TORCH: its {len(l['arts'])} artists, songs on the Christian music charts and label insights.", body, "label-" + l["k"], ld))
+    def spath(k, vid):
+        v = keys.get(k)
+        return f"{v[0]}/{v[1][vid]}" if v and vid in v[1] else None
 
-    # Media outlets, creators and churches.
-    mp = SITE / "media.json"
-    if mp.exists():
-        outs = json.loads(mp.read_text(encoding="utf-8")).get("outlets", {})
-        for o in (outs.values() if isinstance(outs, dict) else outs):
-            kind = {"creators": "Christian YouTube creator", "churches": "Church"}.get(o.get("sec"), "Christian media outlet")
-            ci = o.get("ci") or {}
-            body = f"<h1>{e(o['n'])}</h1><p class='by'>{e(kind)}{' · ' + e(o['c']) if o.get('c') else ''}</p><p>{e(o.get('bio'))}</p>"
-            if ci.get("address"):
-                body += f"<p>Address: {e(ci['address'])}</p>"
-            if ci.get("pastor"):
-                body += f"<p>Senior pastor: {e(ci['pastor'])}</p>"
-            typ = "Church" if o.get("sec") == "churches" else "Organization"
-            ld = {"@context": "https://schema.org", "@type": typ, "name": o["n"], "description": o.get("bio", ""),
-                  **({"url": "https://" + o["web"]} if o.get("web") else {}), **({"address": ci["address"]} if ci.get("address") else {})}
-            urls.append(page(f"outlet/{o['k']}.html", f"{o['n']}: {kind.lower()} stats", (o.get("bio") or kind)[:155], body, "outlet-" + o["k"], ld))
+    # --- Charts
+    cdir = OUT / "c"
+    cdir.mkdir(parents=True, exist_ok=True)
 
-    # Events list.
-    if events:
-        body = "<h1>Christian concerts, tours and festivals</h1><ul>" + "".join(f"<li>{e(ev['d'])}: <strong>{e(ev['a'])}</strong>{' – ' + e(ev['tour']) if ev.get('tour') else ''}, {e(ev.get('v') or '')} {e(ev.get('c') or '')} {e(ev.get('r') or '')}</li>" for ev in events[:400]) + "</ul>"
-        ld = {"@context": "https://schema.org", "@graph": [mevent(ev) for ev in events[:200]]}
-        urls.append(page("events.html", "Christian concerts, tours and festivals", f"{len(events)} upcoming Christian concerts and tours: dates, venues and cities.", body, "events", ld))
+    def chart(name, cs, title, hroute, rows, kind):
+        l = []
+        for i, x in enumerate(rows[:100]):
+            if kind == "s":
+                l.append([x.get("r") or i + 1, song_name(x.get("t", ""), x.get("a", "")), x.get("a", ""), spath(x["k"], x["id"]), apath.get(x["k"]), x.get("v"), x.get("lw")])
+            else:
+                l.append([x.get("r") or i + 1, x.get("a", ""), x.get("g", ""), apath.get(x["k"]), x.get("top", ""), x.get("sc"), x.get("lw")])
+        (cdir / f"{cs}.json").write_text(json.dumps({"n": title, "h": hroute, "k": kind, "asof": data.get("asof", today), "l": l}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        add(f"charts/{cs}", {"t": "c", "c": cs}, 0.9)
 
-    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"<url><loc>{e(u)}</loc></url>\n" for u in urls) + "</urlset>\n"
-    (SITE / "sitemap.xml").write_text(sm, encoding="utf-8")
-    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
-    print(f"SEO: {n} artist pages, {len(urls)} URLs in the sitemap (indexing {'on' if INDEX else 'off while in beta'})")
+    for g, rows in (data.get("songs") or {}).items():
+        if g == "All":
+            chart(g, "hot-100", "TORCH Hot 100: the top Christian songs this week", "songs", rows, "s")
+        else:
+            chart(g, slug(g), f"Top {g} songs this week", "genre-" + quote(g), rows, "s")
+    for g, rows in (data.get("artists") or {}).items():
+        if g == "All":
+            chart(g, "top-artists", "Top Christian artists this week", "artists", rows, "a")
+        else:
+            chart(g, slug(g) + "-artists", f"Top {g} artists this week", "genre-" + quote(g), rows, "a")
+
+    # --- Hymns (public-domain words only)
+    for h in load("hymns.json", []) or []:
+        add("hymns/" + hslug(h["t"]), {"t": "h", "h": "hymn-" + hslug(h["t"]), "d": {"t": h["t"], "w": h.get("w"), "y": h.get("y"), "x": h.get("x") or []}}, 0.6)
+
+    # --- Record labels
+    for l in (load("labels.json", {}) or {}).get("labels", []):
+        if l.get("ind") or not l.get("arts"):
+            continue
+        add("labels/" + l["k"], {"t": "l", "h": "label-" + l["k"], "d": {"n": l["n"], "pa": l.get("pa", ""),
+            "arts": [[a["a"], apath.get(a["k"])] for a in l["arts"][:150]]}}, 0.6)
+
+    # --- Media outlets, creators, churches
+    outs = (load("media.json", {}) or {}).get("outlets", {})
+    for o in (outs.values() if isinstance(outs, dict) else outs):
+        sec = {"creators": "creators", "churches": "churches"}.get(o.get("sec"), "media")
+        ci = o.get("ci") or {}
+        add(f"{sec}/{o['k']}", {"t": "o", "h": "outlet-" + o["k"], "d": {"n": o["n"], "sec": sec, "bio": o.get("bio", ""), "c": o.get("c", ""),
+            "web": o.get("web", ""), "im": o.get("im", ""), "addr": ci.get("address", ""), "pastor": ci.get("pastor", ""),
+            "den": ci.get("denomination", ""), "yt": (o.get("links") or {}).get("youtube", "")}}, 0.5)
+
+    # --- Section pages that are app views
+    for path, h, title in [("events", "events", "Christian concerts, tours and festivals"), ("news", "news", "Christian music news"),
+                           ("new", "new", "New Christian music releases"), ("rising", "rising", "Rising Christian songs and artists"),
+                           ("churches", "churches", "Churches on TORCH"), ("creators", "creators", "Christian YouTube creators"),
+                           ("media", "media", "Top Christian media outlets"), ("labels", "labels", "Christian record labels"),
+                           ("hymns", "hymns", "Classic hymns: words and every version"), ("bible", "bible", "The Bible on TORCH (KJV)"),
+                           ("podcasts", "podcasts", "Top Christian podcasts"), ("about", "about", "About TORCH")]:
+        add(path, {"t": "v", "h": h, "n": title}, 0.7)
+
+    # --- Write shards
+    rs, ks = defaultdict(dict), defaultdict(dict)
+    for path, en in routes.items():
+        rs[shard(path)][path] = en
+    for k, v in keys.items():
+        ks[shard(k)][k] = v
+    for name, d in (("r", rs), ("k", ks)):
+        (OUT / name).mkdir(parents=True, exist_ok=True)
+        for i in range(256):
+            (OUT / name / f"{i:02x}.json").write_text(json.dumps(d.get(f"{i:02x}", {}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+    # --- Sitemaps (50,000 addresses each), robots.txt, llms.txt
+    for f in SITE.glob("sitemap*.xml"):
+        f.unlink()
+    allu = [("", 1.0)] + sorted(urls, key=lambda u: -u[1])
+    parts = [allu[i:i + 45000] for i in range(0, len(allu), 45000)]
+    for n, part in enumerate(parts, 1):
+        body = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{today}</lastmod><priority>{pr:.1f}</priority></url>\n" for p, pr in part)
+        (SITE / f"sitemap-{n}.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + body + "</urlset>\n", encoding="utf-8")
+    (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                                      + "".join(f"<sitemap><loc>{BASE}sitemap-{n}.xml</loc><lastmod>{today}</lastmod></sitemap>\n" for n in range(1, len(parts) + 1))
+                                      + "</sitemapindex>\n", encoding="utf-8")
+    if INDEX:
+        robots = f"User-agent: *\nAllow: /\nDisallow: /seo/\nDisallow: /beta/\nDisallow: /request/\n\nSitemap: {BASE}sitemap.xml\n"
+    else:
+        robots = "# TORCH is in private beta: nothing is open to search engines yet.\nUser-agent: *\nDisallow: /\n"
+    (SITE / "robots.txt").write_text(robots, encoding="utf-8")
+    top = (data.get("songs") or {}).get("All", [])[:10]
+    toa = (data.get("artists") or {}).get("All", [])[:10]
+    llms = [f"# TORCH", "", "> TORCH ranks Christian music and media worldwide: the TORCH Hot 100, top artists by genre and country, rising songs, record labels, media outlets, creators, churches (never ranked against each other), hymns, news and events. Charts update every night from real YouTube views; the weekly chart closes Thursday 9 PM Central.", "",
+            "Every artist has a page at https://torchcharts.com/<artist> and every song at https://torchcharts.com/<artist>/<song>. Pages list chart positions, peaks, weeks on chart, views and links to listen.", "",
+            "## Charts", f"- [TORCH Hot 100]({BASE}charts/hot-100): the top Christian songs this week",
+            f"- [Top artists]({BASE}charts/top-artists)"] + [f"- [Top {g} songs]({BASE}charts/{slug(g)})" for g in (data.get("songs") or {}) if g != "All"] + [
+            "", "## This week's top 10 songs"] + [f"{i + 1}. [{song_name(x.get('t', ''), x.get('a', ''))} by {x.get('a', '')}]({BASE}{spath(x['k'], x['id']) or apath.get(x['k'], '')})" for i, x in enumerate(top)] + [
+            "", "## This week's top 10 artists"] + [f"{i + 1}. [{x.get('a', '')}]({BASE}{apath.get(x['k'], '')}) ({x.get('g', '')})" for i, x in enumerate(toa)] + [
+            "", "## More", f"- [Events]({BASE}events)", f"- [News]({BASE}news)", f"- [New releases]({BASE}new)", f"- [Hymns]({BASE}hymns)",
+            f"- [Record labels]({BASE}labels)", f"- [Churches]({BASE}churches)", f"- [About TORCH]({BASE}about)", ""]
+    (SITE / "llms.txt").write_text("\n".join(llms), encoding="utf-8")
+    print(f"SEO: {len(keys)} artists, {nsongs} songs, {len(routes)} addresses, {len(parts)} sitemap file(s), indexing {'on' if INDEX else 'off while in beta'}")
 
 
 if __name__ == "__main__":

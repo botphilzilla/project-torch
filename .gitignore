@@ -6,3 +6,6 @@ site/sitemap.xml
 site/robots.txt
 site/artists/
 site/embed/
+site/seo/
+site/sitemap-*.xml
+site/llms.txt
