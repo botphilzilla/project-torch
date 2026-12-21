@@ -13,6 +13,10 @@ on:
         description: "Run everything except the view snapshots (keeps the daily view numbers for the 9 PM run)"
         type: boolean
         default: false
+      scripture_budget:
+        description: "Songs to send to Claude for Bible verses on this run (0 = none). Used to catch up the whole catalog."
+        type: string
+        default: "0"
   push:
     branches: [main]
     paths: ["site/**", "scripts/**", "data/artists.csv", "data/outlets.csv", "data/church_info.csv", "data/labels.csv", "data/events.csv", "data/awards.csv", "data/awards_qid.csv"]
@@ -153,7 +157,9 @@ jobs:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
           # New songs go to Claude only on the nightly run, at most SCRIPTURE_BUDGET a night (repo variable SCRIPTURE_BUDGET, default 300).
           # Push runs only collect results already paid for.
-          SCRIPTURE_BUDGET: ${{ github.event_name == 'schedule' && (vars.SCRIPTURE_BUDGET || '300') || '0' }}
+          # A hand-started run can send more with the scripture_budget input (catch-up of the whole catalog, Philip Dec 21).
+          SCRIPTURE_BUDGET: ${{ github.event_name == 'schedule' && (vars.SCRIPTURE_BUDGET || '300') || (github.event_name == 'workflow_dispatch' && inputs.scripture_budget || '0') }}
+          SCRIPTURE_SECONDS: ${{ github.event_name == 'workflow_dispatch' && inputs.scripture_budget != '0' && '2400' || '900' }}
         run: |
           if [ -n "$ANTHROPIC_API_KEY" ]; then pip install -q anthropic; fi
           python scripts/scripture.py || echo "scripture failed"

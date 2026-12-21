@@ -123,6 +123,27 @@ def charting():
     return out
 
 
+def everything(songs):
+    """Add every other song on the site (site/search.json, one entry per song) to the charting ones (Philip, Dec 21)."""
+    f = ROOT / "site/search.json"
+    if not f.exists():
+        return songs
+    D = json.loads((ROOT / "site/data.json").read_text(encoding="utf-8"))
+    A = {x["k"]: x for x in D.get("index", [])}
+    for vid, t, k, v, *_ in json.loads(f.read_text(encoding="utf-8")):
+        if k not in A:
+            continue
+        a = A[k]["a"]
+        key = f"m:{k}:{core({'a': a, 't': t}) or vid}"
+        if key in songs and not songs[key].get("cat"):
+            songs[key]["ids"].add(vid)
+            continue
+        e = songs.setdefault(key, {"k": k, "a": a, "t": t, "ids": set(), "ln": A[k].get("l", ""), "sc": 0, "cat": 1})
+        e["ids"].add(vid)
+        e["sc"] = max(e["sc"], v or 0)
+    return songs
+
+
 def lyrics(a, t):
     """Plain words for the song from LRCLIB, or "" when none match the artist and title."""
     title = clean_title({"a": a, "t": t})
@@ -321,7 +342,7 @@ def supabase_edits():
 
 def main():
     bible = json.loads((ROOT / "data/bible/kjv.json").read_text(encoding="utf-8"))
-    songs = charting()
+    songs = everything(charting())
     cache = json.loads(CACHE.read_text(encoding="utf-8")) if CACHE.exists() else {}
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     today = date.today().isoformat()
@@ -373,11 +394,21 @@ def main():
                        or (cache[k].get("src") == "nolyrics" and cache[k].get("d", "") < retry)),
                       key=lambda k: -songs[k]["sc"])[:BUDGET]
         reqs, keys, meta, t0 = [], {}, {}, time.time()
+        # Look up words a few songs at a time (LRCLIB is slow one by one), until the time runs out.
+        from concurrent.futures import ThreadPoolExecutor
+        found = {}
+        with ThreadPoolExecutor(6) as ex:
+            for j in range(0, len(todo), 60):
+                if time.time() - t0 > MAX_SECONDS:
+                    break
+                part = todo[j:j + 60]
+                for key, w in zip(part, ex.map(lambda k: lyrics(songs[k]["a"], songs[k]["t"]), part)):
+                    found[key] = w
         for i, key in enumerate(todo):
-            if time.time() - t0 > MAX_SECONDS:
+            if key not in found:
                 break
             s = songs[key]
-            words = lyrics(s["a"], s["t"])
+            words = found[key]
             if not words:  # no lyrics online: don't pay to guess; look again in 30 days (Philip, Dec 20)
                 if cache.get(key, {}).get("src") == "title":  # keep the passage its title names
                     cache[key]["nl"] = today
