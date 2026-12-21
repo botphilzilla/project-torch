@@ -139,11 +139,26 @@ def main():
         if r is None:
             break
         hits = [a for a in (r.get("data") or []) if norm(a.get("name")) == norm(arts[k]["artist"])]
-        DZ[k] = {"t": today.isoformat(), **({"dz": max(hits, key=lambda a: a.get("nb_fan") or 0)["id"]} if hits else {})}
+        # Same-name artists: the exact spelling and capitals win ("bodie" is not "Bodie"), then the most fans.
+        exact = [a for a in hits if a.get("name") == arts[k]["artist"]]
+        DZ[k] = {"t": today.isoformat(), **({"dz": max(exact or hits, key=lambda a: a.get("nb_fan") or 0)["id"]} if hits else {})}
         searched += 1
+    # Hand fixes for a wrong Deezer match (data/disco_fix.csv: key,dz,note). dz "none" = no discography.
+    fixp = ROOT / "data/disco_fix.csv"
+    FIX = {r["key"]: r["dz"].strip() for r in csv.DictReader(fixp.open(encoding="utf-8"))} if fixp.exists() else {}
+    for k, v in FIX.items():
+        if k in arts:
+            DZ[k] = {"t": "2999-01-01", **({"dz": int(v)} if v.isdigit() else {})}
+            f = OUT / f"{k}.json"
+            if f.exists():
+                try:
+                    if json.loads(f.read_text(encoding="utf-8")).get("dz") != (int(v) if v.isdigit() else None):
+                        f.unlink()  # made from the wrong artist: fetch again
+                except Exception:
+                    pass
     dzp.write_text(json.dumps(DZ, separators=(",", ":"), sort_keys=True), encoding="utf-8")
     for k in keys:
-        dzid = (lab.get(k) or {}).get("dz") or (DZ.get(k) or {}).get("dz")
+        dzid = (DZ.get(k) or {}).get("dz") if k in FIX else (lab.get(k) or {}).get("dz") or (DZ.get(k) or {}).get("dz")
         if not dzid:
             continue
         f = OUT / f"{k}.json"
