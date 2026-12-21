@@ -42,6 +42,13 @@ jobs:
         run: |
           mkdir -p live
           git fetch -q --depth 1 origin live && git show origin/live:history.json > live/history.json || echo "{}" > live/history.json
+      - name: Find service videos for report churches that came with no link (Gemini + Google Search, YouTube-checked)
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          python scripts/gemini_church_find.py || echo "church find failed"
+          python scripts/church_report.py || echo "church report failed"
       - name: Ask Gemini which songs were sung
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -53,10 +60,11 @@ jobs:
           git config user.name "torch-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/church_gemini_setlists.json data/church_gemini_done.json data/gemini_spend.json
+          for f in data/gemini_church_find.json data/church_report.csv data/gemini_extra_streams.csv data/outlets.csv data/church_info.csv data/church_report_setlists.json data/church_report_status.json data/church_report_videos.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           echo "MORE=1" >> "$GITHUB_ENV"
           git commit -qm "Livestream songs (Gemini) $(date -u +%FT%H:%MZ) [skip ci]"
-          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 7; done
+          for i in 1 2 3 4; do git pull -q --rebase --autostash && git push -q && break; sleep 7; done
       - name: Start the next run (GitHub runs our schedules only now and then)
         if: success() && env.MORE == '1' && fromJSON(inputs.chain || '0') < 10
         env:
