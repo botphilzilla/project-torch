@@ -139,6 +139,10 @@ def from_roundup(page):
 def main():
     news = json.loads(NEWS.read_text(encoding="utf-8")).get("items", []) if NEWS.exists() else []
     radar = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else {"items": []}
+    skp = ROOT / "data/outlet_skip.txt"  # outlets Philip removed: drop their releases too
+    gone = {l.strip() for l in skp.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if skp.exists() else set()
+    radar["items"] = [x for x in radar["items"] if x.get("ok") not in gone]
+    news = [it for it in news if it.get("k") not in gone]
     seen = {(norm(x["a"]), norm(x["t"])) for x in radar["items"]}
     rows = list(csv.DictReader(ART.open(encoding="utf-8")))
     fields = list(rows[0].keys())
