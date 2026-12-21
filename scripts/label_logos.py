@@ -85,9 +85,17 @@ def main():
         for r in csv.DictReader(open(HAND, encoding="utf-8")):
             if r.get("label"):
                 hand[r["label"].strip().lower()] = r
+    info = json.loads((ROOT / "data/label_info.json").read_text(encoding="utf-8")) if (ROOT / "data/label_info.json").exists() else {}
     n = 0
     for l in lab["labels"]:
         c = cache.get(l["k"]) or {}
+        x = info.get(l["k"]) or {}  # label_info.py: socials + more logo candidates (MusicBrainz, the label's own site)
+        if x.get("so"):
+            l["so"] = x["so"]
+        if x.get("lc"):
+            l["lc"] = x["lc"][:4]
+        if not c.get("ws") and x.get("ws"):
+            c = {**c, "ws": x["ws"]}
         h = hand.get(l["n"].lower()) or {}
         lo, ws = (h.get("logo") or "").strip() or c.get("lo", ""), (h.get("website") or "").strip() or c.get("ws", "")
         if lo:
