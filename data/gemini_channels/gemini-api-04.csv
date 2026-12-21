@@ -1,0 +1,71 @@
+key,artist,channel_url,channel_id,kind,confidence,note
+recon,Recon,,,high,No official channel found; topic channel is ambiguous,api:
+torturedconscience,Tortured Conscience,https://www.youtube.com/channel/UCaonsEQW52KZLIlD_mBomlg,UCaonsEQW52KZLIlD_mBomlg,topic,high,api: YouTube Music topic channel for Tortured Conscience
+beckoning,The Beckoning,,,high,No official channel found; topic channel belongs to a different artist,api:
+separatist,Separatist,,,high,No official channel found,api:
+ashenmortality,Ashen Mortality,,,high,No official channel found; band disbanded in 2005,api:
+audiovision,Audiovision,,,topic,high,api: YouTube Music topic channel exists for Swedish Christian metal band
+mortal,Mortal,,,topic,high,api: YouTube Music topic channel exists for US Christian industrial band
+necromance,Necromance,,,topic,high,api: YouTube Music topic channel exists for German Christian gothic metal band
+scottblackwell,Scott Blackwell,,,topic,high,api: YouTube Music topic channel exists for Christian dance music producer
+paradox,Paradox,,,low,"Obscure UK unblack metal band, no distinct channel found",api:
+detritus,Detritus,,,topic,medium,"api: Topic channel exists for UK thrash band, exact URL not visible"
+schaliach,Schaliach,,,,high,api: No official or topic channel found for 90s Norwegian doom band
+shadowpuncher,Shadow Puncher,https://www.youtube.com/@ShadowPuncher777,,own,medium,api: Official channel for Norwegian death metal band
+vector,Vector,,,,high,api: No channel found; Topic channel on YouTube is for Nigerian rapper
+adamagain,Adam Again,,,topic,high,api: Topic channel exists for US alt rock band led by Gene Eugene
+kosmosexpress,Kosmos Express,https://www.youtube.com/@kosmosexpress,,own,medium,api: Official band channel
+441,4-4-1,,,,medium,api: Topic channel exists under 4 4 1 - Topic but specific URL not verified
+abandcalleddavid,A Band Called David,,,,high,api: No standalone official or topic channel found; backing band for 2nd Chapter of Acts
+dryve,Dryve,https://www.youtube.com/@DRYVE,,topic,high,api: YouTube Music channel hosting Thrifty Mr. Kickstar album releases
+frosthardr,Frosthardr,,,,medium,api: Topic channel exists under FROSTHARDR - Topic but specific URL not verified
+breakfastwithamy,Breakfast with Amy,,,high,No official or Topic channel found,api:
+crusaders,The Crusaders,,,high,No official channel; Topic channel merged with secular jazz group,api:
+38thparallel,38th Parallel,,topic,medium,Auto-generated Topic channel exists for Turn The Tides releases,api:
+degarmoandkey,DeGarmo and Key,,topic,medium,Auto-generated Topic channel exists for ForeFront releases,api:
+chasingvictory,Chasing Victory,https://www.youtube.com/@ChasingVictory-Official,,own,high,api: Official band channel with music videos
+philmore,Philmore,,,,low,api: no answer
+coolhandluke,Cool Hand Luke,,,,low,api: no answer
+puller,Puller,,,,low,api: no answer
+honey,Honey,,,,low,api: no answer
+cordof3,Cord of 3,,,,low,api: no answer
+hardieavenue,Hardie Avenue,,,topic,low,api: topic channel exists but exact URL not found with confidence
+strangecelebrity,Strange Celebrity,https://www.youtube.com/channel/UCV3Q1PSmenQopFqzPfko7Fg,UCV3Q1PSmenQopFqzPfko7Fg,topic,high,api: auto-generated topic channel for album Remedy
+listening,The Listening,,,topic,low,api: topic channel exists but exact URL not found with confidence
+barrattband,Barratt Band,,,topic,low,api: no official or topic channel URL found with confidence
+harvest,Harvest,,,topic,low,api: no official channel found; topic channels represent other artists with same name
+edensbridge,Eden's Bridge,,,,low,api: no answer
+quench,Quench,,,,low,api: no answer
+daxreynosa,Dax Reynosa,,,,low,api: no answer
+methuselah,Methuselah,,,,low,api: no answer
+boogiemonsters,Boogiemonsters,,,,low,api: no answer
+lpg,LPG,,,,low,api: No official channel; topic name shared with Korean pop group LPG
+dynamictwins,Dynamic Twins,,,,low,api: No official channel; @DynamicTwinsOfficial belongs to a different Nigerian gospel duo
+realelements,Real Elements,,,,low,api: No official or topic channel found for 1990s Malawian hip-hop group
+djofficial,DJ Official,,,,low,api: No official channel for late CHH producer Nelson Chu; name shared with other DJs
+rmg,RMG,https://www.youtube.com/@Reflectionmusicgroup,UCBEzVyYTXBql5Abb6Add-gg,own,high,api: Official channel for Reflection Music Group label and RMG collective
+alcoaquartet,Alcoa Quartet,https://www.youtube.com/@AlcoaQuartet-Topic,,topic,high,api: Auto-generated topic channel for 1920s gospel quartet
+illharmonics,Ill Harmonics,https://www.youtube.com/@IllHarmonics-Topic,,topic,high,api: Auto-generated topic channel for Christian hip-hop group
+rezawrecktion,Rezawrecktion,,,low,No official or topic channel found for hip-hop group,api:
+thomasadorsey,Thomas A. Dorsey,https://www.youtube.com/@ThomasADorsey-Topic,,topic,high,api: Auto-generated topic channel for gospel pioneer
+blueridgequartet,Blue Ridge Quartet,https://www.youtube.com/@BlueRidgeQuartet-Topic,,topic,high,api: Auto-generated topic channel for Southern Gospel group
+suedodge,Sue Dodge,,,topic,high,api: YouTube Music topic channel exists
+homelandharmonyquartet,Homeland Harmony Quartet,,,topic,high,api: YouTube Music topic channel exists
+stuarthamblen,Stuart Hamblen,,,topic,high,api: YouTube Music topic channel exists
+vestalgoodman,Vestal Goodman,,,topic,high,api: YouTube Music topic channel exists
+klaudtindianfamily,Klaudt Indian Family,,,,high,api: No official or topic channel found
+gospelharmonyboys,The Gospel Harmony Boys,https://www.youtube.com/@GospelHarmonyBoys-Topic,,topic,high,api: Auto-generated topic channel for historic Southern Gospel group
+sonyaisaacs,Sonya Isaacs,https://www.youtube.com/@SonyaIsaacsYeary-Topic,,topic,high,api: Auto-generated topic channel for solo albums by member of The Isaacs
+lefevres,The LeFevres,https://www.youtube.com/@TheLefevres-Topic,,topic,high,api: Auto-generated topic channel for classic Southern Gospel group
+rustygoodman,Rusty Goodman,https://www.youtube.com/@RustyGoodman-Topic,,topic,high,api: Auto-generated topic channel for Southern Gospel singer-songwriter
+alfredkarnes,Alfred Karnes,https://www.youtube.com/@AlfredGKarnes-Topic,,topic,high,api: Auto-generated topic channel for 1920s Bristol Sessions gospel artist
+greenes,The Greenes,,,topic,medium,api: Auto-generated YouTube Music topic channel exists (The Greenes - Topic)
+labreeskahemphill,LaBreeska Hemphill,,,topic,medium,api: Releases found on joint topic channel Joel & LaBreeska Hemphill - Topic
+louwillshildreth,Lou Wills Hildreth,,,topic,low,api: No official channel or solo topic channel found
+palmettostatequartet,Palmetto State Quartet,https://www.youtube.com/@palmettostateqt,,own,high,api: Official band channel with handle @palmettostateqt
+mercysmarkquartet,Mercy's Mark Quartet,,,topic,medium,api: Auto-generated YouTube Music topic channel exists (Mercy's Mark Quartet - Topic)
+parkertrio,Parker Trio,,,,high,api: no official or topic channel found
+squireparsons,Squire Parsons,https://www.youtube.com/@SquireParsons-Topic,,topic,high,api: YouTube Music auto-generated topic channel
+rambos,The Rambos,https://www.youtube.com/@TheRambos-Topic,,topic,high,api: YouTube Music auto-generated topic channel
+dougoldham,Doug Oldham,https://www.youtube.com/@DougOldham-Topic,,topic,high,api: YouTube Music auto-generated topic channel
+jeremylile,Jeremy Lile,,,,high,api: no solo channel found; bass singer for Brian Free & Assurance
