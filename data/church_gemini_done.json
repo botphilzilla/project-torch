@@ -101,6 +101,10 @@
 "n": 2,
 "tok": 183834
 },
+"FHso404aiO8": {
+"at": "2026-12-21",
+"n": "skip: under 40 minutes (not a full service)"
+},
 "FUPIr-QHTM0": {
 "at": "2026-12-21",
 "m": "gemini-3.1-flash-lite",
@@ -128,6 +132,10 @@
 "m": "gemini-3.1-flash-lite",
 "n": 0,
 "tok": 183781
+},
+"KN6BYib7H-o": {
+"at": "2026-12-21",
+"n": "skip: under 40 minutes (not a full service)"
 },
 "KxrKRpoX39k": {
 "at": "2026-12-21",
@@ -260,6 +268,12 @@
 "m": "gemini-3.1-flash-lite",
 "n": 4,
 "tok": 183924
+},
+"bl1X52oVNPo": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 6,
+"tok": 160719
 },
 "c8C9_6x0PXk": {
 "at": "2026-12-21",
@@ -492,6 +506,12 @@
 "m": "gemini-3.1-flash-lite",
 "n": 9,
 "tok": 184115
+},
+"zPpU0If1aaM": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 0,
+"tok": 114271
 },
 "zQtOP3V7C3E": {
 "at": "2026-12-21",
