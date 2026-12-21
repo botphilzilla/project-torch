@@ -30,7 +30,8 @@ MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "")] if m] + ["gemini-3.1-f
 # USD per 1M tokens (input, output), from ai.google.dev pricing, Dec 21 2026
 PRICE = {"gemini-3.1-flash-lite": (0.25, 1.50), "gemini-3.5-flash": (1.50, 9.00)}
 BUDGET = float(os.environ.get("GEMINI_BUDGET_USD", "15"))
-SPEND = Path(__file__).resolve().parent.parent / "data/gemini_spend.json"
+SPEND = Path(__file__).resolve().parent.parent / "data/gemini_spend_setlists.json"
+SPENT = lambda: sum(json.loads(p.read_text(encoding="utf-8")).get("usd", 0) for p in SPEND.parent.glob("gemini_spend*.json"))
 GAP = int(os.environ.get("GEMINI_STREAM_GAP", "5"))
 MAXN = int(os.environ.get("GEMINI_MAX", "12"))
 FIRST, LAST = 3600, 1200  # seconds read from the start and from the end
@@ -241,9 +242,8 @@ def main():
                     print(f"  oEmbed check failed for {v}: {e}; tried again next run")
     spent = 0
     for v in cand:
-        sp = json.loads(SPEND.read_text(encoding="utf-8")) if SPEND.exists() else {}
-        if sp.get("usd", 0) >= BUDGET:
-            print(f"  spending cap reached (${sp.get('usd', 0):.2f} of ${BUDGET:.0f}): stopping")
+        if SPENT() >= BUDGET:
+            print(f"  spending cap reached (${SPENT():.2f} of ${BUDGET:.0f}): stopping")
             break
         h = hist[v]
         if v not in stat:

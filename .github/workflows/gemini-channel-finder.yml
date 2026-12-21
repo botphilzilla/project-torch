@@ -38,7 +38,7 @@ jobs:
           GEMINI_CH_SECONDS: "2700"
           # Paid tier since Dec 21; Philip wants 3.5 Flash (not Lite). Search: 5,000 free a month for Gemini 3 models,
           # then $14 per 1,000. ~660 requests clear the whole list. Spending cap shared with church songs.
-          GEMINI_MODEL: gemini-3.5-flash
+          GEMINI_MODEL: gemini-2.5-flash-lite
           GEMINI_CH_MAX: "150"
           GEMINI_GAP: "4"
         run: python scripts/gemini_channels.py || echo "gemini channel search failed"
@@ -52,7 +52,7 @@ jobs:
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
           git add -A data/gemini_channels data/disco_fix.csv
-          for f in data/gemini_channels_*.json data/gemini_channels_*.csv data/gemini_spend.json; do [ -f "$f" ] && git add "$f"; done
+          for f in data/gemini_channels_*.json data/gemini_channels_*.csv data/gemini_spend_*.json; do [ -f "$f" ] && git add "$f"; done
           git diff --cached --quiet && exit 0
           git commit -m "Gemini channel search $(date -u +%F' '%H:%M)"
           for i in 1 2 3 4; do git pull --rebase --autostash -X theirs origin main && git push && break; sleep 10; done

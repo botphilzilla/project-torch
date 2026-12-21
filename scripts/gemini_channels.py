@@ -32,7 +32,8 @@ SECONDS = int(os.environ.get("GEMINI_CH_SECONDS", "2700"))
 MAXREQ = int(os.environ.get("GEMINI_CH_MAX", "80"))
 GAP = float(os.environ.get("GEMINI_GAP", "20"))
 # Paid tier (Philip, Dec 21): one spending log and cap shared with the church setlists (data/gemini_spend.json)
-SPEND = ROOT / "data/gemini_spend.json"
+SPEND = ROOT / "data/gemini_spend_finder.json"
+SPENT = lambda: sum(json.loads(p.read_text(encoding="utf-8")).get("usd", 0) for p in SPEND.parent.glob("gemini_spend*.json"))
 BUDGET = float(os.environ.get("GEMINI_BUDGET_USD", "15"))
 PRICE = {"gemini-3.5-flash": (1.50, 9.00), "gemini-2.5-flash-lite": (0.10, 0.40)}
 PER = 5
@@ -149,7 +150,7 @@ def main():
     for i in range(0, len(todo), PER):
         if time.time() - t0 > SECONDS or reqs >= MAXREQ:
             break
-        if (json.loads(SPEND.read_text(encoding="utf-8")) if SPEND.exists() else {}).get("usd", 0) >= BUDGET:
+        if SPENT() >= BUDGET:
             print(f"  spending cap ${BUDGET:.0f} reached: stopping")
             stopped = True
             break

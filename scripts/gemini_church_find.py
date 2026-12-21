@@ -14,7 +14,8 @@ STATUS = ROOT / "data/church_report_status.json"
 REPORT = ROOT / "data/church_report.csv"
 EXTRA = ROOT / "data/gemini_extra_streams.csv"
 LOG = ROOT / "data/gemini_church_find.json"
-SPEND = ROOT / "data/gemini_spend.json"
+SPEND = ROOT / "data/gemini_spend_churchfind.json"
+SPENT = lambda: sum(json.loads(p.read_text(encoding="utf-8")).get("usd", 0) for p in SPEND.parent.glob("gemini_spend*.json"))
 GKEY = os.environ.get("GEMINI_API_KEY", "")
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
 BUDGET = float(os.environ.get("GEMINI_BUDGET_USD", "15"))
@@ -72,8 +73,7 @@ def main():
     if not GKEY:
         print("church find: no GEMINI_API_KEY, skipping")
         return
-    sp = json.loads(SPEND.read_text(encoding="utf-8")) if SPEND.exists() else {}
-    if sp.get("usd", 0) >= BUDGET:
+    if SPENT() >= BUDGET:
         print("church find: Gemini spend cap reached")
         return
     miss = [m for m in json.loads(STATUS.read_text(encoding="utf-8")).get("missing", []) if m.get("why") == "no video link"]
