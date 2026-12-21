@@ -1464,6 +1464,7 @@ function reviewsFill(id,k){const el=document.getElementById('sgrev');if(!el)retu
       if(error){m.textContent=/relation|schema|exist/i.test(error.message)?'Reviews are not switched on yet.':'That did not save: '+error.message;return}try{gtag('event','review',{rating:+f.r.value})}catch(_){}reviewsFill(id,k)};
     const d=document.getElementById('rvdel');if(d)d.onclick=async()=>{await SBC.from('reviews').delete().eq('user_id',me.uid).eq('song_id',id);reviewsFill(id,k)}})}
 /* Testimonies (Philip, Dec 20): "how this song helped me" stories on song pages. One per Torchbearer per song; hearts = "this encouraged me". Never changes a chart. Hide: testimonies.hidden=true. */
+const hasContact=t=>/(https?:\/\/|www\.)/i.test(t)||/\b[a-z0-9-]+(\.|\s*\(dot\)\s*|\s*\[dot\]\s*| dot )(com|net|org|io|co|me|ly|gg|tv|app|link|info|biz|us|uk|ca|xyz|site|online|church|music|shop|store|live|page|to|be)\b/i.test(t)||/[a-z0-9._%+-]+\s*(@|\(at\)|\[at\])\s*[a-z0-9-]+\s*(\.|\(dot\)| dot )\s*[a-z]{2,}/i.test(t)||/\d{10,}/.test(t)||/(\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}/.test(t)||/\+\d[\d\s().-]{7,}\d/.test(t);
 function testiFill(id,k){const el=document.getElementById('sgtst');if(!el)return;
   sbRest('testimonies?song_id=eq.'+encodeURIComponent(id)+'&select=id,user_id,body,created_at&order=created_at.desc&limit=50').catch(()=>null).then(async R=>{if(!el.isConnected)return;
     if(R===null){el.innerHTML='';return}const ids=[...new Set(R.map(r=>r.user_id))];
@@ -1483,10 +1484,10 @@ function testiFill(id,k){const el=document.getElementById('sgtst');if(!el)return
       if(error){b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);n.textContent=(+n.textContent)+(on?1:-1)}});
     const f=document.getElementById('tsf');if(f)f.onsubmit=async e=>{e.preventDefault();const m=document.getElementById('tsm');const b=f.b.value.trim();
       if(b.length<20){m.textContent='Tell us a little more (at least 20 characters).';return}
-      if(/https?:\/\/|www\.|\+?\d[\d\s().-]{8,}\d/i.test(b)){m.textContent='Please leave out links and phone numbers.';return}
+      if(hasContact(b)){m.innerHTML='<b>This testimony can’t be posted.</b> Please take out any links, website names, emails or phone numbers, then try again.';return}
       m.textContent='Saving…';const row={user_id:me.uid,song_id:id,artist_key:k,body:b,updated_at:new Date().toISOString()};
       const {error}=mine?await SBC.from('testimonies').update(row).eq('id',mine.id):await SBC.from('testimonies').insert(row);
-      if(error){m.textContent=/relation|schema|exist/i.test(error.message)?'Testimonies are not switched on yet.':'That did not save: '+error.message;return}try{gtag('event','testimony')}catch(_){}testiFill(id,k)};
+      if(error){m.textContent=/no_contact|check constraint/i.test(error.message)?'This testimony can’t be posted. Please take out any links, website names, emails or phone numbers.':/relation|schema|exist/i.test(error.message)?'Testimonies are not switched on yet.':'That did not save: '+error.message;return}try{gtag('event','testimony')}catch(_){}testiFill(id,k)};
     const d=document.getElementById('tsdel');if(d)d.onclick=async()=>{await SBC.from('testimonies').delete().eq('id',mine.id);testiFill(id,k)}})}
 /* Artist dashboard (Philip, Dec 20, "BIG"): verified artists and their labels see chart history, views, Sung in Church, fan follows (counts only), saves, votes, reviews and testimonies. rpc artist_dash checks can_edit. */
 function dashBtn(k){myEd().then(E=>{const el=document.getElementById('adash');if(el&&E.has(k))el.innerHTML=`<a class="btn p" href="#dash-${esc(k)}">📊 Your dashboard</a>`})}
