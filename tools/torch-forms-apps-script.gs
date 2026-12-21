@@ -104,7 +104,8 @@ function onApprove(e) {
   var row = sh.getRange(e.range.getRow(), 1, 1, head.length).getValues()[0];
   var sentCol = head.indexOf('Approval email sent') + 1;
   if (sentCol && row[sentCol - 1]) return;                         // already emailed once
-  var email = String(row[head.indexOf('email')] || '').trim(), name = String(row[head.indexOf('name')] || '').trim().split(/\s+/)[0] || 'there';
+  var col = function (n) { for (var i = 0; i < head.length; i++) if (String(head[i]).trim().toLowerCase() === n) return i; return -1; };  // "Email" or "email"
+  var email = String(row[col('email')] || '').trim(), name = String(row[col('name')] || '').trim().split(/\s+/)[0] || 'there';
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return;
   var html = '<div style="font-family:sans-serif;font-size:15px;line-height:1.5;color:#0F172A">' +
     '<p>Hi ' + esc(name) + ',</p><p><b>You\'re in! 🔥</b> Your request to join the TORCH private beta was approved.</p>' +
