@@ -2,25 +2,10 @@
  "t": "2026-12-21",
  "mixed": {},
  "off": {
-  "roper": {
-   "old": 240759,
-   "releases": 31,
-   "videos": 29
-  },
-  "selym": {
-   "old": 14631629,
-   "releases": 12,
-   "videos": 45
-  },
-  "suavecolione": {
-   "old": 60100302,
-   "releases": 16,
-   "videos": 30
-  },
-  "suavo": {
-   "old": 14473459,
-   "releases": 41,
-   "videos": 52
+  "whitechristmas": {
+   "old": 155545,
+   "releases": 17,
+   "videos": 46
   }
  },
  "repinned": {},
@@ -122,7 +107,7 @@
   },
   "jonathannelson": {
    "releases": 18,
-   "known_label_share": 0.72,
+   "known_label_share": 0.78,
    "videos": 38
   },
   "jonathanogden": {
@@ -187,7 +172,7 @@
   },
   "theclarksisters": {
    "releases": 22,
-   "known_label_share": 0.82,
+   "known_label_share": 0.95,
    "videos": 10
   },
   "theimpressions": {
@@ -209,7 +194,12 @@
    "releases": 107,
    "known_label_share": 0.95,
    "videos": 11
+  },
+  "therogersfamily": {
+   "releases": 8,
+   "known_label_share": 0.75,
+   "videos": 74
   }
  },
- "checked": 1872
+ "checked": 1913
 }
