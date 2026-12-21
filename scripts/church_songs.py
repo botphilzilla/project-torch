@@ -302,7 +302,7 @@ def main():
             p = e.get("p", "")
             if p and (k not in first or p < first[k][0]):
                 first[k] = (p, info.get(k, {}).get("t", t))
-    week_ago = (today - timedelta(days=7)).isoformat()
+    week_ago = (today - timedelta(days=30)).isoformat()  # last 30 days (Philip, Dec 21)
     ins = {
         "songs": len(seen),
         "avg": round(sum(per_service) / len(per_service), 1) if per_service else 0,
@@ -310,7 +310,7 @@ def main():
         "artists": [{"k": k, "a": a, "n": n} for (k, a), n in art.most_common(10)],
         "denoms": [{"d": d, "n": sum(c.values()), "top": [t for t, _ in c.most_common(3)]}
                    for d, c in sorted(den.items(), key=lambda kv: -sum(kv[1].values()))[:8]],
-        "new": sorted({t for p, t in first.values() if p >= week_ago})[:20],
+        "new": [t for p, t in sorted({(p, t) for p, t in first.values() if p >= week_ago}, reverse=True)][:40],
     }
     res = {"asof": today.isoformat(), "charts": charts, "vid": by_vid,
            "churches": {k: ch[k]["name"] for k in readers}, "tracked": len(ch),
