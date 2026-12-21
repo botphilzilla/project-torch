@@ -1,0 +1,33 @@
+name: Test browser alert
+
+# Sends one test alert to everyone subscribed (during the beta that's Philip and testers who said yes).
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "Alert text"
+        default: "TORCH alerts are on 🔥"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Send test alert
+        env:
+          APP: ${{ secrets.ONESIGNAL_APP_ID }}
+          KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
+          MSG: ${{ inputs.message }}
+        run: |
+          [ -n "$APP" ] && [ -n "$KEY" ] || { echo "secrets missing"; exit 1; }
+          python3 - <<'PY'
+          import json, os, urllib.request
+          body = {"app_id": os.environ["APP"], "included_segments": ["Total Subscriptions"], "target_channel": "push",
+                  "headings": {"en": "TORCH"}, "contents": {"en": os.environ["MSG"]}, "url": "https://torchcharts.com/"}
+          r = urllib.request.Request("https://api.onesignal.com/notifications", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json", "Authorization": "Key " + os.environ["KEY"]})
+          try:
+              print(urllib.request.urlopen(r, timeout=30).read().decode())
+          except urllib.error.HTTPError as e:
+              print(e.code, e.read().decode()); raise SystemExit(1)
+          PY
