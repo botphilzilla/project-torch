@@ -535,6 +535,18 @@ def main():
     avp = ROOT / "data/avatars.json"
     AV = json.loads(avp.read_text()) if avp.exists() else {}
     data["av"] = {k: AV[a["channel_id"]] for k, a in artists.items() if AV.get(a["channel_id"])}
+    # No YouTube channel (or no channel photo): use the artist's Deezer photo, marked "dz:" (site AVU() knows it).
+    for k in artists:
+        if k in data["av"]:
+            continue
+        f = ROOT / "site/disco" / f"{k}.json"
+        if f.exists():
+            try:
+                pc = json.loads(f.read_text(encoding="utf-8")).get("pc")
+            except ValueError:
+                pc = None
+            if pc:
+                data["av"][k] = "dz:" + pc
     ALLTALK = []
     for k, a in artists.items():
         if a.get("hub"):
@@ -582,7 +594,7 @@ def main():
         tl = sorted(talks.values(), key=lambda x: x["p"], reverse=True)[:60]
         for x in tl:
             ALLTALK.append({**x, "k": k, "a": a["artist"]})
-        page = {"tk": tl, "fk": FK.get(k, []), "ok": [o for o, n in OLDK.items() if n == k], "so": SO.get(a["channel_id"], {}), "k": k, "a": a["artist"], "g": g, "s": sub(a), "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], ""), "charts": charts, "views": views, "songs": tracks}
+        page = {"tk": tl, "fk": FK.get(k, []), "ok": [o for o, n in OLDK.items() if n == k], "so": SO.get(a["channel_id"], {}), "k": k, "a": a["artist"], "g": g, "s": sub(a), "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], "") or data["av"].get(k, ""), "charts": charts, "views": views, "songs": tracks}
         bio = facts_of(k)
         if bio:
             page["bio"] = bio

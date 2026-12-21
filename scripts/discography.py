@@ -106,6 +106,15 @@ def fetch_artist(dzid, name, keep=None):
     return [r for r in rel if not r.get("skip")]
 
 
+def artist_pic(dzid):
+    """The artist's Deezer photo (md5), used as the profile picture when the artist has no YouTube channel."""
+    j = dz(f"/artist/{dzid}")
+    if j is None:
+        return None
+    m = re.search(r"/images/artist/([0-9a-f]{32})/", (j or {}).get("picture_xl") or "")
+    return m.group(1) if m else ""
+
+
 def links(r, old):
     prev = {x["id"]: x.get("ln") for x in old}
     if prev.get(r["id"]):
@@ -221,8 +230,26 @@ def main():
             empties = 0
         for r in rel:
             links(r, (old or {}).get("al", []))
-        (OUT / f"{k}.json").write_text(json.dumps({"k": k, "dz": dzid, "t": today.isoformat(), "al": rel, **({"keep": KEEPRX[k]} if k in KEEPRX else {})}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        pc = artist_pic(dzid)
+        (OUT / f"{k}.json").write_text(json.dumps({"k": k, "dz": dzid, "t": today.isoformat(), **({"pc": pc} if pc is not None else {}), "al": rel, **({"keep": KEEPRX[k]} if k in KEEPRX else {})}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         done += 1
+    # Artist photos for files made before photos were saved (Philip, Dec 21: every artist needs a picture).
+    pics = 0
+    for k in keys:
+        if pics >= int(os.environ.get("DISCO_PICS", "600")) or time.time() - t0 > MAX_SECONDS * 0.75:
+            break
+        f = OUT / f"{k}.json"
+        if not f.exists():
+            continue
+        j = json.loads(f.read_text(encoding="utf-8"))
+        if "pc" in j or not j.get("dz"):
+            continue
+        pc = artist_pic(j["dz"])
+        pics += 1
+        if pc is None:
+            break
+        j["pc"] = pc
+        f.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # Listen links for albums and EPs that don't have them yet, chart artists first.
     sl = 0
     for k in keys:

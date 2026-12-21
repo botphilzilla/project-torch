@@ -13,7 +13,7 @@ const shard = s => { let h = 0x811c9dc5; for (const b of new TextEncoder().encod
 const songName = (t, a) => { const c = String(t).replace(/\s*[\(\[][^\)\]]*(official|video|lyric|audio|visuali|ao vivo|live|clipe)[^\)\]]*[\)\]]/ig, "").split(/\s+[-–|]\s+/); return (c.length > 1 && c[0].toLowerCase().includes(String(a).toLowerCase().slice(0, 4)) ? c.slice(1).join(" - ") : c[0]).trim() || t; };
 const yt = id => "https://www.youtube.com/watch?v=" + id;
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-const avatar = im => im ? `https://yt3.googleusercontent.com/${im}=s400-c-k-c0x00ffffff-no-rj` : BASE + "brand/og-image.png";
+const avatar = im => !im ? BASE + "brand/og-image.png" : String(im).startsWith("dz:") ? `https://e-cdns-images.dzcdn.net/images/artist/${im.slice(3)}/500x500-000000-80-0-0.jpg` : `https://yt3.googleusercontent.com/${im}=s400-c-k-c0x00ffffff-no-rj`;
 const fmtD = d => { try { return new Date(d + "T12:00:00Z").toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }); } catch (e) { return d; } };
 const crumbs = list => ({ "@type": "BreadcrumbList", itemListElement: list.map(([n, u], i) => ({ "@type": "ListItem", position: i + 1, name: n, item: BASE + u })) });
 

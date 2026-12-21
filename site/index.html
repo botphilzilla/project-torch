@@ -1932,7 +1932,7 @@ function render(){if(typeof gStop==="function")gStop();T(VT[st.v]);
   if(st.v==='search'){document.getElementById('subs').innerHTML='';return search()}
   ({songs,artists,new:fresh,promote,rising})[st.v]();
 }
-const AVU=(h,s)=>`https://yt3.googleusercontent.com/${h}=s${s}-c-k-c0x00ffffff-no-rj`;
+const AVU=(h,s)=>String(h).startsWith('dz:')?`https://e-cdns-images.dzcdn.net/images/artist/${h.slice(3)}/${s>250?500:250}x${s>250?500:250}-000000-80-0-0.jpg`:`https://yt3.googleusercontent.com/${h}=s${s}-c-k-c0x00ffffff-no-rj`;
 function avatar(k,a,cls='',im){const h=im||(D.av&&D.av[k]);return `<div class="art${cls}" style="background:${col(a)}" aria-hidden="true">${esc(a[0]||'')}${h?`<img src="${AVU(h,cls?240:120)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div>`}
 function thumb(x){return `<div class="art thumb" style="background:${col(x.a)}" aria-hidden="true">${esc(x.a[0]||'')}<img src="https://i.ytimg.com/vi/${x.id}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div>`}
 const SB_URL='https://mdulvyiuzsvqwkppacwy.supabase.co',SB_KEY='sb_publishable_ybhfrueGMkgDCLbSmkkvxg_-ZxkR2AX';

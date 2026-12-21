@@ -38,7 +38,7 @@ const q=new URLSearchParams(location.search);
 if(q.get('theme')==='light')document.documentElement.className='light';
 const n=Math.max(3,Math.min(10,+q.get('n')||10));
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
-const AVU=(h,s)=>h?`https://yt3.googleusercontent.com/${h}=s${s}-c-k-c0x00ffffff-no-rj`:'';
+const AVU=(h,s)=>!h?'':String(h).startsWith('dz:')?`https://e-cdns-images.dzcdn.net/images/artist/${h.slice(3)}/250x250-000000-80-0-0.jpg`:`https://yt3.googleusercontent.com/${h}=s${s}-c-k-c0x00ffffff-no-rj`;
 const fmt=v=>v>=1e9?(v/1e9).toFixed(1)+'B':v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'K':String(v||0);
 const day=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}catch(e){return d}};
 const W=document.getElementById('w');
