@@ -500,6 +500,9 @@ def main():
     WDF = (json.loads((ROOT / "data/wikidata.json").read_text(encoding="utf-8")).get("f") or {}) if (ROOT / "data/wikidata.json").exists() else {}
     MBF = json.loads((ROOT / "data/mb.json").read_text(encoding="utf-8")) if (ROOT / "data/mb.json").exists() else {}
 
+    dfp = ROOT / "data/death_fix.txt"
+    DEATH_FIX = {l.split("#")[0].strip() for l in dfp.read_text(encoding="utf-8").splitlines() if l.split("#")[0].strip()} if dfp.exists() else set()
+
     def facts_of(k):
         f, m, out = WDF.get(k) or {}, MBF.get(k) or {}, {}
         person = bool(f.get("h")) or m.get("ty") == "Person"
@@ -508,7 +511,7 @@ def main():
                 out["born"] = f.get("b") or m.get("b")
             if f.get("bp") or m.get("ba"):
                 out["bp"] = f.get("bp") or m.get("ba")
-            if f.get("x") or m.get("e"):
+            if (f.get("x") or m.get("e")) and k not in DEATH_FIX:  # data/death_fix.txt: keys wrongly marked as passed away (no LEGACY badge)
                 out["died"] = f.get("x") or m.get("e")
         else:
             if f.get("fd") or m.get("b"):

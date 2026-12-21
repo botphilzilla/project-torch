@@ -1,0 +1,1 @@
+# Artist keys wrongly marked as passed away (Wikidata/MusicBrainz mix-up). One key per line. Removes the LEGACY badge and "Died" fact.
