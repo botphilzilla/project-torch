@@ -46,7 +46,7 @@ jobs:
           git diff --cached --quiet && exit 0
           echo "MORE=1" >> "$GITHUB_ENV"
           git commit -m "Label logos and socials $(date -u +%F' '%H:%M)"
-          for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && break; sleep 10; done
+          for i in 1 2 3 4; do git pull --rebase --autostash -X theirs origin main && git push && break; sleep 10; done
       - name: Start the next run (GitHub runs our schedules only now and then)
         if: success() && env.MORE == '1' && fromJSON(inputs.chain || '0') < 4
         env:
