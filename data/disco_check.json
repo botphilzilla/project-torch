@@ -1,47 +1,33 @@
 {
  "t": "2026-12-21",
- "mixed": {
-  "reality7": {
-   "kept": 2,
-   "dropped": 7,
-   "dropped_titles": [
-    "Ngikuthulel' Isgqoko",
-    "Mangingasuki (Baba)",
-    "Yehlela Kulelizwe",
-    "Dilik' Emthini",
-    "Ngek S'guqe",
-    "NGEKE S'GUQE",
-    "IVANGELI"
-   ]
-  }
- },
+ "mixed": {},
  "off": {
-  "paulmoore": {
-   "old": 1671156,
-   "releases": 13,
-   "videos": 18
+  "roper": {
+   "old": 240759,
+   "releases": 31,
+   "videos": 29
   },
-  "randythompson": {
-   "old": 1102311,
-   "releases": 17,
-   "videos": 62
+  "selym": {
+   "old": 14631629,
+   "releases": 12,
+   "videos": 45
   },
-  "rawb": {
-   "old": 55456142,
-   "releases": 25,
-   "videos": 92
+  "suavecolione": {
+   "old": 60100302,
+   "releases": 16,
+   "videos": 30
   },
-  "reilly": {
-   "old": 408392,
-   "releases": 43,
-   "videos": 19
+  "suavo": {
+   "old": 14473459,
+   "releases": 41,
+   "videos": 52
   }
  },
  "repinned": {},
  "channel_review": {
   "allanhall": {
    "releases": 5,
-   "known_label_share": 0.4,
+   "known_label_share": 1.0,
    "videos": 26
   },
   "allthingsnew": {
@@ -141,7 +127,7 @@
   },
   "jonathanogden": {
    "releases": 36,
-   "known_label_share": 0.86,
+   "known_label_share": 0.89,
    "videos": 13
   },
   "jonathanpierce": {
@@ -189,6 +175,11 @@
    "known_label_share": 0.83,
    "videos": 83
   },
+  "tanyagoodmansykes": {
+   "releases": 8,
+   "known_label_share": 1.0,
+   "videos": 48
+  },
   "theboothbrothers": {
    "releases": 45,
    "known_label_share": 0.64,
@@ -199,10 +190,20 @@
    "known_label_share": 0.82,
    "videos": 10
   },
+  "theimpressions": {
+   "releases": 35,
+   "known_label_share": 0.8,
+   "videos": 29
+  },
   "thekingsmen": {
    "releases": 57,
    "known_label_share": 0.88,
    "videos": 42
+  },
+  "thelewisfamily": {
+   "releases": 8,
+   "known_label_share": 0.88,
+   "videos": 33
   },
   "themartins": {
    "releases": 107,
@@ -210,5 +211,5 @@
    "videos": 11
   }
  },
- "checked": 1812
+ "checked": 1872
 }
