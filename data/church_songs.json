@@ -18,21 +18,89 @@ null
 ],
 "t": "Two Seeds | Part 1 | Joel Thomas"
 },
+"0ZQo2iksMKE": {
+"k": "trinity-church-boyertown",
+"p": "2026-10-04",
+"s": [
+[
+"Arranged",
+"Aaron Weitekamp (ASAP)",
+"1259",
+null
+],
+[
+"Frederick Martin Lehman",
+"Meir Ben Isaac Nehorai",
+"",
+null
+],
+[
+"Carl G. Glaser",
+"Arranged by Jeff Anderson",
+"",
+null
+]
+],
+"t": "Morning Worship Service October 4, 2026"
+},
+"1c4vdnPtkIM": {
+"k": "hope-city-church-staunton",
+"p": "2024-04-28",
+"s": [
+[
+"Used",
+"Permission. CCLI Streaming License #1478348",
+"",
+null
+],
+[
+"Redeemed",
+"the Blood of the Lamb (feat. Sean Carter, Melanie Tierce & David Gentiles)” Artist People & Songs; Composer Sean Carter, Melanie Tierce, David Gentiles, Will Ya",
+"",
+null
+]
+],
+"t": "04/28/24 - Calvary Assembly of God Live Service"
+},
 "1tkgnqED6vU": {
 "k": "bellevue-baptist-church",
 "p": "2026-12-19",
 "s": [
 [
+"Hark the Herald Angels Sing",
+"",
+"",
+732
+],
+[
+"I Heard the Bells on Christmas Day",
+"",
+"",
+2775
+],
+[
+"God Rest Ye Merry Gentlemen",
+"",
+"",
+3266
+],
+[
+"O Come, All Ye Faithful",
+"",
+"",
+3481
+],
+[
+"It is Finished",
+"",
+"",
+4463
+],
+[
 "Spirit of the Season",
 "",
 "",
 205
-],
-[
-"Hark! The Herald Angels Sing",
-"",
-"",
-732
 ],
 [
 "The Promise",
@@ -65,28 +133,10 @@ null
 2546
 ],
 [
-"I Heard the Bells on Christmas Day",
-"",
-"",
-2775
-],
-[
 "Ring the Bells",
 "",
 "",
 2972
-],
-[
-"God Rest Ye Merry Gentlemen",
-"",
-"",
-3266
-],
-[
-"O Come, All Ye Faithful",
-"",
-"",
-3481
 ],
 [
 "The Gift",
@@ -115,6 +165,56 @@ null
 ]
 ],
 "t": "All Good Things | Part 3 | Andy Stanley and Joel Thomas"
+},
+"2FbpZzTbKZk": {
+"k": "grace-hills-church",
+"p": "2026-12-13",
+"s": [
+[
+"Goodness of God",
+"",
+"",
+442
+],
+[
+"O Holy Night",
+"",
+"",
+730
+]
+],
+"t": "Your Worst Day Doesn’t Have To Be Your Defining Day"
+},
+"2eDdPKXq5XY": {
+"k": "immanuel-presbyterian-deland",
+"p": "2026-11-01",
+"s": [
+[
+"Come, Thou Fount of Every Blessing",
+"",
+"",
+223
+],
+[
+"Christ Is Mine Forevermore",
+"",
+"",
+612
+],
+[
+"Nothing But the Blood",
+"",
+"",
+835
+],
+[
+"Doxology",
+"",
+"",
+955
+]
+],
+"t": "The Shape of the Kingdom of Heaven — November 1, 2026"
 },
 "2kguV7snhro": {
 "k": "north-point",
@@ -159,6 +259,36 @@ null
 "p": "2026-12-20",
 "s": [
 [
+"Words",
+"Ken Bible",
+"",
+null
+],
+[
+"Original",
+"John Francis Wade",
+"",
+null
+],
+[
+"English translation",
+"Frederick Oakeley",
+"",
+null
+],
+[
+"Music",
+"Lewis H. Redner",
+"",
+null
+],
+[
+"Music adapted from a German chorale",
+"Conrad Kocher",
+"",
+null
+],
+[
 "Sing We Now of Christmas",
 "",
 "",
@@ -184,6 +314,37 @@ null
 ]
 ],
 "t": "Sunday, December 20, 2026"
+},
+"3cfrlXmkfGU": {
+"k": "napa-united-methodist-church",
+"p": "2026-11-22",
+"s": [
+[
+"For the Beauty of the Earth",
+"Folliot S. Pierpoint and Conrad Kocher Public Domain",
+"",
+null
+],
+[
+"Let All Things Now Living Words",
+"Katherine K. Davis",
+"",
+null
+],
+[
+"We’ve a Story To Tell To the Nations",
+"H. Ernest Nichols Public Domain",
+"",
+null
+],
+[
+"As We Gather At Your Table Words",
+"Carl P. Daw",
+"",
+null
+]
+],
+"t": "Worship fo November 22 at Napa United Methodist Church"
 },
 "7056x_nOO8I": {
 "k": "north-point",
@@ -229,6 +390,44 @@ null
 ]
 ],
 "t": "CityWorship: The Joy // Leonard Fang @City Harvest Church"
+},
+"B3VjsIRo-oo": {
+"k": "lakewood-church",
+"p": "2026-12-20",
+"s": [
+[
+"Thank The Lord",
+"Lakewood Music",
+"",
+1344
+],
+[
+"Good to Me",
+"Cory Asbury",
+"",
+1817
+],
+[
+"In the Mighty Name of Jesus",
+"Lakewood Music",
+"",
+2049
+],
+[
+"I Speak Jesus",
+"Charity Gayle",
+"",
+2388
+],
+[
+"I Trust in God",
+"Elevation Worship",
+"",
+2901
+]
+],
+"src": "gemini",
+"t": "Immanuel - God with Us | Lisa Osteen Comes | Lakewood Church Service"
 },
 "B4JHwopuqx0": {
 "k": "first-presbyterian-church-of-charlotte",
@@ -947,6 +1146,43 @@ null
 ]
 ],
 "t": "Guessing Our Way to God? | John Dickson"
+},
+"XfdtZJC_rRU": {
+"k": "the-village-church",
+"p": "2026-12-20",
+"s": [
+[
+"Angels We Have Heard on High",
+"",
+"",
+null
+],
+[
+"Noel",
+"",
+"",
+null
+],
+[
+"Reign Above It All",
+"",
+"",
+null
+],
+[
+"Jesus We Love You",
+"",
+"",
+null
+],
+[
+"Doxology",
+"",
+"",
+null
+]
+],
+"t": "Sunday Service - 12/20/2026 - 11:15 am"
 },
 "YteZG5agITQ": {
 "k": "trinity-lutheran-tlc4u",
