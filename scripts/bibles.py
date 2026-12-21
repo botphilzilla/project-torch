@@ -22,6 +22,25 @@ VERSIONS = [
     ("swahili", "swa-swahili.osis.xml", "SUV", "Biblia Takatifu (Swahili)", "Swahili", ["sw"]),
     ("adb", "tgl-tagalog.osis.xml", "ADB", "Ang Dating Biblia (Tagalog)", "Tagalog", ["tl", "fil"]),
     ("cuvs", "chi-cuv-simp.usfx.xml", "CUV", "和合本 (Chinese Union Version)", "Chinese", ["zh"]),
+    # Added Dec 21 (Philip: "go for it"). French and Arabic come from Beblia (both marked Public Domain there).
+    ("lsg", "https://raw.githubusercontent.com/Beblia/Holy-Bible-XML-Format/master/FrenchBible.xml", "LSG", "Louis Segond 1910", "French", ["fr"]),
+    ("svd", "https://raw.githubusercontent.com/Beblia/Holy-Bible-XML-Format/master/ArabicSVDBible.xml", "SVD", "ترجمة فاندايك (Van Dyck, 1865)", "Arabic", ["ar"]),
+    ("synodal", "rus-synodal.zefania.xml", "SYN", "Синодальный перевод (Russian Synodal)", "Russian", ["ru", "uk", "be"]),
+    ("rccv", "ron-rccv.usfx.xml", "RCCV", "Biblia Cornilescu (Romanian)", "Romanian", ["ro"]),
+    ("gdanska", "pol-gdanska.osis.xml", "BG", "Biblia Gdańska (Polish)", "Polish", ["pl"]),
+    ("karoli", "hun-karoli.osis.xml", "KAR", "Károli Biblia (Hungarian)", "Hungarian", ["hu"]),
+    ("bkr", "cze-bkr.zefania.xml", "BKR", "Bible kralická (Czech)", "Czech", ["cs", "sk"]),
+    ("cadman", "vie-cadman.osis.xml", "VI1934", "Kinh Thánh 1934 (Vietnamese Cadman)", "Vietnamese", ["vi"]),
+    ("kougo", "jpn-kougo.osis.xml", "口語訳", "口語訳 (Japanese Kougo)", "Japanese", ["ja"]),
+    ("cuvt", "chi-cuv.usfx.xml", "CUV繁", "和合本 繁體 (Chinese Union, Traditional)", "Chinese (Traditional)", []),
+    ("danish", "dan-danish.osis.xml", "DA1931", "Danish Bible (1931/1907)", "Danish", ["da"]),
+    ("norwegian", "nor-norwegian.osis.xml", "NO", "Norwegian Bible", "Norwegian", ["no", "nb", "nn"]),
+    ("swedish", "swe-swedish.osis.xml", "SV1917", "Swedish Bible", "Swedish", ["sv"]),
+    ("finnish", "fin-biblia.osis.xml", "FI", "Finnish Bible", "Finnish", ["fi"]),
+    ("vulgate", "lat-clementine.usfx.xml", "VUL", "Clementine Vulgate (Latin)", "Latin", []),
+    ("asv", "eng-asv.zefania.xml", "ASV", "American Standard Version (1901)", "English", []),
+    ("web", "eng-web.usfx.xml", "WEB", "World English Bible", "English", []),
+    ("dra", "eng-dra.usfx.xml", "DRA", "Douay-Rheims 1899 (Catholic)", "English", []),
 ]
 BOOKS = {
     "es": "Génesis|Éxodo|Levítico|Números|Deuteronomio|Josué|Jueces|Rut|1 Samuel|2 Samuel|1 Reyes|2 Reyes|1 Crónicas|2 Crónicas|Esdras|Nehemías|Ester|Job|Salmos|Proverbios|Eclesiastés|Cantares|Isaías|Jeremías|Lamentaciones|Ezequiel|Daniel|Oseas|Joel|Amós|Abdías|Jonás|Miqueas|Nahúm|Habacuc|Sofonías|Hageo|Zacarías|Malaquías|Mateo|Marcos|Lucas|Juan|Hechos|Romanos|1 Corintios|2 Corintios|Gálatas|Efesios|Filipenses|Colosenses|1 Tesalonicenses|2 Tesalonicenses|1 Timoteo|2 Timoteo|Tito|Filemón|Hebreos|Santiago|1 Pedro|2 Pedro|1 Juan|2 Juan|3 Juan|Judas|Apocalipsis",
@@ -29,6 +48,8 @@ BOOKS = {
     "de": "1. Mose|2. Mose|3. Mose|4. Mose|5. Mose|Josua|Richter|Rut|1. Samuel|2. Samuel|1. Könige|2. Könige|1. Chronik|2. Chronik|Esra|Nehemia|Ester|Hiob|Psalmen|Sprüche|Prediger|Hoheslied|Jesaja|Jeremia|Klagelieder|Hesekiel|Daniel|Hosea|Joel|Amos|Obadja|Jona|Micha|Nahum|Habakuk|Zefanja|Haggai|Sacharja|Maleachi|Matthäus|Markus|Lukas|Johannes|Apostelgeschichte|Römer|1. Korinther|2. Korinther|Galater|Epheser|Philipper|Kolosser|1. Thessalonicher|2. Thessalonicher|1. Timotheus|2. Timotheus|Titus|Philemon|Hebräer|Jakobus|1. Petrus|2. Petrus|1. Johannes|2. Johannes|3. Johannes|Judas|Offenbarung",
     "it": "Genesi|Esodo|Levitico|Numeri|Deuteronomio|Giosuè|Giudici|Rut|1 Samuele|2 Samuele|1 Re|2 Re|1 Cronache|2 Cronache|Esdra|Neemia|Ester|Giobbe|Salmi|Proverbi|Ecclesiaste|Cantico dei Cantici|Isaia|Geremia|Lamentazioni|Ezechiele|Daniele|Osea|Gioele|Amos|Abdia|Giona|Michea|Naum|Abacuc|Sofonia|Aggeo|Zaccaria|Malachia|Matteo|Marco|Luca|Giovanni|Atti|Romani|1 Corinzi|2 Corinzi|Galati|Efesini|Filippesi|Colossesi|1 Tessalonicesi|2 Tessalonicesi|1 Timoteo|2 Timoteo|Tito|Filemone|Ebrei|Giacomo|1 Pietro|2 Pietro|1 Giovanni|2 Giovanni|3 Giovanni|Giuda|Apocalisse",
 }
+BOOKS["fr"] = "Genèse|Exode|Lévitique|Nombres|Deutéronome|Josué|Juges|Ruth|1 Samuel|2 Samuel|1 Rois|2 Rois|1 Chroniques|2 Chroniques|Esdras|Néhémie|Esther|Job|Psaumes|Proverbes|Ecclésiaste|Cantique des cantiques|Ésaïe|Jérémie|Lamentations|Ézéchiel|Daniel|Osée|Joël|Amos|Abdias|Jonas|Michée|Nahum|Habacuc|Sophonie|Aggée|Zacharie|Malachie|Matthieu|Marc|Luc|Jean|Actes|Romains|1 Corinthiens|2 Corinthiens|Galates|Éphésiens|Philippiens|Colossiens|1 Thessaloniciens|2 Thessaloniciens|1 Timothée|2 Timothée|Tite|Philémon|Hébreux|Jacques|1 Pierre|2 Pierre|1 Jean|2 Jean|3 Jean|Jude|Apocalypse"
+BOOKS["ar"] = "التكوين|الخروج|اللاويين|العدد|التثنية|يشوع|القضاة|راعوث|صموئيل الأول|صموئيل الثاني|الملوك الأول|الملوك الثاني|أخبار الأيام الأول|أخبار الأيام الثاني|عزرا|نحميا|أستير|أيوب|المزامير|الأمثال|الجامعة|نشيد الأنشاد|إشعياء|إرميا|مراثي إرميا|حزقيال|دانيال|هوشع|يوئيل|عاموس|عوبديا|يونان|ميخا|ناحوم|حبقوق|صفنيا|حجي|زكريا|ملاخي|متى|مرقس|لوقا|يوحنا|أعمال الرسل|رومية|كورنثوس الأولى|كورنثوس الثانية|غلاطية|أفسس|فيلبي|كولوسي|تسالونيكي الأولى|تسالونيكي الثانية|تيموثاوس الأولى|تيموثاوس الثانية|تيطس|فليمون|العبرانيين|يعقوب|بطرس الأولى|بطرس الثانية|يوحنا الأولى|يوحنا الثانية|يوحنا الثالثة|يهوذا|رؤيا يوحنا"
 USFX = "GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV".split()
 OSIS = "Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev".split()
 
@@ -102,6 +123,17 @@ def parse_zefania(x, bible, names):
                 put(bible, b, int(c.group(1)), int(v.group(1)), clean(v.group(2)))
 
 
+def parse_beblia(x, bible, names):
+    """Beblia XML: <book number=".."><chapter number=".."><verse number="..">text</verse>."""
+    for m in re.finditer(r'<book number="(\d+)"[^>]*>(.*?)</book>', x, re.S):
+        b = int(m.group(1)) - 1
+        if not 0 <= b < 66:
+            continue
+        for c in re.finditer(r'<chapter number="(\d+)"[^>]*>(.*?)</chapter>', m.group(2), re.S):
+            for v in re.finditer(r'<verse number="(\d+)"[^>]*>(.*?)</verse>', c.group(2), re.S):
+                put(bible, b, int(c.group(1)), int(v.group(1)), clean(v.group(2)))
+
+
 def main(only=None):
     out = ROOT / "site/bible"
     vp = out / "versions.json"
@@ -109,9 +141,10 @@ def main(only=None):
     for code, f, short, full, lang, bl in VERSIONS:
         if only and code not in only:
             continue
-        x = urllib.request.urlopen(BASE + f, timeout=120).read().decode("utf-8-sig", "ignore")
+        url = f if f.startswith("http") else BASE + f
+        x = urllib.request.urlopen(url, timeout=120).read().decode("utf-8-sig", "ignore")
         bible, names = [[] for _ in range(66)], [""] * 66
-        (parse_usfx if ".usfx." in f else parse_osis if ".osis." in f else parse_zefania)(x, bible, names)
+        (parse_beblia if "Beblia" in url else parse_usfx if ".usfx." in f else parse_osis if ".osis." in f else parse_zefania)(x, bible, names)
         if bl and bl[0] in BOOKS:
             names = BOOKS[bl[0]].split("|")
         n = sum(1 for b in bible for c in b for v in c if v)
@@ -123,7 +156,7 @@ def main(only=None):
         d.mkdir(parents=True, exist_ok=True)
         for i, b in enumerate(bible):
             (d / f"{i}.json").write_text(json.dumps(b, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        vers[code] = {**({"nt": 1} if nt else {}), "code": code, "ab": short, "n": full, "lang": lang, "bl": bl, "books": names, "src": BASE + f}
+        vers[code] = {**({"nt": 1} if nt else {}), "code": code, "ab": short, "n": full, "lang": lang, "bl": bl, "books": names, "src": url}
         print(f"{code}: {n} verses, {sum(1 for b in bible if b)} books")
     vp.write_text(json.dumps([vers[k] for k in sorted(vers)], ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
