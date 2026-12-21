@@ -1,0 +1,48 @@
+name: Artist facts and older releases
+
+# Philip (Dec 21): MusicBrainz (band members, release dates, links), Wikidata (birthdays, where from), and
+# Discogs (older / indie releases Deezer misses), all CC0 data. MusicBrainz allows 1 call a second and Discogs
+# 25 a minute without a login, so this fills in a little every 2 hours until every artist is done, then keeps
+# each artist fresh (MusicBrainz and Discogs every 30 days, Wikidata weekly). The site picks it up on the next deploy.
+on:
+  schedule:
+    - cron: "40 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: enrich
+  cancel-in-progress: false
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Wikidata facts (birthdays, where from, Wikipedia page, MusicBrainz and Discogs ids), weekly
+        run: python scripts/wiki.py --no-buzz || echo "wikidata failed"
+      - name: MusicBrainz (verified by the artist's YouTube channel, Deezer page or Wikidata item)
+        env:
+          MB_SECONDS: "1500"
+        run: python scripts/musicbrainz.py || echo "musicbrainz failed"
+      - name: Discogs + MusicBrainz releases Deezer doesn't have
+        env:
+          DISCOGS_SECONDS: "1100"
+        run: python scripts/discogs.py || echo "discogs failed"
+      - name: Save
+        run: |
+          git config user.name "torch-bot"
+          git config user.email "torch-bot@users.noreply.github.com"
+          git add data/wikidata.json data/mb.json data/discogs.json site/xr 2>/dev/null || true
+          git diff --cached --quiet && exit 0
+          git commit -m "Artist facts and older releases $(date -u +%F' '%H:%M) [skip ci]"
+          git pull --rebase --autostash -X theirs origin main
+          git push

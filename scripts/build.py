@@ -492,6 +492,39 @@ def main():
         now = hist[key][day].index(i_d) + 1 if i_d in hist[key].get(day, []) else None
         return {"now": now, "pk": min(ranks), "wk": len(ranks)}
 
+    # Artist facts (Philip, Dec 21): Wikidata (born / formed, where, Wikipedia page) + MusicBrainz (band members, links). Both CC0.
+    WDF = (json.loads((ROOT / "data/wikidata.json").read_text(encoding="utf-8")).get("f") or {}) if (ROOT / "data/wikidata.json").exists() else {}
+    MBF = json.loads((ROOT / "data/mb.json").read_text(encoding="utf-8")) if (ROOT / "data/mb.json").exists() else {}
+
+    def facts_of(k):
+        f, m, out = WDF.get(k) or {}, MBF.get(k) or {}, {}
+        person = bool(f.get("h")) or m.get("ty") == "Person"
+        if person:
+            if f.get("b") or (m.get("b") if m.get("ty") == "Person" else ""):
+                out["born"] = f.get("b") or m.get("b")
+            if f.get("bp") or m.get("ba"):
+                out["bp"] = f.get("bp") or m.get("ba")
+            if f.get("x") or m.get("e"):
+                out["died"] = f.get("x") or m.get("e")
+        else:
+            if f.get("fd") or m.get("b"):
+                out["formed"] = f.get("fd") or m.get("b")
+            if f.get("fl") or m.get("ba") or m.get("ar"):
+                out["fl"] = f.get("fl") or m.get("ba") or m.get("ar")
+            if f.get("en") or m.get("e"):
+                out["ended"] = f.get("en") or m.get("e")
+        if f.get("ws") and not out.get("formed") and not out.get("born"):
+            out["active"] = f["ws"][:4] + ("–" + f["we"][:4] if f.get("we") else "")
+        if m.get("m"):
+            out["mem"] = m["m"]
+        if f.get("wp"):
+            out["wp"] = f["wp"]
+        if m.get("id"):
+            out["mb"] = m["id"]
+        if f.get("q"):
+            out["wd"] = f["q"]
+        return out
+
     index = []
     sop = ROOT / "data/socials.json"
     SO = {c: {k: v for k, v in x.items() if k not in ("d", "e", "lt", "v")} for c, x in (json.loads(sop.read_text()) if sop.exists() else {}).items()}
@@ -546,6 +579,9 @@ def main():
         for x in tl:
             ALLTALK.append({**x, "k": k, "a": a["artist"]})
         page = {"tk": tl, "fk": FK.get(k, []), "ok": [o for o, n in OLDK.items() if n == k], "so": SO.get(a["channel_id"], {}), "k": k, "a": a["artist"], "g": g, "s": sub(a), "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}" if a["channel_id"] else "", "im": AV.get(a["channel_id"], ""), "charts": charts, "views": views, "songs": tracks}
+        bio = facts_of(k)
+        if bio:
+            page["bio"] = bio
         (adir / f"{k}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         index.append({"k": k, "a": a["artist"], "g": g, "c": CN[k], "l": LN[k], **({"fk": FK[k]} if FK.get(k) else {}), **({} if a["channel_id"] or tracks else {"nc": 1})})
     data["index"] = sorted(index, key=lambda x: x["a"].lower())

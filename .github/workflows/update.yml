@@ -162,13 +162,30 @@ jobs:
         run: git fetch -q --depth 1 origin live && { git show origin/live:history.json > data/church_live.json; git show origin/live:totals.json > data/church_live_totals.json; } || echo "no live history yet"
       - name: TORCH Pulse grand totals (music views, church livestream viewers)
         run: python scripts/totals.py || echo "totals failed"
+      - name: Artist facts + Buzz chart (Wikidata weekly, English Wikipedia pageviews daily; both CC0)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
+        run: python scripts/wiki.py || echo "wiki failed"
+      - name: On this day (artist birthdays with their socials, release anniversaries) for the News page
+        run: python scripts/onthisday.py || echo "on this day failed"
+      - name: Christian podcast chart (Podcast Index, once PODCASTINDEX_KEY and PODCASTINDEX_SECRET are saved)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
+        env:
+          PODCASTINDEX_KEY: ${{ secrets.PODCASTINDEX_KEY }}
+          PODCASTINDEX_SECRET: ${{ secrets.PODCASTINDEX_SECRET }}
+        run: python scripts/podcasts.py || echo "podcasts failed"
+      - name: Browser alerts (OneSignal, once ONESIGNAL_APP_ID and ONESIGNAL_REST_KEY are saved)
+        if: github.event_name == 'schedule'
+        env:
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+          ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
+        run: python scripts/push.py || echo "push failed"
       - name: Shrink older daily snapshots
         run: python scripts/prune.py
       - name: Save snapshot and history
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/records.json site/news.json site/radar.json site/mixtapes.json site/apple.json site/disco site/disco_index.json site/events.json site/newsletter site/scripture.json site/church_songs.json site/pulse.json site/bible site/appears.json site/awlogos site/lyrics.json; do [ -e "$f" ] && git add "$f"; done
+          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/records.json site/news.json site/radar.json site/mixtapes.json site/apple.json site/disco site/disco_index.json site/events.json site/newsletter site/scripture.json site/church_songs.json site/pulse.json site/bible site/appears.json site/awlogos site/lyrics.json site/buzz.json site/onthisday.json site/podcasts.json site/xr site/OneSignalSDKWorker.js; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
           git pull --rebase --autostash -X theirs origin main
           git push
@@ -179,6 +196,11 @@ jobs:
             python scripts/build.py && python scripts/build_media.py && python scripts/similar.py && python scripts/embed.py && python scripts/appears.py
           fi
           if grep -rlI --include=*.json --include=*.html '^<<<<<<< ' site; then echo "still broken"; exit 1; fi
+      - name: Browser alerts switch on in the deployed site once the OneSignal App ID secret is saved (the App ID is public)
+        env:
+          ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
+        run: |
+          if [ -n "$ONESIGNAL_APP_ID" ]; then sed -i "s/const ONESIGNAL_APP_ID='';/const ONESIGNAL_APP_ID='${ONESIGNAL_APP_ID}';/" site/index.html; fi
       - name: SEO pages and sitemap (built for the deploy only, not saved to the repo)
         run: python scripts/seo.py || echo "seo pages failed"
       - uses: actions/configure-pages@v5
