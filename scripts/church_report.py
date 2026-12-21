@@ -63,8 +63,12 @@ def main():
     for r in rows:
         churches[r["key"]].append(r)
     added, alias, missing = [], {}, []
+    skp = ROOT / "data/outlet_skip.txt"
+    SKIP = {l.strip() for l in skp.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if skp.exists() else set()
     for k, rs in churches.items():
         ok = [cache.get(r["video"]) for r in rs if cache.get(r["video"])]
+        if k in SKIP or any(o.get("ch") in SKIP for o in ok):
+            continue  # Philip removed this church (data/outlet_skip.txt)
         if k in have:
             continue
         if not ok:
