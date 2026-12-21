@@ -35,7 +35,7 @@ jobs:
           CHANNELS_SECONDS: "2700"
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/find_channels.py --gemini
-      - name: Save (the 9 PM snapshot applies the verified channels with find_channels.py --apply)
+      - name: Save (the 9 PM snapshot applies them)
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"

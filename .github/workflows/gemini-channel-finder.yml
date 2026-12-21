@@ -1,0 +1,47 @@
+name: Find artist channels with Gemini
+
+# Philip (Dec 21): the Gemini API (with Google Search) suggests official YouTube channels for artists who have
+# none (scripts/gemini_channels.py, about 80 requests of 5 artists a run, paced for the free tier it shares with
+# the church setlist job). Then every suggestion is checked against the artist's Deezer songs
+# (find_channels.py --gemini); only verified ones are used, at the nightly snapshot.
+on:
+  schedule:
+    - cron: "50 */2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gemini-channels
+  cancel-in-progress: false
+
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Ask Gemini
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_CH_SECONDS: "2700"
+        run: python scripts/gemini_channels.py || echo "gemini channel search failed"
+      - name: Check every suggestion against the artist's Deezer songs
+        env:
+          CHANNELS_SECONDS: "1200"
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/find_channels.py --gemini
+      - name: Save
+        run: |
+          git config user.name "torch-bot"
+          git config user.email "torch-bot@users.noreply.github.com"
+          git add data/gemini_channels data/gemini_channels_api_done.json data/gemini_channels_ok.csv data/gemini_channels_review.csv data/disco_fix.csv
+          git diff --cached --quiet && exit 0
+          git commit -m "Gemini channel search $(date -u +%F' '%H:%M)"
+          for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && break; sleep 10; done
