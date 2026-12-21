@@ -44,8 +44,10 @@ def get(u):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
+            print(f"  HTTP {e.code} for {u[:90]}: {e.read()[:160]!r}")
             time.sleep(20 if e.code == 429 else 5 * (a + 1))
-        except Exception:
+        except Exception as e:  # noqa: BLE001
+            print(f"  {type(e).__name__} {e} for {u[:90]}")
             time.sleep(5 * (a + 1))
     raise RuntimeError("discogs unreachable")
 
