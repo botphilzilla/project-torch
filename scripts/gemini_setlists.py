@@ -22,7 +22,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GKEY = os.environ.get("GEMINI_API_KEY", "").strip()
 YKEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
-MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+# Newest Flash first; if Google retires one for new keys (404), the next one is tried
+MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "")] if m] + ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"]
 MAXN = int(os.environ.get("GEMINI_MAX", "12"))
 FIRST, LAST = 3600, 1200  # seconds read from the start and from the end
 OUT = ROOT / "data/church_gemini_setlists.json"
@@ -76,16 +77,21 @@ def ask(vid, off, end):
         "generationConfig": {"mediaResolution": "MEDIA_RESOLUTION_LOW", "temperature": 0.1,
                              "responseMimeType": "application/json", "responseSchema": SCHEMA,
                              "thinkingConfig": {"thinkingBudget": 1024}}}
-    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
-    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": GKEY})
-    for t in range(3):
+    t = 0
+    while True:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODELS[0]}:generateContent"
+        req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": GKEY})
         try:
             j = json.loads(urllib.request.urlopen(req, timeout=600).read())
             break
         except urllib.error.HTTPError as e:
             msg = e.read().decode("utf-8", "ignore")[:300]
-            if e.code in (429, 500, 503) and t < 2:
-                time.sleep(30 * (t + 1))
+            if e.code == 404 and len(MODELS) > 1:
+                print(f"  model {MODELS.pop(0)} not available, trying {MODELS[0]}")
+                continue
+            t += 1
+            if e.code in (429, 500, 503) and t < 3:
+                time.sleep(30 * t)
                 continue
             raise RuntimeError(f"{e.code} {msg}") from None
     tok = j.get("usageMetadata", {}).get("totalTokenCount", 0)
@@ -190,7 +196,7 @@ def main():
                 clean.append(x)
         if clean:
             out[v] = {"k": h["k"], "p": (iso(h["s"]) - timedelta(hours=6)).strftime("%F"), "t": title or h.get("t", ""), "s": clean, "src": "gemini"}
-        done[v] = {"at": now.strftime("%F"), "n": len(clean), "tok": tok}
+        done[v] = {"at": now.strftime("%F"), "n": len(clean), "tok": tok, "m": MODELS[0]}
         print(f"  {h['k']} {v}: {len(clean)} songs ({tok} tokens): " + "; ".join(f"{x[0]} @{x[3]}s" for x in clean))
     OUT.write_text(json.dumps(out, ensure_ascii=False, sort_keys=True, indent=0), encoding="utf-8")
     DONE.write_text(json.dumps(done, sort_keys=True, indent=0), encoding="utf-8")
