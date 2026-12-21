@@ -183,11 +183,34 @@ def pageviews(title, start, end):
     return None
 
 
+def monthly(title, start, end):
+    u = ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/"
+         + urllib.parse.quote(title.replace(" ", "_"), safe="") + f"/monthly/{start}/{end}")
+    for a in range(3):
+        try:
+            j = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=30).read())
+            return sum(it["views"] for it in j.get("items", []))
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return 0
+            time.sleep(5 * (a + 1))
+        except Exception:
+            time.sleep(5 * (a + 1))
+    return None
+
+
 def buzz(arts, wd):
+    """Philip (Dec 21, TORCH Pro): besides this week, rank by last month (30 days), last 3 months (90 days),
+    last year (365 days) and all time (Wikipedia keeps pageviews from July 2015). One daily call per page covers
+    the year; the all-time total up to the end of last month is cached in data/buzz_alltime.json and only
+    re-fetched once a month."""
     by = {a["key"]: a for a in arts}
     end = datetime.now(timezone.utc).date() - timedelta(days=1)
-    start = end - timedelta(days=29)
-    days = [(start + timedelta(days=i)).strftime("%Y%m%d") for i in range(30)]
+    start = end - timedelta(days=364)
+    days = [(start + timedelta(days=i)).strftime("%Y%m%d") for i in range(365)]
+    m_end = end.replace(day=1) - timedelta(days=1)  # last day of last full month
+    ap = ROOT / "data/buzz_alltime.json"
+    at = load(ap, {})
     rows = []
     seen = {}
     for k, f in wd.items():
@@ -200,17 +223,29 @@ def buzz(arts, wd):
         time.sleep(0.05)
         if pv is None:
             continue
-        d = [pv.get(x, 0) for x in days]
-        v7, p7 = sum(d[-7:]), sum(d[-14:-7])
-        if v7 <= 0:
+        y = [pv.get(x, 0) for x in days]
+        if not sum(y):
             continue
+        c = at.get(f["wp"]) or {}
+        if c.get("m") != m_end.strftime("%Y%m"):
+            tot = monthly(f["wp"], "20150701", m_end.strftime("%Y%m%d"))
+            if tot is not None:
+                c = {"m": m_end.strftime("%Y%m"), "v": tot}
+                at[f["wp"]] = c
+            time.sleep(0.05)
+        since = sum(pv.get(x, 0) for x in days if x > m_end.strftime("%Y%m%d"))  # this month so far
+        d = y[-30:]
+        v7, p7 = sum(d[-7:]), sum(d[-14:-7])
         rows.append({"k": k, "a": by[k]["artist"], "g": by[k]["genre"], "c": by[k].get("country", ""), "wp": f["wp"], "v7": v7, "p7": p7,
-                     "ch": round((v7 - p7) / p7 * 100) if p7 else None, "d": d})
+                     "ch": round((v7 - p7) / p7 * 100) if p7 else None, "d": d,
+                     "v30": sum(y[-30:]), "v90": sum(y[-90:]), "v365": sum(y), "va": (c.get("v") or 0) + since if c else None})
+    ap.write_text(json.dumps(at, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
     rows.sort(key=lambda x: -x["v7"])
+    rows = [x for x in rows if x["v7"] > 0] + [x for x in rows if x["v7"] <= 0]
     hp = ROOT / "data/buzz_history.json"
     hist = load(hp, {})
     today = end.isoformat()
-    hist[today] = [x["k"] for x in rows[:100]]
+    hist[today] = [x["k"] for x in rows[:100] if x["v7"] > 0]
     for t in sorted(hist)[:-120]:
         hist.pop(t)
     prev = [t for t in sorted(hist) if t <= (end - timedelta(days=7)).isoformat()]
@@ -218,7 +253,7 @@ def buzz(arts, wd):
     for i, x in enumerate(rows[:100]):
         x["lw"] = last.index(x["k"]) + 1 if x["k"] in last else None
         ranks = [hist[t].index(x["k"]) + 1 for t in hist if x["k"] in hist[t]]
-        x["pk"], x["wk"] = min(ranks), len(ranks)
+        x["pk"], x["wk"] = min(ranks, default=None), len(ranks)
     hp.write_text(json.dumps(hist, separators=(",", ":")), encoding="utf-8")
     (ROOT / "site/buzz.json").write_text(json.dumps({"asof": today, "from": start.isoformat(), "l": rows}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"  buzz: {len(rows)} artists with Wikipedia pageviews this week")

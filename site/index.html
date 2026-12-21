@@ -618,14 +618,18 @@ new MutationObserver(()=>{liveMark();const c=document.getElementById('chsets');i
 let PU=null,PUT=null;
 /* Buzz chart (Philip, Dec 21): which TORCH artists people are looking up most, from English Wikipedia pageviews this week (Wikimedia, CC0). */
 let BZ=null;function buzz(){T('Buzz chart – most looked-up Christian artists this week');if(!BZ){view.innerHTML='<p class="empty">Loading the Buzz chart…</p>';fetch('buzz.json?v='+((D&&D.asof)||''),{cache:'no-cache'}).then(r=>r.ok?r.json():{l:[]}).catch(()=>({l:[]})).then(j=>{BZ=j;if(st.v==='buzz')buzz()});return}
-  const g=st.bzg||'All',all=BZ.l||[],gs=[...new Set(all.map(x=>x.g))].filter(Boolean).sort(),L=all.filter(x=>g==='All'||x.g===g);
+  // Periods (Philip, Dec 21): This week, plus TORCH Pro periods last month / 3 months / year / all time (since July 2015).
+  const BZP=[['v7','This week',0],['v30','Last month',1],['v90','Last 3 months',1],['v365','Last year',1],['va','All time',1]];
+  const hasP=f=>(BZ.l||[]).some(x=>x[f]!=null&&x[f]>0);let pf=st.bzp||'v7';if(!hasP(pf))pf='v7';const PN={v7:'this week',v30:'in the last month',v90:'in the last 3 months',v365:'in the last year',va:'since July 2015'}[pf];
+  const g=st.bzg||'All',all=(BZ.l||[]).filter(x=>(x[pf]||0)>0).sort((a,b)=>(b[pf]||0)-(a[pf]||0)),gs=[...new Set(all.map(x=>x.g))].filter(Boolean).sort(),L=all.filter(x=>g==='All'||x.g===g);
   const spark=d=>{if(!d||!d.length)return '';const mx=Math.max(...d,1);return `<svg class="bzs" viewBox="0 0 60 18" width="60" height="18" aria-hidden="true"><polyline fill="none" stroke="#FF6600" stroke-width="1.6" points="${d.map((v,i)=>(i*60/(d.length-1)).toFixed(1)+','+(17-v/mx*16).toFixed(1)).join(' ')}"/></svg>`};
   view.innerHTML=`<div class="vh"><div><h2>🔎 Buzz chart</h2><p>The Christian artists people are looking up the most this week, by views of their Wikipedia page over the last 7 days. It shows who is being talked about, even before the streams catch up. Buzz never changes the music charts.</p></div></div>
+  <div class="pills bzper">${BZP.filter(([f,,pro])=>!pro||hasP(f)).map(([f,t,pro])=>`<button class="pill" data-bzp="${f}" aria-pressed="${pf===f}">${t}${pro?' <small class="probdg sm">Pro</small>':''}</button>`).join('')}</div>${pf!=='v7'?'<p class="note" style="margin:6px 0 10px"><span class="probdg">TORCH Pro · free during the beta</span> Ranked by Wikipedia page views '+PN+'.</p>':''}
   <div class="pills"><button class="pill" data-bzg="All" aria-pressed="${g==='All'}">All genres</button>${gs.map(x=>`<button class="pill" data-bzg="${esc(x)}" aria-pressed="${g===x}">${esc(x)}</button>`).join('')}</div>
-  ${L.length?`<ol class="list">${L.slice(0,st.n).map((x,i)=>`<li class="row${i<10?' t10':''}"><div class="rk">${i+1}${g==='All'?mv({...x,r:i+1}):''}</div>${avatar(x.k,x.a,i<10?' big':'')}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by">${GL(x.g,x.g)}${x.c?' · '+CL(x.c):''} · <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(x.wp)}" target="_blank" rel="noopener">Wikipedia</a></div></div><div class="nums">${spark(x.d)}<b>${fmt(x.v7)}</b>page views${x.ch!=null?` <small class="${x.ch>=0?'up':'dn'}">${x.ch>=0?'▲':'▼'}${Math.abs(x.ch)}%</small>`:''}</div></li>`).join('')}</ol>`:'<p class="empty">The Buzz chart fills in after tonight&#39;s update.</p>'}
+  ${L.length?`<ol class="list">${L.slice(0,st.n).map((x,i)=>`<li class="row${i<10?' t10':''}"><div class="rk">${i+1}${g==='All'&&pf==='v7'?mv({...x,r:i+1}):''}</div>${avatar(x.k,x.a,i<10?' big':'')}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by">${GL(x.g,x.g)}${x.c?' · '+CL(x.c):''} · <a href="https://en.wikipedia.org/wiki/${encodeURIComponent(x.wp)}" target="_blank" rel="noopener">Wikipedia</a></div></div><div class="nums">${pf==='v7'?spark(x.d):''}<b>${fmt(x[pf])}</b>page views${pf==='v7'&&x.ch!=null?` <small class="${x.ch>=0?'up':'dn'}">${x.ch>=0?'▲':'▼'}${Math.abs(x.ch)}%</small>`:''}</div></li>`).join('')}</ol>`:'<p class="empty">The Buzz chart fills in after tonight&#39;s update.</p>'}
   ${L.length>st.n?'<div class="more"><button class="btn" id="more">Show more</button></div>':''}
   <p class="note">Page views of each artist's English Wikipedia article, people only (no bots), from the Wikimedia pageviews service (CC0). Week: ${esc(BZ.from||'')} to ${esc(BZ.asof||'')}, compared with the week before. Artists without a Wikipedia page aren't on this chart yet.</p>`;
-  view.querySelectorAll('[data-bzg]').forEach(b=>b.onclick=()=>{st.bzg=b.dataset.bzg;st.n=50;buzz()});const mb=document.getElementById('more');if(mb)mb.onclick=()=>{st.n+=50;buzz()}}
+  view.querySelectorAll('[data-bzg]').forEach(b=>b.onclick=()=>{st.bzg=b.dataset.bzg;st.n=50;buzz()});view.querySelectorAll('[data-bzp]').forEach(b=>b.onclick=()=>{st.bzp=b.dataset.bzp;st.n=50;buzz()});const mb=document.getElementById('more');if(mb)mb.onclick=()=>{st.n+=50;buzz()}}
 /* Beta insights (Philip, Dec 21): #admin-beta, only for the admin account (supabase/beta_insights.sql checks the
    signed-in email in the database and refuses anyone else). Refreshes every minute while open. */
 let BI=null,BIT=null;
@@ -2490,6 +2494,7 @@ h2 .rate{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;font-siz
 .nrvi{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1e293b;transition:transform .18s}
 .nrpl{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:rgba(15,23,42,.8);color:#fff;display:grid;place-items:center;font-size:12px}
 @media (max-width:600px){.nrgrid{grid-template-columns:repeat(2,1fr)}.nrvgrid{grid-template-columns:repeat(2,1fr);gap:14px 10px}}
+.probdg.sm{font-size:9px;padding:2px 6px;margin-left:4px;vertical-align:middle}
 </style>
 
 </body>
