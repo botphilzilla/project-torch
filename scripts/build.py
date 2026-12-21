@@ -16,7 +16,9 @@ MIXES = re.compile(r"\bdj (?:mix|set)\b|\b(?:full|live|dj|festival|minute|min) s
 # Talk videos on artists' channels (Philip, Dec 20): interviews, podcast episodes and conversations. Never songs;
 # they get their own "Talks & podcasts" section on the profile and chart on the Creators page.
 TALK = re.compile(r"\bintroduces? ['\"‘“]|\bconvo\b|\ba conversation (?:with|about)\b|\bhave a [\w ]*conversation\b|\bsits? down with\b|\bsat down with\b|\bi asked\b|\bexposes?\b|\btalks? (?:about|with) [A-Z]|\bopens up\b|\bgets vulnerable\b|\bthe story (?:he|she|they) never\b|\bstory behind\b|\bbehind the song\b|^[A-Z][\w.'’ -]{2,40}: (?:why|what|how|who|when|where|is|are|can|does|did|should)\b|\bwhy i became\b|podcast|interview|entrevista|\bepisode\b|epis[oó]dio|\bq ?& ?a\b|sermon|bible study|\bdiscussion with\b|\bS\d\dE\d\d\b")
-LYRIC = re.compile(r"lyric", re.I)
+# Lyric videos (Philip, Dec 21): Lyric/Lyrics, Typography, Letra/Letras, Paroles, Songtext, Liedtext, Testo, Lirik, Lírica, 가사, 歌詞, sing-along, "with words".
+LYRIC = re.compile(r"\blyric|\blyrics\b|typograph|\bletras?\b|\bparoles\b|songtext|liedtext|\btesto\b|\blirik\b|\bl[ií]rica\b|가사|歌詞|歌词|\bsing[ -]?along\b|\bwith words\b", re.I)
+NOLYR = re.compile(r"karaoke|instrumental|\bminus one\b|backing track|\breact(?:s|ion|ing)?\b|que letra", re.I)
 SONGY = re.compile(r"lyric|official (?:music )?video|\(audio\)|visuali[sz]er|freestyle|remix|cover\b|\(live", re.I)
 MUS = re.compile(r"official|video|lyric|audio|visuali[sz]er|ft\.|feat|prod\.|remix|freestyle| - | – |\| ", re.I)
 SUBS = {
@@ -318,11 +320,6 @@ def main():
         return songs, arts
 
     songs, arts = rank(cur, pv, prev["date"] if prev else None)
-    # Lyric video chart (Philip, Dec 21): each lyric video on its own, ranked like the song charts. site/lyrics.json
-    lyr = []
-    for x in LYRH[:3000]:
-        lyr.append({kk: x[kk] for kk in ("k", "a", "g", "s", "cn", "ln", "id", "t", "v", "w", "p", "xm", "g2") if kk in x})
-    (ROOT / "site/lyrics.json").write_text(json.dumps({"asof": cur["date"], "l": lyr}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     MID = {i: x["mid"] for x in songs if "mid" in x for i in x["ids"]}
 
     hp = ROOT / "data/history.json"
@@ -358,6 +355,41 @@ def main():
     for g in GENRES:
         data["songs"][g] = chart(f"songs:{g}", [x for x in songs if (g == "All" and (not x.get("xm") or xmas_season(today))) or x["g"] == g or g in x.get("g2", ())], lambda x: x.get("mid", x["id"]))
         data["artists"][g] = chart(f"artists:{g}", [x for x in arts if g == "All" or x["g"] == g], lambda x: x["k"])
+    # Lyric video chart (Philip, Dec 21): each lyric video on its own, ranked like the song charts. site/lyrics.json
+    # Every lyric video from our artists counts (Philip, Dec 21): videos in the snapshot are ranked by views gained,
+    # the rest of each channel's full video list (site/videos, from the videos branch) by its average views per day
+    # over the same span. Videos with 100K+ views are in the snapshot already (catalog.py), so they get real gains.
+    span = max((today - d(prev["date"])).days, 1) if prev else 1
+    pool = {x["id"]: x for x in LYRH if not NOLYR.search(x["t"])}
+    vdir = ROOT / "site/videos"
+    for k, a in artists.items():
+        f = vdir / f"a-{k}.json"
+        if a.get("hub") or not f.exists():
+            continue
+        try:
+            vl = json.loads(f.read_text(encoding="utf-8"))
+        except Exception:
+            continue
+        for v in vl:
+            if v.get("id") in pool or not v.get("p") or not LYRIC.search(v.get("t", "")) or NOLYR.search(v["t"]):
+                continue
+            if not song_ok({"sh": (v.get("d") or 999) <= 60, "t": v["t"], "tp": 1}):
+                continue
+            age = max((today - d(v["p"])).days, 2)
+            g = "Christmas" if XMAS.search(v["t"]) else ("Electronic & Dance" if EDM.search(v["t"]) else a["genre"])
+            x = {"k": k, "a": a["artist"], "g": g, "s": "" if g != a["genre"] else sub(a), "cn": CN[k], "ln": LN[k], "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": None, "d": age, "p": v["p"], "sc": round(v["v"] / age * span)}
+            if g == "Christmas":
+                x["xm"] = 1
+            pool[v["id"]] = x
+    lyrl = sorted(pool.values(), key=lambda x: (-x["sc"], -x["v"]))
+    lyrl = chart("lyrics", lyrl, lambda x: x["id"]) + [dict(x) for x in lyrl[TOP * 2:3000]]
+    lyr = []
+    for x in lyrl[:3000]:
+        lyr.append({kk: x[kk] for kk in ("k", "a", "g", "s", "cn", "ln", "id", "t", "v", "w", "p", "xm", "g2", "lw", "pk", "wk") if kk in x and (x[kk] is not None or kk == "w")})
+    (ROOT / "site/lyrics.json").write_text(json.dumps({"asof": cur["date"], "n": len(pool), "l": lyr}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    LYK = {}
+    for x in lyr:
+        LYK.setdefault(x["k"], []).append(x)
     # Shorts chart: artists' Shorts from the last 30 days, by views gained this week
     # (or views per day before there is a week to compare), plus artists by Shorts views.
     sh, sa = [], {}
@@ -484,6 +516,9 @@ def main():
                 tot += v["v"]
             if vids:
                 views.append([s["date"], tot])
+        for x in LYK.get(k, []):  # lyric videos from the full video list get a song page too
+            if x["id"] not in allv:
+                allv[x["id"]] = {"id": x["id"], "t": x["t"], "p": x["p"], "v": x["v"]}
         g = a["genre"]
         tracks = []
         # Song pages: rank history per chart, plus view history for charting songs and the 25 most viewed.
@@ -495,6 +530,9 @@ def main():
                 p = place(key, i_d)
                 if p:
                     c[label] = {**p, "h": series(key, i_d)[-52:]}
+            p = place("lyrics", v["id"])  # Lyric videos chart (Philip, Dec 21: show it on the artist profile)
+            if p:
+                c["Lyric Videos"] = {**p, "h": series("lyrics", v["id"])[-52:]}
             t = {**v, "w": (v["v"] - pv[v["id"]]) if prev and v["id"] in pv else None, "c": c}
             if c or v["id"] in topv:
                 t["vh"] = vhist.get(v["id"], [])[-60:]
