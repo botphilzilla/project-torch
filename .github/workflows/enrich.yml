@@ -37,6 +37,8 @@ jobs:
         env:
           DISCOGS_SECONDS: "1100"
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+          DISCOGS_KEY: ${{ secrets.DISCOGS_KEY }}
+          DISCOGS_SECRET: ${{ secrets.DISCOGS_SECRET }}
         run: python scripts/discogs.py || echo "discogs failed"
       - name: Save
         run: |

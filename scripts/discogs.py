@@ -25,6 +25,8 @@ SECONDS = int(os.environ.get("DISCOGS_SECONDS", "1200"))
 XR = ROOT / "site/xr"
 LAST = [0.0]
 TOKEN = os.environ.get("DISCOGS_TOKEN", "")  # optional personal token: 60 calls a minute and fewer blocks
+KEY, SECRET = os.environ.get("DISCOGS_KEY", ""), os.environ.get("DISCOGS_SECRET", "")  # or the app's consumer key + secret
+AUTH = ("Discogs token=" + TOKEN) if TOKEN else (f"Discogs key={KEY}, secret={SECRET}" if KEY and SECRET else "")
 
 
 def load(p, d):
@@ -36,12 +38,12 @@ def load(p, d):
 
 def get(u):
     for a in range(4):
-        wait = (1.1 if TOKEN else 2.6) - (time.time() - LAST[0])  # 60 a minute with a token, 25 without
+        wait = (1.1 if AUTH else 2.6) - (time.time() - LAST[0])  # 60 a minute with a token, 25 without
         if wait > 0:
             time.sleep(wait)
         LAST[0] = time.time()
         try:
-            return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, **({"Authorization": "Discogs token=" + TOKEN} if TOKEN else {})}), timeout=30).read())
+            return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, **({"Authorization": AUTH} if AUTH else {})}), timeout=30).read())
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
@@ -89,6 +91,7 @@ def main():
     withmb = {k for k, m in mb.items() if isinstance(m, dict) and m.get("rg")}
     todo = sorted((k for k in set(ids) | withmb if age(k) >= 30 or seen[k].get("dc") != ids.get(k) or seen[k].get("mb") != len(mb.get(k, {}).get("rg", []))),
                   key=lambda k: -age(k))
+    print("  Discogs login:", "token" if TOKEN else "key + secret" if AUTH else "none")
     t0, done = time.time(), 0
     for k in todo:
         if time.time() - t0 > SECONDS:
