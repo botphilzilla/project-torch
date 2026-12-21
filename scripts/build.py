@@ -16,6 +16,7 @@ MIXES = re.compile(r"\bdj (?:mix|set)\b|\b(?:full|live|dj|festival|minute|min) s
 # Talk videos on artists' channels (Philip, Dec 20): interviews, podcast episodes and conversations. Never songs;
 # they get their own "Talks & podcasts" section on the profile and chart on the Creators page.
 TALK = re.compile(r"\bintroduces? ['\"‘“]|\bconvo\b|\ba conversation (?:with|about)\b|\bhave a [\w ]*conversation\b|\bsits? down with\b|\bsat down with\b|\bi asked\b|\bexposes?\b|\btalks? (?:about|with) [A-Z]|\bopens up\b|\bgets vulnerable\b|\bthe story (?:he|she|they) never\b|\bstory behind\b|\bbehind the song\b|^[A-Z][\w.'’ -]{2,40}: (?:why|what|how|who|when|where|is|are|can|does|did|should)\b|\bwhy i became\b|podcast|interview|entrevista|\bepisode\b|epis[oó]dio|\bq ?& ?a\b|sermon|bible study|\bdiscussion with\b|\bS\d\dE\d\d\b")
+LYRIC = re.compile(r"lyric", re.I)
 SONGY = re.compile(r"lyric|official (?:music )?video|\(audio\)|visuali[sz]er|freestyle|remix|cover\b|\(live", re.I)
 MUS = re.compile(r"official|video|lyric|audio|visuali[sz]er|ft\.|feat|prod\.|remix|freestyle| - | – |\| ", re.I)
 SUBS = {
@@ -267,6 +268,8 @@ def main():
                 r["g2"] = g2
         return r
 
+    LYRH = []  # lyric videos (each upload on its own, before merging), from the latest rank() call
+
     def rank(cur, pv, prev_date):
         """Songs and artists ranked by views gained since prev_date, or by views per day when there is no earlier snapshot."""
         today = d(cur["date"])
@@ -308,12 +311,18 @@ def main():
                     best = v
             if n and total > 0 and not a.get("hub"):
                 arts.append({**base, "c": CN[k], "ch": f"https://www.youtube.com/channel/{a['channel_id']}", "sc": total, "n": n, "top": best["t"][:90] if best else ""})
+        LYRH[:] = sorted((dict(x) for x in songs if LYRIC.search(x["t"])), key=lambda x: -x["sc"])
         songs = merge(songs)
         songs.sort(key=lambda x: -x["sc"])
         arts.sort(key=lambda x: -x["sc"])
         return songs, arts
 
     songs, arts = rank(cur, pv, prev["date"] if prev else None)
+    # Lyric video chart (Philip, Dec 21): each lyric video on its own, ranked like the song charts. site/lyrics.json
+    lyr = []
+    for x in LYRH[:3000]:
+        lyr.append({kk: x[kk] for kk in ("k", "a", "g", "s", "cn", "ln", "id", "t", "v", "w", "p", "xm", "g2") if kk in x})
+    (ROOT / "site/lyrics.json").write_text(json.dumps({"asof": cur["date"], "l": lyr}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     MID = {i: x["mid"] for x in songs if "mid" in x for i in x["ids"]}
 
     hp = ROOT / "data/history.json"
