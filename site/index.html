@@ -407,9 +407,33 @@ function artists(){
   const label=!GW()?'All-Time Top Artists'+(st.r==='World'?'':' · '+RN(st.r))+(st.s!=='All'?' · '+st.s:st.g!=='All'?' · '+st.g:''):PL()+(st.r==='World'?'':RN(st.r)+' · ')+(st.s!=='All'?st.s:st.g==='All'?'All genres':st.g)+': top artists';
   view.innerHTML=`<div class="vh"><div><h2>${esc(label)}</h2>${chBtns('artists',label,l)}<p>${GW()?(st.p==='day'?'Ranked by views gained since yesterday across all their songs.':st.p==='month'?'Ranked by views gained over the last 30 days across all their songs.':'Ranked by views gained this week across all their songs.'):'Ranked by total views across all their songs. The weekly chart starts after the first Thursday 9 PM close.'}</p></div></div>`+(l.length?`<ol class="list">${markTop(l.slice(0,st.n).map((x,i)=>(x.r=i+1,x))).map((x,i)=>`<li class="row${i<10?' t10':''}"><div class="rk">${i+1}${GW()?mv(x):''}</div>${avatar(x.k,x.a,i<10?' big':'')}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by">${GL(x.g,x.s||x.g)}${x.c?' · '+CL(x.c):''} · Top: ${esc(x.top)}</div></div><div class="nums"><b>${GW()?'+':''}${fmt(x.sc)}</b>${GW()?meta(x):x.n+' uploads'}</div></li>`).join('')}</ol>`:`<p class="empty">No artists in this lane yet.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
 }
+/* New releases (Philip, Dec 21): one page, every section follows the genre / country pills.
+   Cover-art grids for new albums & EPs and singles (Deezer, site/newrel.json), then new music videos,
+   lyric videos and live & acoustic videos, then every new upload. "From the press" was dropped. */
+let NR=null;
 function fresh(){
-  const l=filt(D.fresh);
-  view.innerHTML=`<div class="vh"><div><h2>New releases</h2><p>Official uploads from tracked artists in the last 14 days, newest first.</p><p class="cta"><a class="btn p" href="#submit">➕ Submit your music</a></p></div></div>`+'<div id="radar"></div>'+(setTimeout(radarFill),'')+(l.length?`<ol class="list" style="list-style:none">${l.slice(0,st.n).map(x=>`<li class="row"><div class="rk" style="font-size:13px;font-family:Inter;font-weight:700">${esc(x.p.slice(5).replace('-','/'))}</div>${thumb(x)}<div><a class="ti" href="${SPG(x)}">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a>${FT(x)} · <span class="gn">${esc(x.s||x.g)}</span></div></div><div class="nums"><b>${fmt(x.v)}</b>views</div></li>`).join('')}</ol>`:`<p class="empty">Nothing new in this lane in the last two weeks.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'');
+  if(!NR){fetch('newrel.json?v='+D.asof).then(r=>r.ok?r.json():{}).then(j=>{NR=j||{};if(st.v==='new')render()}).catch(()=>{NR={};if(st.v==='new')render()})}
+  const N=NR||{},l=filt(D.fresh);st.nx=st.nx||{};
+  const dd=d=>esc(fmtD(d));
+  const cover=r=>`<a class="nrc" href="#album-${r.id}-${esc(r.k)}"><div class="nrimg" style="background:${col(r.ti||'?')}">${r.c?`<img src="${esc(DCV(r.c,250))}" alt="" loading="lazy" onerror="this.remove()">`:''}${r.ty!=='single'?`<span class="nrty">${r.ty==='ep'?'EP':'Album'}</span>`:''}</div><b>${esc(r.ti)}</b><span>${esc(r.a)}${r.f&&r.f.length?' feat. '+esc(r.f.join(', ')):''}</span><small>${dd(r.d)}${r.ty!=='single'&&r.n?' · '+r.n+' tracks':''}</small></a>`;
+  const vcard=x=>`<a class="nrv" href="${SPG(x)}"><div class="nrvi"><img src="https://i.ytimg.com/vi/${esc(x.id)}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="nrpl">▶</span></div><b>${esc(songName(x))}</b><span>${esc(x.a)}</span><small>${x.p?dd(x.p)+' · ':''}${fmt(x.v||0)} views</small></a>`;
+  const fol=TB&&FOL&&FOL.size?(x=>FOL.has('artist|'+x.k)):null;
+  const sec=(key,title,sub,list,fn,cls,n0)=>{if(!list.length)return '';const n=st.nx[key]||n0;return `<section class="nrs"><div class="shd"><h3>${title}</h3><span class="note">${sub}</span></div><div class="${cls}">${list.slice(0,n).map(fn).join('')}</div>${list.length>n?`<div class="more"><button class="btn" data-nx="${key}" data-n="${n+n0*2}">Show more (${list.length-n})</button></div>`:''}</section>`};
+  const AL=filt(N.al||[]),SG=filt(N.sg||[]),MV=filt(N.mv||[]),LY=filt(N.ly||[]),LV=filt(N.lv||[]);
+  const FR=fol?[...(N.al||[]),...(N.sg||[])].filter(fol).sort((a,b)=>b.d<a.d?-1:1):[];
+  const jump=[['nr-al','Albums & EPs',AL],['nr-sg','Singles',SG],['nr-mv','Music videos',MV],['nr-ly','Lyric videos',LY],['nr-lv','Live & acoustic',LV],['nr-all','All uploads',l]].filter(j=>j[2].length);
+  view.innerHTML=`<div class="vh"><div><h2>New releases</h2><p>New albums, EPs, singles and videos from tracked artists. Releases from the last 30 days, videos from the last 14. The genre and country picks above change every section.</p><p class="cta"><a class="btn p" href="#submit">➕ Submit your music</a></p></div></div>
+  ${jump.length?`<div class="pills nrjump">${jump.map(([id,t,L])=>`<a class="pill" href="#new" data-jump="${id}">${t} <small>${L.length}</small></a>`).join('')}</div>`:''}
+  ${FR.length?`<div id="nr-fol">${sec('fol','From artists you follow','New releases from the artists in your My TORCH',FR,cover,'nrgrid',6)}</div>`:''}
+  <div id="nr-al">${sec('al','New albums & EPs','Full projects out in the last 30 days',AL,cover,'nrgrid',14)}</div>
+  <div id="nr-sg">${sec('sg','New singles','Newest first',SG,cover,'nrgrid',21)}</div>
+  <div id="nr-mv">${sec('mv','New music videos','Official videos from the last 14 days',MV,vcard,'nrvgrid',8)}</div>
+  <div id="nr-ly">${sec('ly','New lyric videos','Sing along',LY,vcard,'nrvgrid',8)}</div>
+  <div id="nr-lv">${sec('lv','Live & acoustic','New live, acoustic and session videos',LV,vcard,'nrvgrid',4)}</div>
+  ${!NR?'<p class="empty">Loading new releases…</p>':(!AL.length&&!SG.length&&!MV.length&&!LY.length&&!LV.length&&!l.length?'<p class="empty">Nothing new in this lane lately. Try another genre or country.</p>':'')}
+  <section class="nrs" id="nr-all"><div class="shd"><h3>All new uploads</h3><span class="note">Every official upload from the last 14 days</span></div>`+(l.length?`<ol class="list" style="list-style:none">${l.slice(0,st.n).map(x=>`<li class="row"><div class="rk" style="font-size:13px;font-family:Inter;font-weight:700">${esc(x.p.slice(5).replace('-','/'))}</div>${thumb(x)}<div><a class="ti" href="${SPG(x)}">${esc(x.t)}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a>${FT(x)} · <span class="gn">${esc(x.s||x.g)}</span></div></div><div class="nums"><b>${fmt(x.v)}</b>views</div></li>`).join('')}</ol>`:`<p class="empty">No new uploads in this lane in the last two weeks.</p>`)+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'')+`</section>`;
+  view.querySelectorAll('[data-nx]').forEach(b=>b.onclick=()=>{const y=scrollY;st.nx[b.dataset.nx]=+b.dataset.n;fresh();scrollTo(0,y)});
+  view.querySelectorAll('[data-jump]').forEach(a=>a.onclick=e=>{e.preventDefault();const t=document.getElementById(a.dataset.jump);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 }
 // Prices Philip approved (Dec 18). Free during launch; checkout via his Shopify when it switches on.
 const SHOP='';const P=[['Genre chart slot','One week on any genre chart, between rows','$25 a week'],['Hot 100 slot','One week on the all-genre chart','$50 a week'],['New Releases spotlight','Pinned above the release list for one week','$50 a week'],['Media chart slot','One week beside the Media, Creators or Churches charts','$25 to $50 a week'],['Home page banner','The top of the home page for one week','$100 to $250 a week'],['Release bundle','Chart slot, home banner and social shoutouts, launch week','$150 to $300']];
@@ -2453,6 +2477,19 @@ h2 .rate{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;font-siz
 .tbmm small{color:var(--mute);font-weight:500;font-size:12px}
 .tbmm hr{border:0;border-top:1px solid #334155;margin:6px 0}.tbmh{color:var(--mute);font-size:13px;padding:6px 12px 8px}
 .glv{display:inline-block;font:800 11px Inter,sans-serif;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:99px;margin:4px 0 2px;background:rgba(255,255,255,.08);color:var(--mute)}.glv.l2{background:rgba(255,102,0,.15);color:#FF9a4a}.glv.l3{background:rgba(255,184,0,.18);color:#FFB800}
+.nrs{margin:26px 0 8px}.nrjump{margin:4px 0 6px}.nrjump small{opacity:.65;margin-left:4px}
+.nrgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px 14px;margin-top:12px}
+.nrc,.nrv{display:flex;flex-direction:column;gap:3px;text-decoration:none;color:var(--ink);min-width:0}
+.nrc b,.nrv b{font:700 14px/1.25 "Inter Tight",system-ui,sans-serif;margin-top:6px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nrc span,.nrv span{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nrc small,.nrv small{font-size:12px;color:var(--mute);opacity:.8}
+.nrimg{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;box-shadow:0 8px 22px rgba(0,0,0,.35);transition:transform .18s}
+.nrimg img,.nrvi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.nrc:hover .nrimg,.nrv:hover .nrvi{transform:translateY(-3px)}
+.nrty{position:absolute;left:8px;top:8px;background:rgba(15,23,42,.82);color:#FFB800;font:800 10px Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:99px}
+.nrvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px 14px;margin-top:12px}
+.nrvi{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1e293b;transition:transform .18s}
+.nrpl{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:rgba(15,23,42,.8);color:#fff;display:grid;place-items:center;font-size:12px}
+@media (max-width:600px){.nrgrid{grid-template-columns:repeat(2,1fr)}.nrvgrid{grid-template-columns:repeat(2,1fr);gap:14px 10px}}
 </style>
 
 </body>
