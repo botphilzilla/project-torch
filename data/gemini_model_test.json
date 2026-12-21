@@ -1,0 +1,388 @@
+{
+ "tENdnNJdXHM": {
+  "name": "2026 Christmas Candlelight Service at Gateway Church | feat. Gateway Worship, Rebecca Hart, and more",
+  "dur": 4895,
+  "truth": [
+   [
+    0,
+    "Joy to the World"
+   ],
+   [
+    126,
+    "Joyful, Joyful, We Adore Thee"
+   ],
+   [
+    481,
+    "Carols Medley"
+   ],
+   [
+    884,
+    "King of Kings"
+   ],
+   [
+    884,
+    "Agnus Dei"
+   ],
+   [
+    1049,
+    "O Come, All Ye Faithful"
+   ],
+   [
+    1539,
+    "Somewhere in My Memory"
+   ],
+   [
+    1896,
+    "A Baby Was Born"
+   ],
+   [
+    2720,
+    "Prepare Him Room"
+   ],
+   [
+    4084,
+    "O Holy Night"
+   ],
+   [
+    4421,
+    "Silent Night"
+   ],
+   [
+    4671,
+    "Go, Tell It on the Mountain"
+   ]
+  ],
+  "models": {
+   "gemini-3.5-flash": {
+    "songs": [
+     [
+      10,
+      "Joy to the World"
+     ],
+     [
+      209,
+      "Joyful, Joyful We Adore Thee"
+     ],
+     [
+      805,
+      "Angels We Have Heard on High"
+     ],
+     [
+      1055,
+      "The First Noel"
+     ],
+     [
+      1335,
+      "O Little Town of Bethlehem"
+     ],
+     [
+      1498,
+      "King of Kings"
+     ],
+     [
+      1640,
+      "Agnus Dei"
+     ],
+     [
+      1735,
+      "O Come All Ye Faithful"
+     ],
+     [
+      2629,
+      "Somewhere in My Memory"
+     ],
+     [
+      2734,
+      "Prepare Him Room"
+     ],
+     [
+      3150,
+      "A Baby Was Born"
+     ],
+     [
+      4101,
+      "O Holy Night"
+     ],
+     [
+      4421,
+      "Silent Night"
+     ],
+     [
+      4672,
+      "Go Tell It on the Mountain"
+     ]
+    ],
+    "found": 11,
+    "of": 12,
+    "not_in_list": [
+     "Angels We Have Heard on High",
+     "The First Noel",
+     "O Little Town of Bethlehem"
+    ],
+    "median_time_off_s": 83,
+    "within_60s": 5,
+    "tokens": 184279,
+    "usd": 0.2805
+   },
+   "gemini-3.1-flash-lite": {
+    "songs": [
+     [
+      11,
+      "Joy to the World"
+     ],
+     [
+      210,
+      "Joyful, Joyful, We Adore Thee"
+     ],
+     [
+      806,
+      "Angels We Have Heard on High"
+     ],
+     [
+      1055,
+      "The First Noel"
+     ],
+     [
+      1335,
+      "O Little Town of Bethlehem"
+     ],
+     [
+      1455,
+      "King of Kings"
+     ],
+     [
+      1735,
+      "O Come, All Ye Faithful"
+     ],
+     [
+      2630,
+      "Somewhere in My Memory"
+     ],
+     [
+      4515,
+      "O Holy Night"
+     ],
+     [
+      4535,
+      "Prepare Him Room"
+     ],
+     [
+      5036,
+      "Silent Night"
+     ],
+     [
+      5150,
+      "A Baby Was Born"
+     ],
+     [
+      5446,
+      "Go Tell It on the Mountain"
+     ]
+    ],
+    "found": 10,
+    "of": 12,
+    "not_in_list": [
+     "Angels We Have Heard on High",
+     "The First Noel",
+     "O Little Town of Bethlehem"
+    ],
+    "median_time_off_s": 686,
+    "within_60s": 1,
+    "tokens": 184242,
+    "usd": 0.0467
+   }
+  }
+ },
+ "Imrs4nilRok": {
+  "name": "The Greg Laurie Christmas Special | ft For King & Country",
+  "dur": 4023,
+  "truth": [
+   [
+    51,
+    "O Come, All Ye Faithful"
+   ],
+   [
+    245,
+    "O Holy Night"
+   ],
+   [
+    2385,
+    "Joy to the World"
+   ],
+   [
+    2582,
+    "O Come, O Come, Emmanuel"
+   ],
+   [
+    2925,
+    "Angels We Have Heard on High"
+   ],
+   [
+    3176,
+    "For God Is With Us"
+   ],
+   [
+    3388,
+    "Burn the Ships"
+   ],
+   [
+    3715,
+    "Little Drummer Boy"
+   ]
+  ],
+  "models": {
+   "gemini-3.5-flash": {
+    "songs": [
+     [
+      54,
+      "O Come All Ye Faithful"
+     ],
+     [
+      244,
+      "O Holy Night"
+     ],
+     [
+      2384,
+      "Joy to the World"
+     ],
+     [
+      2615,
+      "O Come, O Come, Emmanuel"
+     ],
+     [
+      2838,
+      "For God Is With Us"
+     ],
+     [
+      2928,
+      "Angels We Have Heard on High"
+     ],
+     [
+      3056,
+      "For God Is With Us"
+     ],
+     [
+      3737,
+      "Little Drummer Boy"
+     ]
+    ],
+    "found": 8,
+    "of": 8,
+    "not_in_list": [],
+    "median_time_off_s": 22,
+    "within_60s": 6,
+    "tokens": 154321,
+    "usd": 0.2339
+   },
+   "gemini-3.1-flash-lite": {
+    "songs": [
+     [
+      54,
+      "O Come, O Come, Emmanuel"
+     ],
+     [
+      423,
+      "O Holy Night"
+     ],
+     [
+      3943,
+      "Joy to the World"
+     ],
+     [
+      4335,
+      "O Come, O Come, Emmanuel"
+     ],
+     [
+      4440,
+      "O Come, O Come, Emmanuel"
+     ],
+     [
+      4904,
+      "Angels We Have Heard on High"
+     ],
+     [
+      5139,
+      "Joy to the World"
+     ],
+     [
+      6219,
+      "Little Drummer Boy"
+     ]
+    ],
+    "found": 8,
+    "of": 8,
+    "not_in_list": [],
+    "median_time_off_s": 1979,
+    "within_60s": 0,
+    "tokens": 154310,
+    "usd": 0.0389
+   }
+  }
+ },
+ "B3VjsIRo-oo": {
+  "name": "Immanuel - God with Us | Lisa Osteen Comes | Lakewood Church Service",
+  "dur": 7625,
+  "truth": [],
+  "models": {
+   "gemini-3.5-flash": {
+    "songs": [
+     [
+      1344,
+      "Thank The Lord"
+     ],
+     [
+      1817,
+      "Good to Me"
+     ],
+     [
+      2049,
+      "I Pray"
+     ],
+     [
+      2387,
+      "I Speak Jesus"
+     ],
+     [
+      2882,
+      "Trust In God"
+     ]
+    ],
+    "found": 0,
+    "of": 0,
+    "not_in_list": [
+     "Thank The Lord",
+     "Good to Me",
+     "I Pray",
+     "I Speak Jesus",
+     "Trust In God"
+    ],
+    "median_time_off_s": null,
+    "within_60s": 0,
+    "tokens": 184029,
+    "usd": 0.2782
+   },
+   "gemini-3.1-flash-lite": {
+    "songs": [
+     [
+      2225,
+      "Thank The Lord"
+     ],
+     [
+      3948,
+      "I Speak Jesus"
+     ]
+    ],
+    "found": 0,
+    "of": 0,
+    "not_in_list": [
+     "Thank The Lord",
+     "I Speak Jesus"
+    ],
+    "median_time_off_s": null,
+    "within_60s": 0,
+    "tokens": 183809,
+    "usd": 0.046
+   }
+  }
+ }
+}
