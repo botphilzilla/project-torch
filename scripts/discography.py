@@ -63,8 +63,10 @@ def dz(path):
     return get("https://api.deezer.com" + path)
 
 
-def fetch_artist(dzid, name):
-    al = dz(f"/artist/{dzid}/albums?limit=200")
+def fetch_artist(dzid, name, keep=None):
+    """keep: a test on the label (data/disco_keep.csv / disco_keep_auto.json) for Deezer profiles that mix several
+    same-name artists; only releases on those labels are kept, looking past the newest 120 to find them."""
+    al = dz(f"/artist/{dzid}/albums?limit={400 if keep else 200}")
     if al is None:
         return None
     if not isinstance(al.get("data"), list):
@@ -80,7 +82,7 @@ def fetch_artist(dzid, name):
         rel.append({"id": x["id"], "ti": x.get("title", ""), "ty": ty, "d": (x.get("release_date") or "")[:10],
                     "c": x.get("md5_image") or ""})
     rel.sort(key=lambda r: r["d"], reverse=True)
-    rel = rel[:120]
+    rel = rel[:300 if keep else 120]
     with ThreadPoolExecutor(6) as ex:
         details = list(ex.map(lambda r: dz(f"/album/{r['id']}"), rel))
     for r, d in zip(rel, details):
@@ -92,6 +94,9 @@ def fetch_artist(dzid, name):
             r["skip"] = 1
             continue
         r["lb"] = (d.get("label") or "")[:80]
+        if keep and not keep(r["lb"]):
+            r["skip"] = 1
+            continue
         r["n"] = d.get("nb_tracks") or 0
         r["up"] = d.get("upc") or ""
         ar = [c.get("name") for c in d.get("contributors") or [] if c.get("role") == "Main" and c.get("name")]
@@ -168,6 +173,20 @@ def main():
                         f.unlink()  # made from the wrong artist: fetch again
                 except Exception:
                     pass
+    # Merged same-name Deezer profiles: keep only this artist's labels (hand regex wins over the automatic check).
+    KEEP, KEEPRX = {}, {}
+    ap = ROOT / "data/disco_keep_auto.json"
+    for k, v in (json.loads(ap.read_text(encoding="utf-8")) if ap.exists() else {}).items():
+        labs = {norm(x) for x in v.get("labels") or []}
+        KEEP[k] = lambda lb, labs=labs: norm(lb) in labs
+    kp = ROOT / "data/disco_keep.csv"
+    for r in csv.DictReader(kp.open(encoding="utf-8")) if kp.exists() else []:
+        rx = re.compile(r["labels"], re.I)
+        KEEP[r["key"]] = lambda lb, rx=rx: bool(rx.search(lb or ""))
+        KEEPRX[r["key"]] = r["labels"]
+        f = OUT / f"{r['key']}.json"
+        if f.exists() and json.loads(f.read_text(encoding="utf-8")).get("keep") != r["labels"]:
+            f.unlink()  # made before this rule: fetch again
     dzp.write_text(json.dumps(DZ, separators=(",", ":"), sort_keys=True), encoding="utf-8")
     for k in keys:
         dzid = (DZ.get(k) or {}).get("dz") if k in FIX else (lab.get(k) or {}).get("dz") or (DZ.get(k) or {}).get("dz")
@@ -185,7 +204,7 @@ def main():
     for _, k, dzid, old in todo:
         if time.time() - t0 > MAX_SECONDS * 0.6:
             break
-        rel = fetch_artist(dzid, arts[k]["artist"])
+        rel = fetch_artist(dzid, arts[k]["artist"], KEEP.get(k))
         if rel is None:
             print("discography: Deezer unreachable, stopping")
             break
@@ -202,7 +221,7 @@ def main():
             empties = 0
         for r in rel:
             links(r, (old or {}).get("al", []))
-        (OUT / f"{k}.json").write_text(json.dumps({"k": k, "dz": dzid, "t": today.isoformat(), "al": rel}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        (OUT / f"{k}.json").write_text(json.dumps({"k": k, "dz": dzid, "t": today.isoformat(), "al": rel, **({"keep": KEEPRX[k]} if k in KEEPRX else {})}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         done += 1
     # Listen links for albums and EPs that don't have them yet, chart artists first.
     sl = 0

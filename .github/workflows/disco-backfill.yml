@@ -42,6 +42,8 @@ jobs:
           DISCO_SEARCH: "600"
           DISCO_LINKS: "150"
         run: python scripts/discography.py || echo "discography failed"
+      - name: Right artist? Check every discography against the artist's own YouTube songs (merged/wrong Deezer profiles)
+        run: python scripts/disco_check.py || echo "disco check failed"
       - name: Right artist? Check no-channel discographies against MusicBrainz (via Wikidata)
         run: python scripts/disco_verify.py || echo "disco verify failed"
       - name: Features (songs each artist appears on)
@@ -52,7 +54,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          { [ -f data/disco_verify.json ] || echo '{}' > data/disco_verify.json; } && git add site/disco site/disco_index.json data/disco_dz.json site/appears.json data/artist_channels.csv data/disco_fix.csv data/disco_verify.json
+          { [ -f data/disco_verify.json ] || echo '{}' > data/disco_verify.json; } && { [ -f data/disco_check.json ] || echo '{}' > data/disco_check.json; } && { [ -f data/disco_keep_auto.json ] || echo '{}' > data/disco_keep_auto.json; } && git add site/disco site/disco_index.json data/disco_dz.json site/appears.json data/artist_channels.csv data/disco_fix.csv data/disco_verify.json data/disco_keep.csv data/disco_keep_auto.json data/disco_check.json
           git diff --cached --quiet && exit 0
           echo "MORE=1" >> "$GITHUB_ENV"
           git commit -m "Discography backfill $(date -u +%F' '%H:%M)"
