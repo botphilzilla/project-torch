@@ -76,8 +76,18 @@
 "sum": 24,
 "t": "24/7 Planetshakers Worship: Worship God Anytime, Anywhere."
 },
+"5wqPK2FpP1c": {
+"cnt": 1,
+"k": "the-belonging-co",
+"last": "2026-12-21T02:47:52Z",
+"pk": 40,
+"s": "2026-12-21T00:51:10Z",
+"sum": 40,
+"t": "The Belonging Co Live"
+},
 "8JFn_jbiLDY": {
 "cnt": 1,
+"e": "2026-12-21T01:05:16Z",
 "k": "kingsway-international-christian-centre",
 "last": "2026-12-21T00:38:27Z",
 "pk": 1832,
@@ -175,6 +185,7 @@
 },
 "QIGkJRIk3Uk": {
 "cnt": 1,
+"e": "2026-12-20T18:17:20Z",
 "k": "first-baptist-dallas",
 "last": "2026-12-21T00:38:27Z",
 "pk": 25,
@@ -213,6 +224,7 @@
 },
 "XtK23CG3DFs": {
 "cnt": 1,
+"e": "2026-12-21T01:52:42Z",
 "k": "trinity-united-church-of-christ",
 "last": "2026-12-21T00:38:27Z",
 "pk": 37,
@@ -239,6 +251,15 @@
 "s": "2026-12-20T16:51:34Z",
 "sum": 132,
 "t": "Guts Church Sunday 11am"
+},
+"YYmtGFnmC-4": {
+"cnt": 1,
+"k": "the-rock-church",
+"last": "2026-12-21T02:47:52Z",
+"pk": 9,
+"s": "2026-12-21T01:53:03Z",
+"sum": 9,
+"t": "Rock Church Online Replay | 6pm | sdrock.com"
 },
 "dkDTGLDZt7o": {
 "cnt": 3,
@@ -329,6 +350,15 @@
 "sum": 228,
 "t": "9:30am Shiloh Church Oakland Service"
 },
+"orWmIwXISPU": {
+"cnt": 1,
+"k": "bethel-church",
+"last": "2026-12-21T02:47:52Z",
+"pk": 806,
+"s": "2026-12-21T01:31:37Z",
+"sum": 806,
+"t": "Bethel Church LIVE | Dave Harvey Sermon | Worship with Peter Mattis, Caleb Jackson"
+},
 "ovTG6AAnMzA": {
 "cnt": 1,
 "k": "planetshakers-church",
@@ -340,6 +370,7 @@
 },
 "p49PH93oXoc": {
 "cnt": 1,
+"e": "2026-12-21T02:08:46Z",
 "k": "jesus-image",
 "last": "2026-12-21T00:38:27Z",
 "pk": 1254,
@@ -377,12 +408,12 @@
 "t": "We are LIVE! Join us for Sunday Service"
 },
 "qNgYfp5koNs": {
-"cnt": 1,
+"cnt": 2,
 "k": "relentless-church",
-"last": "2026-12-21T00:38:27Z",
+"last": "2026-12-21T02:47:52Z",
 "pk": 45,
 "s": "2026-12-20T23:51:03Z",
-"sum": 45,
+"sum": 68,
 "t": "Love Story Church | 7 PM Service"
 },
 "qSAbybRJ1vs": {
