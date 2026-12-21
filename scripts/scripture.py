@@ -24,7 +24,7 @@ from build import core, nrm  # noqa: E402
 from producers import clean_title, title_ok  # noqa: E402
 
 KEY = os.environ.get("ANTHROPIC_API_KEY", "").strip()
-MODEL = os.environ.get("SCRIPTURE_MODEL", "claude-opus-5-5").strip()
+MODEL = os.environ.get("SCRIPTURE_MODEL", "claude-sonnet-5-5").strip()  # Philip, Dec 20: Sonnet 5.5 to save credits
 EFFORT = os.environ.get("SCRIPTURE_EFFORT", "low").strip()
 BUDGET = int(os.environ.get("SCRIPTURE_BUDGET", "1500"))      # songs sent to Claude per night
 MAX_SECONDS = int(os.environ.get("SCRIPTURE_SECONDS", "900"))  # time for lyrics lookups per night
@@ -360,7 +360,10 @@ def main():
     # 2. Send tonight's songs (biggest first), unless a batch is still running.
     sent = 0
     if client and not state.get("id"):
-        todo = sorted((k for k in songs if k not in cache or (cache[k].get("src") == "title" and not cache[k].get("hand"))),
+        from datetime import timedelta
+        retry = (date.today() - timedelta(days=30)).isoformat()
+        todo = sorted((k for k in songs if k not in cache or (cache[k].get("src") == "title" and not cache[k].get("hand") and cache[k].get("nl", "") < retry)
+                       or (cache[k].get("src") == "nolyrics" and cache[k].get("d", "") < retry)),
                       key=lambda k: -songs[k]["sc"])[:BUDGET]
         reqs, keys, meta, t0 = [], {}, {}, time.time()
         for i, key in enumerate(todo):
@@ -368,6 +371,12 @@ def main():
                 break
             s = songs[key]
             words = lyrics(s["a"], s["t"])
+            if not words:  # no lyrics online: don't pay to guess; look again in 30 days (Philip, Dec 20)
+                if cache.get(key, {}).get("src") == "title":  # keep the passage its title names
+                    cache[key]["nl"] = today
+                else:
+                    cache[key] = {"song": True, "sum": "", "tp": [], "v": [], "src": "nolyrics", "d": today}
+                continue
             cid = f"s{i}"
             keys[cid] = key
             meta[cid] = {"ly": 1 if words else 0}
