@@ -1,0 +1,209 @@
+{
+ "christ-church-pelham": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@CHRISTCHURCHPelham",
+   "video_url": "https://www.youtube.com/watch?v=ObT9iwruA4U",
+   "service_date": "2026-12-20",
+   "confidence": "high",
+   "note": ""
+  },
+  "ok": 1,
+  "video": "ObT9iwruA4U",
+  "channel": "Christ Church Pelham"
+ },
+ "the-basilica-of-saint-mary": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@Basilicampls",
+   "video_url": "https://www.youtube.com/watch?v=0OwoTIKWm-c",
+   "service_date": "2026-11-29",
+   "confidence": "high",
+   "note": ""
+  },
+  "ok": 1,
+  "video": "0OwoTIKWm-c",
+  "channel": "Basilica of Saint Mary"
+ },
+ "st-marys-antiochian-orthodox-brooklyn": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "",
+   "video_url": "",
+   "service_date": "low",
+   "confidence": "No official YouTube channel with full worship service videos found",
+   "note": ""
+  },
+  "why": "Gemini found no service video"
+ },
+ "asbury-united-methodist-church": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@AsburyUMCDCNewChannel",
+   "video_url": "https://www.youtube.com/watch?v=vVBJDi7jdY0",
+   "service_date": "2026-08-30",
+   "confidence": "high",
+   "note": ""
+  },
+  "ok": 1,
+  "video": "vVBJDi7jdY0",
+  "channel": "Asbury UMC DC "
+ },
+ "abyssinian-baptist-church": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@AbyssinianBaptist",
+   "video_url": "",
+   "service_date": "medium",
+   "confidence": "Channel uploads sermon excerpts and recaps rather than full worship services",
+   "note": ""
+  },
+  "why": "Gemini found no service video"
+ },
+ "first-presbyterian-church-of-san-bernardino": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@firstpresbyterianchurchofs7276",
+   "video_url": "https://www.youtube.com/watch?v=CTdd19V2H9c",
+   "service_date": "2026-12-13",
+   "confidence": "high",
+   "note": ""
+  },
+  "ok": 1,
+  "video": "CTdd19V2H9c",
+  "channel": "First Presbyterian Church of San Bernardino"
+ },
+ "congregational-church-ucc-tryon": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@TheCongregationalChurchUCCTryon",
+   "video_url": "https://www.youtube.com/watch?v=_7fYg-h4WRE",
+   "service_date": "2026-12-13",
+   "confidence": "high",
+   "note": ""
+  },
+  "ok": 1,
+  "video": "_7fYg-h4WRE",
+  "channel": "The Congregational Church, UCC in Tryon, NC"
+ },
+ "south-freeport-church-ucc": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@southfreeportchurch",
+   "video_url": "https://www.youtube.com/watch?v=I_kAFKRXrPE",
+   "service_date": "2026-11-15",
+   "confidence": "high",
+   "note": ""
+  },
+  "ok": 1,
+  "video": "I_kAFKRXrPE",
+  "channel": "South Freeport Church"
+ },
+ "first-baptist-church-sulphur": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@FirstBaptistChurchSulphur",
+   "video_url": "https://www.youtube.com/watch?v=qHZrQPA7j0M",
+   "service_date": "2026-11-01",
+   "confidence": "high",
+   "note": ""
+  },
+  "ok": 1,
+  "video": "qHZrQPA7j0M",
+  "channel": "First Baptist Church Sulphur"
+ },
+ "goodlettsville-pentecostal-church": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@gvillepentecostalchurch",
+   "video_url": "https://www.youtube.com/watch?v=MCIgaFyJGBg",
+   "service_date": "2026-11-19",
+   "confidence": "medium",
+   "note": "Channel primarily uploads sermon messages rather than full service streams"
+  },
+  "ok": 1,
+  "video": "MCIgaFyJGBg",
+  "channel": "Goodlettsville Pentecostal Church"
+ },
+ "trinity-temple-assembly-of-god": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@trinitytempleassemblyofgod6182",
+   "video_url": "https://www.youtube.com/watch?v=EXQk9Qd5wO",
+   "service_date": "2026-12-17",
+   "confidence": "high",
+   "note": ""
+  },
+  "why": "Gemini found no service video"
+ },
+ "morning-star-fellowship-church": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@MorningStarFellowshipChurchBG",
+   "video_url": "",
+   "service_date": "low",
+   "confidence": "Channel posts song playlists rather than full worship service videos",
+   "note": ""
+  },
+  "why": "Gemini found no service video"
+ },
+ "princetown-church": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@princetownchurch5605",
+   "video_url": "https://www.youtube.com/watch?v=EcVywA8DrZD",
+   "service_date": "2026-12-13",
+   "confidence": "high",
+   "note": ""
+  },
+  "why": "video doesn't exist or is private"
+ },
+ "st-patricks-cathedral": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@SaintPatricksCathedralNYC",
+   "video_url": "https://www.youtube.com/watch?v=EKWXSwsw_dY",
+   "service_date": "2026-12-17",
+   "confidence": "high",
+   "note": ""
+  },
+  "why": "video is on another channel (St Joseph's Corner)"
+ },
+ "wheeler-avenue-baptist-church": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@wheeleravenuebc_official",
+   "video_url": "https://www.youtube.com/watch?v=yHf3eLGoxZA",
+   "service_date": "2026-08-23",
+   "confidence": "high",
+   "note": ""
+  },
+  "ok": 1,
+  "video": "yHf3eLGoxZA",
+  "channel": "Wheeler Avenue Baptist Church"
+ },
+ "holy-name-cathedral": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@holynamecathedral9491",
+   "video_url": "https://www.youtube.com/watch?v=HLprLShzpgw",
+   "service_date": "2026-11-29",
+   "confidence": "high",
+   "note": ""
+  },
+  "why": "video doesn't exist or is private"
+ },
+ "saint-thomas-church-fifth-avenue": {
+  "tries": 1,
+  "gemini": {
+   "channel_url": "https://www.youtube.com/@SaintThomasChurch5thAvenue",
+   "video_url": "https://www.youtube.com/watch?v=tNw3a1ZgXwE",
+   "service_date": "2026-12-13",
+   "confidence": "high",
+   "note": ""
+  },
+  "ok": 1,
+  "video": "tNw3a1ZgXwE",
+  "channel": "Saint Thomas Church 5th Avenue"
+ }
+}

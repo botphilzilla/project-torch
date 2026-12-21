@@ -1,21 +1,18 @@
 {
- "added": [],
+ "added": [
+  "christ-church-pelham",
+  "the-basilica-of-saint-mary",
+  "asbury-united-methodist-church",
+  "first-presbyterian-church-of-san-bernardino",
+  "congregational-church-ucc-tryon",
+  "south-freeport-church-ucc",
+  "first-baptist-church-sulphur",
+  "goodlettsville-pentecostal-church",
+  "wheeler-avenue-baptist-church",
+  "saint-thomas-church-fifth-avenue"
+ ],
  "same_channel_as": {},
  "missing": [
-  {
-   "key": "christ-church-pelham",
-   "name": "Christ Church Pelham",
-   "city": "Pelham",
-   "state": "NY",
-   "why": "no video link"
-  },
-  {
-   "key": "the-basilica-of-saint-mary",
-   "name": "The Basilica of Saint Mary",
-   "city": "Minneapolis",
-   "state": "MN",
-   "why": "no video link"
-  },
   {
    "key": "st-marys-antiochian-orthodox-brooklyn",
    "name": "St. Mary's Antiochian Orthodox Church",
@@ -24,52 +21,10 @@
    "why": "no video link"
   },
   {
-   "key": "asbury-united-methodist-church",
-   "name": "Asbury United Methodist Church",
-   "city": "Washington",
-   "state": "D.C.",
-   "why": "no video link"
-  },
-  {
    "key": "abyssinian-baptist-church",
    "name": "The Abyssinian Baptist Church",
    "city": "Harlem / New York",
    "state": "NY",
-   "why": "no video link"
-  },
-  {
-   "key": "first-presbyterian-church-of-san-bernardino",
-   "name": "First Presbyterian Church of San Bernardino",
-   "city": "San Bernardino",
-   "state": "CA",
-   "why": "no video link"
-  },
-  {
-   "key": "congregational-church-ucc-tryon",
-   "name": "The Congregational Church, UCC",
-   "city": "Tryon",
-   "state": "NC",
-   "why": "no video link"
-  },
-  {
-   "key": "south-freeport-church-ucc",
-   "name": "South Freeport Church, UCC",
-   "city": "South Freeport",
-   "state": "ME",
-   "why": "no video link"
-  },
-  {
-   "key": "first-baptist-church-sulphur",
-   "name": "First Baptist Church Sulphur",
-   "city": "Sulphur",
-   "state": "LA",
-   "why": "no video link"
-  },
-  {
-   "key": "goodlettsville-pentecostal-church",
-   "name": "Goodlettsville Pentecostal Church",
-   "city": "Goodlettsville",
-   "state": "TN",
    "why": "no video link"
   },
   {
@@ -101,24 +56,10 @@
    "why": "no video link"
   },
   {
-   "key": "wheeler-avenue-baptist-church",
-   "name": "Wheeler Avenue Baptist Church",
-   "city": "Houston",
-   "state": "TX",
-   "why": "no video link"
-  },
-  {
    "key": "holy-name-cathedral",
    "name": "Holy Name Cathedral",
    "city": "Chicago",
    "state": "IL",
-   "why": "no video link"
-  },
-  {
-   "key": "saint-thomas-church-fifth-avenue",
-   "name": "Saint Thomas Church Fifth Avenue",
-   "city": "New York",
-   "state": "NY",
    "why": "no video link"
   }
  ],
