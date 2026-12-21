@@ -26,12 +26,12 @@
   "channel": "Basilica of Saint Mary"
  },
  "st-marys-antiochian-orthodox-brooklyn": {
-  "tries": 1,
+  "tries": 2,
   "gemini": {
    "channel_url": "",
    "video_url": "",
    "service_date": "low",
-   "confidence": "No official YouTube channel with full worship service videos found",
+   "confidence": "Streams live services via Twitch on official parish website (smaoc.org); no official YouTube channel with full services found.",
    "note": ""
   },
   "why": "Gemini found no service video"
@@ -50,15 +50,15 @@
   "channel": "Asbury UMC DC "
  },
  "abyssinian-baptist-church": {
-  "tries": 1,
+  "tries": 2,
   "gemini": {
    "channel_url": "https://www.youtube.com/@AbyssinianBaptist",
-   "video_url": "",
-   "service_date": "medium",
-   "confidence": "Channel uploads sermon excerpts and recaps rather than full worship services",
-   "note": ""
+   "video_url": "https://www.youtube.com/watch?v=EKW6CLIee8k",
+   "service_date": "2026-12-13",
+   "confidence": "high",
+   "note": "Full Sunday worship service uploaded on official YouTube channel."
   },
-  "why": "Gemini found no service video"
+  "why": "video doesn't exist or is private"
  },
  "first-presbyterian-church-of-san-bernardino": {
   "tries": 1,
@@ -126,48 +126,52 @@
   "channel": "Goodlettsville Pentecostal Church"
  },
  "trinity-temple-assembly-of-god": {
-  "tries": 1,
+  "tries": 2,
   "gemini": {
    "channel_url": "https://www.youtube.com/@trinitytempleassemblyofgod6182",
-   "video_url": "https://www.youtube.com/watch?v=EXQk9Qd5wO",
+   "video_url": "",
    "service_date": "2026-12-17",
-   "confidence": "high",
-   "note": ""
+   "confidence": "medium",
+   "note": "Official channel found (@trinitytempleassemblyofgod6182) for Clovis, NM location; full service live stream confirmed."
   },
   "why": "Gemini found no service video"
  },
  "morning-star-fellowship-church": {
-  "tries": 1,
+  "tries": 2,
   "gemini": {
-   "channel_url": "https://www.youtube.com/@MorningStarFellowshipChurchBG",
+   "channel_url": "",
    "video_url": "",
    "service_date": "low",
-   "confidence": "Channel posts song playlists rather than full worship service videos",
+   "confidence": "No official YouTube channel with full worship service videos found for Bowling Green MO location.",
    "note": ""
   },
   "why": "Gemini found no service video"
  },
  "princetown-church": {
-  "tries": 1,
+  "tries": 2,
   "gemini": {
    "channel_url": "https://www.youtube.com/@princetownchurch5605",
-   "video_url": "https://www.youtube.com/watch?v=EcVywA8DrZD",
+   "video_url": "https://www.youtube.com/watch?v=7nZYrasEipo",
    "service_date": "2026-12-13",
    "confidence": "high",
-   "note": ""
+   "note": "Full Sunday worship service uploaded on official YouTube channel."
   },
-  "why": "video doesn't exist or is private"
+  "ok": 1,
+  "video": "7nZYrasEipo",
+  "channel": "Princetown Church"
  },
  "st-patricks-cathedral": {
-  "tries": 1,
+  "tries": 2,
   "gemini": {
    "channel_url": "https://www.youtube.com/@SaintPatricksCathedralNYC",
-   "video_url": "https://www.youtube.com/watch?v=EKWXSwsw_dY",
-   "service_date": "2026-12-17",
+   "video_url": "https://www.youtube.com/watch?v=O_pgZPrNK28",
+   "service_date": "2026-12-20",
    "confidence": "high",
-   "note": ""
+   "note": "Full Sunday Mass live-streamed on official YouTube channel."
   },
-  "why": "video is on another channel (St Joseph's Corner)"
+  "ok": 1,
+  "video": "O_pgZPrNK28",
+  "channel": "St. Patrick's Cathedral NYC"
  },
  "wheeler-avenue-baptist-church": {
   "tries": 1,
@@ -183,15 +187,15 @@
   "channel": "Wheeler Avenue Baptist Church"
  },
  "holy-name-cathedral": {
-  "tries": 1,
+  "tries": 2,
   "gemini": {
    "channel_url": "https://www.youtube.com/@holynamecathedral9491",
-   "video_url": "https://www.youtube.com/watch?v=HLprLShzpgw",
-   "service_date": "2026-11-29",
-   "confidence": "high",
-   "note": ""
+   "video_url": "",
+   "service_date": "2026-12-13",
+   "confidence": "medium",
+   "note": "Official channel found (@holynamecathedral9491); full Sunday Mass streamed on Dec 13, 2026."
   },
-  "why": "video doesn't exist or is private"
+  "why": "Gemini found no service video"
  },
  "saint-thomas-church-fifth-avenue": {
   "tries": 1,

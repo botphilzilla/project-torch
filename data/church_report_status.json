@@ -1,15 +1,7 @@
 {
  "added": [
-  "christ-church-pelham",
-  "the-basilica-of-saint-mary",
-  "asbury-united-methodist-church",
-  "first-presbyterian-church-of-san-bernardino",
-  "congregational-church-ucc-tryon",
-  "south-freeport-church-ucc",
-  "first-baptist-church-sulphur",
-  "goodlettsville-pentecostal-church",
-  "wheeler-avenue-baptist-church",
-  "saint-thomas-church-fifth-avenue"
+  "princetown-church",
+  "st-patricks-cathedral"
  ],
  "same_channel_as": {},
  "missing": [
@@ -39,20 +31,6 @@
    "name": "Morning Star Fellowship Church",
    "city": "Bowling Green",
    "state": "MO",
-   "why": "no video link"
-  },
-  {
-   "key": "princetown-church",
-   "name": "Princetown Church",
-   "city": "Princetown / Schenectady",
-   "state": "NY",
-   "why": "no video link"
-  },
-  {
-   "key": "st-patricks-cathedral",
-   "name": "St. Patrick's Cathedral",
-   "city": "New York",
-   "state": "NY",
    "why": "no video link"
   },
   {
