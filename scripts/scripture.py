@@ -361,7 +361,14 @@ def main():
     sent = 0
     if client and not state.get("id"):
         from datetime import timedelta
+        import csv
         retry = (date.today() - timedelta(days=30)).isoformat()
+        # Never pay to read songs by artists removed in an audit or on the never-add list, even if today's charts still show them
+        live = {r["key"] for r in csv.DictReader((ROOT / "data/artists.csv").open(encoding="utf-8"))}
+        skipf = ROOT / "data/discover_skip.txt"
+        never = {nrm(l) for l in skipf.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if skipf.exists() else set()
+        songs = {k: s for k, s in songs.items()
+                 if (s.get("k") in live or str(s.get("k", "")).startswith("x-")) and nrm(s.get("a", "")) not in never}
         todo = sorted((k for k in songs if k not in cache or (cache[k].get("src") == "title" and not cache[k].get("hand") and cache[k].get("nl", "") < retry)
                        or (cache[k].get("src") == "nolyrics" and cache[k].get("d", "") < retry)),
                       key=lambda k: -songs[k]["sc"])[:BUDGET]
