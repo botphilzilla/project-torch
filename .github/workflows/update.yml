@@ -155,7 +155,9 @@ jobs:
         run: python scripts/producer_facts.py || echo "producer facts failed"
       - name: Producer credits from Genius (profiles use the facts above)
         timeout-minutes: 25
+        continue-on-error: true
         env:
+          PRODUCERS_SECONDS: ${{ github.event_name == 'schedule' && '1200' || '420' }}
           GENIUS_ACCESS_TOKEN: ${{ secrets.GENIUS_ACCESS_TOKEN }}
         run: python scripts/producers.py
       - name: Bible verses and topics behind each song (Claude reads the words once ANTHROPIC_API_KEY is saved)

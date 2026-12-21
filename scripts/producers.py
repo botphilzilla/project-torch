@@ -13,7 +13,9 @@ sys.path.insert(0, str(ROOT / "scripts"))
 from build import core, nrm  # noqa: E402
 
 TOKEN = os.environ.get("GENIUS_ACCESS_TOKEN", "").strip()
-MAX_NEW = 400
+MAX_NEW = int(os.environ.get("PRODUCERS_MAX_NEW", "400"))
+# Stop looking up new songs after this long, so the site deploy is never held up (a run hung here Dec 21)
+DEADLINE = time.time() + int(os.environ.get("PRODUCERS_SECONDS", "600"))
 # Producers never shown on TORCH (Philip, Dec 18: not Christian). Keys as nrm() makes them.
 BLOCK = {"jdilla"}
 
@@ -117,7 +119,7 @@ def main():
             c = cache.get(sk)
             if c is not None and not c.get("g") and not c.get("v2"):
                 del cache[sk]  # a miss from the old search (it searched the squashed title): try again once
-            if sk in cache or new >= MAX_NEW:
+            if sk in cache or new >= MAX_NEW or time.time() > DEADLINE:
                 continue
             res = lookup(e["a"], clean_title(e))
             if res is None:
@@ -133,6 +135,8 @@ def main():
     if TOKEN:
         want = {str(p["id"]) for sk in songs for p in (cache.get(sk) or {}).get("p", []) if p.get("id")}
         for pid in sorted(want - set(info))[:300]:
+            if time.time() > DEADLINE + 180:
+                break
             a = (api(f"/artists/{pid}") or {}).get("artist")
             if a is None:
                 continue
