@@ -1,0 +1,281 @@
+key,artist,channel_url,channel_id,kind,confidence,note
+ad,AD,,,,low,api: Name collision with secular artists; no dedicated channel found
+allies,Allies,,,,low,api: No official channel found; topic channel URL unverified
+metanoia,Metanoia,,,,low,api: No official channel found; topic channel URL unverified
+ultimatum,Ultimatum,,,,low,api: No official channel found; topic channel URL unverified
+akubai,AkuBai,,,,low,api: Music videos on label channel Niki Heat; topic channel URL unverified
+danielwilliams,Daniel Williams,,,,high,api: No official solo channel or dedicated topic channel found for the metalcore drummer
+jeromefontamillas,Jerome Fontamillas,,,,high,api: No official solo channel or topic channel; member of Switchfoot
+robertsweet,Robert Sweet,,,,high,api: No official solo channel or topic channel; drummer of Stryper
+ysayemariabarnwell,Ysaye Maria Barnwell,,,,high,api: No official solo channel found
+2ndmile,2nd Mile,,,,high,api: No official channel or confirmed channel URL found
+andrewschwab,Andrew Schwab,,,high,No official solo channel or Topic channel found,api:
+andrewtompkins,Andrew Tompkins,,,high,No official solo channel or Topic channel found,api:
+anointed,Anointed,https://www.youtube.com/@theeanointed127,,topic,high,api: Auto-generated YouTube Music topic channel for Anointed
+barnabas,Barnabas,,,high,No official channel or Topic channel found,api:
+benglover,Ben Glover,,,high,No verified official channel or Topic channel URL found,api:
+billgaithertrio,Bill Gaither Trio,,,topic,medium,api: Topic channel exists on YouTube Music; no official band channel
+birminghamsunlights,Birmingham Sunlights,,,topic,medium,api: Topic channel exists on YouTube Music; no official band channel
+bobhartman,Bob Hartman,,,high,No official channel; YouTube topic channel belongs to a different person of the same name,api:
+brianpittman,Brian Pittman,,,high,No official or topic channel; band member of Relient K,api:
+brucefitzhugh,Bruce Fitzhugh,,,topic,medium,api: Topic channel exists on YouTube Music for Living Sacrifice vocalist
+brynngersmehl,Brynn Gersmehl,https://www.youtube.com/@brynngersmehl5916,,own,high,api: Official YouTube channel of the artist
+candle,Candle,,,low,No official or topic channel found,api:
+christageddon,Christageddon,,,low,No official or topic channel URL found,api:
+decemberadio,DecembeRadio,https://www.youtube.com/@DecembeRadioVEVO,,own,high,api: Official VEVO channel of the band
+deusmeus,Deus Meus,,,low,No official or topic channel URL found,api:
+eastwest,East West,,,,high,api: no official or topic channel found
+ericpeters,Eric Peters,,,,medium,api: topic channel exists but exact URL not verified
+evelynharris,Evelyn Harris,,,,high,api: topic channel belongs to a different artist
+everstaysred,Ever Stays Red,,,,medium,api: topic channel exists but exact URL not verified
+everythinginslowmotion,Everything in Slow Motion,https://www.youtube.com/channel/UCxoFN9nkFblzNdxe-JTjX4g,UCxoFN9nkFblzNdxe-JTjX4g,topic,high,api: auto-generated topic channel for Facedown Records releases
+foreverchanged,Forever Changed,,,,low,api: no answer
+harmony,Harmony,,,,low,api: no answer
+heathmcnease,Heath McNease,,,,low,api: no answer
+hyperstaticunion,Hyper Static Union,,,,low,api: no answer
+inhabited,Inhabited,,,,low,api: no answer
+iratucker,Ira Tucker,,,,high,api: No official or solo topic channel found
+jackieverdell,Jackie Verdell,,,,medium,api: Topic channel exists as Jackie Verdell - Topic but channel ID unavailable
+jasonanddemarco,Jason and deMarco,,,,medium,api: Topic channel exists as Jason and deMarco - Topic but channel ID unavailable
+jefffenholt,Jeff Fenholt,,,,medium,api: Topic channel exists as Jeff Fenholt - Topic but channel ID unavailable
+jessesmith,Jesse Smith,,,,high,api: Existing topic channels belong to other artists of the same name
+jjpolachek,JJ Polachek,,,,high,api: Vocalist for bands 7 Horns 7 Eyes and Monotheist; no solo channel found
+joeandeddie,Joe and Eddie,,,,high,api: 1960s gospel folk duo; no official channel or topic channel found
+joemusten,Joe Musten,,,,high,api: Vocalist and drummer for Beloved and Advent; no active solo channel found
+joeythejerk,Joey the Jerk,https://www.youtube.com/@joeythejerk7278,,own,high,api: Official channel posting music videos such as Winning The War and King Without A Crown
+jordanmohilowski,Jordan Mohilowski,,,,high,api: Producer and songwriter for The Afters and StorySide:B; no official artist channel found
+kelliwilliams,Kelli Williams,https://www.youtube.com/channel/UCjdIZnHXbfhwNjCZMSO9A1w,UCjdIZnHXbfhwNjCZMSO9A1w,topic,high,"api: Auto-generated topic channel for the Gospel artist, matching albums I Get Lifted and In the Myx."
+krysttheconqueror,Kryst the Conqueror,,,,low,api: no answer
+lancegarvin,Lance Garvin,,,topic,low,api: Drummer for Living Sacrifice and Soul Embraced; no solo artist channel.
+leftout,Left Out,,,topic,low,api: No official or topic channel found for the Tooth & Nail punk band.
+lisawhelchel,Lisa Whelchel,,,topic,low,api: No official or topic channel found for her CCM music releases.
+louieweaver,Louie Weaver,,,,high,api: no official or topic channel found for solo artist
+markstuart,Mark Stuart,,,,high,api: no official or topic channel found for solo artist
+marthabass,Martha Bass,,,,high,api: topic channel exists but exact URL not verified
+mattthiessen,Matt Thiessen,,,,high,api: no official solo channel found for Relient K lead singer
+means,Means,,,,high,api: topic channel exists but exact URL not verified
+mehida,Mehida,https://www.youtube.com/channel/UCntbKMgEXywj6WJeS3BAnmQ,UCntbKMgEXywj6WJeS3BAnmQ,topic,high,api: auto-generated YouTube Music topic channel
+mercyriverboys,Mercy River Boys,,,topic,low,api: no official or topic channel found
+merrillwomach,Merrill Womach,,,topic,low,api: no official or topic channel found
+mosielister,Mosie Lister,,,topic,low,api: no official or topic channel found
+mukala,Mukala,,,topic,low,api: topic channel exists but exact channel URL could not be verified
+ozfox,Oz Fox,https://www.youtube.com/@sirozfox,,own,high,api: Official channel run by Oz Fox
+philadelphia,Philadelphia,,,,high,api: No official or topic channel found for 80s Christian metal band
+pocketchange,Pocket Change,,,,high,api: No official or topic channel found for 90s Christian punk band
+randythomas,Randy Thomas,,,,high,api: No official or solo topic channel found
+randytorres,Randy Torres,,,,high,api: No official or topic channel found for Project 86 guitarist
+rickcua,Rick Cua,,,topic,medium,api: Topic channel Rick Cua - Topic exists on YouTube Music
+ronnycates,Ronny Cates,,,,high,api: Bassist for Petra; no solo artist or topic channel found
+scourgedflesh,Scourged Flesh,,,topic,medium,api: Topic channel Scourged Flesh - Topic exists on YouTube Music
+servant,Servant,,,topic,medium,api: Topic channel SERVANT - Topic exists for 1980s Canadian Christian rock band
+sethmosley,Seth Mosley,,,,high,api: Producer and Me In Motion member; no solo artist or topic channel found
+sevenplaces,Seven Places,,,,low,api: no answer
+shermanandrus,Sherman Andrus,,,,low,api: no answer
+stevehare,Steve Hare,,,,low,api: no answer
+steverowe,Steve Rowe,,,,low,api: no answer
+stryken,Stryken,,,,low,api: no answer
+theascendicate,The Ascendicate,,,topic,medium,"api: Auto-generated topic channel exists (""The Ascendicate - Topic"")"
+thesentimentalists,The Sentimentalists,,,topic,high,api: 1930s big band vocal group with no official channel
+thewades,The Wades,https://www.youtube.com/@thewadestv,,own,high,api: Official YouTube channel run by band members (@thewadestv)
+timneufeld,Tim Neufeld,https://www.youtube.com/@TimandtheGloryBoys,,own,high,api: Official channel for Tim Neufeld & The Glory Boys (@TimandtheGloryBoys)
+tokolosh,Tokolosh,https://www.youtube.com/@wearetokolosh,,own,high,api: Official band channel (@wearetokolosh)
+troyjohnson,Troy Johnson,,,topic,medium,api: Topic channel exists but channel URL unavailable
+twelvegaugevalentine,Twelve Gauge Valentine,,,topic,medium,api: Topic channel exists for album Shock Value
+undish,Undish,,,topic,low,api: No official channel or topic channel found
+vaakevandring,Vaakevandring,,,topic,medium,api: Topic channel exists for Nordic Mission release
+walkonwater,Walk on Water,,,topic,low,api: Topic channel belongs to a different artist with the same name
+walterhawkins,Walter Hawkins,https://www.youtube.com/@walterhawkins-topic,,topic,high,api: Deceased gospel artist; YouTube Music Topic channel
+wesking,Wes King,https://www.youtube.com/@wesking-topic,,topic,high,api: Auto-generated YouTube Music Topic channel
+whiteheart,White Heart,https://www.youtube.com/@whiteheart-topic,,topic,high,api: Auto-generated YouTube Music Topic channel
+wynonacarr,Wynona Carr,https://www.youtube.com/@wynonacarr-topic,,topic,high,api: Deceased gospel singer; YouTube Music Topic channel
+xdisciplexad,xDISCIPLEx A.D.,https://www.youtube.com/@xdisciplexad-topic,,topic,high,api: Disbanded Christian hardcore band; YouTube Music Topic channel
+xt,XT,,,topic,high,api: Auto-generated YouTube topic channel (XT - Topic)
+yfriday,YFriday,,,topic,high,api: Auto-generated YouTube topic channel (yfriday - Topic)
+youthfulpraise,Youthful Praise,https://www.youtube.com/@JJHairston,,own,high,api: Official YouTube channel for JJ Hairston & Youthful Praise
+2ministers,2Ministers,,,topic,high,api: Auto-generated YouTube topic channel (2Ministers - Topic)
+abidemiayodejiogunmolu,Abidemi Ayodeji Ogunmolu,https://www.youtube.com/@BidemiOlaoba,,own,high,api: Official YouTube channel for Bidemi Olaoba (Abidemi Ayodeji Ogunmolu)
+adilsonsilva,Adilson Silva,,,,low,api: no answer
+albertnabonibo,Albert Nabonibo,,,,low,api: no answer
+alvindarling,Alvin Darling,,,,low,api: no answer
+ananbrega,Ana Nóbrega,,,,low,api: no answer
+andrewcarlton,Andrew Carlton,,,,low,api: no answer
+annmccrary,Ann McCrary,https://www.youtube.com/@AnnMcCrary-Topic,,topic,medium,api: Auto-generated topic channel for the gospel artist
+antonioneal,Antonio Neal,https://www.youtube.com/@theantonionealchannel,,own,high,api: Official YouTube channel for gospel artist Antonio Neal
+archersrise,Archers Rise,https://www.youtube.com/@BecomingAnArcher,,own,high,api: Official YouTube channel of the band Archers Rise
+bryanandrewwilson,Bryan Andrew Wilson,https://www.youtube.com/@TheBryanAndrewWilson,,own,high,api: Official YouTube channel linking to bryanwilson.com
+carlaguevaralaforteza,Carla Guevara Laforteza,https://www.youtube.com/@carlaguevaralaforteza1227,,own,high,api: Official personal YouTube channel of the stage actress and singer
+catellington,Cat Ellington,https://www.youtube.com/@CatEllington,,own,high,api: Official channel linked to her website catellington.com
+chidinmaekile,Chidinma Ekile,https://www.youtube.com/@chidinmaekile5167,,own,high,api: Official channel for Nigerian gospel artist Chidinma Ekile
+christaylor,Chris Taylor,https://www.youtube.com/@christaylormusic,,own,high,api: Official channel of Christian rock musician Chris Taylor
+christopherjpriest,Christopher J. Priest,,,,high,api: No official or topic YouTube music channel found
+cindylecoeurolomide,Cindy Le Coeur Olomide,https://www.youtube.com/@CindyLeCoeurOfficielle,,own,high,api: Official channel for Congolese artist Cindy Le Coeur
+danyew,Danyew,https://www.youtube.com/@Danyew-Topic,,topic,high,api: Auto-generated topic channel for CCM artist Phil Danyew
+davehensman,Dave Hensman,,,topic,medium,api: No official or topic channel found on YouTube
+debtor,Debtor,https://www.youtube.com/@Debtor-Topic,,topic,high,api: Auto-generated topic channel for Philadelphia Christian metal/hardcore band Debtor
+deezle,Deezle,https://www.youtube.com/@Deezle-Topic,,topic,high,api: Auto-generated topic channel for New Orleans producer/artist Deezle
+deiserosa,Deise Rosa,,,topic,medium,api: No official or topic channel found for Brazilian Christian singer Deise Rosa
+dekumzy,Dekumzy,https://www.youtube.com/@Dekumzyentertainment,,own,high,api: Official channel of Dekumzy Entertainment posting his music releases and productions
+deleonrichards,DeLeon Richards,https://www.youtube.com/@DeleonRichards-Topic,,topic,high,api: Auto-generated YouTube Music topic channel for gospel singer DeLeon Richards
+dinokartsonakis,Dino Kartsonakis,https://www.youtube.com/@DinoatthePiano,,own,high,api: Official YouTube channel of pianist Dino Kartsonakis (Dino at the Piano)
+dougwilliams,Doug Williams,https://www.youtube.com/@DougWilliams-Topic,,topic,high,api: Auto-generated YouTube Music topic channel for gospel artist Doug Williams
+duaneallen,Duane Allen,https://www.youtube.com/@DuaneAllen-Topic,,topic,high,api: Auto-generated YouTube Music topic channel for Southern gospel artist Duane Allen
+eugenesmith,Eugene Smith,,,topic,low,api: no official or topic channel found for gospel singer
+garthsmith,Garth Smith,https://www.youtube.com/@garthsmithmusic2663,,own,high,api: official channel links to garthsmithmusic.com
+gospelmusicworkshopofamerica,Gospel Music Workshop of America,https://www.youtube.com/channel/UCZEoPPhNg7rc-pAaRq3Pf8Q,UCZEoPPhNg7rc-pAaRq3Pf8Q,topic,high,api: auto-generated topic channel
+harrywomack,Harry Womack,,,topic,low,api: no official or topic channel found
+jessiedaniels,Jessie Daniels,,,topic,low,api: no official channel found
+kci,K-Ci,https://www.youtube.com/@kcihailey,,own,high,api: Official channel of gospel/R&B artist K-Ci Hailey
+kathytaylor,Kathy Taylor,https://www.youtube.com/@iamkathytaylor,,own,high,api: Official channel of Houston gospel artist Kathy Taylor
+kleberlucas,Kleber Lucas,https://www.youtube.com/@KleberLucasReal,,own,high,api: Official channel of Brazilian gospel artist Kleber Lucas
+lormbongo,L'Or Mbongo,https://www.youtube.com/@LOrMbongoOfficiel,,own,high,api: Official channel of Congolese gospel artist L'Or Mbongo
+leonardscott,Leonard Scott,https://www.youtube.com/@BishopLeonardScott,,own,high,api: Official channel of gospel artist Bishop Leonard Scott
+lucaparker,Lucía Parker,https://www.youtube.com/@Luciaparker,,own,high,api: Official artist channel with music videos and website link
+lydiamoiss,Lydia Moisés,https://www.youtube.com/@LydiaMoisesOficial,,own,high,api: Official channel linked from her social media
+marcelagndara,Marcela Gándara,https://www.youtube.com/@MarcelaGandaraOficial,,own,high,api: Official channel with music videos and social media links
+margaretbellbyars,Margaret Bell-Byars,https://www.youtube.com/@margaretbellonline,,own,high,api: Official channel with EPK biography and live performances
+markkelly,Mark Kelly,,,,low,api: No official or topic channel found for this Petra bassist
+marshastevens,Marsha Stevens,https://www.youtube.com/@ssbalm,,own,high,api: Official YouTube channel of Marsha Stevens-Pino
+martinphike,Martin Phike,https://www.youtube.com/@TheMission29,,own,high,api: Official YouTube channel of Martin PK
+maryalessi,Mary Alessi,https://www.youtube.com/@MaryAlessiMinistries,,own,high,api: Official YouTube channel of Mary Alessi
+mattmorginsky,Matt Morginsky,,,,low,api: No official or topic channel found for solo artist
+maurettebrownclark,Maurette Brown Clark,https://www.youtube.com/@mbclark411,,own,high,api: Official YouTube channel of Maurette Brown Clark
+mosestysonjr,"Moses Tyson, Jr.",https://www.youtube.com/@MosesTysonJr-Topic,,topic,high,"api: Auto-generated YouTube topic channel for gospel artist Moses Tyson, Jr."
+nehemiahhunterbrown,Nehemiah Hunter Brown,https://www.youtube.com/@nehemiahsmusic,,own,high,"api: Official channel of gospel artist Nehemiah Brown, linked to his website godsforgivinggrace.com."
+oil,Oil,https://www.youtube.com/@Oil-Topic,,topic,medium,api: Auto-generated YouTube topic channel for Christian metal band Oil.
+onlywon,Only Won,https://www.youtube.com/@Onlywon,,own,high,"api: Official channel of hip-hop artist Only Won, linked to his website onlywon.com."
+rizen,Rizen,https://www.youtube.com/@RiZen-Topic,,topic,high,api: Auto-generated YouTube topic channel for gospel group RiZen.
+rosemhando,Rose Mhando,https://www.youtube.com/@rosemuhandoofficial5676,,own,high,api: Official YouTube channel featuring her music videos and releases
+rubinskyrbk,Rubinsky RBK,https://www.youtube.com/@RubinskyRBKOfficial,,own,high,api: Official YouTube channel featuring his music videos and releases
+samuelljungblahd,Samuel Ljungblahd,https://www.youtube.com/@samuelljungblahd4758,,own,high,api: Official YouTube channel linked on his official website
+sarahsheeva,Sarah Sheeva,https://www.youtube.com/@SarahSheevaOficial,,own,high,api: Official YouTube channel for her music and ministry
+sizwezakho,Sizwe Zakho,https://www.youtube.com/channel/UC5h5IB6q7qLri6tuQVTcUYg,UC5h5IB6q7qLri6tuQVTcUYg,topic,high,api: Auto-generated YouTube Music topic channel for gospel producer Sizwe Zako
+timgodfrey,Tim Godfrey,https://www.youtube.com/@TimGodfreyWorld,,own,high,api: Official YouTube channel for Nigerian gospel artist Tim Godfrey (@TimGodfreyWorld)
+truth,Truth,https://www.youtube.com/channel/UCWIqYunI1WfurqJjOuFR34g,UCWIqYunI1WfurqJjOuFR34g,topic,medium,"api: Auto-generated YouTube topic channel for Truth (includes Signature Songs album, shared with another artist)"
+vanessarwilliams,Vanessa R. Williams,,,high,No official or auto-generated YouTube topic channel found for this gospel artist,api:
+verticalchurchband,Vertical Church Band,https://www.youtube.com/@VerticalWorship,,own,high,"api: Official YouTube channel of Vertical Worship, formerly Vertical Church Band (@VerticalWorship)"
+wlak,W.L.A.K.,,,,high,api: No official channel or verified YouTube channel link found for this hip-hop group
+waynehooper,Wayne Hooper,,,high,No official or topic channel found for Gospel composer,api:
+whisperloud,Whisper Loud,,,medium,No official channel found and topic channel ID unavailable,api:
+williebanks,Willie Banks,https://www.youtube.com/channel/UCcjdU0qU1LVVTpfWDyosNjA,UCcjdU0qU1LVVTpfWDyosNjA,topic,high,api: Auto-generated YouTube Music topic channel for Willie Banks
+xxi,XXI,https://www.youtube.com/@XXIBand,,own,high,api: Official YouTube channel for rock band XXI
+10000reasonsblessthelord,"10,000 Reasons (Bless the Lord)",,,high,not an artist,api:
+6wayst,6 Way St.,https://www.youtube.com/@6WaySt,,own,high,api: Official channel handle @6WaySt posted music videos #BARS and TGFKAL
+a4,A4,,,topic,low,api: Music released under A4 - Topic but exact channel link unconfirmed
+abiodunkoya,Abiodun Koya,https://www.youtube.com/@YorubaSirenSings,,own,high,api: Official YouTube channel @YorubaSirenSings verified via bio and social links
+adamajanlo,Adama Janlo,,,topic,medium,api: Releases distributed to Adama Janlo - Topic channel; no official channel found
+adorotedevote,Adoro te devote,,,not an artist,high,api: not an artist
+allthingsnew,All Things New,https://www.youtube.com/@AllThingsNewVEVO,,own,high,api: Official VEVO channel for BEC Recordings band All Things New
+amakaokwuoha,Amaka Okwuoha,https://www.youtube.com/@OfficialChiomaJesus,,own,high,"api: Official YouTube channel for Amaka Okwuoha, known professionally as Chioma Jesus"
+anastasiyaspiridonova,Anastasiya Spiridonova,https://www.youtube.com/@anastasiaspiridonova,,own,high,api: Official YouTube channel linked from artist website and social profiles
+andrusblackwoodandcompany,"Andrus, Blackwood and Company",https://www.youtube.com/channel/UCqz2ebxkOQgF3fm66S2Unug,UCqz2ebxkOQgF3fm66S2Unug,topic,high,"api: Auto-generated YouTube Music topic channel for Andrus, Blackwood & Co."
+angelaspivey,Angela Spivey,https://www.youtube.com/@AngelaSpivey-ct3wt,,topic,medium,api: Auto-generated YouTube Music topic channel for gospel singer Angela Spivey
+angllachristie,Angélla Christie,https://www.youtube.com/@AngellaChristie,,own,high,api: Official YouTube channel linked from angellachristie.com featuring her gospel saxophone music videos
+anthonyheilbut,Anthony Heilbut,,,,high,api: not an artist
+anyday,Anyday,,,,high,api: No official or topic channel found for this Canadian rock band
+arkofthecovenant,Ark of the Covenant,https://www.youtube.com/@ArkOfTheCovenant-Topic,,topic,medium,api: Auto-generated YouTube Music topic channel for the Christian metal band
+ashmonthill,Ashmont Hill,https://www.youtube.com/@phillers31,,own,high,api: Official YouTube channel linked to ashmonthillmusic.com and run by band member Phil Thompson
+bu,B-U,,,topic,low,api: no official channel found
+benitawashington,Benita Washington,https://www.youtube.com/@BenitaJoneslive,,own,high,api: official channel
+berniceofei,Bernice Ofei,https://www.youtube.com/@BerniceOffei,,own,high,api: official channel
+bethcroft,Beth Croft,,,topic,low,api: no official channel found
+billmossjr,"Bill Moss, Jr.",https://www.youtube.com/@billmossjrvevo1937,,own,medium,api: official VEVO channel
+blendankmy,Blenda Nkímyá,,,low,no official or topic channel found under this name,api:
+bolaare,Bola Are,https://www.youtube.com/@Evangelistbolaareofficial,,own,high,api: official channel for Evangelist Dr. Bola Are
+brunakarla,Bruna Karla,https://www.youtube.com/@BrunaKarlaOficial,,own,high,api: official channel for Brazilian gospel artist Bruna Karla
+calvinhunt,Calvin Hunt,,,topic,medium,api: auto-generated YouTube topic channel exists
+carlinhosflix,Carlinhos Félix,https://www.youtube.com/@CarlinhosFelixOficial,,own,high,api: official channel for Brazilian Christian rock artist Carlinhos Félix
+carriedaway,Carried Away,https://www.youtube.com/channel/UCCaQurEDNNLuai1Pykhh-Og,UCCaQurEDNNLuai1Pykhh-Og,topic,high,api: YouTube Music topic channel for Canadian CCM band
+cedricford,Cedric Ford,,,topic,low,api: Topic channel exists but exact URL not confirmed
+ceremonya,Ceremonya,https://www.youtube.com/@missaoceremonya,,own,high,api: Official YouTube channel of Brazilian Christian rock band
+chadjones,Chad Jones,,,topic,low,api: Topic channel exists but exact URL not confirmed
+chandler,Chandler,,,topic,low,api: No official channel or verified topic URL found
+charlesghayes,Charles G. Hayes,,,topic,medium,api: Auto-generated topic channel exists (Dr. Charles G. Hayes - Topic)
+charlesnicks,Charles Nicks,,,topic,medium,api: Auto-generated topic channel exists (Rev. Charles Nicks - Topic)
+chigoziewisdom,Chigozie Wisdom,https://www.youtube.com/@chigoziewisdomA,,own,high,api: Official YouTube channel
+chinyereudoma,Chinyere Udoma,https://www.youtube.com/@OfficialChinyereUdoma,UCWeZVWlDkhaux-X3bR3YtnQ,own,high,api: Official YouTube channel
+christlagintodesbanden,Christ lag in Todes Banden,,,high,not an artist,api:
+covered,Covered,,,high,not an artist,api:
+crabbrevival,Crabb Revival,,,medium,no official channel found,api:
+cryinginthechapel,Crying in the Chapel,,,high,not an artist,api:
+dnaff,D-Naff,https://www.youtube.com/@dnaffentertainment3963,,own,high,api: official channel for D-Naff Entertainment
+danielweydant,Daniel Weydant,,,high,vocalist for Zao with no solo channel,api:
+dariusbrooks,Darius Brooks,,,topic,low,api: No official artist channel found
+darlenemccoy,Darlene McCoy,https://www.youtube.com/@darlenemccoy4696,,own,high,api: Official YouTube channel featuring music videos and interviews
+darrelpetties,Darrel Petties,,,topic,low,api: No official channel found
+daughtersofgloriousjesus,Daughters of Glorious Jesus,https://www.youtube.com/@Daughters.Official,,own,high,api: Official YouTube channel for Ghanaian gospel group
+dianahopeson,Diana Hopeson,https://www.youtube.com/@dianahopeson4639,,own,high,api: Official YouTube channel for Ghanaian gospel singer
+docmckenzie,Doc McKenzie,https://www.youtube.com/channel/UCJisqicSsS-GgMX5XZH0glg,UCJisqicSsS-GgMX5XZH0glg,topic,high,api: Auto-generated YouTube Music topic channel for gospel artist Doc McKenzie
+drentch,Drentch,,,high,No official or topic channel found for Canadian Christian rock band Drentch,api:
+einfesteburgistunsergott,Ein' feste Burg ist unser Gott,,,high,Not an artist (hymn title),api:
+eternalfatherstrongtosave,"Eternal Father, Strong to Save",,,high,Not an artist (hymn title),api:
+evelynturrentineagee,Evelyn Turrentine-Agee,,,high,No official channel found and topic channel ID unavailable,api:
+everman,Everman,,,topic,medium,api: Auto-generated topic channel exists for the BEC Recordings rock band
+everydayprocess,Everyday Process,,,topic,medium,api: Auto-generated topic channel exists for the Christian hip-hop group
+fcbarnes,F.C. Barnes,,,topic,medium,api: Auto-generated topic channel Rev. F. C. Barnes & Company - Topic exists
+futrel,Futrel,,,,low,api: No official or topic channel found
+generacin12,Generación 12,https://www.youtube.com/@generacion12,,own,high,api: Official YouTube channel for the worship group
+geoffreygolden,Geoffrey Golden,https://www.youtube.com/@GeoffreyDGolden,,own,high,api: Official channel with his music videos and releases
+gilsoncampos,Gilson Campos,https://www.youtube.com/@cantorgilsonoficial,,own,high,api: Official channel for Brazilian gospel singer Gilson Campos
+hands,Hands,https://www.youtube.com/channel/UCx0BxpfKeswBRCvMdtULeVg,UCx0BxpfKeswBRCvMdtULeVg,topic,high,api: Auto-generated topic channel for Fargo metal band on Facedown Records
+hannahschaefer,Hannah Schaefer,https://www.youtube.com/channel/UC7sFwCvlwhK28vSjeJ94TWQ,UC7sFwCvlwhK28vSjeJ94TWQ,own,high,api: Official channel for CCM pop singer Hannah Schaefer
+harktheheraldangelssing,Hark! The Herald Angels Sing,,,high,not an artist,api:
+hetouchedme,He Touched Me,,,,high,api: not an artist
+henriemutuku,Henrie Mutuku,https://www.youtube.com/@henrie.mutuku,,own,high,api: Official YouTube channel
+hiseyeisonthesparrow,His Eye Is on the Sparrow,,,,high,api: not an artist
+howigotover,How I Got Over,,,,high,api: not an artist
+iancallanan,Ian Callanan,https://www.youtube.com/@icallanan,,own,high,api: Official YouTube channel
+irenebridger,Irene Bridger,,,,high,api: no channel found
+itiswellwithmysoul,It Is Well with My Soul,,,,high,api: not an artist
+jackycullumchisholm,Jacky Cullum Chisholm,https://www.youtube.com/@theofficialjackyclark-chisholm,,own,high,api: official channel for Jacky Clark Chisholm
+jamily,Jamily,https://www.youtube.com/@JamilyOficial,,own,high,api: official channel linked to Instagram @jamilyoficial
+janetlynnskinner,Janet Lynn Skinner,,,,low,api: no verified channel found
+jeffbanks,Jeff Banks,,,,low,api: No official channel found
+jesusgoinamakeupmydyinbed,Jesus Goin' A-makeup My Dyin' Bed,,,,high,api: not an artist
+jimmyhicks,Jimmy Hicks,,,,low,api: No official channel found
+joebeecham,Joe Beecham,https://www.youtube.com/@joebeechamministries6996,,own,high,api: Official YouTube channel for Joe Beecham Ministries
+joeniemand,Joe Niemand,https://www.youtube.com/user/JoeNiemandVideos,,own,high,api: Official YouTube channel JoeNiemandVideos
+johntherevelator,John the Revelator,,,,high,api: not an artist
+joytotheworld,Joy to the World,,,,high,api: not an artist
+joyfuljoyful,"Joyful, Joyful",,,,high,api: not an artist
+judyjacobs,Judy Jacobs,https://www.youtube.com/@judyjacobshsm,,own,high,api: official YouTube channel
+juliandrive,Julian Drive,https://www.youtube.com/@juliandriveinc,,own,high,api: official YouTube channel
+jumpshipquick,Jump Ship Quick,,,,high,api: no official or topic channel found
+kathiesullivan,Kathie Sullivan,,,,high,api: no official or topic channel found
+keithpringle,Keith Pringle,,,,high,api: no official channel found
+kellylynn,Kelly-Lynn,,,,high,api: no official channel found
+kennybishop,Kenny Bishop,https://www.youtube.com/@kennysbishop,,own,high,api: official channel linked to website kennybishop.com
+kevinlevar,Kevin LeVar,https://www.youtube.com/@Kevinlevarchannel,,own,high,api: Official channel posting his music videos and releases
+khayamthethwa,Khaya Mthethwa,https://www.youtube.com/@khayaMthethwaSA,,own,high,api: Official channel linked to social profiles posting live recordings
+kommherrsegneuns,"Komm, Herr, segne uns",,,high,German Christian hymn written by Dieter Trautwein; not an artist,api:
+kumbaya,Kumbaya,,,high,Traditional African-American spiritual song; not an artist,api:
+larageorge,Lara George,https://www.youtube.com/@LaraGeorgeInspirational,,own,high,api: Official channel posting her music videos and albums
+leonardpodolak,Leonard Podolak,https://www.youtube.com/@DBanjoHustler,,own,high,api: official channel for Canadian musician
+letusgobacktotheoldlandmark,Let Us Go Back to the Old Landmark,,,,high,api: not an artist
+liquid,Liquid,,,,low,api: no official channel found with confidence
+livingfire,Living Fire,https://www.youtube.com/@livingfireband,,own,high,api: official channel for Brazilian Christian hardcore band
+lostocean,Lost Ocean,,,,low,api: no official or topic channel link found with confidence
+lowellpye,Lowell Pye,https://www.youtube.com/channel/UCEVrizAHZ7W-o3Qs-RqtyDg,UCEVrizAHZ7W-o3Qs-RqtyDg,topic,high,api: Auto-generated YouTube Music topic channel
+lucerinblue,Lucerin Blue,,,topic,medium,api: Auto-generated YouTube Music topic channel exists
+lucindamoore,Lucinda Moore,https://www.youtube.com/@IamLucindaMoore,,own,high,api: Official YouTube channel
+lukehellebronth,Luke Hellebronth,,,topic,medium,api: Auto-generated YouTube Music topic channel exists
+lydianursaid,Lydia Nursaid,,,topic,medium,api: Auto-generated YouTube Music topic channel exists
+marcinpospieszalski,Marcin Pospieszalski,,,,high,api: No official or topic channel found
+marcuscole,Marcus Cole,https://www.youtube.com/@marcuscolemusic9969,,own,high,api: Official channel posting album releases and videos
+marinadeoliveira,Marina de Oliveira,https://www.youtube.com/@marinadeoliveiraoficial,,own,high,api: Official channel linked by MK Music label
+marksalomon,Mark Salomon,,,,high,api: No official solo music channel found
+marktrammelquartet,Mark Trammel Quartet,https://www.youtube.com/@MarkTrammellMinistries,,own,high,api: Official channel linked by official website and videos
+martysampson,Marty Sampson,,,topic,medium,api: No official channel found; topic channel exists on YouTube Music
+mattprice,Matt Price,https://www.youtube.com/@mlpmusic1,,own,high,api: Official channel featuring videos for Beautiful Now and We Won't Waver
+mega99,Mega 99,https://www.youtube.com/@Mega99OfficialTV,,own,high,api: Official channel of Prince Abel Dosunmu (Mega 99)
+melvinayala,Melvin Ayala,https://www.youtube.com/@MelvinAyalaOficial,,own,high,api: Official channel of Christian hip-hop artist Melvin Ayala
+miltonbrunson,Milton Brunson,,,topic,medium,api: Deceased 1997; topic channel exists on YouTube Music
+moveonupalittlehigher,Move On Up a Little Higher,,,high,not an artist,api:
+myrnasummers,Myrna Summers,,,medium,no official channel or confirmed topic URL found,api:
+natalienevins,Natalie Nevins,,,high,no official or topic channel found,api:
+nicholas,Nicholas,https://www.youtube.com/@philandbrenda,,own,high,api: official channel for gospel duo Phil and Brenda Nicholas
+niyobosco,Niyo Bosco,https://www.youtube.com/@niyoboscoofficial,,own,high,api: official channel for Rwandan gospel artist Niyo Bosco
+noahhenson,Noah Henson,,,low,"guitarist for Pillar, no solo channel found",api:
+oncedead,Once Dead,,,low,"Christian metal band, topic channel exists",api:
+oneweekofdays,One Week of Days,,,low,"Irish Christian rock group, topic channel exists",api:
+onlylove,Only Love,,,high,not an artist,api:
+oscarhayes,Oscar Hayes,,,low,"Detroit gospel minister, topic channel exists",api:
