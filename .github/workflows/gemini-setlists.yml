@@ -46,7 +46,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-          GEMINI_MAX: ${{ inputs.max || '0' }}  # ON HOLD until Philip picks Flash or Flash-Lite (test Dec 21); set back to 30
+          GEMINI_MAX: ${{ inputs.max || '30' }}
         run: python scripts/gemini_setlists.py live ${{ inputs.videos }}
       - name: Save
         run: |

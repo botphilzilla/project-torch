@@ -24,8 +24,9 @@ GKEY = os.environ.get("GEMINI_API_KEY", "").strip()
 YKEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 # Newest Flash first; if Google retires one for new keys (404), the next one is tried
 # Paid tier (Philip, Dec 21: $40 credit, $15 cap for now): 3.1 Flash-Lite reads video at $0.25 per 1M tokens (~5 cents a service)
-# Philip (Dec 21): Flash-Lite isn't good enough, use 3.5 Flash (~28 cents a 2-hour service)
-MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "")] if m] + ["gemini-3.5-flash", "gemini-flash-latest"]
+# Philip (Dec 21, after the side-by-side test): Flash-Lite, songs only. Its start times were 10-30 min off, so no
+# times are kept from it (no ▶ links); 3.5 Flash times were within ~1 minute. ~5 cents a 2-hour service.
+MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "")] if m] + ["gemini-3.1-flash-lite", "gemini-3.5-flash"]
 # USD per 1M tokens (input, output), from ai.google.dev pricing, Dec 21 2026
 PRICE = {"gemini-3.1-flash-lite": (0.25, 1.50), "gemini-3.5-flash": (1.50, 9.00)}
 BUDGET = float(os.environ.get("GEMINI_BUDGET_USD", "15"))
@@ -271,13 +272,13 @@ def main():
                 for x in got:
                     st = int(x.get("start") or 0)
                     if a - 60 <= st <= b + 60:
-                        songs.append([tidy(x["title"]), tidy(x.get("artist", "")), "", st])
+                        songs.append([tidy(x["title"]), tidy(x.get("artist", "")), ""] + ([] if "lite" in MODELS[0] else [st]))
         except RuntimeError as e:
             print(f"  {h['k']} {v}: Gemini error {e}")
             continue  # tried again next run
         spent += tok
         seen, clean = set(), []
-        for x in sorted(songs, key=lambda x: x[3]):
+        for x in songs:
             k = re.sub(r"[^a-z0-9]", "", x[0].lower())
             if k and k not in seen:
                 seen.add(k)
@@ -285,7 +286,7 @@ def main():
         if clean:
             out[v] = {"k": h["k"], "p": (iso(PUB[v] if v in extra and len(PUB.get(v, "")) > 5 else h["s"]) - timedelta(hours=6)).strftime("%F"), "t": title or h.get("t", ""), "s": clean, "src": "gemini"}
         done[v] = {"at": now.strftime("%F"), "n": len(clean), "tok": tok, "m": MODELS[0]}
-        print(f"  {h['k']} {v}: {len(clean)} songs ({tok} tokens): " + "; ".join(f"{x[0]} @{x[3]}s" for x in clean))
+        print(f"  {h['k']} {v}: {len(clean)} songs ({tok} tokens): " + "; ".join((f"{x[0]} @{x[3]}s" if len(x) > 3 else x[0]) for x in clean))
         OUT.write_text(json.dumps(out, ensure_ascii=False, sort_keys=True, indent=0), encoding="utf-8")  # save after each stream
         DONE.write_text(json.dumps(done, sort_keys=True, indent=0), encoding="utf-8")
     OUT.write_text(json.dumps(out, ensure_ascii=False, sort_keys=True, indent=0), encoding="utf-8")
