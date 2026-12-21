@@ -51,6 +51,12 @@
 "n": 3,
 "tok": 183934
 },
+"AEviI0jUICo": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 6,
+"tok": 159010
+},
 "Ae8kjv4FmMw": {
 "at": "2026-12-21",
 "m": "gemini-3.1-flash-lite",
@@ -88,6 +94,12 @@
 "m": "gemini-3.1-flash-lite",
 "n": 2,
 "tok": 183923
+},
+"G2EWVIOddmM": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 1,
+"tok": 100152
 },
 "I5GRFIlVNns": {
 "at": "2026-12-21",
@@ -157,6 +169,12 @@
 "n": 4,
 "tok": 184005
 },
+"RMKuApmPWj8": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 2,
+"tok": 127287
+},
 "SY_vCq067iU": {
 "at": "2026-12-21",
 "m": "gemini-3.1-flash-lite",
@@ -184,6 +202,12 @@
 "XfdtZJC_rRU": {
 "at": "2026-12-21",
 "n": "skip: description already lists the songs"
+},
+"Y1oQT9sJFjY": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 3,
+"tok": 137823
 },
 "Y77EqTrnQiY": {
 "at": "2026-12-21",
@@ -225,6 +249,12 @@
 "n": 3,
 "tok": 183852
 },
+"cZt1xshNJBs": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 4,
+"tok": 130234
+},
 "dkDTGLDZt7o": {
 "at": "2026-12-21",
 "m": "gemini-3.1-flash-lite",
@@ -246,6 +276,12 @@
 "m": "gemini-3.1-flash-lite",
 "n": 15,
 "tok": 155251
+},
+"fJbAvfqeSiE": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 3,
+"tok": 171123
 },
 "fMVdOVSqZw4": {
 "at": "2026-12-21",
@@ -297,6 +333,12 @@
 "n": 8,
 "tok": 184039
 },
+"kY1rIMcNgN0": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 0,
+"tok": 163329
+},
 "ka8554uK0js": {
 "at": "2026-12-21",
 "n": "skip: description already lists the songs"
@@ -343,6 +385,10 @@
 "at": "2026-12-21",
 "n": "skip: description already lists the songs"
 },
+"qn77BsS6G-0": {
+"at": "2026-12-21",
+"n": "skip: under 40 minutes (not a full service)"
+},
 "rYbI00YDGsk": {
 "at": "2026-12-21",
 "m": "gemini-3.1-flash-lite",
@@ -360,6 +406,10 @@
 "tok": 183880
 },
 "tB1t2GQyJo4": {
+"at": "2026-12-21",
+"n": "skip: description already lists the songs"
+},
+"tcl3p8ZCBbU": {
 "at": "2026-12-21",
 "n": "skip: description already lists the songs"
 },
@@ -396,6 +446,12 @@
 "m": "gemini-3.1-flash-lite",
 "n": 3,
 "tok": 163110
+},
+"yD6r479_liY": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 2,
+"tok": 133726
 },
 "ynnrM8K9b7k": {
 "at": "2026-12-21",
