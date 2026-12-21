@@ -153,6 +153,26 @@ def main():
                 t = (now - timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
                 hist[v] = {"k": r["key"].strip(), "s": (now - timedelta(hours=4)).strftime("%Y-%m-%dT%H:%M:%SZ"), "e": t, "pk": 0}
                 extra.add(v)
+    # Philip (Dec 21): every church, not just ones caught live. Recent uploads that look like a full service
+    # (site/media.json "vids"), one per church, newest first; the API length check below needs 40+ minutes.
+    SVC = re.compile(r"\b(service|full gathering|gathering|worship experience|sunday (live|worship|morning|experience)|mass|"
+                     r"candlelight|carols|christmas (production|concert|spectacular|celebration|eve)|singing christmas tree|"
+                     r"live stream|livestream|en vivo|culto)\b", re.I)
+    NOT = re.compile(r"\b(sermon|preached|message only|podcast|shorts?|clip|trailer|promo|announcement|news|kids|youth night)\b|#shorts", re.I)
+    mj = load(ROOT / "site/media.json", {}).get("outlets", {})
+    have = {h.get("k") for h in hist.values()}
+    for k, o in mj.items():
+        if o.get("sec") != "churches" or k in skip:
+            continue
+        for x in o.get("vids") or []:
+            v, t = x.get("id", ""), x.get("t", "")
+            if not v or v in hist or v in done or v in out or x.get("p", "") < (now - timedelta(days=8)).strftime("%F"):
+                continue
+            if SVC.search(t) and not NOT.search(t):
+                tt = (now - timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                hist[v] = {"k": k, "s": (now - timedelta(hours=5)).strftime("%Y-%m-%dT%H:%M:%SZ"), "e": tt, "pk": 0, "vod": 1}
+                extra.add(v)
+                break
     # Candidates: ended streams from the last 7 days, not done yet; one per church per Central day (most watched)
     best = {}
     for v, h in hist.items():
@@ -175,7 +195,8 @@ def main():
         cur = best.get((h["k"], day))
         if not cur or h.get("pk", 0) > hist[cur].get("pk", 0):
             best[(h["k"], day)] = v
-    cand = sorted(best.values(), key=lambda v: hist[v].get("e", ""), reverse=True)[:MAXN]
+    # Streams caught live first (they leave the 7-day window), then report and upload extras
+    cand = sorted(best.values(), key=lambda v: (v not in extra, hist[v].get("e", "")), reverse=True)[:MAXN]
     print(f"gemini setlists: {len(cand)} streams to read")
     stat = yt_status(cand) if cand else {}
     if stat is None:  # no YouTube API quota left today: oEmbed (no key) answers only for public/unlisted videos
@@ -206,6 +227,9 @@ def main():
         state, dur, title = stat[v]
         if state == "wait":
             print(f"  {h['k']} {v}: YouTube still processing the stream, tried again next run")
+            continue
+        if v in extra and state == "ok" and dur < 2400:
+            done[v] = {"at": now.strftime("%F"), "n": "skip: under 40 minutes (not a full service)"}
             continue
         if state != "ok" or not dur:
             done[v] = {"at": now.strftime("%F"), "n": "skip: not public on YouTube"}
