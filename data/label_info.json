@@ -2068,10 +2068,60 @@
 "mb": "668019bd-5445-4e16-9553-8aa101e3690c",
 "t": "2026-12-21"
 },
+"parakletos-music": {
+"dc": "538854",
+"t": "2026-12-21"
+},
+"parodudes": {
+"t": "2026-12-21"
+},
 "part": {
 "t": "2026-12-21"
 },
+"peak": {
+"t": "2026-12-21"
+},
+"piped-music-productions": {
+"t": "2026-12-21"
+},
+"plumb-enterprises": {
+"t": "2026-12-21"
+},
+"pneuma-spirit-recordings": {
+"dc": "2948078",
+"t": "2026-12-21"
+},
 "polished-arrow-music": {
+"t": "2026-12-21"
+},
+"positive-pop-records": {
+"t": "2026-12-21"
+},
+"positivity-records": {
+"t": "2026-12-21"
+},
+"pp-records-gospel": {
+"t": "2026-12-21"
+},
+"praisecharts-exclusively": {
+"t": "2026-12-21"
+},
+"premiere-partie": {
+"dc": "706417",
+"lc": [
+"https://premierepartiemusic.com/_next/image/?url=%2Fassets%2Flogo-ppm-noir.png&w=256&q=75",
+"https://premierepartiemusic.com/apple-icon.png?8895da7d91dd9535"
+],
+"mb": "664ca40d-df5f-4868-ba21-53ed84e531c5",
+"so": {
+"fb": "premierepartiemusic",
+"ig": "premierepartiemusic",
+"yt": "@premierepartiemusic"
+},
+"t": "2026-12-21",
+"ws": "https://www.premierepartiemusic.com/"
+},
+"prescott-records": {
 "t": "2026-12-21"
 },
 "progressive-records": {
@@ -2089,6 +2139,9 @@
 "t": "2026-12-21",
 "ws": "https://www.providentmusic.com"
 },
+"pueblo-records": {
+"t": "2026-12-21"
+},
 "punt-records": {
 "dc": "2412574",
 "t": "2026-12-21"
@@ -2103,6 +2156,10 @@
 "ws": "http://cvinyl.com/labelguides/radar.php"
 },
 "radiate-music": {
+"t": "2026-12-21"
+},
+"rainbow-sound": {
+"mb": "c0aca63a-8fcb-468d-a982-76e108c60af7",
 "t": "2026-12-21"
 },
 "rapzilla-com": {
@@ -2159,6 +2216,10 @@
 "t": "2026-12-21",
 "ws": "http://www.rcainspiration.com/"
 },
+"rca-legacy": {
+"dc": "2470135",
+"t": "2026-12-21"
+},
 "reach-records": {
 "dc": "185940",
 "mb": "a9ad9b31-f752-44f9-b369-b5a20b5555cf",
@@ -2170,6 +2231,15 @@
 },
 "t": "2026-12-21",
 "ws": "http://www.reachrecords.com"
+},
+"real-fun-records": {
+"t": "2026-12-21"
+},
+"rebecca-st-james-exclusively": {
+"t": "2026-12-21"
+},
+"reclaim-records": {
+"t": "2026-12-21"
 },
 "recordjet": {
 "dc": "250113",
@@ -2212,10 +2282,22 @@
 "mb": "060966e1-5b0e-495b-b47b-ca8099268030",
 "t": "2026-12-21"
 },
+"redline-entertainment": {
+"dc": "81601",
+"mb": "4a26422b-aa27-47c2-b5df-e29b49aa3b36",
+"t": "2026-12-21"
+},
+"reflections-media": {
+"mb": "54404740-950e-4dbd-8a4b-233155716637",
+"t": "2026-12-21"
+},
 "reino-digital": {
 "t": "2026-12-21"
 },
 "residence-music": {
+"t": "2026-12-21"
+},
+"resonate-records": {
 "t": "2026-12-21"
 },
 "reunion-records": {
@@ -2239,12 +2321,51 @@
 "reverb-studios": {
 "t": "2026-12-21"
 },
+"reverb-worship": {
+"dc": "102704",
+"lc": [
+"https://static.parastorage.com/client/pfavico.ico"
+],
+"mb": "e2a693a8-f238-416b-9473-7701670f5160",
+"so": {
+"fb": "roger.linney",
+"ig": "reverbworship",
+"x": "Rogereverb"
+},
+"t": "2026-12-21",
+"ws": "http://reverbworship.com"
+},
+"revered-musiq": {
+"t": "2026-12-21"
+},
+"revolutionaries": {
+"mb": "0a38daa1-3c72-44c2-bd67-b2e560a99853",
+"t": "2026-12-21"
+},
 "rhema-productions": {
 "t": "2026-12-21"
 },
 "riak": {
 "dc": "1881343",
 "t": "2026-12-21"
+},
+"rimas-entertainment": {
+"dc": "1839865",
+"lc": [
+"https://commons.wikimedia.org/wiki/Special:FilePath/Rimas_Entertainment_LLC_Logo.png?width=240",
+"https://rimasmusic.com/wp-content/uploads/2026/05/cropped-fav-180x180.png",
+"https://rimasmusic.com/wp-content/uploads/2026/02/logo-rimas.png"
+],
+"mb": "8a32886d-9da4-4b37-8c06-02eafb78fee5",
+"so": {
+"fb": "rimasmusic.pr",
+"ig": "rimas",
+"tt": "rimasmusic",
+"x": "RimasMusic",
+"yt": "channel/UCWC8bwUOlQEsUOqLSIESI7A"
+},
+"t": "2026-12-21",
+"ws": "https://rimasmusic.com"
 },
 "rise-records": {
 "dc": "165412",
@@ -2263,8 +2384,30 @@
 "t": "2026-12-21",
 "ws": "http://www.riserecords.com/"
 },
+"ritchie-springbank-records": {
+"t": "2026-12-21"
+},
+"rivel-records": {
+"dc": "78439",
+"mb": "dc7c41d3-20b1-4834-9e0e-1176ed34a0bc",
+"t": "2026-12-21"
+},
 "river-house-records": {
 "t": "2026-12-21"
+},
+"riverside": {
+"lc": [
+"https://riversideband.pl/media/yootheme/cache/ca/r-logo-22-w-ca59e37a.png",
+"https://riversideband.pl/images/apple-touch-icon.png"
+],
+"so": {
+"fb": "Riversidepl",
+"ig": "riversideband.pl",
+"x": "riversidepl",
+"yt": "channel/UCQpS4LpuSk-IBc3i2Q7y4LA"
+},
+"t": "2026-12-21",
+"ws": "https://riversideband.pl/en/"
 },
 "rmg": {
 "so": {
@@ -2321,6 +2464,29 @@
 "t": "2026-12-21",
 "ws": "http://rockfestrecords.com/"
 },
+"rocktown-records": {
+"t": "2026-12-21"
+},
+"rode-dog-records": {
+"dc": "63513",
+"t": "2026-12-21"
+},
+"roho-records": {
+"dc": "1638863",
+"t": "2026-12-21"
+},
+"ropeadope": {
+"dc": "9092",
+"mb": "dc43303b-c8bb-4b04-8c39-c8cd46c6a611",
+"so": {
+"bc": "ropeadope",
+"fb": "ropeadope99",
+"ig": "ropeadope",
+"yt": "user/ropeadope99"
+},
+"t": "2026-12-21",
+"ws": "http://www.ropeadope.com/"
+},
 "rottweiler-records": {
 "dc": "309520",
 "lc": [
@@ -2337,17 +2503,63 @@
 "t": "2026-12-21",
 "ws": "http://rottweilerrecords.com/"
 },
+"rown-records": {
+"t": "2026-12-21"
+},
 "rpsmg": {
 "t": "2026-12-21"
 },
 "rs-producoes-artisticas": {
 "t": "2026-12-21"
 },
+"rula-music": {
+"t": "2026-12-21"
+},
+"sa-adah": {
+"t": "2026-12-21"
+},
 "sacramix": {
 "t": "2026-12-21"
 },
+"saga-egmont": {
+"dc": "1755730",
+"mb": "1e84d9c2-69cc-47a6-9d11-af9664c5d03b",
+"t": "2026-12-21",
+"ws": "https://www.sagaegmont.com/home-2-2/?lang=en"
+},
 "saldido-international": {
 "t": "2026-12-21"
+},
+"samsco-entertainment": {
+"t": "2026-12-21"
+},
+"sawyer-editions": {
+"dc": "3074578",
+"so": {
+"bc": "sawyereditions"
+},
+"t": "2026-12-21"
+},
+"sazzertastics": {
+"t": "2026-12-21"
+},
+"see-and-hear-creative": {
+"t": "2026-12-21"
+},
+"shanachie": {
+"dc": "3226",
+"lc": [
+"https://images.squarespace-cdn.com/content/v1/624bf7340280945199f20f93/25094b6d-46d9-48fb-a415-6f77046c8252/Shanachie%2BHomepage%2BLogo-220pxh.jpg?format=1500w"
+],
+"mb": "0d4fa1f8-757b-400b-86ef-4b6ad316f4d2",
+"so": {
+"fb": "shanachie.entertainment",
+"ig": "shanachie",
+"x": "ShanachieEnt",
+"yt": "user/ShanachieRecords"
+},
+"t": "2026-12-21",
+"ws": "https://shanachie.com/"
 },
 "sharptone": {
 "dc": "1096366",
@@ -2368,6 +2580,13 @@
 "t": "2026-12-21",
 "ws": "http://sharptonerecords.co/"
 },
+"sheaf-records": {
+"t": "2026-12-21"
+},
+"shelter-sound-music": {
+"dc": "969056",
+"t": "2026-12-21"
+},
 "signum-music-world": {
 "t": "2026-12-21"
 },
@@ -2375,11 +2594,36 @@
 "dc": "955270",
 "t": "2026-12-21"
 },
+"simon-sayz": {
+"dc": "1907870",
+"t": "2026-12-21"
+},
+"sis-music": {
+"t": "2026-12-21"
+},
 "sixsteps": {
 "dc": "725551",
 "t": "2026-12-21"
 },
 "sixstepsrecords-llc-and-capitol-cmg": {
+"t": "2026-12-21"
+},
+"skypierce-entertainment": {
+"t": "2026-12-21"
+},
+"sme-strategic-marketing-group": {
+"t": "2026-12-21"
+},
+"snafu-records": {
+"lc": [
+"https://snafurecords.com/logo.svg",
+"https://snafurecords.com/favicon.png",
+"https://snafurecords.com/og-image.png"
+],
+"t": "2026-12-21",
+"ws": "https://snafurecords.com/"
+},
+"solid-rock": {
 "t": "2026-12-21"
 },
 "solid-state-records": {
@@ -2397,7 +2641,25 @@
 "t": "2026-12-21",
 "ws": "http://www.solidstaterecords.com"
 },
+"som-livre": {
+"dc": "13768",
+"mb": "4c7506c5-5fe0-4cf8-94bf-8d1de8530883",
+"so": {
+"fb": "somlivre",
+"ig": "somlivre",
+"yt": "channel/UCEATCATai_oafDuqKssZITw"
+},
+"t": "2026-12-21",
+"ws": "http://www.somlivre.com"
+},
+"songdew": {
+"dc": "2091388",
+"t": "2026-12-21"
+},
 "sonlite-records": {
+"t": "2026-12-21"
+},
+"sonorous-records": {
 "t": "2026-12-21"
 },
 "sony-music-brasil": {
@@ -2418,6 +2680,10 @@
 },
 "t": "2026-12-21",
 "ws": "https://www.sonymusic.com/"
+},
+"soulville-records": {
+"mb": "0965b8ba-35cf-46b7-b8a3-3d57218d72c5",
+"t": "2026-12-21"
 },
 "sound-african-recordings": {
 "dc": "1488342",
@@ -2462,6 +2728,18 @@
 "spotlite-nation": {
 "t": "2026-12-21"
 },
+"stax": {
+"dc": "24936",
+"mb": "3d60c9cf-c020-49e8-a803-2189c146b880",
+"so": {
+"bc": "staxrecords",
+"fb": "staxrecords",
+"ig": "staxrecords",
+"x": "StaxRecords"
+},
+"t": "2026-12-21",
+"ws": "http://www.stax-records.com/"
+},
 "story-house-collective": {
 "dc": "4273657",
 "lc": [
@@ -2498,10 +2776,43 @@
 "t": "2026-12-21",
 "ws": "http://www.strikefirstrecords.com"
 },
+"strobie-records": {
+"dc": "121019",
+"t": "2026-12-21"
+},
+"stuart-townend-marketed-and": {
+"t": "2026-12-21"
+},
+"stunt-records": {
+"dc": "75941",
+"mb": "be757412-c867-4d99-b388-611dd213983e",
+"t": "2026-12-21",
+"ws": "http://www.danielamos.com/stunt/"
+},
+"style-n-love": {
+"t": "2026-12-21"
+},
 "summer-beats-music": {
 "t": "2026-12-21"
 },
+"suomen-savel": {
+"t": "2026-12-21"
+},
+"survivor-records-uk": {
+"t": "2026-12-21"
+},
+"suubi-creations": {
+"t": "2026-12-21"
+},
 "symphony-worship-family-symphony-music": {
+"t": "2026-12-21"
+},
+"tag-artist-group": {
+"dc": "151051",
+"t": "2026-12-21"
+},
+"take-6-entertainment": {
+"mb": "f7b7193c-3044-40ab-bf98-8371bd03aa89",
 "t": "2026-12-21"
 },
 "talking-music": {
@@ -2522,10 +2833,24 @@
 "tbco-music": {
 "t": "2026-12-21"
 },
+"tehillah-music-group": {
+"dc": "1141748",
+"t": "2026-12-21"
+},
 "tema-records": {
 "t": "2026-12-21"
 },
+"ten-piece": {
+"t": "2026-12-21"
+},
+"terrified-records": {
+"dc": "3808207",
+"t": "2026-12-21"
+},
 "tfk-music-the-fuel-music": {
+"t": "2026-12-21"
+},
+"the-churchboys-projects": {
 "t": "2026-12-21"
 },
 "the-fuel-music": {
@@ -2554,12 +2879,36 @@
 "dc": "2197357",
 "t": "2026-12-21"
 },
+"the-wonder-space": {
+"t": "2026-12-21"
+},
 "the-worship-initiative": {
+"t": "2026-12-21"
+},
+"thinkaboutit-records": {
+"dc": "1082571",
+"t": "2026-12-21"
+},
+"thorndale-records": {
+"dc": "1354012",
 "t": "2026-12-21"
 },
 "throneroom-publishing": {
 "dc": "1976205",
 "t": "2026-12-21"
+},
+"thumper-punk-records": {
+"dc": "369643",
+"mb": "ac4ac186-6962-437d-98ee-6c7c90c9ff6f",
+"so": {
+"bc": "thumperpunkrecords",
+"fb": "ThumperPunkRecords",
+"ig": "thumper_punk_records",
+"x": "ThumperPunk",
+"yt": "channel/UCJcj1mhucY3uI5rGedPlznA"
+},
+"t": "2026-12-21",
+"ws": "http://www.thumperpunkrecords.com"
 },
 "todah-music": {
 "dc": "1397293",
@@ -2619,6 +2968,11 @@
 "tornveil-music": {
 "t": "2026-12-21"
 },
+"tre-myles-music": {
+"dc": "1351949",
+"mb": "ce5f4f66-7164-43bc-b7e5-065d1668486c",
+"t": "2026-12-21"
+},
 "tribl": {
 "mb": "4b2aba83-0f77-4a91-99f2-f83f6b543b27",
 "so": {
@@ -2630,15 +2984,35 @@
 "t": "2026-12-21",
 "ws": "https://www.tribl.com/"
 },
+"trinitee-urban-records": {
+"dc": "1732965",
+"t": "2026-12-21"
+},
 "troubadour-for-the-lord-records": {
 "dc": "2058205",
+"t": "2026-12-21"
+},
+"true-music": {
+"mb": "b36e3595-65b3-43a7-b675-349299ea5830",
+"t": "2026-12-21"
+},
+"true-state-entertainment": {
+"t": "2026-12-21"
+},
+"twovm-para-cristo-dist-by-tustreams": {
 "t": "2026-12-21"
 },
 "tyscot": {
 "mb": "abfd87f0-dfd8-412d-a256-316d169721f0",
 "t": "2026-12-21"
 },
+"tyscot-records": {
+"t": "2026-12-21"
+},
 "tyscot-worship": {
+"t": "2026-12-21"
+},
+"uamg": {
 "t": "2026-12-21"
 },
 "ulterium-records": {
@@ -2673,6 +3047,9 @@
 },
 "uncion-producciones": {
 "dc": "2008911",
+"t": "2026-12-21"
+},
+"uncle-g-records": {
 "t": "2026-12-21"
 },
 "undefined-entertainment": {
@@ -2720,6 +3097,23 @@
 "verbal-renaissance": {
 "t": "2026-12-21"
 },
+"verity-records": {
+"dc": "84472",
+"lc": [
+"https://www.verityrecords.com/wp-content/themes/verity/assets/img/logo.png"
+],
+"mb": "5f00e0e6-1c7f-4571-bc00-f0f76ff11cfb",
+"so": {
+"fb": "VerityGospel",
+"ig": "veritygospel",
+"x": "veritygospel"
+},
+"t": "2026-12-21",
+"ws": "http://www.verityrecords.com/"
+},
+"via-cantus": {
+"t": "2026-12-21"
+},
 "victory-records": {
 "dc": "33329",
 "lc": [
@@ -2758,11 +3152,45 @@
 "t": "2026-12-21",
 "ws": "http://VisionofGodrecords.com"
 },
+"voytek-records-teleprompt": {
+"t": "2026-12-21"
+},
+"wall2wall-entertainment": {
+"dc": "1619525",
+"t": "2026-12-21"
+},
+"warner-records": {
+"dc": "596015",
+"mb": "70d29c34-4b61-4376-bb47-008402a1afb4",
+"so": {
+"fb": "WarnerRecords",
+"ig": "warnerrecords",
+"x": "warnerrecords",
+"yt": "channel/UCDj64sior23IP_7xLe8R7sg"
+},
+"t": "2026-12-21",
+"ws": "https://www.warnerrecords.com/"
+},
+"watershed-music-group": {
+"dc": "4146136",
+"lc": [
+"https://watershedmusic.com/apple-icon.png?apple-icon.0pptf8pkg8vfv.png?dpl=dpl_BmHd1r4WDF31dieVRScsvSjWuKsT",
+"https://watershedmusic.com/og.png"
+],
+"so": {
+"ig": "watershedmusicgroup"
+},
+"t": "2026-12-21",
+"ws": "https://www.watershedmusic.com/"
+},
 "wavy-records": {
 "dc": "1558511",
 "t": "2026-12-21"
 },
 "waynorth-music": {
+"t": "2026-12-21"
+},
+"we-go-on-music": {
 "t": "2026-12-21"
 },
 "weapons-mfg": {
@@ -2781,7 +3209,38 @@
 "mb": "fd904694-3991-4069-a09b-604a64e1b276",
 "t": "2026-12-21"
 },
+"word-entertainment": {
+"dc": "31119",
+"mb": "3d62ec4a-2af0-403f-b58c-1df90a1ac7ae",
+"t": "2026-12-21",
+"ws": "http://wordlabelgroup.com/"
+},
+"word-music-publishing-word": {
+"t": "2026-12-21"
+},
+"worship-for-change": {
+"t": "2026-12-21"
+},
+"worship-mode-music-group": {
+"t": "2026-12-21"
+},
+"xovr-records": {
+"dc": "3631115",
+"mb": "0f4caf44-3d7a-4f43-b424-2a13a4b7e7ee",
+"so": {
+"fb": "XOVRrecords",
+"ig": "xovrrecords"
+},
+"t": "2026-12-21"
+},
+"young-blood-records": {
+"t": "2026-12-21"
+},
 "yve-digital": {
+"t": "2026-12-21"
+},
+"z0ne": {
+"dc": "4622088",
 "t": "2026-12-21"
 },
 "ziiki-media": {
