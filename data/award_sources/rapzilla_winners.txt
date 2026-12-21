@@ -1,0 +1,106 @@
+#show=Rapzilla Awards
+#mode=winners
+#source=https://rapzilla.com/
+@2022|Readers' Choice: Artist of the Year
+W Lecrae;
+@2022|Readers' Choice: Album of the Year
+W God Over Money; Us Against The World
+@2022|Readers' Choice: New Artist of the Year
+W E.I. the King;
+@2022|Readers' Choice: Breakout Artist of the Year
+W Miles Minnick;
+@2022|Readers' Choice: Women's Spotlight Artist of the Year
+W A.I. The Anomaly;
+@2022|Readers' Choice: EP/Mixtape of the Year
+W Lecrae; Church Clothes 4
+@2022|Readers' Choice: Song of the Year
+W KB & nobigdyl.; King Jesus
+@2022|Readers' Choice: Producer of the Year
+W 1995;
+@2022|Readers' Choice: UK-Based Artist of the Year
+W Still Shadey;
+@2022|Readers' Choice: Africa-Based Artist of the Year
+W Limoblaze;
+@2022|Readers' Choice: Music Video of the Year
+W KB & nobigdyl.; King Jesus
+@2022|Readers' Choice: Label/Collective of the Year
+W Reach Records;
+@2023|Readers' Choice: Africa-Based Artist of the Year
+W IMRSQD;
+@2023|Readers' Choice: UK-Based Artist of the Year
+W Limoblaze;
+@2023|Readers' Choice: Label/Collective of the Year
+W indie tribe.;
+@2023|Readers' Choice: Producer of the Year
+W TBabz;
+@2023|Readers' Choice: EP/Mixtape of the Year
+W Hulvey; Perry Lane Pack
+@2023|Readers' Choice: Music Video of the Year
+W NF; Hope
+@2023|Readers' Choice: Song of the Year
+W Cliford Gray; City Of God
+@2023|Readers' Choice: Album of the Year
+W KB; His Glory Alone II
+@2023|Readers' Choice: Breakout Artist of the Year
+W Alex Jean;
+@2023|Readers' Choice: New Artist of the Year
+W Brenno;
+@2023|Readers' Choice: Women's Spotlight Artist of the Year
+W Childlike CiCi;
+@2023|Readers' Choice: Artist of the Year
+W Caleb Gordon;
+@2024|Readers' Choice: Artist of the Year
+W nobigdyl.;
+@2024|Readers' Choice: Album of the Year
+W nobigdyl.; the people we became
+@2024|Readers' Choice: New Artist of the Year
+W G.E.S.;
+@2024|Readers' Choice: Breakout Artist of the Year
+W gio.;
+@2024|Readers' Choice: Women's Spotlight Artist of the Year
+W Jackie Hill Perry;
+@2024|Readers' Choice: EP/Mixtape of the Year
+W Jackie Hill Perry; Practice EP
+@2024|Readers' Choice: Song of the Year
+W EJ Swavv & OnBeatMusic; Pedal Metal/Open Door SZN
+@2024|Readers' Choice: Producer of the Year
+W 1995;
+@2024|Readers' Choice: UK-Based Artist of the Year
+W Still Shadey;
+@2024|Readers' Choice: Africa-Based Artist of the Year
+W Limoblaze;
+@2024|Readers' Choice: Latin-Based Artist of the Year
+W Tommy Royale;
+@2024|Readers' Choice: International Artist of the Year
+W Lord Badu;
+@2024|Readers' Choice: Music Video of the Year
+W KB; It Ain't Safe
+@2025|Readers' Choice: Artist of the Year
+W Jon Keith;
+@2025|Readers' Choice: New Artist of the Year
+W tonyxtrotter;
+W YakiTheKid;
+W Bianca Silver;
+@2025|Readers' Choice: Breakout Artist of the Year
+W DC3;
+@2025|Readers' Choice: Women's Spotlight Artist of the Year
+W Jackie Hill Perry;
+@2025|Readers' Choice: Album of the Year
+W Jon Keith; Grow Wings
+@2025|Readers' Choice: Song of the Year
+W indie tribe.; ROB HELL
+@2025|Readers' Choice: Music Video of the Year
+W Jon Keith; Won't Fly
+@2025|Readers' Choice: Producer of the Year
+W Kato On The Track;
+W Scotty C;
+@2025|Readers' Choice: Latin-Based Artist of the Year
+W Tommy Royale;
+@2025|Readers' Choice: UK-Based Artist of the Year
+W DC3;
+@2025|Readers' Choice: Africa-Based Artist of the Year
+W IMRSQD;
+@2025|Readers' Choice: International Artist of the Year
+W NOT KLYDE;
+@2025|Readers' Choice: Label/Collective of the Year
+W indie tribe.;

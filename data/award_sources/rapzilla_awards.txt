@@ -1,0 +1,1232 @@
+#show=Rapzilla Awards
+# Rapzilla.com year-end awards (Best Of / Readers' Choice / Staff Picks). W = winner, N = nominee or runner-up.
+#source=https://rapzilla.com/
+@2006|Best Male Artist
+W Lecrae;
+N Da' T.R.U.T.H.;
+N K-Drama;
+@2006|Best Female Artist
+W Shei Atkins;
+N Mahogany Jones;
+@2006|Best Group
+W Cross Movement;
+N Grits;
+@2006|Best New Artist
+W Trip Lee;
+N Tedashii;
+@2006|Best Mixtape DJ
+W DJ Morphiziz;
+N DJ D-Lite;
+N DJ Lace;
+@2006|Best Album
+W Lecrae; After the Music Stops
+N K-Drama; Behind the Glory
+N Pettidee; Thug Love
+N Rob Hodge; Born King
+@2006|Best Mixtape
+W DJ Morphiziz; Best of Submissions v.3
+N DJ D-Lite; Thirdcoast Fire Mixtape
+@2006|Best Compilation
+W Cross Movement; Greatest Hits Vol. 1
+N Grits; 7
+@2006|Best Song
+W Lecrae; Jesus Muzik
+N K-Drama; Whew!
+N Zee; Moufs of Da Souf
+N Trip Lee; Gotta Grow
+@2006|Best Music Video
+W Lecrae; Jesus Muzik
+N KJ-52; Revenge of the Nerds (Remix)
+N Mr. J. Medeiros; Constance
+@2006|Best Album Cover
+W Lecrae; After the Music Stops
+N Japhia Life; Fountain of Life
+N Stephen the Levite; To Die Is Gain
+@2006|Best Producer
+W Tony Stone;
+N DJ Official;
+N Theory Hazit;
+@2006|Best Live Performance
+W K-Drama;
+N Pigeon John;
+#source=https://rapzilla.com/
+@2010|Readers' Choice: Album of the Year
+W Lecrae; Rehab
+@2010|Readers' Choice: Compilation of the Year
+W DJ Official; Entermission
+@2010|Readers' Choice: Mixtape of the Year
+W Jin; Say Something
+@2010|Readers' Choice: Single of the Year
+W Trip Lee; The Invasion
+@2010|Readers' Choice: Artist of the Year
+W Lecrae;
+@2010|Readers' Choice: Group of the Year
+W Rhema Soul;
+@2010|Readers' Choice: New Artist of the Year
+W Watchman;
+@2010|Readers' Choice: Producer of the Year
+W Alex Medina;
+@2010|Readers' Choice: Album Cover of the Year
+W Sho Baraka; Lions & Liars
+#source=https://rapzilla.com/
+@2011|Readers' Choice: Artist of the Year
+W Lecrae; Rehab: The Overdose
+@2011|Readers' Choice: Album of the Year
+W Tedashii; Blacklight
+@2011|Readers' Choice: Free Album of the Year
+W Andy Mineo; Formerly Known
+@2011|Readers' Choice: Single of the Year
+W 116; Man Up Anthem
+@2011|Readers' Choice: Group of the Year
+W 116; Man Up
+@2011|Readers' Choice: New Artist of the Year
+W Bizzle; Tough Love & Parables
+@2011|Readers' Choice: Producer of the Year
+W GeeDA;
+@2011|Readers' Choice: Album Cover of the Year
+W Flame; Captured
+#source=https://rapzilla.com/
+@2013|Readers' Choice: Artist of the Year
+W Andy Mineo;
+@2013|Readers' Choice: Group of the Year
+W W.L.A.K.;
+@2013|Readers' Choice: New Artist of the Year
+W KIDD;
+@2013|Readers' Choice: Producer of the Year
+W Cardec Drums;
+@2013|Readers' Choice: Free Album of the Year
+W Social Club; Summer of George
+@2013|Readers' Choice: Music Video of the Year
+W Lecrae; Fakin' ft. Thi'sl
+@2013|Readers' Choice: Cover of the Year
+W Derek Minor; Minorville
+@2013|Readers' Choice: Album of the Year
+W Andy Mineo; Heroes for Sale
+@2013|Readers' Choice: Song of the Year
+W W.L.A.K.; Long Way Down ft. Dre Murray & Christon Gray
+#source=https://rapzilla.com/
+@2014|Best Artist
+W Lecrae;
+@2014|Best Group
+W Social Club;
+@2014|Best New Artist
+W NF;
+@2014|Best Producer
+W GAWVI;
+@2014|Best Free Album
+W Swoope; Because You Asked
+@2014|Best Music Video
+W Thi'sl; Take My Life
+@2014|Best Album Cover
+W Andy Mineo; Never Land
+@2014|Best Album
+W Lecrae; Anomaly
+@2014|Best Song
+W NF; All I Have
+#source=https://rapzilla.com/
+@2015|Best Artist
+W KB;
+@2015|Best Producer
+W Wit;
+@2015|Best New Artist
+W WxNDER y;
+@2015|Best Album
+W Andy Mineo; Uncomfortable
+@2015|Best EP
+W Marty; Marty for President
+@2015|Best Free Project
+W Ty Brasel; Cloud 9 Raps
+@2015|Best Single
+W Sevin; Bout Wutever ft. Illuminate
+@2015|Best Music Video
+W J. Monty; 100 Bars, Pt. 3
+@2015|Best Album Artwork Design
+W JGivens; Fly Exam
+#source=https://rapzilla.com/
+@2016|Best Artist
+W NF;
+@2016|Best Album
+W NF; Therapy Session
+@2016|Best New Artist
+W Datin;
+@2016|Best Free Album
+W Aaron Cole; If I Can Be Honest
+@2016|Best EP
+W Derek Minor; 1014
+@2016|Best Single
+W KB; Tempo
+@2016|Best Music Video
+W nobigdyl.; Purple Dinosaur
+@2016|Best Producer
+W GAWVI;
+@2016|Best Album Artwork Design
+W Trip Lee; The Waiting Room
+#source=https://rapzilla.com/
+@2017|Best Artist
+W NF;
+N KB;
+@2017|Staff Pick: Best Artist
+W NF;
+@2017|Best Album
+W NF; Perception
+N KB; Today We Rebel
+@2017|Staff Pick: Best Album
+W KB; Today We Rebel
+@2017|Best New Artist
+W Zauntee;
+N Aha Gazelle;
+@2017|Staff Pick: Best New Artist
+W Ty Brasel;
+@2017|Best Free Project
+W Angie Rose; Sipp'n Coffee in the Bakery
+N Jered Sanders; VerseAtility
+@2017|Staff Pick: Best Free Project
+W Phil J.; Foreigner
+@2017|Best EP
+W Derek Minor; Your Soul Must Fly
+N Derek Minor; High Above
+@2017|Staff Pick: Best EP
+W Derek Minor; Your Soul Must Fly
+@2017|Best Single
+W Zauntee; God Taught Me
+N NF; Let You Down
+@2017|Staff Pick: Best Single
+W NF; Let You Down
+@2017|Best Music Video
+W Zauntee; God Taught Me
+@2017|Staff Pick: Best Music Video
+W Uzuhan; UZUHAN
+@2017|Best Producer
+W OnBeat Music;
+N Kevmo;
+@2017|Staff Pick: Best Producer
+W OnBeat Music;
+@2017|Best Album Artwork
+W KB; Today We Rebel
+N Beautiful Eulogy; Worthy
+@2017|Staff Pick: Best Album Artwork
+W Beleaf; In Fatherhood
+#source=https://rapzilla.com/2021-01-rapzilla-com-awards-2020-readers-choice-winners/
+@2020|Readers' Choice: Artist of the Year
+W KB;
+@2020|Readers' Choice: Album of the Year
+W KB; His Glory Alone
+@2020|Readers' Choice: New Artist of the Year
+W Hulvey;
+N Aklesso;
+N Hilgy;
+N J. Crum;
+N Kay Sade;
+N KHAM;
+N Shiwan;
+N Xay Hill;
+@2020|Readers' Choice: Women's Spotlight Artist of the Year
+W A.I. The Anomaly;
+N Aasha Marie;
+N L3XDIVINE;
+N Porsha Love;
+N Relena-Rochelle;
+N TK Lee;
+@2020|Readers' Choice: Breakout Artist of the Year
+W Miles Minnick;
+N Angie Rose;
+N Jodie Jermaine;
+N Kamban;
+N L. DeJuan;
+N Limoblaze;
+N Nu Tone;
+N Rockstar JT;
+N Roy Tosh;
+N Spencer Kane;
+N Swaizy;
+N Thomas Iannucci;
+N Tommy Royale;
+@2020|Readers' Choice: EP of the Year
+W Andy Mineo; Happy Thoughts
+@2020|Readers' Choice: Song of the Year
+W KB; Armies
+@2020|Readers' Choice: Music Video of the Year
+W KB; 10K
+N A.I. The Anomaly; Preach
+N Eshon Burgundy; Street Dreams
+N Evan Craft, GAWVI & Sam Rivera; Montaña
+N Heesun Lee; The Missing Piece
+N J. Crum ft. KHAM; Once Upon a Time
+N KHAM; Botham
+N Lecrae; Zombie
+N Lecrae, Andy Mineo & Hulvey; Celebrate More
+N nobigdyl. & Andy Mineo; Willy
+N Proxy; Wasteland
+N Rhyan LaMarr; Relief
+N Swaizy; Front View
+N Thre ft. Jeremiah Bligen; Chitown
+N Tommy Royale; Pelo Corto
+N Wande; Happy
+@2020|Readers' Choice: Visual Branding of the Year
+W Lecrae; Restoration
+N Andy Mineo; Happy Thoughts
+N Datin; CHH Ain't Dead
+N GAWVI; Heathen
+N KB; His Glory Alone
+N Parris Chariz; 2045
+N Wande; Exit
+@2020|Readers' Choice: Producer of the Year
+W Derek Minor;
+N Ace Harris;
+N Arrow;
+N BrvndonP;
+N Cardec Drums;
+N Carvello;
+N Enzo Gran;
+N J. Crum;
+N Mashell;
+N OnBeat Music;
+N PoetiCS;
+#source=https://rapzilla.com/2022-01-2021-rapzilla-com-awards-readers-choice-winners/
+@2021|Readers' Choice: Artist of the Year
+W Bryann Trejo;
+N Andy Mineo;
+N Hulvey;
+N Jon Keith;
+N Kanye West;
+N NF;
+N Propaganda;
+N Swoope;
+@2021|Readers' Choice: Album of the Year
+W Kanye West; Donda
+@2021|Readers' Choice: New Artist of the Year
+W NXTMIKE;
+@2021|Readers' Choice: Breakout Artist of the Year
+W Hyper Fenton;
+@2021|Readers' Choice: Women's Spotlight Artist of the Year
+W Wande;
+N A. Ruiz;
+N A.I. The Anomaly;
+N Angie Rose;
+N Gabby Callwood;
+N Jekasole;
+N Porsha Love;
+N Relena-Rochelle;
+N TK Lee;
+@2021|Readers' Choice: UK-Based Artist of the Year
+W Guvna B;
+N Collistar;
+N Konola;
+N Reblah;
+N Still Shadey;
+@2021|Readers' Choice: Africa-Based Artist of the Year
+W Suffix;
+N Limoblaze;
+N Angeloh;
+N Rehmahz;
+N Drakare;
+N Spillz-Ochai;
+@2021|Readers' Choice: EP/Mixtape of the Year
+W NF; Clouds (The Mixtape)
+@2021|Readers' Choice: Song of the Year
+W NF; Lost ft. Hopsin
+@2021|Readers' Choice: Visual Presentation of the Year
+W Andy Mineo; Never Land II
+@2021|Readers' Choice: Label/Collective of the Year
+W indie tribe;
+N Reach Records;
+N God Over Money;
+N NXT Move;
+N Reflection Music Group;
+@2021|Readers' Choice: Music Video of the Year
+W Andy Mineo & Lecrae; Been About It
+@2021|Readers' Choice: Producer of the Year
+W OnBeat Music;
+N 100Graham;
+N Blaine Stephens;
+N BrvndonP;
+N Carvello;
+N Enzo Gran;
+N Jayboskie;
+N wow eli;
+N PoetiCS;
+@2021|Staff Pick: Artist of the Year
+W Hulvey;
+@2021|Staff Pick: Album of the Year
+W indie tribe; UPPERHAND
+@2021|Staff Pick: New Artist of the Year
+W 350;
+@2021|Staff Pick: Women's Spotlight Artist of the Year
+W A.I. The Anomaly;
+@2021|Staff Pick: Breakout Artist of the Year
+W Mike Teezy;
+@2021|Staff Pick: Africa-Based Artist of the Year
+W Limoblaze;
+@2021|Staff Pick: UK-Based Artist of the Year
+W Guvna B;
+@2021|Staff Pick: EP/Mixtape of the Year
+W Jon Keith; Summertime in the VLLG
+@2021|Staff Pick: Song of the Year
+W WHATUPRG; Praise
+@2021|Staff Pick: Music Video of the Year
+W Andy Mineo & Lecrae; Been About It
+@2021|Staff Pick: Visual Presentation of the Year
+W Andy Mineo; Never Land II
+@2021|Staff Pick: Label/Collective of the Year
+W indie tribe;
+@2021|Staff Pick: Producer of the Year
+W Carvello;
+#source=https://rapzilla.com/2022-12-rapzilla-awards-2022-nominees-vote-now/
+@2022|Staff Pick: Artist of the Year
+W 1K Phew;
+@2022|Staff Pick: Album of the Year
+W DJ Mykael V & 1995; BODEGA!
+@2022|Staff Pick: New Artist of the Year
+W Caleb Gordon;
+@2022|Staff Pick: Breakout Artist of the Year
+W Miles Minnick;
+@2022|Staff Pick: Women's Spotlight Artist of the Year
+W A.I. The Anomaly;
+@2022|Staff Pick: EP/Mixtape of the Year
+W Lecrae; Church Clothes 4
+@2022|Staff Pick: Song of the Year
+W KB & nobigdyl.; King Jesus
+@2022|Staff Pick: Producer of the Year
+W 1995;
+@2022|Staff Pick: UK-Based Artist of the Year
+W Still Shadey;
+@2022|Staff Pick: Africa-Based Artist of the Year
+W Limoblaze;
+@2022|Staff Pick: Music Video of the Year
+W WHATUPRG; PRAISE!
+@2022|Staff Pick: Label/Collective of the Year
+W Reach Records;
+@2022|Readers' Choice: Artist of the Year
+N 1K Phew;
+N A.I. The Anomaly;
+N Aaron Cole;
+N Bryann Trejo;
+N Datin;
+N Hulvey;
+N Jon Keith;
+N Lecrae;
+N Limoblaze;
+N Mike Teezy;
+N Nic D;
+N nobigdyl.;
+N Not Klyde;
+N Propaganda;
+N S.O.;
+N Social Club Misfits;
+N Tobe Nwigwe;
+N Trip Lee;
+N Ty Brasel;
+N WHATUPRG;
+N YB;
+@2022|Readers' Choice: Album of the Year
+N 1K Phew; As I Am
+N 350; Love You Divine
+N Alex Jean; Heavenly Emotions
+N Ayye Kev; Better Late Than Never
+N BrvndonP; The Bottom Line
+N CASS; Diaspora
+N Corey Red & Precise; The Prologue
+N Dj Lostnfound; Caesura II
+N DJ Mykael V & 1995; Bodega
+N Dre Murray; Reborn
+N Gavin The HotRod; Defeating The Tyrant
+N God Over Money; Us Against The World
+N Kieran The Light; Butterfly
+N Middle Clash; Clash Course
+N Miles Minnick; Holographic
+N Niko Eme; Temporadas
+N Paracleats; Pull Up
+N Various Artists; Rapzilla.com Presents: Freshmen 2022
+N Ray Knowledge; Louisiana Summer
+N Reconcile; Light Of The Trenches
+N Shiwan; Prepare For The Worst
+N Social Club; Everybody Loves A Comeback Story
+N S.O.; NOW OR LATER
+N Steven Malcolm; Tree
+N Taelor Gray; Find A Way To Smile Again
+N Tedashii; This Time Around 2
+N Tobe Nwigwe; moMINTS
+N TRAPSHIP COLLECTIVE; STAINED GLASS
+N Trip Lee; The End
+N Ty Brasel; Transcendent
+N VERT MOB; Vert Music 2
+N WHATUPRG; New Hollywood
+N William Cata; Not Too Late
+N YB; GLASS CEILINGS
+N Young C & Jkzn; More Glory
+N Zauntee; The Stonebrook Project
+@2022|Readers' Choice: New Artist of the Year
+N A3;
+N Alex Jean;
+N Arik Nelson;
+N Avila;
+N Battz;
+N BigBreeze;
+N C4 Crotona;
+N Caleb Gordon;
+N Childlike CiCi;
+N Christopher Syncere;
+N E.I. the King;
+N Eddie Clark;
+N EmanuaelDaProphet;
+N George.Rose;
+N gio.;
+N GodFearin;
+N Henrik;
+N Kieran The Light;
+N Konola;
+N Lazarus;
+N MvkeyyJ;
+N NXTMIKE;
+N Porsha Love;
+N Ray Knowledge;
+N Red Tips;
+N Scootie Wop;
+N Tylerhateslife;
+N William Cata;
+N Zach Paradis;
+@2022|Readers' Choice: Breakout Artist of the Year
+N DJ Mykael V;
+N Dre Murray;
+N Evan Ford;
+N Miles Minnick;
+N Monster Tarver;
+N Niko Eme;
+N Reblah;
+N Shiwan;
+N Stevie Rizo;
+N Still Shadey;
+N Young C;
+@2022|Readers' Choice: Women's Spotlight Artist of the Year
+N A.I. The Anomaly;
+N CASS;
+N Childlike CiCi;
+N Kidd Lee;
+N Porsha Love;
+@2022|Readers' Choice: EP/Mixtape of the Year
+N 5ive; Me Against The World Vol. 3
+N A.I. The Anomaly & Selah the Corner; Sibling Rivalry
+N The Ambassador; The Invitation
+N Lecrae; Church Clothes 4
+N Datin & Dax Hamma; The Menace Mixtape II: Civil Disobedience
+N Mogli The Iceburg; This Is Fine (Act One)
+N Not Klyde; HELLO KIZZY & COMPANY
+N Parris Chariz; Starter Kit
+N Propaganda; Terraform: The Soil
+N Raging Moses; The Flourishing
+N Rigz; Vent Sessions II
+N S.O.; Turning The Tide
+N Scootie Wop; THE SUPERDUPERCRUNKTAPE
+@2022|Readers' Choice: Song of the Year
+N 1K Phew & WHATUPRG; Father Abraham
+N 350; Disconnect
+N Bizzle; Bamboozled
+N Canon & Derek Minor; Hold Me Back
+N Datin, Bryann T, Dax Hamma; I Will Not
+N DJ Mykael V & 1995; LOTTO
+N gio.; burn for you
+N Hulvey; Beautiful
+N IMRSQD; Woosah
+N indie tribe., Jon Keith & nobigdyl.; CECE
+N J Monty; Holy Flow
+N KB & nobigdyl.; King Jesus
+N Kel Mitchell; Blessed Mode
+N Lathan Warlick; Long Way ft. KB
+N Lecrae & 1K Phew; Any Attack
+N Limoblaze, Lecrae & Happi; Jireh
+N Mike Teezy; Who Want It?
+N Miles Minnick & WHATUPRG; STEPPIN
+N nobigdyl.; One Way
+N Nu Tone; Be A Legend
+N Rapzilla Freshmen, Tre'Gadd & NXTMIKE; NAH
+N Reconcile; I Know That You're With Me
+N S.O.; BADMAN
+N Scootie Wop; SPINBACK
+N Social Club Misfits; Who That Is
+N Steven Malcolm; Summertime
+N Tedashii, Trip Lee & Lecrae; Respect My Team
+N Tobe Nwigwe; LORD FORGIVE ME
+N Ty Brasel; Set It Off
+N tylerhateslife; mental health.
+N WHATUPRG; KIDS
+N WHATUPRG; PRAISE!
+N Zauntee; Jesus Called My Name
+@2022|Readers' Choice: Producer of the Year
+N 1995;
+N Carvello;
+N Elxjah;
+N Ex Deo;
+N Jay Boskie;
+N Justus Wilson;
+N Limoblaze;
+N Newselph;
+N Okaywarren;
+N Scootie Wop;
+N Tahi;
+@2022|Readers' Choice: UK-Based Artist of the Year
+N 678NATH;
+N Condoseven;
+N Konola;
+N Reblah;
+N Still Shadey;
+N Vonte Grace;
+N Zelijah Tishbite;
+@2022|Readers' Choice: Africa-Based Artist of the Year
+N Drakare;
+N IMRSQD;
+N Limoblaze;
+N Rehmahz;
+N Spillz-Ochai;
+@2022|Readers' Choice: Music Video of the Year
+N 1K Phew & Lecrae; MOVE
+N 1K Phew; The Offering
+N Aaron Cole; Allegiance
+N Aaron Cole; Glory
+N BigBreeze; Peachtree
+N Bizzle; Black & Blue
+N Caleb Gordon; Who You Are
+N Dee-1; My Bruddas
+N Eddie Clark & Kieran The Light; No Remorse
+N God Over Money; Payback
+N Hulvey; Beautiful
+N Hulvey; Have Me
+N Kamban & Datin; Stop Me
+N KB & nobigdyl.; King Jesus
+N Lecrae; Spread The Opps
+N Lecrae; Still In America
+N Limoblaze, Lecrae & Happi; Jireh
+N Miles Minnick & Bizzle; Ghost
+N Nic D; Blip
+N nobigdyl.; One Way
+N Porsha Love; Helga
+N Sevin & Sevin Duce; Been There B4
+N Tay Collier; Forever
+N Tedashii, Trip Lee & Lecrae; Respect My Team
+N Tobe Nwigwe; LORD FORGIVE ME
+N Ty Brasel; God Is The Best
+N WHATUPRG; KIDS
+N WHATUPRG; PRAISE!
+@2022|Readers' Choice: Label/Collective of the Year
+N Divine Outcast;
+N God Over Money;
+N indie tribe.;
+N Menace Movement;
+N Reach Records;
+N TRAPSHIP COLLECTIVE;
+N VERT MOB;
+#source=https://rapzilla.com/2023-12-rapzilla-awards-2023-nominees-vote-now/
+@2023|Readers' Choice: Artist of the Year
+N Caleb Gordon;
+N Dee-1;
+N Derek Minor;
+N Hulvey;
+N Jon Keith;
+N Kidd Lee;
+N Limoblaze;
+N Mike Teezy;
+N Miles Minnick;
+N Paul Russell;
+N Trip Lee;
+@2023|Readers' Choice: New Artist of the Year
+N Beanies & Snapbacks;
+N BigGucciDame;
+N Brenno;
+N Don Ready;
+N Isaac Mather;
+N Kenny Rivers;
+N MTM Isaiah;
+N Tylynn;
+N Yung Kriss;
+@2023|Readers' Choice: Breakout Artist of the Year
+N 678NATH;
+N A3;
+N Alex Jean;
+N Childlike CiCi;
+N Christopher Syncere;
+N DKG Kie;
+N EGRX;
+N Emanuel Da Prophet;
+N Kidd Lee;
+N K3ndrick;
+N Scootie Wop;
+N Tylerhateslife;
+N Zach Paradis;
+@2023|Readers' Choice: Women's Spotlight Artist of the Year
+N Childlike CiCi;
+N Kidd Lee;
+N Lanell Grant;
+N Linga TheBoss;
+N Naffymar;
+N Omojo;
+N Theresa Phondo;
+N TuKool Tiff;
+N Tylynn;
+@2023|Readers' Choice: Album of the Year
+N Bizzle; Light Work 3
+N Derek Minor; Nobody's Perfect
+N Emmanuel (Da' T.R.U.T.H.); Emanuel
+N Heavenonearth; Heaven On Earth
+N indie tribe.; L O W B L O W
+N Joey Vantes; Northstar
+N Jon Keith; EREMOS
+N Jude Barclay; another year
+N KB; His Glory Alone II
+N Lanell Grant; I Ain't Gon' Hold You
+N Mike Teezy; The Greenhouse Project
+N Mission; Second Wind
+N Monster Tarver; The War of Art
+N Nolly; Grace and Glory
+N NF; Hope
+N Trip Lee; The Epilogue
+N TuKool Tiff; Salt
+N Von Won; MURA
+@2023|Readers' Choice: EP/Mixtape of the Year
+N Aha Gazelle; Circle of Life
+N Ayo Shamir; 99
+N C4 Crotona; Hideous EP
+N Drakare; The Rubble (EP)
+N Hulvey; Perry Lane Pack
+N JWoodz & The Microphone Boss; Double Dynasty EP
+N Jon Keith; So Lonely (An Eremos Story)
+N Kalom Montgomery, ATTAM, Parry Illest; Open Letters EP
+N Kamban; Welcome To The Other Side EP
+N Just Cordell; Just The Mixtape
+N Mic Wise; Faith Tawk
+N Mvkeyyj; Durag Tech
+N Nolly; Grace and Glory
+N Phathom; Kingdom Culture 2
+N Propaganda; Terraform: The Possibility
+N Shadow of the Locust; A Mighty Army Cometh Vol 2
+N Tedashii; Dead Or Alive Pt. 1
+N TLS; The Listening Session Vol. 1
+N Tylynn; One Of One EP
+N Warren Christian; Life is Alive
+N Zauntee; Wartime
+@2023|Readers' Choice: Song of the Year
+N Alex Jean, IG Chat; Tap In
+N Brenno, Taylor Wells; Groovy Freestyle
+N Cardec Drums, 1K Phew, Tommy Royale; Jefe
+N Cliford Gray; City Of God
+N Connor Price, Tommy Royale; Overnight
+N Derek Minor; HALLELUJAH
+N Derek Minor; More on the Way ft. 1K Phew, nobigdyl., & Jon Keith
+N Forrest Frank; No Longer Bound
+N Hulvey & Lecrae; Walk
+N Hulvey, Forrest Frank; Altar
+N indie tribe., Torey D'Shaun; Still Holy
+N Jon Keith, nobigdyl.; Chose
+N KB; EZ
+N Nomis and Propaganda; Forest
+N nobigdyl.; Lighter Fluid
+N Paul Russell; Lil Boo Thang
+N Phathom; Fly Away feat. Datin, The Ambassador, Dillon Chase
+N Scootie Wop, Lecrae, Fred Hammond; NO WEAPON
+N Shepherd & Social Club Misfits; Break the Rules
+N Sivion, Malex; Heavy Gunner
+N Steven Malcolm; Cardio
+N Toyalove, Reece Lache, Childlike CiCi; Stay Low
+N Tre'Gadd; 77 Times
+N Tylerhateslife; take everything.
+N WHATUPRG; God Made A Way
+N Zauntee; Hard Work God First
+@2023|Readers' Choice: Music Video of the Year
+N Bizzle; No L's
+N Caleb Gordon & Alano Adan; Rocky Road Pt. 2
+N Derek Minor; It's Ok
+N Heavenonearth; Digital
+N Hulvey; Altar
+N Hulvey; Perry Lane
+N KB; Miracles ft. Lecrae
+N Kieran The Light; Found
+N Miles Minnick; BIG
+N NF; Hope
+N nobigdyl.; President
+N Toyalove, Reece Lache, Childlike CiCi; Stay Low
+N Trip Lee; Mercy ft. Kirk Franklin
+N Wande; Winning
+N Zauntee; Oxygen
+@2023|Readers' Choice: Producer of the Year
+N 100 Graham;
+N 1995;
+N Ayo Shamir;
+N Carvello;
+N Eluzai;
+N ENZO;
+N Holy Drill;
+N I Project;
+N OnBeatMusic;
+N Phathom;
+N Tahi;
+N TBabz;
+@2023|Readers' Choice: UK-Based Artist of the Year
+N A-Buck;
+N Guvna B;
+N Konola;
+N Limoblaze;
+N LukeNovember;
+N Naffymar;
+N Reblah;
+N Still Shadey;
+N TBabz;
+N Triple O;
+N 678NATH;
+@2023|Readers' Choice: Africa-Based Artist of the Year
+N A Mose;
+N Anendlessocean;
+N Drakare;
+N Greatman Takit;
+N IMRSQD;
+N KingDMusic;
+N Ko'rale;
+N Marizu;
+N Nolly;
+N Rehmahz;
+N Saint Realest;
+@2023|Readers' Choice: Label/Collective of the Year
+N 4th Crest;
+N Common Hymnal;
+N Heavenonearth;
+N indie tribe.;
+N Lamb Culture Collective;
+N Polished Arrow Music;
+N Reach Records;
+N RMG/Amplify;
+N TLS;
+#source=https://rapzilla.com/2024-12-rapzilla-awards-2024-nominees-vote-now/
+@2024|Readers' Choice: Artist of the Year
+N Brenno;
+N Caleb Gordon;
+N Dee-1;
+N DJ Mykael V;
+N GRAHAM;
+N Henrik;
+N Jered Sanders;
+N Miles Minnick;
+N nobigdyl.;
+@2024|Readers' Choice: Album of the Year
+N 350; 3: Does Anyone Know You're Going This Way?
+N A3; Sacred Calling
+N Aable; MUSICAL CHAIRS
+N ATTAM; Road Less Taken
+N Bryann T; Prayer Changes Everything
+N C4 Crotona; Though The Scars Remain
+N Cyfe II; GOD : CHILD
+N Eshon Burgundy; Eyes on The One From Nazareth
+N Hulvey; Cry
+N Jeremiah Bligen; The Flames Will Not Consume You
+N Joel Trujillo and Lalo G Alvarez; From The Church 2 The Streets
+N Kevin Hackett; INDIGO
+N Legacy; Forever's A Day Away
+N Mike Teezy; New Leaf
+N nobigdyl.; the people we became
+N Peace 586 & Taelor Gray; Let The Church Say Amen
+N Souljornerz, Procyse, & Nikkuubeats; SVDBYGRC
+N Swoope; We Go On
+N Th3 Saga; As Of Late
+N Thre; Like It Or Love It
+N Torey D'Shaun; Come and See.
+@2024|Readers' Choice: New Artist of the Year
+N 99 APEX;
+N Austin White 711;
+N Caleb Conley;
+N Chris Caro;
+N Cyfe II;
+N DC3;
+N EJ Swavv;
+N G.E.S.;
+N Jonah Daniel;
+N Petrina DeLacey;
+N Westside Moe;
+N Zippy;
+@2024|Readers' Choice: Breakout Artist of the Year
+N Aable;
+N C4 Crotona;
+N Deon;
+N gio.;
+N Hyper Fenton;
+N Isaac Mather;
+N Issac Mansfield;
+N KRL;
+N Linga TheBoss;
+N R.Kitect;
+N tylerhateslife;
+N Will Kellum;
+@2024|Readers' Choice: Women's Spotlight Artist of the Year
+N Anike;
+N CHUREMI;
+N Childlike CiCi;
+N Jackie Hill Perry;
+N Jeannie Ortega;
+N Kidd Lee;
+N Lanell Grant;
+N Petrina DeLacey;
+N Relena Rochelle;
+N Toyalove;
+@2024|Readers' Choice: EP/Mixtape of the Year
+N 3rd CZN; This That And The 3RD
+N Alano Adan; The Lano Pack
+N Alex Jean; More Than Gold EP
+N Ayo Shamir; Judas
+N Childlike CiCi; It's Time EP
+N DJ Mykael V & 1995; BODEGA 2!
+N Datin & C4; Everyday We Die EP
+N Dre Murray; Amadeus EP
+N Gavin The HotRod; Back Row Hero
+N indie tribe.; Indie500 EP
+N Jackie Hill Perry; Practice EP
+N Jered Sanders; Talk To Me Nice Vol. 1
+N Jered Sanders; Talk To Me Nice Vol. 2
+N Jusrzd; Hustle & Soul Tape
+N K3ndrick; Since No. 11
+N Knaladeus & Parry Illest; Shadowboxing in the Dark
+N KRL & Don Jay Live; For My Grammy Nem. EP
+N Lanell Grant; Vocab Bars Mixtape
+N Marty; Flop Era Vol. 1 EP
+N Mouthpi3ce; Lazarus EP
+N QEW; Booster PAK
+N Trutha and Mic Wise; Vanguard 2
+N YP aka Young Paul; CHOPPA Mixtape
+@2024|Readers' Choice: Song of the Year
+N 1K Phew; Let Go Let God
+N 99 APEX; Star Shining
+N Alex Jean; I Need Faith
+N Anike; WILD & FREE
+N Austin White 711, Tre'Gadd; Step Inside
+N Brenno, Nesk Only; Fogo De Palha Remix
+N Caleb Gordon; War
+N DJ Mykael V & 1995 ft. indie tribe.; Tr!be On The Move
+N EJ Swavv & OnBeatMusic; Pedal Metal/Open Door SZN
+N Eluzai, aftrthght; Fear No Evil
+N Forrest Frank, Caleb Gordon; God Is Good
+N Henrik; Half of Forever
+N Hulvey; All For You
+N J. Monty; Abba
+N Kevi Morse; WE OUTSIDE
+N Lecrae and For KING & COUNTRY; I Still Believe
+N Limoblaze & Sam Rivera; Lord & Savior
+N Marty, Derek Minor; Nope
+N Monster Tarver, Chino XL, Canibus, Datin, KXNG Crooked; War Games
+N MotionPlus; King's Grace
+N nobigdyl.; Renaissance
+N Red Tips, Kenny Rivers, and Caleb Gordon; GOOD, Pt. 2
+N Tedashii; IYKYK
+N Torey D'Shaun; Oowee
+N Tunnel Rats; We On Top
+N tylerhateslife; Jesus loves you.
+N Zauntee; Hard Work God First
+@2024|Readers' Choice: Producer of the Year
+N 1995;
+N 350;
+N Ayo Shamir;
+N Dax Hamma;
+N GRAHAM;
+N Marty;
+N NikkuuBeats;
+N Opto Music;
+@2024|Readers' Choice: UK-Based Artist of the Year
+N Collistar;
+N Joshua Luke Smith;
+N Reblah;
+N Still Shadey;
+@2024|Readers' Choice: Africa-Based Artist of the Year
+N Anendlessocean;
+N CHUREMI;
+N Drakare;
+N Gaise Baba;
+N K3ndrick;
+N Limoblaze;
+N No Vain Glory;
+N Oba Reengy;
+@2024|Readers' Choice: Latin-Based Artist of the Year
+N Ada Betsabe;
+N Borrero;
+N Jadi Torres;
+N Kenny Rivers;
+N Tommy Royale;
+N Vianca the Grace;
+@2024|Readers' Choice: International Artist of the Year
+N Cerose;
+N Lord Badu;
+N TKE3;
+N Tweli G;
+@2024|Readers' Choice: Music Video of the Year
+N Anike; Pray for Me
+N Hulvey; Top Spinnin
+N Jon Keith; No Love
+N KB; It Ain't Safe
+N Kevin Hackett; Catharsis
+N Miles Minnick & EGR; Boost It Up
+N Mike Teezy; Hands on Me
+N Mike Teezy; I Feel Good
+N nobigdyl.; renaissance
+N Scootie Wop; No Weapon Remix
+@2024|Readers' Choice: Label/Collective of the Year
+W indie tribe.;
+#source=https://rapzilla.com/2025-12-rapzilla-com-best-of-2025-nominees-vote-now/
+@2025|Readers' Choice: Artist of the Year
+N 350;
+N Aklesso;
+N Alex Jean;
+N Andy Mineo;
+N Brenno;
+N C4 Crotona;
+N Caleb Gordon;
+N Dee-1;
+N DJ Mykael V;
+N Don Ready;
+N gio.;
+N Jackie Hill Perry;
+N Jon Keith;
+N Kieran the Light;
+N KRL;
+N Lecrae;
+N Marty;
+N Miles Minnick;
+N Mike Teezy;
+N nobigdyl.;
+N Propaganda;
+N Red Tips;
+N Scootie Wop;
+N Sevin;
+N Sondae;
+N Torey D'Shaun;
+N Zauntee;
+@2025|Readers' Choice: New Artist of the Year
+N Bianca Silver;
+N Craig Watson;
+N Josh Lecroy;
+N MAYIA WARREN;
+N Megan Tossi;
+N Murcy34;
+N Myles Maestro;
+N Nahoa Life;
+N Razzie;
+N Rob Nor;
+N Tds Cam;
+N tonyxtrotter;
+N YakiTheKid;
+@2025|Readers' Choice: Breakout Artist of the Year
+N aftrthght;
+N CJ Emulous;
+N DC3;
+N De'Aris;
+N De La Cruz;
+N DKG Kie;
+N Eluzai;
+N Gavin the HotRod;
+N Issac Mansfield;
+N KDNS;
+N Kelo;
+N Kijan Boone;
+N MotionPlus;
+N Q-Flo;
+N S.B.G.;
+N Tommy Zuko;
+N Vic Lucas;
+N Yung Drew;
+@2025|Readers' Choice: Women's Spotlight Artist of the Year
+N Anike;
+N Bianca Silver;
+N Childlike CiCi;
+N Jackie Hill Perry;
+N Lanell Grant;
+N MAYIA WARREN;
+N Petrina DeLacey;
+N Porsha Love;
+N Toyalove;
+@2025|Readers' Choice: Album of the Year
+N aftrthght; journey of wounds
+N Alex Jean; Thee Author's Ballad
+N Aklesso; Still Lonely
+N Alert312 & eb83; Sacred Sound St.
+N Brenno; Vida
+N Bizzle; Nobody's Mascot
+N Braille & 1995; Handcrafted Raps
+N CarriedOn; Look On the Son
+N C4 Crotona; When Heaven Hears Gunshots
+N DJ Mykael V & Gavin the HotRod; Don't Sleep Too Long
+N DJ Mykael V & 350; SOMEWHERE ALONG THE WAY!
+N Derek Minor & Canon; Vigilante
+N Fresh Prints; Fresh Prints
+N Jackie Hill Perry; Blameless
+N Jered Sanders; Jordan With the Wizards
+N Jon Keith; Grow Wings
+N Jon Keith & Miles Minnick; West Indies
+N J.Murph; The Price of Rent Is My Smile
+N KDNS; Eden
+N Kelo; The Healing Process 2: Grief
+N King Sonic; IGSTS
+N Knaladeus; Never Left
+N KRL; be ye encouraged
+N Lecrae; Reconstruction
+N Nahoa Life; Songs In Anticipation
+N NXTMIKE; WILDCARD
+N Propaganda & DJ Sean P; Your Arms Are Too Short
+N Various Artists; Rapzilla.com Presents: Freshmen 2025
+N Scootie Wop; TRILLMATIK
+N Sevin; Mozes
+N Sho Baraka; Midnight of a Good Culture
+N Shiwan; It's Reigning
+N Still Shadey; Glorious News
+N tonyxtrotter; Music Made in the Middle
+N Tunnel Rats; Legacy
+N Ty Brasel; TYTANIUM 2
+N Vic Lucas; The Journey
+@2025|Readers' Choice: EP/Mixtape of the Year
+N Andy Mineo; The And
+N ATTAM & Will Cata; Die Daily
+N Jaz Donell & 2Jayz; God-Incidence
+N Jon Keith; BUTTERFLIES
+N JWOODZ; ONLY BY CHANCE (V1)
+N KDNS; After Eden
+N Lecrae & Miles Minnick; Get Well Soon!
+N NF; FEAR
+N nobigdyl. & Kato On The Track; Seoul Brother
+N nobigdyl.; unplugged vol. 2
+N Phathom; The What If Project
+N REFVGE; REFVGE I
+N Th3 Saga & Jamil; Ready
+N TUVÍ; T TIME
+N Will Kellum; In My Secret Place
+@2025|Readers' Choice: Song of the Year
+N 1K Phew, Forrest Frank and 1k Pson; MOVE IT!
+N 116; King David ft. Lecrae, Anike, Trip Lee, Jackie Hill Perry, Alexxander
+N 808 BEEZY; Runnin with God
+N Aaron Cole; Mercy
+N Alex Jean; Matthew 18:20
+N Alex Jean; Moving Relentless (Fishing)
+N Alex Jean; Stand Firm, You'll Win
+N Alert312, eB83, Taelor Gray; Corner Copia
+N Aklesso; Range! ft. Reconcile and 1K Phew
+N Andy Mineo; I Swear This is Not An Andre 3000 Diss Song
+N Andy Mineo; Regular
+N Andy Mineo and Mark Morrison; Okayyy We Back
+N Caleb Gordon; No Remorse
+N C4 Crotona; Through the Tears
+N Chris Caro and OnBeatMusic; Pain Pt. 2 ft. Dillon Chase
+N Cutright; Tear it Down
+N DC3; I Know
+N Derek Minor and Canon; Vigilante ft. Jarvan Jamerson
+N DJ Mykael V and 350; 350 WAZE!
+N DJ Mykael V and 350; ROAD LESS TRAVELED
+N Fresh Prints; Chromostesia
+N gio. and Dell Mac; JERICHO WALLS
+N gio. and Dell Mac; oxygen
+N Hulvey & DC3; American Idolz
+N Hulvey; BRING HEAVEN DOWN
+N Hulvey; JESUS IS LORD
+N Hulvey and Alex Jean; RAIN ON ME
+N indie tribe.; ROB HELL
+N J. Monty; City On His Back
+N Jackie Hill Perry; Menorah ft. nobigdyl.
+N Jay Manwell; Gravity
+N Jon Keith; EYES ON US
+N Jon Keith; Safe
+N Jon Keith; WONT FLY (JESUS AT MY DOOR)
+N KB and Ryan Ofei; We Still Believe (HLY FOREVER) ft. One Church Music
+N KB and RUA YOUNG; God Did II
+N Kato On The Track, Sarah Juers, nobigdyl.; Strength and Song
+N Lecrae, Killer Mike, T.I.; Headphones
+N Lecrae; Tell No Lie ft. Jackie Hill Perry
+N Lecrae and Miles Minnick; Heaven Sent
+N Lecrae and Miles Minnick; The Method ft. E-40
+N Mike Teezy; Guide Me
+N MotionPlus; Legacy
+N NXTMIKE; MOTOROLA FREESTYLE
+N nobigdyl., Kato On The Track, Project Pat; NEVER GOING BACK
+N nobigdyl. and Kato On The Track; Repentance Freestyle
+N nobigdyl. and KB; REVIVAL!
+N Pastor Mike Jr.; Amen
+N Q-Flo, C4 Crotona, IAMOPB; The Plug Gotta Know God
+N REFVGE; R E F I N E R
+N REFVGE; W A S H . M E . C L E A N
+N Sho Baraka; kNew Nostalgia @ 1:03 pm
+N Steven Malcolm, for KING & COUNTRY, KB; Yes
+N Tommy Zuko; WHAT HE SAY?
+N tylerhateslife; brave.
+N Y Shadey and DC3; Embrace It
+N Zauntee; OUTWORK U
+@2025|Readers' Choice: Music Video of the Year
+N Lecrae, Killer Mike & T.I.; Headphones
+N Caleb Gordon; War
+N Andy Mineo & Blaine Taylor; Play Along
+N Andy Mineo; I Swear This Is Not An Andre 3000 Diss Song
+N RUA YOUNG; I'm God's
+N Alex Jean; Stand Firm, You'll Win
+N Jackie Hill Perry; I Ain't Worried
+N nobigdyl., Kato On The Track, Project Pat; Never Going Back
+N Shai Linne; Old Rugged (Lyric Video)
+N nobigdyl. & KB; Revival
+N Tragic Hero; Stretch Marks ft. Taelor Gray
+N Lecrae, Miles Minnick & E-40; The Method
+N Terrance Richmond, Tommy Zuko; Get Into It
+N Bizzle & EGR; On Me
+N Sevin & Murcy34; Gigin
+N Sevin; Saved Not Soft
+N nobigdyl., Kato On The Track, Sarah Juers; Strength and Song (Visualizer)
+N Jon Keith; Won't Fly
+N Aklesso, Reconcile, 1K Phew; Range
+N Kieran The Light; Return
+@2025|Readers' Choice: Producer of the Year
+N 1KChvcho;
+N 350;
+N Alert312;
+N Andrew Prim;
+N Ayo Shamir;
+N DJ Sean P;
+N Dax Hamma;
+N DSTL;
+N GLEECE;
+N Imperial (Future Infinite);
+N Kato On The Track;
+N K.Diamond;
+N Knaladeus;
+N KRL;
+N Lanell Grant;
+N Nikkuubeats;
+N OnBeatMusic;
+N Phathom;
+N Scotty C;
+@2025|Readers' Choice: Latin-Based Artist of the Year
+N Alexxander;
+N Jay Kalyl;
+N Kenny Rivers;
+N LLC Flame;
+N Niko Eme;
+N Tommy Royale;
+N TUVÍ;
+@2025|Readers' Choice: UK-Based Artist of the Year
+N 678NATH;
+N Condoseven;
+N davecreates;
+N DC3;
+N Jaz Donell;
+N Reblah;
+N Sondae;
+N Still Shadey;
+N Si Knightly;
+N Vonte Grace;
+@2025|Readers' Choice: Africa-Based Artist of the Year
+N A Mose;
+N Drakare;
+N IMRSQD;
+N K3ndrick;
+N No Vain Glory;
+N Oba Reengy;
+N Theresa Phondo;
+@2025|Readers' Choice: International Artist of the Year
+N Lua Sants;
+N Nate Fidel;
+N NOT KLYDE;
+N R.E.A.L.;
+N RUA YOUNG;
+N Tweli G;
+@2025|Readers' Choice: Label/Collective of the Year
+N Alienz Alive;
+N Apollo Records;
+N indie tribe.;
+N HOGMOB;
+N Menace Movement;
+N Polished Arrow Music;
+N Reach Records;
+N REFVGE;
