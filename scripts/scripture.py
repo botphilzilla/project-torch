@@ -446,8 +446,12 @@ def main():
 
     # 5. Site file: by video id, with the KJV words of every verse used.
     S, X = {}, {}
+    import csv  # artists removed from data/artists.csv (audit) drop off the Bible pages too
+    live = {r["key"] for r in csv.DictReader((ROOT / "data/artists.csv").open(encoding="utf-8"))}
     for key, c in cache.items():
         if not c.get("song", True) or not (c.get("v") or c.get("tp")):
+            continue
+        if c.get("k") and c["k"] not in live and not c["k"].startswith("x-"):
             continue
         row = {"tp": [TOPICS.index(t) for t in c.get("tp", []) if t in TOPICS], "v": [], "s": c.get("sum", ""), "src": c.get("src", "ai"),
                "k": c.get("k", ""), "a": c.get("a", ""), "t": c.get("t", ""), "sc": c.get("sc", 0)}
