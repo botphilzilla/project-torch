@@ -209,7 +209,7 @@ def main():
                                       + "".join(f"<sitemap><loc>{BASE}sitemap-{n}.xml</loc><lastmod>{today}</lastmod></sitemap>\n" for n in range(1, len(parts) + 1))
                                       + "</sitemapindex>\n", encoding="utf-8")
     if INDEX:
-        robots = f"User-agent: *\nAllow: /\nDisallow: /seo/\nDisallow: /beta/\nDisallow: /request/\n\nSitemap: {BASE}sitemap.xml\n"
+        robots = f"User-agent: *\nAllow: /\nDisallow: /seo/\nDisallow: /beta/\nDisallow: /request/\nDisallow: /spotify-auth/\n\nSitemap: {BASE}sitemap.xml\n"
     else:
         robots = "# TORCH is in private beta: nothing is open to search engines yet.\nUser-agent: *\nDisallow: /\n"
     (SITE / "robots.txt").write_text(robots, encoding="utf-8")
