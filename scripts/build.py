@@ -308,8 +308,7 @@ def main():
                         songs.append({**base, **xm(v), "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": gain, "d": age, "p": v["p"], "sc": gain, **({"tp": 1} if v.get("tp") else {})})
                     total += gain
                 else:
-                    if age <= 365:
-                        total += v["v"]
+                    total += v["v"]  # all-time artist chart before the first weekly close: every song counts
                     if True:  # every song counts here too (Philip, Dec 21): no 45-day cap before the first weekly close
                         songs.append({**base, **xm(v), "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": None, "d": age, "p": v["p"], "sc": round(v["v"] / age)})
                 n += 1
@@ -452,7 +451,8 @@ def main():
     ld = d(latest["date"])
     lat_songs = None
     for per, lo, hi in (("day", 1, 3), ("month", 28, 35)):
-        back = [t for t in views if lo <= (ld - d(t)).days <= hi]
+        first = min(views) if views else None  # day 1 holds lifetime totals, never a baseline (Philip, Dec 21)
+        back = [t for t in views if lo <= (ld - d(t)).days <= hi and t != first]
         if not back:
             continue
         t0 = max(back)
