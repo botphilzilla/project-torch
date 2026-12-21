@@ -56,6 +56,9 @@
 "12488860-records-dk": {
 "t": "2026-12-21"
 },
+"12841074-records-dk": {
+"t": "2026-12-21"
+},
 "12922594-records-dk2": {
 "t": "2026-12-19"
 },
@@ -422,6 +425,9 @@
 "aeneas-records": {
 "t": "2026-12-19"
 },
+"aesthetyk": {
+"t": "2026-12-21"
+},
 "aether-wood-productions": {
 "t": "2026-12-19"
 },
@@ -635,6 +641,12 @@
 "axiom-label-group": {
 "t": "2026-12-19"
 },
+"az-music": {
+"lo": "",
+"q": "Q101343924",
+"t": "2026-12-21",
+"ws": ""
+},
 "b-a-c-e-music": {
 "t": "2026-12-19"
 },
@@ -706,6 +718,9 @@
 },
 "bec-recordings-invincible-art": {
 "t": "2026-12-19"
+},
+"beeline-records": {
+"t": "2026-12-21"
 },
 "beesyde-ent": {
 "t": "2026-12-19"
@@ -893,11 +908,20 @@
 "bricksvale-records": {
 "t": "2026-12-19"
 },
+"bright-idea": {
+"lo": "",
+"q": "Q3644686",
+"t": "2026-12-21",
+"ws": ""
+},
 "broke": {
 "lo": "",
 "q": "Q2348972",
 "t": "2026-12-19",
 "ws": ""
+},
+"brotality-records": {
+"t": "2026-12-21"
 },
 "bruton": {
 "t": "2026-12-21"
@@ -980,6 +1004,12 @@
 "cata-music": {
 "t": "2026-12-19"
 },
+"catapult": {
+"lo": "",
+"q": "Q96757809",
+"t": "2026-12-21",
+"ws": "https://books.catapult.co/"
+},
 "catbeach-music": {
 "t": "2026-12-19"
 },
@@ -991,6 +1021,9 @@
 },
 "celestial-heightz-music": {
 "t": "2026-12-19"
+},
+"cell-records": {
+"t": "2026-12-21"
 },
 "cen": {
 "t": "2026-12-19"
@@ -1150,6 +1183,9 @@
 },
 "crate-estates": {
 "t": "2026-12-19"
+},
+"creation-music": {
+"t": "2026-12-21"
 },
 "creation-music-group": {
 "t": "2026-12-19"
@@ -1793,6 +1829,9 @@
 "furilla-records": {
 "t": "2026-12-19"
 },
+"furious-records": {
+"t": "2026-12-21"
+},
 "future-house-cloud": {
 "t": "2026-12-19"
 },
@@ -2252,6 +2291,9 @@
 "hyper-muse-studios": {
 "t": "2026-12-19"
 },
+"i-am-for-you-music": {
+"t": "2026-12-21"
+},
 "i-am-they-ministries": {
 "t": "2026-12-19"
 },
@@ -2321,6 +2363,9 @@
 "t": "2026-12-19",
 "ws": ""
 },
+"indesistivel-producoes": {
+"t": "2026-12-21"
+},
 "indi": {
 "t": "2026-12-19"
 },
@@ -2372,6 +2417,15 @@
 "interface-entertainment": {
 "t": "2026-12-19"
 },
+"international-city-recordings": {
+"t": "2026-12-21"
+},
+"interscope-records": {
+"lo": "https://commons.wikimedia.org/wiki/Special:FilePath/Interscope_Records.svg?width=240",
+"q": "Q231694",
+"t": "2026-12-21",
+"ws": "https://interscope.com"
+},
 "intersound": {
 "lo": "",
 "q": "Q28457295",
@@ -2395,6 +2449,9 @@
 },
 "irocchrist": {
 "t": "2026-12-19"
+},
+"iron-veil-records": {
+"t": "2026-12-21"
 },
 "islandworship": {
 "t": "2026-12-19"
@@ -2651,6 +2708,9 @@
 "lamp-mode-recordings": {
 "t": "2026-12-19"
 },
+"lar-ge-entertainment": {
+"t": "2026-12-21"
+},
 "larell-records": {
 "t": "2026-12-19"
 },
@@ -2843,6 +2903,9 @@
 "lundi": {
 "t": "2026-12-19"
 },
+"lv-m-music": {
+"t": "2026-12-21"
+},
 "lvn-water": {
 "t": "2026-12-19"
 },
@@ -2890,6 +2953,12 @@
 "q": "Q6740874",
 "t": "2026-12-19",
 "ws": "http://www.malaco.com"
+},
+"malamix": {
+"t": "2026-12-21"
+},
+"mama-bird-recording": {
+"t": "2026-12-21"
 },
 "manafest-productions": {
 "t": "2026-12-19"
@@ -3011,6 +3080,9 @@
 "t": "2026-12-19",
 "ws": "http://www.metalblade.com"
 },
+"metal-union-records": {
+"t": "2026-12-21"
+},
 "mgf": {
 "t": "2026-12-19"
 },
@@ -3067,6 +3139,12 @@
 "q": "Q22966204",
 "t": "2026-12-19",
 "ws": ""
+},
+"mnrk-music": {
+"lo": "https://commons.wikimedia.org/wiki/Special:FilePath/MNRK_Music_Group.svg?width=240",
+"q": "Q1273666",
+"t": "2026-12-21",
+"ws": "http://www.mnrk.com/"
 },
 "modo-profetico": {
 "t": "2026-12-19"
@@ -3142,6 +3220,9 @@
 },
 "musichub": {
 "t": "2026-12-19"
+},
+"musickeria": {
+"t": "2026-12-21"
 },
 "musikkentreprenrene": {
 "t": "2026-12-19"
@@ -3241,6 +3322,9 @@
 },
 "new-legacy-records": {
 "t": "2026-12-19"
+},
+"new-life-church": {
+"t": "2026-12-21"
 },
 "new-music": {
 "lo": "",
@@ -3548,6 +3632,12 @@
 "t": "2026-12-19",
 "ws": "http://www.polydor.co.uk"
 },
+"polyvinyl-records": {
+"lo": "https://commons.wikimedia.org/wiki/Special:FilePath/Pv_logo_transparent.gif?width=240",
+"q": "Q996818",
+"t": "2026-12-21",
+"ws": "https://www.polyvinylrecords.com/"
+},
 "portuguese": {
 "t": "2026-12-19"
 },
@@ -3637,6 +3727,9 @@
 },
 "radiate-music": {
 "t": "2026-12-19"
+},
+"radiate-music-the-fuel-music": {
+"t": "2026-12-21"
 },
 "rafael-caff-distribuido-por-zaniolo-music": {
 "t": "2026-12-19"
@@ -3884,6 +3977,9 @@
 "t": "2026-12-19",
 "ws": "http://www.rocnation.com/"
 },
+"rock-candy-recordings": {
+"t": "2026-12-21"
+},
 "rock-city-media-group": {
 "t": "2026-12-19"
 },
@@ -3943,6 +4039,12 @@
 },
 "rown-records": {
 "t": "2026-12-19"
+},
+"rox-nation": {
+"lo": "",
+"q": "Q123913784",
+"t": "2026-12-21",
+"ws": "https://timgodfrey.org/rox-nation/"
 },
 "royal-hustle-productions": {
 "t": "2026-12-19"
@@ -4064,6 +4166,9 @@
 "select-entertainment-group": {
 "t": "2026-12-19"
 },
+"sensibility-recordings-marketed-and": {
+"t": "2026-12-21"
+},
 "serenity-records": {
 "t": "2026-12-19"
 },
@@ -4115,6 +4220,9 @@
 "t": "2026-12-19",
 "ws": "http://sharptonerecords.co/"
 },
+"she-rocks-5-entertainment": {
+"t": "2026-12-21"
+},
 "sheaf-records": {
 "t": "2026-12-19"
 },
@@ -4135,6 +4243,9 @@
 },
 "signum-music-world": {
 "t": "2026-12-19"
+},
+"sigueme-internacional": {
+"t": "2026-12-21"
 },
 "silence-is-golden": {
 "lo": "",
@@ -4337,6 +4448,9 @@
 "sp-s": {
 "t": "2026-12-19"
 },
+"spare-oom": {
+"t": "2026-12-21"
+},
 "sparrow-records": {
 "lo": "",
 "q": "Q2504576",
@@ -4372,6 +4486,9 @@
 },
 "sr-muzik": {
 "t": "2026-12-19"
+},
+"star-song-music": {
+"t": "2026-12-21"
 },
 "starr-wrld-recording": {
 "t": "2026-12-19"
@@ -4562,6 +4679,12 @@
 "the-churchboys-projects": {
 "t": "2026-12-19"
 },
+"the-color-music-the-fuel-music": {
+"t": "2026-12-21"
+},
+"the-confident-girl": {
+"t": "2026-12-21"
+},
 "the-core-a-div-of-love-mercy-music-group": {
 "t": "2026-12-19"
 },
@@ -4576,6 +4699,9 @@
 },
 "the-fuel-music": {
 "t": "2026-12-19"
+},
+"the-golden-brothers-music-group": {
+"t": "2026-12-21"
 },
 "the-grinde-studio": {
 "t": "2026-12-19"
@@ -4760,6 +4886,9 @@
 "troubadour-for-the-lord-records": {
 "t": "2026-12-19"
 },
+"troublehasbun-publishing": {
+"t": "2026-12-21"
+},
 "true-music": {
 "t": "2026-12-19"
 },
@@ -4889,6 +5018,9 @@
 "valentia": {
 "t": "2026-12-19"
 },
+"vastago-producciones": {
+"t": "2026-12-21"
+},
 "vcr": {
 "lo": "",
 "q": "Q7906639",
@@ -4994,6 +5126,9 @@
 "t": "2026-12-19",
 "ws": "https://www.warnermusic.co.za"
 },
+"warner-music-group-x5-music-group": {
+"t": "2026-12-21"
+},
 "warner-records": {
 "lo": "https://commons.wikimedia.org/wiki/Special:FilePath/Warner_Records_%282019_Logo%29.svg?width=240",
 "q": "Q67030918",
@@ -5066,6 +5201,9 @@
 "wit-god-i-aint-worried-bout-nuttin": {
 "t": "2026-12-19"
 },
+"wm-canada": {
+"t": "2026-12-21"
+},
 "wm-spain": {
 "t": "2026-12-19"
 },
@@ -5089,6 +5227,9 @@
 },
 "worship-mode-music-group": {
 "t": "2026-12-19"
+},
+"worth-fighting-for-music": {
+"t": "2026-12-21"
 },
 "wrath-and-grace-studios": {
 "t": "2026-12-19"

@@ -131,6 +131,12 @@ null
 732
 ],
 [
+"Let There Be Peace",
+"",
+"",
+2205
+],
+[
 "I Heard the Bells on Christmas Day",
 "",
 "",
@@ -177,12 +183,6 @@ null
 "",
 "",
 1937
-],
-[
-"Let There Be Peace",
-"",
-"",
-2205
 ],
 [
 "All Is Well",
@@ -239,6 +239,12 @@ null
 "",
 "",
 730
+],
+[
+"All Hail King Jesus",
+"",
+"",
+3608
 ]
 ],
 "t": "Your Worst Day Doesn’t Have To Be Your Defining Day"
@@ -915,6 +921,12 @@ null
 360
 ],
 [
+"Let All Mortal Flesh Keep Silence",
+"",
+"",
+758
+],
+[
 "What Child Is This",
 "",
 "",
@@ -959,6 +971,25 @@ null
 ]
 ],
 "t": "Sunday, November 22, 2026"
+},
+"C7kMIHOnIb4": {
+"k": "grace-hills-church",
+"p": "2026-11-15",
+"s": [
+[
+"Can’t Help But Praise",
+"",
+"",
+0
+],
+[
+"Great Are You Lord",
+"",
+"",
+3414
+]
+],
+"t": "It’s Not the Devil’s Fault"
 },
 "CJxzW-sYwGw": {
 "k": "strawbridge-united-methodist-church",
@@ -1061,6 +1092,12 @@ null
 "k": "grace-hills-church",
 "p": "2026-09-13",
 "s": [
+[
+"Can’t Help But Praise",
+"",
+"",
+0
+],
 [
 "Your Great Name",
 "",
@@ -2406,6 +2443,12 @@ null
 386
 ],
 [
+"Infant Holy, Infant Lowly",
+"",
+"",
+1324
+],
+[
 "O Come, O Come Emmanuel",
 "",
 "",
@@ -2822,13 +2865,15 @@ null
 "s": [
 [
 "There Is None Like You",
-"Lenny LeBlanc",
-""
+"",
+"",
+284
 ],
 [
 "Alpha and Omega",
-"Erasmus Mutambira",
-""
+"",
+"",
+442
 ],
 [
 "Emmanuel",
@@ -2836,7 +2881,6 @@ null
 ""
 ]
 ],
-"src": "gemini",
 "t": "Sunday Service December 13, 2026 \"Walk Worthy\""
 },
 "Y77EqTrnQiY": {
@@ -3864,6 +3908,12 @@ null
 "k": "immanuel-presbyterian-deland",
 "p": "2026-11-15",
 "s": [
+[
+"The Goodness of Jesus",
+"",
+"",
+1349
+],
 [
 "Doxology",
 "",
@@ -5154,6 +5204,12 @@ null
 "",
 "",
 1555
+],
+[
+"My Dwelling Place",
+"",
+"",
+3755
 ]
 ],
 "t": "The Greatest — October 11, 2026"
@@ -5478,6 +5534,25 @@ null
 ]
 ],
 "t": "Worship for October 11, 2026 at Napa United Methodist Church"
+},
+"wWo6LK1QoVQ": {
+"k": "faith-promise-church",
+"p": "2026-10-21",
+"s": [
+[
+"Son Of Suffering",
+"",
+"",
+885
+],
+[
+"All Hail King Jesus",
+"",
+"",
+1208
+]
+],
+"t": "10-25-26 Service Flow"
 },
 "wbxV7D-IF10": {
 "k": "immanuel-presbyterian-deland",
