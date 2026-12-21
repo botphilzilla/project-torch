@@ -48,6 +48,11 @@ def find_feed(site):
                 hm = re.search(r"href=[\"']([^\"']+)", tag, re.I)
                 if hm and "comments" not in hm.group(1):
                     cands.append(urljoin(final or base, html.unescape(hm.group(1))))
+        # plain <a href=".../feed.xml"> links (e.g. Jesus Freak Hideout's /news/feed.xml; its root /feed.xml is stale)
+        for hm in re.finditer(r"href=[\"']([^\"']*(?:feed\.xml|rss\.xml|/feed/?|/rss/?))[\"']", h, re.I):
+            u = html.unescape(hm.group(1))
+            if "comments" not in u and "libsyn" not in u:
+                cands.append(urljoin(final or base, u))
     root = (final or base).rstrip("/")
     cands += [root + "/feed", root + "/feed/", root + "/rss", root + "/rss.xml", root + "/feed.xml", root + "/index.xml"]
     for c in dict.fromkeys(cands):
