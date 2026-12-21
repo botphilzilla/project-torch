@@ -107,6 +107,27 @@ def match(arts, cache):
             qmap[k] = q
     qmap = {k: q for k, q in qmap.items() if k in keys}
     blocked = {k for k, q in forced.items() if q == "-"}
+    # Researched artists come with their English Wikipedia page (data/wiki_titles.csv key,title): its item is them.
+    tp = ROOT / "data/wiki_titles.csv"
+    if tp.exists():
+        with open(tp, newline="", encoding="utf-8") as f:
+            tit = {r["key"]: r["title"] for r in csv.DictReader(f) if r.get("title") and r["key"] in keys and r["key"] not in qmap and r["key"] not in blocked}
+        inv = {}
+        for k, t in tit.items():
+            inv.setdefault(t.replace("_", " "), k)
+        tl = list(inv)
+        for i in range(0, len(tl), 50):
+            try:
+                u = "https://www.wikidata.org/w/api.php?" + urllib.parse.urlencode({"action": "wbgetentities", "sites": "enwiki", "titles": "|".join(tl[i:i + 50]), "props": "sitelinks", "sitefilter": "enwiki", "format": "json", "redirects": "yes"})
+                j = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=30).read())
+            except Exception:
+                continue
+            for q, e in (j.get("entities") or {}).items():
+                t = ((e.get("sitelinks") or {}).get("enwiki") or {}).get("title")
+                if q.startswith("Q") and t in inv:
+                    qmap[inv[t]] = q
+            time.sleep(0.3)
+        print(f"  {sum(1 for k in tit if k in qmap)} of {len(tit)} researched artists matched by their Wikipedia page")
     by_yt = {a["channel_id"]: a["key"] for a in arts if a.get("channel_id") and a["key"] not in qmap and a["key"] not in blocked}
     ids = list(by_yt)
     for i in range(0, len(ids), 250):
