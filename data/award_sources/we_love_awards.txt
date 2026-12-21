@@ -1,0 +1,1035 @@
+#show=We Love Christian Music Awards
+# NewReleaseToday's fan-voted awards (weloveawards.com). Nominees 2020-2025 from the official nominee pages (a few long titles are cut short there); 2012-2019 winners only.
+#source=https://www.weloveawards.com/weloveawards_nominations.php
+@2025|Song of the Year
+N Brandon Lake w/ Jelly Roll; Hard Fought Hallelujah
+N for KING & COUNTRY feat. Taylor Hill; World On Fire
+W Jamie MacDonald; Desperate
+N Jon Reddick; No Fear
+N Josiah Queen; Dusty Bibles
+W Zach Williams; Jesus Loves
+@2025|Contemporary Song of the Year
+N Blanca feat. Taylor Hill; This Won't Take My Praise
+N Brandon Lake w/ Jelly Roll; Hard Fought Hallelujah
+N Jon Reddick; No Fear
+N Josiah Queen; Dusty Bibles
+W Micah Tyler; God Did It
+N Zach Williams; Jesus Loves
+@2025|Worship Song of the Year
+N Chris Tomlin; How Good It Is
+W Lauren Daigle; Let It Be A Hallelujah
+N NCS Collective, Clark Beckham; Mystery
+N Pat Barrett; Praise The Lord Forever
+N Phil Wickham; What An Awesome God
+N The Belonging Co. feat. Hope Darst; Mighty Name Of Jesus (Live)
+@2025|Pop Song of the Year
+N Allison Eide; idk
+N Britt Nicole; Keep Going
+N Citizens; So kind and it's freaking me out.
+N Colton Dixon; The Love I Have For You
+N for KING & COUNTRY feat. Taylor Hill; World On Fire
+W Tauren Wells; Let The Church Sing
+@2025|Rock/Alternative Song of the Year
+N Demon Hunter; Sorrow Light the Way
+N Eauclaire; Help Me Out
+N Hopeful.; Fractured Soul
+W Kutless; Words Of Fire
+N Sean Rodriguez feat. Disciple; It Is Finished
+N Strings & Heart; Empty Airport
+@2025|Rap/Hip Hop Song of the Year
+N Andy Mineo; Okayyy We Back
+N indie tribe.; Rob Hell
+N Jered Sanders feat. Brenno, Marty; Glory to the Lord (Remix)
+N Mission; Free
+W RUA YOUNG feat. KB; God Did II
+N Tommee Profitt, Futuristic, Michael M.; All My Blessings
+@2025|Country/Roots Song of the Year
+W Anne Wilson; God Story
+N Band Reeves; Outrun You
+N Ben Fuller; Deeper Still
+N Cory Asbury; Good For Nothing
+N Rachel Purcell; Have Church
+N Rhett Walker; Look At God
+@2025|Dance/Remix Song of the Year
+W bodie feat. Gracie Binion; whisper and the wind (remix)
+N BLVRS; More Life You
+N LIN D; Move
+N Transform; Louder Now
+N Zane Walls, DEON; My God
+N ZOE Music; Grace!
+@2025|Collaboration of the Year
+N Big Daddy Weave, Megan Woods, Ben Fuller; Let It Begin
+N Derek Ryan, Brianna Grace, Kurtis Hoppie, Spencer Boliou; Stars
+N Steven Malcolm, for KING & COUNTRY, KB; Yes
+N Crowder, Zach Williams; STILL
+W Jamie MacDonald, Lauren Daigle; Desperate
+N Josiah Queen, Brandon Lake; Can't Steal My Joy
+@2025|New Artist/Group of the Year
+N Carly Ann Taylor; Why Should I Worry (Remind Me)
+N Claire Leslie; Passenger Seat
+N Emerson Day; Get Behind Me
+N Franni Cash; Misfit
+W Jamie MacDonald; Desperate
+N Mary-Clair; Your Love
+@2025|The Next Big Thing (Undiscovered or Underground Talent)
+N Daniel Spriggs; Heart2Heart
+N Jordan Colle; Can't Help But Praise (Live)
+W Josh Bissell; How Far (Psalm 139)
+N Presence Music; Found in the Hurt
+N Psalms Of David; He Loves You
+N SAPHIRE; Here At The Table
+@2025|Music Video of the Year
+N Brandon Lake; SEVENS
+N for KING & COUNTRY; World On Fire
+N Katy Nichole; When I Fall
+W Michael W. Smith; Arms Around The Sun
+N Tenth Avenue North; Running With You In The Dark
+N TobyMac; a lil Church (nobody's too lost)
+@2025|Mainstream Impact Award
+N Alex Warren; Bloodline
+N Caleb Hyles; Not Your Savior
+W Jelly Roll; Hard Fought Hallelujah
+N NF; Fear
+N Sarah Reeves; Cloud Nine
+N Twenty One Pilots; Downstairs
+#source=https://www.weloveawards.com/weloveawards_nominations_13th.php
+@2024|The Hook Award (Pop Album of the Year)
+N Forrest Frank; Child Of God
+W Grace Graber; The Breakthrough
+N Jordan Feliz; Everything Good
+N Terrian; Give It Time
+N Unspoken; IV
+@2024|The PopLite Award (Pop/Contemporary Album of the Year)
+N Brandon Heath; The Ache
+N Chris Renzema; Manna
+N Crowder; The Exile
+W Jeremy Camp; Deeper Waters
+N We Are Messengers; Where The Joy Is
+@2024|The Inspo Award (Inspirational Album of the Year)
+N Hannah Kerr; As I Am
+N Josh Wilson; Mental Help
+N Josiah Queen; The Prodigal
+W Leanna Crawford; Still Waters
+N Lydia Laird; The Heavy. The…
+@2024|The Encounter Award (Worship Album of the Year)
+N Benjamin W. Hastings; Sold out, sincerely
+N CeCe Winans; More Than This
+N Charity Gayle; Rejoice (Live)
+W Josh Baldwin; Made For More (Live)
+N Mack Brock; This Is Holy
+@2024|The Chorus Award (Church Worship Album of the Year)
+N Elevation Worship; When Wind Meets Fire
+W Influence Music; Day & Night
+N Passion; Call On Heaven
+N SEU Worship; Move of God (Live)
+N VOUS Worship; Always A Good Time
+@2024|The Hype Award (Urban/Rap Album of the Year)
+N Anike; Anike
+W Hulvey; Cry
+N nobigdyl.; the people we became
+N Swoope; We Go On
+N Torey D'Shaun; Come and See
+@2024|The Amp Award (Rock/Alternative Album of the Year)
+N Manafest; Learning How To Be…
+N Saved By Skarlet; Creation and Crisis
+N Seventh Day Slumber; Fractured Paradise
+W Skillet; Revolution
+N Spoken; Reflection
+@2024|Album of the Year
+N Brandon Heath; The Ache
+N Forrest Frank; Child of God
+W Jordan Feliz; Everything Good
+N Terrian; Give It Time
+N We Are Messengers; Where The Joy Is
+@2024|Song of the Year
+N Brandon Heath; Scars
+N CeCe Winans; That's My King
+N Forrest Frank; Up!
+N Josiah Queen; The Prodigal
+W Terrian; Honestly, We Just Need Jesus
+@2024|Contemporary Song of the Year
+N Brandon Heath; Gospel Truth
+N Hannah Kerr; Changed
+N Leanna Crawford; Still Waters (Psalm 23)
+W Steven Curtis Chapman; Do It Again
+N We Are Messengers; A Thousand Times
+@2024|Worship Song of the Year
+N CeCe Winans; That's My King
+N Elevation Rhythm; Goodbye Yesterday
+N Josh Baldwin; Made For More
+N Mack Brock; Bless The Lord
+W Tasha Layton feat. Chris Brown; Worship Through It
+@2024|Pop Song of the Year
+W Colton Dixon; Up + Up
+N Forrest Frank; Good Day
+N Jordan Feliz; Praise God For That
+N Ryan Ellis; Better Days
+N The Gray Havens; Loop Cycle
+@2024|Dance/Remix Song of the Year
+N BLVRS; Behind The Scenes
+N Brandon Lake feat. KB; Count 'Em (Remix)
+W for KING & COUNTRY; What Are We Waiting For? (Gregatron Remix)
+N Lauren Daigle; Turbulent… (Remix)
+N Roy Tosh feat. Kurtis Hoppie; Giants (Remix)
+@2024|Rock/Alternative Song of the Year
+N Big Dismal; Stay In The Fight
+N Gable Price & Friends; Newspaper Boat
+N Manafest; Glitch In The Matrix
+N Mr. Weaverface; Above All Names
+W Seventh Day Slumber; My Novocain
+@2024|Rap/Urban Song of the Year
+N Anike feat. Lecrae; Send That
+W Forrest Frank feat. Caleb Gordon; God Is Good
+N Hulvey; All For You
+N gio.; with me
+N Zauntee; Wartime
+@2024|Collaboration of the Year
+N Crowder feat. Zach Williams; Grave Robber
+N Elevation Rhythm feat. Forrest Frank; Praise (Remix)
+W for KING & COUNTRY feat. Lecrae, Stryper; To Hell With The Devil
+N Terrian feat. Anike; Matthew 5
+N We Are Messengers feat. KB; God Be The Glory
+@2024|Male Artist of the Year
+N Brandon Heath;
+N Hulvey;
+N Jordan Feliz;
+N Josiah Queen;
+W Matthew West;
+@2024|Female Artist of the Year
+N Anike;
+N CeCe Winans;
+W Hannah Kerr;
+N Leanna Crawford;
+N Terrian;
+@2024|Group of the Year
+N Elevation Worship;
+N Newsboys;
+W Skillet;
+N Unspoken;
+N We Are Messengers;
+@2024|New Artist/Group of the Year
+N Aodhan King;
+N bodie;
+N Forrest Frank;
+N Josiah Queen;
+W Seph Schlueter;
+@2024|The Next Big Thing (Undiscovered/Underground Talent)
+N BLVRS;
+W Cody Towell;
+N Hannah Barr;
+N Hopeful.;
+N Jordan Merritt;
+@2024|Mainstream Impact Award
+W Anne Wilson;
+N Hulvey;
+N Lauren Daigle;
+N P.O.D.;
+N Scott Stapp;
+#source=https://www.weloveawards.com/weloveawards_nominations_12th.php
+@2023|Song of the Year
+W Brandon Lake; Praise You Anywhere
+N Cory Asbury; Kind
+N Katy Nichole; Hold On
+N Lauren Daigle; Thank God I Do
+N Phil Wickham; This Is Our God
+@2023|Contemporary Song of the Year
+N Consumed By Fire; First Things First
+N Cory Asbury; Kind
+N Jon Reddick; I Believe It (Live)
+N Katy Nichole; Hold On
+W Lauren Daigle; Thank God I Do
+@2023|Worship Song of the Year
+N Brandon Lake; Praise You Anywhere
+N Cody Carnes; Firm Foundation
+N Jesus Culture; Everything That Has…
+N JWLKRS Worship; Silence
+W Phil Wickham; This Is Our God
+@2023|Pop Song of the Year
+N Anthem Lights; God Gave Me…
+N Evan Craft; Faith Don't Fail Me
+W for KING & COUNTRY; What Are We Waiting For
+N NEEDTOBREATHE; Everknown
+N PEABOD; Better Than Nostalgia
+@2023|Rock/Alternative Song of the Year
+N Disciple; The Executioner
+W Lacey Sturm; Reconcile
+N NEEDTOBREATHE; The Cave
+N RED; Surrogates
+N World Gone Cold; Opposites Attract
+@2023|Rap/Hip Hop Song of the Year
+N indie tribe.; Slidin
+W KB feat. Brandon Lake; Graves
+N Lecrae feat. Hulvey; Walk
+N Trip Lee feat. Madison; At The Cross
+N Zauntee; Hard Work God First
+@2023|Gospel Song of the Year
+N Erica Campbell; Feel Alright
+W Jonathan McReynolds; Your World
+N Kierra Sheard; Miracles
+N Melvin Crispell III; Alright
+N Tye Tribbett; Only One Night Tho
+@2023|Collaboration of the Year
+N Blanca feat. Tauren Wells; Something Better
+N Colton Dixon feat. Gabby Barrett; Build a Boat
+N Evan Craft feat. Ke'Erron; Chances
+W Natalie Grant feat. Cory Asbury; You Will Be Found
+N Phil Wickham feat. Brandon Lake; People of Heaven
+@2023|Music Video of the Year
+N Brandon Lake; Count 'Em
+N for KING & COUNTRY; What Are We Waiting For
+N Lecrae feat. Andy Mineo; Good Lord
+W Skillet; Psycho In My Head
+N Zauntee; Oxygen
+@2023|New Artist Song of the Year
+W Caleb & John; Hallelujah Feeling
+N Iveth Luna; Just Like Jesus
+N Mitch Wong feat. Lindy C.; Bloom
+N Natalie Layne; Amen
+N Stephen Stanley; The Edge
+@2023|The Next Big Thing (Undiscovered/Underground Song)
+N Charlotte Adelle; Serotonin
+N Josiah Queen; I Am Barabbas
+N JSteph feat. JAZLYN; snow in june
+W LVRDR; Honest
+N SOFYKA; A Fool To Change…
+@2023|Mainstream Impact Award
+N David Kushner; Daylight
+N Forrest Frank; No Longer Bound
+W NF; Hope
+N Sarah Reeves; Get Back Your Fight
+N Tyler Hubbard; Way Home
+#source=https://www.weloveawards.com/weloveawards_nominations_11th.php
+@2022|Song of the Year
+N Blanca; Even At My Worst
+N Blessing Offor; Brighter Days
+N Brooke Ligertwood; Honey In The Rock
+N KB feat. nobigdyl.; King Jesus
+W Skillet; Surviving The Game
+@2022|Contemporary Song of the Year
+N Andrew Ripp; Fill My Cup
+N Blanca; Even At My Worst
+W MercyMe; Then Christ Came
+N Tasha Layton; How Far
+N Zach Williams; Heart Of God
+@2022|Worship Song of the Year
+N Brooke Ligertwood; Honey In The Rock
+N Cody Carnes; Good (Can't Be…)
+W Elevation Rhythm; Same God
+N Maverick City Music; Firm Foundation
+N Phil Wickham; Worthy Of My Song
+@2022|Pop Song of the Year
+N Dan Bremnes; Hold You Tight
+N Love & The Outcome; I'm Not Lucky, I'm Loved
+N NEEDTOBREATHE; Talk of the Town
+W Tauren Wells; Fake It
+N VOUS Worship; I Met Jesus In Miami
+@2022|Rock/Alternative Song of the Year
+N Gable Price & Friends; I Need You
+N Kutless; Words Of Fire
+N Manafest; I Run With Wolves
+N Seventh Day Slumber; Halos
+W Skillet; Surviving The Game
+@2022|Rap/Hip Hop Song of the Year
+N Hulvey; Beautiful
+N KB feat. nobigdyl.; King Jesus
+N Lecrae; Spread The Opps
+N Ty Brasel; Set It Off
+W Zauntee; Jesus Called My Name
+@2022|Gospel Song of the Year
+N Evvie McKinney; Church
+N Jonathan McReynolds; Your World
+W Maverick City Music; Bless Me
+N Tamela Mann; Finished
+N Tye Tribbett; New
+@2022|Collaboration of the Year
+N Brandon Lake feat. JUDAH.; Meant For Good
+N for KING & COUNTRY feat. Jordin Sparks; Love Me Like I Am
+N Katy Nichole feat. Big Daddy Weave; God Is In This Story
+W Matthew West feat. Anne Wilson; Me On Your Mind
+N TobyMac feat. Blessing Offor; The Goodness
+@2022|Music Video of the Year
+W for KING & COUNTRY; Broken Halos
+N Gable Price & Friends; I Need You
+N nobigdyl.; Sleepin!
+N Tauren Wells; Fake It
+N Unspoken; Love Is Everything…
+@2022|New Artist Song of the Year
+N Ben Fuller; Who I Am
+N Blessing Offor; Brighter Days
+N DOE; So Good
+W Jordan St. Cyr; Weary Traveler
+N TAYA; For All My Life
+@2022|The Next Big Thing (Undiscovered/Underground Song)
+N Eleni Baker; Messiah
+N Jet Trouble; It's Coming
+N Michelle Marie; Rest
+N Sam Rivera; Let Go
+W Sean BE; Step Into My Story
+@2022|Mainstream Impact Award
+W Maverick City Music; Firm Foundation
+N Memphis May Fire; Blood & Water
+N Reba McEntire; Softly & Tenderly
+N Ben Rector feat. SD; Sunday
+N Walker Hayes; Y'all Life
+#source=https://www.weloveawards.com/weloveawards_nominations_10th.php
+@2021|The Hook Award (Pop Album of the Year)
+N Apollo LTD; Nothing Is Ordinary…
+N Cade Thompson; Bigger Story
+N Hollyn; Holy Rebellion
+W Riley Clemmons; Godsend
+N Roy Tosh; We Still Believe
+@2021|The PopLite Award (Pop/Contemporary Album of the Year)
+N Chris Renzema; Get Out of the Way…
+N Crowder; Milk & Honey
+N Lion & Bear; Hollows
+N NEEDTOBREATHE; Into The Mystery
+W Newsboys; Stand
+@2021|The Inspo Award (Inspirational Album of the Year)
+N CAIN; Rise Up
+N Ellie Holcomb; Canyon
+W MercyMe; inhale (exhale)
+N Mike Donehey; Flourish
+N We Are Messengers; Wholehearted
+@2021|The Encounter Award (Worship Album of the Year)
+N CeCe Winans; Believe For It
+N Pat Barrett; Act Justly. Love Mercy.
+W Phil Wickham; Hymn of Heaven
+N Shane & Shane; Psalms, Hymns…
+N McWhirter & Clayborn; Highest Praise
+@2021|The Chorus Award (Church Worship Album of the Year)
+N Cross Point Music; Never Going Back
+W Elevation Worship & Maverick City Music; Old Church Basement
+N Planetshakers; Revival (Live)
+N The Belonging Co.; See The Light (Live)
+N VIVE Worship; Yes & Amen
+@2021|The Hype Award (Urban/Rap Album of the Year)
+N A.I. The Anomaly; Soul's Acrylic
+N Aaron Cole; Two Up Two Down
+W Andy Mineo; Never Land II
+N Hulvey; Christopher
+N indie tribe.; UPPERHAND
+@2021|The Amp Award (Rock/Alternative Album of the Year)
+W Boiling Point; Hope Lives Here
+N Death Therapy; Melancholy Machines
+N Demon Hunter; Songs of Death and Resurrection
+N Paradise Now.; We Never Die
+N Remedy Drive; Imago Amor
+@2021|Album of the Year
+N Crowder; Milk & Honey
+N NEEDTOBREATHE; Into The Mystery
+W Phil Wickham; Hymn Of Heaven
+N Riley Clemmons; Godsend
+N We Are Messengers; Wholehearted
+@2021|Live Album of the Year
+N Hillsong Young & Free; Out Here On A Friday Night
+N Jon Foreman; Roll Tape…
+W Michael W. Smith; Worship Forever
+N NEEDTOBREATHE; Live From the Woods 2
+N Tim Timmons; HERE (Live)
+@2021|EP of the Year
+N 7eventh Time Down; I'm Free
+N Alexander Pappas; Idaho
+N Kurtis Hoppie; Problem Child
+W Rhett Walker; Gospel Song
+N Switch; Better View Part 1
+@2021|Song of the Year
+N Crowder; Good God Almighty
+N for KING & COUNTRY; Relate
+N MercyMe; Say I Won't
+W Phil Wickham; House of the Lord
+N We Are Messengers; Come What May
+@2021|Contemporary Song of the Year
+W Anne Wilson; My Jesus
+N Crowder; Good God Almighty
+N Lauren Daigle; Hold On To Me
+N MercyMe; Say I Won't
+N We Are Messengers; Come What May
+@2021|Worship Song of the Year
+N CeCe Winans; Believe For It (Live)
+N Patrick Mayberry; Holy Spirit Come
+W Phil Wickham; House of the Lord
+N Ryan Ellis; Heart of the Father
+N Shane & Shane; Living Water
+@2021|Pop Song of the Year
+N Apollo LTD; Sunday Morning…
+N Hollyn; Tension
+W for KING & COUNTRY; Relate
+N Newsboys; Magnetic
+N Roy Tosh; We Still Believe
+@2021|Dance/Remix Song of the Year
+N All Creatures; [wonder working] (Neon Feather Remix)
+N Andy Mineo feat. Lecrae; Coming In Hot (Wuki Remix)
+N JStu & Hyper Fenton; Summer's Back (Neon Remix)
+W NEEDTOBREATHE feat. Carrie Underwood; I Wanna Remember (R3HAB Remix)
+N Petey Martin feat. Lauren Daigle; Come Back Home
+N Sarah Reeves; Not My Style (R3HAB Remix)
+@2021|Rock Song of the Year
+N Lacey Sturm; State Of Me
+N Manafest; Blackout
+W The Letter Black; Born For This
+N The Protest; Greater
+N Relent; Think You Got It
+@2021|Rap/Hip Hop Song of the Year
+N Hulvey; Reasons
+N KB; Worship In The…
+W Social Club Misfits; Without You
+N Torey D'Shaun; Scam Likely
+N Wande; Don't Worry Bout It
+@2021|Music Video of the Year
+W for KING & COUNTRY; Relate
+N Hollyn; Tension
+N Manic Drive; Sugarcoated
+N Mike Donehey; All Together
+N Riley Clemmons; Headspace
+@2021|Male Artist of the Year
+N Andy Mineo;
+N Chris Renzema;
+W Danny Gokey;
+N Mike Donehey;
+N Phil Wickham;
+@2021|Female Artist of the Year
+N CeCe Winans;
+N Ellie Holcomb;
+W Riley Clemmons;
+N Tasha Layton;
+N Wande;
+@2021|Group of the Year
+N Apollo LTD;
+W Maverick City Music;
+N NEEDTOBREATHE;
+N Newsboys;
+N We Are Messengers;
+@2021|New Artist/Group of the Year
+N Alexander Pappas;
+W Anne Wilson;
+N Cade Thompson;
+N Coby James;
+N JStu;
+@2021|The Next Big Thing (Undiscovered or Underground Talent)
+N Abby Robertson;
+N Amongst Wolves;
+N Emily Faith;
+W Grace Graber;
+N Skye Reedy;
+@2021|Mainstream Impact Award
+N Carrie Underwood;
+N Gary LeVox;
+N Justin Bieber;
+N Sean Feucht;
+W Skillet;
+#source=https://www.weloveawards.com/weloveawards_nominations_9th.php
+@2020|The Hook Award (Pop Album of the Year)
+N David Dunn; Perspectives
+N Jordan Feliz; Say It
+N Sarah Reeves; Life Love & Madness
+W Tauren Wells; Citizen Of Heaven
+N We Are Messengers; Power
+@2020|The PopLite Award (Pop/Contemporary Album of the Year)
+N Jason Gray; Order, Disorder…
+N Micah Tyler; New Today
+N Ryan Stevenson; Wildest Dreams
+N Sidewalk Prophets; The Things That Matter
+W We The Kingdom; Holy Water
+@2020|The Inspo Award (Inspirational Album of the Year)
+N Hope Darst; Peace Be Still
+N Jaime Jamgochian; All Things
+N Matt Hammitt; Treetop
+W Natalie Grant; No Stranger
+N Philippa Hanna; Stained Glass Stories
+@2020|The Encounter Award (Worship Album of the Year)
+N Cody Carnes; Run To The Father
+W Kari Jobe; The Blessing (Live)
+N Mack Brock; Space
+N Matt Redman; Let There Be… (Live)
+N Rend Collective; Reason
+@2020|The Chorus Award (Church Worship Album of the Year)
+W Elevation Worship; Graves Into Gardens
+N Hillsong Young & Free; All Of My Best Friends
+N River Valley Worship; Altars
+N SEU Worship; A Thousand Generations
+N Vertical Worship; Grace Is On Our Side
+@2020|The Hype Award (Urban/Rap Album of the Year)
+N GAWVI; Heathen
+N KB; His Glory Alone
+W Lecrae; Restoration
+N Parris Chariz; 2045
+N Wande; Exit
+@2020|The Amp Award (Rock/Alternative Album of the Year)
+N Anchor & Braille; Tension
+N Fight The Fade; In Love. In Hope…
+N Fireflight; Who We Are…
+W NEEDTOBREATHE; Out Of Body
+N RED; Declaration
+@2020|Album of the Year
+N Jason Gray; Order, Disorder…
+N Jordan Feliz; Say It
+N Lecrae; Restoration
+N NEEDTOBREATHE; Out Of Body
+W We The Kingdom; Holy Water
+@2020|EP of the Year
+N Austin French; Wake Up Sleeper
+W Colton Dixon; Colton Dixon EP
+N Jonny Diaz; Hear That Story
+N Manic Drive; Vol. 1
+N Roy Tosh; Beautiful Chaos
+@2020|Song of the Year
+N Colton Dixon; The Devil Is A Liar
+N Elevation Worship; Graves Into Gardens
+W for KING & COUNTRY; Together
+N KB; Armies
+N NEEDTOBREATHE; Who Am I
+@2020|Contemporary Song of the Year
+N Austin French; Wake Up Sleeper
+N for KING & COUNTRY; Together
+N Matt Maher; Alive & Breathing
+W Natalie Grant; My Weapon
+N Ryan Stevenson; Amadeo (Still My God)
+@2020|Worship Song of the Year
+N Bethel Music; God Of Revival (Live)
+N Cody Carnes; Run To The Father
+N Cory Asbury; The Father's House
+W Elevation Worship; The Blessing
+N Phil Wickham; Battle Belongs
+@2020|Pop Song of the Year
+W Colton Dixon; Miracles
+N GAWVI; Not Too Far
+N Hillsong Young & Free; Best Friends
+N Jordan Feliz; Glorify
+N NEEDTOBREATHE; Who Am I
+@2020|Dance/Remix Song of the Year
+N Cape Lions; The Valley
+N Jesus Loves Electro; Infinity
+N Manic Drive; Thank God I'm Alive
+W Planetboom; Unshakable
+N Steven Malcolm; Fuego (R3HAB Remix)
+@2020|Rock Song of the Year
+W Adrienne Camp; I Can't Save Myself
+N Disciple; Darkness Dies
+N Lacey Sturm; The Decree
+N RED; The War We Made
+N Relent; Low
+@2020|Rap/Hip Hop Song of the Year
+N 116; Celebrate More
+N KB; Armies
+W Lecrae feat. John Legend; Drown
+N nobigdyl. feat. Andy Mineo; Willy
+N Ty Brasel feat. Jay-Way; Paid For It
+@2020|Music Video of the Year
+N 116; Celebrate More
+N Newsboys UNITED; Love One Another
+N Roy Tosh; I Don't Wanna Be Cool
+N Tauren Wells; Citizen Of Heaven
+W Zach Williams feat. Dolly Parton; There Was Jesus
+@2020|Quarantine Music Video of the Year
+W for KING & COUNTRY; Together
+N Hillsong UNITED; Another In The Fire
+N Lincoln Brewster; While I Wait
+N Matthew West; Quarantine Life
+N MercyMe; Hurry Up and Wait
+@2020|Male Artist of the Year
+N Cody Carnes;
+N Jordan Feliz;
+N Lecrae;
+W Matthew West;
+N Tauren Wells;
+@2020|Female Artist of the Year
+N Kari Jobe;
+N Leanna Crawford;
+W Natalie Grant;
+N Sarah Reeves;
+N Wande;
+@2020|Group of the Year
+W Elevation Worship;
+N Hillsong Young & Free;
+N NEEDTOBREATHE;
+N Sidewalk Prophets;
+N We The Kingdom;
+@2020|New Artist/Group of the Year
+N Brandon Lake;
+N CAIN;
+W Hope Darst;
+N Hulvey;
+N Zauntee;
+@2020|The Next Big Thing (Undiscovered or Underground Talent)
+N Aaron David;
+W Collington;
+N Junior Garr;
+N Melanie Penn;
+N Miles Minnick;
+@2020|Mainstream Impact Award
+W Chris Tomlin;
+N Colony House;
+N Dolly Parton;
+N Lecrae;
+N Switchfoot;
+#source=https://www.weloveawards.com/weloveawards_winners.php
+@2019|The Hook Award (Pop Album of the Year)
+W Tenth Avenue North; No Shame
+@2019|The PopLite Award (Pop/Contemporary Album of the Year)
+W Danny Gokey; Haven't Seen It Yet
+@2019|The Inspo Award (Inspirational Album of the Year)
+W Big Daddy Weave; When The Light Comes
+@2019|The Encounter Award (Worship Album of the Year)
+W Leeland; Better Word (Live)
+@2019|The Chorus Award (Church Worship Album of the Year)
+W Hillsong UNITED; People (Live)
+@2019|The Hype Award (Urban/Rap Album of the Year)
+W Aaron Cole; Not By Chance
+@2019|The BPM Award (Electronic/Dance Album of the Year)
+W TobyMac; St. Nemele Collab Sessions
+@2019|The Amp Award (Rock/Alternative Album of the Year)
+W Skillet; Victorious
+@2019|Album of the Year
+W Skillet; Victorious
+@2019|EP of the Year
+W We Are Messengers; Honest EP
+@2019|Song of the Year
+W Danny Gokey; Haven't Seen It Yet
+@2019|Worship Song of the Year
+W Bethel Music; Raise A Hallelujah
+@2019|Contemporary Song of the Year
+W Newsboys UNITED; Greatness Of Our God
+@2019|Pop Song of the Year
+W Jeremy Camp; Dead Man Walking
+@2019|Rock Song of the Year
+W Skillet; Legendary
+@2019|Rap/Hip Hop Song of the Year
+W Steven Malcolm feat. Natalie Grant; Even Louder
+@2019|Music Video of the Year
+W Unspoken; Reason
+@2019|Male Artist of the Year
+W Danny Gokey;
+@2019|Female Artist of the Year
+W Riley Clemmons;
+@2019|Group of the Year
+W Skillet;
+@2019|New Artist/Group of the Year
+W Switch;
+@2019|The Next Big Thing (Undiscovered or Underground Talent)
+W The Cashmans;
+@2019|Mainstream Impact Award
+W for KING & COUNTRY;
+@2018|The Hook Award (Pop Album of the Year)
+W for KING & COUNTRY; Burn the Ships
+@2018|The PopLite Award (Pop/Contemporary Album of the Year)
+W Lauren Daigle; Look Up Child
+@2018|The Inspo Award (Inspirational Album of the Year)
+W Casting Crowns; Only Jesus
+@2018|The Encounter Award (Worship Album of the Year)
+W Phil Wickham; Living Hope
+@2018|The Chorus Award (Church Worship Album of the Year)
+W Hillsong Worship; There Is More
+@2018|The Hype Award (Urban/Rap Album of the Year)
+W Social Club Misfits; Into the Night
+@2018|The BPM Award (Electronic/Dance Album of the Year)
+W Hillsong Young & Free; III
+@2018|The Amp Award (Rock/Alternative Album of the Year)
+W LEDGER; LEDGER EP
+@2018|Album of the Year
+W for KING & COUNTRY; Burn the Ships
+@2018|EP of the Year
+W Tori Kelly; Hiding Place
+@2018|Song of the Year
+W TobyMac; I just need U.
+@2018|Worship Song of the Year
+W Cory Asbury; Reckless Love
+@2018|Contemporary Song of the Year
+W Lauren Daigle; You Say
+@2018|Pop Song of the Year
+W TobyMac; I just need U.
+@2018|Rock Song of the Year
+W LEDGER; Not Dead Yet
+@2018|Best "Reckless Love" Cover
+W Michael W. Smith; Reckless Love
+@2018|Music Video of the Year
+W for KING & COUNTRY; God Only Knows
+@2018|Male Artist of the Year
+W TobyMac;
+@2018|Female Artist of the Year
+W Lauren Daigle;
+@2018|Group of the Year
+W for KING & COUNTRY;
+@2018|New Artist/Group of the Year
+W LEDGER;
+@2018|The Next Big Thing (Undiscovered or Underground Talent)
+W YoungHeart;
+@2018|Mainstream Impact Award
+W Lauren Daigle;
+@2017|The Hook Award (Pop Album of the Year)
+W Tauren Wells; Hills & Valleys
+@2017|The Freebird Award (Art-Pop Album of the Year)
+W The Brilliance; All Is Not Lost
+@2017|The PopLite Award (Pop/Contemporary Album of the Year)
+W Jamie Grace; '91
+@2017|The Inspo Award (Inspirational Album of the Year)
+W Natasha Owens; We Will Rise
+@2017|The Encounter Award (Worship Album of the Year)
+W Kari Jobe; The Garden
+@2017|The Hype Award (Urban/Rap Album of the Year)
+W KB; Today We Rebel
+@2017|The BPM Award (Electronic/Dance Album of the Year)
+W Fearless BND; We Are Fearless
+@2017|The Amp Award (Rock/Alternative Album of the Year)
+W As We Ascend; Farewell to Midnight
+@2017|The Soul Vibe Award (Gospel Album of the Year)
+W Travis Greene; Crossover
+@2017|Album of the Year
+W Matthew West; All In
+@2017|EP of the Year
+W NEEDTOBREATHE; Hardcuts EP
+@2017|Song of the Year
+W MercyMe; Even If
+@2017|Worship Song of the Year
+W Elevation Worship; Do It Again
+@2017|Movie Song of the Year
+W for KING & COUNTRY; Priceless
+@2017|Collaboration of the Year
+W Lecrae feat. Tori Kelly; I'll Find You
+@2017|Best Cover Song
+W Tauren Wells; September
+@2017|Music Video of the Year
+W Spencer Kane; This is the Intro
+@2017|Male Artist of the Year
+W Tauren Wells;
+@2017|Female Artist of the Year
+W Jamie Grace;
+@2017|Group of the Year
+W MercyMe;
+@2017|New Artist/Group of the Year
+W As We Ascend;
+@2017|The Next Big Thing (Undiscovered or Underground Talent)
+W The Youth Project;
+@2017|Mainstream Impact Award
+W Natalie Grant;
+@2017|Fan Impact Award
+W Jamie Grace;
+@2016|The Hook Award (Pop Album of the Year)
+W Love & The Outcome; These Are the Days
+@2016|The Softlight Award (Contemporary/Inspirational Album of the Year)
+W Casting Crowns; The Very Next Thing
+@2016|The Encounter Award (Worship Album of the Year)
+W The Neverclaim; Encounter: A Live Worship Experience
+@2016|The Hype Award (Urban/Rap Album of the Year)
+W Derek Minor; Reflection
+@2016|The BPM Award (Electronic/Dance Album of the Year)
+W Matthew Parker; Adventure
+@2016|The Amp Award (Rock/Alternative Album of the Year)
+W Skillet; Unleashed
+@2016|Album of the Year
+W Switchfoot; Where the Light Shines Through
+@2016|EP of the Year
+W Micah Tyler; Different EP
+@2016|Song of the Year
+W NEEDTOBREATHE; Hard Love
+@2016|Music Video of the Year
+W Beacon Light; Haters
+@2016|Male Artist of the Year
+W Spencer Kane;
+@2016|Female Artist of the Year
+W Britt Nicole;
+@2016|Group of the Year
+W NEEDTOBREATHE;
+@2016|New Artist/Group of the Year
+W We Are Messengers;
+@2016|Best Indie Artist/Group of the Year
+W Spencer Kane;
+@2016|The Next Big Thing (Undiscovered or Underground Talent)
+W The Incandescent;
+@2016|Mainstream Impact Award
+W Tori Kelly;
+@2016|Fan Impact Award
+W Spencer Kane;
+@2015|The Hook Award (Pop Album of the Year)
+W Jonathan Thulin; Science Fiction
+@2015|The Softlight Award (Contemporary/Inspirational Album of the Year)
+W Lauren Daigle; How Can It Be
+@2015|The Prose Award (Singer/Songwriter Album of the Year)
+W Josh Wilson; That Was Then, This Is Now
+@2015|The Encounter Award (Worship Album of the Year)
+W Matt Maher; Saints & Sinners
+@2015|The Chorus Award (Church Worship Album of the Year)
+W Passion; Even So Come
+@2015|The Hype Award (Urban/Rap Album of the Year)
+W Andy Mineo; Uncomfortable
+@2015|The BPM Award (Electronic/Dance Album of the Year)
+W Capital Kings; II
+@2015|The Amp Award (Rock/Alternative Album of the Year)
+W RED; Of Beauty and Rage
+@2015|Album of the Year
+W Jonathan Thulin; Science Fiction
+@2015|EP of the Year
+W VERIDIA; Pretty Lies EP
+@2015|Church Song of the Year
+W Matt Maher; Because He Lives (Amen)
+@2015|Collaboration of the Year
+W TobyMac feat. dc Talk; Love Feels Like
+@2015|Song of the Year
+W Jordan Feliz; The River
+@2015|Music Video of the Year
+W Mat Kearney; Heartbeat
+@2015|Remix Song of the Year
+W Jonathan Thulin; Compass (David Thulin Remix)
+@2015|Male Artist of the Year
+W Jonathan Thulin;
+@2015|Female Artist of the Year
+W Lauren Daigle;
+@2015|Group of the Year
+W Hillsong UNITED;
+@2015|Worship Leader of the Year
+W Kari Jobe;
+@2015|New Artist/Group of the Year
+W Hollyn;
+@2015|Best Indie Artist/Group of the Year
+W Jimmy Needham;
+@2015|Best Lead Singer
+W Deena Jakoub (VERIDIA);
+@2015|The Next Big Thing (Undiscovered or Underground Talent)
+W Abigail Duhon;
+@2015|Mainstream Impact Award
+W Twenty One Pilots;
+@2015|Fan Impact Award
+W VERIDIA;
+@2014|The Hook Award (Pop)
+W for KING & COUNTRY;
+@2014|The Inspo Award (Contemporary)
+W MercyMe;
+@2014|The Encounter Award (Worship)
+W Kari Jobe;
+@2014|The Chorus Award (Church-Based Worship)
+W Jesus Culture;
+@2014|The Vibe Award (Rap/Urban)
+W Lecrae;
+@2014|The BPM Award (Dance/Electronic)
+W Rapture Ruckus;
+@2014|The Rawkfist Award (Rock/Alternative)
+W Switchfoot;
+@2014|The Hardcore Award (Hard Rock/Metal)
+W Demon Hunter;
+@2014|The Front Porch Award (Country/Southern Gospel)
+W Mac Powell;
+@2014|Album of the Year
+W for KING & COUNTRY; Run Wild. Live Free. Love Strong.
+@2014|EP of the Year
+W Andy Mineo; Never Land
+@2014|Song of the Year
+W for KING & COUNTRY; Fix My Eyes
+@2014|Male Artist of the Year
+W Colton Dixon;
+@2014|Female Artist of the Year
+W Francesca Battistelli;
+@2014|Group of the Year
+W for KING & COUNTRY;
+@2014|New Artist/Group of the Year
+W VERIDIA;
+@2014|Video of the Year
+W Colton Dixon; More of You
+@2014|The Relaunch Award (Comeback/Change)
+W Family Force 5;
+@2014|Best Collaboration
+W for KING & COUNTRY feat. Andy Mineo; Run Wild
+@2014|Best Indie Artist/Group
+W Beckah Shae;
+@2014|Best Lead Singer
+W Mike Donehey (Tenth Avenue North);
+@2014|The Next Big Thing
+W Spencer Kane;
+@2014|Fan Impact Award
+W Colton Dixon;
+@2014|The Roadshow Award
+W MercyMe;
+@2013|The Hook Award (Pop)
+W Newsboys;
+@2013|The Inspo Award (Contemporary)
+W Steven Curtis Chapman;
+@2013|The Encounter Award (Worship)
+W Chris Tomlin;
+@2013|The Chorus Award (Church-Based Worship)
+W Hillsong UNITED;
+@2013|The Vibe Award (Rap/Urban)
+W Andy Mineo;
+@2013|The BPM Award (Dance/Electronic)
+W Family Force 5;
+@2013|The Rawkfist Award (Rock/Alternative)
+W Skillet;
+@2013|The Hardcore Award (Hard Rock/Metal)
+W Flyleaf;
+@2013|The Front Porch Award (Country/Southern Gospel)
+W Alan Jackson;
+@2013|Album of the Year
+W Skillet; Rise
+@2013|EP of the Year
+W Thousand Foot Krutch;
+@2013|Remix Album of the Year
+W Thousand Foot Krutch; Metamorphosiz: The End Remixes Vol. 1
+@2013|Song of the Year
+W Skillet; Sick of It
+@2013|Male Artist of the Year
+W Colton Dixon;
+@2013|Female Artist of the Year
+W Mandisa;
+@2013|Group of the Year
+W Newsboys;
+@2013|New Artist/Group of the Year
+W Everfound;
+@2013|Video of the Year
+W Audio Adrenaline; Believer
+@2013|The Relaunch Award (Comeback/Change)
+W Hawk Nelson;
+@2013|Best Collaboration
+W Chris Tomlin & Lecrae; Awake My Soul
+@2013|Best Indie Artist/Group
+W JJ Heller;
+@2013|Best Lead Singer
+W Kevin Max (Audio Adrenaline);
+@2013|The Next Big Thing
+W Amanda Noelle;
+@2013|Fan Impact Award
+W Skillet;
+@2013|The Roadshow Award
+W Skillet;
+@2012|The Hook Award (Pop)
+W TobyMac;
+@2012|The Inspo Award (Contemporary)
+W Tenth Avenue North;
+@2012|The Encounter Award (Worship)
+W David Crowder*Band;
+@2012|The Vibe Award (Rap/Urban)
+W Lecrae;
+@2012|The BPM Award (Dance/Electronic)
+W Capital Kings;
+@2012|The Rawkfist Award (Rock/Alternative)
+W Thousand Foot Krutch;
+@2012|The Hardcore Award (Hard Rock/Metal)
+W Disciple;
+@2012|Album of the Year
+W TobyMac; Eye On It
+@2012|Song of the Year
+W for KING & COUNTRY; The Proof of Your Love
+@2012|Male Artist of the Year
+W Lecrae;
+@2012|Female Artist of the Year
+W Britt Nicole;
+@2012|Group of the Year
+W Tenth Avenue North;
+@2012|New Artist/Group of the Year
+W for KING & COUNTRY;
+@2012|Video of the Year
+W Audio Adrenaline; Kings & Queens
+@2012|The Relaunch Award (Comeback/Change)
+W Audio Adrenaline;
+@2012|Best Collaboration
+W Group 1 Crew & Chris August; He Said
+@2012|Best Indie Artist/Group
+W Thousand Foot Krutch;
+@2012|Best Cover Art
+W Tenth Avenue North; The Struggle
+@2012|Best Remake/Remix
+W Thousand Foot Krutch; Light Up the Sky (Solomon Olds Remix)
+@2012|Best Lyric Video
+W TobyMac; Me Without You
+@2012|Best Live Show
+W Switchfoot;
+@2012|Best Lecrae Collab
+W TobyMac feat. Lecrae; Forgiveness
+@2012|Fan Impact Award
+W TobyMac;
