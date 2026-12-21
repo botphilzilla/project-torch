@@ -184,6 +184,18 @@ def gem_cid(r):
         if m:
             return m.group(0)
     u = (r.get("channel_url") or "").strip()
+    key = os.environ.get("YOUTUBE_API_KEY", "")
+    m = re.search(r"youtube\.com/(@[\w.\-]+|user/[\w.\-]+)", u)
+    if key and m:  # channels.list forHandle / forUsername: 1 quota unit
+        h = m.group(1)
+        q = {"forHandle": h} if h.startswith("@") else {"forUsername": h.split("/", 1)[1]}
+        x = get("https://www.googleapis.com/youtube/v3/channels?" + urllib.parse.urlencode({"part": "id", "key": key, **q}))
+        try:
+            items = json.loads(x or "{}").get("items") or []
+        except ValueError:
+            items = []
+        if items:
+            return items[0]["id"]
     if re.search(r"youtube\.com/(@|c/|user/)", u):
         x = get(u.split("?")[0])
         m = re.search(r'"(?:channelId|externalId)":"(UC[\w-]{22})"', x or "")

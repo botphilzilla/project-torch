@@ -29,6 +29,7 @@ jobs:
       - name: Check YouTube channels Gemini suggested (data/gemini_channels/*.csv)
         env:
           CHANNELS_SECONDS: "900"
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/find_channels.py --gemini || echo "gemini channel check failed"
       - name: YouTube channels for artists who have none (verified against their Deezer songs)
         env:
