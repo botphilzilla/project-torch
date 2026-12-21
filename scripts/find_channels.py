@@ -104,6 +104,7 @@ def main():
             break
         name = a["artist"]
         tried += 1
+        ta = time.time()
         rec = {"key": a["key"], "channel_id": "", "kind": "-", "title": "", "checked": date.today().isoformat()}
         # 1. The artist's songs, from Deezer (exact name; exact capitals first)
         r = dz("/search/artist?" + urllib.parse.urlencode({"q": name, "limit": 10}))
@@ -154,6 +155,8 @@ def main():
                 DZ[a["key"]] = {"t": date.today().isoformat(), "dz": best[4]}
             found += 1
         old[a["key"]] = rec
+        if time.time() - ta > 20:
+            print(f"  slow: {name} took {time.time() - ta:.0f}s")
     save(old)
     dzp.write_text(json.dumps(DZ, separators=(",", ":"), sort_keys=True), encoding="utf-8")
     have = sum(1 for r in old.values() if r.get("kind") in ("own", "topic"))
