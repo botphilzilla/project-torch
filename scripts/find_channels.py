@@ -77,6 +77,10 @@ def save(rows):
 
 def apply():
     found = {k: r for k, r in load().items() if r.get("kind") in ("own", "topic") and re.fullmatch(r"UC[\w-]{22}", r.get("channel_id", ""))}
+    if GEM_OK.exists():
+        for r in csv.DictReader(open(GEM_OK, encoding="utf-8")):
+            if re.fullmatch(r"UC[\w-]{22}", r.get("channel_id", "")):
+                found.setdefault(r["key"], r)
     with open(ARTS, encoding="utf-8") as f:
         rd = csv.DictReader(f)
         cols, rows = rd.fieldnames, list(rd)
@@ -204,62 +208,91 @@ def gem_cid(r):
     return ""
 
 
+GEM_OK = ROOT / "data/gemini_channels_ok.csv"  # verified Gemini channels (own file, so it never clashes with the hourly finder)
+
+
+def gem_check(r, a, used):
+    """Returns (channel_id, reason); reason is "" when the channel is verified."""
+    cid = gem_cid(r)
+    if not cid:
+        return "", "no channel id"
+    if cid in used:
+        return cid, "channel already used by another artist (or blocked)"
+    name = a["artist"]
+    hits = [h for h in ((dz("/search/artist?" + urllib.parse.urlencode({"q": name, "limit": 10})) or {}).get("data") or []) if nrm(h.get("name")) == nrm(name)]
+    songs = set()
+    for h in hits[:3]:
+        songs |= {core({"a": name, "t": x.get("title", "")}) for x in (dz(f"/artist/{h['id']}/top?limit=50") or {}).get("data") or []}
+    songs.discard("")
+    own = {core({"a": name, "t": t}) for t in feed_titles(cid)}
+    own.discard("")
+    if not songs:
+        return cid, "artist not found on Deezer, check by hand"
+    if not own:
+        return cid, "channel has no public videos"
+    if not own & songs:
+        return cid, "no song titles match the artist's Deezer songs"
+    return cid, ""
+
+
 def gemini():
-    """Check channels Gemini suggested. Only a channel whose uploads share a song title with the
-    artist's Deezer songs is saved; everything else goes to data/gemini_channels_review.csv."""
+    """Check channels Gemini suggested (data/gemini_channels/*.csv), 8 at a time. Only a channel whose uploads share
+    a song title with the artist's Deezer songs goes to data/gemini_channels_ok.csv (applied by --apply);
+    everything else goes to data/gemini_channels_review.csv for Philip."""
+    from concurrent.futures import ThreadPoolExecutor
     if not GEM.exists():
         return
     arts = {r["key"]: r for r in csv.DictReader(open(ARTS, encoding="utf-8"))}
     used = {r["channel_id"] for r in arts.values() if r["channel_id"]} | blocked()
     old = load()
+    ok = {r["key"]: r for r in csv.DictReader(open(GEM_OK, encoding="utf-8"))} if GEM_OK.exists() else {}
     review = {r["key"]: r for r in csv.DictReader(open(GEM_REVIEW, encoding="utf-8"))} if GEM_REVIEW.exists() else {}
-    t0, ok, bad = time.time(), 0, 0
+    used |= {r["channel_id"] for r in ok.values()}
+    todo = []
     for f in sorted(GEM.glob("*.csv")):
         for r in csv.DictReader(open(f, encoding="utf-8-sig")):
             k = (r.get("key") or "").strip()
             a = arts.get(k)
-            if not a or a["channel_id"] or (old.get(k) or {}).get("kind") in ("own", "topic"):
+            if not a or a["channel_id"] or k in ok or (old.get(k) or {}).get("kind") in ("own", "topic"):
                 continue
             if k in review and review[k].get("src") == f.name:
                 continue
+            if not (r.get("channel_url") or r.get("channel_id") or "").strip():
+                review[k] = {"key": k, "artist": a["artist"], "channel_id": "", "channel_url": "", "gemini_note": r.get("note", ""), "reason": "Gemini found no channel", "src": f.name}
+                continue
+            todo.append((f.name, k, r, a))
+    t0, nok, nbad = time.time(), 0, 0
+
+    def save_all():
+        with open(GEM_OK, "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=["key", "channel_id", "kind", "checked"])
+            w.writeheader()
+            w.writerows(ok[k] for k in sorted(ok))
+        with open(GEM_REVIEW, "w", encoding="utf-8", newline="") as fh:
+            w = csv.DictWriter(fh, fieldnames=["key", "artist", "channel_id", "channel_url", "gemini_note", "reason", "src"])
+            w.writeheader()
+            w.writerows(review[k] for k in sorted(review))
+
+    with ThreadPoolExecutor(8) as ex:
+        for i in range(0, len(todo), 40):
             if time.time() - t0 > MAX_SECONDS:
                 break
-            cid = gem_cid(r)
-            why = ""
-            if not cid:
-                why = "no channel id"
-            elif cid in used:
-                why = "channel already used by another artist (or blocked)"
-            else:
-                name = a["artist"]
-                hits = [h for h in ((dz("/search/artist?" + urllib.parse.urlencode({"q": name, "limit": 10})) or {}).get("data") or []) if nrm(h.get("name")) == nrm(name)]
-                songs = set()
-                for h in hits[:3]:
-                    songs |= {core({"a": name, "t": x.get("title", "")}) for x in (dz(f"/artist/{h['id']}/top?limit=50") or {}).get("data") or []}
-                songs.discard("")
-                own = {core({"a": name, "t": t}) for t in feed_titles(cid)}
-                own.discard("")
-                if not songs:
-                    why = "artist not found on Deezer, check by hand"
-                elif not own:
-                    why = "channel has no public videos"
-                elif not own & songs:
-                    why = "no song titles match the artist's Deezer songs"
-            if why:
-                review[k] = {"key": k, "artist": a["artist"], "channel_id": cid, "channel_url": r.get("channel_url", ""), "gemini_note": r.get("note", "") or r.get("confidence", ""), "reason": why, "src": f.name}
-                bad += 1
-            else:
-                kind = "topic" if "topic" in (r.get("kind") or "").lower() else "own"
-                old[k] = {"key": k, "channel_id": cid, "kind": kind, "title": "gemini", "checked": date.today().isoformat()}
-                used.add(cid)
-                review.pop(k, None)
-                ok += 1
-    save(old)
-    with open(GEM_REVIEW, "w", encoding="utf-8", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["key", "artist", "channel_id", "channel_url", "gemini_note", "reason", "src"])
-        w.writeheader()
-        w.writerows(review[k] for k in sorted(review))
-    print(f"gemini channels: {ok} verified, {bad} sent to review")
+            chunk = todo[i:i + 40]
+            for (src, k, r, a), (cid, why) in zip(chunk, ex.map(lambda x: gem_check(x[2], x[3], used), chunk)):
+                if not why and cid in used:
+                    why = "channel already used by another artist (or blocked)"
+                if why:
+                    review[k] = {"key": k, "artist": a["artist"], "channel_id": cid, "channel_url": r.get("channel_url", ""), "gemini_note": r.get("note", "") or r.get("confidence", ""), "reason": why, "src": src}
+                    nbad += 1
+                else:
+                    ok[k] = {"key": k, "channel_id": cid, "kind": "topic" if "topic" in (r.get("kind") or "").lower() else "own", "checked": date.today().isoformat()}
+                    used.add(cid)
+                    review.pop(k, None)
+                    nok += 1
+            save_all()
+            print(f"  {i + len(chunk)}/{len(todo)} checked, {nok} verified so far")
+    save_all()
+    print(f"gemini channels: {nok} verified, {nbad} sent to review, {len(todo) - nok - nbad} left for the next run; {len(ok)} verified in all")
 
 
 if __name__ == "__main__":
