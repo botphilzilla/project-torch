@@ -786,11 +786,13 @@ function gBestLocal(g,score){let b={};try{b=JSON.parse(localStorage.getItem('tor
 // Song samples for Guess the Artist: Deezer's free 30-second previews (JSONP, no key)
 let GAU=null;const GPV={};
 function gStop(){if(GAU){GAU.pause();GAU=null}}
-function gSample([a,t],btn){gStop();const k=a+'|'+t;const play=u=>{if(!u){if(btn){btn.textContent='No sample for this one';btn.disabled=true}return}gStop();GAU=new Audio(u);GAU.volume=.8;GAU.play().then(()=>{if(btn)btn.textContent='🔊 Playing… tap to replay'}).catch(()=>{if(btn)btn.textContent='🔊 Tap to hear a sample'})};
-  if(k in GPV){play(GPV[k]);return}if(btn)btn.textContent='Loading sample…';const cb='gdz'+Math.random().toString(36).slice(2);const sc=document.createElement('script');
-  const clean=String(t).replace(/\s*[\(\[].*?[\)\]]/g,'').replace(/["]/g,'');
-  window[cb]=j=>{delete window[cb];sc.remove();const L=(j&&j.data)||[];const f=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');const hit=L.find(x=>f(x.artist&&x.artist.name)===f(a)&&x.preview)||L.find(x=>x.preview&&f(x.artist&&x.artist.name).includes(f(a).slice(0,5)));GPV[k]=hit?hit.preview:'';play(GPV[k])};
-  sc.src='https://api.deezer.com/search?q='+encodeURIComponent(`artist:"${a}" track:"${clean}"`)+'&limit=5&output=jsonp&callback='+cb;sc.onerror=()=>{delete window[cb];GPV[k]='';play('')};document.head.appendChild(sc)}
+// Deezer 30-second preview for an artist + song (JSONP; cached in GPV). Resolves to '' when there is none.
+function gPrev(a,t){const k=a+'|'+t;if(k in GPV)return Promise.resolve(GPV[k]);return new Promise(res=>{const cb='gdz'+Math.random().toString(36).slice(2);const sc=document.createElement('script');
+  const clean=String(t).replace(/\s*[\(\[].*?[\)\]]/g,'').replace(/["]/g,'');let done=false;const fin=u=>{if(done)return;done=true;delete window[cb];sc.remove();GPV[k]=u;res(u)};
+  window[cb]=j=>{const L=(j&&j.data)||[];const f=x=>String(x||'').toLowerCase().replace(/[^a-z0-9]/g,'');const hit=L.find(x=>f(x.artist&&x.artist.name)===f(a)&&x.preview)||L.find(x=>x.preview&&f(x.artist&&x.artist.name).includes(f(a).slice(0,5)));fin(hit?hit.preview:'')};
+  sc.src='https://api.deezer.com/search?q='+encodeURIComponent(`artist:"${a}" track:"${clean}"`)+'&limit=5&output=jsonp&callback='+cb;sc.onerror=()=>fin('');setTimeout(()=>fin(''),8000);document.head.appendChild(sc)})}
+function gSample([a,t],btn){gStop();const play=u=>{if(!u){if(btn){btn.textContent='No sample for this one';btn.disabled=true}return}gStop();GAU=new Audio(u);GAU.volume=.8;GAU.play().then(()=>{if(btn)btn.textContent='🔊 Playing… tap to replay'}).catch(()=>{if(btn)btn.textContent='🔊 Tap to hear a sample'})};
+  if(btn&&!((a+'|'+t) in GPV))btn.textContent='Loading sample…';gPrev(a,t).then(play)}
 /* Quiz engine for trivia, weekly and artist: items [{q,a,w,img,after}] */
 function gQuiz(g,items,title,onEnd){let i=0,score=0,right=0,t0=0,tm=null;const head=`<a class="back" href="#games">← Games</a><div class="vh"><div><h2>${title}</h2></div></div>`;
   const show=()=>{clearInterval(tm);gStop();if(st.v!=='games')return;if(i>=items.length){view.innerHTML=head+gEnd(g,score,`${right} of ${items.length} right.`)+gBoard(g);gBoardWire(g);gSave(g,score);document.getElementById('gagain').onclick=onEnd;return}
@@ -830,11 +832,15 @@ function gHigher(){const P=gPool();if(P.length<10){view.innerHTML='<p class="emp
       if(ok){streak++;document.getElementById('gafter').innerHTML=`<p class="gres">✅ Right! Streak ${streak}.</p><button class="btn p" type="button" id="gnext">Next</button>`;document.getElementById('gnext').onclick=()=>{a=b;round()}}
       else{const sc=Math.min(500,streak);setTimeout(()=>{if(st.v!=='games')return;view.innerHTML=`<a class="back" href="#games">← Games</a>`+gEnd('higher',sc,`Your streak: ${streak}. ${esc(songName(b))} has ${fmt(b.v)} views.`)+gBoard('higher');gBoardWire('higher');gSave('higher',sc);document.getElementById('gagain').onclick=gHigher},900)}})};round()}
 function gArtist(){const P=gPool().filter(x=>x.a&&!/various/i.test(x.a));if(P.length<40){view.innerHTML='<p class="empty">Songs are loading…</p>';return}
-  const top=shuf(P.slice(0,300)).filter((x,i,l)=>l.findIndex(y=>y.k===x.k)===i).slice(0,10);
-  const items=top.map(x=>{const same=shuf([...new Set(P.filter(y=>y.k!==x.k&&(y.g===x.g)).map(y=>y.a))]).filter(n=>n!==x.a).slice(0,3);const w=same.length===3?same:shuf([...new Set(P.map(y=>y.a))].filter(n=>n!==x.a)).slice(0,3);
+  // Philip (Dec 21): a song is only asked about when it has a playable sample; artists without one can still be wrong answers.
+  const cand=shuf(P.slice(0,300)).filter((x,i,l)=>l.findIndex(y=>y.k===x.k)===i);
+  const mk=top=>top.map(x=>{const same=shuf([...new Set(P.filter(y=>y.k!==x.k&&(y.g===x.g)).map(y=>y.a))]).filter(n=>n!==x.a).slice(0,3);const w=same.length===3?same:shuf([...new Set(P.map(y=>y.a))].filter(n=>n!==x.a)).slice(0,3);
     return {q:`Who sings "${songName(x)}"?`,a:x.a,w,snd:[x.a,songName(x)],after:`<a href="${SPG(x)}">Open the song page</a>`}});
   view.innerHTML=`<a class="back" href="#games">← Games</a><div class="vh"><div><h2>🎤 Guess the Artist</h2><p>10 US songs from the TORCH charts. Listen to the sample and pick who sings it. 15 seconds a song.</p></div></div><p><button class="btn p" type="button" id="gstart">Start</button></p>`+gBoard('artist');gBoardWire('artist');
-  document.getElementById('gstart').onclick=()=>gQuiz('artist',items,'🎤 Guess the Artist',gArtist)}
+  document.getElementById('gstart').onclick=async e=>{const b=e.target;b.disabled=true;b.textContent='Finding songs with a sample…';const top=[];
+    for(let i=0;i<cand.length&&top.length<10&&i<80;i+=8){const part=cand.slice(i,i+8);const u=await Promise.all(part.map(x=>gPrev(x.a,songName(x))));part.forEach((x,j)=>{if(u[j]&&top.length<10)top.push(x)});if(st.v!=='games')return}
+    if(top.length<5){b.disabled=false;b.textContent='Start';view.insertAdjacentHTML('beforeend','<p class="note">Couldn&#39;t load song samples right now. Try again in a moment.</p>');return}
+    gQuiz('artist',mk(top),'🎤 Guess the Artist',gArtist)}}
 /* Manna Catch: an original phone game. Drag (or arrow keys) to move the basket. */
 function gManna(){view.innerHTML=`<a class="back" href="#games">← Games</a><div class="vh"><div><h2>🍞 Manna Catch</h2><p>Drag the basket to catch the manna (10 points) and golden quail (50). Dodge the stones: 3 hits and it&#39;s over. It gets faster as you go.</p></div></div>
   <div class="mwrap"><canvas id="mc" width="360" height="480" aria-label="Manna Catch game"></canvas><div class="mov" id="mov"><button class="btn p" type="button" id="gstart">▶ Play</button></div></div><div id="gafter"></div>`+gBoard('manna');gBoardWire('manna');
