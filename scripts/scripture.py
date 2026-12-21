@@ -340,6 +340,26 @@ def supabase_edits():
     return rows if isinstance(rows, list) else []
 
 
+def version_texts(X):
+    """Same verses as "text" in each other Bible version (site/bible/<code>/text.json), so song pages and the verse
+    of the day can quote the visitor's chosen version (BSB etc.). Verses a version lacks fall back to the KJV on the site."""
+    for d in sorted((ROOT / "site/bible").iterdir()):
+        if not (d.is_dir() and (d / "0.json").exists()):
+            continue
+        books, out = {}, {}
+        for k in X:
+            b, c, v = (int(n) for n in k.split("."))
+            if b not in books:
+                books[b] = json.loads((d / f"{b}.json").read_text(encoding="utf-8")) if (d / f"{b}.json").exists() else []
+            try:
+                t = books[b][c - 1][v - 1]
+            except IndexError:
+                t = ""
+            if t:
+                out[k] = t
+        (d / "text.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+
+
 def main():
     bible = json.loads((ROOT / "data/bible/kjv.json").read_text(encoding="utf-8"))
     songs = everything(charting())
@@ -515,6 +535,7 @@ def main():
                     X[f"{b}.{c}.{n}"] = bible[b][c - 1][n - 1]
     OUT.write_text(json.dumps({"asof": today, "sermons": SM, "books": [[c, n, len(bible[i]), alt] for i, (c, n, alt) in enumerate(BOOKS)],
                                "topics": TOPICS, "songs": S, "text": X}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    version_texts(X)
     tagged = sum(1 for c in cache.values() if c.get("v"))
     print(f"scripture: {got} songs read by Claude from last batch, {sent} sent tonight, {tagged} songs with verses, "
           f"{len(S)} video ids on the site, {len(SM)} sermons with a passage" + ("" if KEY else " (no ANTHROPIC_API_KEY: titles only)"))

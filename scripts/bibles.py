@@ -11,6 +11,8 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "https://raw.githubusercontent.com/seven1m/open-bibles/master/"
 # code, file, short name, full name, language (as TORCH names it), browser language codes
 VERSIONS = [
+    # English: no browser languages, so KJV stays the default for English visitors (Philip, Dec 21)
+    ("bsb", "eng-bsb.usfx.xml", "BSB", "Berean Standard Bible (English)", "English", []),
     ("rv1909", "spa-rv1909.usfx.xml", "RV1909", "Reina-Valera 1909", "Spanish", ["es"]),
     ("bpm", "por-bpm.usfx.xml", "BPM", "Bíblia Portuguesa Mundial", "Portuguese", ["pt"]),
     ("lut1912", "deu-luther1912.osis.xml", "LUT1912", "Lutherbibel 1912", "German", ["de"]),
@@ -110,7 +112,7 @@ def main(only=None):
         x = urllib.request.urlopen(BASE + f, timeout=120).read().decode("utf-8-sig", "ignore")
         bible, names = [[] for _ in range(66)], [""] * 66
         (parse_usfx if ".usfx." in f else parse_osis if ".osis." in f else parse_zefania)(x, bible, names)
-        if bl[0] in BOOKS:
+        if bl and bl[0] in BOOKS:
             names = BOOKS[bl[0]].split("|")
         n = sum(1 for b in bible for c in b for v in c if v)
         nt = sum(1 for b in bible[:39] for c in b for v in c if v) < 1000
