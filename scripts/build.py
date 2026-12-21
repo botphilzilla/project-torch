@@ -108,6 +108,8 @@ def remap_hubs(artists, snaps):
     someone we don't track yet, to a new profile for that artist. Channels that post their own
     music under titles like "Song | Christian EDM" are artists, not hubs."""
     hubs = {k for k, a in artists.items() if a.get("hub")}
+    sp = ROOT / "data/discover_skip.txt"  # never-add names never get an auto profile either (artist audit, Dec 20)
+    skip = {nrm(l) for l in sp.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if sp.exists() else set()
     names = {}
     for k, a in artists.items():
         if k not in hubs:
@@ -126,6 +128,8 @@ def remap_hubs(artists, snaps):
         if len(parts) == 2:
             first = CRED.split(parts[0].strip())[0].strip(" []()")
             n = nrm(first)
+            if n in skip or re.search(r"podcast|folge|episode|serie\b|predigt|andacht", t, re.I):
+                return None
             if 3 <= len(n) <= 30 and not re.search(r"\bmix\b|album|playlist|hour|\d{4}", first, re.I):
                 key = "x-" + n
                 if key not in artists:

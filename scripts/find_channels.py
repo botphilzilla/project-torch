@@ -27,6 +27,13 @@ COLS = ["key", "channel_id", "kind", "title", "checked"]
 BUDGET = int(os.environ.get("CHANNELS_BUDGET", "150"))
 MAX_SECONDS = int(os.environ.get("CHANNELS_SECONDS", "900"))
 RETRY_DAYS = 30
+BLOCK = ROOT / "data/channel_block.txt"  # wrong channels found in the artist audit: never matched again
+
+
+def blocked():
+    if not BLOCK.exists():
+        return set()
+    return {l.split("#")[0].strip() for l in BLOCK.read_text(encoding="utf-8").splitlines() if l.split("#")[0].strip()}
 SUFFIX = ("", "topic", "music", "official", "officialmusic", "vevo", "tv", "oficial")
 
 
@@ -73,7 +80,7 @@ def apply():
     with open(ARTS, encoding="utf-8") as f:
         rd = csv.DictReader(f)
         cols, rows = rd.fieldnames, list(rd)
-    used = {r["channel_id"] for r in rows if r["channel_id"]}
+    used = {r["channel_id"] for r in rows if r["channel_id"]} | blocked()
     n = 0
     for r in rows:
         x = found.get(r["key"])
@@ -92,7 +99,7 @@ def apply():
 
 def main():
     arts = [r for r in csv.DictReader(open(ARTS, encoding="utf-8")) if not r["channel_id"] and not r.get("hub")]
-    used = {r["channel_id"] for r in csv.DictReader(open(ARTS, encoding="utf-8")) if r["channel_id"]}
+    used = {r["channel_id"] for r in csv.DictReader(open(ARTS, encoding="utf-8")) if r["channel_id"]} | blocked()
     old = load()
     dzp = ROOT / "data/disco_dz.json"
     DZ = json.loads(dzp.read_text(encoding="utf-8")) if dzp.exists() else {}
