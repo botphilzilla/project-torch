@@ -60,7 +60,22 @@ def feed_titles(cid):
             out += [re.sub(r"&amp;", "&", t) for t in re.findall(r"<entry>.*?<title>([^<]*)</title>", x, re.S)]
         if len(out) >= 30:
             break
+    key = os.environ.get("YOUTUBE_API_KEY", "")
+    if not out and key and re.fullmatch(r"UC[\w-]{22}", cid or ""):
+        # YouTube's RSS feeds often answer nothing to GitHub's servers: ask the API (playlistItems, 1 quota unit)
+        x = get("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(
+            {"part": "snippet", "playlistId": "UU" + cid[2:], "maxResults": 50, "key": key}))
+        try:
+            j = json.loads(x or "{}")
+            out = [i["snippet"]["title"] for i in (j.get("items") or [])]
+            if "items" in j:  # a real answer (not a quota error): an empty channel really is empty
+                API_USED.add(cid)
+        except (ValueError, KeyError):
+            out = []
     return out
+
+
+API_USED = set()
 
 
 def load():
@@ -231,7 +246,7 @@ def gem_check(r, a, used):
     if not by:
         return cid, "artist not found on Deezer, check by hand", None
     if not own:
-        return cid, "channel has no public videos", None
+        return cid, "channel has no public videos" + (" (API)" if cid in API_USED else ""), None
     # The Deezer artist whose songs match the channel is the right one (same-name artists are common, like Bodie)
     best = max(by, key=lambda i: len(own & by[i]))
     if not own & by[best]:
@@ -292,8 +307,8 @@ def gemini():
             a = arts.get(k)
             if not a or a["channel_id"] or k in ok or (old.get(k) or {}).get("kind") in ("own", "topic"):
                 continue
-            if k in review and review[k].get("src") == f.name:
-                continue
+            if k in review and review[k].get("src") == f.name and review[k].get("reason") != "channel has no public videos":
+                continue  # (that reason came from empty RSS answers, so it is checked again through the API once)
             if not (r.get("channel_url") or r.get("channel_id") or "").strip():
                 review[k] = {"key": k, "artist": a["artist"], "channel_id": "", "channel_url": "", "gemini_note": r.get("note", ""), "reason": "Gemini found no channel", "src": f.name}
                 continue
