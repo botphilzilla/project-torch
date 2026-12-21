@@ -808,6 +808,25 @@ null
 ],
 "t": "CityWorship: Washed// Amos Ang @City Harvest Church"
 },
+"IGWem-ov-uo": {
+"k": "christ-the-servant-catholic-church",
+"p": "2026-12-12",
+"s": [
+[
+"Missa Emmanuel, adapt",
+"Richard Proulx",
+"",
+null
+],
+[
+"Thomas Helmore, 1911—1890; acc",
+"Richard Proulx",
+"",
+null
+]
+],
+"t": "Online Mass: Third Sunday of Advent, December 13, 2026"
+},
 "IM0l7eMldMA": {
 "k": "saddleback-church",
 "p": "2026-11-26",
@@ -888,6 +907,68 @@ null
 ],
 "t": "The Greg Laurie Christmas Special | ft For King & Country"
 },
+"Iqqj6PQeahQ": {
+"k": "immanuel-presbyterian-deland",
+"p": "2026-10-04",
+"s": [
+[
+"How Great Thou Art",
+"",
+"",
+330
+],
+[
+"Before the Throne of God Above",
+"",
+"",
+971
+],
+[
+"Doxology",
+"",
+"",
+1315
+],
+[
+"There Is A Redeemer",
+"",
+"",
+2941
+],
+[
+"Amazing Grace",
+"",
+"",
+4245
+]
+],
+"t": "Death & Taxes — October 4, 2026"
+},
+"Irk3koOjDAA": {
+"k": "napa-united-methodist-church",
+"p": "2026-11-01",
+"s": [
+[
+"For All the Saints",
+"William H. How and Ralph Vaughan Williams Public Domain",
+"",
+null
+],
+[
+"I Come With Joy Words Brian Wren, Harmony",
+"Charles H. Webb",
+"",
+null
+],
+[
+"Lift Every Voice and Sing",
+"James Weldon Johnson and J. Rosamond Johnson Public Domain",
+"",
+null
+]
+],
+"t": "Worship for November 1 at Napa Methodist Church"
+},
 "J9-eBj5Q2yc": {
 "k": "city-harvest-church",
 "p": "2026-12-17",
@@ -900,6 +981,37 @@ null
 ]
 ],
 "t": "CityWorship: Good Times // Renata Triani @City Harvest Church"
+},
+"JNyRI6BagnI": {
+"k": "concord-baptist-farmville",
+"p": "2026-12-06",
+"s": [
+[
+"Words",
+"James Montgomery (1816)",
+"",
+null
+],
+[
+"Music",
+"Henry Thomas Smart",
+"",
+null
+],
+[
+"Music adapted from tune",
+"Felix Mendelssohn",
+"",
+null
+],
+[
+"Written",
+"R. Fisher Boyce and Adger M. Pace",
+"",
+null
+]
+],
+"t": "Sunday December 6, 2026"
 },
 "Jggzf-oi9e0": {
 "k": "palma-ceia-presbyterian-church",
@@ -964,6 +1076,155 @@ null
 ],
 "t": "Congregational Carol 119 | “Hark! The Herald Angels Sing” | MENDELSSOHN/arr. Willcocks"
 },
+"KjEsPDVk5qw": {
+"k": "grace-hills-church",
+"p": "2026-10-04",
+"s": [
+[
+"Thank God I’m Free",
+"",
+"",
+0
+],
+[
+"The Lord Is With Me",
+"",
+"",
+685
+],
+[
+"It Is Well With My Soul",
+"",
+"",
+3352
+]
+],
+"t": "When I Have Questions That I Can't Answer"
+},
+"KlMWS4E0tys": {
+"k": "hope-city-church-staunton",
+"p": "2024-06-09",
+"s": [
+[
+"Used",
+"Permission. CCLI Streaming License #1478348",
+"",
+null
+],
+[
+"Redeemed",
+"the Blood of the Lamb (feat. Sean Carter, Melanie Tierce & David Gentiles)” Artist People & Songs; Composer Sean Carter, Melanie Tierce, David Gentiles, Will Ya",
+"",
+null
+]
+],
+"t": "06/09/24 - Calvary Assembly of God Live Service"
+},
+"LE3Fwm6aIug": {
+"k": "immanuel-presbyterian-deland",
+"p": "2026-09-20",
+"s": [
+[
+"How Deep the Father’s Love For Us",
+"",
+"",
+732
+],
+[
+"Turn Your Eyes upon Jesus",
+"",
+"",
+1465
+],
+[
+"Doxology",
+"",
+"",
+1584
+],
+[
+"Be Thou My Vision",
+"",
+"",
+3635
+]
+],
+"t": "Listen to Him — September 20, 2026"
+},
+"LIA0VGvolRM": {
+"k": "concord-baptist-farmville",
+"p": "2026-12-12",
+"s": [
+[
+"Written",
+"Johnny Marks",
+"",
+null
+],
+[
+"Words and Music",
+"Lloyd Larson",
+"",
+null
+],
+[
+"Words",
+"Michael Card",
+"",
+null
+],
+[
+"Words & Music",
+"David Meece",
+"",
+null
+],
+[
+"Accompaniment track",
+"the Brooklyn Tabernacle Choir",
+"",
+null
+],
+[
+"Antioch” (tune) arranged",
+"Lowell Mason",
+"",
+null
+]
+],
+"t": "Sunday, December 6, 2026:  Evening Christmas Program"
+},
+"M04YsiTTrO0": {
+"k": "trinity-church-boyertown",
+"p": "2026-12-13",
+"s": [
+[
+"Charles Wesley",
+"Rowland Hugh Prichard",
+"272136",
+null
+],
+[
+"Josiah Gilbert Holland",
+"Karl Pomeroy Harrington",
+"31982",
+null
+],
+[
+"John Mason Neale",
+"Thomas Helmore",
+"31669",
+null
+],
+[
+"Henry Thomas Smart",
+"James Montgomery",
+"",
+null
+]
+],
+"t": "Morning Worship Service December 13, 2026"
+},
 "MEgPP9mnZHA": {
 "k": "city-harvest-church",
 "p": "2026-12-10",
@@ -977,19 +1238,44 @@ null
 ],
 "t": "Emerge: Hallé (Psalm 8) // Emma Gee @City Harvest Church"
 },
+"MIPFmAS-9oM": {
+"k": "trinity-church-boyertown",
+"p": "2026-09-27",
+"s": [
+[
+"Words and music",
+"Graham Kendrick",
+"",
+null
+],
+[
+"Music",
+"George Frederick Handel",
+"1390",
+null
+]
+],
+"t": "Morning Worship Service September 27, 2026"
+},
 "M_cVy11g_vw": {
 "k": "napa-united-methodist-church",
 "p": "2026-12-20",
 "s": [
 [
 "Hope Waits For Us At Advent",
-"",
+"Amanda Udis-Kessler",
 "",
 null
 ],
 [
 "O Come, All Ye Faithful",
+"John F. Wade Public Domain",
 "",
+null
+],
+[
+"Joy To the World arr. Richard Proulx Music",
+"G.F. Handel Words by Isaac Watts",
 "",
 null
 ],
@@ -1039,6 +1325,37 @@ null
 ],
 "t": "All Good Things | Part 2 | Andy Stanley"
 },
+"NLpWY5WUdeM": {
+"k": "napa-united-methodist-church",
+"p": "2026-11-29",
+"s": [
+[
+"O Come, Emmanuel",
+"Elaine Hagenberg",
+"",
+null
+],
+[
+"Come Thou Long Expected Jesus",
+"Charles Wesley and Rowland H. Prichard Public Domain",
+"",
+null
+],
+[
+"Hope Waits For Us At Advent",
+"Amanda Udis-Kessler",
+"",
+null
+],
+[
+"Lift Up Your Heads, Ye Mighty Gates",
+"Georg Weissel, trans. By Catherine Winkworth Public Domain",
+"",
+null
+]
+],
+"t": "Worship for November 29at Napa United Methodist Church"
+},
 "OFfIBnP0anI": {
 "k": "north-point",
 "p": "2026-12-14",
@@ -1069,6 +1386,25 @@ null
 ]
 ],
 "t": "The Christmas Question | Part 2 | Andy Stanley"
+},
+"OwZ0ncx3C1c": {
+"k": "hope-city-church-staunton",
+"p": "2026-06-28",
+"s": [
+[
+"Used",
+"Permission. CCLI Streaming License #1478348",
+"",
+null
+],
+[
+"Redeemed",
+"the Blood of the Lamb (feat. Sean Carter, Melanie Tierce & David Gentiles)” Artist People & Songs; Composer Sean Carter, Melanie Tierce, David Gentiles, Will Ya",
+"",
+null
+]
+],
+"t": "6/28/26 - Hope City Church Live Service"
 },
 "PMnhnot4vsA": {
 "k": "washington-national-cathedral",
@@ -1173,6 +1509,19 @@ null
 ]
 ],
 "t": "Christmas and the Impossible | Dr John Cross | Sunday Service | The Brooklyn Tabernacle"
+},
+"QOR9uqhzRnU": {
+"k": "groveport-united-methodist-church",
+"p": "2026-12-20",
+"s": [
+[
+"Prelude Music Played",
+"Nancy Wilkerson",
+"",
+null
+]
+],
+"t": "Good Christian Men, Rejoice"
 },
 "RMKuApmPWj8": {
 "k": "heritage-baptist-arlington",
