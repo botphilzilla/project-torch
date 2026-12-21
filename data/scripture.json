@@ -25550,6 +25550,23 @@
 }
 ]
 },
+"m:brandyin:aftertherainchristmasep": {
+"a": "BrandyIn",
+"d": "2026-12-21",
+"ids": [
+"MLVSWGPoOuY"
+],
+"k": "brandyin",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 78,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "BrandyIn - After The Rain Christmas EP (Music Visualizer)",
+"tp": [],
+"v": []
+},
 "m:brandyin:gameboy": {
 "a": "BrandyIn",
 "d": "2026-12-21",
@@ -34301,6 +34318,40 @@
 "tp": [],
 "v": []
 },
+"m:cesarebonizzi:alleluiavideofratellodisanguecom": {
+"a": "Cesare Bonizzi",
+"d": "2026-12-21",
+"ids": [
+"-vYeAHgzMZg"
+],
+"k": "cesarebonizzi",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 57,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "ALLELUIA video (fratellodisangue.com)",
+"tp": [],
+"v": []
+},
+"m:cesarebonizzi:annunciodeipastoriivideofratellodisanguecom": {
+"a": "Cesare Bonizzi",
+"d": "2026-12-21",
+"ids": [
+"g_7-1imC_R0"
+],
+"k": "cesarebonizzi",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 42,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "ANNUNCIO dei PASTORIi video (fratellodisangue.com)",
+"tp": [],
+"v": []
+},
 "m:cesarebonizzi:chiesaesserechiesavideofratellodisanguecom": {
 "a": "Cesare Bonizzi",
 "d": "2026-12-21",
@@ -34332,6 +34383,23 @@
 "src": "ai",
 "sum": "",
 "t": "CRISTIANESIMO e Religione  VIDEO (fratellodisangue.com)",
+"tp": [],
+"v": []
+},
+"m:cesarebonizzi:croceteologovitalevideofratellodisanguecom": {
+"a": "Cesare Bonizzi",
+"d": "2026-12-21",
+"ids": [
+"4C0VPMxb4zE"
+],
+"k": "cesarebonizzi",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 47,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "CROCE TeoLOGO VITALE video (fratellodisangue.com)",
 "tp": [],
 "v": []
 },
@@ -34369,6 +34437,23 @@
 "tp": [],
 "v": []
 },
+"m:cesarebonizzi:festaferieferialevideofratellodisanguecom": {
+"a": "Cesare Bonizzi",
+"d": "2026-12-21",
+"ids": [
+"d48S_sYhiLg"
+],
+"k": "cesarebonizzi",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 70,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "FESTA..Ferie...Feriale!? VIDEO (fratellodisangue.com)",
+"tp": [],
+"v": []
+},
 "m:cesarebonizzi:ilseminatorevideofratellodisanguecom": {
 "a": "Cesare Bonizzi",
 "d": "2026-12-21",
@@ -34383,6 +34468,74 @@
 "src": "ai",
 "sum": "",
 "t": "IL SEMINATORE video  (fratello di sangue com)",
+"tp": [],
+"v": []
+},
+"m:cesarebonizzi:penitenzaveravideofratellodisanguecom": {
+"a": "Cesare Bonizzi",
+"d": "2026-12-21",
+"ids": [
+"JZgrJlvCFfc"
+],
+"k": "cesarebonizzi",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 51,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "PENITENZA vera VIDEO (fratellodisangue.com)",
+"tp": [],
+"v": []
+},
+"m:cesarebonizzi:resurrezioneressurrexitvideofratellodisanguecom": {
+"a": "Cesare Bonizzi",
+"d": "2026-12-21",
+"ids": [
+"0Y3w3xpaj-E"
+],
+"k": "cesarebonizzi",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 39,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "RESURREZIONE-Ressurrexit VIDEO (fratellodisangue.com)",
+"tp": [],
+"v": []
+},
+"m:cesarebonizzi:stabilitasemprevideofratellodisanguecom": {
+"a": "Cesare Bonizzi",
+"d": "2026-12-21",
+"ids": [
+"uEBle-JiyVE"
+],
+"k": "cesarebonizzi",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 52,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "STABILITA' Sempre VIDEO (fratellodisangue.com)",
+"tp": [],
+"v": []
+},
+"m:cesarebonizzi:vitavivaeveramortevideofratellodisanguecom": {
+"a": "Cesare Bonizzi",
+"d": "2026-12-21",
+"ids": [
+"v2TpIzzxwuc"
+],
+"k": "cesarebonizzi",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 83,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "VITA viva E vera MORTE video (fratellodisangue.com)",
 "tp": [],
 "v": []
 },
@@ -47558,6 +47711,23 @@
 "tp": [],
 "v": []
 },
+"m:danielsaad:faithpt2withtellyk": {
+"a": "Daniel Saad",
+"d": "2026-12-21",
+"ids": [
+"XnwJ2FZbayU"
+],
+"k": "danielsaad",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 83,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Daniel Saad - Faith pt. 2 with Telly K",
+"tp": [],
+"v": []
+},
 "m:danielsaad:followinggod": {
 "a": "Daniel Saad",
 "d": "2026-12-21",
@@ -54110,6 +54280,57 @@
 "tp": [],
 "v": []
 },
+"m:dericksing:christthesaviourofmenfreestylevideo": {
+"a": "Dericksing",
+"d": "2026-12-21",
+"ids": [
+"RXnzc4Um4XY"
+],
+"k": "dericksing",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 65,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Dericksing - Christ the saviour of men freestyle video.",
+"tp": [],
+"v": []
+},
+"m:dericksing:dericksonaminutewithgodfreestlevideo": {
+"a": "Dericksing",
+"d": "2026-12-21",
+"ids": [
+"z7rXn6NIOjw"
+],
+"k": "dericksing",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 90,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Derickson-A minute with God freestle video",
+"tp": [],
+"v": []
+},
+"m:dericksing:dericksonamomentwiththelord": {
+"a": "Dericksing",
+"d": "2026-12-21",
+"ids": [
+"p7i363Zp9A0"
+],
+"k": "dericksing",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 55,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Derickson - A moment with the lord",
+"tp": [],
+"v": []
+},
 "m:dericksing:dericksonamsavedfreestylevideo": {
 "a": "Dericksing",
 "d": "2026-12-21",
@@ -54141,6 +54362,23 @@
 "src": "ai",
 "sum": "",
 "t": "Derickson - Be my light freestyle",
+"tp": [],
+"v": []
+},
+"m:dericksing:dericksonhediditfreestylevideo": {
+"a": "Dericksing",
+"d": "2026-12-21",
+"ids": [
+"1UVG_xKSIyY"
+],
+"k": "dericksing",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 67,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Derickson - He did it freestyle video",
 "tp": [],
 "v": []
 },
@@ -54210,6 +54448,23 @@
 "src": "ai",
 "sum": "",
 "t": "Like God feat Misfts D'artiste",
+"tp": [],
+"v": []
+},
+"m:dericksing:yeshuaaaadrillrapcover": {
+"a": "Dericksing",
+"d": "2026-12-21",
+"ids": [
+"j_GLqL-FQwg"
+],
+"k": "dericksing",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 54,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Dericksing - Yeshuaaaa drill rap cover.",
 "tp": [],
 "v": []
 },
@@ -54312,6 +54567,23 @@
 "src": "ai",
 "sum": "",
 "t": "Dernier Rempart - Renaissance.wmv",
+"tp": [],
+"v": []
+},
+"m:despertar:projetonodesertowmv": {
+"a": "Despertar",
+"d": "2026-12-21",
+"ids": [
+"90L27Sm77es"
+],
+"k": "despertar",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 35,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Despertar - Projeto no deserto .wmv",
 "tp": [],
 "v": []
 },
@@ -59968,6 +60240,23 @@
 "src": "ai",
 "sum": "",
 "t": "#4 MAKAN AYAM DENGAN SAYUR KOL - PUBG MOBILE FUNNY MOMENT INDONESIA",
+"tp": [],
+"v": []
+},
+"m:eins:alicemontagemobilelegend1bestmoment": {
+"a": "Eins",
+"d": "2026-12-21",
+"ids": [
+"G-xRNVKql3A"
+],
+"k": "eins",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 67,
+"song": false,
+"src": "ai",
+"sum": "",
+"t": "Alice Montage Mobile Legend #1 - Best Moment",
 "tp": [],
 "v": []
 },
@@ -71353,6 +71642,23 @@
 "tp": [],
 "v": []
 },
+"m:femijacobs:praywithmewearehealed": {
+"a": "Femi Jacobs",
+"d": "2026-12-21",
+"ids": [
+"-ZxS3PdABEc"
+],
+"k": "femijacobs",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 98,
+"song": false,
+"src": "ai",
+"sum": "",
+"t": "Pray With Me - We Are Healed!",
+"tp": [],
+"v": []
+},
 "m:fernandabrum:nadamaisimportaclipeoficial": {
 "a": "Fernanda Brum",
 "d": "2026-12-21",
@@ -76423,6 +76729,23 @@
 "src": "ai",
 "sum": "",
 "t": "Fresh caps ft Bosko - 1st October, 2026 (Official Audio)",
+"tp": [],
+"v": []
+},
+"m:freshcaps:birthday": {
+"a": "Fresh Caps",
+"d": "2026-12-21",
+"ids": [
+"XgoTSfFO3aY"
+],
+"k": "freshcaps",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 51,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Fresh caps - Birthday (Official Audio)",
 "tp": [],
 "v": []
 },
@@ -97917,6 +98240,23 @@
 "tp": [],
 "v": []
 },
+"m:helenyawson:meettheteamnanabeyinofori": {
+"a": "Helen Yawson",
+"d": "2026-12-21",
+"ids": [
+"yl8NhezOSvU"
+],
+"k": "helenyawson",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 72,
+"song": false,
+"src": "ai",
+"sum": "",
+"t": "Meet The Team || Nana Beyin Ofori",
+"tp": [],
+"v": []
+},
 "m:helenyawson:metallawah": {
 "a": "Helen Yawson",
 "d": "2026-12-21",
@@ -107965,6 +108305,23 @@
 "tp": [],
 "v": []
 },
+"m:influencia:tenemosfechaparallegofamilia": {
+"a": "Influencia",
+"d": "2026-12-21",
+"ids": [
+"Kv-cNwYqAdY"
+],
+"k": "influencia",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 77,
+"song": false,
+"src": "ai",
+"sum": "",
+"t": "¡Tenemos fecha para Llegó Familia! - Influencia & Alejo Navarro - 14 de diciembre",
+"tp": [],
+"v": []
+},
 "m:influencia:tuamor": {
 "a": "Influencia",
 "d": "2026-12-21",
@@ -108184,6 +108541,23 @@
 "src": "ai",
 "sum": "",
 "t": "Informants Worship || Show Me (Official Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:informants:takemeuprisingtrackbytrack": {
+"a": "Informants",
+"d": "2026-12-21",
+"ids": [
+"wP7zO54d6XY"
+],
+"k": "informants",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 113,
+"song": false,
+"src": "ai",
+"sum": "",
+"t": "Take Me | Uprising - Track By Track",
 "tp": [],
 "v": []
 },
@@ -114692,6 +115066,57 @@
 "tp": [],
 "v": []
 },
+"m:jdia:firestartersblueembersmix": {
+"a": "J-DiA",
+"d": "2026-12-21",
+"ids": [
+"qy0mev5ApBI"
+],
+"k": "jdia",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 59,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "J-DiA | Fire Starters (Blue Embers Mix) - Feat. Anonymous Interactive",
+"tp": [],
+"v": []
+},
+"m:jdia:firestartersgreenflintsmix": {
+"a": "J-DiA",
+"d": "2026-12-21",
+"ids": [
+"3TzosSCBri8"
+],
+"k": "jdia",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 42,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "J-DiA | Fire Starters (Green Flints Mix) - Feat. Anonymous Interactive",
+"tp": [],
+"v": []
+},
+"m:jdia:firestartersorangesparksmix": {
+"a": "J-DiA",
+"d": "2026-12-21",
+"ids": [
+"mxeEPFjjxms"
+],
+"k": "jdia",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 49,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "J-DiA | Fire Starters (Orange Sparks Mix) - Feat. Anonymous Interactive",
+"tp": [],
+"v": []
+},
 "m:jdia:firestartersredblitzmix": {
 "a": "J-DiA",
 "d": "2026-12-21",
@@ -114740,6 +115165,23 @@
 "src": "ai",
 "sum": "",
 "t": "J-DiA - For Mercy's Sake (Psalm 31) - Electronic Music Version",
+"tp": [],
+"v": []
+},
+"m:jdia:jdiacrescendopsalm150v6": {
+"a": "J-DiA",
+"d": "2026-12-21",
+"ids": [
+"iPVXApkoeaM"
+],
+"k": "jdia",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 103,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "J-DiA ~ Crescendo (Psalm 150v6) [Audio Visual]",
 "tp": [],
 "v": []
 },
@@ -118234,6 +118676,57 @@
 "tp": [],
 "v": []
 },
+"m:johnsonrays:atofarati": {
+"a": "Johnson Rays",
+"d": "2026-12-21",
+"ids": [
+"oa3M_MBWEFs"
+],
+"k": "johnsonrays",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 36,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Johnson Rays -  Atofarati (Official Visualizer)",
+"tp": [],
+"v": []
+},
+"m:johnsonrays:congratulations": {
+"a": "Johnson Rays",
+"d": "2026-12-21",
+"ids": [
+"NtIAMMPsA2c"
+],
+"k": "johnsonrays",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 96,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Johnson Rays - Congratulations (Official Lyrics Video)",
+"tp": [],
+"v": []
+},
+"m:johnsonrays:elshaddai": {
+"a": "Johnson Rays",
+"d": "2026-12-21",
+"ids": [
+"hiG39Gmd8Qc"
+],
+"k": "johnsonrays",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 64,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Johnson Rays - EL Shaddai (Officially Lyrics Video)",
+"tp": [],
+"v": []
+},
 "m:johnsonrays:givethanks": {
 "a": "Johnson Rays",
 "d": "2026-12-21",
@@ -118248,6 +118741,23 @@
 "src": "ai",
 "sum": "",
 "t": "Johnson Rays - Give Thanks (Official Visualizer)",
+"tp": [],
+"v": []
+},
+"m:johnsonrays:hallelujah": {
+"a": "Johnson Rays",
+"d": "2026-12-21",
+"ids": [
+"Qmu6U4dWMH0"
+],
+"k": "johnsonrays",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 81,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Johnson Rays - Hallelujah (Official Lyrics Video)",
 "tp": [],
 "v": []
 },
@@ -118300,6 +118810,40 @@
 "src": "ai",
 "sum": "",
 "t": "Johnson Rays - Motivate",
+"tp": [],
+"v": []
+},
+"m:johnsonrays:showeryourmercy": {
+"a": "Johnson Rays",
+"d": "2026-12-21",
+"ids": [
+"LisQMmuw6tg"
+],
+"k": "johnsonrays",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 86,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Johnson Rays - Shower Your Mercy (Official Visualizer)",
+"tp": [],
+"v": []
+},
+"m:johnsonrays:testimony": {
+"a": "Johnson Rays",
+"d": "2026-12-21",
+"ids": [
+"e4enpIg5dD0"
+],
+"k": "johnsonrays",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 48,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Johnson Rays - Testimony (Official Lyrics Video)",
 "tp": [],
 "v": []
 },
@@ -130683,6 +131227,63 @@
 "tp": [],
 "v": []
 },
+"m:kesterrajan:marydidyouknow": {
+"a": "Kester Rajan",
+"d": "2026-12-21",
+"ids": [
+"RRjZDA1dO3E"
+],
+"k": "kesterrajan",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 78,
+"song": true,
+"src": "ai",
+"sum": "A reflective Christmas song asking whether Mary understood that her newborn son was God incarnate, the Savior, miracle worker, and coming King.",
+"t": "Kester Rajan - Mary Did You Know ? (Audio) ft. AdamAudo",
+"tp": [
+"Christmas & the Birth of Jesus",
+"Salvation",
+"Majesty & Holiness of God"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 1,
+"to": 35,
+"verse": 30,
+"why": "Builds on the angel's announcement to Mary about the son she would bear."
+},
+{
+"book": "MAT",
+"chapter": 14,
+"to": 29,
+"verse": 25,
+"why": "References Jesus walking on water."
+},
+{
+"book": "ISA",
+"chapter": 35,
+"to": 6,
+"verse": 5,
+"why": "Echoes the blind seeing, deaf hearing, and lame leaping."
+},
+{
+"book": "MRK",
+"chapter": 4,
+"to": 41,
+"verse": 39,
+"why": "Alludes to Jesus calming the storm with his word."
+},
+{
+"book": "JHN",
+"chapter": 1,
+"to": 8,
+"verse": 1,
+"why": "Draws on the baby being the eternal Word and Creator made flesh."
+}
+]
+},
 "m:kesterrajan:ocomeocomeemmanuel": {
 "a": "Kester Rajan",
 "d": "2026-12-21",
@@ -133534,21 +134135,15 @@
 "21OkRHZZHh4"
 ],
 "k": "kimroberts",
+"ly": 0,
+"m": "claude-opus-5-5",
 "sc": 69,
 "song": true,
-"src": "title",
+"src": "ai",
 "sum": "",
 "t": "Ephesians 2:4-10 - God has done it!!",
 "tp": [],
-"v": [
-{
-"book": "EPH",
-"chapter": 2,
-"to": 10,
-"verse": 4,
-"why": "Named in the song's title."
-}
-]
+"v": []
 },
 "m:kimroberts:ephesians316thisisathirdvideoonashortseriesfromephesians31419": {
 "a": "Kim Roberts",
@@ -133557,28 +134152,15 @@
 "N98tLbUXYQw"
 ],
 "k": "kimroberts",
+"ly": 0,
+"m": "claude-opus-5-5",
 "sc": 28,
 "song": true,
-"src": "title",
+"src": "ai",
 "sum": "",
 "t": "Ephesians 3:16 - this is a third video on a short series from Ephesians 3:14-19.",
 "tp": [],
-"v": [
-{
-"book": "EPH",
-"chapter": 3,
-"to": 16,
-"verse": 16,
-"why": "Named in the song's title."
-},
-{
-"book": "EPH",
-"chapter": 3,
-"to": 19,
-"verse": 14,
-"why": "Named in the song's title."
-}
-]
+"v": []
 },
 "m:kimroberts:growingintheloveofjesusandobeyinghimjohn15910": {
 "a": "Kim Roberts",
@@ -133587,21 +134169,15 @@
 "wvTxZ8ixQzw"
 ],
 "k": "kimroberts",
+"ly": 0,
+"m": "claude-opus-5-5",
 "sc": 79,
 "song": true,
-"src": "title",
+"src": "ai",
 "sum": "",
 "t": "Growing in the love of Jesus and obeying Him - John 15:9-10",
 "tp": [],
-"v": [
-{
-"book": "JHN",
-"chapter": 15,
-"to": 10,
-"verse": 9,
-"why": "Named in the song's title."
-}
-]
+"v": []
 },
 "m:kimroberts:thepurposeofgodeph1911": {
 "a": "Kim Roberts",
@@ -137173,6 +137749,23 @@
 "src": "ai",
 "sum": "",
 "t": "La Sociedad 111- Salmo 23 (Audio Oficial)",
+"tp": [],
+"v": []
+},
+"m:lasociedad111:live": {
+"a": "La Sociedad 111",
+"d": "2026-12-21",
+"ids": [
+"RUabDfBHGco"
+],
+"k": "lasociedad111",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 90,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "La Sociedad 111 - Live",
 "tp": [],
 "v": []
 },
@@ -155314,6 +155907,23 @@
 "tp": [],
 "v": []
 },
+"m:martyrsshrine:otherworlds": {
+"a": "Martyrs Shrine",
+"d": "2026-12-21",
+"ids": [
+"Nrf-5zWcDKs"
+],
+"k": "martyrsshrine",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 55,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Martyrs Shrine - Other Worlds",
+"tp": [],
+"v": []
+},
 "m:martyrsshrine:prayforthesuicidal": {
 "a": "Martyrs Shrine",
 "d": "2026-12-21",
@@ -162489,6 +163099,40 @@
 "tp": [],
 "v": []
 },
+"m:metanoia:cronicasdeuncreadordecontenidoimetanoiai": {
+"a": "Metanoia",
+"d": "2026-12-21",
+"ids": [
+"SvmTFX-c3sU"
+],
+"k": "metanoia",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 85,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Crónicas de un creador de contenido I METANOIA I ft.  Omar García",
+"tp": [],
+"v": []
+},
+"m:metanoia:hablemosdeadoracion": {
+"a": "Metanoia",
+"d": "2026-12-21",
+"ids": [
+"j43sgT7qJRc"
+],
+"k": "metanoia",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 93,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "HABLEMOS DE ADORACIÓN FT. KEYS_RAP",
+"tp": [],
+"v": []
+},
 "m:metatrone:emmaus": {
 "a": "Metatrone",
 "d": "2026-12-21",
@@ -163802,6 +164446,23 @@
 "src": "ai",
 "sum": "",
 "t": "Ils ne savent pas - Concert de Noël - Live",
+"tp": [],
+"v": []
+},
+"m:mikeshining:interludeconcertdenoellive": {
+"a": "Mike Shining",
+"d": "2026-12-21",
+"ids": [
+"voWNyL9Mo8Q"
+],
+"k": "mikeshining",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 52,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Interlude - Concert de Noël - Live",
 "tp": [],
 "v": []
 },
@@ -186896,6 +187557,86 @@
 "tp": [],
 "v": []
 },
+"m:opeyemidaniel:jehovahisyourname": {
+"a": "Opeyemi Daniel",
+"d": "2026-12-21",
+"ids": [
+"hByqZFbR3Eo"
+],
+"k": "opeyemidaniel",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 24,
+"song": true,
+"src": "ai",
+"sum": "A worship chorus proclaiming God's name as Jehovah, the mighty warrior who is great in battle and worthy of praise.",
+"t": "Jehovah Is Your Name - Cover - Opeyemi Daniel",
+"tp": [
+"Worship & Praise",
+"Majesty & Holiness of God",
+"Spiritual Warfare"
+],
+"v": [
+{
+"book": "EXO",
+"chapter": 15,
+"to": 3,
+"verse": 3,
+"why": "The song's picture of God as a mighty warrior whose name is the Lord comes from this verse."
+}
+]
+},
+"m:opeyemidaniel:songofangelscoverletsworshiptogether": {
+"a": "Opeyemi Daniel",
+"d": "2026-12-21",
+"ids": [
+"sDYDrrlQ4y8"
+],
+"k": "opeyemidaniel",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 16,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Song of Angels Cover | Let’s Worship Together",
+"tp": [],
+"v": []
+},
+"m:opeyemidaniel:whoislikeuntothee": {
+"a": "Opeyemi Daniel",
+"d": "2026-12-21",
+"ids": [
+"P_F5Vj2hQG8"
+],
+"k": "opeyemidaniel",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 29,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Who Is Like Unto Thee | Opeyemi Daniel | Prod. by Deoludonalds",
+"tp": [],
+"v": []
+},
+"m:opeyemidaniel:youaremystrengthcoveryouneedtohearthis": {
+"a": "Opeyemi Daniel",
+"d": "2026-12-21",
+"ids": [
+"w8kkvTyomW4"
+],
+"k": "opeyemidaniel",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 19,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "YOU ARE MY STRENGTH (Cover) - You need to hear this",
+"tp": [],
+"v": []
+},
 "m:opeyemidaniel:yournamebyopeyemidaniel": {
 "a": "Opeyemi Daniel",
 "d": "2026-12-21",
@@ -203641,6 +204382,23 @@
 "src": "ai",
 "sum": "",
 "t": "Walk by Faith - Quiz tha Great x Missionary Souljah x Kim Hairston",
+"tp": [],
+"v": []
+},
+"m:quizthagreat:welcome": {
+"a": "Quiz Tha Great",
+"d": "2026-12-21",
+"ids": [
+"pf2HvM1W6RM"
+],
+"k": "quizthagreat",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 48,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Welcome - Quiz tha Great ( Viral Video )",
 "tp": [],
 "v": []
 },
@@ -247148,6 +247906,57 @@
 ],
 "v": []
 },
+"m:thearctic:2022filmmakerreel": {
+"a": "The Arctic",
+"d": "2026-12-21",
+"ids": [
+"BsCMMhvm6xs"
+],
+"k": "thearctic",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 109,
+"song": false,
+"src": "ai",
+"sum": "",
+"t": "2022 Filmmaker Reel | The Arctic",
+"tp": [],
+"v": []
+},
+"m:thearctic:apoa": {
+"a": "The Arctic",
+"d": "2026-12-21",
+"ids": [
+"Az3mwTMDTrQ"
+],
+"k": "thearctic",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 101,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "A.P.O.A | The Arctic | Official Audio",
+"tp": [],
+"v": []
+},
+"m:thearctic:cityoflight": {
+"a": "The Arctic",
+"d": "2026-12-21",
+"ids": [
+"ljncSvgHELM"
+],
+"k": "thearctic",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 39,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "City of Light | The Arctic | Official Audio",
+"tp": [],
+"v": []
+},
 "m:thearctic:cometogetherthebeatlescoverbythearctic": {
 "a": "The Arctic",
 "d": "2026-12-21",
@@ -247210,6 +248019,23 @@
 "why": "The opening line twists the psalm's walk through death's shadowed valley into a hardened, fearless boast."
 }
 ]
+},
+"m:thearctic:introsearchlights": {
+"a": "The Arctic",
+"d": "2026-12-21",
+"ids": [
+"CgSiHaRjw_M"
+],
+"k": "thearctic",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 69,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Intro + Searchlights | The Arctic | Official Audio",
+"tp": [],
+"v": []
 },
 "m:thearctic:iwantitthatway": {
 "a": "The Arctic",
@@ -255622,6 +256448,23 @@
 "src": "ai",
 "sum": "",
 "t": "Tommy Green - Vorhang auf (Pseudologia Phantastica) / prod. by 2Deep",
+"tp": [],
+"v": []
+},
+"m:tommygreen:zirkafreestylesession": {
+"a": "tommy green",
+"d": "2026-12-21",
+"ids": [
+"vrncRfRyI1Q"
+],
+"k": "tommygreen",
+"ly": 0,
+"m": "claude-opus-5-5",
+"sc": 83,
+"song": true,
+"src": "ai",
+"sum": "",
+"t": "Zirka Freestyle Session",
 "tp": [],
 "v": []
 },
