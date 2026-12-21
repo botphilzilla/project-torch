@@ -281,6 +281,29 @@
 "src": "gemini",
 "t": "Christmas with the Brooklyn Tabernacle | 2026"
 },
+"ZC5Y_a_WYkE": {
+"k": "bethel-church",
+"p": "2026-12-20",
+"s": [
+[
+"Hallelujah",
+"Hillsong Worship",
+""
+],
+[
+"Hark! The Herald Angels Sing",
+"Charles Wesley",
+""
+],
+[
+"Joy to the World",
+"Isaac Watts",
+""
+]
+],
+"src": "gemini",
+"t": "Bethel Church Service | Bill Johnson Sermon | Worship with Paul McClure, Hannah McClure"
+},
 "dkDTGLDZt7o": {
 "k": "trinity-united-church-of-christ",
 "p": "2026-12-20",
@@ -461,6 +484,24 @@
 "src": "gemini",
 "t": "Carols by Candlelight | Saint Aldates Oxford"
 },
+"n6NpZYqa8Dw": {
+"k": "new-birth-missionary-baptist-church",
+"p": "2026-12-20",
+"s": [
+[
+"Hallelujah",
+"George Frideric Handel",
+""
+],
+[
+"Joy to the World",
+"Isaac Watts",
+""
+]
+],
+"src": "gemini",
+"t": "Sunday Worship | Dr. Jamal Harrison Bryant | 12/20/2026"
+},
 "p49PH93oXoc": {
 "k": "jesus-image",
 "p": "2026-12-20",
@@ -478,6 +519,57 @@
 ],
 "src": "gemini",
 "t": "Sunday Night Service | December 20th"
+},
+"paCsUXyTgw4": {
+"k": "friendship-west-baptist-church",
+"p": "2026-12-20",
+"s": [
+[
+"Hail, Emmanuel",
+"Texas Mass Choir",
+""
+],
+[
+"Jesus, the Light of the World",
+"George D. Elderkin",
+""
+],
+[
+"We Wish You a Merry Christmas",
+"Traditional",
+""
+]
+],
+"src": "gemini",
+"t": "\"I Hope You Got The Memo\" - Rev. Frederick D. Haynes III, Ph.D"
+},
+"qSAbybRJ1vs": {
+"k": "mosaic-church",
+"p": "2026-12-20",
+"s": [
+[
+"It's Beginning to Look a Lot Like Christmas",
+"Meredith Willson",
+""
+],
+[
+"Angels We Have Heard on High",
+"Traditional",
+""
+],
+[
+"Joyful, Joyful, We Adore Thee",
+"Ludwig van Beethoven",
+""
+],
+[
+"Hallelujah (Salvation and Glory)",
+"Mosaic MSC",
+""
+]
+],
+"src": "gemini",
+"t": "Keep Showing Up | Erwin McManus  - 9:30 AM Gathering - Mosaic"
 },
 "rYbI00YDGsk": {
 "k": "cornerstone-church",
@@ -539,5 +631,79 @@
 ],
 "src": "gemini",
 "t": "🔴 LIVE NOW: Join us for Church! | Grace Church"
+},
+"vB9qzzHbay0": {
+"k": "cornerstone-church",
+"p": "2026-12-20",
+"s": [
+[
+"Noel",
+"Chris Tomlin",
+""
+],
+[
+"Joy to the World",
+"Isaac Watts",
+""
+],
+[
+"King of Glory",
+"Third Day",
+""
+],
+[
+"Go Tell It on the Mountain",
+"John Wesley Work Jr.",
+""
+],
+[
+"Great Is Thy Faithfulness",
+"Thomas Chisholm",
+""
+]
+],
+"src": "gemini",
+"t": "Sunday Morning LIVE at Cornerstone Church - 8:30 am- December 20th 2026"
+},
+"xGjZNLbuMdE": {
+"k": "destiny-christian-church",
+"p": "2026-12-20",
+"s": [
+[
+"Our God",
+"Chris Tomlin",
+""
+],
+[
+"Blessed Assurance",
+"Fanny Crosby",
+""
+],
+[
+"O Holy Night",
+"Adolphe Adam",
+""
+]
+],
+"src": "gemini",
+"t": "Destiny Church Online | 12/20/26"
+},
+"zbk_yRScFE0": {
+"k": "calvary-chapel-costa-mesa",
+"p": "2026-12-20",
+"s": [
+[
+"Doxology",
+"Thomas Ken",
+""
+],
+[
+"O Come, All Ye Faithful",
+"John Francis Wade",
+""
+]
+],
+"src": "gemini",
+"t": "Sunday Morning Gathering  08:30AM"
 }
 }
