@@ -40,18 +40,11 @@ jobs:
           DISCOGS_KEY: ${{ secrets.DISCOGS_KEY }}
           DISCOGS_SECRET: ${{ secrets.DISCOGS_SECRET }}
         run: python scripts/discogs.py || echo "discogs failed"
-      - name: Record label socials and logos (Wikidata, MusicBrainz, Discogs, the label's own site)
-        env:
-          LABELS_SECONDS: "900"
-          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
-          DISCOGS_KEY: ${{ secrets.DISCOGS_KEY }}
-          DISCOGS_SECRET: ${{ secrets.DISCOGS_SECRET }}
-        run: python scripts/label_info.py || echo "label info failed"
       - name: Save
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add data/wikidata.json data/mb.json data/discogs.json data/label_info.json site/xr 2>/dev/null || true
+          git add data/wikidata.json data/mb.json data/discogs.json site/xr 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Artist facts and older releases $(date -u +%F' '%H:%M) [skip ci]"
           git pull --rebase --autostash -X theirs origin main

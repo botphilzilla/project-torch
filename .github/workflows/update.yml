@@ -19,7 +19,7 @@ on:
         default: "0"
   push:
     branches: [main]
-    paths: ["site/**", "scripts/**", "data/artists.csv", "data/outlets.csv", "data/church_info.csv", "data/labels.csv", "data/events.csv", "data/awards.csv", "data/awards_qid.csv"]
+    paths: ["site/**", "scripts/**", "data/artists.csv", "data/outlets.csv", "data/church_info.csv", "data/labels.csv", "data/events.csv", "data/awards.csv", "data/awards_qid.csv", "data/label_info.json"]
 
 permissions:
   contents: write

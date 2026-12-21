@@ -52,20 +52,20 @@ def norm(s):
     return re.sub(r"[^a-z0-9]", "", s)
 
 
-def fetch(u, host, gap, headers=None, raw=False, tries=3):
+def fetch(u, host, gap, headers=None, raw=False, tries=2):
     for a in range(tries):
         wait = gap - (time.time() - LAST.get(host, 0))
         if wait > 0:
             time.sleep(wait)
         LAST[host] = time.time()
         try:
-            r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, **(headers or {})}), timeout=20)
+            r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, **(headers or {})}), timeout=12)
             b = r.read(1_500_000)
             return (b.decode("utf-8", "ignore"), r.geturl()) if raw else json.loads(b)
         except urllib.error.HTTPError as e:
             if e.code in (404, 403, 410, 401):
                 return None
-            time.sleep(15 if e.code in (429, 503) else 3 * (a + 1))
+            time.sleep(4 if e.code in (429, 503) else 2 * (a + 1))
         except Exception:  # noqa: BLE001
             time.sleep(3 * (a + 1))
     return None
