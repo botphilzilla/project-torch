@@ -35,6 +35,7 @@ jobs:
           AWARDS_WIKI: "1"
         run: |
           python scripts/awards_wiki.py
+          AWARD_HISTORY=1 python scripts/award_history.py
           python scripts/awards.py
           python scripts/producers.py || echo "producers failed"
       - name: Save
@@ -42,7 +43,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add data/awards_wiki.json data/awards_wd.json data/award_credits.json data/award_candidates.csv site/awards.json site/producers.json
+          git add data/award_history.json data/award_history.csv site/awhist.json data/awards_wiki.json data/awards_wd.json data/award_credits.json data/award_candidates.csv site/awards.json site/producers.json
           git diff --cached --quiet || git commit -m "Awards refresh $(date -u +%F)"
           git pull --rebase --autostash -X theirs origin main
           git push

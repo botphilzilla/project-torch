@@ -1,0 +1,1564 @@
+#show=Stellar Award
+#source=https://gospelflava.com/stellar/stellarresults-{year}.html
+# Stellar Awards 2000-2012 winners (W) and nominees (N), from GOSPELflava.com results pages. Format: @year|category, then W/N "Artist; Work"
+@2000|Artist of the Year
+N Dottie Peoples; God Can & God Will
+N Richard Smallwood With Vision; Healing
+W Vickie Winans; Live in Detroit II
+N Kirk Franklin; The Nu Nation Project
+@2000|Song of the Year
+N Dottie Peoples; "God Can"
+W Richard Smallwood; "Healing"
+N Kirk Franklin; "Lean On Me"
+N Rev. Bill Moss, Sr.; "Already Been to the Water"
+@2000|Male Vocalist of the Year
+W Rev. Timothy Wright; Been There Done That
+N Donnie McClurkin; The Prince of Egypt Inspirational
+N Lamar Campbell; I Need Your Spirit
+N Richard Smallwood; Healing
+@2000|Female Vocalist of the Year
+N Dottie Peoples; God Can & God Will
+N Helen Baylor; Helen Baylor
+W Yolanda Adams; Songs From the Heart
+N Vickie Winans; Live in Detroit II
+@2000|Group Duo of the Year
+W Anointed; Anointed
+N Men of Standard; Feels Like Rain
+N Virtue; Get Ready!
+N The Williams Brothers; A Candlelight Christmas
+@2000|New Artist of the Year
+N Nu Wave; So Grateful to You
+N New Direction; New Direction
+W Spiritual Pieces; Wake Up
+N Maurette Brown Clark; How I Feel
+@2000|Choir of the Year
+W New Direction; New Direction
+N Richard Smallwood With Vision; Healing
+N Walt Whitman & Soul Children of Chicago; Generation X Celebration
+N Chicago Mass Choir; Saved, Sealed, Delivered
+@2000|Producer of the Year
+N Richard Smallwood & Steven Ford; Healing
+W John P. Kee; Any Day
+N Kirk Franklin; The Nu Nation Project
+N Vickie Winans & Steven Ford; Live in Detroit II
+@2000|Contemporary Group/Duo of the Year
+N Men of Standard; Feels Like Rain
+N Dawkins and Dawkins; Focus
+N Anointed; Anointed
+N Virtue; Get Ready!
+@2000|CD of the Year
+N Dottie Peoples; God Can & God Will
+W Richard Smallwood With Vision; Healing
+N Kirk Franklin; The Nu Nation Project
+N Vickie Winans; Live in Detroit II
+@2000|Traditional Group/Duo of the Year
+N The Jackson Southernaires; Warrior
+W The Williams Brothers; A Candlelight Christmas
+N The Christianaires; Standing Room Only
+N The Bolton Brothers; Live in Mobile 2
+@2000|Contemporary Male Vocalist of the Year
+W Greg O'Quin; Conversations
+N Donnie McClurkin; The Prince of Egypt Inspirational
+N Lamar Campbell; I Need Your Spirit
+N John P. Kee; Any Day
+@2000|Traditional Male Vocalist of the Year
+N Luther Barnes; The Barnes Family
+W Rev. Clay Evans; Just What I Need
+N Richard Smallwood; Healing
+N Paul Porter; Standing Room Only
+@2000|Traditional Female Vocalist of the Year
+N Helen Baylor; Helen Baylor
+N Yolanda Adams; Songs From the Heart
+W Dottie Peoples; God Can & God Will
+N Vickie Winans; Live in Detroit II
+@2000|Contemporary Female Vocalist of the Year
+N Kim Burrell; Everlasting Life
+N Christian; The Prince of Egypt Inspirational
+N Nancey Jackson; Relationship
+N Maurette Brown Clark; How I Feel
+@2000|Contemporary CD of the Year
+N Kirk Franklin; The Nu Nation Project
+N Men of Standard; Feels Like Rain
+N Kim Burrell; Everlasting Life
+N Virtue; Get Ready!
+@2000|Traditional CD of the Year
+N Dottie Peoples; God Can & God Will
+W Rev. Timothy Wright; Been There Done That
+N Vickie Winans; Live in Detroit II
+N Chicago Mass Choir; Saved, Sealed, Delivered
+@2000|Urban/Inspirational CD of the Year
+N Tata Vega
+W Gladys Knight; Many Different Roads
+N Various; The Prince of Egypt Inspirational
+N Various; Raise Da Praise
+@2000|Music Video of the Year
+N T.D. Jakes; Live From the Potter's House
+N Richard Smallwood With Vision; Healing
+W Vickie Winans; "Live in Detroit"
+N Kirk Franklin; "Lean On Me"
+@2000|Traditional Choir of the Year
+N Thompson Community Singers; 50 Blessed Years
+W Georgia Mass Choir; They That Wait
+N Richard Smallwood With Vision; Healing
+N VIP Music and Arts Seminar Mass Choir; Any Day
+@2000|Contemporary Choir of the Year
+N Kirk Franklin and Nu Nation; The Nu Nation Project
+N New Direction; New Direction
+N Here II Praise; Giving You Nothing But Praise
+N Walt Whitman and the Soul Children of Chicago; Generation X Celebration
+@2000|Instrumental CD of the Year
+N Ben Tankard; The Minstrel
+N Kirk Whalum; The Gospel According to Jazz
+N Jeff Majors; Sacred
+N Tim Bowman; Paradise
+@2000|Special Event CD of the Year
+W Various; Heritage of Gospel
+N Various; WoW Gospel 1999
+N Various; Raise Da Praise
+N Various; The Prince of Egypt Inspirational
+@2000|Rap/Hip Hop Gospel CD of the Year
+N Kirk Franklin; The Nu Nation Project
+N New Direction; New Direction
+N Dawkins & Dawkins; Focus
+N Gospel Gangstaz; I Can See Clearly Now
+@2001|Artist of the Year
+N Yolanda Adams; Mountain High...Valley Low
+N Mary Mary; Thankful
+N Hezekiah Walker & LFCC; Family Affair
+N CeCe Winans; Alabaster Box
+@2001|Song of the Year
+W David Frazier and Hezekiah Walker; "Power Belongs To God"
+N Lawrence; "Never Seen The Righteous"
+N James Harris III, Terry Lewis, James Wright, Yolanda Adams; "Open My Heart"
+N Sam Cooke; "Be A Fence"
+@2001|Male Vocalist of the Year
+W Daryl Coley; Christmas Is Here
+N Fred Hammond; Purpose By Design
+N Luther Barnes; Wherever I Go
+N Rev. James Moore; Family and Friends, Live From Detroit
+@2001|Female Vocalist of the Year
+N Yolanda Adams; Mountain High..Valley Low
+N Brenda Waters; Believers & Friends
+N CeCe Winans; Alabaster Box
+N Kathy Taylor-Brown; Taylormade
+@2001|Group Duo of the Year
+N Trin-i-tee 5:7; Spiritual Love
+W The Williams Brothers; The Concert
+N Mary Mary; Thankful
+N Luther Barnes & The Sunset Jubilaires; Wherever I Go
+@2001|New Artist of the Year
+W The McClurkins; The McClurkin Project
+N Mary Mary; Thankful
+N Bishop Clarence McClendon; Shout Hallelujah
+N Tarralyn Ramsey; Tarralyn Ramsey
+@2001|Choir of the Year
+N Hezekiah Walker & LFCC; Family Affair
+N Fred Hammond & Radical For Christ; Purpose By Design
+N Ricky Dillard & New G; No Limit
+N Mississippi Mass Choir; Emmanuel
+@2001|Producer of the Year
+N Fred Hammond; Purpose By Design
+N Donald Lawrence, Cedric Thompson, James Poyser, Daniel Weatherspoon; tri-city4.com
+N Fred Hammond, Jimmy Jam & Terry Lewis, Jarren Campbell, Richard Smallwood, Kevin Bond; Mountain High...Valley Low
+N Hezekiah Walker; Family Affair
+@2001|Contemporary Group/Duo of the Year
+N Trin-i-tee 5:7; Spiritual Love
+N Fred Hammond & Radical For Christ; Purpose By Design
+W Commissioned; Time & Season
+N Mary Mary; Thankful
+@2001|CD of the Year
+N Fred Hammond & Radical For Christ; Purpose By Design
+N Donald Lawrence presents The Tri-City Singers; tri-city4.com
+W Norman Hutchins; Battlefield
+N Yolanda Adams; Mountain High..Valley Low
+@2001|Traditional Group/Duo of the Year
+N The Williams Brothers; The Concert
+N The Canton Spirituals; The Live Experience 1999
+N Luther Barnes & The Sunset Jubilaires; Wherever I Go
+N Brenda Waters & Rev. Michael Mark; Believers & Friends
+@2001|Contemporary Male Vocalist of the Year
+N Darwin Hobbs; Vertical
+W Marvin Sapp; Nothing Else Matters
+N Fred Hammond & Radical For Christ; Purpose By Design
+N Hezekiah Walker & LFCC; Family Affair
+@2001|Traditional Male Vocalist of the Year
+N Norman Hutchins; Battlefield
+W Rev. Gerald Thompson; Live In Chicago
+N Rev. James Moore; Family and Friends, Live From Detroit
+N Carlton Pearson; Live at Azusa 3: Reminding the Saints of the Hope
+@2001|Traditional Female Vocalist of the Year
+N Lillian Lilly; The Other Part of Me
+N Margaret Allison; Home In The Rock
+W Dorothy Norwood; Ole Rickety Bridge
+N Brenda Waters; Believers & Friends
+@2001|Contemporary Female Vocalist of the Year
+N Kelli Williams; In The Myx
+W Ametria; It's Not About Me
+N Yolanda Adams; Mountain High..Valley Low
+N CeCe Winans; Alabaster Box
+@2001|Contemporary CD of the Year
+W Yolanda Adams; Mountain High..Valley Low
+N Mary Mary; Thankful
+N Trin-i-tee 5:7; Spiritual Love
+N Hezekiah Walker; Family Affair
+@2001|Traditional CD of the Year
+N Rev. James Moore; Family and Friends, Live From Detroit
+W The Canton Spirituals; The Live Experience 1999
+N The Williams Brothers; The Concert
+N Mississippi Mass Choir; Emmanuel
+@2001|Urban/Inspirational Performance of the Year
+N Montel Thomas and Soul Winners International; Sealed By Divine Authority
+W Masque; Thank You
+N Sounds of Blackness; Reconciliation
+N Al Green; Greatest Gospel Hits
+@2001|Music Video of the Year
+N Trin-i-tee 5:7; Put Your Hands
+W Mary Mary; Shackles
+N Yolanda Adams; Open My Heart
+N Hezekiah Walker & LFCC; Let's Dance
+@2001|Traditional Choir of the Year
+N Chester Baldwin & Music Ministry Mass Choir; Sing It On Sunday
+W Bishop Clarence McClendon presents The Harvest Fire Mega Mass Choir; Shout Hallelujah
+N Carlton Pearson; Live at Azusa 3: Reminding The Saints of the Hope
+N Brooklyn Tabernacle Mass Choir; God Is Working - Live
+@2001|Contemporary Choir of the Year
+N Hezekiah Walker & LFCC; Family Affair
+N Fred Hammond & Radical For Christ; Purpose By Design
+W Ricky Dillard & New G; No Limit
+N Donald Lawrence presents The Tri-City Singers; tri-city4.com
+@2001|Instrumental CD of the Year
+W Various; M2K
+N Various; WOW Gospel 2000
+N Various; J2K - Jesus 2000
+N Andre Crouch; The Gift of Christmas
+@2001|Rap/Hip Hop Gospel CD of the Year
+N Hezekiah Walker & LFCC; Family Affair
+N Lexi; And That's The Way It Is
+N Montrel Darrett; J2K - Jesus 2000
+N Ametria; It's Not About Me
+@2002|Artist of the Year
+N Yolanda Adams; Live Experience
+W CeCe Winans; CeCe Winans
+N Donnie McClurkin; Live in London and More
+N Shirley Caesar; You Can Make It
+@2002|Song of the Year
+N Kyle Matthews; "We Fall Down"
+N Natalie Wilson; "Act Like You Know"
+N Kurt Carr; "In The Sanctuary"
+N Dottie Peoples; "Show Up & Show Out"
+@2002|Male Vocalist of the Year
+N Donnie McClurkin; Live in London and More
+N Daryl Coley; Oh, The Lamb
+N John P. Kee; Not Guilty...The Experience
+N Kurt Carr; Awesome Wonder
+@2002|Female Vocalist of the Year
+N Yolanda Adams; Live Experience
+N Kim Burrell; Live in Concert
+N CeCe Winans; CeCe Winans
+N Shirley Caesar; You Can Make It
+@2002|Group or Duo of the Year
+N Blessed; Journey For The Heart
+W Doug and Melvin Williams; Duets
+N Kurt Carr & The Kurt Carr Singers; Awesome Wonder
+N 1NC; Kirk Franklin Presents 1NC
+@2002|New Artist of the Year
+N Damita; Damita
+W Natalie Wilson and the SOP Chorale; Girl Director
+N Excelsior; God@Work
+N B.B.Jay; Universal Concussion
+@2002|Choir of the Year
+N O'landa Draper's Associates; All About Him (Jesus)
+W New Direction; Get Your Prayze On
+N The New Life Community Choir featuring John P. Kee; Not Guilty...The Experience
+N Chicago Mass Choir; Calling On You Live
+@2002|Producer of the Year
+W Kirk Franklin; Kingdom Come Soundtrack
+N Kurt Carr and Jason White; Awesome Wonder
+N John P. Kee; Not Guilty....The Experience
+N Sylvia Rhone, Yolanda Adams, Raymond Reeder; Live Experience
+@2002|Contemporary Group/Duo of the Year
+N Blessed; Journey For The Heart
+N Gabriel Hardeman Delegation; To The Chief Musician
+W Spiritual Pieces; Soul Food
+N Kurt Carr & The Kurt Carr Singers; Awesome Wonder
+@2002|CD of the Year
+N CeCe Winans; CeCe Winans
+N Kurt Carr & The Kurt Carr Singers; Awesome Wonder
+W Yolanda Adams; Live Experience
+N Donnie McClurkin; Live in London and More
+@2002|Traditional Group/Duo of the Year
+W Keith "Wonderboy" Johnson & The Spiritual Voices; Live & Alive
+N Lee Williams & The Spiritual QCs; Good Time
+N The Christianaires; Thank You
+N Doug and Melvin Williams; Duets
+@2002|Contemporary Male Vocalist of the Year
+N Lamar Campbell; When I Think About You
+W BeBe Winans; Love & Freedom
+N Kurt Carr & The Kurt Carr Singers; Awesome Wonder
+N John P. Kee; Not Guilty....The Experience
+@2002|Traditional Male Vocalist of the Year
+N Donnie McClurkin; Live in London and More
+N Daryl Coley; Oh, The Lamb
+N Rev. Timothy Wright; He's A Rock
+N Marvin Winans; Friends
+@2002|Traditional Female Vocalist of the Year
+N Dottie Peoples; Show Up & Show Out
+N Evelyn Turrentine-Agee; God Did It
+W Angela Spivey; Glory, Honor & Praise
+N Shirley Caesar; You Can Make It
+@2002|Contemporary Female Vocalist of the Year
+N Damita; Damita
+W Kim Burrell; Live in Concert
+N Yolanda Adams; Live Experience
+N Natalie Wilson; Girl Director
+@2002|Contemporary CD of the Year
+N Yolanda Adams; The Experience
+W CeCe Winans; CeCe Winans
+N Kurt Carr & The Kurt Carr Singers; Awesome Wonder
+N The New Life Community Choir featuring John P. Kee; Not Guilty...The Experience
+@2002|Traditional CD of the Year
+N Dottie Peoples; Show Up & Show Out
+N Evelyn Turrentine-Agee featuring The Warriors; God Did It
+W Lee Williams & The Spiritual QCs; Good Time
+N Donnie McClurkin; Live in London and More
+@2002|Urban/Inspirational Performance of the Year
+N CeCe Winans; CeCe Winans
+N Damita; Damita
+W Kim Burrell; Live in Concert
+N Kirk Franklin and Mary Mary; Kingdom Come Soundtrack
+@2002|Music Video of the Year
+N Kurt Carr & The Kurt Carr Singers; Awesome Wonder
+N Kirk Franklin and Mary Mary; Thank You
+W 1NC; Nobody
+N Donnie McClurkin; Live in London
+@2002|Traditional Choir of the Year
+W Rev. Clay Evans & The AARC Mass Choir; Constantly
+N O'landa Draper's Associates; All About Him (Jesus)
+N Rev. James Cleveland's GMWA Mass Choir; Behind the Curtain
+N Straight Gate Mass Choir; Faith In the House
+@2002|Contemporary Choir of the Year
+W Lamar Campbell & Spirit of Praise; When I Think About You
+N Bishop T.D. Jakes & The Potter's House Mass Choir; The Storm Is Over
+N The New Life Community Choir featuring John P. Kee; Not Guilty...The Experience
+N LFT Church Choir; Love Is Live
+@2002|Instrumental CD of the Year
+W Various Artists; Pure Gospel
+N Various Artists; WOW Gospel 2001
+N Various Artists; Kingdom Come Soundtrack
+N Various Artists; Gospel Remixes
+@2002|Rap/Hip Hop Gospel CD of the Year
+N Kirk Franklin; Kingdom Come Soundtrack
+N 1NC; Kirk Franklin Presents 1NC
+N Charles Woolfork & Covenant; Tru 2 God
+N Spiritual Pieces; Soul Food
+@2002|Recorded Music Package of the Year
+N Brown Bannister; CeCe Winans
+W Wendy Jones, Mario Castellanos; Kirk Franklin Presents 1NC
+N John P. Kee; Not Guilty...The Experience
+@2003|Artist of the Year
+N Yolanda Adams; Believe
+N Richard Smallwood with Vision; Persuaded, Live in DC
+W Donald Lawrence & Tri-City Singers; Go Get Your Life Back
+N Kirk Franklin; Rebirth of Kirk Franklin
+@2003|Song of the Year
+N Kirk Franklin; "Hosanna"
+N Richard Smallwood; "My Everything (Praise Waiteth)"
+N Anthony C. Williams II; "God Has Not 4 Got"
+N Fred Hammond; "King of Glory"
+@2003|Choir of the Year
+N Youthful Praise; Awesome God
+N Joe Pace & The Colorado Mass Choir; Glad About It
+W Richard Smallwood with Vision; Persuaded, Live in DC
+N Donald Lawrence & Tri-City Singers; Go Get Your Life Back
+@2003|Producer of the Year
+N Kirk Franklin; Rebirth of Kirk Franklin
+N John P. Kee; Mighty In The Spirit
+N Richard Smallwood; Persuaded, Live in DC
+N Fred Hammond; The Commissioned Reunion Live
+@2003|Group Duo of the Year
+W Men of Standard; Vol. III
+N Ted & Sheri; The Healing Starts Right There
+N The Commissioned Reunion; The Commissioned Reunion Live
+N Virtue; Virtuosity!
+@2003|New Artist of the Year
+N Michelle Williams; Heart To Yours
+W Joann Rosario; More, More, More
+N Smokie Norful; I Need You Now
+N Ted & Sheri; The Healing Starts Right There
+@2003|Male Vocalist of the Year
+N Marvin Sapp; I Believe
+N Tonex; O2
+W Richard Smallwood; Persuaded, Live in DC
+N Smokie Norful; I Need You Now
+@2003|Female Vocalist of the Year
+N Yolanda Adams; Believe
+W Dottie Peoples; Churchin' With Dottie
+N Dorinda Clark-Cole; Dorinda Clark-Cole
+N LaShun Pace; God is Faithful
+@2003|Contemporary Group/Duo of the Year
+N Ted & Sheri; The Healing Starts Right There
+N The Commissioned Reunion; The Commissioned Reunion Live
+N Out of Eden; This Is Your Life
+N Virtue; Virtuosity!
+@2003|CD of the Year
+N T.D. Jakes; Woman Thou Art Loosed Worship 2002
+N Yolanda Adams; Believe
+W Richard Smallwood with Vision; Persuaded, Live in DC
+N Kirk Franklin; Rebirth of Kirk Franklin
+@2003|Traditional Group/Duo of the Year
+N Keith "Wonderboy" Johnson & The Spiritual Voices; Send A Revival
+W The Texas Boyz; Forever Together
+N The Canton Spirituals; Walking By Faith
+N The Bolton Brothers; Revival in Atlanta
+@2003|Contemporary Male Vocalist of the Year
+N Fred Hammond; Fred Hammond Christmas...Just Remember
+W Donald Lawrence; Go Get Your Life Back
+N Smokie Norful; I Need You Now
+N Lamar Campbell; The Praise Collection
+@2003|Traditional Male Vocalist of the Year
+N Keith "Wonderboy" Johnson; Send A Revival
+W Richard Smallwood; Persuaded, Live in DC
+N Marvin Sapp; I Believe
+N Bishop Larry D. Trotter; United in Worship
+@2003|Contemporary Female Vocalist of the Year
+N Shirley Murdock; Home
+N Helen Baylor; My Everything
+W Joann Rosario; More, More, More
+N Yolanda Adams; Believe
+@2003|Traditional Female Vocalist of the Year
+N Evelyn Turrentine-Agee; God Did It Live! Testimony
+W Dottie Peoples; Churchin' With Dottie
+N Dorinda Clark-Cole; Dorinda Clark-Cole
+N LaShun Pace; God is Faithful
+@2003|Contemporary CD of the Year
+N Donald Lawrence & Tri-City Singers; Go Get Your Life Back
+N Tonex; O2
+N The Commissioned Reunion; The Commissioned Reunion Live
+N Virtue; Virtuosity!
+@2003|Traditional CD of the Year
+N Keith "Wonderboy" Johnson & The Spiritual Voices; Send A Revival
+N Dottie Peoples; Churchin' With Dottie
+W Norman Hutchins & JDI Christmas; Emmanuel
+N Richard Smallwood with Vision; Persuaded, Live in DC
+@2003|Urban/Inspirational Performance of the Year
+N Brent Jones & The TP Mobb; Beautiful
+N Virtue; Virtuosity!
+W LeJuene Thompson; Soul Inspiration
+N Yolanda Adams; Believe
+@2003|Music Video of the Year
+W Tonex; Bout' A Thing
+N Kirk Franklin; "Hosanna"
+N Yolanda Adams; Never Give Up
+N Richard Smallwood with Vision; Persuaded, Live in DC
+@2003|Traditional Choir of the Year
+N Richard Smallwood with Vision; Persuaded, Live in DC
+N Joe Pace & The Colorado Mass Choir; Glad About It
+N Mississippi Mass Choir; Amazing Love
+N The Brooklyn Tabernacle Choir; Be Glad
+@2003|Contemporary Choir of the Year
+W Youthful Praise; Awesome God
+N Donald Lawrence & Tri-City Singers; Go Get Your Life Back
+N Lamar Campbell & Spirit of Praise; The Praise Collection
+N Excelsior; Soul Interpretations
+@2003|Instrumental CD of the Year
+N Norman Hutchins & JDI Christmas; Emmanuel
+W Various Artists; WOW Gospel 2002
+N The Commissioned Reunion; The Commissioned Reunion Live
+N T.D. Jakes; Woman Thou Art Loosed Worship 2002
+@2003|Rap/Hip Hop Gospel CD of the Year
+N Woody Rock; Soul Music
+N Righteous Riders; Internal Affairs
+W Brent Jones & The TP Mobb; Beautiful
+N Tonex; O2
+@2003|Recorded Music Package of the Year
+N Philpott Design & Pamela Springsteen; Go Get Your Life Back
+N Wendy Jones; Dorinda Clark-Cole
+N Denise Trotman; O2
+@2004|Artist of the Year
+W Vickie Winans; Bringing It All Together
+N Deitrick Haddon; Lost and Found
+N Mary Mary; Incredible
+N John P. Kee & New Life; Blessed By Association
+@2004|Song of the Year
+N Deitrick Haddon; "Sinner's Prayer"
+W Byron Cage; "The Presence of the Lord is Here"
+@2004|Choir of the Year
+N John P. Kee & New Life; Blessed By Association
+W Hezekiah Walker & The Love Fellowship Choir; Family Affair II - Live at Radio City Music Hall
+N Bishop Larry Trotter presents The Sweet Holy Spirit Choir; Next Dimension
+N Full Gospel Baptist Church Fellowship Women's Mass Choir; Daughters of the Promise
+@2004|Producer of the Year
+N Marvin Winans, Jr.; Vickie Winans
+N Donnie McClurkin; ...Again
+N Hezekiah Walker; Family Affair II - Live at Radio City Music Hall
+W Kurt Carr; Byron Cage
+@2004|Group Duo of the Year
+W Lee Williams & The Spiritual QC's; Right On Time: Live in Memphis
+N Mary Mary; Incredible
+N The Rance Allen Group; All The Way
+N Trin-i-tee 5:7; The Kiss
+@2004|New Artist of the Year
+N Full Gospel Baptist Church Fellowship Women's Mass Choir; Daughters of the Promise
+N Ramiyah; Ramiyah
+W RiZen; RiZen
+N Debra Killings; Surrender
+@2004|Male Vocalist of the Year
+N Marvin Sapp; Diary of a Psalmist
+N Deitrick Haddon; Lost and Found
+N Donnie McClurkin; ...Again
+W Byron Cage; Byron Cage
+@2004|Female Vocalist of the Year
+W Vickie Winans; Bringing It All Together
+N Maurette Brown Clark; By His Grace
+N Karen Clark Sheard; Second Chance
+N Juanita Bynum; Behind the Veil: Morning Glory II
+@2004|Contemporary Group/Duo of the Year
+N Kenoly Brothers; No Distance
+N Ramiyah; Ramiyah
+W Mary Mary; Incredible
+N Trin-i-tee 5:7; The Kiss
+@2004|CD of the Year
+N Vickie Winans; Bringing It All Together
+N Deitrick Haddon; Lost and Found
+N Hezekiah Walker & The Love Fellowship Choir; Family Affair II - Live at Radio City Music Hall
+W Byron Cage; Byron Cage
+@2004|Traditional Group/Duo of the Year
+W Lee Williams & The Spiritual QC's; Right On Time: Live in Memphis
+N The Rance Allen Group; All The Way
+N Slim & The Supreme Angels; Have You Heard The News
+N Mighty Clouds of Joy; I Want To Thank You
+@2004|Contemporary Male Vocalist of the Year
+N Fred Hammond; Speak Those Things: POL Chapter 3
+N Donnie McClurkin; ...Again
+N Marvin Sapp; Diary of a Psalmist
+W Deitrick Haddon; Lost and Found
+@2004|Traditional Male Vocalist of the Year
+N Rance Allen; All The Way
+W Lee Williams; Right On Time: Live in Memphis
+N Harvey Watkins Jr.; It's In My Heart - Live in Raymond, MS
+N John P. Kee; Blessed By Association
+@2004|Contemporary Female Vocalist of the Year
+W Vickie Winans; Bringing It All Together
+N Maurette Brown Clark; By His Grace
+N Karen Clark Sheard; Second Chance
+N Juanita Bynum; Behind the Veil: Morning Glory II
+@2004|Traditional Female Vocalist of the Year
+W Evelyn Turrentine-Agee; It's Already Done
+N Twinkie Clark; Live in Charlotte
+N Adriann Lewis; RiZen
+N Dorothy Norwood; Live At Home
+@2004|Contemporary CD of the Year
+N Deitrick Haddon; Lost and Found
+N Hezekiah Walker & The Love Fellowship Choir; Family Affair II - Live at Radio City Music Hall
+W Byron Cage; Byron Cage
+N Karen Clark Sheard; Second Chance
+@2004|Traditional CD of the Year
+W Lee Williams & The Spiritual QC's; Right On Time: Live in Memphis
+N John P. Kee & New Life; Blessed By Association
+N Twinkie Clark; Live in Charlotte
+N Dorothy Norwood; Live At Home
+@2004|Urban/Inspirational Performance of the Year
+W Deitrick Haddon; Lost and Found
+N Mary Mary; Incredible
+N Sounds of Blackness; Soul Symphony
+N Trin-i-tee 5:7; The Kiss
+@2004|Music Video of the Year
+N Mary Mary; "In The Morning"
+N Donnie McClurkin and Yolanda Adams; "The Prayer"
+N Donnie McClurkin; ...Again
+W Vickie Winans; "Shook"
+@2004|Traditional Choir of the Year
+W John P. Kee & New Life; Blessed By Association
+N Georgia Mass Choir; I Owe You the Praise
+N James Bignon & The Deliverance Mass Choir; God Is Great
+N Chicago Mass Choir; Live In Nashville
+@2004|Contemporary Choir of the Year
+W Hezekiah Walker & The Love Fellowship Choir; Family Affair II - Live at Radio City Music Hall
+N Bishop T.D. Jakes & The Potter's House Choir; A Wing and a Prayer
+N Lonnie Hunter & The Voices of St. Mark; Next Level
+N Darius Brooks & SDM, Inc; Your Will
+@2004|Instrumental CD of the Year
+N Allen & Allen; Impressions
+N Ben Tankard; Play A Lil' Song 4 Me
+W Kirk Whalum; The Gospel According to Jazz - Chapter II
+N Masque; 811 Infinite Love
+@2004|Special Event CD of the Year
+N Various Artists; Songs 4 Worship Gospel: God Is in the House
+W Various Artists; WOW Gospel 2003
+N Various Artists; Spirit Rising Vol. 1 Praise & Worship
+N Various Artists; Church: Songs of Soul & Inspiration
+@2004|Rap/Hip Hop Gospel CD of the Year
+W Papa San; God & i
+N Soul Jahz; The Fault Is History
+N Lil iROCC Williams; Lil iROCC Williams
+N Gospel Gangstaz; Exodus
+@2004|Children's Performance of the Year
+N Kidz Shout; Kidz Shout Vol. 1
+N Various Artists; Shout Praise Kids Gospel
+W Lil iROCC Williams; Lil iROCC Williams
+N Sandtown; Sandtown - based on a true story
+@2004|Quartet of the Year
+W Lee Williams & The Spiritual QC's; Right On Time: Live in Memphis
+N Slim & The Supreme Angels; Have You Heard The News
+N Mighty Clouds of Joy; I Want To Thank You
+N Blind Boys of Alabama; Higher Ground
+@2005|Artist of the Year
+W Tonéx & The Peculiar People; Out The Box
+N Bishop Paul S. Morton & The FGBCF Mass Choir; Let It Rain
+N Fred Hammond; Somethin' 'Bout Love
+N Israel & New Breed; Live From Another Level
+@2005|Song of the Year
+N CeCe Winans, Victor Caldwell, Cedric Caldwell; "Hallelujah Praise"
+N Fred Hammond, Noel Hall, Darryl Dixon; "Celebrate (He Lives)"
+W A.C. Williams; "Make Me Over"
+N Karen Clark Sheard; "We Acknowledge You"
+@2005|Choir of the Year
+W New Direction; Rain
+N Born Again Church Choir; CeCe Winans Presents: The Born Again Church Choir
+N New Birth Total Praise Choir; Spirit & Truth
+N Lamar Campbell & Spirit of Praise; Confessions of a Worshipper
+@2005|Producer of the Year
+W Fred Hammond; Somethin' 'Bout Love
+N Kevin Bond; Spirit & Truth
+N Donald Lawrence / PAJAM; The Heavens Are Telling
+N Israel Houghton / Aaron W. Lindsey; Another Level
+@2005|Group Duo of the Year
+N Luther Barnes & The Sunset Jubilaires; It's Your Time
+N Deitrick Haddon Presents Voices of Unity; All Star Edition
+W The Williams Brothers; Still Here
+N Men of Standard; It's A New Day
+@2005|New Artist of the Year
+N Born Again Church Choir; CeCe Winans Presents: The Born Again Church Choir
+N Tye Tribbett & G.A.; Life
+W Martha Munizzi; The Best Is Yet To Come
+N Lisa McLendon; Soul Music
+@2005|Male Vocalist of the Year
+W Israel Houghton; Live From Another Level
+N Ricky Dillard; Unplugged: the Way Church Used To Be
+N DeAndre Patterson; DeAndre Patterson
+N Bishop Paul S. Morton; Let It Rain
+@2005|Female Vocalist of the Year
+W CeCe Winans; Throne Room
+N Beverly Crawford; Beverly Crawford Live Family & Friends
+N Martha Munizzi; The Best Is Yet To Come
+N Dorothy Norwood; Stand On The Word
+@2005|Contemporary Group/Duo of the Year
+W Deitrick Haddon Presents Voices of Unity; All Star Edition
+N Men of Standard; It's A New Day
+N 7 Sons of Soul; 7 Sons of Soul
+N James Grear & Company; A Special Place
+@2005|CD of the Year
+N Karen Clark Sheard; The Heavens Are Telling
+W Israel and New Breed; Another Level
+N Fred Hammond; Somethin' 'Bout Love
+N CeCe Winans; Throne Room
+@2005|Traditional Group/Duo of the Year
+N The Texas Boyz; Only The Strong Survive
+W The Williams Brothers; Still Here
+N The Blind Boys of Alabama; Go Tell It On The Mountain
+N The Canton Spirituals; Nothing But The Hits
+@2005|Contemporary Male Vocalist of the Year
+W Tonéx; Out The Box
+N DeAndre Patterson; DeAndre Patterson
+N Tye Tribbett & G.A.; Life
+N Fred Hammond; Somethin' 'Bout Love
+@2005|Traditional Male Vocalist of the Year
+N Doug Williams; Still Here
+N Luther Barnes; It's Your Time
+N Doc McKenzie; Standing On the Rock
+W Bishop Paul S. Morton; Let It Rain
+@2005|Contemporary Female Vocalist of the Year
+W CeCe Winans; Throne Room
+N Lisa McLendon; Soul Music
+N Karen Clark Sheard; The Heavens Are Telling
+N Natalie Wilson; The Good Life
+@2005|Traditional Female Vocalist of the Year
+W Dottie Peoples; The Water I Give
+N Dorothy Norwood; Stand On The Word
+N Beverly Crawford; Beverly Crawford Live Family & Friends
+N Eddie Ruth Bradford; Too Close To The Mirror
+@2005|Contemporary CD of the Year
+N Fred Hammond; Somethin' 'Bout Love
+W Tonéx & The Peculiar People; Out The Box
+N Natalie Wilson & SOP; The Good Life
+N CeCe Winans; Throne Room
+@2005|Traditional CD of the Year
+W Luther Barnes & The Sunset Jubilaires; It's Your Time
+N The Williams Brothers; All The Way
+N Keith "Wonderboy" Johnson; New Season
+N Dorothy Norwood; Stand On The Word
+@2005|Urban/Inspirational Performance of the Year
+W Tonéx & The Peculiar People; Out The Box
+N Tye Tribbett & G.A.; Life
+N Natalie Wilson & SOP; The Good Life
+N Percy Bady; The Percy Bady Experience
+@2005|Music Video of the Year
+N Angela Spivey; Angela Spivey Live
+N The Williams Brothers; Still Here
+W Bishop Paul S. Morton; Let It Rain
+N Rev. Timothy Wright & The New York Fellowship Mass Choir; Live In New York
+@2005|Traditional Choir of the Year
+N Rev. Timothy Wright & The New York Fellowship Mass Choir; Live In New York
+W Bishop Paul S. Morton & The FGBCF Mass Choir; Let It Rain
+N Minister Timothy Britten & Shabach Praise Co.; Can't Nobody Do Me Like Jesus
+N The Straight Gate Mass Choir; Expectations: I'll Praise
+@2005|Contemporary Choir of the Year
+N Youthful Praise; Thank You For The Change
+W Born Again Church Choir; CeCe Winans Presents: The Born Again Church Choir
+N Lamar Campbell & Spirit of Praise; Confessions of a Worshipper
+N Ricky Dillard; Unplugged: the Way Church Used To Be
+@2005|Instrumental CD of the Year
+N The Williams Brothers and their Superstar Friends; Soul Link
+W Various Artists; WOW Gospel 2004
+N T.D. Jakes; T.D. Jakes Presents: Follow The Star
+N Various Artists; Fighting Temptations
+@2005|Rap/Hip Hop Gospel CD of the Year
+W Tonéx; Thank Q/Out The Box
+N Percy Bady & Papa San; Hold Up The Light
+N Natalie Wilson & Rodney Jenkins; Good Life
+N God's Little Soldiers; Real Mean Pray
+@2005|Recorded Music Package of the Year
+W Karen Philpott, Michael Gomez; Throne Room
+N Philpott Design; T.D. Jakes Presents: Follow The Star
+N Andrew McCrory; The Water I Give
+N Marc Whitaker, Michael Gomez; Let It Rain
+@2006|Artist of the Year
+N Mary Mary; Mary Mary
+N J. Moss; The J Moss Project
+W Donnie McClurkin; Psalms, Hymns & Spiritual Songs
+N Donald Lawrence; I Speak Life
+@2006|Song of the Year
+N BeBe Winans; "Safe From Harm"
+W Donald Lawrence; "Celebrate"
+N Jonathan Nelson; "Healed"
+@2006|CD of the Year
+N Mary Mary; Mary Mary
+W J. Moss; The J Moss Project
+N Donald Lawrence & Co.; I Speak Life
+N Smokie Norful; Nothing Without You
+@2006|Choir of the Year
+N Shekinah Glory Ministry; Shekinah Glory Ministry Live
+N GMWA Mass Choir; GMWA Mass Choir
+W Chicago Mass Choir; Project Praise
+N Dr. Charles G. Hayes & The Warriors; The Remix
+@2006|Producer of the Year
+W PAJAM; The J Moss Project
+N Donald Lawrence; I Speak Life
+N Kurt Carr; One Church
+N Cedric Thompson; The Songbook of Micah
+@2006|Group Duo of the Year
+N Keith Wonderboy Johnson presents The Spiritual Voices and Friends; Unity
+N Mary Mary; Mary Mary
+W RiZen; RiZen 2
+N Donald Lawrence & Co.; I Speak Life
+@2006|New Artist of the Year
+N DeNetria Champ; I Really Love You
+W Tamela Mann; Gotta Keep Movin'
+N J. Moss; The J Moss Project
+N Micah Stampley; The Songbook of Micah
+@2006|Male Vocalist of the Year
+W Micah Stampley; The Songbook of Micah
+N J. Moss; The J Moss Project
+N Donald Lawrence; I Speak Life
+N Smokie Norful; Nothing Without You
+@2006|Female Vocalist of the Year
+N DeNetria Champ; I Really Love You
+W Twinkie Clark; Home Once Again: Live in Detroit
+N Dianne Williams; The Remix
+N LaShun Pace; It's My Time
+@2006|Contemporary Group/Duo of the Year
+N Anointed; Now Is The Time
+N Ted & Sheri; Celebrate
+W The Rance Allen Group; The Live Experience
+N Donald Lawrence & Co.; I Speak Life
+@2006|Traditional Group/Duo of the Year
+N Keith Wonderboy Johnson presents The Spiritual Voices and Friends; Unity
+W The Christianaires; Stand Up! Live
+N RiZen; RiZen 2
+N The Canton Spirituals; New Life, Live in Harvey, IL
+@2006|Contemporary Male Vocalist of the Year
+W Kurt Carr; One Church
+N J. Moss; The J Moss Project
+N Donald Lawrence & Co.; I Speak Life
+N Smokie Norful; Nothing Without You
+@2006|Traditional Male Vocalist of the Year
+N Donnie McClurkin; Psalms, Hymns & Spiritual Songs
+W John P. Kee; The Color of Music
+N Walter Hawkins; A Song In My Heart
+N Daryl Coley; Just Daryl
+@2006|Contemporary Female Vocalist of the Year
+N Joann Rosario; Now More Than Ever... Worship
+N Ann Nesby; Unity
+W Nicole C. Mullen; Everyday People
+N Kierra "Kiki" Sheard; I Owe You
+@2006|Traditional Female Vocalist of the Year
+W DeNetria Champ; I Really Love You
+N Dottie Peoples; Live in Memphis - He Said It
+N Dianne Williams; The Remix
+N Evelyn Turrentine-Agee; Go Through
+@2006|Contemporary CD of the Year
+N Kierra "Kiki" Sheard; I Owe You
+W J. Moss; The J Moss Project
+N Donald Lawrence & Co.; I Speak Life
+N Deitrick Haddon; Crossroads
+@2006|Traditional CD of the Year
+N Walter Hawkins; A Song In My Heart
+N RiZen; RiZen 2
+N The Canton Spirituals; New Life, Live in Harvey, IL
+N Bishop Paul S. Morton; Seasons Change
+@2006|Urban/Inspirational Single/Performance of the Year
+N Kierra "Kiki" Sheard; "You Don't Know"
+N Deitrick Haddon; "God is Good"
+W J. Moss; "I Wanna Be"
+N Mary Mary; "Heaven"
+@2006|Traditional Choir of the Year
+W Mississippi Mass Choir; Not By Might, Nor By Power
+N Mark S. Hubbard & The Voices; Blessin' Waitin' On Me
+N Bishop Michael V. Kelsey & The New Samaritan Mass Choir; Masterpeace
+N James Grear & Nu Friends; James Grear & Nu Friends LIVE
+@2006|Contemporary Choir of the Year
+N Joshua's Troop; Project Youth
+N Daryl Coley Presents Eddie Baltrip & Fulfillment; Instrument of Praise
+W Rodnie Bryant & IYGMC; Change of Seasons
+N Sounds of Blackness; Unity
+@2006|Instrumental CD of the Year
+N Tim Bowman; This Is What I Hear
+N Ben Tankard; Piano Prophet
+W Angella Christie; Draw The Line
+N Kirk Whalum; The Gospel According to Jazz Chapter II
+@2006|Special Event CD of the Year
+W Various; Look Up Sing Out... Power
+N Martha Munizzi; When He Came
+N Various; WOW Gospel 2005
+N Various; Gotta Have Gospel! Vol. 2
+@2006|Rap/Hip Hop Gospel CD of the Year
+W Various; Taking the Gospel to the Streets Volume 2
+N Lil iROCC Williams; The Sequel
+N The Phanatik; Incredible Walk
+N The Ambassador; The Thesis
+@2006|Children's Performance of the Year
+W The Cathedral Choir; Let The Children Sing! Vol. III
+N Lil iROCC Williams; The Sequel
+N Rodnie Bryant & IYGMC; Change of Seasons
+N Gospo & the Gospel Kids; Sing Unto The Lord A New Song
+@2006|Quartet of the Year
+N The Canton Spirituals; New Life, Live in Harvey, IL
+W The Christianaires; Stand Up! Live
+N The Soul Seekers; The Soul Seekers
+N Lee Williams & The Spiritual QC's; Tell The Angels
+@2006|Music Video of the Year
+W The Rance Allen Group; "Something About the Name Jesus"
+N Dr. Charles G. Hayes & The Warriors; "The Remix"
+N Israel & New Breed; Live From Another Level
+N J. Moss; "We Must Praise"
+@2007|Artist of the Year
+W Kirk Franklin; Hero
+N Donald Lawrence presents The Tri-City Singers; Finale: Act One
+N Martha Munizzi; No Limits... Live
+N Tye Tribbett & G.A.; Victory LIVE!
+@2007|Song of the Year
+N Myron Butler; "Set Me Free"
+W Kirk Franklin, Patrice Rushen, C. Sims, S. Brown, F. Washington; "Looking For You"
+N Isaiah D. Thomas; "I Will Bless The Lord"
+N Mario Winans, CeCe Winans; "Pray"
+@2007|Choir of the Year
+W Lamar Campbell & Spirit of Praise; From The Heart
+N Donald Lawrence presents The Tri-City Singers; Finale: Act One
+N Malcolm Williams & Great Faith; Walking In My Destiny
+N Youthful Praise featuring James Hairston; Live! The Praise... The Worship
+@2007|Producer of the Year
+W Kirk Franklin; Hero
+N Donald Lawrence; Finale: Act One
+N Fred Hammond; Better Than That (The Singletons)
+N Mario Winans, Tommy Sims, Keith Thomas, Andy Shelby; Purified (CeCe Winans)
+@2007|Group Duo of the Year
+N Myron Butler & Levi; Set Me Free
+N Darrell McFadden & The Disciples; I've Got A Right
+N The Williams Brothers & Their Superstar Friends; Soul Link Live 3 - Man In The Mirror
+N Rev. Wesley Woods & The Hebrew Gospel Singers; Live In Houston
+@2007|New Artist of the Year
+N Myron Butler & Levi; Set Me Free
+N Euclid Gray; Father Guide Me
+N Darrell Petties & Strength in Praise; Count It All Joy
+N Briana Scott; While I'm Here
+@2007|Male Vocalist of the Year
+N Myron Butler; Set Me Free
+N Byron Cage; An Invitation To Worship
+N Israel Houghton; ALIVE in South Africa
+N Tye Tribbett; Victory LIVE!
+@2007|Female Vocalist of the Year
+W Shirley Caesar; I Know The Truth
+N Dorinda Clark-Cole; Live From Houston - The Rose of Gospel
+N Kierra "Kiki" Sheard; This Is Me
+N CeCe Winans; Purified
+@2007|Contemporary Group/Duo of the Year
+N Myron Butler; Set Me Free
+N Lyric Sings; Brand New Day
+N The Singletons; Better Than That
+N Virtue; Testimony
+@2007|CD of the Year
+N Kirk Franklin; Hero
+N Israel & New Breed; ALIVE in South Africa
+N Donald Lawrence presents The Tri-City Singers; Finale: Act One
+N Tye Tribbett & G.A.; Victory LIVE!
+@2007|Traditional Group/Duo of the Year
+N Keith Wonderboy Johnson & The Spiritual Voices; Just Being Me
+N Darrell Petties & Strength in Praise; Count It All Joy
+W The Legendary Craig Brothers; Live in Detroit
+N The Williams Brothers & Their Superstar Friends; Soul Link Live 3 - Man In The Mirror
+@2007|Contemporary Male Vocalist of the Year
+N Myron Butler & Levi; Set Me Free
+W Darwin Hobbs; Worshipper
+N Tye Tribbett & G.A.; Victory LIVE!
+N Israel Houghton; ALIVE in South Africa
+@2007|Traditional Male Vocalist of the Year
+N Bishop Paul Morton; On Broken Pieces - A Hurricane Relief Project
+N Bishop Larry D. Trotter; Already Looking Bettah!
+W Melvin Williams; Soul Link Live 3 - Man in the Mirror
+N Bishop G.E. Patterson; Singing the Old Time Way Volume 2
+@2007|Contemporary Female Vocalist of the Year
+N Yolanda Adams; Day by Day
+N Martha Munizzi; No Limits... Live
+W Karen Clark Sheard; It's Not Over
+N CeCe Winans; Purified
+@2007|Traditional Female Vocalist of the Year
+W Eddie Ruth Bradford; Saved By Grace
+N Shirley Caesar; I Know The Truth
+N Dorinda Clark-Cole; Live from Houston - The Rose of Gospel
+N Mavis Staples; Uncloudy Days
+@2007|Contemporary CD of the Year
+W Kirk Franklin; Hero
+N Donald Lawrence presents The Tri-City Singers; Finale: Act One
+N Israel Houghton & New Breed; ALIVE in South Africa
+N Tye Tribbett & G.A.; Victory LIVE!
+@2007|Traditional CD of the Year
+W Dorinda Clark-Cole; Live from Houston - The Rose of Gospel
+N New Life Community Choir featuring John P. Kee; The Reunion
+N The Williams Brothers & Their Superstar Friends; Soul Link Live 3 - Man In The Mirror
+N Bishop G.E. Patterson; Singing the Old Time Way Volume 2
+@2007|Urban/Inspirational Single/Performance of the Year
+N Israel & New Breed; "Turn It Around"
+W Kierra "Kiki" Sheard; "This Is Me"
+N Tye Tribbett & G.A.; "Victory"
+N CeCe Winans; "He's Concerned"
+@2007|Traditional Choir of the Year
+N Luther Barnes & Red Budd Gospel Choir; Somehow, Someway
+N New Life Community Choir featuring John P. Kee; The Reunion
+W Reed's Temple Choir; Now Is The Time
+N Hezekiah Walker & LFC; 20/85 - The Experience
+@2007|Contemporary Choir of the Year
+W Myron Butler & Levi; Set Me Free
+N Donald Lawrence presents The Tri-City Singers; Finale: Act One
+N New Direction; Send The Praise
+N Youthful Praise featuring James Hairston; Live! The Praise... The Worship
+@2007|Instrumental CD of the Year
+N Ramsey Lewis; With One Voice
+N Kevin Burroughs Neeley; Fingers of Fire - Volume 1
+N Quiet Time Players; Sunday Morning Jams Vol. 2
+N Kevin Turner; Him
+@2007|Special Event CD of the Year
+W DaCapo; Simply DaCapo II:II
+N Donald Lawrence presents The Tri-City Singers; Finale: Act One
+N Various; Pursue Your Dreams
+N Various; Stellar Awards 21st Anniversary
+@2007|Rap/Hip Hop Gospel CD of the Year
+N Da' T.R.U.T.H.; The Faith
+N Lecrae; Real Talk
+N DaCapo; Simply DaCapo II:II
+N Various; Pursue Your Dreams
+@2007|Children's Performance of the Year
+N Lil Rufus; Lil Rufus sings for the Holidays
+W The Bradby Girls; The Bradby Girls Present Restoration
+N Youth For Christ; The Struggle Is Over
+N Various; Pursue Your Dreams
+@2007|Quartet of the Year
+N The Jackson Southernaires; Reality
+N Darrell McFadden & The Disciples; I've Got A Right
+W The Williams Brothers & Their Superstar Friends; Soul Link Live 3 - Man In The Mirror
+N Keith Wonderboy Johnson & The Spiritual Voices; Just Being Me
+@2007|Music Video of the Year
+W Kirk Franklin; "Looking For You"
+N Donald Lawrence presents the Tri-City Singers; Finale: Act One
+N Donnie McClurkin featuring Kirk Franklin; "Ooh Child"
+N CeCe Winans; "Purified"
+@2007|Praise and Worship CD of the Year
+N Juanita Bynum; A Piece of My Passion
+N Byron Cage; An Invitation to Worship
+W Vicki Yohe; He's Been Faithful
+N Kevin Burroughs Neeley; Fingers of Fire - Volume 1
+@2009|Artist of the Year
+N Beverly Crawford; Live From Los Angeles
+N Dorinda Clark-Cole; Take It Back
+W Kirk Franklin; The Fight of My Life
+N Marvin Sapp; Thirsty
+N Ricky Dillard & New G; The 7th Episode: Live in Toronto
+@2009|Song of the Year
+N Canton Jones; "My Day"
+W Jonathan Nelson and Justin Savage; "My Name Is Victory"
+N Marvin Sapp / Matthew Brownie; "Never Would Have Made It"
+N Myron Butler and John Webb; "Stronger"
+N Percy Gray; "God Is My Everything"
+@2009|Male Vocalist of the Year
+N Byron Cage; Live at the Apollo: The Proclamation
+W Isaiah D. Thomas; The Greatest
+N Marvin Sapp; Thirsty
+N Marvin Winans; Alone But Not Alone
+N The John Tillery Project; The Next Level
+@2009|Female Vocalist of the Year
+N Beverly Crawford; Live From Los Angeles
+W CeCe Winans; Thy Kingdom Come
+N Dorinda Clark-Cole; Take It Back
+N Jessica Greene; 4 The World
+N Shirley Caesar; After 40 Years... Still Sweeping Through the City
+@2009|Group Duo of the Year
+N Deitrick Haddon Presents Voices of Unity; Together in Worship
+W Israel & New Breed; Live: A Deeper Level
+N Jonathan Nelson featuring Purpose; Right Now Praise
+N The John Tillery Project; The Next Level
+N Youthful Praise featuring JJ Hairston; Exalted ...Live in Baltimore
+@2009|New Artist of the Year
+W Jai Reed; Anointed for Purpose
+N Jessica Greene; 4 The World
+N Melody; The Reason
+N Terrell Hunt; Awesome
+N The Murrills; Donald Lawrence Introduces The Murrills Family Prayer
+@2009|CD of the Year
+N Dorinda Clark-Cole; Take It Back
+W Kirk Franklin; The Fight of My Life
+N Marvin Sapp; Thirsty
+N Ricky Dillard & New G; The 7th Episode: Live in Toronto
+N Tye Tribbett & G.A.; Stand Out
+@2009|Producer of the Year
+N Aaron Lindsey; Thirsty
+N Donald Lawrence; Donald Lawrence Introduces The Murrills Family Prayer
+N Isaiah D. Thomas, Warren Jones & Christopher Leach; The Greatest
+N Jonathan Nelson, Justin Savage & Kenneth Shelton; Right Now Praise
+N Kirk Franklin & Harold Martin; The Fight of My Life
+@2009|Contemporary Group/Duo of the Year
+N Deitrick Haddon Presents Voices of Unity; Together in Worship
+W Israel & New Breed; Live: A Deeper Level
+N Jonathan Nelson featuring Purpose; Right Now Praise
+N Myron Butler & Levi; Stronger
+N VaShawn Mitchell and Friends; Promises
+@2009|Traditional Group/Duo of the Year
+N Bishop F.C. Barnes & Co.; The Barnes Family Reunion II
+N Doug & Melvin Williams; Duets II
+N Endurance; I've Got a Home
+W Lee Williams & The Spiritual QC's; So Much To Be Thankful For
+N The Canton Spirituals; Driven
+@2009|Contemporary Male Vocalist of the Year
+N Byron Cage; Live at the Apollo: The Proclamation
+N Canton Jones; Kingdom Business
+N Jonathan Nelson featuring Purpose; Right Now Praise
+N Marvin Winans; Alone But Not Alone
+N The John Tillery Project; The Next Level
+@2009|Traditional Male Vocalist of the Year
+N Bishop Paul S. Morton; Embracing the Next Dimension
+N Keith "Wonderboy" Johnson; The Rising Stars of Quartet Vol. 1
+N Lee Williams & The Spiritual QC's; So Much To Be Thankful For
+W Luther Barnes; The Barnes Family Reunion II
+N Marvin Sapp; Thirsty
+@2009|Contemporary Female Vocalist of the Year
+N CeCe Winans; Thy Kingdom Come
+N Doreen Vail; Odyssey
+N Joann Rosario; Joyous Salvation
+N Regina Belle; Love Forever Shines
+N Tonya Hairston Ware; The Voice
+@2009|Traditional Female Vocalist of the Year
+W Angela Spivey; Eyes on the Prize
+N Beverly Crawford; Live From Los Angeles
+N Dorinda Clark-Cole; Take It Back
+N Dorothy Norwood; No Request
+N Nancey Jackson-Johnson; The Launch Out Project
+@2009|Contemporary CD of the Year
+W Canton Jones; Kingdom Business
+N Jonathan Nelson featuring Purpose; Right Now Praise
+N Marvin Winans; Alone But Not Alone
+N Deitrick Haddon Presents Voices of Unity; Together in Worship
+N Israel & New Breed; Live: A Deeper Level
+@2009|Traditional CD of the Year
+N Beverly Crawford; Live From Los Angeles
+N Bishop Paul S. Morton; Embracing the Next Dimension
+N Endurance; I've Got a Home
+W Chicago Mass Choir; Just Having Church Live
+N Marvin Sapp; Thirsty
+@2009|Urban/Inspirational Single/Performance of the Year
+N Canton Jones; "My Day"
+N CeCe Winans; "Waging War"
+N Deitrick Haddon featuring Ruben Studdard & Mary Mary; "Love Him Like I Do"
+W Jonathan Nelson featuring Purpose; "My Name Is Victory"
+N Kirk Franklin; "Declaration (This Is It)"
+@2009|Music Video of the Year
+N Darius Brooks & The Tommies Reunion; Darius Brooks & The Tommies Reunion
+N Deitrick Haddon featuring Ruben Studdard & Mary Mary; "Love Him Like I Do"
+W Kirk Franklin; "Declaration"
+N Marvin Sapp; "Never Would Have Made It"
+N Myron Butler & Levi; "Stronger"
+@2009|Contemporary Choir of the Year
+N Brent Jones & The T.P. Mobb; The Ultimate Weekend
+N James Fortune & FIYA; The Transformation
+N Jonathan Nelson featuring Purpose; Right Now Praise
+W Youthful Praise featuring JJ Hairston; Exalted ...Live in Baltimore
+N Ricky Dillard & New G; The 7th Episode: Live in Toronto
+@2009|Traditional Choir of the Year
+W The West Angeles COGIC Mass Choir; No Limit
+N Bishop Paul Morton & The Full Gospel Baptist Church Choir; Embracing the Next Dimension
+N Darius Brooks & The Tommies Reunion; Darius Brooks & The Tommies Reunion
+N Chicago Mass Choir; Just Having Church Live
+N The New Life Community Choir featuring John P. Kee; Nothing But Worship
+@2009|Instrumental CD of the Year
+N Angella Christie; The Breath of Life
+N Barry D; Born To Play
+N Courtney Nero; Make Me Walk
+N Esther Williams & Davey Yarborough; In the Spirit
+N Jeff Majors; Sacred Major 7th
+@2009|Special Event CD of the Year
+N Briana Scott; O What A Night
+W Dr. Bobby Jones; Bobby Jones Presents Ultimate Gospel
+N The Clark Sisters; The Best of the Clark Sisters Encore
+N Vickie Winans; Happy Holidays from Vickie Winans
+N Yolanda Adams; What A Wonderful Time
+@2009|Rap/Hip Hop Gospel CD of the Year
+N Da' T.R.U.T.H.; Open Book
+N FLAME; Our World Redeemed
+N Frontlynaz; Game Over
+N Sho Baraka; Turn My Life Up
+N Trip Lee; 20/20
+@2009|Children's Performance of the Year
+N Ashley Payne; Peace in Heaven
+N Dijon; A Kid's Point of View
+W First Coast Children's Choir/FISH Kids; Raise the Praise
+N Kaira Miller; In God's Time
+N The Bradby Girls; So Grateful
+@2009|Quartet of the Year
+W The Blind Boys of Alabama; Down in New Orleans
+N Lee Williams & The Spiritual QC's; So Much To Be Thankful For
+N Luther Barnes & The Sunset Jubilaires; The Barnes Family Reunion II
+N Endurance; I've Got a Home
+N The Canton Spirituals; Driven
+@2009|Praise and Worship CD of the Year
+N Byron Cage; Live at the Apollo: The Proclamation
+N Marvin Sapp; Thirsty
+N Israel & New Breed; Live: A Deeper Level
+W CeCe Winans; Thy Kingdom Come
+N Shekinah Glory Ministry; Jesus
+@2010|Artist of the Year
+W Donald Lawrence; The Law of Confession Part 1
+N Hezekiah Walker and Love Fellowship; Souled Out
+N Kierra Sheard; Bold Right Life
+N Vickie Winans; How I Got Over
+@2010|Song of the Year
+N Donald Lawrence; "Back II Eden"
+W Hezekiah Walker and Love Fellowship; "I Am Souled Out"
+N Mary Mary; "God in Me"
+N Vickie Winans; "How I Got Over"
+@2010|Male Vocalist of the Year
+N Israel Houghton; The Power of One
+W Philip Carter; Songs from the Storm
+N Smokie Norful; Smokie Norful Live
+N Stephen Hurd; Times of Refreshing
+@2010|Female Vocalist of the Year
+N Crystal Aikin; Crystal Aikin
+N Kierra Sheard; Bold Right Life
+W Niyoki; Rest
+N Vickie Winans; How I Got Over
+@2010|Group Duo of the Year
+N Donald Lawrence; The Law of Confession Part 1
+N Kurt Carr & The Kurt Carr Singers; Just The Beginning
+W Lisa Knowles & The Brown Singers; Experience The Evolution
+N Mary Mary; The Sound
+@2010|New Artist of the Year
+W CoCo McMillan; I've Been Delivered
+N Crystal Aikin; Crystal Aikin
+N Kim Ruff; Ready To Live
+N Shari Addison; Shari Addison
+@2010|CD of the Year
+W Donald Lawrence; The Law of Confession Part 1
+N Hezekiah Walker and Love Fellowship; Souled Out
+N Smokie Norful; Smokie Norful Live
+N Vickie Winans; How I Got Over
+@2010|Choir of the Year
+N Hezekiah Walker and Love Fellowship; Souled Out
+N Joe Leavell & St. Stephen Temple Choir; God Is Able
+N Malcolm Williams & Great Faith; In Your Glory
+N Philip Carter & SOV; Songs from the Storm
+@2010|Producer of the Year
+N Donald Lawrence & Daniel Weatherspoon; The Law of Confession Part 1
+N Philip Carter and Michael Smith; Songs from the Storm
+N Troy Sneed, Derrieux Edgecombe and Titus Robertson; In Due Season
+N Vickie Winans; How I Got Over
+@2010|Contemporary Group/Duo of the Year
+N 5AM Praise; The Beginning
+N Christopher Page and The Dream Keeper's Ensemble; A Page From My Heart
+W Donald Lawrence; The Law of Confession Part 1
+N Mary Mary; The Sound
+@2010|Traditional Group/Duo of the Year
+N Endurance; The Best of Endurance and More
+W Greg O'Quin & iPraize; After The Storm
+N Lee Williams & The Spiritual QC's; Fall On Me
+N Lisa Knowles & The Brown Singers; Experience The Evolution
+@2010|Contemporary Male Vocalist of the Year
+N Darwin Hobbs; Free
+W Earl Bynum; Open My Heart
+N Smokie Norful; Smokie Norful Live
+N Troy Sneed; In Due Season
+@2010|Contemporary Female Vocalist of the Year
+N Crystal Aikin; Crystal Aikin
+N Kim Burrell; No Ways Tired
+N Kierra Sheard; Bold Right Life
+N Kim Ruff; Ready To Live
+@2010|Traditional Male Vocalist of the Year
+W Bishop Paul S. Morton; Cry Your Last Tear
+N Donnie McClurkin; We All Are One (Live in Detroit)
+N Malcolm Williams; In Your Glory
+N Philip Carter; Songs from the Storm
+@2010|Traditional Female Vocalist of the Year
+W Dorothy Norwood; 50 Years: It's Been Worth It All
+N Dottie Peoples; Do It!
+N Shari Addison; Shari Addison
+N Vickie Winans; How I Got Over
+@2010|Contemporary CD of the Year
+N Crystal Aikin; Crystal Aikin
+W Donald Lawrence; The Law of Confession Part 1
+N Hezekiah Walker and Love Fellowship; Souled Out
+N Kierra Sheard; Bold Right Life
+@2010|Traditional CD of the Year
+N Bishop Paul S. Morton & The FGBCF Mass Choir; Cry Your Last Tear
+N Malcolm Williams & Great Faith; In Your Glory
+W Philip Carter & SOV; Songs from the Storm
+N Shari Addison; Shari Addison
+@2010|Urban/Inspirational Single/Performance of the Year
+W Donald Lawrence & Company; "Let the Word Do the Work"
+N Mary Mary; "God in Me"
+N Niyoki; "Joy"
+N Vickie Winans; "How I Got Over"
+@2010|Music Video of the Year
+N Renee Spearman and Prez; Dr. Bobby Jones presents Renee Spearman and Prez
+N Gerald Hinton; I'm On My Way
+W Niyoki; Joy
+N Vickie Winans; How I Got Over
+@2010|Contemporary Choir of the Year
+W Earl Bynum Ministries; Open My Heart
+N Hezekiah Walker and Love Fellowship; Souled Out
+N Mike McCoy & Voices United; Continue to Continue
+N New Direction; Destiny
+@2010|Traditional Choir of the Year
+N Bishop Paul S. Morton & The FGBCF Mass Choir; Cry Your Last Tear
+N Joe Leavell & St. Stephen Temple Choir; God Is Able
+N Malcolm Williams & Great Faith; In Your Glory
+N Philip Carter & SOV; Songs from the Storm
+@2010|Special Event CD of the Year
+N Dorothy Norwood; 50 Years: It's Been Worth It All
+N Endurance; The Best of Endurance and More
+W Rev. Timothy Wright; The Godfather of Gospel
+N The Clark Sisters, J. Moss and Kierra Sheard; Silky Soul Music - A Tribute to Maze
+@2010|Instrumental CD of the Year
+N Ben Tankard; Mercy, Mercy, Mercy
+N Daniel Weatherspoon; Official
+N Derrick Scott - The Seed of Kenaniah; The Total Experience
+N Mel Holder; Music Book Vol. 1
+@2010|Rap/Hip Hop Gospel CD of the Year
+N Da' T.R.U.T.H.; The Big Picture
+N Dooney Da Priest; Pull Your Pants Up!
+N Lecrae; Rebel
+N Papa San; Higher Heights
+@2010|Children's Performance of the Year
+N Eva Sabiniano featuring Alex Duncan; Born to Praise
+W Pure N Heart; Pure-N-Heart Live
+N Rev. Dr. Emory Andrews and Oxon Hill High School Choir; Amazing
+N The Velazquez Family Singers; Family & Friends
+@2010|Quartet of the Year
+W Endurance; The Best of Endurance and More
+N Lee Williams & The Spiritual QC's; Fall On Me
+N Lisa Knowles & The Brown Singers; Experience The Evolution
+N The Soul Stirrers; A Soul Stirring Reunion
+@2010|Praise and Worship CD of the Year
+N Israel Houghton; The Power of One
+N Kathy Taylor; Live: The Worship Experience
+W Micah Stampley; Ransomed
+N Stephen Hurd; Times of Refreshing
+@2010|Recorded Music Package of the Year
+W Chris Fieldman; Revealed (Deitrick Haddon)
+N Denise Trotman; The Law of Confession Part 1 (Donald Lawrence)
+N Lucretia Knight; How I Got Over (Vickie Winans)
+N Sam Noerr, BOERHAUS; The Power of One (Israel Houghton)
+@2011|Artist of the Year
+N BeBe & CeCe Winans
+N Fred Hammond
+N James Fortune & FIYA
+W Marvin Sapp
+@2011|Song of the Year
+W BeBe Winans; "Close to You"
+N Fred Hammond, Calvin Rodgers, Phillip Feaster, Ericka Warren, Michael Bethany and Dynna Wells; "They That Wait"
+N James Fortune, C. Fortune and T. Vaughn; "Encore"
+N Marvin Sapp; "Best In Me"
+@2011|Male Vocalist of the Year
+W Byron Cage
+N Fred Hammond
+N J. Moss
+N Marvin Sapp
+@2011|Female Vocalist of the Year
+N CeCe Winans
+W Karen Clark Sheard
+N Lucinda Moore
+N Tamela Mann
+@2011|Group Duo of the Year
+N BeBe & CeCe Winans
+N Forever Jones
+W James Fortune & FIYA
+N The Anointed Pace Sisters
+@2011|New Artist of the Year
+N Forever Jones
+W Kristina Halloway
+N Travis Greene
+N Victory Cathedral Choir
+@2011|CD of the Year
+N Fred Hammond; Love Unstoppable
+N J. Moss; Just James
+N James Fortune & FIYA; Encore
+W Marvin Sapp; Here I Am
+@2011|Choir of the Year
+N Brooklyn Tabernacle Choir
+N James Hall & Voices of Citadel
+N Victory Cathedral Choir
+W Wilmington Chester Mass Choir
+@2011|Producer of the Year
+W Aaron Lindsey; Here I Am
+N Donald Lawrence; The Experience
+N Fred Hammond; Love Unstoppable
+N James Fortune, Terrance Vaughn and Ayron Lewis; Encore
+@2011|Contemporary Group/Duo of the Year
+N BeBe & CeCe Winans
+W Forever Jones
+N James Fortune and FIYA
+N Trin-i-tee 5:7
+@2011|Traditional Group/Duo of the Year
+N James Grear & Company
+N The Anointed Pace Sisters
+N The Christian Angels
+W The Mighty Clouds of Joy
+@2011|Contemporary Male Vocalist of the Year
+N Byron Cage
+N Fred Hammond
+N J. Moss
+W James Fortune
+@2011|Traditional Male Vocalist of the Year
+N Alvin Darling
+N Darrell Hines
+W Marvin Sapp
+N Marvin Winans
+@2011|Contemporary Female Vocalist of the Year
+W CeCe Winans
+N Karen Clark Sheard
+N Lisa Page Brooks
+N Tamela Mann
+@2011|Traditional Female Vocalist of the Year
+N Fredericka Faison
+W Lucinda Moore
+N Shirley Caesar
+N Vanessa Bell Armstrong
+@2011|Contemporary CD of the Year
+N BeBe and CeCe Winans; Still
+N Fred Hammond; Love Unstoppable
+N J. Moss; Just James
+W James Fortune and FIYA; Encore
+@2011|Traditional CD of the Year
+N James Hall & Voices of Citadel; Won't It Be Wonderful
+W Marvin Sapp; Here I Am
+N Shirley Caesar; A City Called Heaven
+N Vanessa Bell Armstrong; The Experience
+@2011|Urban/Inspirational Single/Performance of the Year
+W BeBe & CeCe Winans; "Still"
+N Forever Jones; "Get Ready"
+N James Fortune & FIYA; "Encore"
+N Marvin Sapp; "Here I Am"
+@2011|Music Video of the Year
+W BeBe and CeCe Winans; "Close to You"
+N Kirk Whalum; "Make Me a Believer"
+N Shirley Caesar; "Playground In Heaven"
+N The Anointed Pace Sisters; "If I Be Lifted Up"
+@2011|Contemporary Choir of the Year
+N God's Little Soldiers International
+W Myron Butler & Levi
+N Youth for Christ
+N Youthful Praise featuring J.J. Hairston
+@2011|Traditional Choir of the Year
+N Brooklyn Tabernacle Choir
+N James Hall & Voices of Citadel
+N Victory Cathedral Choir
+W Wilmington Chester Mass Choir
+@2011|Special Event CD of the Year
+N BeBe and CeCe Winans; Still
+N Kirk Franklin; Are You Listening
+W Various Artists; CoCo Brother Live Presents Stand 2010
+N Various Artists; WOW Gospel 2010
+@2011|Rap/Hip Hop Gospel CD of the Year
+N DJ Official; Entermission
+N Everyday Process; Outtadisworld
+N Sho Baraka; Lions and Liars
+W Trip Lee; Between Two Worlds
+@2011|Children's Project of the Year
+N God's Little Soldiers International; Soldier Story
+W Kingdom Kids Worldwide; Kingdom Kids Worldwide Volume 1
+N The Velasquez Family Singers; While We Still Have Time
+N Youth for Christ; Thanks In Advance
+@2011|Quartet of the Year
+N Rev. F.C. Barnes & Company
+W The Christian Angels
+N The Golden Wings Quartet
+N The Mighty Clouds of Joy
+@2011|Recorded Music Package of the Year
+N Cameron Hilson and Mark Neubauer; Get Ready
+N Denise Trotman; Here I Am
+W Derek Blanks and Ken Barboza; Still
+N Jeff Gilligan; Love Unstoppable
+@2011|Praise and Worship CD of the Year
+W Darwin Hobbs; Darwin Hobbs Live: Champion
+N James Fortune & FIYA; Encore
+N Phil Tarver; Place of Worship
+N The Anointed Pace Sisters; Access Granted
+@2012|Artist of the Year
+N Kirk Franklin
+N Earnest Pugh
+N Mary Mary
+W VaShawn Mitchell
+@2012|Song of the Year
+W Kirk Franklin; "I Smile"
+N Darius Paulk; "Nobody Greater"
+N Deitrick Haddon; "Well Done"
+N Wess Morgan; "I Choose To Worship"
+@2012|Male Vocalist of the Year
+W VaShawn Mitchell
+N Earnest Pugh
+N Smokie Norful
+N Israel Houghton
+@2012|Female Vocalist of the Year
+N Beverly Crawford
+W Kim Burrell
+N Martha Munizzi
+N Yolanda Adams
+@2012|Group Duo of the Year
+N Rance Allen Group
+N Trin-i-tee 5:7
+W Mary Mary
+N James Fortune & FIYA
+@2012|New Artist of the Year
+N Greater Mt. Calvary Church Choir
+W Y'Anna Crawley
+N Todd Dulaney
+N Preashea Hilliard
+@2012|CD of the Year
+N Mary Mary; Something Big
+N VaShawn Mitchell; Triumphant
+N James Fortune & FIYA; I Believe
+W Kirk Franklin; I Smile
+@2012|Choir of the Year
+N Chicago Mass Choir
+N Mississippi Mass Choir
+N Shekinah Glory Ministry
+W Ricky Dillard & New G
+@2012|Producer of the Year
+W Kirk Franklin; Hello Fear
+N Aaron Lindsey, Tommy Sims & Israel Houghton; Love God. Love People
+N VaShawn Mitchell, Daniel Weatherspoon & Rick Robinson; Triumphant
+N Warryn Campbell, Mary Mary; Something Big
+@2012|Contemporary Group/Duo of the Year
+N James Fortune & FIYA
+W Mary Mary
+N Trin-i-tee 5:7
+@2012|Traditional Group/Duo of the Year
+N The Soul Seekers
+N Keith Wonderboy Johnson & Spiritual Voices
+W Rance Allen Group
+@2012|Contemporary Male Vocalist of the Year
+N Deitrick Haddon
+N Earnest Pugh
+N Israel Houghton
+W VaShawn Mitchell
+@2012|Traditional Male Vocalist of the Year
+N Keith Wonderboy Johnson
+N Rance Allen
+W Smokie Norful
+N John P. Kee
+@2012|Contemporary Female Vocalist of the Year
+W Kim Burrell
+N Preashea Hilliard
+N Y'Anna Crawley
+N Yolanda Adams
+@2012|Traditional Female Vocalist of the Year
+N Evelyn Turrentine-Agee
+W Beverly Crawford
+N LaShun Pace
+N Twinkie Clark
+@2012|Contemporary CD of the Year
+N Mary Mary; Something Big
+N VaShawn Mitchell; Triumphant
+N Deitrick Haddon; Church on the Moon
+W Kirk Franklin; Hello Fear
+@2012|Traditional CD of the Year
+N John P. Kee; The Legacy Project
+W Smokie Norful; How I Got Over...
+N Mississippi Mass Choir; Then Sings My Soul
+N Ricky Dillard & New G; Keep Living
+@2012|Urban/Inspirational Single/Performance of the Year
+W Deitrick Haddon; "Well Done"
+N Kirk Franklin; "I Smile"
+N Mary Mary; "Walking"
+W VaShawn Mitchell; "Nobody Greater"
+@2012|Music Video of the Year - Short Form
+W VaShawn Mitchell; "Nobody Greater"
+N Mary Mary; "Walking"
+N Martha Munizzi; "Excellent"
+N Canton Jones; "God"
+@2012|Music Video of the Year - Long Form
+W Deitrick Haddon; "Church on the Moon"
+N Bishop Paul Morton; "Bishop Morton Celebrates..."
+N Mississippi Mass Choir; "Then Sings My Soul"
+N Ricky Dillard & New G; "Keep Living"
+@2012|Contemporary Choir of the Year
+N Lonnie Hunter & Structure
+W Shekinah Glory Ministry
+@2012|Traditional Choir of the Year
+N Chicago Mass Choir
+N Ricky Dillard & New G
+N Greater Mt. Calvary Church Choir
+W Mississippi Mass Choir
+@2012|Instrumental CD of the Year
+W Moses Tyson Jr.; "Music Remastered & Sacred Organ"
+N Harold Rayford; "I Am the Instrument"
+N Todd Ledbetter; "Meditations: Hymns in the Key of Jazz"
+N Winston Stewart; "Season"
+@2012|Special Event CD of the Year
+N John P. Kee; The Legacy Project
+N Shekinah Glory Ministry; Refreshed By Fire
+W Bishop Paul Morton; Still
+N VaShawn Mitchell; My Songbook
+@2012|Rap/Hip Hop Gospel CD of the Year
+N Flame; Captured
+N Lecrae; Rehab
+N Viktory; Birth of a Legacy
+W Lecrae; Rehab: The Overdose
+@2012|Children's Project of the Year
+N Santiago & Claude Deuce; My Destiny Place - My Imagination
+W Teen Pure N Heart; Pure N Heart Live
+N The Velasquez Singers; Ten
+N T-Rep The Young Prayzr; Let's Go
+@2012|Quartet of the Year
+N Keith Wonderboy Johnson & Spiritual Voices
+W Rance Allen Group
+N The Soul Seekers
+@2012|Recorded Music Package of the Year
+N Christina Jones; Dominionaire (Canton Jones)
+N Denise Trotman & Greg Gilligan; Hello Fear (Kirk Franklin)
+W Martha Munizzi; Make It Loud (Martha Munizzi)
+N Tanner Gary; Triumphant (VaShawn Mitchell)
+@2012|Praise and Worship CD of the Year
+W VaShawn Mitchell; "Triumphant"
+N Earnest Pugh; "Earnestly Yours"
+N Israel Houghton; "Love God. Love People."
+N Shekinah Glory Ministry; "Refreshed By Fire"
+@2012|Spoken Word CD of the Year
+W Selah; "Look At You Loving Me"
+N Marco the Poet; "Marco the Poet EP"
+N Trupoetry; "Truepoetry"
+N Michael Diallo McLendon; "The Diallo Experience"

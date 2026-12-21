@@ -268,6 +268,77 @@ def torch_honors():
     return out
 
 
+HIST = ROOT / "data/award_history.json"
+HIST_HAND = ROOT / "data/award_history.csv"
+HIST_OUT = ROOT / "site/awhist.json"
+
+
+def read_source(path):
+    """data/award_sources/*.txt: hand-copied award lists. Header '#show=...' and '#source=...' ({year} is filled in),
+    then '@year|category' and one line per entry: 'W Artist; Work' (winner) or 'N Artist; Work' (nominee)."""
+    show, src, y, cat, out = "", "", None, "", []
+    for line in open(path, encoding="utf-8"):
+        line = line.strip()
+        if line.startswith("#show="):
+            show = line[6:].strip()
+        elif line.startswith("#source="):
+            src = line[8:].strip()
+        elif line.startswith("@") and "|" in line:
+            a, cat = line[1:].split("|", 1)
+            y = int(a) if a.strip().isdigit() else None
+        elif line[:2] in ("W ", "N ") and y and show:
+            name, _, work = line[2:].partition(";")
+            work = work.strip().strip('"“” ')
+            out.append({"s": show, "y": y, "c": cat.strip(), "n": name.strip(), "r": "win" if line[0] == "W" else "nom",
+                        "w": work, "u": src.replace("{year}", str(y)), "k": "", "t": ""})
+    return out
+
+
+def history(artists, cache, nz):
+    """site/awhist.json: every winner and nominee of every Christian/gospel category, year by year, for the award pages.
+    Rows: [year, category, name, result, work, artist key or "", source index]. A show-year in data/award_history.csv
+    (hand-checked from official sources) replaces the Wikipedia rows for that show-year."""
+    shows = json.load(open(HIST, encoding="utf-8")).get("shows", {}) if HIST.exists() else {}
+    hand = []
+    if HIST_HAND.exists():
+        for r in csv.DictReader(open(HIST_HAND, encoding="utf-8")):
+            if (r.get("year") or "").strip().isdigit() and (r.get("show") or "").strip() and (r.get("name") or "").strip():
+                hand.append({"s": r["show"].strip(), "y": int(r["year"]), "c": (r.get("category") or "").strip(), "n": r["name"].strip(),
+                             "r": (r.get("result") or "nom").strip().lower(), "w": (r.get("work") or "").strip(), "u": (r.get("source") or "").strip(),
+                             "k": (r.get("artist_key") or "").strip(), "t": ""})
+    for f in sorted((ROOT / "data/award_sources").glob("*.txt")) if (ROOT / "data/award_sources").exists() else []:
+        hand.extend(read_source(f))
+    official = {(e["s"], e["y"]) for e in hand}
+    rows = [dict(e, s=s) for s, es in shows.items() for e in es if (s, e["y"]) not in official] + hand
+    keys = {a["key"] for a in artists}
+    by_name = defaultdict(list)
+    for a in artists:
+        if nz(a["artist"]):
+            by_name[nz(a["artist"])].append(a["key"])
+    if (ROOT / "data/aliases.csv").exists():  # former names (Rawsrvnt -> Eddy Puyol)
+        for r in csv.DictReader(open(ROOT / "data/aliases.csv", encoding="utf-8")):
+            if r.get("key") in keys and nz(r.get("former")):
+                by_name[nz(r["former"])].append(r["key"])
+    by_title = {urllib.parse.unquote(u.rsplit("/", 1)[-1]).replace("_", " "): k for k, u in (cache.get("wiki") or {}).items()}
+    urls, uix, out, art = [], {}, defaultdict(list), defaultdict(list)
+    for e in rows:
+        k = e.get("k") if e.get("k") in keys else by_title.get(e.get("t") or "")
+        if not k:
+            ks = by_name.get(nz(e["n"])) or (by_name.get(nz(e["t"])) if e.get("t") else None)
+            k = ks[0] if ks and len(set(ks)) == 1 else ""
+        if e["u"] not in uix:
+            uix[e["u"]] = len(urls)
+            urls.append(e["u"])
+        out[e["s"]].append([e["y"], e["c"], e["n"], e["r"], e["w"][:140], k, uix[e["u"]]])
+        if k and e["r"] in ("win", "nom"):
+            art[k].append({"s": e["s"], "c": e["c"], "y": e["y"], "r": e["r"], "w": e["w"][:120], "u": e["u"]})
+    for s in out:
+        out[s].sort(key=lambda r: (-r[0], r[1], r[3] != "win", r[2]))
+    HIST_OUT.write_text(json.dumps({"updated": date.today().isoformat(), "s": out, "u": urls}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"Awards history: {sum(len(v) for v in out.values())} rows, {len(out)} shows, {sum(1 for v in out.values() for r in v if r[5])} matched to TORCH -> site/awhist.json")
+    return {"_artist": art}
+
+
 def main():
     artists = list(csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8")))
     keys = {a["key"] for a in artists}
@@ -304,6 +375,16 @@ def main():
                             if (x["s"], x["y"], nz(x["c"])) == kk:
                                 x["r"] = "win"
                     continue
+                have.add(kk)
+                res[k].append(e)
+    hist = history(artists, cache, nz)
+    for k, es in hist.pop("_artist").items():
+        # Full award lists (scripts/award_history.py) also catch TORCH artists on pages the other sources skip
+        # (Billboard, BET, Soul Train, Juno, Latin GRAMMY, Covenant, SAMA...).
+        have = {(x["s"], x["y"], nz(x["c"])) for x in res[k]}
+        for e in es:
+            kk = (e["s"], e["y"], nz(e["c"]))
+            if kk not in have:
                 have.add(kk)
                 res[k].append(e)
     n_hand = 0
