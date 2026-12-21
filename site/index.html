@@ -361,7 +361,7 @@ const SYM=[['no1','👑','No. 1','The top song or artist on this chart right now
  ['promo','⭐','Promoted','A paid spot, always labeled. It never changes a chart position, so it has no record book.','']];
 const SYMM=Object.fromEntries(SYM.map(x=>[x[0],x]));
 const EMOKEY='<p class="note emokey">'+SYM.map(([k,e,n])=>`<a href="#symbols-${k}" data-sym="${k}">${k==='move'?'<span style="color:var(--up)">▲</span><span style="color:var(--down)">▼</span>':e} ${n}</a>`).join(' · ')+' · <a href="#symbols">Records &amp; insights →</a></p>';
-const AT=()=>D&&D.mode!=='weekly';const GW=()=>st.p!=='week'||D.mode==='weekly';const PW=()=>({day:'today',week:'this week',month:'this month'})[st.p];const PL=()=>st.p==='day'?'Daily · ':st.p==='month'?'Monthly · ':'';
+const AT=()=>D&&D.mode!=='weekly';const RISE_OFF='<p class="empty">Rising starts once TORCH has a full week of its own chart data to compare. It switches on by itself after the first weekly chart closes on Thursday at 9 PM Central.</p>';const GW=()=>st.p!=='week'||D.mode==='weekly';const PW=()=>({day:'today',week:'this week',month:'this month'})[st.p];const PL=()=>st.p==='day'?'Daily · ':st.p==='month'?'Monthly · ':'';
 const meta=x=>GW()?(x.lw?(st.p==='day'?'Yest. ':st.p==='month'?'LM ':'LW ')+x.lw+' · ':'')+'Peak '+x.pk+' · '+x.wk+(st.p==='day'?(x.wk>1?' days':' day'):st.p==='month'?(x.wk>1?' days':' day'):(x.wk>1?' wks':' wk')):'';
 const yt=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
 const SPG=x=>x.k?'#song-'+encodeURIComponent(x.k)+'.'+encodeURIComponent(x.id):yt(x.id);
@@ -462,7 +462,7 @@ function home(){
   <section class="hsec" id="hnews" hidden></section>
   <section class="hsec" id="hvotd" hidden></section>
   ${promo('Home')}
-  <section class="hsec"><div class="shd"><h3>Rising</h3><a href="#rising">All rising →</a></div>${rise.length?`<ol class="list h2col">${rise.map((x,j)=>songRow(x,j,false,j+1).replace('<div class="nums">',`<div class="nums"><b class="up">▲${x.lw-x.r}</b>was #${x.lw}</div><div hidden>`)).join('')}</ol>`:'<p class="empty">The biggest movers show up after the first full week of charts.</p>'}</section>
+  <section class="hsec"><div class="shd"><h3>Rising${AT()?' <span class="soon">Not active yet</span>':''}</h3>${AT()?'':'<a href="#rising">All rising →</a>'}</div>${AT()?RISE_OFF:rise.length?`<ol class="list h2col">${rise.map((x,j)=>songRow(x,j,false,j+1).replace('<div class="nums">',`<div class="nums"><b class="up">▲${x.lw-x.r}</b>was #${x.lw}</div><div hidden>`)).join('')}</ol>`:'<p class="empty">The biggest movers show up after the first full week of charts.</p>'}</section>
   <section class="hsec"><div class="shd"><h3>Top artists</h3><a href="#artists">All artists →</a></div><div class="harts">${ar.map((x,i)=>{const h=D.av&&D.av[x.k];return `<a href="#artist-${esc(x.k)}"><div class="ph"><div style="background:${col(x.a)}">${esc(x.a[0])}${h?`<img src="${AVU(h,240)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div></div><b>${esc(x.a)}</b><span>#${i+1} · ${esc(x.s||x.g)}</span></a>`}).join('')}</div></section>
   <section class="hsec" id="hfan" hidden></section>
   <section class="hsec" id="htb"></section>
@@ -497,8 +497,10 @@ const AFJ={};const artFile=k=>AFJ[k]||(AFJ[k]=fetch('artists/'+encodeURIComponen
 function fixSongTitles(el){if(!el)return;el.querySelectorAll('a.ti[href^="#song-"]').forEach(a=>{if(a.textContent.trim()!=='Song')return;const h=a.getAttribute('href').slice(6),i=h.indexOf('.');if(i<0)return;const k=h.slice(0,i),id=h.slice(i+1);
   artFile(k).then(p=>{const x=p&&(p.songs||[]).find(s=>s.id===id);if(x&&a.isConnected)a.textContent=songName({...x,a:p.a,k})})})}
 function rising(){st.rk=st.rk||'songs';const K=st.rk;
-  const tabs=`<div class="pills" style="margin:4px 0 14px">${[['songs','Songs'],['artists','Artists'],['media','Media'],['media','Media'],['creators','Creators']].map(([k,t])=>`<button class="pill" aria-pressed="${K===k}" data-rk="${k}">${t}</button>`).join('')}</div>`;
+  const tabs=`<div class="pills" style="margin:4px 0 14px">${[['songs','Songs'],['artists','Artists'],['media','Media'],['creators','Creators']].map(([k,t])=>`<button class="pill" aria-pressed="${K===k}" data-rk="${k}">${t}</button>`).join('')}</div>`;
   const head=`<div class="vh"><div><h2>Rising${K==='songs'?' songs':K==='artists'?' artists':' '+K}</h2><p>The biggest movers: ranked by how many places they climbed since the last chart.</p></div></div>`+tabs;
+  // Philip (Dec 21): not active until TORCH has its own week-to-week data; switches on by itself after the first weekly close.
+  if(AT()){view.innerHTML=`<div class="vh"><div><h2>Rising <span class="soon">Not active yet</span></h2><p>The biggest movers: ranked by how many places they climbed since the last chart.</p></div></div>${RISE_OFF}`;return}
   if(K==='songs'||K==='artists'){const l=climb(filt(LS(K)));
     view.innerHTML=head+(l.length?`<ol class="list">${l.slice(0,st.n).map((x,i)=>K==='songs'?songRow(x,i,i<10,i+1).replace('<div class="nums">',`<div class="nums"><b class="up">▲${x.lw-x.r}</b>#${x.lw} → #${x.r}</div><div hidden>`):`<li class="row${i<10?' t10':''}"><div class="rk">${i+1}</div>${avatar(x.k,x.a,i<10?' big':'')}<div><a class="ti" href="#artist-${esc(x.k)}">${esc(x.a)}</a><div class="by">${GL(x.g,x.s||x.g)}${x.c?' · '+CL(x.c):''}</div></div><div class="nums"><b class="up">▲${x.lw-x.r}</b>#${x.lw} → #${x.r}</div></li>`).join('')}</ol>`:'<p class="empty">No climbers on this chart yet. Movers appear once there is a previous chart to compare.</p>')+(l.length>st.n?`<div class="more"><button class="btn" id="more">Show more</button></div>`:'')}
   else{if(!loadM())return;const ck={media:'All',creators:'cr:All',churches:'ch:All'}[K];const l=(M.charts[ck]||[]).filter(e=>e[2]&&e[2]>e[1]).sort((a,b)=>(b[2]-b[1])-(a[2]-a[1]));
@@ -2495,6 +2497,7 @@ h2 .rate{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;font-siz
 .nrpl{position:absolute;right:8px;bottom:8px;width:30px;height:30px;border-radius:50%;background:rgba(15,23,42,.8);color:#fff;display:grid;place-items:center;font-size:12px}
 @media (max-width:600px){.nrgrid{grid-template-columns:repeat(2,1fr)}.nrvgrid{grid-template-columns:repeat(2,1fr);gap:14px 10px}}
 .probdg.sm{font-size:9px;padding:2px 6px;margin-left:4px;vertical-align:middle}
+.soon{display:inline-block;vertical-align:middle;font:800 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(255,184,0,.15);color:#FFB800;margin-left:8px}
 </style>
 
 </body>
