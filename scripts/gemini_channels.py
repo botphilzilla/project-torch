@@ -132,7 +132,7 @@ def main():
     n_out = 1 + max([int(m.group(1)) for f in OUTD.glob("gemini-api-*.csv") if (m := re.search(r"gemini-api-(\d+)", f.name))] or [0])
     outp = OUTD / f"gemini-api-{n_out:02d}.csv"
     rows_out = []
-    t0, reqs, found = time.time(), 0, 0
+    t0, reqs, found, stopped = time.time(), 0, 0, False
     for i in range(0, len(todo), PER):
         if time.time() - t0 > SECONDS or reqs >= MAXREQ:
             break
@@ -141,6 +141,7 @@ def main():
             got = ask(chunk)
         except RuntimeError as e:
             print("  stopped:", e)
+            stopped = True
             break
         reqs += 1
         by = {g["key"]: g for g in got}
@@ -157,6 +158,10 @@ def main():
         DONE.write_text(json.dumps(done, separators=(",", ":"), sort_keys=True), encoding="utf-8")
         time.sleep(GAP)
     print(f"gemini channels: {reqs} requests, {len(rows_out)} artists asked, {found} channels suggested -> {outp.name}; {len(todo) - len(rows_out)} left")
+    # GitHub runs our schedules rarely, so a run that worked and has artists left starts the next one itself
+    if reqs and not stopped and len(todo) > len(rows_out) and os.environ.get("GITHUB_ENV"):
+        with open(os.environ["GITHUB_ENV"], "a") as fh:
+            fh.write("MORE=1\n")
 
 
 if __name__ == "__main__":

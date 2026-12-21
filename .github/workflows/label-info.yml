@@ -7,9 +7,14 @@ on:
   schedule:
     - cron: "10 */6 * * *"
   workflow_dispatch:
+    inputs:
+      chain:
+        description: "Runs started in a row (set by the run itself)"
+        default: "0"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: label-info
@@ -39,5 +44,11 @@ jobs:
           git config user.email "torch-bot@users.noreply.github.com"
           git add data/label_info.json
           git diff --cached --quiet && exit 0
+          echo "MORE=1" >> "$GITHUB_ENV"
           git commit -m "Label logos and socials $(date -u +%F' '%H:%M)"
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && break; sleep 10; done
+      - name: Start the next run (GitHub runs our schedules only now and then)
+        if: success() && env.MORE == '1' && fromJSON(inputs.chain || '0') < 4
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run label-info.yml --ref main -f chain=$(( ${{ inputs.chain || '0' }} + 1 ))

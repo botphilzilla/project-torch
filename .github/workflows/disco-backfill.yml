@@ -7,9 +7,14 @@ on:
   schedule:
     - cron: "20 * * * *"
   workflow_dispatch:
+    inputs:
+      chain:
+        description: "Runs started in a row (set by the run itself)"
+        default: "0"
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: disco
@@ -47,8 +52,14 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add site/disco site/disco_index.json data/disco_dz.json site/appears.json data/artist_channels.csv data/disco_fix.csv data/disco_verify.json
+          { [ -f data/disco_verify.json ] || echo '{}' > data/disco_verify.json; } && git add site/disco site/disco_index.json data/disco_dz.json site/appears.json data/artist_channels.csv data/disco_fix.csv data/disco_verify.json
           git diff --cached --quiet && exit 0
+          echo "MORE=1" >> "$GITHUB_ENV"
           git commit -m "Discography backfill $(date -u +%F' '%H:%M)"
           git pull --rebase --autostash -X theirs origin main
           git push
+      - name: Start the next run (GitHub runs our schedules only now and then)
+        if: success() && env.MORE == '1' && fromJSON(inputs.chain || '0') < 8
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run disco-backfill.yml --ref main -f chain=$(( ${{ inputs.chain || '0' }} + 1 ))

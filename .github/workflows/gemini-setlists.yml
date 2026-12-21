@@ -9,6 +9,9 @@ on:
     - cron: "25 */3 * * 2-6"
   workflow_dispatch:
     inputs:
+      chain:
+        description: "Runs started in a row (set by the run itself)"
+        default: "0"
       videos:
         description: "Only these video ids (space separated), e.g. for a test"
         default: ""
@@ -18,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: gemini
@@ -50,5 +54,11 @@ jobs:
           git config user.email "actions@users.noreply.github.com"
           git add data/church_gemini_setlists.json data/church_gemini_done.json
           git diff --cached --quiet && exit 0
+          echo "MORE=1" >> "$GITHUB_ENV"
           git commit -qm "Livestream songs (Gemini) $(date -u +%FT%H:%MZ) [skip ci]"
           for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 7; done
+      - name: Start the next run (GitHub runs our schedules only now and then)
+        if: success() && env.MORE == '1' && fromJSON(inputs.chain || '0') < 10
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run gemini-setlists.yml --ref main -f chain=$(( ${{ inputs.chain || '0' }} + 1 ))
