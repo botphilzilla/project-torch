@@ -1397,7 +1397,7 @@ const LSI=(()=>{const w=b=>`<svg class="lsi" viewBox="0 0 24 24" width="20" heig
  all:w('<circle cx="12" cy="12" r="10.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 12h21M12 1.5c3 3.2 3 17.8 0 21M12 1.5c-3 3.2-3 17.8 0 21" fill="none" stroke="currentColor" stroke-width="1.3"/>')}})();
 /* Embeddable widgets (Philip, Dec 20): copy-paste iframe code for a chart's top 10 or an artist's chart card. Widgets live in /embed/ and link back to TORCH. Churches are never ranked, so there is no church widget with ranks. */
 function embId(kind){if(st.p!=='week')return '';if(kind==='songs'){if(st.s!=='All'||String(st.r).startsWith('lang:'))return '';if(st.r==='World')return 's:'+st.g;return st.g==='All'?'r:'+st.r:''}if(st.r!=='World'||st.s!=='All')return '';return 'a:'+st.g}
-function embBtn(kind){const id=embId(kind);return id?`<button class="btn g embb" type="button" data-q="c=${esc(encodeURIComponent(id))}" onclick="embBox(this.dataset.q,'this chart',560)">&lt;/&gt; Embed</button>`:''}
+function embBtn(kind){const id=embId(kind);return id?`<button class="btn g embb" type="button" data-q="c=${esc(encodeURIComponent(id))}" onclick="embBox(this.dataset.q,'this chart',740)">&lt;/&gt; Embed</button>`:''}
 /* Chart share card (Philip, Dec 21): a branded Top 10 image of the chart on screen, 1080x1350 (Instagram portrait), same preview box as the song card. */
 let CHT=null;
 function chBtns(kind,label,l){CHT={kind,label,l:(l||[]).slice(0,10)};const sc=CHT.l.length?`<button class="btn g embb" type="button" onclick="chCardGo(this)">📸 Share Top 10 card</button>`:'';return `<div class="chbt">${sc}${embBtn(kind)}</div>`}
