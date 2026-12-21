@@ -211,8 +211,14 @@ def api_fix(rows, out):
     print(f"api: exact counts for {len(ids)} channels, {len(check)} creators to check")
 
 
+
+def _skipped():
+    f = ROOT / "data/outlet_skip.txt"  # outlets Philip removed: never come back
+    return {l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if f.exists() else set()
+
 def main():
     rows = list(csv.DictReader(open(ROOT / "data/outlets.csv", encoding="utf-8")))
+    rows = [r for r in rows if r["key"] not in _skipped() and r.get("youtube", "") not in _skipped()]
     ranks = tranco()
     out = {}
     with ThreadPoolExecutor(6) as ex:

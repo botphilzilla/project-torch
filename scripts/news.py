@@ -145,9 +145,15 @@ def og_image(url):
     return urljoin(url, html.unescape(m.group(1))) if m else ""
 
 
+
+def _skipped():
+    f = ROOT / "data/outlet_skip.txt"  # outlets Philip removed: never come back
+    return {l.strip() for l in f.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if f.exists() else set()
+
 def main():
     outlets = [r for r in csv.DictReader(open(ROOT / "data/outlets.csv", encoding="utf-8"))
                if r.get("section", "") not in ("churches", "creators") and r.get("website")]
+    outlets = [r for r in outlets if r["key"] not in _skipped() and r.get("youtube", "") not in _skipped()]
     fp = ROOT / "data/news_feeds.json"
     feeds = json.loads(fp.read_text()) if fp.exists() else {}
     now = datetime.now(timezone.utc)
