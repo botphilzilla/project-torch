@@ -5,6 +5,9 @@
 "1126435-records-dk2": {
 "t": "2026-12-21"
 },
+"12841074-records-dk": {
+"t": "2026-12-21"
+},
 "12stones-records": {
 "t": "2026-12-21"
 },
@@ -116,6 +119,9 @@
 "dc": "1407173",
 "t": "2026-12-21"
 },
+"aesthetyk": {
+"t": "2026-12-21"
+},
 "aido-s-son-records": {
 "t": "2026-12-21"
 },
@@ -224,6 +230,11 @@
 "t": "2026-12-21",
 "ws": "http://music.hyperreal.org/labels/axiom/index2.html"
 },
+"az-music": {
+"dc": "419926",
+"mb": "fea7797c-1f26-426b-8daa-e879fcece5db",
+"t": "2026-12-21"
+},
 "baomo": {
 "t": "2026-12-21"
 },
@@ -281,6 +292,9 @@
 },
 "t": "2026-12-21",
 "ws": "http://www.becrecordings.com/"
+},
+"beeline-records": {
+"t": "2026-12-21"
 },
 "benson": {
 "t": "2026-12-21"
@@ -436,6 +450,10 @@
 "brentwood-music": {
 "t": "2026-12-21"
 },
+"bright-idea": {
+"dc": "690813",
+"t": "2026-12-21"
+},
 "broke": {
 "mb": "e61b5d98-9a6d-4704-92ed-fb30b6877c66",
 "so": {
@@ -443,6 +461,9 @@
 "x": "BR0KEMUSIC",
 "yt": "channel/UCEKAoysiLuf5VixeO_TwSOw"
 },
+"t": "2026-12-21"
+},
+"brotality-records": {
 "t": "2026-12-21"
 },
 "building-429-exclusively": {
@@ -488,7 +509,25 @@
 "t": "2026-12-21",
 "ws": "http://www.capitolchristianmusicgroup.com/"
 },
+"catapult": {
+"dc": "42152",
+"lc": [
+"https://s37710.pcdn.co/wp-content/uploads/sites/3/2025/07/Catapult-Logo.png",
+"https://s37710.pcdn.co/wp-content/uploads/sites/3/2025/07/cropped-Catapult-wheel-180x180.png"
+],
+"mb": "ddf59840-ade2-402a-8dee-a4c769ef2fb2",
+"so": {
+"fb": "catapultstories",
+"ig": "catapultcatapult",
+"x": "CatapultStory"
+},
+"t": "2026-12-21",
+"ws": "https://books.catapult.co/"
+},
 "cathedral-company": {
+"t": "2026-12-21"
+},
+"cell-records": {
 "t": "2026-12-21"
 },
 "cen": {
@@ -590,6 +629,9 @@
 "t": "2026-12-21"
 },
 "crate-estates": {
+"t": "2026-12-21"
+},
+"creation-music": {
 "t": "2026-12-21"
 },
 "creation-music-group": {
@@ -1023,6 +1065,9 @@
 "t": "2026-12-21",
 "ws": "http://www.funkytownmusic.com"
 },
+"furious-records": {
+"t": "2026-12-21"
+},
 "gaither-music-group": {
 "dc": "193422",
 "lc": [
@@ -1077,6 +1122,9 @@
 "t": "2026-12-21"
 },
 "getty-music-label": {
+"t": "2026-12-21"
+},
+"girona-records": {
 "t": "2026-12-21"
 },
 "glo": {
@@ -1343,6 +1391,10 @@
 "hyper-muse-studios": {
 "t": "2026-12-21"
 },
+"i-am-for-you-music": {
+"dc": "3923874",
+"t": "2026-12-21"
+},
 "i-am-they-ministries": {
 "t": "2026-12-21"
 },
@@ -1383,6 +1435,9 @@
 "independant": {
 "dc": "599607",
 "mb": "c2345b46-7054-48aa-9e85-3e793ae28d61",
+"t": "2026-12-21"
+},
+"indesistivel-producoes": {
 "t": "2026-12-21"
 },
 "indie": {
@@ -1442,6 +1497,34 @@
 "dc": "3102469",
 "t": "2026-12-21"
 },
+"international-city-recordings": {
+"dc": "1669040",
+"so": {
+"fb": "freemusicarchive",
+"ig": "tribeofnoise",
+"x": "IntCityRecorDen",
+"yt": "user/TribeofNoise"
+},
+"t": "2026-12-21",
+"ws": "http://freemusicarchive.org/label/International_City_Recordings/"
+},
+"interscope-records": {
+"dc": "2311",
+"lc": [
+"https://interscope.com/cdn/shop/files/IGAStoreLaunch_Logo_Footer-01_df005f4f-5f78-4acc-9827-f2975387de52.png?v=1628122902&width=900",
+"https://interscope.com/cdn/shop/files/SCOPE-0127_Meta_Favicon.png?crop=center&height=180&v=1689893788&width=180"
+],
+"mb": "2182a316-c4bd-4605-936a-5e2fac52bdd2",
+"so": {
+"fb": "Interscope",
+"ig": "interscope",
+"sc": "Interscope",
+"x": "Interscope",
+"yt": "channel/UCGgf_k1y-_d-4Eh922iCCJg"
+},
+"t": "2026-12-21",
+"ws": "https://interscope.com"
+},
 "intersound": {
 "dc": "2714",
 "mb": "30d9cedc-4ea7-4b39-969a-66051b19edcc",
@@ -1456,6 +1539,9 @@
 "t": "2026-12-21"
 },
 "irdt": {
+"t": "2026-12-21"
+},
+"iron-veil-records": {
 "t": "2026-12-21"
 },
 "isle-of-jura-records": {
@@ -1561,6 +1647,9 @@
 "lamp-mode-recordings": {
 "t": "2026-12-21"
 },
+"lar-ge-entertainment": {
+"t": "2026-12-21"
+},
 "lasal": {
 "t": "2026-12-21"
 },
@@ -1594,6 +1683,9 @@
 },
 "t": "2026-12-21",
 "ws": "http://www.legacyrecordings.com/"
+},
+"lewis-kortez-group": {
+"t": "2026-12-21"
 },
 "light-music": {
 "dc": "202397",
@@ -1648,6 +1740,9 @@
 "t": "2026-12-21",
 "ws": "https://www.ltomusic.fr/"
 },
+"lv-m-music": {
+"t": "2026-12-21"
+},
 "maajabu-gospel": {
 "dc": "3132995",
 "t": "2026-12-21"
@@ -1675,6 +1770,12 @@
 },
 "t": "2026-12-21",
 "ws": "http://www.malaco.com"
+},
+"malamix": {
+"t": "2026-12-21"
+},
+"mama-bird-recording": {
+"t": "2026-12-21"
 },
 "manafest-productions": {
 "t": "2026-12-21"
@@ -1791,6 +1892,10 @@
 "t": "2026-12-21",
 "ws": "http://www.metalblade.com"
 },
+"metal-union-records": {
+"dc": "78442",
+"t": "2026-12-21"
+},
 "mighty-horn-records": {
 "dc": "167778",
 "mb": "bfb63552-004b-48d6-ac38-fcc522171032",
@@ -1801,6 +1906,10 @@
 "t": "2026-12-21"
 },
 "mipromo": {
+"t": "2026-12-21"
+},
+"mission-music": {
+"dc": "1533755",
 "t": "2026-12-21"
 },
 "mixed-bag-entertainment": {
@@ -1823,6 +1932,21 @@
 },
 "t": "2026-12-21",
 "ws": "https://www.mkmusic.com.br"
+},
+"mnrk-music": {
+"lc": [
+"https://cdn-ilancgl.nitrocdn.com/hFDKBBTrihhjfzwNnIdloViWgViUMMDf/assets/images/optimized/rev-8cb8b08/www.mnrk.com/wp-content/uploads/2025/10/cropped-MNRK-Logo-Favicon-512px-180x180.png",
+"https://www.mnrk.com/wp-content/uploads/2021/09/crowd-surfing-768x380.png"
+],
+"mb": "0b73fe75-c136-4178-8f6e-181610af072a",
+"so": {
+"fb": "MNRKMusic",
+"ig": "mnrkmusic",
+"x": "mnrkmusic",
+"yt": "@MNRKMusicGroup"
+},
+"t": "2026-12-21",
+"ws": "http://www.mnrk.com/"
 },
 "mono-vs-stereo": {
 "dc": "73045",
@@ -1888,6 +2012,10 @@
 "ig": "joinmusichub",
 "x": "joinmusichub"
 },
+"t": "2026-12-21"
+},
+"musickeria": {
+"dc": "770155",
 "t": "2026-12-21"
 },
 "musile-records": {
@@ -2007,10 +2135,16 @@
 "new-legacy-records": {
 "t": "2026-12-21"
 },
+"new-life-church": {
+"t": "2026-12-21"
+},
 "new-music": {
 "t": "2026-12-21"
 },
 "nf-real-music-ii": {
+"t": "2026-12-21"
+},
+"nrt-music": {
 "t": "2026-12-21"
 },
 "nvision-productions": {
@@ -2054,6 +2188,9 @@
 "t": "2026-12-21"
 },
 "ospo-music-group": {
+"t": "2026-12-21"
+},
+"our-records-the-fuel-music": {
 "t": "2026-12-21"
 },
 "pajam": {
@@ -2100,6 +2237,24 @@
 },
 "polished-arrow-music": {
 "t": "2026-12-21"
+},
+"polyvinyl-records": {
+"dc": "37250",
+"lc": [
+"https://www.polyvinylrecords.com/cdn/shop/files/ALT-LOGOS.gif?v=1793382956&width=96"
+],
+"mb": "2ad60482-164f-4e5c-ac78-1f5267d4fdc0",
+"so": {
+"bc": "polyvinylrecords",
+"fb": "polyvinylrecords",
+"ig": "polyvinylrecords",
+"sc": "polyvinyl-records",
+"tt": "polyvinylrecordco",
+"x": "polyvinyl",
+"yt": "channel/UCrEKPrJOkTbaOxeZJ8q6Dew"
+},
+"t": "2026-12-21",
+"ws": "https://www.polyvinylrecords.com/"
 },
 "positive-pop-records": {
 "t": "2026-12-21"
@@ -2163,6 +2318,9 @@
 "ws": "http://cvinyl.com/labelguides/radar.php"
 },
 "radiate-music": {
+"t": "2026-12-21"
+},
+"radiate-music-the-fuel-music": {
 "t": "2026-12-21"
 },
 "rainbow-sound": {
@@ -2292,6 +2450,10 @@
 "redline-entertainment": {
 "dc": "81601",
 "mb": "4a26422b-aa27-47c2-b5df-e29b49aa3b36",
+"t": "2026-12-21"
+},
+"reflection-music-group": {
+"dc": "174764",
 "t": "2026-12-21"
 },
 "reflections-media": {
@@ -2448,6 +2610,20 @@
 "t": "2026-12-21",
 "ws": "http://www.rocnation.com/"
 },
+"rock-candy-recordings": {
+"dc": "693791",
+"lc": [
+"https://static.wixstatic.com/media/ac5dcd_d715d41decb74f34adbab867520c129b%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/ac5dcd_d715d41decb74f34adbab867520c129b%7Emv2.png",
+"https://static.wixstatic.com/media/ac5dcd_9de64c9300c64fe3ad781cbc331d3117%7Emv2.png/v1/fit/w_2500,h_1330,al_c/ac5dcd_9de64c9300c64fe3ad781cbc331d3117%7Emv2.png"
+],
+"so": {
+"fb": "RockCandyRecordings",
+"ig": "rockcandyrecordings",
+"x": "RCRecordings"
+},
+"t": "2026-12-21",
+"ws": "https://www.rockcandyrecordings.com/"
+},
 "rock-city-media-group": {
 "t": "2026-12-21"
 },
@@ -2513,6 +2689,10 @@
 "rown-records": {
 "t": "2026-12-21"
 },
+"rox-nation": {
+"t": "2026-12-21",
+"ws": "https://timgodfrey.org/rox-nation/"
+},
 "rpsmg": {
 "t": "2026-12-21"
 },
@@ -2553,6 +2733,9 @@
 "see-and-hear-creative": {
 "t": "2026-12-21"
 },
+"sensibility-recordings-marketed-and": {
+"t": "2026-12-21"
+},
 "shanachie": {
 "dc": "3226",
 "lc": [
@@ -2587,6 +2770,10 @@
 "t": "2026-12-21",
 "ws": "http://sharptonerecords.co/"
 },
+"she-rocks-5-entertainment": {
+"dc": "3410854",
+"t": "2026-12-21"
+},
 "sheaf-records": {
 "t": "2026-12-21"
 },
@@ -2595,6 +2782,9 @@
 "t": "2026-12-21"
 },
 "signum-music-world": {
+"t": "2026-12-21"
+},
+"sigueme-internacional": {
 "t": "2026-12-21"
 },
 "silence-is-golden": {
@@ -2712,6 +2902,10 @@
 "dc": "871676",
 "t": "2026-12-21"
 },
+"spare-oom": {
+"dc": "4542513",
+"t": "2026-12-21"
+},
 "sparrow-records": {
 "dc": "20179",
 "lc": [
@@ -2733,6 +2927,9 @@
 "t": "2026-12-21"
 },
 "spotlite-nation": {
+"t": "2026-12-21"
+},
+"star-song-music": {
 "t": "2026-12-21"
 },
 "stax": {
@@ -2860,7 +3057,16 @@
 "the-churchboys-projects": {
 "t": "2026-12-21"
 },
+"the-color-music-the-fuel-music": {
+"t": "2026-12-21"
+},
+"the-confident-girl": {
+"t": "2026-12-21"
+},
 "the-fuel-music": {
+"t": "2026-12-21"
+},
+"the-golden-brothers-music-group": {
 "t": "2026-12-21"
 },
 "the-menace-movement": {
@@ -2999,6 +3205,9 @@
 "dc": "2058205",
 "t": "2026-12-21"
 },
+"troublehasbun-publishing": {
+"t": "2026-12-21"
+},
 "true-music": {
 "mb": "b36e3595-65b3-43a7-b675-349299ea5830",
 "t": "2026-12-21"
@@ -3079,6 +3288,11 @@
 "universal-music-pty": {
 "dc": "537039",
 "t": "2026-12-21"
+},
+"vastago-producciones": {
+"dc": "1086583",
+"t": "2026-12-21",
+"ws": "http://www.vastago.com/"
 },
 "velvet-blue-music": {
 "dc": "1816",
@@ -3166,6 +3380,9 @@
 "dc": "1619525",
 "t": "2026-12-21"
 },
+"warner-music-group-x5-music-group": {
+"t": "2026-12-21"
+},
 "warner-records": {
 "dc": "596015",
 "mb": "70d29c34-4b61-4376-bb47-008402a1afb4",
@@ -3216,6 +3433,9 @@
 "mb": "fd904694-3991-4069-a09b-604a64e1b276",
 "t": "2026-12-21"
 },
+"wm-canada": {
+"t": "2026-12-21"
+},
 "word-entertainment": {
 "dc": "31119",
 "mb": "3d62ec4a-2af0-403f-b58c-1df90a1ac7ae",
@@ -3229,6 +3449,10 @@
 "t": "2026-12-21"
 },
 "worship-mode-music-group": {
+"t": "2026-12-21"
+},
+"worth-fighting-for-music": {
+"dc": "360790",
 "t": "2026-12-21"
 },
 "xovr-records": {
