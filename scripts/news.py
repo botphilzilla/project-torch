@@ -58,7 +58,8 @@ def find_feed(site):
 
 
 def strip(s):
-    s = re.sub(r"<script.*?</script>|<style.*?</style>", " ", s or "", flags=re.S | re.I)
+    s = re.sub(r"<!\[CDATA\[|\]\]>", " ", s or "")  # CDATA markers (WAY-FM feed showed "]]>")
+    s = re.sub(r"<script.*?</script>|<style.*?</style>", " ", s, flags=re.S | re.I)
     s = html.unescape(re.sub(r"<[^>]+>", " ", s))
     return re.sub(r"\s+", " ", s).strip()
 

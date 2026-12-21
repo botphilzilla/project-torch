@@ -530,6 +530,8 @@ def main():
         return out
 
     index = []
+    cwp = ROOT / "data/news_common_names.txt"
+    CWN = {l.strip() for l in cwp.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if cwp.exists() else set()
     sop = ROOT / "data/socials.json"
     SO = {c: {k: v for k, v in x.items() if k not in ("d", "e", "lt", "v")} for c, x in (json.loads(sop.read_text()) if sop.exists() else {}).items()}
     avp = ROOT / "data/avatars.json"
@@ -599,7 +601,7 @@ def main():
         if bio:
             page["bio"] = bio
         (adir / f"{k}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-        index.append({"k": k, "a": a["artist"], "g": g, "c": CN[k], "l": LN[k], **({"fk": FK[k]} if FK.get(k) else {}), **({} if a["channel_id"] or tracks else {"nc": 1})})
+        index.append({"k": k, "a": a["artist"], "g": g, "c": CN[k], "l": LN[k], **({"cw": 1} if k in CWN else {}), **({"fk": FK[k]} if FK.get(k) else {}), **({} if a["channel_id"] or tracks else {"nc": 1})})
     data["index"] = sorted(index, key=lambda x: x["a"].lower())
     # Artist talks & podcasts chart for the Creators page: views gained this week (total views on the first week).
     rec = [x for x in ALLTALK if (today - d(x["p"])).days <= 120]
