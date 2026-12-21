@@ -94,6 +94,12 @@ def ask(vid, off, end):
                 time.sleep(30 * t)
                 continue
             raise RuntimeError(f"{e.code} {msg}") from None
+        except (TimeoutError, OSError) as e:  # a slow read must not lose the streams already read this run
+            t += 1
+            if t < 2:
+                time.sleep(20)
+                continue
+            raise RuntimeError(f"{type(e).__name__} {e}") from None
     tok = j.get("usageMetadata", {}).get("totalTokenCount", 0)
     txt = "".join(p.get("text", "") for p in (j.get("candidates") or [{}])[0].get("content", {}).get("parts", []))
     try:
@@ -198,6 +204,8 @@ def main():
             out[v] = {"k": h["k"], "p": (iso(h["s"]) - timedelta(hours=6)).strftime("%F"), "t": title or h.get("t", ""), "s": clean, "src": "gemini"}
         done[v] = {"at": now.strftime("%F"), "n": len(clean), "tok": tok, "m": MODELS[0]}
         print(f"  {h['k']} {v}: {len(clean)} songs ({tok} tokens): " + "; ".join(f"{x[0]} @{x[3]}s" for x in clean))
+        OUT.write_text(json.dumps(out, ensure_ascii=False, sort_keys=True, indent=0), encoding="utf-8")  # save after each stream
+        DONE.write_text(json.dumps(done, sort_keys=True, indent=0), encoding="utf-8")
     OUT.write_text(json.dumps(out, ensure_ascii=False, sort_keys=True, indent=0), encoding="utf-8")
     DONE.write_text(json.dumps(done, sort_keys=True, indent=0), encoding="utf-8")
     print(f"gemini setlists: {spent} tokens this run")
