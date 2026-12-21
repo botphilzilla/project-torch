@@ -1,0 +1,1062 @@
+#show=Stellar Award
+#source=https://thestellarawards.com/{year}-winners.html
+# Stellar Awards winners from the official Stellar Awards site (winners only; years GOSPELflava or BET do not cover with nominees). Format: @year|category, then W "Artist; Work"
+@1986|Special Tribute Award
+W Roberta Martin;
+@1986|1st Lady of Gospel Award
+W Mahalia Jackson;
+@1986|Excellence Award
+W The Soulsters;
+@1986|Trailblazer Award
+W Shirley Caesar;
+@1986|Significant Contribution to Gospel Music
+W Robert Anderson;
+W Marian Williams;
+@1986|Excellence Award for Gospel Performance by a Group
+W The Caravans;
+W The Barrett Sisters;
+@1986|Excellence Award
+W Sally Martin;
+@1986|Excellence Award for Single Gospel Artist
+W Albertina Walker;
+W Inez Andrews;
+W R.H. Harris;
+@1986|Special Recognition Award
+W James Cleveland;
+@1987|Song of the Year
+W Sandra Crouch; Completely Yes
+@1987|New Artist of the Year
+W Calvin Bridges; Renew My Spirit
+@1987|Choir of the Year
+W Milton Brunson & The Thompson Community Singers; There Is Hope
+@1987|Producer of the Year
+W Sandra Crouch and Andraé Crouch; Completely Yes
+@1987|Contemporary Group/Duo of the Year
+W The Winans; Let My People Go
+@1987|Traditional Group/Duo of the Year
+W The Williams Brothers; Blessed
+@1987|Contemporary Male Vocalist of the Year
+W Walter Hawkins; Love Alive III
+@1987|Traditional Male Vocalist of the Year
+W Howard Smith; Totally Committed
+@1987|Contemporary Female Vocalist of the Year
+W Tramaine Hawkins; The Search is Over
+@1987|Traditional Female Vocalist of the Year
+W Shirley Caesar; Celebration
+@1987|Contemporary CD of the Year
+W The Winans; Let My People Go
+@1987|Traditional CD of the Year
+W Shirley Caesar; Celebration
+@1987|Music Video of the Year
+W The Winans;
+@1987|Recorded Music Packaging of the Year
+W Marvin Yancey;
+@1989|Song of the Year
+W William & Gloria Gaither; The Center of My Joy (Richard Smallwood Singers)
+@1989|New Artist of the Year
+W Take 6;
+@1989|Choir of the Year
+W The New Jersey Mass Choir; Hold Up The Light
+@1989|Contemporary Group/Duo of the Year
+W Take 6;
+@1989|Traditional Group/Duo of the Year
+W The Williams Brothers; A New Beginning
+@1989|Contemporary Male Vocalist of the Year
+W Larnelle Harris; The Father Has Provided
+@1989|Traditional Male Vocalist of the Year
+W Calvin Bridges; Awesome
+@1989|Contemporary Female Vocalist of the Year
+W Vanessa Bell Armstrong;
+@1989|Traditional Female Vocalist of the Year
+W Shirley Caesar; Live In Chicago
+@1989|Contemporary CD of the Year
+W Vickie Winans; Be Encouraged
+@1989|Traditional Album of the Year
+W Wilmington-Chester Mass Choir; Victory Shall Be Mine
+@1989|Traditional CD of the Year
+W Bubba Smith; If I'll Be Lifted
+@1989|Urban/Inspirational Single or Performance of the Year
+W Aretha Franklin; One Lord One Faith One Baptism
+@1989|Traditional Choir of the Year
+W Milton Brunson & The Thompson Community Singers;
+@1989|Contemporary Choir of the Year
+W The New Jersey Mass Choir;
+@1989|Traditional Quartet of the Year
+W Jackson Southernaires;
+@1989|Contemporary Quartet of the Year
+W The Williams Brothers;
+@1990|Song of the Year
+W BeBe & CeCe Winans;
+@1990|New Artist of the Year
+W Mississippi Mass Choir;
+@1990|Contemporary Duo/Chorus Group of the Year
+W BeBe & CeCe Winans;
+@1990|Contemporary Male Artist of the Year
+W Daryl Coley;
+@1990|Traditional Male Artist of the Year
+W James Moore;
+@1990|Contemporary Female Artist of the Year
+W Tramaine Hawkins;
+@1990|Traditional Female Artist of the Year
+W Myrna Summers;
+@1990|Contemporary Album of the Year
+W BeBe & CeCe Winans;
+@1990|Traditional Album of the Year
+W Mississippi Mass Choir;
+@1990|Urban/Inspirational Single or Performance of the Year
+W BeBe & CeCe Winans with Whitney Houston;
+@1990|Music Video of the Year
+W Mississippi Mass Choir;
+@1990|Contemporary Choir of the Year
+W Mississippi Mass Choir;
+@1991|Song of the Year
+W John P. Kee & The New Life Community Choir; It Will Be Alright
+@1991|New Artist of the Year
+W Cathedral of Faith Choir;
+@1991|Contemporary Duo/Chorus Group of the Year
+W The Winans;
+@1991|Contemporary Male Artist of the Year
+W Richard Smallwood;
+@1991|Traditional Male Artist of the Year
+W James Cleveland;
+@1991|Contemporary Female Artist of the Year
+W Helen Baylor;
+@1991|Traditional Female Artist of the Year
+W Shirley Caesar;
+@1991|Contemporary Album of the Year
+W The Winans; Return
+@1991|Traditional Album of the Year
+W John P. Kee & The New Life Community Choir;
+@1991|Urban/Inspirational Single or Performance of the Year
+W The Winans;
+@1991|Music Video of the Year
+W The Winans; It's Time
+@1991|Traditional Choir of the Year
+W John P. Kee & The New Life Community Choir;
+@1991|Contemporary Choir of the Year
+W Milton Brunson & The Thompson Community Singers;
+@1992|Song of the Year
+W Wilmington-Chester Mass Choir;
+@1992|New Artist of the Year
+W Shun Pace Rhodes;
+@1992|Contemporary Duo/Chorus Group of the Year
+W BeBe & CeCe Winans;
+@1992|Contemporary Male Artist of the Year
+W Daryl Coley;
+@1992|Traditional Male Artist of the Year
+W James Moore;
+@1992|Contemporary Female Artist of the Year
+W Yolanda Adams;
+@1992|Traditional Female Artist of the Year
+W Tramaine Hawkins;
+@1992|Contemporary Album of the Year
+W Daryl Coley;
+@1992|Traditional Album of the Year
+W John P. Kee;
+@1992|Urban/Inspirational Single or Performance of the Year
+W BeBe & CeCe Winans;
+@1992|Music Video of the Year
+W James Moore;
+@1992|Traditional Choir of the Year
+W Wilmington-Chester Mass Choir;
+@1992|Contemporary Choir of the Year
+W New Life Community Choir;
+@1993|Song of the Year
+W Thompson Community Singers; My Mind's Made Up
+@1993|New Artist of the Year
+W War On Sin; This is Gospel
+@1993|Contemporary Duo/Chorus Group of the Year
+W Richard Smallwood Singers; Testimony
+@1993|Contemporary Male Artist of the Year
+W Thomas Whitfield; Alive and Satisfied
+@1993|Traditional Male Artist of the Year
+W Melvin Williams; Tribute To James Cleveland
+@1993|Contemporary Female Artist of the Year
+W Helen Baylor; Look A Little Closer
+@1993|Traditional Female Artist of the Year
+W Shirley Caesar; He's Working It Out For You
+@1993|Contemporary Album of the Year
+W Thompson Community Singers; My Mind's Made Up
+@1993|Traditional Album of the Year
+W Shirley Caesar; He's Working It Out For You
+@1993|Urban/Inspirational Single or Performance of the Year
+W Ben Tankard; Keys To Light
+@1993|Music Video of the Year
+W John P. Kee; Wash Me
+@1993|Traditional Choir of the Year
+W Mississippi Mass Choir; God Gets The Glory
+@1993|Contemporary Choir of the Year
+W Thompson Community Singers; My Mind's Made Up
+@1994|Song of the Year
+W Kirk Franklin & The Family; Why We Sing
+@1994|New Artist of the Year
+W Kirk Franklin & The Family;
+@1994|Contemporary Duo/Chorus Group of the Year
+W Standard;
+@1994|Contemporary Male Artist of the Year
+W Thomas Whitfield;
+@1994|Traditional Male Artist of the Year
+W Frank Williams;
+@1994|Contemporary Female Artist of the Year
+W Vanessa Bell Armstrong; Something On The Outside
+@1994|Traditional Female Artist of the Year
+W Albertina Walker;
+@1994|Contemporary Album of the Year
+W Ricky Dillard & New Generation Chorale;
+@1994|Traditional Album of the Year
+W Mississippi Mass Choir;
+@1994|Urban/Inspirational Single or Performance of the Year
+W The Tri-City Singers;
+@1994|Music Video of the Year
+W O'Landa Draper & The Associates Choir; Live
+@1994|Traditional Choir of the Year
+W Mississippi Mass Choir;
+@1994|Contemporary Choir of the Year
+W John P. Kee & The New Life Community Choir; We Walk By Faith
+@1994|Instrumental Album of the Year
+W Allen & Allen; Allen & Allen
+@1995|Song of the Year
+W Yolanda Adams; The Battle is the Lord's
+@1995|New Artist of the Year
+W Anointed; Spiritual Love Affair
+@1995|Contemporary Duo/Chorus Group of the Year
+W Sounds of Blackness; Africa to America
+@1995|Contemporary Male Artist of the Year
+W John P. Kee; Colorblind
+@1995|Traditional Male Artist of the Year
+W James Moore; I Will Trust in the Lord
+@1995|Contemporary Female Artist of the Year
+W Helen Baylor; Sold Out
+@1995|Traditional Female Artist of the Year
+W Yolanda Adams; The Battle is the Lord's
+@1995|Contemporary Album of the Year
+W Yolanda Adams; Save the World
+@1995|Traditional Album of the Year
+W Shirley Caesar; Stand Still
+@1995|Urban/Inspirational Single or Performance of the Year
+W Sounds of Blackness; Africa to America
+@1995|Music Video of the Year
+W Hezekiah Walker & The Love Fellowship Crusade Choir; Live In Atlanta
+@1995|Traditional Choir of the Year
+W Paul S. Morton & Greater St. Stephen Mass Choir; We Offer Christ
+@1995|Contemporary Choir of the Year
+W Milton Brunson & The Thompson Community Singers; Through God's Eyes
+@1995|Instrumental Album of the Year
+W Allen & Allen; Allen & Allen
+@1996|Song of the Year
+W Dottie Peoples; He's An On Time God
+@1996|New Artist of the Year
+W William Becton;
+@1996|Producer of the Year
+W John P. Kee;
+@1996|Contemporary Duo/Chorus Group of the Year
+W Anointed;
+@1996|Contemporary Male Artist of the Year
+W John P. Kee;
+@1996|Traditional Male Artist of the Year
+W James Moore;
+@1996|Contemporary Female Artist of the Year
+W Yolanda Adams;
+@1996|Traditional Female Artist of the Year
+W Dottie Peoples;
+@1996|Contemporary Album of the Year
+W John P. Kee & The New Life Community Choir;
+@1996|Traditional Album of the Year
+W Dottie Peoples & The People's Choice Chorale;
+@1996|Urban/Inspirational Single or Performance of the Year
+W William Becton;
+@1996|Music Video of the Year
+W John P. Kee & The New Life Community Choir;
+@1996|Traditional Choir of the Year
+W Dottie Peoples & The People's Choice Chorale;
+@1996|Contemporary Choir of the Year
+W The New Life Community Choir;
+@1996|Instrumental Album of the Year
+W Ben Tankard;
+@1997|Artist of the Year
+W Kirk Franklin;
+@1997|Song of the Year
+W Kirk Franklin;
+@1997|Male Artist of the Year
+W Doug Williams;
+@1997|Female Artist of the Year
+W Dottie Peoples;
+@1997|Duo/Chorus Group of the Year
+W The Canton Spirituals;
+@1997|New Artist of the Year
+W Colorado Mass Choir;
+@1997|Album of the Year
+W Clay Evans & The AARC Mass Choir;
+@1997|Choir of the Year
+W Mississippi Mass Choir;
+@1997|Producer of the Year
+W Kirk Franklin;
+@1997|Contemporary Duo/Chorus Group of the Year
+W Lawrence Matthews & Friends;
+@1997|Contemporary Male Artist of the Year
+W Doug Williams;
+@1997|Traditional Male Artist of the Year
+W Daryl Coley;
+@1997|Contemporary Female Artist of the Year
+W Yolanda Adams;
+@1997|Traditional Female Artist of the Year
+W Shirley Caesar;
+@1997|Contemporary Album of the Year
+W Kirk Franklin & The Family;
+@1997|Traditional Album of the Year
+W Clay Evans & The AARC Mass Choir;
+@1997|Urban/Inspirational Single or Performance of the Year
+W Kirk Franklin & The Family;
+@1997|Music Video of the Year
+W Hezekiah Walker, Fred Hammond & Yolanda Adams;
+@1997|Traditional Choir of the Year
+W Mississippi Mass Choir;
+@1997|Contemporary Choir of the Year
+W Fred Hammond & Radical for Christ;
+@1997|Instrumental Album of the Year
+W Ben Tankard;
+@1997|Rap/Hip Hop Gospel Album of the Year
+W Hezekiah Walker & The Love Fellowship Crusade Choir;
+@1997|Children's Performance of the Year
+W Walt Whitman & The Soul Children of Chicago;
+@1998|Artist of the Year
+W God's Property;
+@1998|Song of the Year
+W God's Property; Stomp
+@1998|Male Artist of the Year
+W Donnie McClurkin; Donnie McClurkin
+@1998|Female Artist of the Year
+W Shirley Caesar; A Miracle in Harlem
+@1998|Duo/Chorus Group of the Year
+W The Canton Spirituals; Live in Washington
+@1998|New Artist of the Year
+W God's Property;
+@1998|Album of the Year
+W God's Property; God's Property from Kirk Franklin's Nu Nation
+@1998|Choir of the Year
+W God's Property;
+@1998|Producer of the Year
+W Kirk Franklin, Kevin Bond, Buster & Shavoni;
+@1998|Contemporary Duo/Chorus Group of the Year
+W Kurt Carr Singers; No One Else
+@1998|Contemporary Male Artist of the Year
+W Donnie McClurkin; Donnie McClurkin
+@1998|Traditional Male Artist of the Year
+W Carlton Pearson; Live at Azusa 2: Precious Memories
+@1998|Contemporary Female Artist of the Year
+W Helen Baylor; Love Brought Me Back
+@1998|Traditional Female Artist of the Year
+W Shirley Caesar; A Miracle in Harlem
+@1998|Contemporary Album of the Year
+W God's Property; God's Property from Kirk Franklin's Nu Nation
+@1998|Traditional Album of the Year
+W Shirley Caesar; A Miracle in Harlem
+@1998|Urban/Inspirational Single or Performance of the Year
+W God's Property; God's Property from Kirk Franklin's Nu Nation
+@1998|Music Video of the Year
+W God's Property; God's Property from Kirk Franklin's Nu Nation
+@1998|Traditional Choir of the Year
+W Milton Brunson & The Thompson Community Singers; He's Still Good
+@1998|Contemporary Choir of the Year
+W God's Property; God's Property from Kirk Franklin's Nu Nation
+@1998|Instrumental Album of the Year
+W Ben Tankard; Real Meaning of Christmas: Away in a Manger
+@1998|Special Event Album of the Year
+W Various Artists; Live at the Apollo
+@1998|Rap/Hip Hop Gospel Album of the Year
+W God's Property; God's Property from Kirk Franklin's Nu Nation
+@1999|Artist of the Year
+W Fred Hammond & Radical for Christ;
+@1999|Song of the Year
+W Fred Hammond; Let The Praise Begin
+@1999|Male Artist of the Year
+W Fred Hammond; Pages of Life: Chapters I & II
+@1999|Female Artist of the Year
+W Karen Clark Sheard; Finally Karen
+@1999|Duo/Chorus Group of the Year
+W Richard Smallwood with Vision; Rejoice
+@1999|New Artist of the Year
+W The LFT Church Choir; Pastor Hezekiah Walker presents The LFT Church Choir
+@1999|Album of the Year
+W Fred Hammond & Radical for Christ; Pages of Life: Chapters I & II
+@1999|Choir of the Year
+W Miami Mass Choir; It's Praying Time
+@1999|Producer of the Year
+W Fred Hammond; Pages of Life: Chapters I & II
+@1999|Contemporary Duo/Chorus Group of the Year
+W Trin-i-tee 5:7; Trin-i-tee 5:7
+@1999|Contemporary Male Artist of the Year
+W Fred Hammond; Pages of Life: Chapters I & II
+@1999|Traditional Male Artist of the Year
+W Melvin Williams; Never Seen Your Face
+@1999|Contemporary Female Artist of the Year
+W Karen Clark Sheard; Finally Karen
+@1999|Traditional Female Artist of the Year
+W LaShun Pace; Just Because God Said It
+@1999|Contemporary Album of the Year
+W Fred Hammond; Pages of Life: Chapters I & II
+@1999|Traditional Album of the Year
+W Melvin Williams; Never Seen Your Face
+@1999|Urban/Inspirational Single or Performance of the Year
+W CeCe Winans; Everlasting Love
+@1999|Music Video of the Year
+W Karen Clark Sheard; Finally Karen
+@1999|Traditional Choir of the Year
+W O'Landa Draper & The Associates; Reflections
+@1999|Special Event Album of the Year
+W Various Artists; WOW Gospel 1998
+@1999|Rap/Hip Hop Gospel Album of the Year
+W Kenny Smith; So Real
+@2008|Artist of the Year
+W The Clark Sisters; Live: One Last Time
+@2008|Song of the Year
+W Paul Morton Jr.; Let Go
+@2008|Male Artist of the Year
+W DeWayne Woods; Introducing DeWayne Woods & When Singers Meet
+@2008|Albertina Walker Female Artist of the Year
+W Tramaine Hawkins; I Never Lost My Praise: Live
+@2008|Duo/Chorus Group of the Year
+W The Clark Sisters; Live: One Last Time
+@2008|New Artist of the Year
+W DeWayne Woods; Introducing DeWayne Woods & When Singers Meet
+@2008|Album of the Year
+W The Clark Sisters; Live: One Last Time
+@2008|Choir of the Year
+W T.D. Jakes & The Potter's House Mass Choir;
+@2008|Producer of the Year
+W Donald Lawrence; Live: One Last Time
+@2008|Contemporary Duo/Chorus Group of the Year
+W The McClurkin Project; We Praise You
+@2008|Contemporary Male Artist of the Year
+W Fred Hammond; Free To Worship
+@2008|Traditional Male Artist of the Year
+W Richard Smallwood; Journey: Live In New York
+@2008|Contemporary Female Artist of the Year
+W Vickie Winans; Woman To Woman: Songs of Life
+@2008|Traditional Female Artist of the Year
+W Tramaine Hawkins; I Never Lost My Praise: Live
+@2008|Contemporary Album of the Year
+W J. Moss; V2...
+@2008|Traditional Album of the Year
+W Paul S. Morton; Still Standing
+@2008|Urban/Inspirational Single or Performance of the Year
+W DeWayne Woods; Let Go
+@2008|Music Video of the Year
+W J. Moss; V2...
+@2008|Traditional Choir of the Year
+W T.D. Jakes & The Potter's House Mass Choir;
+@2008|Contemporary Choir of the Year
+W Isaiah Thomas & The Elements of Praise; Isaiah Thomas & The Elements of Praise Live!
+@2008|Instrumental Album of the Year
+W Ben Tankard; Let's Get Quiet: The Smooth Jazz Experience
+@2008|Special Event Album of the Year
+W Kirk Franklin; Kirk Franklin Presents Songs For The Storm Volume 1
+@2008|Rap/Hip Hop Gospel Album of the Year
+W 21:03; Twenty One O Three
+@2008|Children's Performance of the Year
+W Jada Simone Clark; The Dream
+@2008|Quartet of the Year
+W The Rance Allen Group; Closest Friend
+@2008|Recorded Music Packaging of the Year
+W Denise Trotman; Woman To Woman: Songs of Life
+@2008|Praise and Worship Album of the Year
+W Maurette Brown Clark; The Dream
+@2013|Artist of the Year
+W Marvin Sapp;
+@2013|Song of the Year
+W Charles Jenkins & Fellowship Chicago; Awesome
+@2013|Male Artist of the Year
+W Marvin Sapp;
+@2013|Albertina Walker Female Artist of the Year
+W Kierra Sheard;
+@2013|Duo/Chorus Group of the Year
+W Mary Mary;
+@2013|New Artist of the Year
+W Le'Andria Johnson;
+@2013|Album of the Year
+W Charles Jenkins & Fellowship Chicago; The Best of Both Worlds
+@2013|Choir of the Year
+W Charles Jenkins & Fellowship Chicago; The Best of Both Worlds
+@2013|Producer of the Year
+W Isaac Carree, Eric Dawkins, Warryn Campbell, Gerald Haddon & Rick Robinson; Uncommon Me
+@2013|Contemporary Duo/Chorus Group of the Year
+W Mary Mary;
+@2013|Contemporary Male Artist of the Year
+W Fred Hammond;
+@2013|Traditional Male Artist of the Year
+W Marvin Sapp;
+@2013|Contemporary Female Artist of the Year
+W Le'Andria Johnson;
+@2013|Traditional Female Artist of the Year
+W Vanessa Bell Armstrong;
+@2013|Contemporary Album of the Year
+W Mary Mary; Go Get It
+@2013|Traditional Album of the Year
+W Marvin Sapp; I Win
+@2013|Urban/Inspirational Single or Performance of the Year
+W Mary Mary; Go Get It
+@2013|Music Video of the Year
+W Darren Grant; Go Get It
+@2013|Traditional Choir of the Year
+W Charles Jenkins & Fellowship Chicago; The Best of Both Worlds
+@2013|Instrumental Album of the Year
+W Charles Butler & Trinity; The Good News (Instrumental)
+@2013|Special Event Album of the Year
+W Mary Mary; Go Get It
+@2013|Rap/Hip Hop Gospel Album of the Year
+W Da' T.R.U.T.H.; The Whole Truth
+@2013|Youth Project of the Year
+W Anointed by God; Anointed by God
+@2013|Quartet of the Year
+W The Williams Brothers;
+@2013|Recorded Music Packaging of the Year
+W Charles Jenkins & Fellowship Chicago; The Best of Both Worlds
+@2013|Praise and Worship Album of the Year
+W Jason Nelson; Shifting the Atmosphere
+@2014|Artist of the Year
+W Tamela Mann;
+@2014|Song of the Year
+W Kirk Franklin; Take Me to the King
+@2014|Male Artist of the Year
+W Tye Tribbett;
+@2014|Albertina Walker Female Artist of the Year
+W Tamela Mann;
+@2014|Duo/Chorus Group of the Year
+W Anthony Brown & group therAPy;
+@2014|New Artist of the Year
+W Tasha Cobbs;
+@2014|Album of the Year
+W Tamela Mann; Best Days
+@2014|Choir of the Year
+W Hezekiah Walker; Azusa: The Next Generation
+@2014|Producer of the Year
+W Fred Hammond & Derek "DC" Clark; United Tenors
+@2014|Contemporary Duo/Chorus Group of the Year
+W Fred Hammond & the United Tenors;
+@2014|Contemporary Male Artist of the Year
+W Anthony Brown; Anthony Brown & group therAPy
+@2014|Traditional Male Artist of the Year
+W John P. Kee; Life & Favor
+@2014|Contemporary Female Artist of the Year
+W Tasha Cobbs;
+@2014|Traditional Female Artist of the Year
+W Tamela Mann;
+@2014|Contemporary Album of the Year
+W Tasha Cobbs; Grace
+@2014|Traditional Album of the Year
+W Tamela Mann; Best Days
+@2014|Urban/Inspirational Single or Performance of the Year
+W Tamela Mann; Best Days
+@2014|Music Video of the Year
+W Brand X; Testimony
+@2014|Traditional Choir of the Year
+W Hezekiah Walker; Azusa: The Next Generation
+@2014|Contemporary Choir of the Year
+W Earl Bynum & The Mount Unity Choir;
+@2014|Special Event Album of the Year
+W Hezekiah Walker; Azusa: The Next Generation
+@2014|Rap/Hip Hop Gospel Album of the Year
+W Lecrae; Gravity
+@2014|Youth Project of the Year
+W Jekalyn Carr; Greater Is Coming
+@2014|Quartet of the Year
+W Doc McKenzie & The Hi-Lites;
+@2014|Recorded Music Packaging of the Year
+W Patrick Dopson; Best Days
+@2014|Praise and Worship Album of the Year
+W Tamela Mann; Best Days
+@2015|Artist of the Year
+W Erica Campbell; Help
+@2015|Song of the Year
+W Ricky Dillard & New G; Amazing
+@2015|Male Artist of the Year
+W Deitrick Haddon; Deitrick Haddon's LXW
+@2015|Albertina Walker Female Artist of the Year
+W Erica Campbell; Help
+@2015|Duo/Chorus Group of the Year
+W The Walls Group; Fast Forward
+@2015|New Artist of the Year
+W Tasha Page-Lockhart; Here Right Now
+@2015|Album of the Year
+W Erica Campbell; Help
+@2015|Choir of the Year
+W Ricky Dillard & New G; Amazing
+@2015|Producer of the Year
+W Warryn Campbell; Help
+@2015|Contemporary Duo/Chorus Group of the Year
+W Anthony Brown & group therAPy; Everyday Jesus
+@2015|Traditional Duo/Chorus Group of the Year
+W The Walls Group; Fast Forward
+@2015|Contemporary Male Artist of the Year
+W Smokie Norful; Forever Yours
+@2015|Traditional Male Artist of the Year
+W Donnie McClurkin; Duets
+@2015|Contemporary Female Artist of the Year
+W Erica Campbell; Help
+@2015|Traditional Female Artist of the Year
+W Beverly Crawford; Thank You for All You've Done
+@2015|Contemporary Album of the Year
+W Erica Campbell; Help
+@2015|Traditional Album of the Year
+W Ricky Dillard & New G; Amazing
+@2015|Urban/Inspirational Single or Performance of the Year
+W Erica Campbell; Help ft. Lecrae
+@2015|Music Video of the Year
+W Matthew Cherry; Say Yes (Michelle Williams)
+@2015|Traditional Choir of the Year
+W Ricky Dillard & New G; Amazing
+@2015|Contemporary Choir of the Year
+W Deitrick Haddon's LXW; Deitrick Haddon's LXW
+@2015|Special Event Album of the Year
+W Tamela Mann; Best Days Deluxe Edition
+@2015|Rap/Hip Hop Gospel Album of the Year
+W Lecrae; Anomaly
+@2015|Youth Project of the Year
+W Kendra Smith; Something New
+@2015|Quartet of the Year
+W Lisa Knowles & The Brown Singers; The Evolution Continues
+@2015|Recorded Music Packaging of the Year
+W Derek Blanks; Help
+@2015|Praise and Worship Album of the Year
+W William McDowell; Withholding Nothing
+@2016|Artist of the Year
+W Anthony Brown & group therAPy; Everyday Jesus
+@2016|Song of the Year
+W Anthony Brown & group therAPy; Worth
+@2016|Male Artist of the Year
+W Anthony Brown; Everyday Jesus
+@2016|Albertina Walker Female Artist of the Year
+W Tasha Cobbs; One Place Live
+@2016|Duo/Chorus Group of the Year
+W Anthony Brown & group therAPy; Everyday Jesus
+@2016|New Artist of the Year
+W Casey J; The Truth
+@2016|Album of the Year
+W Anthony Brown & group therAPy; Everyday Jesus
+@2016|Choir of the Year
+W Charles Jenkins & Fellowship Chicago; Any Given Sunday
+@2016|Producer of the Year
+W Anthony Brown & Justin Savage; Everyday Jesus
+@2016|Contemporary Duo/Chorus Group of the Year
+W Anthony Brown & group therAPy; Everyday Jesus
+@2016|Contemporary Male Artist of the Year
+W Anthony Brown; Everyday Jesus
+@2016|Traditional Male Artist of the Year
+W Charles Jenkins; Any Given Sunday
+@2016|Contemporary Female Artist of the Year
+W Tasha Cobbs; One Place Live
+@2016|Traditional Female Artist of the Year
+W Tina Campbell; It's Personal
+@2016|Contemporary Album of the Year
+W Anthony Brown & group therAPy; Everyday Jesus
+@2016|Traditional Album of the Year
+W Tina Campbell; It's Personal
+@2016|Urban/Inspirational Single or Performance of the Year
+W Kirk Franklin; Wanna Be Happy?
+@2016|Music Video of the Year
+W Charles Jenkins & The Spin Singers; #War
+@2016|Traditional Choir of the Year
+W Charles Jenkins & Fellowship Chicago; Any Given Sunday
+@2016|Contemporary Choir of the Year
+W J.J. Hairston & Youthful Praise; I See Victory
+@2016|Instrumental Album of the Year
+W Ben Tankard; Full Tank 2.0
+@2016|Special Event Album of the Year
+W Various Artists; WOW Gospel 2015
+@2016|Rap/Hip Hop Gospel Album of the Year
+W Derek Minor; Empire
+@2016|Youth Project of the Year
+W God's Gift and Soldiers Youth Choir; Through the Fire and Flood
+@2016|Quartet of the Year
+W The Rance Allen Group; Celebrate
+@2016|Recorded Music Packaging of the Year
+W Denise Trotman & Conni Treantefeles; Everyday Jesus
+@2016|Praise and Worship Album of the Year
+W Tasha Cobbs; One Place Live
+@2017|Artist of the Year
+W Tamela Mann; One Way
+@2017|Song of the Year
+W Travis Greene; Made a Way
+@2017|Male Artist of the Year
+W Travis Greene; The Hill
+@2017|Albertina Walker Female Artist of the Year
+W Tamela Mann; One Way
+@2017|Duo/Chorus Group of the Year
+W Myron Butler & Levi; On Purpose
+@2017|New Artist of the Year
+W Bri (Briana Babineaux); Keys to My Heart
+@2017|Album of the Year
+W Travis Greene; The Hill
+@2017|Choir of the Year
+W Hezekiah Walker; Azusa the Next Generation 2: Better
+@2017|Producer of the Year
+W Myron Butler, Tamela Mann, Kirk Franklin & others; One Way
+@2017|Contemporary Duo/Chorus Group of the Year
+W Myron Butler & Levi; On Purpose
+@2017|Contemporary Male Artist of the Year
+W Travis Greene; The Hill
+@2017|Traditional Male Artist of the Year
+W Donnie McClurkin; The Journey (Live)
+@2017|Contemporary Female Artist of the Year
+W Bri (Briana Babineaux); Keys to My Heart
+@2017|Traditional Female Artist of the Year
+W Tamela Mann; One Way
+@2017|Contemporary Album of the Year
+W Travis Greene; The Hill
+@2017|Traditional Album of the Year
+W Tamela Mann; One Way
+@2017|Urban/Inspirational Single or Performance of the Year
+W Tamela Mann; God Provides
+@2017|Music Video of the Year
+W Rock Jacobs; Wanna Be Happy (Kirk Franklin)
+@2017|Traditional Choir of the Year
+W Chicago Mass Choir; We Give You Praise
+@2017|Contemporary Choir of the Year
+W Hezekiah Walker; Azusa the Next Generation 2: Better
+@2017|Special Event Album of the Year
+W Various Artists; WOW Gospel 2016
+@2017|Rap/Hip Hop Gospel Album of the Year
+W Canton Jones; I Am Justice
+@2017|Youth Project of the Year
+W Joshua's Troop; It's My Time
+@2017|Quartet of the Year
+W Keith "Wonderboy" Johnson; Timeless Music Movement, Volume 1
+@2017|Recorded Music Packaging of the Year
+W Annie Stoll; The Hill
+@2018|Artist of the Year
+W Travis Greene; Crossover: Live from Music City
+@2018|Song of the Year
+W JJ Hairston & Youthful Praise; You Deserve It
+@2018|Male Artist of the Year
+W Travis Greene; Crossover: Live from Music City
+@2018|Albertina Walker Female Artist of the Year
+W Tasha Cobbs Leonard; Heart. Passion. Pursuit.
+@2018|Duo/Chorus Group of the Year
+W Anthony Brown & group therAPy; A Long Way from Sunday
+@2018|New Artist of the Year
+W Isabel Davis; The Call
+@2018|Album of the Year
+W JJ Hairston & Youthful Praise; You Deserve It
+@2018|Choir of the Year
+W JJ Hairston & Youthful Praise; You Deserve It
+@2018|Producer of the Year
+W Travis Greene; Crossover: Live from Music City
+@2018|Contemporary Duo/Chorus Group of the Year
+W Anthony Brown & group therAPy; A Long Way from Sunday
+@2018|Traditional Duo/Chorus Group of the Year
+W The Rance Allen Group; Live from San Francisco
+@2018|Contemporary Male Artist of the Year
+W Travis Greene; Crossover: Live from Music City
+@2018|Traditional Male Artist of the Year
+W Marvin Sapp; Close
+@2018|Contemporary Female Artist of the Year
+W Tasha Cobbs Leonard; Heart. Passion. Pursuit.
+@2018|Traditional Female Artist of the Year
+W CeCe Winans; Let Them Fall in Love
+@2018|Contemporary Album of the Year
+W Tasha Cobbs Leonard; Heart. Passion. Pursuit.
+@2018|Traditional Album of the Year
+W Marvin Sapp; Close
+@2018|Urban/Inspirational Single or Performance of the Year
+W JJ Hairston & Youthful Praise; You Deserve It
+@2018|Music Video of the Year
+W Derek Blanks; We Livin (Tina Campbell)
+@2018|Traditional Choir of the Year
+W Paul S. Morton; Legacy Live in New Orleans
+@2018|Contemporary Choir of the Year
+W JJ Hairston & Youthful Praise; You Deserve It
+@2018|Instrumental Album of the Year
+W Kirk Whalum; #LoveCovers
+@2018|Special Event Album of the Year
+W Various Artists; Greenleaf Soundtrack Season 2
+@2018|Rap/Hip Hop Gospel Album of the Year
+W Canton Jones; Greatness
+@2018|Youth Project of the Year
+W God's Little Soldiers International Boys Choir; Through the Years
+@2018|Quartet of the Year
+W The Williams Brothers; Timeless
+@2018|Recorded Music Packaging of the Year
+W Derek Blanks; Heart. Passion. Pursuit.
+@2018|Praise and Worship Album of the Year
+W JJ Hairston & Youthful Praise; You Deserve It
+@2018|James Cleveland Lifetime Achievement Award
+W Tamela Mann;
+@2020|Artist of the Year
+W Tasha Cobbs Leonard; Heart. Passion. Pursuit. (Live at Passion City Church)
+@2020|Song of the Year
+W Donald Lawrence presents the Tri-City Singers; Deliver Me (This Is My Exodus)
+@2020|Male Artist of the Year
+W Kirk Franklin; Long Live Love
+@2020|Albertina Walker Female Artist of the Year
+W Le'Andria Johnson; Goshen
+@2020|Duo/Chorus Group of the Year
+W The Walls Group; Friend in Me
+@2020|New Artist of the Year
+W Pastor Mike Jr.; Live Free
+@2020|Album of the Year
+W Kirk Franklin; Long Live Love
+@2020|Choir of the Year
+W Donald Lawrence presents the Tri-City Singers; Goshen
+@2020|Producer of the Year
+W Kirk Franklin, Ronald Hill & Phil Thornton; Long Live Love
+@2020|Contemporary Duo/Chorus Group of the Year
+W The Walls Group; Friend in Me
+@2020|Traditional Duo/Chorus Group of the Year
+W Kurt Carr & The Kurt Carr Singers; Bless Somebody Else
+@2020|Contemporary Male Artist of the Year
+W Kirk Franklin; Long Live Love
+@2020|Traditional Male Artist of the Year
+W John P. Kee; I Made It Out
+@2020|Contemporary Female Artist of the Year
+W Tasha Cobbs Leonard; Heart. Passion. Pursuit. (Live at Passion City Church)
+@2020|Traditional Female Artist of the Year
+W Le'Andria Johnson; Goshen
+@2020|Contemporary Album of the Year
+W Kirk Franklin; Long Live Love
+@2020|Traditional Album of the Year
+W John P. Kee; I Made It Out
+@2020|Urban/Inspirational Single or Performance of the Year
+W Donald Lawrence presents the Tri-City Singers; Deliver Me (This Is My Exodus)
+@2020|Music Video of the Year
+W Matt DeLisi; Love Theory (Kirk Franklin)
+@2020|Traditional Choir of the Year
+W John P. Kee; I Made It Out
+@2020|Contemporary Choir of the Year
+W Donald Lawrence presents the Tri-City Singers; Goshen
+@2020|Instrumental Album of the Year
+W Ben Tankard; Rise!
+@2020|Special Event Album of the Year
+W Various Artists; Greenleaf: Season 3
+@2020|Rap/Hip Hop Gospel Album of the Year
+W Pastor Mike Jr.; Live Free
+@2020|Youth Project of the Year
+W Gospel Kids; Gospel Kids Present... Christian Soldiers
+@2020|Quartet of the Year
+W Keith "Wonderboy" Johnson & Josh Myles; Inspirational Project
+@2020|Recorded Music Packaging of the Year
+W Derek Blanks; Bless Somebody Else
+@2020|Praise and Worship Album of the Year
+W JJ Hairston; Miracle Worker
+@2021|Artist of the Year
+W Pastor Mike Jr.; Big: Freedom Sessions
+@2021|Song of the Year
+W Kierra Sheard; Something Has to Break (Live) ft. Tasha Cobbs Leonard
+@2021|Male Artist of the Year
+W Jonathan McReynolds; People
+@2021|Albertina Walker Female Artist of the Year
+W Tasha Cobbs Leonard; Royalty: Live at The Ryman
+@2021|Duo/Chorus Group of the Year
+W The Clark Sisters; The Return
+@2021|New Artist of the Year
+W Maverick City Music; Maverick City Music Vol 3 Part 1
+@2021|Album of the Year
+W Maverick City Music; Maverick City Music Vol 3 Part 1
+@2021|Choir of the Year
+W JJ Hairston; Not Holding Back
+@2021|Producer of the Year
+W Jonathan McReynolds, Darryl "LiLMaN" Howell & Rogest "Rosco" Carstarphen Jr.; People
+@2021|Contemporary Duo/Chorus Group of the Year
+W Anthony Brown & group therAPy; 2econd Wind: Ready
+@2021|Traditional Duo/Chorus Group of the Year
+W The Clark Sisters; Gospel According to PJ
+@2021|Contemporary Male Artist of the Year
+W Jonathan McReynolds; People
+@2021|Traditional Male Artist of the Year
+W Donnie McClurkin; A Different Song
+@2021|Contemporary Female Artist of the Year
+W Tasha Cobbs Leonard; Royalty: Live at The Ryman
+@2021|Traditional Female Artist of the Year
+W Jekalyn Carr; Changing Your Story
+@2021|Contemporary Album of the Year
+W Kierra Sheard; Kierra
+@2021|Traditional Album of the Year
+W Jekalyn Carr; Changing Your Story
+@2021|Urban/Inspirational Single or Performance of the Year
+W Pastor Mike Jr.; I Got It
+@2021|Music Video of the Year
+W James Hairston IV; Something Has to Break (Live)
+@2021|Traditional Choir of the Year
+W Ricky Dillard; Choirmaster
+@2021|Contemporary Choir of the Year
+W JJ Hairston; Not Holding Back
+@2021|Instrumental Album of the Year
+W Myron Butler; My Tribute
+@2021|Special Event Album of the Year
+W Various Artists; The First Ladies of Gospel: The Clark Sisters Biopic Soundtrack
+@2021|Rap/Hip Hop Gospel Album of the Year
+W Pastor Mike Jr.; Big: Freedom Sessions
+@2021|Youth Project of the Year
+W Anthony White & Detroit Youth Choir; Glory
+@2021|Quartet of the Year
+W Young Men 4 Christ; Elevation
+@2021|Recorded Music Packaging of the Year
+W Justin Foster & Drew Kellum; Royalty: Live at The Ryman
+@2021|Praise and Worship Album of the Year
+W Tasha Cobbs Leonard; Royalty: Live at The Ryman
+@2022|Artist of the Year
+W Pastor Mike Jr.; I Got It: Single's Ministry Vol 1
+@2022|Song of the Year
+W Maverick City Music; Jireh (ft. Chandler Moore & Naomi Raine)
+@2022|Male Artist of the Year
+W Pastor Mike Jr.; I Got It: Single's Ministry Vol 1
+@2022|Albertina Walker Female Artist of the Year
+W Tamela Mann; Overcomer
+@2022|Duo/Chorus Group of the Year
+W Jonathan McReynolds & Mali Music; Jonny x Mali: Live in L.A. EP
+@2022|New Artist of the Year
+W E. Dewey Smith; God Period
+@2022|Album of the Year
+W Pastor Mike Jr.; I Got It: Single's Ministry Vol 1
+@2022|Choir of the Year
+W Ricky Dillard; Breakthrough: The Exodus
+@2022|Producer of the Year
+W CeCe Winans, Dwan Hill, Kyle Lee, Greg Ham, Derek Spirk & Chaz Corzine; Believe For It
+@2022|Contemporary Duo/Chorus Group of the Year
+W Jonathan McReynolds & Mali Music; Jonny x Mali: Live in L.A. EP
+@2022|Contemporary Male Artist of the Year
+W Pastor Mike Jr.; I Got It: Single's Ministry Vol 1
+@2022|Traditional Male Artist of the Year
+W Ricky Dillard; Breakthrough: The Exodus
+@2022|Contemporary Female Artist of the Year
+W Tamela Mann; Overcomer
+@2022|Contemporary Album of the Year
+W Pastor Mike Jr.; I Got It: Single's Ministry Vol 1
+@2022|Traditional Album of the Year
+W Kelontae Gavin; The N.O.W. Experience
+@2022|Urban/Inspirational Single or Performance of the Year
+W Pastor Mike Jr.; Amazing
+@2022|Music Video of the Year
+W David Mann Jr.; Help Me
+@2022|Traditional Choir of the Year
+W Ricky Dillard; Breakthrough: The Exodus
+@2022|Special Event Album of the Year
+W Jonathan McReynolds & Mali Music; Jonny x Mali: Live in L.A. EP
+@2022|Rap/Hip Hop Gospel Album of the Year
+W 1K Phew & Lecrae; No Church In A While
+@2022|Youth Project of the Year
+W Janessa Smith; Finish This Race
+@2022|Quartet of the Year
+W The Brown Boyz; The Reintroduction
+@2022|Recorded Music Packaging of the Year
+W Tyler Siemen; Jonny x Mali: Live in L.A. EP
+@2022|Praise and Worship Album of the Year
+W CeCe Winans; Believe For It
+@2022|Praise and Worship Song of the Year
+W CeCe Winans; Believe For It
+@2022|Rap/Hip Hop Song of the Year
+W Amethyst; Redeemed ft. Mali Music
+@2022|James Cleveland Lifetime Achievement Award
+W Ricky Dillard;
+@2022|Aretha Franklin Icon Award
+W Aaron Lindsey;
+@2023|Artist of the Year
+W Pastor Mike Jr.; Winning
+@2023|Song of the Year
+W Pastor Mike Jr.; Impossible
+@2023|Male Artist of the Year
+W Pastor Mike Jr.; Winning
+@2023|Albertina Walker Female Artist of the Year
+W DOE; Clarity
+@2023|Duo/Chorus Group of the Year
+W Maverick City Music x Kirk Franklin; Kingdom Book One
+@2023|New Artist of the Year
+W Lena Byrd Miles; Brand New
+@2023|Album of the Year
+W Pastor Mike Jr.; Winning
+@2023|Choir of the Year
+W Brent Jones; Nothing Else Matters
+@2023|Producer of the Year
+W Tye Tribbett & Joseph Bethea; All Things New
+@2023|Contemporary Duo/Chorus Group of the Year
+W Maverick City Music x Kirk Franklin; Kingdom Book One
+@2023|Contemporary Male Artist of the Year
+W Pastor Mike Jr.; Winning
+@2023|Traditional Male Artist of the Year
+W Zacardi Cortez; Imprint
+@2023|Contemporary Female Artist of the Year
+W DOE; Clarity
+@2023|Contemporary Album of the Year
+W Pastor Mike Jr.; Winning
+@2023|Traditional Album of the Year
+W Zacardi Cortez; Imprint
+@2023|Urban/Inspirational Single or Performance of the Year
+W DOE; When I Pray
+@2023|Music Video of the Year
+W Michael McClure, Andre Rudolph & Antonio Minifield; Mr. McClure
+@2023|Special Event Album of the Year
+W Various Artists; T.D. Jakes Presents Finally Loosed
+@2023|Rap/Hip Hop Gospel Album of the Year
+W Lecrae; Church Clothes 4
+@2023|Youth Project of the Year
+W Detroit Youth Choir; Rockspell
+@2023|Quartet of the Year
+W Keith "Wonderboy" Johnson; Restructure, Renew Reunion
+@2023|Recorded Music Packaging of the Year
+W Myke McKesey & Trent Nicholson; All Things New
+@2023|Praise and Worship Album of the Year
+W Tasha Cobbs Leonard; Hymns
+@2023|Praise and Worship Song of the Year
+W Zacardi Cortez; You've Been Good To Me
+@2023|Rap/Hip Hop Song of the Year
+W Pastor Mike Jr.; Blak Sheep
+@2023|Aretha Franklin Icon Award
+W CeCe Winans;
+@2023|James Cleveland Lifetime Achievement Award
+W Milton Biggham;
+@2026|Artist of the Year
+W Darrel Walls; Heart of Mine
+@2026|Song of the Year
+W Alescia Knowles-Smith; Promises (Live)
+@2026|Male Artist of the Year
+W Jonathan McReynolds; Still (Live) ft. Jamal Roberts
+@2026|Duo/Chorus Group of the Year
+W Lisa Knowles-Smith & The Brown Singers; Revival: Live in Dallas
+@2026|New Artist of the Year
+W Ablaze; Ablaze
+@2026|Album of the Year
+W Vincent Bohanan & SOV; Live in New York
+@2026|Choir of the Year
+W JJ Hairston & Youthful Praise; The Live Reunion: Washington, DC
+W Vincent Bohanan & SOV; Live in New York
+@2026|Producer of the Year
+W Michael McClure Jr. & David "DLo" Outing II; I Got Away EP
+@2026|Contemporary Duo/Chorus Group of the Year
+W Jonathan McReynolds ft. Jamal Roberts; Still (Live)
+@2026|Traditional Duo/Chorus Group of the Year
+W Brandon Camphor & One Way; In Christ Alone
+@2026|Contemporary Male Artist of the Year
+W Darrel Walls; Heart of Mine
+@2026|Traditional Male Artist of the Year
+W John P. Kee; Throwback: An Evening with John P. Kee Part I
+@2026|Contemporary Female Artist of the Year
+W Erica Campbell; Trust and Obey - London
+@2026|Traditional Female Artist of the Year
+W Blanche McAllister-Dykes; Words
+@2026|Contemporary Album of the Year
+W Sensere; Fred Hammond Presents Sensere: The Soul Of Future Worship Vol. II
+@2026|Traditional Album of the Year
+W Jekalyn Carr; Jekalyn X The Legends
+@2026|Urban/Inspirational Single or Performance of the Year
+W Adia; On The Way Remix ft. Erica Campbell
+@2026|Music Video of the Year
+W Deitrick Haddon; Find Jesus
+@2026|Traditional Choir of the Year
+W John P. Kee & New Life; Throwback: An Evening with John P. Kee Part I
+@2026|Contemporary Choir of the Year
+W Vincent Bohanan & SOV; Live in New York
+@2026|Traditional Artist of the Year
+W Jekalyn Carr; Jekalyn X The Legends
+@2026|Rap/Hip Hop Gospel Album of the Year
+W Lecrae; Reconstruction
+@2026|Youth Project of the Year
+W Pure N Heart; Alphaeus Anderson Presents Pure N Heart Celebrate Jesus 20yrs
+@2026|Quartet of the Year
+W Lisa Knowles-Smith & The Brown Singers; Revival: Live in Dallas
+@2026|Praise and Worship Album of the Year
+W Todd Dulaney; Promises
+@2026|Praise and Worship Song of the Year
+W Jovonta Patton; Your Name
+@2026|Rap/Hip Hop Song of the Year
+W JustCordell; Movin
+@2026|HBCU Choir of the Year
+W The Fort Valley State University Choir;

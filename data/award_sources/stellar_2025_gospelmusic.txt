@@ -1,0 +1,162 @@
+#show=Stellar Award
+#source=https://gospelmusic.org/news/40th-annual-stellar-gospel-award-winners-revealed
+# 40th Stellar Awards (2025) winners (W) and nominees (N), from gospelmusic.org's full list.
+@2025|Artist of the Year
+N CeCe Winans; More Than This
+N Jason Nelson; You Belong: Live in Durham
+N Kenny Lewis & One Voice; The Healing Project
+N Tamela Mann; Live Breathe Fight
+W Pastor Mike Jr.; I Got Away EP
+@2025|Song of the Year
+N Micah Lee; Clap My Way
+N MAJOR.; I Prayed for You (said a prayer)
+N CeCe Winans; That's My King
+N Jason Nelson; Yahweh ft. Melvin Crispell III
+W Pastor Mike Jr.; Amen
+@2025|Male Artist of the Year
+N Chandler Moore; Chandler Moore: Live in Los Angeles
+N Deitrick Haddon; One Night in California
+N Doc McKenzie; Run On
+N Jason Nelson; You Belong: Live in Durham
+W Pastor Mike Jr.; I Got Away EP
+@2025|Albertina Walker Female Artist of the Year
+N ADIA; On the Way
+N Dorinda Clark-Cole; Determined
+N Karen Clark Sheard; Still Karen
+N Lisa Page Brooks; The Grateful Chant
+W CeCe Winans; More Than This
+@2025|Duo/Chorus Group of the Year
+N Deitrick Haddon ft. Damita & Tasha Page-Lockhart; Hold On 2 Your Faith
+N FK&M (Fred Hammond, Keith Staten & Marcus Cole); Time Capsule: The Trilogy
+N Ted & Sheri; You've Been So Faithful (Groove)
+W The Group Fire; About Last Night
+@2025|New Artist of the Year
+N Bobbi Lane; Unmatched Grace
+N Josh Bracy and Power Anointed; Favor
+N Micah Lee; Clap My Way
+N Montrae Tisdale and The Friends Chorale; The Faith Journey
+W ADIA; On the Way
+@2025|Album of the Year
+N Tamela Mann; Live Breathe Fight
+N CeCe Winans; More Than This
+N Kenny Lewis & One Voice; The Healing Project
+N Jason Nelson; You Belong: Live in Durham
+W Pastor Mike Jr.; I Got Away EP
+@2025|Choir of the Year
+N Bishop S.Y. Younger; Bishop S.Y. Younger Presents Worship in Brazil
+N Chicago Mass Choir; Greater Is Coming
+N The Mississippi Mass Choir; We Still Believe
+W Ricky Dillard; When I Think
+@2025|Producer of the Year
+N Dana Sorey; You Belong: Live in Durham
+N Fred Hammond, Keith Staten, Marcus Cole, Paul Wright III & Ray Hammond; Time Capsule: The Trilogy
+N J. Drew Sheard; Still Karen
+N Stan Jones, Jerry Mannery, Jerry Smith & David R. Curry Jr.; We Still Believe
+W Michael McClure Jr. & David "DLo" Outing II; I Got Away EP
+@2025|Contemporary Duo/Chorus Group of the Year
+N Deitrick Haddon ft. Damita & Tasha Page-Lockhart; Hold On 2 Your Faith
+N Red Hands; The Three (EP)
+N Ted & Sheri; You've Been So Faithful (Groove)
+W The Group Fire; About Last Night
+@2025|Traditional Duo/Chorus Group of the Year
+N Men of Prayze; Live: in the Red
+N The Flint Cavaliers; The Fellowship (Psalms 133:1)
+N Tim Woodson & The Heirs of Harmony; Try Me
+W Brandon Camphor & One Way; Hymn Medley
+@2025|Contemporary Male Artist of the Year
+N Jason Nelson; You Belong: Live in Durham
+N Micah Lee; Clap My Way
+N Vincent Bohanan; VBSOV Summer Jam
+W Pastor Mike Jr.; I Got Away EP
+@2025|Traditional Male Artist of the Year
+N Calvin Norton; Hold Me Beyond Rear View EP
+N Brent Jones; Live Your Best Life
+N Kenny Lewis; The Healing Project
+W Earnest Pugh; Worthy Is the Lamb
+@2025|Contemporary Female Artist of the Year
+N ADIA; On the Way
+N Bobbi Lane; Unmatched Grace
+N DOE; Heart of a Human
+N Keyla Richardson; Home
+W CeCe Winans; More Than This
+@2025|Traditional Female Artist of the Year
+N Dorinda Clark-Cole; Determined
+N Lasha Knox; Right There
+N Terri McConnell; He'll Get Me Through This
+W Lisa Page Brooks; The Grateful Chant
+@2025|Contemporary Album of the Year
+N Chandler Moore; Chandler Moore: Live in Los Angeles
+N Tamela Mann; Live Breathe Fight
+N Karen Clark Sheard; Still Karen
+W Jason Nelson; You Belong: Live in Durham
+@2025|Traditional Album of the Year
+N The Victorious Army ATL ft. Vincent Bohanan; Live in Detroit, Pt 1
+N Kenny Lewis & One Voice; The Healing Project
+N The Mississippi Mass Choir; We Still Believe
+W Dorinda Clark-Cole; Determined
+@2025|Urban Single or Performance of the Year
+N Micah Lee; Clap My Way
+N MAJOR.; I Prayed for You (said a prayer)
+N Jevon Dewand and The Trap Starz; Without You ft. Zacardi Cortez
+W Pastor Mike Jr.; Amen
+@2025|Music Video of the Year
+N David Mann; Deserve to Win
+N Jekalyn Carr; For My Good
+N Deitrick Haddon & Terrance Church; Never Be the Same
+W Pastor Mike Jr.; Amen
+@2025|Traditional Choir of the Year
+N Chicago Mass Choir; Greater Is Coming
+N Christopher L. Ervin & Abraham's Descendants; Recover
+N The Mississippi Mass Choir; We Still Believe
+W Ricky Dillard; When I Think
+@2025|Contemporary Choir of the Year
+N The USC Upstate Gospel Choir; Already Done
+N Charles Butler & Trinity; Live in Washington DC
+N Johnny Sanders ft. Faith on Full; Christmas Everyday
+W Vincent Bohanan & SOV; VBSOV Summer Jam
+@2025|Traditional Artist of the Year
+N Calvin Norton; Hold Me Beyond Rear View EP
+N Earnest Pugh; Worthy Is the Lamb
+N The Mississippi Mass Choir; We Still Believe
+W Dorinda Clark-Cole; Determined
+@2025|Special Event Album of the Year
+N CeCe Winans; Joyful, Joyful: A Christmas Album
+N Jonathan McReynolds; Red & Green
+N The Group Fire; The Gift Deluxe Edition
+N The Mississippi Mass Choir; We Still Believe
+W Bishop S.Y. Younger; Bishop S.Y. Younger Presents Worship in Brazil
+@2025|Rap/Hip Hop Gospel Album of the Year
+N 1K Phew; Let Go Let God: The EP
+N Otis Kemp; Meet Me in Miami
+N Jevon Dewand and The Trap Starz; Without You: There Would Be No Me
+W Canton Jones; Canton Jones and CAJO Records Presents the Free Life Experience
+@2025|Youth Project of the Year
+N AMG Kidz x Boston Arts Academy; The Kidz at North Station
+N Janessa Smith; Sounds of Joy
+N Nina Symmone & Noah Alexander; God's Way
+W Brent Jones presents The Fire; Brent Jones presents The Fire
+@2025|Quartet of the Year
+N Blest By Four; Only Believe The EP
+N The Flint Cavaliers; The Fellowship (Psalms 133:1)
+N Tim Woodson & The Heirs of Harmony; Try Me
+W Men of Prayze; Live: in the Red
+@2025|Recorded Music Packaging of the Year
+N Brianna Dowd & Melvin Crispell III; Covered Vol. 1
+N Blair Monique; Meet Me in Miami
+N Jonathan McReynolds & Trent Nicholson; Red & Green
+W Justin Foster; Still Karen
+@2025|Praise and Worship Album of the Year
+N Chandler Moore; Chandler Moore: Live in Los Angeles
+N Jordan G. Welch; One
+N Jason Nelson; You Belong: Live in Durham
+W CeCe Winans; More Than This
+@2025|Praise and Worship Song of the Year
+N Bobbi Lane; Light in a Dark Place
+N CeCe Winans; That's My King
+N Jason Nelson; Yahweh ft. Melvin Crispell III
+W Transformation Worship; Overflow ft. Todd Dulaney
+@2025|Rap/Hip Hop Song of the Year
+N Otis Kemp; Blessings
+N Jevon Dewand and The Trap Starz; Fa REAL... Fa Real
+N Dante' Pride; Yeah Yeah Yeah Yeah ft. Lisa Page Brooks
+W Pastor Mike Jr.; Amen
