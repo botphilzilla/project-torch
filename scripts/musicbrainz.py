@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/mb.json"
-UA = "TorchChartsBot/1.0 ( https://torchcharts.com )"
+UA = "TORCHCharts/1.0 ( https://torchcharts.com )"  # MusicBrainz asks for app/version ( contact )
 SECONDS = int(os.environ.get("MB_SECONDS", "1200"))
 LAST = [0.0]
 
@@ -156,9 +156,12 @@ def main():
                 cache[k] = {"t": today.isoformat(), **(full or {"none": 1})}
                 found += 1 if full else 0
             done += 1
+            fails = 0
         except RuntimeError:
-            print("  MusicBrainz not answering; stopping for now")
-            break
+            fails = locals().get("fails", 0) + 1  # skip this artist; stop only if MusicBrainz keeps refusing
+            if fails >= 3:
+                print("  MusicBrainz not answering; stopping for now")
+                break
     OUT.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
     have = sum(1 for x in cache.values() if x.get("id"))
     print(f"  MusicBrainz: checked {done}, matched {found} this run; {have} artists matched in all, {max(len(todo) - done, 0)} waiting")

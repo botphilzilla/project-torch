@@ -90,8 +90,8 @@ def ask(vid, off, end):
                 print(f"  model {MODELS.pop(0)} not available, trying {MODELS[0]}")
                 continue
             t += 1
-            if e.code in (429, 500, 503) and t < 3:
-                time.sleep(30 * t)
+            if e.code in (429, 500, 503) and t < 4:
+                time.sleep(65 * t)  # free tier: about 250K tokens a minute, and one stream is ~180K
                 continue
             raise RuntimeError(f"{e.code} {msg}") from None
         except (TimeoutError, OSError) as e:  # a slow read must not lose the streams already read this run
@@ -182,6 +182,8 @@ def main():
         if dur > FIRST + 300:
             parts.append((max(FIRST, dur - LAST), dur))
         songs, tok = [], 0
+        if spent:
+            time.sleep(65)  # one stream a minute keeps under the per-minute token limit
         try:
             for a, b in parts:
                 got, t = ask(v, a, b)
