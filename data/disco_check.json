@@ -1,45 +1,40 @@
 {
  "t": "2026-12-21",
  "mixed": {
-  "luminate": {
-   "kept": 15,
-   "dropped": 40,
+  "reality7": {
+   "kept": 2,
+   "dropped": 7,
    "dropped_titles": [
-    "Shadow of You",
-    "Fading",
-    "Light In The Dark",
-    "On My Darkest",
-    "Feel The Night (feat. Calen Gray)",
-    "Light Ahead (feat. Julia Nowak)",
-    "No Way Back (feat. Julia Nowak)",
-    "Fell Into Blue (feat. Calen Gray)",
-    "Still Learning (feat. Julia Nowak)",
-    "Electric Heartbeat (feat. Calen Gray)",
-    "Falling Behind",
-    "Dreams in Punta Cana"
+    "Ngikuthulel' Isgqoko",
+    "Mangingasuki (Baba)",
+    "Yehlela Kulelizwe",
+    "Dilik' Emthini",
+    "Ngek S'guqe",
+    "NGEKE S'GUQE",
+    "IVANGELI"
    ]
   }
  },
  "off": {
-  "lighttheway": {
-   "old": 6919421,
-   "releases": 15,
-   "videos": 30
+  "paulmoore": {
+   "old": 1671156,
+   "releases": 13,
+   "videos": 18
   },
-  "loso": {
-   "old": 252021,
-   "releases": 9,
-   "videos": 171
+  "randythompson": {
+   "old": 1102311,
+   "releases": 17,
+   "videos": 62
   },
-  "malice": {
-   "old": 168388467,
-   "releases": 64,
-   "videos": 45
+  "rawb": {
+   "old": 55456142,
+   "releases": 25,
+   "videos": 92
   },
-  "markhall": {
-   "old": 4448624,
-   "releases": 8,
-   "videos": 23
+  "reilly": {
+   "old": 408392,
+   "releases": 43,
+   "videos": 19
   }
  },
  "repinned": {},
@@ -171,7 +166,7 @@
   },
   "leviticus": {
    "releases": 21,
-   "known_label_share": 0.33,
+   "known_label_share": 0.38,
    "videos": 20
   },
   "moglitheiceburg": {
@@ -183,6 +178,11 @@
    "releases": 9,
    "known_label_share": 0.33,
    "videos": 114
+  },
+  "razzie": {
+   "releases": 33,
+   "known_label_share": 0.88,
+   "videos": 102
   },
   "singout": {
    "releases": 6,
@@ -210,5 +210,5 @@
    "videos": 11
   }
  },
- "checked": 1759
+ "checked": 1812
 }
