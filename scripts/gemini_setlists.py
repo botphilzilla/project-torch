@@ -49,6 +49,9 @@ def iso(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
+PUB = {}  # video id -> published time (for extra streams from reports)
+
+
 def yt_status(ids):
     """video id -> (public and processed?, duration seconds, title, published day)."""
     out = {}
@@ -73,6 +76,7 @@ def yt_status(ids):
             else:
                 state = "wait"
             out[x["id"]] = (state, d, x["snippet"].get("title", ""))
+            PUB[x["id"]] = (x["snippet"].get("publishedAt") or "")[:19] + "Z"
         for v in ids[i:i + 50]:
             out.setdefault(v, ("gone", 0, ""))  # not returned = deleted or private
     return out
@@ -137,6 +141,18 @@ def main():
     sk = ROOT / "data/outlet_skip.txt"
     if sk.exists():
         skip = {l.strip() for l in sk.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
+    # Extra past streams from reports Philip shares (data/gemini_extra_streams.csv: key,video), checked once each.
+    # Their length comes from the YouTube API, so they wait for a run with API quota.
+    extra = set()
+    ex = ROOT / "data/gemini_extra_streams.csv"
+    if ex.exists():
+        import csv
+        for r in csv.DictReader(open(ex, encoding="utf-8")):
+            v = (r.get("video") or "").strip()
+            if v and v not in hist and r.get("key"):
+                t = (now - timedelta(hours=2)).strftime("%Y-%m-%dT%H:%M:%SZ")
+                hist[v] = {"k": r["key"].strip(), "s": (now - timedelta(hours=4)).strftime("%Y-%m-%dT%H:%M:%SZ"), "e": t, "pk": 0}
+                extra.add(v)
     # Candidates: ended streams from the last 7 days, not done yet; one per church per Central day (most watched)
     best = {}
     for v, h in hist.items():
@@ -165,6 +181,8 @@ def main():
     if stat is None:  # no YouTube API quota left today: oEmbed (no key) answers only for public/unlisted videos
         stat = {}
         for v in cand:
+            if v in extra:
+                continue  # no real length without the API: wait for a run with quota
             try:
                 r = urllib.request.Request("https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + v,
                                            headers={"User-Agent": "TORCH charts (https://torchcharts.com)"})
@@ -218,7 +236,7 @@ def main():
                 seen.add(k)
                 clean.append(x)
         if clean:
-            out[v] = {"k": h["k"], "p": (iso(h["s"]) - timedelta(hours=6)).strftime("%F"), "t": title or h.get("t", ""), "s": clean, "src": "gemini"}
+            out[v] = {"k": h["k"], "p": (iso(PUB[v] if v in extra and len(PUB.get(v, "")) > 5 else h["s"]) - timedelta(hours=6)).strftime("%F"), "t": title or h.get("t", ""), "s": clean, "src": "gemini"}
         done[v] = {"at": now.strftime("%F"), "n": len(clean), "tok": tok, "m": MODELS[0]}
         print(f"  {h['k']} {v}: {len(clean)} songs ({tok} tokens): " + "; ".join(f"{x[0]} @{x[3]}s" for x in clean))
         OUT.write_text(json.dumps(out, ensure_ascii=False, sort_keys=True, indent=0), encoding="utf-8")  # save after each stream
