@@ -276,11 +276,13 @@ HIST_OUT = ROOT / "site/awhist.json"
 def read_source(path):
     """data/award_sources/*.txt: hand-copied award lists. Header '#show=...' and '#source=...' ({year} is filled in),
     then '@year|category' and one line per entry: 'W Artist; Work' (winner) or 'N Artist; Work' (nominee)."""
-    show, src, y, cat, out = "", "", None, "", []
+    show, src, y, cat, out, mode = "", "", None, "", [], ""
     for line in open(path, encoding="utf-8"):
         line = line.strip()
         if line.startswith("#show="):
             show = line[6:].strip()
+        elif line.startswith("#mode="):
+            mode = line[6:].strip()
         elif line.startswith("#source="):
             src = line[8:].strip()
         elif line.startswith("@") and "|" in line:
@@ -290,7 +292,7 @@ def read_source(path):
             name, _, work = line[2:].partition(";")
             work = work.strip().strip('"“” ')
             out.append({"s": show, "y": y, "c": cat.strip(), "n": name.strip(), "r": "win" if line[0] == "W" else "nom",
-                        "w": work, "u": src.replace("{year}", str(y)), "k": "", "t": ""})
+                        "w": work, "u": src.replace("{year}", str(y)), "k": "", "t": "", "o": mode == "winners"})
     return out
 
 
@@ -308,8 +310,19 @@ def history(artists, cache, nz):
                              "k": (r.get("artist_key") or "").strip(), "t": ""})
     for f in sorted((ROOT / "data/award_sources").glob("*.txt")) if (ROOT / "data/award_sources").exists() else []:
         hand.extend(read_source(f))
+    over = [e for e in hand if e.get("o")]  # winners-only lists: mark winners in the existing rows, replace nothing
+    hand = [e for e in hand if not e.get("o")]
     official = {(e["s"], e["y"]) for e in hand}
     rows = [dict(e, s=s) for s, es in shows.items() for e in es if (s, e["y"]) not in official] + hand
+    ck = lambda c: re.sub(r"ofthe(year)?|tied|year", "", nz(c.replace("&", "and")))
+    for o in over:
+        same = [e for e in rows if e["s"] == o["s"] and e["y"] == o["y"] and ck(e["c"]) == ck(o["c"])]
+        m = [e for e in same if nz(e["n"]) == nz(o["n"]) or (o["w"] and nz(e["w"]) == nz(o["w"]))]
+        if m:
+            for e in m:
+                e["r"] = "win"
+        else:
+            rows.append(dict(o, c=same[0]["c"] if same else o["c"]))
     keys = {a["key"] for a in artists}
     by_name = defaultdict(list)
     for a in artists:
@@ -326,17 +339,34 @@ def history(artists, cache, nz):
         if not k:
             ks = by_name.get(nz(e["n"])) or (by_name.get(nz(e["t"])) if e.get("t") else None)
             k = ks[0] if ks and len(set(ks)) == 1 else ""
+        e["k"] = k
+    # Open (non-gospel) categories from whole-ceremony pages: keep one only when a TORCH artist is in it, with
+    # everyone it was up against and who won (Philip, Dec 21).
+    # Only artists with a real TORCH profile (a channel) open a category, so a stray name match
+    # ('Symphony No. 5', a namesake) doesn't pull a whole secular category in.
+    live = {a["key"] for a in artists if (a.get("channel_id") or "").strip()}
+    hit = {(e["s"], e["y"], e["c"]) for e in rows if e["k"] in live}
+    rows = [e for e in rows if not e.get("x") or (e["s"], e["y"], e["c"]) in hit]
+    winners = defaultdict(list)
+    for e in rows:
+        if e["r"] == "win":
+            winners[(e["s"], e["y"], nz(e["c"]))].append(e["n"] + (f" ({e['w']})" if e["w"] else ""))
+    for e in rows:
+        k = e["k"]
         if e["u"] not in uix:
             uix[e["u"]] = len(urls)
             urls.append(e["u"])
-        out[e["s"]].append([e["y"], e["c"], e["n"], e["r"], e["w"][:140], k, uix[e["u"]]])
+        out[e["s"]].append([e["y"], e["c"], e["n"], e["r"], e["w"][:140], k, uix[e["u"]]] + ([1] if e.get("x") else []))
         if k and e["r"] in ("win", "nom"):
-            art[k].append({"s": e["s"], "c": e["c"], "y": e["y"], "r": e["r"], "w": e["w"][:120], "u": e["u"]})
+            a = {"s": e["s"], "c": e["c"], "y": e["y"], "r": e["r"], "w": e["w"][:120], "u": e["u"]}
+            if e["r"] == "nom" and winners.get((e["s"], e["y"], nz(e["c"]))):
+                a["wn"] = "; ".join(winners[(e["s"], e["y"], nz(e["c"]))])[:160]
+            art[k].append(a)
     for s in out:
         out[s].sort(key=lambda r: (-r[0], r[1], r[3] != "win", r[2]))
     HIST_OUT.write_text(json.dumps({"updated": date.today().isoformat(), "s": out, "u": urls}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Awards history: {sum(len(v) for v in out.values())} rows, {len(out)} shows, {sum(1 for v in out.values() for r in v if r[5])} matched to TORCH -> site/awhist.json")
-    return {"_artist": art}
+    return {"_artist": art, "_winners": winners}
 
 
 def main():
@@ -378,6 +408,7 @@ def main():
                 have.add(kk)
                 res[k].append(e)
     hist = history(artists, cache, nz)
+    winners = hist.pop("_winners")
     for k, es in hist.pop("_artist").items():
         # Full award lists (scripts/award_history.py) also catch TORCH artists on pages the other sources skip
         # (Billboard, BET, Soul Train, Juno, Latin GRAMMY, Covenant, SAMA...).
@@ -411,6 +442,9 @@ def main():
             res[k].extend(es)
     out = {}
     for k, es in res.items():
+        for e in es:  # a nomination says who won the category, so nobody has to look it up (Philip, Dec 21)
+            if e.get("r") == "nom" and not e.get("wn") and winners.get((e["s"], e["y"], nz(e["c"]))):
+                e["wn"] = "; ".join(winners[(e["s"], e["y"], nz(e["c"]))])[:160]
         es.sort(key=lambda e: (-(e["y"] or 0), e["s"] == "TORCH", e["r"] != "win", e["s"], e["c"]))
         out[k] = es
     shows = sorted({e["s"] for es in out.values() for e in es})

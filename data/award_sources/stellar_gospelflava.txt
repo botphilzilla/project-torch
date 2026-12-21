@@ -42,7 +42,7 @@ W John P. Kee; Any Day
 N Kirk Franklin; The Nu Nation Project
 N Vickie Winans & Steven Ford; Live in Detroit II
 @2000|Contemporary Group/Duo of the Year
-N Men of Standard; Feels Like Rain
+W Men of Standard; Feels Like Rain
 N Dawkins and Dawkins; Focus
 N Anointed; Anointed
 N Virtue; Get Ready!
@@ -72,12 +72,12 @@ N Yolanda Adams; Songs From the Heart
 W Dottie Peoples; God Can & God Will
 N Vickie Winans; Live in Detroit II
 @2000|Contemporary Female Vocalist of the Year
-N Kim Burrell; Everlasting Life
+W Kim Burrell; Everlasting Life
 N Christian; The Prince of Egypt Inspirational
 N Nancey Jackson; Relationship
 N Maurette Brown Clark; How I Feel
 @2000|Contemporary CD of the Year
-N Kirk Franklin; The Nu Nation Project
+W Kirk Franklin; The Nu Nation Project
 N Men of Standard; Feels Like Rain
 N Kim Burrell; Everlasting Life
 N Virtue; Get Ready!
@@ -102,12 +102,12 @@ W Georgia Mass Choir; They That Wait
 N Richard Smallwood With Vision; Healing
 N VIP Music and Arts Seminar Mass Choir; Any Day
 @2000|Contemporary Choir of the Year
-N Kirk Franklin and Nu Nation; The Nu Nation Project
+W Kirk Franklin and Nu Nation; The Nu Nation Project
 N New Direction; New Direction
 N Here II Praise; Giving You Nothing But Praise
 N Walt Whitman and the Soul Children of Chicago; Generation X Celebration
 @2000|Instrumental CD of the Year
-N Ben Tankard; The Minstrel
+W Ben Tankard; The Minstrel
 N Kirk Whalum; The Gospel According to Jazz
 N Jeff Majors; Sacred
 N Tim Bowman; Paradise
@@ -117,12 +117,12 @@ N Various; WoW Gospel 1999
 N Various; Raise Da Praise
 N Various; The Prince of Egypt Inspirational
 @2000|Rap/Hip Hop Gospel CD of the Year
-N Kirk Franklin; The Nu Nation Project
+W Kirk Franklin; The Nu Nation Project
 N New Direction; New Direction
 N Dawkins & Dawkins; Focus
 N Gospel Gangstaz; I Can See Clearly Now
 @2001|Artist of the Year
-N Yolanda Adams; Mountain High...Valley Low
+W Yolanda Adams; Mountain High...Valley Low
 N Mary Mary; Thankful
 N Hezekiah Walker & LFCC; Family Affair
 N CeCe Winans; Alabaster Box
@@ -137,7 +137,7 @@ N Fred Hammond; Purpose By Design
 N Luther Barnes; Wherever I Go
 N Rev. James Moore; Family and Friends, Live From Detroit
 @2001|Female Vocalist of the Year
-N Yolanda Adams; Mountain High..Valley Low
+W Yolanda Adams; Mountain High..Valley Low
 N Brenda Waters; Believers & Friends
 N CeCe Winans; Alabaster Box
 N Kathy Taylor-Brown; Taylormade
@@ -152,12 +152,12 @@ N Mary Mary; Thankful
 N Bishop Clarence McClendon; Shout Hallelujah
 N Tarralyn Ramsey; Tarralyn Ramsey
 @2001|Choir of the Year
-N Hezekiah Walker & LFCC; Family Affair
+W Hezekiah Walker & LFCC; Family Affair
 N Fred Hammond & Radical For Christ; Purpose By Design
 N Ricky Dillard & New G; No Limit
 N Mississippi Mass Choir; Emmanuel
 @2001|Producer of the Year
-N Fred Hammond; Purpose By Design
+W Fred Hammond; Purpose By Design
 N Donald Lawrence, Cedric Thompson, James Poyser, Daniel Weatherspoon; tri-city4.com
 N Fred Hammond, Jimmy Jam & Terry Lewis, Jarren Campbell, Richard Smallwood, Kevin Bond; Mountain High...Valley Low
 N Hezekiah Walker; Family Affair
@@ -172,7 +172,7 @@ N Donald Lawrence presents The Tri-City Singers; tri-city4.com
 W Norman Hutchins; Battlefield
 N Yolanda Adams; Mountain High..Valley Low
 @2001|Traditional Group/Duo of the Year
-N The Williams Brothers; The Concert
+W The Williams Brothers; The Concert
 N The Canton Spirituals; The Live Experience 1999
 N Luther Barnes & The Sunset Jubilaires; Wherever I Go
 N Brenda Waters & Rev. Michael Mark; Believers & Friends
@@ -232,7 +232,7 @@ N Various; WOW Gospel 2000
 N Various; J2K - Jesus 2000
 N Andre Crouch; The Gift of Christmas
 @2001|Rap/Hip Hop Gospel CD of the Year
-N Hezekiah Walker & LFCC; Family Affair
+W Hezekiah Walker & LFCC; Family Affair
 N Lexi; And That's The Way It Is
 N Montrel Darrett; J2K - Jesus 2000
 N Ametria; It's Not About Me
@@ -242,17 +242,17 @@ W CeCe Winans; CeCe Winans
 N Donnie McClurkin; Live in London and More
 N Shirley Caesar; You Can Make It
 @2002|Song of the Year
-N Kyle Matthews; "We Fall Down"
+W Kyle Matthews; "We Fall Down"
 N Natalie Wilson; "Act Like You Know"
 N Kurt Carr; "In The Sanctuary"
 N Dottie Peoples; "Show Up & Show Out"
 @2002|Male Vocalist of the Year
-N Donnie McClurkin; Live in London and More
+W Donnie McClurkin; Live in London and More
 N Daryl Coley; Oh, The Lamb
 N John P. Kee; Not Guilty...The Experience
 N Kurt Carr; Awesome Wonder
 @2002|Female Vocalist of the Year
-N Yolanda Adams; Live Experience
+W Yolanda Adams; Live Experience
 N Kim Burrell; Live in Concert
 N CeCe Winans; CeCe Winans
 N Shirley Caesar; You Can Make It
@@ -297,7 +297,7 @@ W BeBe Winans; Love & Freedom
 N Kurt Carr & The Kurt Carr Singers; Awesome Wonder
 N John P. Kee; Not Guilty....The Experience
 @2002|Traditional Male Vocalist of the Year
-N Donnie McClurkin; Live in London and More
+W Donnie McClurkin; Live in London and More
 N Daryl Coley; Oh, The Lamb
 N Rev. Timothy Wright; He's A Rock
 N Marvin Winans; Friends
@@ -347,7 +347,7 @@ N Various Artists; WOW Gospel 2001
 N Various Artists; Kingdom Come Soundtrack
 N Various Artists; Gospel Remixes
 @2002|Rap/Hip Hop Gospel CD of the Year
-N Kirk Franklin; Kingdom Come Soundtrack
+W Kirk Franklin; Kingdom Come Soundtrack
 N 1NC; Kirk Franklin Presents 1NC
 N Charles Woolfork & Covenant; Tru 2 God
 N Spiritual Pieces; Soul Food
@@ -361,7 +361,7 @@ N Richard Smallwood with Vision; Persuaded, Live in DC
 W Donald Lawrence & Tri-City Singers; Go Get Your Life Back
 N Kirk Franklin; Rebirth of Kirk Franklin
 @2003|Song of the Year
-N Kirk Franklin; "Hosanna"
+W Kirk Franklin; "Hosanna"
 N Richard Smallwood; "My Everything (Praise Waiteth)"
 N Anthony C. Williams II; "God Has Not 4 Got"
 N Fred Hammond; "King of Glory"
@@ -371,7 +371,7 @@ N Joe Pace & The Colorado Mass Choir; Glad About It
 W Richard Smallwood with Vision; Persuaded, Live in DC
 N Donald Lawrence & Tri-City Singers; Go Get Your Life Back
 @2003|Producer of the Year
-N Kirk Franklin; Rebirth of Kirk Franklin
+W Kirk Franklin; Rebirth of Kirk Franklin
 N John P. Kee; Mighty In The Spirit
 N Richard Smallwood; Persuaded, Live in DC
 N Fred Hammond; The Commissioned Reunion Live
@@ -396,7 +396,7 @@ W Dottie Peoples; Churchin' With Dottie
 N Dorinda Clark-Cole; Dorinda Clark-Cole
 N LaShun Pace; God is Faithful
 @2003|Contemporary Group/Duo of the Year
-N Ted & Sheri; The Healing Starts Right There
+W Ted & Sheri; The Healing Starts Right There
 N The Commissioned Reunion; The Commissioned Reunion Live
 N Out of Eden; This Is Your Life
 N Virtue; Virtuosity!
@@ -431,7 +431,7 @@ W Dottie Peoples; Churchin' With Dottie
 N Dorinda Clark-Cole; Dorinda Clark-Cole
 N LaShun Pace; God is Faithful
 @2003|Contemporary CD of the Year
-N Donald Lawrence & Tri-City Singers; Go Get Your Life Back
+W Donald Lawrence & Tri-City Singers; Go Get Your Life Back
 N Tonex; O2
 N The Commissioned Reunion; The Commissioned Reunion Live
 N Virtue; Virtuosity!
@@ -451,7 +451,7 @@ N Kirk Franklin; "Hosanna"
 N Yolanda Adams; Never Give Up
 N Richard Smallwood with Vision; Persuaded, Live in DC
 @2003|Traditional Choir of the Year
-N Richard Smallwood with Vision; Persuaded, Live in DC
+W Richard Smallwood with Vision; Persuaded, Live in DC
 N Joe Pace & The Colorado Mass Choir; Glad About It
 N Mississippi Mass Choir; Amazing Love
 N The Brooklyn Tabernacle Choir; Be Glad
@@ -802,7 +802,7 @@ W J. Moss; The J Moss Project
 N Donald Lawrence & Co.; I Speak Life
 N Deitrick Haddon; Crossroads
 @2006|Traditional CD of the Year
-N Walter Hawkins; A Song In My Heart
+W Walter Hawkins; A Song In My Heart
 N RiZen; RiZen 2
 N The Canton Spirituals; New Life, Live in Harvey, IL
 N Bishop Paul S. Morton; Seasons Change
@@ -872,17 +872,17 @@ N Donald Lawrence; Finale: Act One
 N Fred Hammond; Better Than That (The Singletons)
 N Mario Winans, Tommy Sims, Keith Thomas, Andy Shelby; Purified (CeCe Winans)
 @2007|Group Duo of the Year
-N Myron Butler & Levi; Set Me Free
+W Myron Butler & Levi; Set Me Free
 N Darrell McFadden & The Disciples; I've Got A Right
 N The Williams Brothers & Their Superstar Friends; Soul Link Live 3 - Man In The Mirror
 N Rev. Wesley Woods & The Hebrew Gospel Singers; Live In Houston
 @2007|New Artist of the Year
-N Myron Butler & Levi; Set Me Free
+W Myron Butler & Levi; Set Me Free
 N Euclid Gray; Father Guide Me
 N Darrell Petties & Strength in Praise; Count It All Joy
 N Briana Scott; While I'm Here
 @2007|Male Vocalist of the Year
-N Myron Butler; Set Me Free
+W Myron Butler; Set Me Free
 N Byron Cage; An Invitation To Worship
 N Israel Houghton; ALIVE in South Africa
 N Tye Tribbett; Victory LIVE!
@@ -892,12 +892,12 @@ N Dorinda Clark-Cole; Live From Houston - The Rose of Gospel
 N Kierra "Kiki" Sheard; This Is Me
 N CeCe Winans; Purified
 @2007|Contemporary Group/Duo of the Year
-N Myron Butler; Set Me Free
+W Myron Butler; Set Me Free
 N Lyric Sings; Brand New Day
 N The Singletons; Better Than That
 N Virtue; Testimony
 @2007|CD of the Year
-N Kirk Franklin; Hero
+W Kirk Franklin; Hero
 N Israel & New Breed; ALIVE in South Africa
 N Donald Lawrence presents The Tri-City Singers; Finale: Act One
 N Tye Tribbett & G.A.; Victory LIVE!
@@ -952,7 +952,7 @@ N Donald Lawrence presents The Tri-City Singers; Finale: Act One
 N New Direction; Send The Praise
 N Youthful Praise featuring James Hairston; Live! The Praise... The Worship
 @2007|Instrumental CD of the Year
-N Ramsey Lewis; With One Voice
+W Ramsey Lewis; With One Voice
 N Kevin Burroughs Neeley; Fingers of Fire - Volume 1
 N Quiet Time Players; Sunday Morning Jams Vol. 2
 N Kevin Turner; Him
@@ -962,7 +962,7 @@ N Donald Lawrence presents The Tri-City Singers; Finale: Act One
 N Various; Pursue Your Dreams
 N Various; Stellar Awards 21st Anniversary
 @2007|Rap/Hip Hop Gospel CD of the Year
-N Da' T.R.U.T.H.; The Faith
+W Da' T.R.U.T.H.; The Faith
 N Lecrae; Real Talk
 N DaCapo; Simply DaCapo II:II
 N Various; Pursue Your Dreams
@@ -1029,7 +1029,7 @@ N Marvin Sapp; Thirsty
 N Ricky Dillard & New G; The 7th Episode: Live in Toronto
 N Tye Tribbett & G.A.; Stand Out
 @2009|Producer of the Year
-N Aaron Lindsey; Thirsty
+W Aaron Lindsey; Thirsty
 N Donald Lawrence; Donald Lawrence Introduces The Murrills Family Prayer
 N Isaiah D. Thomas, Warren Jones & Christopher Leach; The Greatest
 N Jonathan Nelson, Justin Savage & Kenneth Shelton; Right Now Praise
@@ -1047,7 +1047,7 @@ N Endurance; I've Got a Home
 W Lee Williams & The Spiritual QC's; So Much To Be Thankful For
 N The Canton Spirituals; Driven
 @2009|Contemporary Male Vocalist of the Year
-N Byron Cage; Live at the Apollo: The Proclamation
+W Byron Cage; Live at the Apollo: The Proclamation
 N Canton Jones; Kingdom Business
 N Jonathan Nelson featuring Purpose; Right Now Praise
 N Marvin Winans; Alone But Not Alone
@@ -1059,7 +1059,7 @@ N Lee Williams & The Spiritual QC's; So Much To Be Thankful For
 W Luther Barnes; The Barnes Family Reunion II
 N Marvin Sapp; Thirsty
 @2009|Contemporary Female Vocalist of the Year
-N CeCe Winans; Thy Kingdom Come
+W CeCe Winans; Thy Kingdom Come
 N Doreen Vail; Odyssey
 N Joann Rosario; Joyous Salvation
 N Regina Belle; Love Forever Shines
@@ -1107,7 +1107,7 @@ N Darius Brooks & The Tommies Reunion; Darius Brooks & The Tommies Reunion
 N Chicago Mass Choir; Just Having Church Live
 N The New Life Community Choir featuring John P. Kee; Nothing But Worship
 @2009|Instrumental CD of the Year
-N Angella Christie; The Breath of Life
+W Angella Christie; The Breath of Life
 N Barry D; Born To Play
 N Courtney Nero; Make Me Walk
 N Esther Williams & Davey Yarborough; In the Spirit
@@ -1119,7 +1119,7 @@ N The Clark Sisters; The Best of the Clark Sisters Encore
 N Vickie Winans; Happy Holidays from Vickie Winans
 N Yolanda Adams; What A Wonderful Time
 @2009|Rap/Hip Hop Gospel CD of the Year
-N Da' T.R.U.T.H.; Open Book
+W Da' T.R.U.T.H.; Open Book
 N FLAME; Our World Redeemed
 N Frontlynaz; Game Over
 N Sho Baraka; Turn My Life Up
@@ -1178,12 +1178,12 @@ N Hezekiah Walker and Love Fellowship; Souled Out
 N Smokie Norful; Smokie Norful Live
 N Vickie Winans; How I Got Over
 @2010|Choir of the Year
-N Hezekiah Walker and Love Fellowship; Souled Out
+W Hezekiah Walker and Love Fellowship; Souled Out
 N Joe Leavell & St. Stephen Temple Choir; God Is Able
 N Malcolm Williams & Great Faith; In Your Glory
 N Philip Carter & SOV; Songs from the Storm
 @2010|Producer of the Year
-N Donald Lawrence & Daniel Weatherspoon; The Law of Confession Part 1
+W Donald Lawrence & Daniel Weatherspoon; The Law of Confession Part 1
 N Philip Carter and Michael Smith; Songs from the Storm
 N Troy Sneed, Derrieux Edgecombe and Titus Robertson; In Due Season
 N Vickie Winans; How I Got Over
@@ -1203,7 +1203,7 @@ W Earl Bynum; Open My Heart
 N Smokie Norful; Smokie Norful Live
 N Troy Sneed; In Due Season
 @2010|Contemporary Female Vocalist of the Year
-N Crystal Aikin; Crystal Aikin
+W Crystal Aikin; Crystal Aikin
 N Kim Burrell; No Ways Tired
 N Kierra Sheard; Bold Right Life
 N Kim Ruff; Ready To Live
@@ -1243,7 +1243,7 @@ N Hezekiah Walker and Love Fellowship; Souled Out
 N Mike McCoy & Voices United; Continue to Continue
 N New Direction; Destiny
 @2010|Traditional Choir of the Year
-N Bishop Paul S. Morton & The FGBCF Mass Choir; Cry Your Last Tear
+W Bishop Paul S. Morton & The FGBCF Mass Choir; Cry Your Last Tear
 N Joe Leavell & St. Stephen Temple Choir; God Is Able
 N Malcolm Williams & Great Faith; In Your Glory
 N Philip Carter & SOV; Songs from the Storm
@@ -1253,12 +1253,12 @@ N Endurance; The Best of Endurance and More
 W Rev. Timothy Wright; The Godfather of Gospel
 N The Clark Sisters, J. Moss and Kierra Sheard; Silky Soul Music - A Tribute to Maze
 @2010|Instrumental CD of the Year
-N Ben Tankard; Mercy, Mercy, Mercy
+W Ben Tankard; Mercy, Mercy, Mercy
 N Daniel Weatherspoon; Official
 N Derrick Scott - The Seed of Kenaniah; The Total Experience
 N Mel Holder; Music Book Vol. 1
 @2010|Rap/Hip Hop Gospel CD of the Year
-N Da' T.R.U.T.H.; The Big Picture
+W Da' T.R.U.T.H.; The Big Picture
 N Dooney Da Priest; Pull Your Pants Up!
 N Lecrae; Rebel
 N Papa San; Higher Heights

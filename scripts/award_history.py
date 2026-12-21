@@ -53,7 +53,7 @@ PAGES += [
 ]
 ORD = lambda n: f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
 PAGES += [("Dove Award", f"{ORD(n)} GMA Dove Awards", "ceremony", None) for n in range(1, 58)]
-GOSPEL_CAT = re.compile(r"gospel|christian|inspiration|worship|praise|faith|religious|sacred", re.I)
+GOSPEL_CAT = re.compile(r"gospel|christian (?:album|music|song|performance|artist|rock|pop|rap)|contemporary christian|cristian[oa]|inspiration|worship|praise|religious|sacred|spiritual album", re.I)
 PAGES += [("The Headies", f"The Headies {y}", "ceremony", GOSPEL_CAT) for y in range(2006, 2027)]
 PAGES += [("The Headies", f"{ORD(n)} Headies Awards", "ceremony", GOSPEL_CAT) for n in range(2, 20)]
 PAGES += [("SAMA", f"{ORD(n)} South African Music Awards", "ceremony", GOSPEL_CAT) for n in range(1, 33)]
@@ -63,7 +63,14 @@ PAGES += [("Billboard Music Award", f"{y} Billboard Music Awards", "ceremony", G
 PAGES += [("BET Award", f"BET Awards {y}", "ceremony", GOSPEL_CAT) for y in range(2001, 2027)]
 PAGES += [("Soul Train Award", f"{y} Soul Train Music Awards", "ceremony", GOSPEL_CAT) for y in range(2009, 2027)]
 PAGES += [("Juno Award", f"Juno Awards of {y}", "ceremony", GOSPEL_CAT) for y in range(2022, 2027)]
-PAGES += [("Latin GRAMMY", f"{ORD(n)} Annual Latin Grammy Awards", "ceremony", GOSPEL_CAT) for n in range(22, 28)]
+PAGES += [("Latin GRAMMY", f"{ORD(n)} Annual Latin Grammy Awards", "ceremony", GOSPEL_CAT) for n in range(1, 28)]
+# Whole ceremonies too, so a Christian act nominated in an open category (Best Rap Album, Top Christian... or Best New Artist)
+# shows with everyone it was up against and who won. Rows outside GOSPEL_CAT are flagged "x"; awards.py keeps those
+# categories only when a TORCH artist is in them (Philip, Dec 21).
+PAGES += [("GRAMMY", f"{ORD(n)} Annual Grammy Awards", "ceremony", GOSPEL_CAT) for n in range(1, 70)]
+PAGES += [("American Music Award", f"American Music Awards of {y}", "ceremony", GOSPEL_CAT) for y in range(1974, 2021)]
+PAGES += [("Billboard Music Award", f"{y} Billboard Music Awards", "ceremony", GOSPEL_CAT) for y in range(1990, 2022)]
+PAGES += [("Juno Award", f"Juno Awards of {y}", "ceremony", GOSPEL_CAT) for y in range(1971, 2022)]
 PAGES += [("MOBO Award", "MOBO Award for Best Gospel Act", "table", None)]
 PAGES += [("Dove Award", t, "table", None) for t in ("Dove Award for New Artist of the Year", "Dove Award for Pop/Contemporary Album of the Year",
           "Dove Award for Song of the Year", "Dove Award for Songwriter of the Year", "Dove Award for Worship Album of the Year",
@@ -248,6 +255,15 @@ def norm(s):
 
 
 def ceremony_year(title, h):
+    m = re.match(r"(\d+)(?:st|nd|rd|th) GMA Dove Awards", title)
+    if m and int(m.group(1)) >= 44:  # 44th = 2013, one a year since (the 45th page's infobox otherwise reads as 1969)
+        return 1969 + int(m.group(1))
+    m = re.match(r"(\d+)(?:st|nd|rd|th) Annual Grammy Awards", title)
+    if m:  # 1st GRAMMYs = 1959
+        return 1958 + int(m.group(1))
+    m = re.match(r"(\d+)(?:st|nd|rd|th) Annual Latin Grammy Awards", title)
+    if m:  # 1st Latin GRAMMYs = 2000
+        return 1999 + int(m.group(1))
     m = YEAR.search(title)
     if m:
         return int(m.group(1))
@@ -352,6 +368,9 @@ def parse_table_page(h, cat):
     return out
 
 
+JUNK_CAT = r"(?:albums?|artists?|songs?|videos?|general|miscellaneous|musicals|special|other|performers?|presenters?|country & bluegrass|gospel \(soul/black\)|inspirational|praise & worship|rap/hip hop & urban|rock|hosted by|southern gospel|hosts?)"
+
+
 def parse_ceremony_page(h, year, catrx):
     """Ceremony pages: reuse awards_wiki's list parser (category headings, bold winners), plus category tables."""
     import awards_wiki as aw
@@ -360,9 +379,12 @@ def parse_ceremony_page(h, year, catrx):
         if e.get("ro") or not e.get("x"):
             continue
         c = re.sub(r"\s+", " ", e["c"]).strip(" :")
-        if (catrx and not catrx.search(c)) or re.search(r"categories$|^categories", c, re.I):
+        if re.search(r"categories$|^categories", c, re.I) or re.fullmatch(JUNK_CAT, c, re.I):
             continue
-        out.append({"y": e["y"], "c": c, "n": clean_name(e["x"]), "t": e.get("t", ""), "r": e["r"], "w": e.get("w", "")})
+        row = {"y": e["y"], "c": c, "n": clean_name(e["x"]), "t": e.get("t", ""), "r": e["r"], "w": e.get("w", "")}
+        if catrx and not catrx.search(c):
+            row["x"] = 1  # open (non-gospel) category: kept only if a TORCH artist is in it
+        out.append(row)
     return out
 
 

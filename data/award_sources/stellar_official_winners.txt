@@ -1,0 +1,10 @@
+#show=Stellar Award
+#mode=winners
+#source=https://thestellarawards.com/{year}-winners.html
+# Official Stellar winners for categories where the nominee lists have no winner marked (mode=winners: marks the winner).
+@2019|Choir of the Year
+W Bishop Noel Jones & City of Refuge Sanctuary Choir; Run to the Altar
+@2019|Traditional Choir of the Year
+W Bishop Noel Jones & City of Refuge Sanctuary Choir; Run to the Altar
+@2019|Quartet of the Year
+W Keith "Wonderboy" Johnson; Keep Pushin

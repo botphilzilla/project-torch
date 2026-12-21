@@ -1,0 +1,140 @@
+#show=Dove Award
+#mode=winners
+#source=https://doveawards.com/awards/past-winners
+# Official Dove winners (doveawards.com past winners) for categories where the Wikipedia lists have nominees but no
+# winner marked. mode=winners: marks the matching nominee as the winner (adds it when it isn't listed); nominees stay.
+@2002|Country Recorded Song of the Year
+W Jeff & Sheri Easter; Goin' Away Party
+@2002|Modern Rock/Alternative Album of the Year
+W By the Tree; Invade My Soul
+@2002|Traditional Gospel Album of the Year
+W Shirley Caesar; Hymns
+@2003|Contemporary Gospel Recorded Song of the Year
+W Mary Mary; In the Morning
+@2003|Inspirational Recorded Song of the Year
+W Tim Hughes; Here I Am to Worship
+@2003|Instrumental Album of the Year
+W Phil Keaggy; Hymnsongs
+@2003|Rap/Hip Hop/Dance Album of the Year
+W GRITS; The Art of Translation
+@2003|Recorded Music Packaging of the Year
+W Rock 'n' Roll Worship Circus; Welcome to the Rock 'n' Roll Worship Circus
+@2003|Southern Gospel Recorded Song of the Year
+W The Crabb Family; Don't You Wanna Go?
+@2003|Traditional Gospel Recorded Song of the Year
+W Mississippi Mass Choir; Holding On
+@2005|Instrumental Album of the Year
+W Various Artists; The Passion of the Christ Original Motion Picture Soundtrack
+@2006|Children's Music Album of the Year
+W Various Artists; Absolute Modern Worship for Kids
+@2009|Children's Music Album of the Year
+W Various Artists; Absolute Modern Worship for Kids 4
+@2010|Special Event Album of the Year
+W Various Artists; Glory Revealed II: The Word of God in Worship
+@2011|Long Form Music Video of the Year
+W Casting Crowns; Until the Whole World Hears - Live
+@2012|Spanish Language Album of the Year
+W Various Artists; Top 25 Cantos de Alabanza 2012
+@2012|Urban Album of the Year
+W Deitrick Haddon; Church on the Moon
+@2013|Song of the Year
+W Matt Redman; 10,000 Reasons (Bless the Lord)
+@2013|Songwriter of the Year
+W Matt Redman;
+@2013|Contemporary Christian Performance of the Year
+W Matt Redman; 10,000 Reasons (Bless the Lord)
+@2013|Southern Gospel Performance of the Year
+W Jason Crabb; What the Blood Is For
+@2013|Gospel Performance of the Year
+W Tasha Cobbs; Break Every Chain
+@2013|Artist of the Year
+W TobyMac;
+@2013|New Artist of the Year
+W for KING & COUNTRY;
+@2013|Producer of the Year
+W Ed Cash;
+@2013|Rap/Hip Hop Recorded Song of the Year
+W Lecrae; Tell the World
+@2013|Rock Recorded Song of the Year
+W Skillet; Sick of It
+@2013|Rock/Contemporary Recorded Song of the Year
+W NEEDTOBREATHE; Keep Your Eyes Open
+@2013|Pop/Contemporary Recorded Song of the Year
+W Matt Redman; 10,000 Reasons (Bless the Lord)
+@2013|Inspirational Recorded Song of the Year
+W Jason Crabb; Satisfied
+@2013|Southern Gospel Recorded Song of the Year
+W Jason Crabb; What the Blood Is For
+@2013|Bluegrass Recorded Song of the Year
+W The Little Roy & Lizzy Show; He Washed My Soul
+@2013|Country Recorded Song of the Year
+W Devin McGlamery; From My Rags to His Riches
+@2013|Contemporary Gospel/Urban Recorded Song of the Year
+W Tasha Cobbs; Break Every Chain
+@2013|Traditional Gospel Recorded Song of the Year
+W Tamela Mann; Take Me to the King
+@2013|Worship Song of the Year
+W Matt Redman; 10,000 Reasons (Bless the Lord)
+@2013|Rap/Hip Hop Album of the Year
+W Lecrae; Gravity
+@2013|Rock Album of the Year
+W Red; Release the Panic
+@2013|Rock/Contemporary Album of the Year
+W Colton Dixon; A Messenger
+@2013|Pop/Contemporary Album of the Year
+W TobyMac; Eye on It
+@2013|Inspirational Album of the Year
+W Jason Crabb; Love Is Stronger
+@2013|Southern Gospel Album of the Year (TIED)
+W Canton Junction; Canton Junction
+W Gaither Vocal Band; Pure and Simple
+@2013|Bluegrass Album of the Year
+W Dailey & Vincent; The Gospel Side of Dailey & Vincent
+@2013|Country Album of the Year
+W Jeff & Sheri Easter; Eyes Wide Open
+@2013|Contemporary Gospel/Urban Album of the Year
+W Tasha Cobbs; Grace
+@2013|Traditional Gospel Album of the Year
+W Tamela Mann; Best Days
+@2013|Instrumental Album of the Year
+W Michael W. Smith; Glory
+@2013|Children's Music Album of the Year
+W Gateway Next; Look Up
+@2013|Spanish Language Album of the Year
+W Hillsong; Global Project Español
+@2013|Special Event Album of the Year
+W Various Artists; Passion: Let the Future Begin
+@2013|Christmas Album of the Year
+W Steven Curtis Chapman; Joy
+@2013|Praise and Worship Album of the Year
+W Chris Tomlin; Burning Lights
+@2013|Musical of the Year
+W Joel Lindsey, Jeff Bumgardner & Daniel Simpson; Christ the Redeemer
+@2013|Youth/Children's Musical of the Year
+W Celeste Clydesdale & David T. Clydesdale; Blast Off!
+@2013|Choral Collection of the Year
+W David T. Clydesdale; A Merry Clydesdale Christmas
+@2013|Recorded Music Packaging
+W TobyMac; Eye on It
+@2013|Short Form Music Video of the Year
+W TobyMac ft. Britt Nicole; Eye on It
+@2013|Long Form Music Video of the Year
+W Hillsong United; Hillsong UNITED: Live in Miami
+@2013|Inspirational Film of the Year
+W Alex Kendrick & Stephen Kendrick; Courageous
+@2015|Musical of the Year
+W Jeff Bumgardner & Joel Lindsey; We're Glad You Came
+@2015|Youth/Children's Musical of the Year
+W Christy Semsen; Back to the Cross
+@2016|Special Event Album of the Year
+W Various Artists; We Will Stand
+@2019|Christmas / Special Event Album of the Year
+W Matt Maher; The Advent of Christmas
+@2022|Musical/Choral Collection
+W Phil Nitz; Give Me Jesus
+@2023|Musical/Choral Collection of the Year
+W Carol Cymbala; A Night of Worship with The Brooklyn Tabernacle Choir
+@2024|Musical/Choral Collection of the Year
+W Russell Mauldin; My King Is Known by Love
+@2024|Southern Gospel Recorded Song of the Year
+W Jeff & Sheri Easter ft. Mo Pitney; Here Comes Jesus

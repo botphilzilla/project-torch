@@ -1,0 +1,856 @@
+#show=Jesus Freak Hideout Awards
+#source=https://www.jesusfreakhideout.com/features/ReadersChoice{year}.asp
+# Jesus Freak Hideout readers' awards. W = 1st place, N = the other places listed (readers' vote).
+@2004|Artist of the Year
+W Switchfoot;
+N Relient K;
+N Skillet;
+N Audio Adrenaline;
+N P.O.D.;
+@2004|New Artist of the Year
+W Anberlin;
+N FM Static;
+N Jonah33;
+N Casting Crowns;
+N Seventh Day Slumber;
+@2004|Album of the Year
+W Switchfoot; The Beautiful Letdown
+N Relient K; Two Lefts Don�t Make a right�
+N Skillet; Collide
+N Audio Adrenaline; Worldwide
+N Five Iron Frenzy; The End Is Near
+@2004|Pop Album of the Year
+W Jars of Clay; Who We Are Instead
+N Newsboys; Adoration
+N Third Day; Offerings II: All I Have to Give
+N Delirious?; Access:d � Live Worship...
+N David Crowder Band; Illuminate
+@2004|Rock Album of the Year
+W Switchfoot; The Beautiful Letdown
+N Relient K; Two Lefts Don�t Make a right�
+N Audio Adrenaline; Worldwide
+N Five Iron Frenzy; The End Is Near
+N Tait; Lose This Life
+@2004|Hard Rock Album of the Year
+W Skillet; Collide
+N P.O.D.; Payable On Death
+N Thousand Foot Krutch; Phenomenon
+N Five Iron Frenzy; The End Is Near
+N East West; Hope In Anguish
+@2004|Rap/Hip-Hop/Party Album of the Year
+W TobyMac; Re:Mix Momentum
+N John Reuben; Professional Rapper
+N KJ-52; It�s Pronounced Five-Two
+N The Cross Movement; Holy Culture
+N Paul Wright; Fly Away
+@2004|Best DVD of the Year
+W Audio Adrenaline; Alive
+N Various; See Spot Rock
+N Various; X2003 DVD
+N Third Day; The Come Together Tour
+N Various; WOW Hits 2004
+@2005|Artist of the Year
+W Relient K;
+N Switchfoot;
+N TobyMac;
+N Underoath;
+N Casting Crowns;
+@2005|New Artist of the Year
+W Hawk Nelson;
+N Falling Up;
+N BarlowGirl;
+N MuteMath;
+N Bethany Dillon;
+@2005|Male Vocalist of the Year
+W Jeremy Camp;
+N Jon Foreman (Switchfoot);
+N TobyMac;
+N David Crowder;
+N Kevin Max;
+@2005|Female Vocalist of the Year
+W Rebecca St. James;
+N Bethany Dillon;
+N Stacie Orrico;
+N Sarah Kelly;
+N Rachael Lampa;
+@2005|Album of the Year
+W Relient K; Mmhmm
+N TobyMac; Welcome to Diverse City
+N Five Iron Frenzy; The End is Here
+N Pillar; Where Do We Go From Here
+N Third Day; Wire
+@2005|Pop Album of the Year
+W Jeremy Camp; Restored
+N BarlowGirl; BarlowGirl
+N Newsboys; Devotion
+N Delirious?; World Service
+N Tree63; The Answer to the Question
+@2005|Rock Album of the Year
+W Relient K; Mmhmm
+N Kutless; Sea of Faces
+N Third Day; Wire
+N Sanctus Real; Fight The Tide
+N Five Iron Frenzy; The End Is Here
+@2005|Hard Rock Album of the Year
+W Pillar; Where Do We Go From Here
+N Thousand Foot Krutch; Set It Off
+N Blindside; About A Burning Fire
+N Project 86; Songs To Burn Your Bridges By
+N Day of Fire; Day of Fire
+@2005|Rap/Hip-Hop/Party Album of the Year
+W TobyMac; Welcome to Diverse City
+N Grits; Dichotomy A/B
+N KJ-52; 7th Avenue
+N Mat Kearney; Bullet
+N The Cross Movement; Higher Definition
+@2006|Artist of the Year
+W Switchfoot;
+N Relient K;
+N TobyMac;
+N Underoath;
+N Audio Adrenaline;
+@2006|New Artist of the Year
+W Krystal Meyers;
+N Stellar Kart;
+N The Afters;
+N 4th Avenue Jones;
+N Olivia The Band;
+@2006|Male Vocalist of the Year
+W TobyMac;
+N Jeremy Camp;
+N David Crowder;
+N Kevin Max;
+N Chris Tomlin;
+@2006|Female Vocalist of the Year
+W Rebecca St. James;
+N Krystal Meyers;
+N Bethany Dillon;
+N Joy Williams;
+N Nichole Nordeman;
+@2006|Album of the Year
+W Switchfoot; Nothing Is Sound
+N Superchic[k]; Beauty From Pain
+N TobyMac; Renovating Diverse City
+N Olivia The Band; Olivia The Band
+N Thousand Foot Krutch; The Art Of Breaking
+@2006|Pop Album of the Year
+W Superchic[k]; Beauty From Pain
+N David Crowder Band; A Collision
+N BarlowGirl; Another Journal Entry
+N Casting Crowns; Lifesong
+N Jars Of Clay; Redemption Songs
+@2006|Rock Album of the Year
+W Switchfoot; Nothing Is Sound
+N Kutless; Strong Tower
+N Relient K; Apathetic EP
+N Olivia The Band; Olivia The Band
+N Third Day; Wherever You Are
+@2006|Hard Rock Album of the Year
+W Thousand Foot Krutch; The Art Of Breaking
+N P.O.D; The Warriors EP, Vol. 2
+N Project 86; ...And The Rest Will Follow
+N Disciple; Disciple
+N Kids In The Way; Apparitions Of Melody
+@2006|Rap/Hip-Hop/Party Album of the Year
+W TobyMac; Renovating Diverse City
+N KJ-52; Behind The Musik
+N John Reuben; The Boy Vs. The Cynic
+N 4th Avenue Jones; Stereo
+N Paul Wright; Sunrise To Sunset
+@2007|Artist of the Year
+W Underoath;
+N Switchfoot;
+N Relient K;
+N Audio Adrenaline;
+N Disciple;
+@2007|New Artist of the Year
+W Family Force 5;
+N Leeland;
+N Red;
+N Fireflight;
+N The Classic Crime;
+@2007|Male Vocalist of the Year
+W Jeremy Camp;
+N TobyMac;
+N David Crowder;
+N Mat Kearney;
+N Chris Tomlin;
+@2007|Female Vocalist of the Year
+W Krystal Meyers;
+N Rebecca St. James;
+N Adie;
+N Leigh Nash;
+N Sarah Kelly;
+@2007|Album of the Year
+W Skillet; Comatose
+N Underoath; Define the Great Line
+N Jars Of Clay; Good Monsters
+N Hawk Nelson; Smile, It's The End Of The World
+N Family Force 5; Business Up Front, Party In The Back
+@2007|Pop Album of the Year
+W Newsboys; Go
+N Jeremy Camp; Beyond Measure
+N Krystal Meyers; Dying For A Heart
+N Leeland; Sound Of Melodies
+N David Crowder Band; B Collision
+@2007|Rock Album of the Year
+W Hawk Nelson; Smile, It's The End Of The World
+N Jars Of Clay; Good Monsters
+N Family Force 5; Business Up Front, Party In The Back
+N Kutless; Hearts Of The Innocent
+N Fireflight; The Healing Of Harms
+@2007|Hard Rock Album of the Year
+W Skillet; Comatose
+N Underoath; Define The Great Line
+N Red; End Of Silence
+N Pillar; The Reckoning
+N P.O.D.; Testify
+@2007|Rap/Hip-Hop/Party Album of the Year
+W KJ-52; KJ-52 Remixed
+N Grits; Redemption
+N Ayiesha Woods; Introducing Ayiesha Woods
+N Grits; 7
+N Manafest; Glory
+@2008|Artist of the Year
+W Family Force 5;
+N Switchfoot;
+N Relient K;
+N Anberlin;
+N Underoath;
+@2008|New Artist of the Year
+W The Almost;
+N Rush Of Fools;
+N This Beautiful Republic;
+N Ruth;
+N Wavorly;
+@2008|Male Vocalist of the Year
+W TobyMac;
+N Jon Foreman;
+N David Crowder;
+N Chris Tomlin;
+N Steven Curtis Chapman;
+@2008|Female Vocalist of the Year
+W Krystal Meyers;
+N Rebecca St. James;
+N Natalie Grant;
+N Nichole Nordeman;
+N Amy Grant;
+@2008|Album of the Year
+W Relient K; Five Score and Seven Years Ago
+N Switchfoot; Oh! Gravity
+N Anberlin; Cities
+N TobyMac; Portable Sounds
+N Thousand Foot Krutch; The Flame In All Of Us
+@2008|Song of the Year
+W Family Force 5; Never Let Me Go
+N Switchfoot; Awakening
+N Rush of Fools; Undo
+N Relient K; Deathbed
+N Casting Crowns; East to West
+@2008|Rock Album of the Year
+W Relient K; Five Score and Seven Years Ago
+N Switchfoot; Oh! Gravity
+N Anberlin; Cities
+N Thousand Foot Krutch; The Flame In All Of Us
+N The Almost; Southern Weather
+@2008|Hard Rock Album of the Year
+W Demon Hunter; Storm The Gates Of Hell
+N Project 86; Rival Factions
+N Spoken; Spoken
+N As I Lay Dying; An Ocean Between Us
+N Blindside; The Black Rose EP
+@2008|Pop/Contemporary Album of the Year
+W BarlowGirl; How Can We Be Silent
+N David Crowder Band; Remedy
+N Casting Crowns; The Altar And The Door
+N Rush Of Fools; Rush Of Fools
+N Hillsong United; All Of The Above
+@2008|Rap/Hip Hop/Gospel Album of the Year
+W TobyMac; Portable Sounds
+N KJ-52; The Yearbook
+N John Reuben; Word Of Mouth
+N Group 1 Crew; Group 1 Crew
+N Kirk Franklin; The Fight of My Life
+@2008|Digital Album of the Year
+W Skillet; The Older I Get EP
+N Jon Foreman; Fall EP
+N Anberlin; CONNECT Sets
+N Chris Tomlin; CONNECT Sets
+N Red; CONNECT Sets
+@2009|Artist of the Year
+W Family Force 5;
+N House Of Heroes;
+N Switchfoot;
+N Underoath;
+N Anberlin;
+@2009|New Artist of the Year
+W Capital Lights;
+N Children 18:3;
+N Addison Road;
+N Remedy Drive;
+N Worth Dying For;
+@2009|Male Vocalist of the Year
+W Jon Foreman;
+N TobyMac;
+N Jeremy Camp;
+N Brandon Heath;
+N David Crowder;
+@2009|Female Vocalist of the Year
+W Krystal Meyers;
+N Rebecca St. James;
+N Britt Nicole;
+N Brooke Fraser;
+N Natalie Grant;
+@2009|Album of the Year
+W Family Force 5; Dance Or Die
+N House Of Heroes; The End Is Not The End
+N Jon Foreman; Limbs and Branches
+N Fireflight; Unbreakable
+N Underoath; Lost In The Sound Of Separation
+@2009|Song of the Year
+W Switchfoot; This Is Home
+N Family Force 5; Radiator
+N House of Heroes; In The Valley...
+N Fireflight; Unbreakable
+N Brandon Heath; Give Me Your Eyes
+N Remedy Drive; Daylight
+N Rush Of Fools; Lose It All
+N Family Force 5; Dance Or Die
+N Third Day; Call My Name
+N Underoath; Desperate Times, Desperate Measures
+@2009|Rock/Alternative Album of the Year
+W Fireflight; Unbreakable
+N House Of Heroes; The End Is Not The End
+N Anberlin; New Surrender
+N Jon Foreman; Limbs and Branches
+N Third Day; Revelation
+@2009|Hard Rock Album of the Year
+W Skillet; Comatose Comes Alive
+N Underoath; Lost In The Sound Of Separation
+N Disciple; Southern Hospitality
+N P.O.D.; When Angels & Serpents Dance
+N Showbread; Anorexia / Nervosa
+@2009|Pop/Contemporary Album of the Year
+W Jeremy Camp; Speaking Louder Than Before
+N Rush Of Fools; Wonder Of The World
+N Tenth Avenue North; Over and Underneath
+N Jars Of Clay; Closer EP
+N Brandon Heath; What If We
+@2009|Hip Hop/Dance Album of the Year
+W Family Force 5; Dance Or Die
+N TobyMac; Alive & Transported
+N LeCrae; Rebel
+N Krystal Meyers; Make Some Noise
+N Group 1 Crew; Ordinary Dreamers
+@2009|Christmas Album of the Year
+W BarlowGirl; Home For Christmas
+N The Almost; No Gift To Bring EP
+N Casting Crowns; Peace On Earth
+N Project 86; This Time Of Year EP
+N Sixpence None The Richer; The Dawn Of Grace
+@2009|Best Live Performance
+W Family Force 5;
+N TobyMac;
+N Skillet;
+N Switchfoot;
+N Newsboys;
+@2010|Artist of the Year
+W Switchfoot;
+N Skillet;
+N Thousand Foot Krutch;
+N NEEDTOBREATHE;
+N Fireflight;
+@2010|New Artist of the Year
+W Fiction Family;
+N And Then There Were None;
+N B.Reith;
+N The Letter Black;
+N Philmont;
+@2010|Male Vocalist of the Year
+W Jon Foreman;
+N TobyMac;
+N David Crowder;
+N Jeremy Camp;
+N Phil Wickham;
+@2010|Female Vocalist of the Year
+W Britt Nicole;
+N Plumb;
+N Brooke Fraser;
+N Natalie Grant;
+N Adie;
+@2010|Album of the Year
+W Switchfoot; Hello Hurricane
+N Skillet; Awake
+N Thousand Foot Krutch; Welcome to the Masquerade
+N David Crowder*Band; Church Music
+N NEEDTOBREATHE; The Outsiders
+@2010|Song of the Year
+W Switchfoot; Mess Of Me
+N Skillet; Hero
+N Skillet; Monster
+N Owl City; Fireflies
+N Skillet; Awake & Alive
+N Thousand Foot Krutch; Fire It Up
+N Relient K; Forget and Not Slow Down
+N Switchfoot; Hello Hurricane
+N David Crowder*Band; How He Loves
+N Jason Gray; More Like Falling In Love" / NEEDTOBREATHE, "Something Beautiful" (TIE)
+@2010|Rock/Alternative Album of the Year
+W Switchfoot; Hello Hurricane
+N Skillet; Awake
+N Thousand Foot Krutch; Welcome to the Masquerade
+N NEEDTOBREATHE; The Outsiders
+N Relient K; Forget And Not Slow Down
+@2010|Heavy Album of the Year
+W Project 86; Picket Fence Cartel
+N August Burns Red; Constellations
+N The Devil Wears Prada; With Roots Above and Branches Below
+N Demon Hunter; Live In Nashville
+N Stryper; Murder By Pride
+@2010|Pop / Pop Rock / Contemporary Album of the Year
+W Owl City; Ocean Eyes
+N Jars Of Clay; The Long Fall Back To Earth
+N Kutless; It Is Well: A Worship Album By Kutless
+N BarlowGirl; Love & War
+N Newsboys; In The Hands Of God
+@2010|Hip Hop/Dance Album of the Year
+W Family Force 5; Dance Or Die With A Vengeance
+N KJ-52; Five-Two Television
+N John Reuben; Sex, Drugs, And Self-Control
+N B.Reith; Now Is Not Forever
+N And Then There Were None; Who Speaks For Planet Earth?
+@2010|Christmas Album of the Year
+W Family Force 5; Family Force 5's Christmas Pageant
+N House of Heroes; House of Heroes Presents The Christmas Classics EP
+N Chris Tomlin; Glory In The Highest: Christmas Songs Of Worship
+N Downhere; How Many Kings: Songs For Christmas
+N Big Daddy Weave; Christ Is Come
+@2010|Best Live Performance
+W Switchfoot;
+N Skillet;
+N Family Force 5;
+N TobyMac;
+N Newsboys;
+@2011|Artist of the Year
+W Switchfoot;
+N Disciple;
+N Five Iron Frenzy;
+N TobyMac;
+N House of Heroes;
+@2011|New Artist of the Year
+W Chris August;
+N Write This Down;
+N Sent By Ravens;
+N John Mark McMillan;
+N Audrey Assad;
+@2011|Male Vocalist of the Year
+W TobyMac;
+N David Crowder;
+N Chris Tomlin;
+N Adam Young;
+N Jimmy Needham;
+@2011|Female Vocalist of the Year
+W Francesca Battistelli;
+N Britt Nicole;
+N Brooke Fraser;
+N Rebecca St. James;
+N JJ Heller;
+@2011|Album of the Year
+W Disciple; Horseshoes and Handgrenades
+N House of Heroes; Suburba
+N TobyMac; Tonight
+N Anberlin; Dark Is The Way, Light Is A Place
+N Lecrae; Rehab
+N Newsboys; Born Again
+N Tenth Avenue North; The Light Meets The Dark
+N Fireflight; For Those Who Wait
+N Sanctus Real; Pieces Of A Real Heart
+N Jars Of Clay; Presents The Shelter
+@2011|EP of the Year
+W Switchfoot; Eastern Hymns For Western Shores EP
+N The Devil Wears Prada; Zombie EP
+N Flyleaf; Remember To Live EP
+N NEEDTOBREATHE; Live Horses EP
+N David Crowder*Band; Summer Happiness EP
+N 12 Stones; The Only Easy Day Was Yesterday EP
+N Britt Nicole; Acoustic EP
+N Philmont; The Transition EP
+N Group 1 Crew; Spacebound EP
+N Future of Forestry; Travel III EP
+@2011|Song of the Year
+W Disciple; Dear X, You Don't Own Me
+N House of Heroes; God Save The Foolish Kings
+N TobyMac; Tonight
+N Sanctus Real; Lead Me
+N Newsboys; Born Again
+N Chris Tomlin; Our God
+N Philmont; Closer
+N Lecrae; Background
+N Demon Hunter; Collapsing
+N Disciple; Invisible" / Tenth Avenue North, "You Are More" (TIE)
+@2011|Rock/Alternative Album of the Year
+W Disciple; Horseshoes and Handgrenades
+N Switchfoot; Eastern Hymns For Western Shores EP
+N House of Heroes; Suburba
+N Anberlin; Dark Is The Way, Light Is A Place
+N Fireflight; For Those Who Wait
+N Children 18:3; Rain's A' Comin'
+N Flyleaf; Remember To Live EP
+N Showbread; Who Can Know It
+N The Classic Crime; Vagabonds
+N Write This Down; Write This Down
+@2011|Heavy Album of the Year
+W Demon Hunter; The World Is A Thorn
+N Underoath; � (Disambiguation)
+N As I Lay Dying; The Powerless Rise
+N Haste the Day; Attack of the Wolf King
+N The Devil Wears Prada; Zombie EP
+N For Today; Breaker
+N Living Sacrifice; The Infinite Order
+N Saving Grace; Unbreakable
+N The Chariot; Long Live
+N Norma Jean; Meridional
+@2011|Pop / Pop Rock / Contemporary Album of the Year
+W TobyMac; Tonight
+N Newsboys; Born Again
+N The Afters; Light Up The Sky
+N Sanctus Real; Pieces of a Real Heart
+N Tenth Avenue North; The Light Meets The Dark
+N Brooke Fraser; Flags
+N Third Day; Move
+N Jimmy Needham; Nightlights
+N Circleslide; Echoes of the Light
+N Charmaine; Love Reality
+@2011|Hip Hop/Urban/Dance Album of the Year
+W Lecrae; Rehab
+N Group 1 Crew; Outta Space Love
+N Manafest; The Chase
+N Byron "Mr. Talkbox" Chambers; My Time
+N Andy Hunter; Collide EP
+N Shonlock; Where Never Begins EP
+N Trip Lee; Between Two Worlds
+N Rapture Ruckus; Rapture Ruckus EP
+N Flame; Captured
+N Heath McNease; The Gun Show
+@2011|Christmas Album of the Year
+W Various Artists; Happy Christmas Vol. 5
+N Newsboys; Christmas! - A Newsboys Holiday EP
+N Phil Wickham; Songs For Christmas
+N Jars of Clay; Live At Gray Matters, Vol. 3: The Christmas Edition EP
+N Seabird; Over the Hills and Everywhere - A Christmas EP
+N Future of Forestry; Advent Christmas EP, Volume 2
+N Dave Barnes; Very Merry Christmas
+N Poema; Once A Year: A Poema Christmas EP
+N 33Miles; Believe
+N Point of Grace; Home For The Holidays
+@2011|Live Album of the Year
+W Skillet; iTunes Session
+N Switchfoot; iTunes Session
+N NEEDTOBREATHE; Live Horses EP
+N August Burns Red; Home
+N Project 86; 15. Live
+@2011|Best Live Performance
+W TobyMac;
+N Family Force 5;
+N NEEDTOBREATHE;
+N Relient K;
+N Anberlin;
+@2012|Artist of the Year
+W Switchfoot;
+N NEEDTOBREATHE;
+N Lecrae;
+N Red;
+N Owl City;
+@2012|New Artist of the Year
+W Jamie Grace;
+N Icon For Hire;
+N All Sons & Daughters;
+N Anthem Lights;
+N Wolves at the Gate;
+@2012|Male Vocalist of the Year
+W Adam Young (Owl City);
+N Mat Kearney;
+N Aaron Gillespie;
+N Peter Furler;
+N Phil Wickham;
+@2012|Female Vocalist of the Year
+W Francesca Battistelli;
+N Jamie Grace;
+N Audrey Assad;
+N Laura Story;
+N JJ Heller / Leigh Nash (TIE);
+@2012|Album of the Year
+W Switchfoot; Vice Verses
+N Red; Until We Have Faces
+N NEEDTOBREATHE; The Reckoning
+N Gungor; Ghosts Upon The Earth
+N Owl City; All Things Bright and Beautiful
+N Oh Sleeper; Children of Fire
+N Emery; We Do What We Want
+N Blindside; With Shivering Hearts We Wait / Newsboys, God's Not Dead (TIE)
+N Hillsong United; Aftermath / Lecrae, Rehab: The Overdose (TIE)
+N Falling Up; Your Sparkling Death Cometh
+@2012|Song of the Year
+W Switchfoot; Dark Horses
+N Switchfoot; Where I Belong
+N Red; Feed The Machine
+N Switchfoot; Afterlife
+N Newsboys; God's Not Dead" / Theocracy, "I Am" (TIE)
+N Five Iron Frenzy; It Was A Dark and Stormy Night" / Switchfoot, "Restless" (TIE)
+N Red; Faceless
+N Red; Not Alone" / Switchfoot, "Vice Verses" (TIE)
+N NEEDTOBREATHE; Slumber
+N Downhere; Let Me Rediscover You
+@2012|Rock/Alternative Album of the Year
+W Switchfoot; Vice Verses
+N Red; Until We Have Faces
+N NEEDTOBREATHE; The Reckoning
+N Thousand Foot Krutch; Live at the Masquerade
+N Gungor; Ghosts Upon The Earth
+N Blindside; With Shivering Hearts We Wait
+N Falling Up; Your Sparkling Death Cometh
+N Icon For Hire; Scripted
+N Skillet; Awake and Remixed EP
+N Deas Vail; Deas Vail / Ashes Remain, What I've Become (TIE)
+@2012|Heavy Album of the Year
+W Emery; We Do What We Want
+N August Burns Red; Leveler
+N Oh, Sleeper; Children of Fire
+N As I Lay Dying; Decas
+N Becoming the Archetype; Celestial Completion
+N Saving Grace; The King Is Coming
+N The Devil Wears Prada; Dead Throne
+N Kiros; Outlaws and Prodigals EP
+N Haste the Day; Haste the Day VS Haste the Day
+N Sleeping Giant; Kingdom Days In An Evil Age
+@2012|Pop / Pop Rock Album of the Year
+W Owl City; All Things Bright and Beautiful
+N Mat Kearney; Young Love
+N Abandon; Control
+N FM Static; My Brains Says Stop, But My Heart Says Go!
+N Building 429; Listen to the Sound
+N Newsboys; God's Not Dead
+N Hawk Nelson; Crazy Love
+N Relient K; K Is For Karaoke
+N Eisley; The Valley
+N Peter Furler; On Fire / Tenth Avenue North, Inside & In Between (TIE)
+@2012|Contemporary Album of the Year
+W Aaron Gillespie; Anthem Song
+N Casting Crowns; Come to the Well
+N Leeland; The Great Awakening
+N Hillsong United; Aftermath
+N Brandon Heath; Leaving Eden
+N Shawn McDonald; Closer
+N Steven Curtis Chapman; re:creation
+N Matt Redman; 10,000 Reasons
+N Jesus Culture; Awakening: Live From Chicago
+N Matt Hammitt; Every Falling Tear
+@2012|Hip Hop/Urban/Dance Album of the Year
+W Lecrae; Rehab: The Overdose
+N Family Force 5; III
+N Jamie Grace; One Song at a Time
+N Manafest; Live In Concert
+N B.Reith; How The Story Ends
+N Tedashii; Blacklight
+N Shonlock; Never Odd or Even
+N Playdough; Hotdoggin'
+N Rapture Ruckus; Open Your Eyes
+N PRo; Dying To Live
+@2012|EP of the Year
+W Skillet; Awake and Remixed EP
+N Jamie Grace; Hold Me e.p.
+N Relient K; K Is For Karaoke, Volume 1 EP
+N Wolves at the Gate; We Are The Ones EP
+N The Almost; Monster Monster EP
+N Mae; (e)vening EP
+N Family Force 5; III EP
+N Anthem Lights; Anthem Lights EP
+N All Sons & Daughters; Brokenness Aside, EP No. 1
+N Leeland; The Great Awakening EP
+@2012|Christmas Album of the Year
+W David Crowder*Band; Oh For Joy EP
+N TobyMac & Diverse City; Christmas In Diverse City
+N Kutless; This Is Christmas EP
+N Hawk Nelson; Christmas EP
+N Deas Vail; For Shepherds and Kings EP
+N Matthew West; The Heart of Christmas
+N Various Artists; WOW Christmas 2011
+N Jars Of Clay; More Christmas Songs EP
+N Hillsong; Born Is The King
+N Various Artists; Rockin' Around The Christmas Tree
+@2012|Live Album of the Year
+W Thousand Foot Krutch; Live at the Masquerade
+N Tenth Avenue North; Inside & In Between
+N Anberlin; Live from House of Blues Anaheim
+N Haste the Day; Haste the Day VS Haste the Day
+N Passion; Here For You
+@2012|Compilation of the Year
+W X 2011;
+N Fire It Up;
+N WOW Hits 2012;
+N The Story;
+N I Am Solid State;
+@2012|Mixtape of the Year
+W Heath McNease & For Beats' Sake; Straight Outta Console: The Nintendo Thumb Mixtape
+N Playdough & Heath McNease; Wed, White & Wu
+N Andy Mineo; Formerly Known
+N Sho Baraka; Barakaology
+N KB; Who Is KB?
+@2013|Artist of the Year
+W Switchfoot;
+N TobyMac;
+N Thousand Foot Krutch;
+N Paper Route;
+N Anberlin;
+@2013|New Artist of the Year
+W Capital Kings;
+N Rhett Walker Band;
+N Love and Death;
+N Nine Lashes;
+N Unspoken;
+@2013|Male Vocalist of the Year
+W TobyMac;
+N Adam Young (Owl City);
+N Aaron Gillespie;
+N Matthew West;
+N Brandon Heath;
+@2013|Female Vocalist of the Year
+W Britt Nicole;
+N Kari Jobe;
+N Audrey Assad;
+N Holly Starr;
+N Jaci Velasquez;
+@2013|Emcee of the Year
+W Lecrae;
+N KJ-52;
+N Propaganda;
+N Heath McNease;
+N Trip Lee;
+@2013|Album of the Year
+W Paper Route; The Peace of Wild Things
+N Anberlin; Vital
+N Thousand Foot Krutch; The End Is Where We Begin
+N David Crowder*Band; Give Us Rest
+N House of Heroes; Cold Hard Want
+N TobyMac; Eye On It
+N Tenth Avenue North; The Struggle
+N Third Day; Miracle
+N Britt Nicole; Gold
+N for King & Country; Crave
+@2013|Song of the Year
+W Thousand Foot Krutch; War Of Change
+N Unspoken; Who You Are
+N Britt Nicole; Gold
+N Tenth Avenue North; Worn" / for King and Country, "The Proof Of Your Love" (TIE)
+N TobyMac; Me Without You" / Rhett Walker Band, "When Mercy Found Me" / Paper Route, "You and I" (TIE)
+N Project 86; Fall, Goliath, Fall" / Holly Starr, "Don't Have Love" (TIE)
+N TobyMac; Eye On It
+N Wolves At The Gate; Dead Man
+N The Classic Crime; The Precipice" / Britt Nicole, "All This Time" (TIE)
+N Paper Route; Better Life
+@2013|Rock/Alternative Album of the Year
+W Thousand Foot Krutch; The End Is Where We Begin
+N Anberlin; Vital
+N David Crowder*Band; Give Us Rest
+N House of Heroes; Cold Hard Want
+N Kutless; Believer
+N Disciple; O God Save Us All
+N Flyleaf; New Horizons
+N The Classic Crime; Phoenix
+N Fireflight; Now
+N Children 18:3; On the Run
+@2013|Heavy Album of the Year
+W Project 86; Wait for the Siren
+N Demon Hunter; True Defiance
+N As I Lay Dying; Awakened
+N Wolves at the Gate; Captors
+N For Today; Immortal
+N The Devil Wears Prada; Dead & Alive
+N The Chariot; One Wing
+N Everything In Slow Motion; Red
+N Tourniquet; Antiseptic Bloodbath
+N MyChildren MyBride; MyChildren MyBride
+@2013|Pop / Pop Rock Album of the Year
+W TobyMac; Eye On It
+N Tenth Avenue North; The Struggle
+N for King & Country; Crave
+N Owl City; The Midsummer Station
+N Britt Nicole; Gold
+N Third Day; Miracle
+N Rhett Walker Band; Come To The River
+N The Rocket Summer; Life Will Write The Words
+N Lifehouse; Almeria
+N Holly Starr; Focus
+@2013|Acoustic/Folk/Indie Pop Album of the Year
+W Paper Route; The Peace of Wild Things
+N Gungor; A Creation Liturgy
+N Rend Collective Experiment; Homemade Worship By Handmade People
+N Sixpence None The Richer; Lost In Transition
+N Audrey Assad; Heart
+N Andrew Peterson; Light For The Lost Boy
+N Anchor & Braille; The Quiet Life
+N Future of Forestry; Young Man Follow
+N Vocal Few; She'll Be Right
+N All Sons & Daughters; The Longing: EP No. 3
+@2013|Contemporary Album of the Year
+W MercyMe; The Hurt and the Healer
+N Aaron Gillespie; Echo Your Song
+N Matthew West; Into the Light
+N Worth Dying For; Live Riot
+N Hillsong; Cornerstone
+N Hillsong UNITED; Live In Miami: Welcome To The Aftermath
+N Jesus Culture; Emerging Voices
+N Mark Schultz; All Things Possible
+N Bethel Music; The Loft Sessions
+N Jesus Culture with Martin Smith; Live From New York
+@2013|Hip Hop/Urban/Dance Album of the Year
+W Lecrae; Gravity
+N Manafest; Fighter
+N KJ-52; Dangerous
+N Lecrae; Church Clothes
+N Andy Hunter; Glow
+N Propaganda; Excellent
+N Trip Lee; The Good Life
+N B.Reith; How The Story Continues
+N Heath McNease; Thrift Store Jesus
+N Mary Mary; Go Get It
+@2013|EP of the Year
+W Switchfoot; Vice Re-Verses
+N NEEDTOBREATHE; Keep Your Eyes Open
+N Thousand Foot Krutch; Metamorphosiz: The End Remixes, Vol. 1
+N Owl City; Shooting Star
+N Capital Kings; I Feel So Alive.
+N Unspoken; Get To Me
+N Love and Death; Chemicals EP
+N The Digital Age; Rehearsals
+N Rhett Walker Band; The Other Sides
+N Andy Hunter; Glow
+@2013|Christmas Album of the Year
+W August Burns Red; Sleddin' Hill
+N Fiction Family; Holiday EP
+N Jeremy Camp; Christmas: God With Us
+N Francesca Battistelli; Christmas
+N Steven Curtis Chapman; Joy
+N Hillsong; We Have A Savior
+N Lincoln Brewster; Joy to the World: A Christmas Collection
+N Jason Gray; Christmas Stories: Repeat the Sounding Joy
+N Josh Wilson; Noel
+N Eleventyseven; Regifted EP
+@2013|Live Album of the Year
+W Switchfoot; Live At John Perkins Benefit EP
+N Newsboys; Live In Concert: God's Not Dead
+N Gungor; A Creation Liturgy
+N The Devil Wears Prada; Dead & Alive
+N Mat Kearney; iTunes Session
+@2013|Compilation of the Year
+W WOW Hits 2013;
+N JFH Presents: Songs We've Been Trying To Tell You About (And Others We Haven't), Volume One;
+N X2012;
+N JFH Presents: Songs We've Been Trying To Tell You About (And Others We Haven't), Volume Two;
+N Come&Live! - I Am Living! 2012;
+@2013|Mixtape/Beat Tape of the Year
+W Lecrae; Church Clothes
+N B.Reith; How The Story Continues Vol. 1
+N Playdough; Writer Dye: Deux or Die
+N Andy Mineo; Saturday Morning Car-Tunez
+N Derek Minor; PSA, Vol. 3: Who Is Derek Minor?

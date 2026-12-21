@@ -1,0 +1,843 @@
+#show=Jesus Freak Hideout Awards
+#source=https://www.jesusfreakhideout.com/features/JFHAwards{year}.asp
+# Jesus Freak Hideout readers' awards. W = 1st place, N = the other places listed (readers' vote).
+@2015|Artist of the Year
+W Disciple;
+N NEEDTOBREATHE;
+N Anberlin;
+N Switchfoot;
+N Lecrae;
+N for King & Country;
+N Family Force 5;
+N Steve Taylor & the Perfect Foil;
+N Project 86;
+N Crowder;
+@2015|Male Solo Artist of the Year
+W David Crowder;
+N Peter Furler;
+N Adam Young (Owl City);
+N John Mark McMillan;
+N Jason Gray;
+@2015|Female Solo Artist of the Year
+W Francesca Battistelli;
+N Kari Jobe;
+N Lauren Daigle;
+N Ellie Holcomb;
+N Audrey Assad;
+@2015|Emcee of the Year
+W Lecrae;
+N Andy Mineo;
+N Propaganda;
+N Trip Lee;
+N KB;
+@2015|New Artist of the Year
+W Kings Kaleidoscope;
+N NF;
+N New Empire;
+N Silent Planet;
+N Fever Fever;
+@2015|Album of the Year
+W Disciple; Attack
+N NEEDTOBREATHE; Rivers in the Wasteland
+N Switchfoot; Fading West
+N for King & Country; Run Wild. Live Free. Love Strong.
+N Lecrae; Anomaly
+N Anberlin; Lowborn
+N Kings Kaleidoscope; Becoming Who We Are
+N Family Force 5; Time Stands Still
+N Crowder; Neon Steeple
+N Steve Taylor & the Perfect Foil; Goliath
+@2015|Song of the Year
+W Disciple; Radical
+N NEEDTOBREATHE; Brother
+N NEEDTOBREATHE; Multiplied
+N for King & Country; Fix My Eyes
+N Disciple; Dead Militia
+N Anberlin; Hearing Voices
+N Switchfoot; Love Alone Is Worth The Fight
+N Anberlin; Stranger Ways
+N Disciple; Unbroken
+N NEEDTOBREATHE; Difference Maker
+@2015|Rock/Indie Album of the Year
+W Disciple; Attack
+N NEEDTOBREATHE; Rivers in the Wasteland
+N Switchfoot; Fading West
+N Anberlin; Lowborn
+N Thousand Foot Krutch; Oxygen:Inhale
+N Kings Kaleidoscope; Becoming Who We Are
+N Nine Lashes; From Water To War
+N House of Heroes; Smoke EP
+N Mike Mains and the Branches; Calm Down, Everything Is Fine
+N John Mark McMillan; Borderland
+@2015|Acoustic/Indie Pop Album of the Year
+W Crowder; Neon Steeple
+N Rend Collective; The Art of Celebration
+N The Classic Crime; What Was Done, Vol. 1
+N Jars of Clay; 20
+N All Sons & Daughters; All Sons & Daughters
+N Brooke Fraser; Brutal Romantic
+N Jason Gray; Love Will Have The Final Word
+N Ellie Holcomb; As Sure As The Sun
+N Fever Fever; Aftermath
+N Levi the Poet; Correspondence (a fiction)
+@2015|Heavy Album of the Year
+W Demon Hunter; Extremist
+N Project 86; Knives to the Future
+N Wolves at the Gate; VxV
+N For Today; Fight the Silence
+N Fit For A King; Slave To Nothing
+N Silent Planet; The Night God Slept
+N '68; In Humor and Sadness
+N Saving Grace; The Urgency
+N War of Ages; Supreme Chaos
+N Islander; Violence and Destruction
+@2015|Hip Hop/Urban Album of the Year
+W Lecrae; Anomaly
+N KJ-52; Mental
+N Andy Mineo; Never Land EP
+N Propaganda; Crimson Cord
+N Trip Lee; Rise
+N Tedashii; Below Paradise
+N KB; 100 EP
+N Swoope; Sinema
+N Playdough & DJ Sean P; Gold Tips
+N Social Club; Misfits 2
+@2015|Pop / Pop Rock Album of the Year
+W Family Force 5; Time Stands Still
+N for King & Country; Run Wild. Live Free. Love Strong.
+N Tenth Avenue North; Cathedrals
+N Owl City; Ultraviolet EP
+N MercyMe; Welcome to the New
+N Steve Taylor & the Perfect Foil; Goliath
+N Francesca Battistelli; If We're Honest
+N Sanctus Real; The Dream
+N Citizens & Saints; Join the Triumph
+N Remedy Drive; Commodity
+@2015|Contemporary Album of the Year
+W Casting Crowns; Thrive
+N Chris Tomlin; Love Ran Red
+N Hillsong Worship; No Other Name
+N Bethel Music; Tides
+N Michael W. Smith; Sovereign
+N Jesus Culture; Unstoppable Love
+N Elevation Worship; Only King Forever
+N Carman; No Plan B
+N Martin Smith; Back To The Start
+N Michael W. Smith; Hymns
+@2015|State of Independents Album of the Year
+W Audrey Assad, Death Be Not Proud;
+N Future of Forestry, The Piano and String Sessions;
+N Young Oceans; I Must Find You
+N Mike Mains and the Branches, Calm Down, Everything Is Fine;
+N The Ember Days, The Ember Days Live EP;
+N Levi the Poet, Correspondence (a fiction);
+N Copperlily, Love Is A Legend EP;
+N Heath McNease, Among Thieves;
+N Playdough & DJ Sean P, Love On The Outside EP;
+N Copperlily, The Beautiful Unseen EP;
+@2015|Christmas Album/Single of the Year
+W Family Force 5; God Rest Ye Merry Gentlemen (single)
+N House of Heroes; Hark! The House of Heroes Sing EP
+N Michael W. Smith; The Spirit of Christmas
+N Owl City; Kiss Me Babe, It's Christmas Time (single)
+N Various Artists; Midnight Clear: A Solid State Compilation
+@2016|Artist of the Year
+W Falling Up;
+N Twenty One Pilots;
+N NF;
+N Kevin Max;
+N NEEDTOBREATHE;
+@2016|Male Solo Artist of the Year
+W Jon Foreman;
+N TobyMac;
+N Kevin Max;
+N Mat Kearney;
+N David Crowder;
+@2016|Female Solo Artist of the Year
+W Lauren Daigle;
+N Hollyn;
+N Leigh Nash;
+N Blanca;
+N Sara Groves;
+@2016|Emcee of the Year
+W NF;
+N Andy Mineo;
+N Flame;
+N JGivens;
+N Krum (as Playdough);
+@2016|New Artist of the Year
+W Hollyn;
+N Attalus;
+N The Brilliance;
+N JGivens;
+N Zealand Worship;
+@2016|Album of the Year
+W Falling Up; Falling Up
+N Twenty One Pilots; Blurryface
+N TobyMac; This Is Not A Test
+N NF; Mansion
+N Jon Foreman; The Wonderlands
+N Spoken; Breathe Again
+N Mat Kearney; Just Kids
+N Emery; You Were Never Alone
+N Lauren Daigle; How Can It Be?
+N Third Day; Lead Us Back
+@2016|Rock/Indie Album of the Year
+W Falling Up; Falling Up
+N NEEDTOBREATHE; Live From The Woods
+N Red; Of Beauty and Rage
+N Emery; You Were Never Alone
+N Attalus; Into the Sea
+N Disciple; Vultures EP
+N Spoken; Breathe Again
+N John Mark McMillan; Live at the Knight
+N Children 18:3; Come In
+N Pillar; One Love Revolution
+@2016|Acoustic/Indie Pop Album of the Year
+W Falling Up; Falling Up (Acoustic EP)
+N Jon Foreman; The Wonderlands
+N Rend Collective; As Family We Go
+N Wolves at the Gate; Reprise EP
+N Josh Garrels; Home
+N Andrew Peterson; The Burning Edge of Dawn
+N The Gray Havens; Fire and Stone
+N Drew Holcomb & the Neighbors; Medicine
+N JJ Heller; Sound of a Living Heart
+N The Brilliance; Brother
+@2016|Heavy Album of the Year
+W August Burns Red; Found In Far Away Places
+N The Ongoing Concept; Handmade
+N Haste the Day; Coward
+N For Today; Wake
+N The Devil Wears Prada; Space EP
+N For All Eternity; Metanoia
+N Before Their Eyes; Midwest Modesty
+N Altars; A Profound Respect For Life EP
+N Fallstar; Future Golden Age
+N Withered Bones; For the Ones I Love
+@2016|Hip Hop/Urban Album of the Year
+W NF; Mansion
+N Andy Mineo; Uncomfortable
+N JGivens; Fly Exam
+N KB; Tomorrow We Live
+N Derek Minor; Empire
+N Tragic Hero; Below Paradise
+N Social Club; Us
+N Eshon Burgundy; The Fear of God
+N The Battery; The Change Up
+N Playdough & DJ Sean P; We Buy Gold
+@2016|Pop / Pop Rock Album of the Year
+W Twenty One Pilots; Blurryface
+N Kevin Max; Broken Temples
+N TobyMac; This Is Not A Test
+N Mat Kearney; Just Kids
+N Fireflight; INNOVA
+N Lauren Daigle; How Can It Be
+N Owl City; Mobile Orchestra
+N Capital Kings; II
+N Third Day; Lead Us Back
+N Plumb; Exhale
+@2016|Contemporary Album of the Year
+W Jeremy Camp; I Will Follow
+N Matt Maher; Love Ran Red
+N Bethel Music; We Will Not Be Shaken
+N Kirk Franklin; Losing My Religion
+N Casting Crowns; Glorious Day: Hymns of Faith
+N Matt Redman; Unbroken Praise
+N Nichole Nordeman; The Unmaking
+N Passion; Salvation's Tide Is Rising
+N Amanda Cook; Brave New World
+N Natalie Grant; Be One
+@2016|State of Independents Album of the Year
+W Josh Garrels; Home
+N Vocal Few; The Dream Alive EP
+N Copperlily; Copperlily
+N The Gray Havens; Fire and Stone
+N Wilkes; Shells EP
+N The Ember Days; Valitus
+N The Vespers; Sisters and Brothers
+N The Oh Hellos; Dear Wormwood
+N Pacific Gold; Sing My Welcome Home
+N Joey the Jerk; Catch Me If You Can
+@2016|Christmas Release of the Year
+W Project 86; A Very P86 Christmas
+N MercyMe; MercyMe, It's Christmas!
+N Kings Kaleidoscope; Live In Season EP
+N Emery; We Wish You Emery Christmas
+N Steven Curtis Chapman; Christmas Hymns
+@2017|Artist of the Year
+W Switchfoot;
+N NEEDTOBREATHE;
+N Relient K;
+N Crowder;
+N Lacey Sturm;
+@2017|Male Solo Artist of the Year
+W David Crowder;
+N Kevin Max;
+N Phil Wickham;
+N Stephen Christian (Anchor & Braille);
+N Adam Young;
+@2017|Female Solo Artist of the Year
+W Lacey Sturm;
+N Hollyn;
+N Britt Nicole;
+N Audrey Assad;
+N Ginny Owens;
+@2017|Emcee of the Year
+W NF;
+N Lecrae;
+N Sho Baraka;
+N Trip Lee;
+N Derek Minor;
+@2017|New Artist of the Year
+W We Are Messengers;
+N Zach Williams;
+N Social Club Misfits;
+N Gawvi;
+N Comrades;
+@2017|Album of the Year
+W Switchfoot; Where the Light Shines Through
+N NEEDTOBREATHE; Hard Love
+N Relient K; Air For Free
+N Crowder; American Prodigal
+N Lacey Sturm; Life Screams
+N Lecrae; Church Clothes 3
+N Silent Planet; Everything Was Sound
+N House of Heroes; Colors
+N Sho Baraka; The Narrative
+N The Gray Havens; Ghost of a King
+@2017|Rock/Indie Album of the Year
+W Switchfoot; Where the Light Shines Through
+N Lacey Sturm; Life Screams
+N Thousand Foot Krutch; Exhale
+N House of Heroes; Colors
+N Kings Kaleidoscope; Beyond Control
+N Theocracy; Ghost Ship
+N Showbread; Showbread Is Showdead
+N Starflyer 59; Slow
+N Zach Bolen; 1001
+N Sherwood; Some Things Never Leave You
+@2017|Acoustic/Indie Pop Album of the Year
+W Jason Gray; Where the Light Gets In
+N Rend Collective; Campfire II: Simplicity
+N Anchor & Braille; Songs For The Late Night Drive Home
+N All Sons & Daughters; Poets & Saints
+N The Gray Havens; Ghost of a King
+N Gungor; One Wild Life: Spirit
+N Audrey Assad; Inheritance
+N Future of Forestry; Awakened to the Sound
+N Dustin Kensrue; Thoughts That Float On A Different Blood
+N Fever Fever; Native Color II EP
+@2017|Heavy Album of the Year
+W Wolves at the Gate; Types & Shadows
+N Norma Jean; Polar Similar
+N Silent Planet; Everything Was Sound
+N The Devil Wears Prada; Transit Blues
+N Fit For A King; Deathgrip
+N Memphis May Fire; This Light I Hold
+N Hope For The Dying; Legacy
+N Rival Choir; I Believe, Help My Unbelief
+N Forevermore; Integral
+N Poured Out; To the Point of Death
+@2017|Rap/Hip Hop Album of the Year
+W NF; Therapy Session
+N Lecrae; Church Clothes 3
+N Sho Baraka; The Narrative
+N Trip Lee; The Waiting Room
+N Derek Minor; Reflection
+N Heath McNease; Who Knows? Who Cares?
+N Krum & Rob Viktum; Bare Knuckle Gospel
+N The Ambassador; When Sacred Meets Secular
+N FREE DAPS; Wild Card EP
+N Scribbling Idiots; Good Morning Mourning
+@2017|Pop / Pop Rock Album of the Year
+W Relient K; Air For Free
+N NEEDTOBREATHE; Hard Love
+N Britt Nicole; Britt Nicole
+N Crowder; American Prodigal
+N Paper Route; Real Emotion
+N Steve Taylor & the Danielson Foil; Wow to the Deadness EP
+N Chris Sligh; Mighty Roar / Healing Flood
+N Rivers & Robots; The Eternal Son
+N Andy Hunter; Presence
+N Tyson Motsenbocker; Letters To Lost Loves
+@2017|Contemporary Album of the Year
+W Casting Crowns; The Very Next Thing
+N Hillsong Worship; Let There Be Light
+N Steven Curtis Chapman; Worship & Believe
+N Jesus Culture; Let It Echo
+N Elevation Worship; Here As In Heaven
+N Ginny Owens; Love Be The Loudest
+N Michael W. Smith; Hymns II: Shine On Us
+N Passion; Salvation's Tide is Rising
+N Chris Quilala; Split the Sky
+N Paul Baloche; Your Mercy
+@2017|State of Independents Album of the Year
+W The Gray Havens; Ghost of a King
+N Heath McNease; Who Knows? Who Cares?
+N Zach Bolen; 1001
+N Rivers & Robots; The Eternal Son
+N Psalm; Covenant
+N Krum & Rob Viktum; Bare Knuckle Gospel
+N Fever Fever; Native Color II EP
+N Hangnail; Live
+N John Ball; By Declaration & the Death
+N Lauren Mann; Dearestly
+@2017|Christmas Release of the Year
+W Beckah Shae; Let It Snow
+N Lauren Daigle; Behold: A Christmas Collection EP
+N Josh Garrels; The Light Came Down
+N Matthew West; Unto Us: A Christmas Collection
+N Vocal Few; Snowdrift EP
+@2018|Artist of the Year
+W Rusty Shipp;
+N Kevin Max;
+N Third Day;
+N Kings Kaleidoscope;
+N John Mark McMillan;
+@2018|Male Solo Artist of the Year
+W Kevin Max;
+N John Mark McMillan;
+N Tauren Wells;
+N Aaron Sprinkle;
+N Jeremy Camp;
+@2018|Female Solo Artist of the Year
+W Hollyn;
+N Kari Jobe;
+N Ellie Holcomb;
+N Mandisa;
+N Jamie Grace;
+@2018|Emcee of the Year
+W NF;
+N Propaganda;
+N KJ-52;
+N Andy Mineo;
+N KB;
+@2018|New Artist of the Year
+W Death Therapy;
+N The Sing Team;
+N Steven Malcolm;
+N Landry Cantrell;
+N Nothing Left;
+@2018|Album of the Year
+W Rusty Shipp; Mortal Ghost
+N Third Day; Revival
+N NF; Perception
+N John Mark McMillan; Mercury & Lightning
+N Kings Kaleidoscope; The Beauty Between
+N Colony House; Only the Lonely
+N Propaganda; Crooked
+N MercyMe; Lifer
+N Tauren Wells; Hills and Valleys
+N Project 86; Sheep Among Wolves
+@2018|Rock/Alternative Album of the Year
+W Rusty Shipp; Mortal Ghost
+N Kevin Max; Serve Somebody EP
+N John Mark McMillan; Mercury & Lightning
+N Kings Kaleidoscope; The Beauty Between
+N Colony House; Only the Lonely
+N Red; Gone
+N Project 86; Sheep Among Wolves
+N Hearts Like Lions; If I Never Speak Again
+N Blank Books; EP1
+N Eisley; I'm Only Dreaming
+@2018|Acoustic/Indie Pop Album of the Year
+W Hillsong United; Wonder
+N The Eagle & Child; Let's Run
+N The Gray Havens; Ghost of a King (live)
+N Ellie Holcomb; Red Sea Road
+N Drew Holcomb & the Neighbors; Souvenir
+N Young Oceans; Suddenly (or the Nuclear Sunburst of the Truth Revealed)
+N The Porter's Gate; Work Songs: The Porter's Gate Worship Project, Vol. 1
+N The Brilliance; All Is Not Lost
+N The Oh Hellos; Notos EP
+N Alisa Turner; Alisa Turner EP
+@2018|Heavy Album of the Year
+W Demon Hunter; Outlive
+N August Burns Red; Phantom Anthem
+N Death Therapy; The Storm Before The Calm
+N Phinehas; Dark Flag
+N To Speak of Wolves; Dead in the Shadow
+N The Ongoing Concept; Places
+N War of Ages; Alpha
+N For All Eternity; The Will To Rebuild
+N Gideon; Cold
+N Nothing Left; Destroy and Rebuild EP
+@2018|Rap/Hip Hop Album of the Year
+W Propaganda; Crooked
+N NF; Perception
+N KJ-52; Jonah
+N Andy Mineo & Wordsplayed; Magic & Bird
+N Beautiful Eulogy; Worthy
+N KB; Today We Rebel
+N Social Club Misfits; The Misadventures of Fern & Marty
+N Derek Minor; High Above EP
+N nobigdyl; Canopy
+N Sho Baraka; The Narrative, Vol. 2: Pianos & Politics
+@2018|Pop / Pop Rock Album of the Year
+W Third Day; Revival
+N Aaron Sprinkle; Real Life
+N MercyMe; Lifer
+N Hollyn; One-Way Conversations
+N Tauren Wells; Hills and Valleys
+N The Sing Team; Sing On!
+N Jeremy Camp; The Answer
+N Nichole Nordeman; Every Mile Mattered
+N Colton Dixon; Identity
+N Kari Jobe; The Garden
+@2018|Contemporary Album of the Year
+W Matthew West; All In
+N Elevation Worship; There Is A Cloud
+N Stu Garrard; Beatitudes
+N Matt Maher; Echoes
+N Jesus Culture; Love Has A Name
+N Matt Redman; Glory Song
+N Sara Groves; Abide With Me
+N Kim Walker-Smith; On My Side
+N Bethany Barnard (Dillon); A Better Word
+N Laura Story; Open Hands
+@2018|State of Independents Album of the Year
+W Rusty Shipp; Mortal Ghost
+N The Gray Havens; Ghost of a King (live)
+N Blank Books; EP1
+N nobigdyl; Canopy
+N The Oh Hellos; Notos EP
+N Sandra McCracken; Steadfast Live
+N Josh Lovelace; Young Folk EP
+N Church of Agony; Protest! Worship! Lament!
+N Taelor Gray; In the Way of Me
+N Evergreen; Evergreen EP
+@2018|Christmas Release of the Year
+W Tenth Avenue North; Decade the Halls, Vol. 1
+N The Eagle & Child; O Christmas, Vol. 2 EP
+N Hillsong Worship; The Peace Project
+N Marc Martel; The First Noel EP
+N Mike Mains; Christmas Magic EP
+@2019|Artist of the Year
+W Kevin Max;
+N Lauren Daigle;
+N for King & Country;
+N Twenty One Pilots;
+N TobyMac;
+@2019|Female Solo Artist of the Year
+W Lauren Daigle;
+N Jen Ledger;
+N Tiffany Lee;
+N Tori Kelly;
+N Audrey Assad;
+@2019|Male Solo Artist of the Year
+W Kevin Max;
+N TobyMac;
+N David Crowder;
+N Matthew Thiessen;
+N Andrew Peterson;
+@2019|Emcee of the Year
+W Psalm;
+N Lecrae;
+N Andy Mineo;
+N KJ-52;
+N Peabod;
+@2019|Debut Artist of the Year
+W nobigdyl.;
+N Austin French;
+N Riley Clemmons;
+N The Protest;
+N Peabod;
+@2019|Album of the Year
+W Kevin Max; AWOL
+N TobyMac; The Elements
+N Twenty One Pilots; Trench
+N Lauren Daigle; Look Up Child
+N The Choir; Bloodshot
+N for King & Country; Burn the Ships
+N Fit For A King; Dark Skies
+N mewithoutYou; [untitled]
+N Andrew Peterson; Resurrection Letters, Vol. 1
+N Emery; Eve
+@2019|State of Independents Album of the Year
+W Psalm; Deathproof
+N The Gray Havens; She Waits
+N Marc Martel; My Way, Vol. 1 EP
+N Derri Daugherty; The Color of Dreams
+N Ethan Luck; Let It Burn
+N The Bell Jar; I Infest, Therefore I Am
+N Whale Bones; Island Fire
+N The Oh Hellos; Eurus EP
+N John Van Deusen; (I Am) Origami, Pt. 2 - Every Power Wide Awake
+N Matthew Perryman Jones; The Waking Hours
+@2019|Rock/Alternative Album of the Year
+W Twenty One Pilots; Trench
+N Ledger; Ledger EP
+N The Choir; Bloodshot
+N Remedy Drive; The North Star
+N Emery; Eve
+N mewithoutYou; [untitled]
+N Ravenhill; Midnight Gold EP
+N My Epic; Ultraviolet EP
+N Adam Watts; When A Heart Wakes Up
+N Mae; Multisensory Aesthetic Experience
+@2019|Acoustic/Indie Pop Album of the Year
+W NEEDTOBREATHE; Acoustic Live, Vol. 1
+N Matthew Thiessen and the Earthquakes; Wind-Up Bird
+N Rend Collective; Good News
+N Andrew Peterson; Resurrection Letters, Vol. 1
+N The Gray Havens; She Waits
+N Rivers & Robots; Discovery
+N Eisley; ...Of Days Long Past
+N Audrey Assad; Evergreen
+N Future of Forestry; Union
+N Josh White & Josh Garrels; Josh White & Josh Garrels EP
+@2019|Heavy/Metal Album of the Year
+W Stryper; God Damn Evil
+N Fit For A King; Dark Skies
+N Silent Planet; When the End Began
+N Sleeping Giant; I Am
+N Amongst the Giants; Obscene
+N Azusa; Heavy Yoke
+N Deliverance; The Subversive Kind
+N Convictions; Hope for the Broken
+N Tourniquet; Gazing At Medusa
+N Impending Doom; The Sin and Doom, Vol. II
+@2019|Rap/Hip Hop Album of the Year
+W Psalm; Deathproof
+N Lecrae; Let the Trap Say Amen
+N Andy Mineo; I: The Arrow
+N KJ-52; Jonah, Pt. 2
+N Social Club Misfits; Into the Night
+N Peabod; Healthy Snacks
+N Jackie Hill Perry; Crescendo
+N Derek Minor; The Trap
+N Gawvi; Panorama
+N I Am The Storm; Fight Musik, Vol. 1
+@2019|Pop / Pop Rock Album of the Year
+W Kevin Max; AWOL
+N Crowder; I Know A Ghost
+N TobyMac; The Elements
+N for King & Country; Burn the Ships
+N Lauren Daigle; Look Up Child
+N Mark Lee Townsend; 1919: The Ballad of Rexford
+N Loyals; Loyals
+N Hillsong Young & Free; III
+N Tori Kelly; Hiding Place
+N Plumb; Beautifully Broken
+@2019|Contemporary Album of the Year
+W Casting Crowns; Only Jesus
+N Michael W. Smith; A Million Lights
+N Cory Asbury; Reckless Love
+N Phil Wickham; Living Hope
+N Charlie Peacock; When Light Flashes, Help Is On The Way
+N Hillsong Worship; There Is More
+N Elevation Worship; Hallelujah Here Below
+N Shane & Shane; Hymns, Vol. 1
+N Martin Smith; Love Song For A City
+N Austin French; Wide Open
+@2019|Christmas Release of the Year
+W Matt Maher; The Advent of Christmas
+N Mac Powell and the Family Reunion; December
+N Marc Martel; Christmastime Is Here
+N John Mark McMillan; Smile in the Mystery
+N KJ-52 & Spechouse; Mostest Wonderfullest Time of the Year
+@2020|Artist of the Year
+W Rusty Shipp;
+N Switchfoot;
+N Heath McNease;
+N Kings Kaleidoscope;
+N Demon Hunter;
+@2020|Female Solo Artist of the Year
+W Ellie Holcomb;
+N Hollyn;
+N Fleurie;
+N Amy Savin;
+N Madison Cunningham;
+@2020|Male Solo Artist of the Year
+W Kirk Franklin;
+N Josh Garrels;
+N John Van Deusen;
+N Drew Holcomb;
+N Tommee Profitt;
+@2020|Emcee of the Year
+W NF;
+N Heath McNease;
+N Kanye West;
+N Andy Mineo;
+N Tedashii;
+@2020|Debut Artist of the Year
+W Switch;
+N WORDS;
+N Wild Harbors;
+N Northlander;
+N Paradise Now;
+@2020|Album of the Year
+W Rusty Shipp; Liquid Exorcist
+N Switchfoot; NATIVE TONGUE
+N Heath McNease; Be Clean Again
+N Kings Kaleidoscope; Zeal
+N Demon Hunter; War
+@2020|State of Independents Album of the Year
+W Rusty Shipp; Liquid Exorcist
+N Josh Garrels; Chrysaline
+N ubcmusic; ubcmusic, vol. 2 EP
+N Tommee Profitt & Fleurie; Gloria Regali
+N Wild Harbors; Monument
+@2020|Rock/Alternative Album of the Year
+W Rusty Shipp; Liquid Exorcist
+N Disciple; Love Letter Kill Shot
+N Kings Kaleidoscope; Zeal
+N My Epic; Violence EP
+N John Van Deusen; (I Am) Origami, Pt. 3 - A Catacomb Hymn
+@2020|Acoustic/Indie Pop Album of the Year
+W Josh Garrels; Chrysaline
+N Drew Holcomb and the Neighbors; Dragons
+N The Porter's Gate; Neighbor Songs
+N Madison Cunningham; Who Are You Now
+N Adam Watts; Reason To Grow EP
+@2020|Heavy/Metal Album of the Year
+W Demon Hunter; War
+N Wolves at the Gate; Eclipse
+N WORDS; Trees EP
+N Norma Jean; All Hail
+N Oh, Sleeper; Bloodied / Unbowed
+@2020|Rap/Hip Hop Album of the Year
+W NF; The Search
+N Kanye West; Jesus Is King
+N Heath McNease; Be Clean Again
+N Andy Mineo; Work In Progress
+N Tedashii; NeverFold
+@2020|Pop / Pop Rock Album of the Year
+W Switchfoot; NATIVETONGUE
+N Tenth Avenue North; No Shame
+N Tommee Profitt & Fleurie; Gloria Regali
+N Citizens; Fear
+N Mike Mains and the Branches; When We Were In Love
+@2020|Contemporary Album of the Year
+W Kirk Franklin; LONG LIVE LOVE
+N ubcmusic; ubcmusic, vol. 2 EP
+N Hillsong United; People
+N Steven Curtis Chapman; Deeper Roots: Where the Bluegrass Grows
+N Leeland; Better Word
+@2020|Christmas Release of the Year
+W Jars of Clay & SHEL; A Family Christmas
+N Future of Forestry; Light Has Come: Christmas
+N Grave Robber; Scary Christmas To You
+N Plumb; It's Christmastime EP
+N Audrey Assad; Peace EP
+@2021|Artist of the Year
+W NEEDTOBREATHE;
+N Colony House;
+N Gable Price and Friends;
+N Citizens;
+N Dens;
+@2021|Female Solo Artist of the Year
+W Tori Kelly;
+N Rebecca St. James;
+N Leigh Nash;
+N Sarah Reeves;
+N Madison Cunningham;
+@2021|Male Solo Artist of the Year
+W John Mark McMillan;
+N Chris Renzema;
+N Jon Guerra;
+N Tyson Motsenbocker;
+N Peabod;
+@2021|New Artist of the Year
+W Homeplate;
+N Lion & Bear;
+N Wake Low;
+N Hope Darst;
+N Ella Mine;
+@2021|Album of the Year
+W NEEDTOBREATHE; Out of Body
+N Colony House; Leave What's Lost Behind
+N Gable Price and Friends; Fractioned Heart
+N Slick Shoes; Rotation and Frequency
+N Off Road Minivan; Swan Dive
+@2021|State of Independents Album of the Year
+W Josh Garrels; Peace To All Who Enter Here
+N Gable Price and Friends; Fractioned Heart
+N Grandpa Loves Rhinos; Searching in the Sarchasm
+N Empty Atlas; Kairos
+N Chase Tremaine; Unfall
+@2021|Rock/Alternative Album of the Year
+W Red; Declaration
+N Gable Price and Friends; Fractioned Heart
+N Slick Shoes; Rotation and Frequency
+N Off Road Minivan; Swan Dive
+N Dens; Taming Tongues
+@2021|Acoustic/Indie Pop Album of the Year
+W John Mark McMillan; Peopled With Dreams
+N Tyson Motsenbocker; Someday I'll Make It All Up To You
+N Jon Guerra; Keeper of Days
+N Chris Renzema; Let the Ground Rest
+N Josh Garrels; Peace To All Who Enter Here
+@2021|Heavy/Metal Album of the Year
+W August Burns Red; Guardians
+N Fit For A King; The Path
+N Luther's Hammer; Strength To Stand EP
+N Lifelong; Above the Waves
+N Then It Ends; Restored
+@2021|Rap/Hip Hop Album of the Year
+W Lecrae; Restoration
+N Andy Mineo; Happy Thoughts
+N Peabod; Growing Up, Pt. 1 EP
+N Heath McNease; Notes, Vol. 1
+N John Reuben; John Reuben
+@2021|Pop / Pop Rock Album of the Year
+W NEEDTOBREATHE; Out of Body
+N Colony House; Leave What's Lost Behind
+N The Classic Crime; Patterns in the Static
+N Anchor & Braille; Tension
+N Empty Atlas; Kairos
+@2021|Contemporary Album of the Year
+W Citizens; The Joy of Being
+N Elevation Worship; Graves Into Gardens
+N Matthew West; Brand New
+N The Glorious Unseen; Make All Things New EP
+N Hillsong Young & Free; All of My Best Friends
+@2022|Artist of the Year
+W NEEDTOBREATHE;
+N Switchfoot;
+N Benjamin Daniel;
+N Jon Foreman;
+N Phinehas;
+@2022|State of Independents Album of the Year
+W The Gray Havens; Blue Flower
+N Benjamin Daniel; Shelterheart
+N Young Oceans; You Are Fullness
+N Gable Price and Friends; If I'm Being Honest... EP
+N Glowing Moses; Event Horizon
+@2022|Rock/Alternative Album of the Year
+W Switchfoot; Interrobang
+N idle threat; blurred visions
+N Love and Death; Perfectly Preserved
+N Relent; Heavy
+N Starflyer 59; Vanity
+@2022|Acoustic Album of the Year
+W Jon Foreman; Departures
+N Demon Hunter; Songs of Death and Resurrection
+N Dens; Tamed Tongues
+N The Arcadian Wild; Principium EP
+N Andy Squyres; Poet Priest
+@2022|Heavy/Metal Album of the Year
+W Phinehas; The Fire Itself
+N 68; Give One Take One
+N Fallstar; Sunbreather
+N Impending Doom; Hellbent EP
+N The Undertaking!; Funeral Psalms
+@2022|Rap/Hip Hop Album of the Year
+W NF; Clouds
+N Andy Mineo; Never Land II
+N Propaganda; Terraform: The People EP
+N Hulvey; Christopher
+N Elohin; Elohin
+@2022|Pop / Pop Rock Album of the Year
+W NEEDTOBREATHE; Into the Mystery
+N Twenty One Pilots; Scaled and Icy
+N Crowder; Milk & Honey
+N Mat Kearney; January Flower
+N Empty Atlas; Nothing Is Ordinary. Everything Is Beautiful.
+@2022|Contemporary Album of the Year
+W Ellie Holcomb; Canyon
+N Benjamin Daniel; Shelterheart
+N Future of Forestry; Remember
+N Shane & Shane; Psalms, Hymns, and Spiritual Songs, Vol. 1
+N Chris Renzema; Get Out of the Way of Your Own Heart
