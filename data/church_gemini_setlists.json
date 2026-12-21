@@ -1,4 +1,37 @@
 {
+"2Nm3PXidYGc": {
+"k": "life-church",
+"p": "2026-12-20",
+"s": [
+[
+"Joy to the World",
+"Isaac Watts",
+""
+],
+[
+"The Joy of the Lord",
+"Rend Collective",
+""
+],
+[
+"Behold the Lamb of God",
+"Andrew Peterson",
+""
+],
+[
+"O Come, O Come, Emmanuel",
+"Traditional",
+""
+],
+[
+"Surrounded (Fight My Battles)",
+"Upper Room",
+""
+]
+],
+"src": "gemini",
+"t": "Where to Turn When You’re Hurting"
+},
 "4Qa2GH7GzV8": {
 "k": "philip-anthony-mitchell",
 "p": "2026-12-20",
@@ -98,6 +131,42 @@
 "src": "gemini",
 "t": "Immanuel - God with Us | Lisa Osteen Comes | Lakewood Church Service"
 },
+"Eq1IdZ7rjQU": {
+"k": "victory-church",
+"p": "2026-12-20",
+"s": [
+[
+"Welcome Home",
+"Victory Worship",
+""
+],
+[
+"Living Hope",
+"Phil Wickham",
+""
+]
+],
+"src": "gemini",
+"t": "Sunday Morning 11am Service"
+},
+"FUPIr-QHTM0": {
+"k": "bethany-church",
+"p": "2026-12-20",
+"s": [
+[
+"O Come, All Ye Faithful",
+"John Francis Wade",
+""
+],
+[
+"This Is The Day",
+"Les Garrett",
+""
+]
+],
+"src": "gemini",
+"t": "It's Sunday! Join us LIVE online! (11am)"
+},
 "I5GRFIlVNns": {
 "k": "faithful-central-bible-church",
 "p": "2026-12-20",
@@ -120,6 +189,34 @@
 ],
 "src": "gemini",
 "t": "9:30 am x THE GREATEST GIFT x Luke 2:25–32 x Pastor Maurice Allen"
+},
+"QIGkJRIk3Uk": {
+"k": "first-baptist-dallas",
+"p": "2026-12-20",
+"s": [
+[
+"Come Thou Long Expected Jesus",
+"Charles Wesley",
+""
+],
+[
+"Great Are You Lord",
+"All Sons & Daughters",
+""
+],
+[
+"O Little Town of Bethlehem",
+"Phillips Brooks",
+""
+],
+[
+"Hark! The Herald Angels Sing",
+"Charles Wesley",
+""
+]
+],
+"src": "gemini",
+"t": "LIVE: First Dallas Worship | As A Matter Of Fact, Christmas! | December 20, 2026 | 11am CT"
 },
 "Y77EqTrnQiY": {
 "k": "brooklyn-tabernacle",
@@ -268,6 +365,69 @@
 "src": "gemini",
 "t": "Join Us For Sunday Service! | 11 AM | LW"
 },
+"hKb75L5FQPU": {
+"k": "willow-creek-community-church",
+"p": "2026-12-20",
+"s": [
+[
+"Joy to the World",
+"Isaac Watts",
+""
+],
+[
+"O Come, All Ye Faithful",
+"John Francis Wade",
+""
+],
+[
+"Angels We Have Heard on High",
+"Traditional",
+""
+],
+[
+"Silent Night",
+"Franz Xaver Gruber",
+""
+],
+[
+"Hark! The Herald Angels Sing",
+"Charles Wesley",
+""
+],
+[
+"Away in a Manger",
+"Traditional",
+""
+],
+[
+"The First Noel",
+"Traditional",
+""
+],
+[
+"God Rest Ye Merry, Gentlemen",
+"Traditional",
+""
+],
+[
+"It Came Upon the Midnight Clear",
+"Edmund Sears",
+""
+],
+[
+"O Holy Night",
+"Adolphe Adam",
+""
+],
+[
+"What Child Is This?",
+"William Chatterton Dix",
+""
+]
+],
+"src": "gemini",
+"t": "Willow Online Service"
+},
 "iNHp-vNE8V4": {
 "k": "st-aldates-church",
 "p": "2026-12-20",
@@ -318,5 +478,66 @@
 ],
 "src": "gemini",
 "t": "Sunday Night Service | December 20th"
+},
+"rYbI00YDGsk": {
+"k": "cornerstone-church",
+"p": "2026-12-20",
+"s": [
+[
+"Noel",
+"Chris Tomlin",
+""
+],
+[
+"Joy to the World",
+"Isaac Watts",
+""
+],
+[
+"This Is Amazing Grace",
+"Phil Wickham",
+""
+],
+[
+"Go Tell It on the Mountain",
+"John Wesley Work Jr.",
+""
+],
+[
+"Shout to the Lord",
+"Darlene Zschech",
+""
+],
+[
+"Great Is Thy Faithfulness",
+"Thomas Chisholm",
+""
+]
+],
+"src": "gemini",
+"t": "Sunday Morning LIVE at Cornerstone Church - 11 am- December 20th 2026"
+},
+"rtBV6H3E-5Y": {
+"k": "grace-church",
+"p": "2026-12-20",
+"s": [
+[
+"Hark! The Herald Angels Sing",
+"Charles Wesley",
+""
+],
+[
+"Praise",
+"Elevation Worship",
+""
+],
+[
+"Goodness of God",
+"Bethel Music",
+""
+]
+],
+"src": "gemini",
+"t": "🔴 LIVE NOW: Join us for Church! | Grace Church"
 }
 }
