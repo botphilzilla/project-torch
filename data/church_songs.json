@@ -18,6 +18,64 @@ null
 ],
 "t": "Two Seeds | Part 1 | Joel Thomas"
 },
+"0OwoTIKWm-c": {
+"k": "the-basilica-of-saint-mary",
+"p": "2026-11-29",
+"s": [
+[
+"O Come, O Come, Emmanuel",
+"John Mason Neale",
+""
+],
+[
+"Take Comfort, My People",
+"Unknown",
+""
+],
+[
+"Your Word Is a Lamp to My Feet",
+"Unknown",
+""
+],
+[
+"Lord, Make Us Turn to You",
+"Unknown",
+""
+],
+[
+"Alleluia",
+"Unknown",
+""
+],
+[
+"Show Us Your Love",
+"Unknown",
+""
+],
+[
+"Lord, Hear Our Prayer",
+"Unknown",
+""
+],
+[
+"Go in the Peace of Christ",
+"Unknown",
+""
+],
+[
+"Lamb of God",
+"Unknown",
+""
+],
+[
+"When Our King Shall Come Again",
+"The Basilica of Saint Mary",
+""
+]
+],
+"src": "gemini",
+"t": "1st Sunday of Advent | Sunday, November 29, 2026"
+},
 "0ZQo2iksMKE": {
 "k": "trinity-church-boyertown",
 "p": "2026-10-04",
@@ -563,6 +621,29 @@ null
 ],
 "t": "The River 15068 Online Service for December 20, 2026"
 },
+"7nZYrasEipo": {
+"k": "princetown-church",
+"p": "2026-12-13",
+"s": [
+[
+"Alleluia",
+"unknown",
+""
+],
+[
+"Drenched in Love",
+"Bethel Music",
+""
+],
+[
+"O Come, All Ye Faithful",
+"John Francis Wade",
+""
+]
+],
+"src": "gemini",
+"t": "December 13, 2026 - 9:30am Service"
+},
 "8Kq26kGoh_Q": {
 "k": "concord-baptist-farmville",
 "p": "2026-11-15",
@@ -917,6 +998,39 @@ null
 "src": "gemini",
 "t": "Sunday Worship 11:05 AM | December 13, 2026 | Strawbridge UMC | Kingwood, TX"
 },
+"CTdd19V2H9c": {
+"k": "first-presbyterian-church-of-san-bernardino",
+"p": "2026-12-14",
+"s": [
+[
+"O Come, O Come, Emmanuel",
+"Traditional",
+""
+],
+[
+"Will You Turn to Us, O God",
+"Traditional",
+""
+],
+[
+"People of Peace",
+"Traditional",
+""
+],
+[
+"Hark! The Herald Angels Sing",
+"Charles Wesley",
+""
+],
+[
+"My Soul Cries Out",
+"Rory Cooney",
+""
+]
+],
+"src": "gemini",
+"t": "2026-12-13 First Presbyterian Church of San Bernardino"
+},
 "CjrxmmZSuws": {
 "k": "first-baptist-church-new-port-richey",
 "p": "2026-12-20",
@@ -1188,6 +1302,34 @@ null
 ]
 ],
 "t": "Thanksgiving Worship Medley"
+},
+"I_kAFKRXrPE": {
+"k": "south-freeport-church-ucc",
+"p": "2026-11-15",
+"s": [
+[
+"Creator, Bearer, Mother",
+"Saira Angelbrecht",
+""
+],
+[
+"Womb of Life and Source of Being",
+"Ruth Duck",
+""
+],
+[
+"Praise God, from Whom All Blessings Flow",
+"Thomas Ken",
+""
+],
+[
+"Spirit of the Living God",
+"Daniel Iverson",
+""
+]
+],
+"src": "gemini",
+"t": "Sunday Worship 11/15/26 9:30am"
 },
 "Imrs4nilRok": {
 "k": "harvest-christian-fellowship",
@@ -1616,6 +1758,49 @@ null
 ],
 "t": "Morning Worship Service December 13, 2026"
 },
+"MCIgaFyJGBg": {
+"k": "goodlettsville-pentecostal-church",
+"p": "2026-11-18",
+"s": [
+[
+"Make a Joyful Noise",
+"Psalms 100:1",
+""
+],
+[
+"Serve the Lord with Gladness",
+"Psalms 100:2",
+""
+],
+[
+"Know Ye That the Lord He Is God",
+"Psalms 100:3",
+""
+],
+[
+"Enter Into His Gates with Thanksgiving",
+"Psalms 100:4",
+""
+],
+[
+"For the Lord Is Good",
+"Psalms 100:5",
+""
+],
+[
+"In Every Thing Give Thanks",
+"1 Thessalonians 5:18",
+""
+],
+[
+"And Let the Peace of God Rule in Your Hearts",
+"Colossians 3:15",
+""
+]
+],
+"src": "gemini",
+"t": "The Ugliest Sin | Tim Zuniga"
+},
 "MEgPP9mnZHA": {
 "k": "city-harvest-church",
 "p": "2026-12-10",
@@ -1777,6 +1962,77 @@ null
 ]
 ],
 "t": "The Christmas Question | Part 2 | Andy Stanley"
+},
+"O_pgZPrNK28": {
+"k": "st-patricks-cathedral",
+"p": "2026-12-20",
+"s": [
+[
+"O Come, O Come, Emmanuel",
+"Traditional",
+""
+],
+[
+"Forever I Will Sing the Goodness of the Lord",
+"Traditional",
+""
+],
+[
+"Creator of the Stars of Night",
+"Latin hymn",
+""
+],
+[
+"Hail to the Lord's Anointed",
+"James Montgomery",
+""
+]
+],
+"src": "gemini",
+"t": "Sunday Mass - December 20th 2026"
+},
+"ObT9iwruA4U": {
+"k": "christ-church-pelham",
+"p": "2026-12-20",
+"s": [
+[
+"O Come, O Come, Emmanuel",
+"Traditional",
+""
+],
+[
+"Lord, Have Mercy Upon Us",
+"Traditional",
+""
+],
+[
+"My Soul Proclaims the Greatness of the Lord",
+"Traditional",
+""
+],
+[
+"Alleluia",
+"Traditional",
+""
+],
+[
+"Little Lamb, Who Made Thee",
+"William Blake",
+""
+],
+[
+"Away in a Manger",
+"Martin Luther",
+""
+],
+[
+"Angels from the Realms of Glory",
+"James Montgomery",
+""
+]
+],
+"src": "gemini",
+"t": "Choral Eucharist (Rite II) - The Fourth Sunday of Advent, December 20, 2026"
 },
 "OwZ0ncx3C1c": {
 "k": "hope-city-church-staunton",
@@ -2890,6 +3146,24 @@ null
 ]
 ],
 "t": "Nine Life-Changing Words | Pastor Jim Cymbala | Sunday Service | The Brooklyn Tabernacle"
+},
+"_7fYg-h4WRE": {
+"k": "congregational-church-ucc-tryon",
+"p": "2026-12-14",
+"s": [
+[
+"Hark! The Herald Angels Sing",
+"Charles Wesley",
+""
+],
+[
+"Silent Night",
+"Franz Xaver Gruber",
+""
+]
+],
+"src": "gemini",
+"t": "Worship: December 13, 2026 at 10 AM"
 },
 "_SMjoYZ1Sug": {
 "k": "trinity-church-boyertown",
@@ -4466,6 +4740,24 @@ null
 ],
 "t": "CityWorship: Living Hope // Amos Ang @City Harvest Church"
 },
+"qHZrQPA7j0M": {
+"k": "first-baptist-church-sulphur",
+"p": "2026-11-02",
+"s": [
+[
+"These Are the Days of Elijah",
+"Robin Mark",
+""
+],
+[
+"Worthy of It All",
+"David Brymer",
+""
+]
+],
+"src": "gemini",
+"t": "November 1, 2026"
+},
 "qSAbybRJ1vs": {
 "k": "mosaic-church",
 "p": "2026-12-20",
@@ -4770,6 +5062,52 @@ null
 ],
 "t": "Worship for November 15 at Napa United Methodist Church"
 },
+"tNw3a1ZgXwE": {
+"k": "saint-thomas-church-fifth-avenue",
+"p": "2026-12-13",
+"s": [
+[
+"The King shall come when morning dawns",
+"ST. STEPHEN",
+""
+],
+[
+"Psalm 126",
+"James Turle",
+""
+],
+[
+"Hark! a thrilling voice",
+"MERTON",
+""
+]
+],
+"src": "gemini",
+"t": "Festal Eucharist, December 13, 2026 11am"
+},
+"tW27YRQC6SU": {
+"k": "heritage-baptist-arlington",
+"p": "2026-12-13",
+"s": [
+[
+"Angels We Have Heard on High",
+"James Chadwick",
+""
+],
+[
+"O Little Town of Bethlehem",
+"Phillips Brooks",
+""
+],
+[
+"Master, Redeemer, Savior of the World",
+"",
+""
+]
+],
+"src": "gemini",
+"t": "\"Christ the Wisdom of God\": 12/13/26 Sunday AM Service at Heritage Baptist Church"
+},
 "tcl3p8ZCBbU": {
 "k": "strawbridge-united-methodist-church",
 "p": "2026-12-20",
@@ -5036,6 +5374,24 @@ null
 "src": "gemini",
 "t": "Special Sunday Evening Service | 13 DECEMBER 2026"
 },
+"vVBJDi7jdY0": {
+"k": "asbury-united-methodist-church",
+"p": "2026-08-30",
+"s": [
+[
+"I Need Thee Every Hour",
+"Annie Sherwood Hawks",
+""
+],
+[
+"God is a God",
+"Hakeem Hend",
+""
+]
+],
+"src": "gemini",
+"t": "August 30, 2026 |  Fourteenth Sunday After Pentecost | Rev. Jacob Cogman | Guest Preacher"
+},
 "vjW_CSiJnR0": {
 "k": "faithful-central-bible-church",
 "p": "2026-12-20",
@@ -5294,6 +5650,19 @@ null
 ],
 "src": "gemini",
 "t": "Christmas Eve Service Flow 2026"
+},
+"yHf3eLGoxZA": {
+"k": "wheeler-avenue-baptist-church",
+"p": "2026-08-23",
+"s": [
+[
+"Great Is Thy Faithfulness",
+"Thomas Chisholm",
+""
+]
+],
+"src": "gemini",
+"t": "God Is | Rev. Reginald W. Sharpe, Jr."
 },
 "yQG2QvyyAdc": {
 "k": "grace-hills-church",
