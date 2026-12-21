@@ -101,6 +101,11 @@ def main():
             sk = f"{x['k']}:{core(x) or x['id']}"
             e = songs.setdefault(sk, {"t": x["t"], "a": x["a"], "k": x["k"], "id": x["id"], "v": x["v"], "c": {}})
             e["c"][label] = i
+    # Country charts' top 50 too, so more songs get their producer looked up.
+    for c, gs in (data.get("rsongs") or {}).items():
+        for i, x in enumerate((gs.get("All") or [])[:50], 1):
+            sk = f"{x['k']}:{core(x) or x['id']}"
+            songs.setdefault(sk, {"t": x["t"], "a": x["a"], "k": x["k"], "id": x["id"], "v": x["v"], "c": {}})
     new = 0
     if TOKEN:
         for sk, e in songs.items():
@@ -134,6 +139,16 @@ def main():
             img = a.get("image_url") or ""
             info[pid] = {"im": "" if "default_avatar" in img else img, "ig": a.get("instagram_name") or "", "x": a.get("twitter_name") or "", "fb": a.get("facebook_name") or ""}
         ip.write_text(json.dumps(info, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # Remember each song's title and views, so a producer's page keeps every song they made, not only this week's chart (Philip, Dec 21).
+    for sk, e in songs.items():
+        if sk in cache:
+            cache[sk]["m"] = {k: e[k] for k in ("t", "a", "k", "id", "v")}
+    if TOKEN:
+        cp.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    allsongs = dict(songs)
+    for sk, c in cache.items():
+        if sk not in allsongs and c.get("m") and c.get("p"):
+            allsongs[sk] = {**c["m"], "c": {}}
     # Producers credited in the video title count too, when Genius has none for that song.
     for sk, e in songs.items():
         tp = title_producers(e["t"])
@@ -143,16 +158,31 @@ def main():
             c.setdefault("p", [])
             c["p"] += [{"n": n, "u": "", "id": None, "src": "title"} for n in tp if nrm(n) not in have]
     prods = {}
-    for sk, e in songs.items():
+    for sk, e in allsongs.items():
         for p in (cache.get(sk) or {}).get("p", []):
             pk = nrm(p["n"])
             if not pk or pk in BLOCK:
                 continue
             d = prods.setdefault(pk, {"k": pk, "n": p["n"], "u": p["u"], **info.get(str(p.get("id")), {}), "songs": []})
             d["songs"].append({**e, "gu": cache[sk].get("g", ""), "wr": [w["n"] for w in cache[sk].get("w", [])]})
+    pwd = (json.loads((ROOT / "data/producer_wd.json").read_text(encoding="utf-8")).get("f") or {}) if (ROOT / "data/producer_wd.json").exists() else {}
+    akeys = {}
+    try:
+        for a in data.get("index", []):
+            akeys.setdefault(nrm(a["a"]), a["k"])
+    except Exception:
+        pass
     for d in prods.values():
-        d["songs"].sort(key=lambda s: min(s["c"].values()))
-        d["best"] = min(min(s["c"].values()) for s in d["songs"])
+        d["songs"].sort(key=lambda s: (min(s["c"].values()) if s["c"] else 999, -(s.get("v") or 0)))
+        ch = [min(s["c"].values()) for s in d["songs"] if s["c"]]
+        d["best"] = min(ch) if ch else None
+        d["nch"] = len(ch)
+        d["tv"] = sum(s.get("v") or 0 for s in d["songs"])
+        d["na"] = len({s["k"] for s in d["songs"]})
+        if pwd.get(d["k"]):
+            d["f"] = {k: x for k, x in pwd[d["k"]].items() if k in ("b", "x", "bp", "wp", "mb", "dc", "ig", "tw", "tt", "fb")}
+        if akeys.get(d["k"]):
+            d["ak"] = akeys[d["k"]]  # the producer is also an artist on TORCH
     # Producer credits on Christian award nominations (Dove, GRAMMY gospel, Stellar...; scripts/awards_wiki.py).
     ap = ROOT / "data/award_credits.json"
     award = json.loads(ap.read_text(encoding="utf-8")) if ap.exists() else {}
@@ -164,8 +194,8 @@ def main():
         d = prods.setdefault(pk, {"k": pk, "n": n, "u": "", "songs": [], "best": None})
         d["aw"] = es
         d["aww"] = sum(1 for e in es if e.get("r") == "win")
-    ranked = sorted(prods.values(), key=lambda d: (-len(d["songs"]), d["best"] or 999, -d.get("aww", 0), -len(d.get("aw", []))))
-    credits = {f"{e['k']}:{e['id']}": [p["n"] for p in (cache.get(sk) or {}).get("p", [])] for sk, e in songs.items() if (cache.get(sk) or {}).get("p")}
+    ranked = sorted(prods.values(), key=lambda d: (-d.get("nch", 0), d["best"] or 999, -len(d["songs"]), -d.get("aww", 0), -len(d.get("aw", []))))
+    credits = {f"{e['k']}:{e['id']}": [p["n"] for p in (cache.get(sk) or {}).get("p", [])] for sk, e in allsongs.items() if (cache.get(sk) or {}).get("p")}
     out = {"asof": data["asof"], "producers": ranked, "credits": credits}
     (ROOT / "site/producers.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"producers: {new} songs looked up on Genius, {len(cache)} cached, {sum(1 for d in ranked if d['songs'])} producers on this week's charts, {sum(1 for d in ranked if d.get('aw'))} with award credits" + ("" if TOKEN else " (no GENIUS_ACCESS_TOKEN)"))
