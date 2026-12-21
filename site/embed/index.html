@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>TORCH chart widget</title>
+<style>
+:root{--bg:#0F172A;--card:#111a2e;--fg:#F8FAFC;--mut:#94a3b8;--line:#1E293B}
+.light{--bg:#ffffff;--card:#f8fafc;--fg:#0F172A;--mut:#64748b;--line:#e2e8f0}
+*{box-sizing:border-box}html,body{margin:0;background:transparent}
+body{font:14px/1.35 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg)}
+.w{background:var(--bg);border:1px solid var(--line);border-radius:16px;overflow:hidden;max-width:520px}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;background:linear-gradient(90deg,#FF3366,#FF6600 60%,#FFB800);color:#fff}
+.hd b{font-size:15px}.hd small{opacity:.9;font-size:11px}
+.hd a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:6px;font-weight:800;letter-spacing:.06em;font-size:13px}
+.hd img{height:20px}
+ol{list-style:none;margin:0;padding:4px 0}
+li a{display:flex;align-items:center;gap:10px;padding:7px 14px;color:inherit;text-decoration:none;border-bottom:1px solid var(--line)}
+li:last-child a{border-bottom:0}li a:hover{background:var(--card)}
+.r{width:24px;text-align:center;font-weight:800;font-size:16px;flex:none}
+.th{width:40px;height:40px;border-radius:8px;flex:none;object-fit:cover;background:var(--card)}
+.th.c{border-radius:50%}
+.t{flex:1;min-width:0}.t b,.t span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.t span{color:var(--mut);font-size:12px}
+.mv{font-size:11px;font-weight:700;flex:none;min-width:34px;text-align:right}.up{color:#22c55e}.dn{color:#f43f5e}.nw{color:#FFB800}
+.ft{display:flex;justify-content:space-between;padding:8px 14px;color:var(--mut);font-size:11px;border-top:1px solid var(--line)}.ft a{color:inherit}
+.ar{display:flex;gap:12px;align-items:center;padding:14px}
+.ar img{width:72px;height:72px;border-radius:50%;object-fit:cover;background:var(--card);flex:none}
+.ar h1{font-size:19px;margin:0}.ar p{margin:2px 0 0;color:var(--mut);font-size:12px}
+.ks{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;padding:0 14px 12px}
+.ks div{background:var(--card);border-radius:10px;padding:8px}.ks b{font-size:20px;display:block}.ks span{font-size:12px}.ks small{display:block;color:var(--mut);font-size:11px}
+.em{padding:24px;text-align:center;color:var(--mut)}
+</style></head><body>
+<div class="w" id="w"><div class="em">Loading TORCH…</div></div>
+<script>
+const SITE='https://torchcharts.com/';
+const q=new URLSearchParams(location.search);
+if(q.get('theme')==='light')document.documentElement.className='light';
+const n=Math.max(3,Math.min(10,+q.get('n')||10));
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const AVU=(h,s)=>h?`https://yt3.googleusercontent.com/${h}=s${s}-c-k-c0x00ffffff-no-rj`:'';
+const fmt=v=>v>=1e9?(v/1e9).toFixed(1)+'B':v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e3?Math.round(v/1e3)+'K':String(v||0);
+const day=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}catch(e){return d}};
+const W=document.getElementById('w');
+const head=(title,sub)=>`<div class="hd"><div><b>${esc(title)}</b><br><small>${esc(sub)}</small></div><a href="${SITE}" target="_blank" rel="noopener"><img onerror="this.style.visibility='hidden'" src="../brand/torch-icon.svg" alt="">TORCH</a></div>`;
+const foot=(asof,href)=>`<div class="ft"><span>Week of ${esc(day(asof))}</span><a href="${href}" target="_blank" rel="noopener">See the full chart on TORCH →</a></div>`;
+const mv=e=>e.lw==null||e.wk===1?'<span class="mv nw">NEW</span>':e.lw>e.r?`<span class="mv up">▲${e.lw-e.r}</span>`:e.lw<e.r?`<span class="mv dn">▼${e.r-e.lw}</span>`:'<span class="mv">–</span>';
+const fail=()=>{W.innerHTML=head('TORCH','Christian music charts')+'<div class="em">This chart widget could not load.</div>'};
+const a=q.get('a');
+if(a){
+  fetch('a/'+encodeURIComponent(a)+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(p=>{
+    const href=SITE+'#artist-'+encodeURIComponent(p.k);
+    W.innerHTML=head(p.a,'on the TORCH charts')+`<a class="ar" href="${href}" target="_blank" rel="noopener" style="color:inherit;text-decoration:none">${p.im?`<img onerror="this.style.visibility='hidden'" src="${AVU(p.im,160)}" alt="">`:''}<div><h1>${esc(p.a)}</h1><p>${esc([p.g,p.c].filter(Boolean).join(' · '))}</p></div></a>
+    <div class="ks">${p.charts.map(c=>`<div><b>#${esc(c.now)}</b><span>${esc(c.n)}</span><small>Peak #${esc(c.pk)} · ${esc(c.wk)} wk${c.wk>1?'s':''}</small></div>`).join('')}</div>
+    ${p.top.length?`<ol>${p.top.map(s=>`<li><a href="${SITE}#song-${encodeURIComponent(p.k)}.${encodeURIComponent(s.id)}" target="_blank" rel="noopener"><img onerror="this.style.visibility='hidden'" class="th" src="https://i.ytimg.com/vi/${esc(s.id)}/mqdefault.jpg" alt=""><div class="t"><b>${esc(s.t)}</b><span>${fmt(s.v)} views</span></div></a></li>`).join('')}</ol>`:''}`+foot(p.asof,href);
+  }).catch(()=>{W.innerHTML=head('TORCH','Christian music charts')+`<div class="em">This artist is not on a TORCH chart this week. <a href="${SITE}#artist-${encodeURIComponent(a)}" target="_blank" rel="noopener" style="color:inherit">See their profile →</a></div>`});
+}else{
+  const id=q.get('c')||'s:All';
+  fetch('charts.json').then(r=>r.json()).then(d=>{
+    const c=d.charts[id];if(!c)return fail();
+    const [kind,g]=[id[0],id.slice(2)];
+    const href=SITE+(kind==='a'?'#artists':'#songs');
+    W.innerHTML=head(c.n,'Top '+n+' this week')+`<ol>${c.e.slice(0,n).map(e=>{
+      const link=c.kind==='artists'?SITE+'#artist-'+encodeURIComponent(e.k):SITE+'#song-'+encodeURIComponent(e.k)+'.'+encodeURIComponent(e.id);
+      const img=c.kind==='artists'?(e.im?`<img onerror="this.style.visibility='hidden'" class="th c" src="${AVU(e.im,80)}" alt="">`:'<span class="th c"></span>'):`<img onerror="this.style.visibility='hidden'" class="th" src="https://i.ytimg.com/vi/${esc(e.id)}/default.jpg" alt="">`;
+      return `<li><a href="${link}" target="_blank" rel="noopener"><span class="r">${e.r}</span>${img}<div class="t"><b>${esc(c.kind==='artists'?e.a:e.t)}</b><span>${esc(c.kind==='artists'?e.g:e.a)}</span></div>${mv(e)}</a></li>`}).join('')}</ol>`+foot(d.asof,href);
+  }).catch(fail);
+}
+</script></body></html>
