@@ -44,4 +44,9 @@ jobs:
           git add data/scripture.json site/scripture.json data/sermons.json
           [ -e data/scripture_batch.json ] && git add data/scripture_batch.json
           git diff --cached --quiet || git commit -m "Bible verses catch-up $(date -u +%F)"
-          for i in 1 2 3 4; do git pull --rebase --autostash -X theirs origin main && git push && break; sleep 15; done
+          [ -e data/scripture_batch.json ] && head -c 60 data/scripture_batch.json && echo
+          # A Weekly update run may have collected (deleted) the old batch file meanwhile: keep this run's files then.
+          for i in 1 2 3 4; do
+            git pull --rebase --autostash -X theirs origin main || { git add -A data/scripture.json site/scripture.json data/sermons.json; [ -e data/scripture_batch.json ] && git add data/scripture_batch.json; GIT_EDITOR=true git rebase --continue; }
+            git push && break; sleep 15
+          done
