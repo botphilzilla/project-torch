@@ -52,6 +52,7 @@ jobs:
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only && !inputs.no_views)
         run: |
           python scripts/topics.py || echo "topic channel lookup failed"
+          python scripts/find_channels.py --apply || echo "channel apply failed"
           python scripts/resolve.py && python scripts/fetch.py
       - name: Look up new artist photos
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)

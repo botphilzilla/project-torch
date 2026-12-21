@@ -1,0 +1,164 @@
+"""Find a YouTube channel for every artist who has none yet (Philip, Dec 21): their own channel, even a small one,
+or else their auto-made "Artist - Topic" channel (YouTube Music).
+
+Same-name mix-ups (like the two Bodies) are the danger, so a channel is only accepted when it is verified:
+- its name is the artist's name (optionally "- Topic", "Music", "Official", "VEVO", "TV"), and
+- at least one of its songs matches a song from the artist's Deezer catalog (top tracks of the Deezer artist with
+  that exact name). Artists Deezer doesn't know are left for later; nothing is guessed.
+The matched Deezer id is saved too (data/disco_dz.json), so the discography fills in.
+
+Results: data/artist_channels.csv (key,channel_id,kind,title,checked). kind = own | topic | - (none found, tried
+again after 30 days). `python scripts/find_channels.py --apply` copies found channels into data/artists.csv
+(only for artists still without one); the nightly update runs that before the snapshot.
+Fix by hand: set kind to "-" and channel_id empty to block a wrong match, or put the right channel id in.
+"""
+import csv, json, os, re, sys, time, urllib.parse, urllib.request
+from datetime import date, timedelta
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from discover import get, yt_channels  # noqa: E402
+from build import core  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "data/artist_channels.csv"
+ARTS = ROOT / "data/artists.csv"
+COLS = ["key", "channel_id", "kind", "title", "checked"]
+BUDGET = int(os.environ.get("CHANNELS_BUDGET", "150"))
+MAX_SECONDS = int(os.environ.get("CHANNELS_SECONDS", "900"))
+RETRY_DAYS = 30
+SUFFIX = ("", "topic", "music", "official", "officialmusic", "vevo", "tv", "oficial")
+
+
+def nrm(s):
+    import unicodedata
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def dz(path):
+    try:
+        j = json.loads(urllib.request.urlopen(urllib.request.Request("https://api.deezer.com" + path, headers={"User-Agent": "TorchCharts/1.0"}), timeout=25).read())
+    except Exception:
+        return None
+    time.sleep(0.15)
+    return j
+
+
+def feed_titles(cid):
+    out = []
+    for q in (f"playlist_id=UULF{cid[2:]}", f"playlist_id=UULP{cid[2:]}", f"channel_id={cid}"):
+        x = get("https://www.youtube.com/feeds/videos.xml?" + q)
+        if x:
+            out += [re.sub(r"&amp;", "&", t) for t in re.findall(r"<entry>.*?<title>([^<]*)</title>", x, re.S)]
+        if len(out) >= 30:
+            break
+    return out
+
+
+def load():
+    return {r["key"]: r for r in csv.DictReader(open(OUT, encoding="utf-8"))} if OUT.exists() else {}
+
+
+def save(rows):
+    with open(OUT, "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=COLS)
+        w.writeheader()
+        for k in sorted(rows):
+            w.writerow({c: rows[k].get(c, "") for c in COLS})
+
+
+def apply():
+    found = {k: r for k, r in load().items() if r.get("kind") in ("own", "topic") and re.fullmatch(r"UC[\w-]{22}", r.get("channel_id", ""))}
+    with open(ARTS, encoding="utf-8") as f:
+        rd = csv.DictReader(f)
+        cols, rows = rd.fieldnames, list(rd)
+    used = {r["channel_id"] for r in rows if r["channel_id"]}
+    n = 0
+    for r in rows:
+        x = found.get(r["key"])
+        if x and not r["channel_id"] and x["channel_id"] not in used:
+            r["channel_id"] = x["channel_id"]
+            r["channel_url"] = "https://www.youtube.com/channel/" + x["channel_id"]
+            used.add(x["channel_id"])
+            n += 1
+    if n:
+        with open(ARTS, "w", encoding="utf-8", newline="") as f:
+            w = csv.DictWriter(f, fieldnames=cols)
+            w.writeheader()
+            w.writerows(rows)
+    print(f"channels: {n} artists got a YouTube channel")
+
+
+def main():
+    arts = [r for r in csv.DictReader(open(ARTS, encoding="utf-8")) if not r["channel_id"] and not r.get("hub")]
+    used = {r["channel_id"] for r in csv.DictReader(open(ARTS, encoding="utf-8")) if r["channel_id"]}
+    old = load()
+    dzp = ROOT / "data/disco_dz.json"
+    DZ = json.loads(dzp.read_text(encoding="utf-8")) if dzp.exists() else {}
+    cutoff = (date.today() - timedelta(days=RETRY_DAYS)).isoformat()
+    todo = [a for a in arts if a["key"] not in old or (old[a["key"]].get("kind") == "-" and old[a["key"]].get("checked", "") < cutoff)]
+    t0, tried, found = time.time(), 0, 0
+    for a in todo:
+        if tried >= BUDGET or time.time() - t0 > MAX_SECONDS:
+            break
+        name = a["artist"]
+        tried += 1
+        rec = {"key": a["key"], "channel_id": "", "kind": "-", "title": "", "checked": date.today().isoformat()}
+        # 1. The artist's songs, from Deezer (exact name; exact capitals first)
+        r = dz("/search/artist?" + urllib.parse.urlencode({"q": name, "limit": 10}))
+        if r is None:
+            print("channels: Deezer unreachable, stopping")
+            break
+        hits = [h for h in (r.get("data") or []) if nrm(h.get("name")) == nrm(name)]
+        hits.sort(key=lambda h: (h.get("name") != name, -(h.get("nb_fan") or 0)))
+        songs, dzid = {}, None
+        for h in hits[:3]:
+            t = dz(f"/artist/{h['id']}/top?limit=50") or {}
+            ts = {core({"a": name, "t": x.get("title", "")}) for x in t.get("data") or []}
+            ts.discard("")
+            if ts:
+                songs[h["id"]] = ts
+        if not songs:
+            old[a["key"]] = rec
+            continue
+        # 2. YouTube channels with the artist's name: own channel first, then the Topic channel
+        best = None
+        for q in (name, name + " - Topic"):
+            res = yt_channels(q)
+            if res is None:
+                print("channels: YouTube search unavailable, stopping")
+                save(old)
+                return
+            for cid, title, subs in res:
+                if cid in used:
+                    continue
+                tn = nrm(title)
+                if not any(tn == nrm(name) + s for s in SUFFIX):
+                    continue
+                kind = "topic" if tn.endswith("topic") else "own"
+                own = {core({"a": name, "t": t}) for t in feed_titles(cid)}
+                own.discard("")
+                m = [i for i, ts in songs.items() if own & ts]
+                if m:
+                    cand = (kind == "own", subs, cid, title, m[0])
+                    if not best or cand > best:
+                        best = cand
+            if best and best[0]:
+                break  # own channel verified: no need for the Topic search
+            time.sleep(0.8)
+        if best:
+            rec.update({"channel_id": best[2], "kind": "own" if best[0] else "topic", "title": best[3]})
+            used.add(best[2])
+            if not (DZ.get(a["key"]) or {}).get("dz"):
+                DZ[a["key"]] = {"t": date.today().isoformat(), "dz": best[4]}
+            found += 1
+        old[a["key"]] = rec
+    save(old)
+    dzp.write_text(json.dumps(DZ, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+    have = sum(1 for r in old.values() if r.get("kind") in ("own", "topic"))
+    print(f"channels: checked {tried}, verified {found} new; {have} found so far; {len(todo) - tried} left to check")
+
+
+if __name__ == "__main__":
+    apply() if "--apply" in sys.argv else main()

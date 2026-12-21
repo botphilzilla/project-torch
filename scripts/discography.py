@@ -8,7 +8,8 @@ fall back to search links on the site.
 Each run works for a limited time: artists on this week's charts first, then everyone else with a Deezer id,
 refreshing each artist about once a month.
 """
-import json, os, re, time, unicodedata, urllib.parse, urllib.request
+import json, os, re, threading, time, unicodedata, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
 
@@ -48,16 +49,26 @@ def get(url, tries=3):
     return None
 
 
+_rl = threading.Lock()
+_next = [0.0]
+
+
 def dz(path):
-    j = get("https://api.deezer.com" + path)
-    time.sleep(0.13)
-    return j
+    # Deezer allows 50 requests per 5 seconds: space calls to ~8 a second across all threads.
+    with _rl:
+        w = _next[0] - time.time()
+        if w > 0:
+            time.sleep(w)
+        _next[0] = max(time.time(), _next[0]) + 0.125
+    return get("https://api.deezer.com" + path)
 
 
 def fetch_artist(dzid, name):
     al = dz(f"/artist/{dzid}/albums?limit=200")
     if al is None:
         return None
+    if not isinstance(al.get("data"), list):
+        return "retry"  # Deezer answered with an error: try this artist again later, don't save an empty list
     rel = []
     seen = set()
     for x in al.get("data") or []:
@@ -70,8 +81,9 @@ def fetch_artist(dzid, name):
                     "c": x.get("md5_image") or ""})
     rel.sort(key=lambda r: r["d"], reverse=True)
     rel = rel[:120]
-    for r in rel:
-        d = dz(f"/album/{r['id']}")
+    with ThreadPoolExecutor(6) as ex:
+        details = list(ex.map(lambda r: dz(f"/album/{r['id']}"), rel))
+    for r, d in zip(rel, details):
         if d is None:
             return None
         if not d:
@@ -177,6 +189,8 @@ def main():
         if rel is None:
             print("discography: Deezer unreachable, stopping")
             break
+        if rel == "retry":
+            continue
         if not rel:
             empties += 1
             if empties >= 25:

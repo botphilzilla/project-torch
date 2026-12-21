@@ -5,20 +5,20 @@ name: Discography backfill
 # then just keeps them fresh. The site picks the files up on the next deploy.
 on:
   schedule:
-    - cron: "20 */3 * * *"
+    - cron: "20 * * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
 
 concurrency:
-  group: update
+  group: disco
   cancel-in-progress: false
 
 jobs:
   disco:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,9 +26,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: YouTube channels for artists who have none (verified against their Deezer songs)
+        env:
+          CHANNELS_SECONDS: "900"
+          CHANNELS_BUDGET: "200"
+        run: python scripts/find_channels.py || echo "channel finder failed"
       - name: Discography (Deezer albums + Songlink listen links)
         env:
-          DISCO_SECONDS: "1800"
+          DISCO_SECONDS: "2700"
           DISCO_SEARCH: "600"
           DISCO_LINKS: "150"
         run: python scripts/discography.py || echo "discography failed"
@@ -38,7 +43,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add site/disco site/disco_index.json data/disco_dz.json site/appears.json
+          git add site/disco site/disco_index.json data/disco_dz.json site/appears.json data/artist_channels.csv
           git diff --cached --quiet && exit 0
           git commit -m "Discography backfill $(date -u +%F' '%H:%M)"
           git pull --rebase --autostash -X theirs origin main
