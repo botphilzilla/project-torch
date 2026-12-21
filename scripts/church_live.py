@@ -29,6 +29,10 @@ def get(url, raw=False):
 def churches():
     """church key -> YouTube channel id, from outlets.csv and the newest outlet snapshot."""
     rows = [r for r in csv.DictReader((ROOT / "data/outlets.csv").open(encoding="utf-8")) if r.get("section") == "churches"]
+    # Directory-only churches (no weekly livestream found) are listed but not watched for live streams.
+    dp = ROOT / "data/church_directory_only.txt"
+    dir_only = {l.strip() for l in dp.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if dp.exists() else set()
+    rows = [r for r in rows if r["key"] not in dir_only]
     US.update(r["key"] for r in rows if r.get("country") == "United States")
     out = {r["key"]: r["youtube"].strip() for r in rows if r.get("youtube", "").strip().startswith("UC")}
     snaps = sorted((ROOT / "data/outlet_snapshots").glob("*.json"))
