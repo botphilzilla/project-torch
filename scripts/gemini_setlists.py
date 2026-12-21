@@ -64,8 +64,17 @@ def yt_status(ids):
             m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", x["contentDetails"].get("duration", ""))
             d = sum(int(v or 0) * k for v, k in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0
             st = x["status"]
-            out[x["id"]] = (st.get("privacyStatus") == "public" and st.get("uploadStatus") == "processed"
-                            and x["snippet"].get("liveBroadcastContent") == "none", d, x["snippet"].get("title", ""))
+            # "gone" = private/unlisted (skip for good); "wait" = public but YouTube is still processing the
+            # ended stream (duration 0, not processed yet, or still live): try again on a later run.
+            if st.get("privacyStatus") != "public":
+                state = "gone"
+            elif st.get("uploadStatus") == "processed" and x["snippet"].get("liveBroadcastContent") == "none" and d:
+                state = "ok"
+            else:
+                state = "wait"
+            out[x["id"]] = (state, d, x["snippet"].get("title", ""))
+        for v in ids[i:i + 50]:
+            out.setdefault(v, ("gone", 0, ""))  # not returned = deleted or private
     return out
 
 
@@ -161,11 +170,14 @@ def main():
                                            headers={"User-Agent": "TORCH charts (https://torchcharts.com)"})
                 t = json.loads(urllib.request.urlopen(r, timeout=20).read()).get("title", "")
                 h = hist[v]
-                stat[v] = (True, int((iso(h["e"]) - iso(h["s"])).total_seconds()), t)
+                stat[v] = ("ok", int((iso(h["e"]) - iso(h["s"])).total_seconds()), t)
             except Exception as e:  # noqa: BLE001
                 code = getattr(e, "code", 0)
-                if code in (401, 403, 404):
-                    stat[v] = (False, 0, "")
+                if code in (403, 404):  # 401 = public but embedding is off, which Gemini can still read
+                    stat[v] = ("gone", 0, "")
+                elif code == 401:
+                    h = hist[v]
+                    stat[v] = ("ok", int((iso(h["e"]) - iso(h["s"])).total_seconds()), "")
                 else:
                     print(f"  oEmbed check failed for {v}: {e}; tried again next run")
     spent = 0
@@ -173,8 +185,11 @@ def main():
         h = hist[v]
         if v not in stat:
             continue
-        ok, dur, title = stat[v]
-        if not ok or not dur:
+        state, dur, title = stat[v]
+        if state == "wait":
+            print(f"  {h['k']} {v}: YouTube still processing the stream, tried again next run")
+            continue
+        if state != "ok" or not dur:
             done[v] = {"at": now.strftime("%F"), "n": "skip: not public on YouTube"}
             print(f"  {h['k']} {v}: not public, skipped")
             continue
