@@ -1,0 +1,183 @@
+"""Songs sung in church livestreams, read by Gemini from the stream itself (Philip, Dec 21).
+
+After a church's livestream ends (scripts/church_live.py saves start/end in the live branch history.json), Gemini
+2.5 Flash watches the public YouTube video at a low frame rate and low resolution: the first hour plus the last
+20 minutes, where the worship sets are. It returns each song that is actually sung, with the second it starts.
+Results go to data/church_gemini_setlists.json in the same shape as data/church_report_setlists.json, and
+scripts/church_songs.py adds them to the Sung in Church chart. Only titles and times are kept: never lyrics,
+captions or the video.
+
+Free checks first, so Gemini is only paid for when needed:
+- the stream must have ended at least 45 minutes ago and be 20+ minutes long (not a 24/7 loop);
+- YouTube must still show it as public and processed (11 of 45 Dec 20 streams went private within hours);
+- a video whose description or chapters already list 3+ songs (data/church_songs.json) is skipped;
+- one stream per church per day (the one most people watched), at most GEMINI_MAX streams a run.
+
+Needs GEMINI_API_KEY and YOUTUBE_API_KEY. Usage: python scripts/gemini_setlists.py <live folder> [video id ...]
+"""
+import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+GKEY = os.environ.get("GEMINI_API_KEY", "").strip()
+YKEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
+MODEL = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+MAXN = int(os.environ.get("GEMINI_MAX", "12"))
+FIRST, LAST = 3600, 1200  # seconds read from the start and from the end
+OUT = ROOT / "data/church_gemini_setlists.json"
+DONE = ROOT / "data/church_gemini_done.json"  # video -> {"at", "n" songs or "skip" reason, "tok" tokens}
+PROMPT = """This is part of a church service livestream (the part starts at {off} seconds into the video).
+List every song that is actually sung or performed live by the worship team, choir or congregation in this part:
+worship songs, hymns, Christmas carols, gospel songs, special music. Do NOT include background or walk-in music
+played from a recording, music under a prayer or announcement, or songs that are only mentioned in the sermon.
+For each song give the song's real, commonly known title (not a line of lyrics unless that is the title),
+the original artist or writer if you are confident (else ""), and the second IN THE WHOLE VIDEO where the singing
+of that song starts (add {off} to the time within this part). If you are not sure a song was sung, leave it out.
+If no songs are sung in this part, return an empty list."""
+SCHEMA = {"type": "ARRAY", "items": {"type": "OBJECT", "properties": {
+    "title": {"type": "STRING"}, "artist": {"type": "STRING"}, "start": {"type": "INTEGER"}},
+    "required": ["title", "start"]}}
+
+
+def load(p, e):
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else e
+
+
+def iso(s):
+    return datetime.fromisoformat(s.replace("Z", "+00:00"))
+
+
+def yt_status(ids):
+    """video id -> (public and processed?, duration seconds, title, published day)."""
+    out = {}
+    for i in range(0, len(ids), 50):
+        q = urllib.parse.urlencode({"part": "status,contentDetails,snippet", "id": ",".join(ids[i:i + 50]), "key": YKEY})
+        try:
+            j = json.loads(urllib.request.urlopen("https://www.googleapis.com/youtube/v3/videos?" + q, timeout=20).read())
+        except Exception as e:  # noqa: BLE001
+            print("  videos.list failed", e)
+            continue
+        for x in j.get("items", []):
+            m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", x["contentDetails"].get("duration", ""))
+            d = sum(int(v or 0) * k for v, k in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0
+            st = x["status"]
+            out[x["id"]] = (st.get("privacyStatus") == "public" and st.get("uploadStatus") == "processed"
+                            and x["snippet"].get("liveBroadcastContent") == "none", d, x["snippet"].get("title", ""))
+    return out
+
+
+def ask(vid, off, end):
+    body = {"contents": [{"parts": [
+        {"fileData": {"fileUri": "https://www.youtube.com/watch?v=" + vid, "mimeType": "video/*"},
+         "videoMetadata": {"startOffset": f"{off}s", "endOffset": f"{end}s", "fps": 0.2}},
+        {"text": PROMPT.format(off=off)}]}],
+        "generationConfig": {"mediaResolution": "MEDIA_RESOLUTION_LOW", "temperature": 0.1,
+                             "responseMimeType": "application/json", "responseSchema": SCHEMA,
+                             "thinkingConfig": {"thinkingBudget": 1024}}}
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+    req = urllib.request.Request(url, data=json.dumps(body).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": GKEY})
+    for t in range(3):
+        try:
+            j = json.loads(urllib.request.urlopen(req, timeout=600).read())
+            break
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode("utf-8", "ignore")[:300]
+            if e.code in (429, 500, 503) and t < 2:
+                time.sleep(30 * (t + 1))
+                continue
+            raise RuntimeError(f"{e.code} {msg}") from None
+    tok = j.get("usageMetadata", {}).get("totalTokenCount", 0)
+    txt = "".join(p.get("text", "") for p in (j.get("candidates") or [{}])[0].get("content", {}).get("parts", []))
+    try:
+        songs = json.loads(txt or "[]")
+    except ValueError:
+        songs = []
+    return [s for s in songs if isinstance(s, dict) and str(s.get("title", "")).strip()], tok
+
+
+def tidy(t):
+    t = re.sub(r"\s+", " ", str(t)).strip(" \"'“”-–")
+    return t[:120]
+
+
+def main():
+    if not GKEY or not YKEY:
+        print("gemini setlists: no GEMINI_API_KEY / YOUTUBE_API_KEY, skipped")
+        return
+    live = Path(sys.argv[1] if len(sys.argv) > 1 else ROOT / "live")
+    only = sys.argv[2:]
+    hist = load(live / "history.json", {})
+    out, done = load(OUT, {}), load(DONE, {})
+    known = load(ROOT / "data/church_songs.json", {})
+    now = datetime.now(timezone.utc)
+    skip = set()
+    sk = ROOT / "data/outlet_skip.txt"
+    if sk.exists():
+        skip = {l.strip() for l in sk.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")}
+    # Candidates: ended streams from the last 7 days, not done yet; one per church per Central day (most watched)
+    best = {}
+    for v, h in hist.items():
+        if only and v not in only:
+            continue
+        if not only and (v in done or v in out or not h.get("e") or h.get("k") in skip):
+            continue
+        if not h.get("e"):
+            continue
+        e, s = iso(h["e"]), iso(h.get("s") or h["e"])
+        if not only and (e > now - timedelta(minutes=45) or e < now - timedelta(days=7)):
+            continue
+        if (e - s).total_seconds() < 1200:
+            done[v] = {"at": now.strftime("%F"), "n": "skip: shorter than 20 minutes"}
+            continue
+        if len((known.get(v) or {}).get("s", [])) >= 3:
+            done[v] = {"at": now.strftime("%F"), "n": "skip: description already lists the songs"}
+            continue
+        day = (s - timedelta(hours=6)).strftime("%F")
+        cur = best.get((h["k"], day))
+        if not cur or h.get("pk", 0) > hist[cur].get("pk", 0):
+            best[(h["k"], day)] = v
+    cand = sorted(best.values(), key=lambda v: hist[v].get("e", ""), reverse=True)[:MAXN]
+    print(f"gemini setlists: {len(cand)} streams to read")
+    stat = yt_status(cand) if cand else {}
+    spent = 0
+    for v in cand:
+        h = hist[v]
+        ok, dur, title = stat.get(v, (False, 0, ""))
+        if not ok or not dur:
+            done[v] = {"at": now.strftime("%F"), "n": "skip: not public on YouTube"}
+            print(f"  {h['k']} {v}: not public, skipped")
+            continue
+        parts = [(0, min(FIRST, dur))]
+        if dur > FIRST + 300:
+            parts.append((max(FIRST, dur - LAST), dur))
+        songs, tok = [], 0
+        try:
+            for a, b in parts:
+                got, t = ask(v, a, b)
+                tok += t
+                for x in got:
+                    st = int(x.get("start") or 0)
+                    if a - 60 <= st <= b + 60:
+                        songs.append([tidy(x["title"]), tidy(x.get("artist", "")), "", st])
+        except RuntimeError as e:
+            print(f"  {h['k']} {v}: Gemini error {e}")
+            continue  # tried again next run
+        spent += tok
+        seen, clean = set(), []
+        for x in sorted(songs, key=lambda x: x[3]):
+            k = re.sub(r"[^a-z0-9]", "", x[0].lower())
+            if k and k not in seen:
+                seen.add(k)
+                clean.append(x)
+        if clean:
+            out[v] = {"k": h["k"], "p": (iso(h["s"]) - timedelta(hours=6)).strftime("%F"), "t": title or h.get("t", ""), "s": clean, "src": "gemini"}
+        done[v] = {"at": now.strftime("%F"), "n": len(clean), "tok": tok}
+        print(f"  {h['k']} {v}: {len(clean)} songs ({tok} tokens): " + "; ".join(f"{x[0]} @{x[3]}s" for x in clean))
+    OUT.write_text(json.dumps(out, ensure_ascii=False, sort_keys=True, indent=0), encoding="utf-8")
+    DONE.write_text(json.dumps(done, sort_keys=True, indent=0), encoding="utf-8")
+    print(f"gemini setlists: {spent} tokens this run")
+
+
+if __name__ == "__main__":
+    main()

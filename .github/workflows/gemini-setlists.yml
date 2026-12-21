@@ -1,0 +1,54 @@
+name: Livestream songs (Gemini)
+
+# Philip (Dec 21): after a church livestream ends, Gemini 2.5 Flash reads the first hour and the last 20 minutes
+# (low frame rate, low resolution) and lists the songs sung with start times -> data/church_gemini_setlists.json,
+# which the Sung in Church chart picks up on the next site update. Free checks run first (see the script).
+on:
+  schedule:
+    - cron: "25 * * * 0,1"
+    - cron: "25 */3 * * 2-6"
+  workflow_dispatch:
+    inputs:
+      videos:
+        description: "Only these video ids (space separated), e.g. for a test"
+        default: ""
+      max:
+        description: "Most streams to read this run"
+        default: "12"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gemini
+  cancel-in-progress: false
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Livestream history from the live branch
+        run: |
+          mkdir -p live
+          git fetch -q --depth 1 origin live && git show origin/live:history.json > live/history.json || echo "{}" > live/history.json
+      - name: Ask Gemini which songs were sung
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          GEMINI_MAX: ${{ inputs.max || '12' }}
+        run: python scripts/gemini_setlists.py live ${{ inputs.videos }}
+      - name: Save
+        run: |
+          git config user.name "torch-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/church_gemini_setlists.json data/church_gemini_done.json
+          git diff --cached --quiet && exit 0
+          git commit -qm "Livestream songs (Gemini) $(date -u +%FT%H:%MZ) [skip ci]"
+          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 7; done

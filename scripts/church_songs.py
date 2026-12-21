@@ -175,8 +175,10 @@ def main():
         else:
             log.pop(vid, None)
     # Setlists from reports Philip shares (scripts/church_report.py checks every video first)
-    rep = ROOT / "data/church_report_setlists.json"
-    if rep.exists():
+    # ... and songs Gemini heard in livestreams (scripts/gemini_setlists.py)
+    for rep in (ROOT / "data/church_report_setlists.json", ROOT / "data/church_gemini_setlists.json"):
+        if not rep.exists():
+            continue
         for vid, e in json.loads(rep.read_text(encoding="utf-8")).items():
             if e["k"] not in ch:
                 continue
