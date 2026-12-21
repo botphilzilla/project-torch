@@ -36,6 +36,7 @@ jobs:
       - name: Discogs + MusicBrainz releases Deezer doesn't have
         env:
           DISCOGS_SECONDS: "1100"
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
         run: python scripts/discogs.py || echo "discogs failed"
       - name: Save
         run: |

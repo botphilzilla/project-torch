@@ -33,7 +33,7 @@ LAST = [0.0]
 def get(path, **q):
     q["fmt"] = "json"
     u = "https://musicbrainz.org/ws/2/" + path + "?" + urllib.parse.urlencode(q)
-    for a in range(4):
+    for a in range(6):
         wait = 1.1 - (time.time() - LAST[0])
         if wait > 0:
             time.sleep(wait)
@@ -44,7 +44,7 @@ def get(path, **q):
             if e.code == 404:
                 return None
             print(f"  HTTP {e.code} for {u[:90]}: {e.read()[:160]!r}")
-            time.sleep(5 * (a + 1))
+            time.sleep(30 * (a + 1) if e.code == 503 else 5 * (a + 1))  # 503 = MusicBrainz busy / rate limit
         except Exception as e:  # noqa: BLE001
             print(f"  {type(e).__name__} {e} for {u[:90]}")
             time.sleep(5 * (a + 1))

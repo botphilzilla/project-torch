@@ -24,6 +24,7 @@ UA = "TorchChartsBot/1.0 +https://torchcharts.com"
 SECONDS = int(os.environ.get("DISCOGS_SECONDS", "1200"))
 XR = ROOT / "site/xr"
 LAST = [0.0]
+TOKEN = os.environ.get("DISCOGS_TOKEN", "")  # optional personal token: 60 calls a minute and fewer blocks
 
 
 def load(p, d):
@@ -35,12 +36,12 @@ def load(p, d):
 
 def get(u):
     for a in range(4):
-        wait = 2.6 - (time.time() - LAST[0])  # 25 a minute without a login
+        wait = (1.1 if TOKEN else 2.6) - (time.time() - LAST[0])  # 60 a minute with a token, 25 without
         if wait > 0:
             time.sleep(wait)
         LAST[0] = time.time()
         try:
-            return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=30).read())
+            return json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA, **({"Authorization": "Discogs token=" + TOKEN} if TOKEN else {})}), timeout=30).read())
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
