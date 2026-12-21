@@ -284,6 +284,12 @@ def main():
     arts = artists()
     cache = load(OUT, {})
     fresh = cache.get("updated") and (date.today() - date.fromisoformat(cache["updated"])).days < 7 and "--facts" not in sys.argv
+    tp = ROOT / "data/wiki_titles.csv"
+    if fresh and tp.exists():  # newly researched artists with a Wikipedia page: match them now, not next week
+        keys = {a["key"] for a in arts}
+        with open(tp, newline="", encoding="utf-8") as f:
+            if any(r["key"] in keys and r["key"] not in (cache.get("qid") or {}) for r in csv.DictReader(f)):
+                fresh = False
     if not fresh:
         qmap = match(arts, cache)
         f = facts(qmap)

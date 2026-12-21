@@ -37,6 +37,8 @@ jobs:
           DISCO_SEARCH: "600"
           DISCO_LINKS: "150"
         run: python scripts/discography.py || echo "discography failed"
+      - name: Right artist? Check no-channel discographies against MusicBrainz (via Wikidata)
+        run: python scripts/disco_verify.py || echo "disco verify failed"
       - name: Features (songs each artist appears on)
         if: always()
         run: python scripts/appears.py || echo "appears failed"
@@ -45,7 +47,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add site/disco site/disco_index.json data/disco_dz.json site/appears.json data/artist_channels.csv
+          git add site/disco site/disco_index.json data/disco_dz.json site/appears.json data/artist_channels.csv data/disco_fix.csv data/disco_verify.json
           git diff --cached --quiet && exit 0
           git commit -m "Discography backfill $(date -u +%F' '%H:%M)"
           git pull --rebase --autostash -X theirs origin main
