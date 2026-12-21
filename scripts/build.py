@@ -310,7 +310,7 @@ def main():
                 else:
                     if age <= 365:
                         total += v["v"]
-                    if age <= 45:
+                    if True:  # every song counts here too (Philip, Dec 21): no 45-day cap before the first weekly close
                         songs.append({**base, **xm(v), "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": None, "d": age, "p": v["p"], "sc": round(v["v"] / age)})
                 n += 1
                 if not best or v["v"] > best["v"]:
