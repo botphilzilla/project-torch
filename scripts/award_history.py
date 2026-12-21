@@ -448,6 +448,8 @@ def scrape():
             es = parse_covenant(h)
         else:
             es = parse_ceremony_page(h, ceremony_year(title, h), catrx)
+            if show in ("GRAMMY", "Latin GRAMMY"):  # their gospel/Christian categories come from the category pages
+                es = [e for e in es if e.get("x")]
         n = 0
         for e in es:
             if not e["y"] or len(norm(e["n"])) < 2 or re.fullmatch(r"(?i)n/?a|tba|tbd|none|various( artists)?|winner|nominees?", e["n"].strip()):
