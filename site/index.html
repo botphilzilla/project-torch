@@ -2104,11 +2104,11 @@ const SBG=[['',[['home','Home','home'],['search','Search','search'],['feed','My 
  ['Charts',[['songs','Hot 100','chart'],['artists','Top artists','mic'],['rising','Rising','trend'],['new','New releases','spark'],['videos','Videos','play'],['buzz','Buzz','flame'],['countries','Countries','globe']]],
  ['Faith',[['bible','Bible','book'],['churches','Churches','church'],['churchsongs','Church songs','note'],['hymns','Hymns','note']]],
  ['Media',[['news','News','news'],['podcasts','Podcasts','mic'],['creators','Creators','cam'],['events','Events','ticket']]],
- ['Industry & more',[['producers','Producers','sliders'],['labels','Labels','disc'],['pulse','Pulse','pulse'],['versus','Versus','vs'],['symbols','Records','trophy'],['games','Games','game']]]];
+ ['Industry & more',[['producers','Producers','sliders'],['labels','Labels','disc'],['pulse','Pulse','pulse'],['versus','Versus','vs'],['symbols','Chart records','trophy'],['games','Games','game']]]];
 /* Phone More sheet: hub tiles in three groups. */
 const MOB=[['Charts',[['songs','Hot 100','chart'],['artists','Artists','mic'],['rising','Rising','trend'],['new','New','spark'],['videos','Videos','play'],['buzz','Buzz','flame'],['countries','Countries','globe']]],
  ['Faith',[['bible','Bible','book'],['churches','Churches','church'],['churchsongs','Sung in Church','note'],['hymns','Hymns','note']]],
- ['Media & more',[['news','News','news'],['podcasts','Podcasts','mic'],['events','Events','ticket'],['creators','Creators','cam'],['producers','Producers','sliders'],['labels','Labels','disc'],['pulse','Pulse','pulse'],['versus','Versus','vs'],['symbols','Records','trophy'],['games','Games','game']]]];
+ ['Media & more',[['news','News','news'],['podcasts','Podcasts','mic'],['events','Events','ticket'],['creators','Creators','cam'],['producers','Producers','sliders'],['labels','Labels','disc'],['pulse','Pulse','pulse'],['versus','Versus','vs'],['symbols','Chart records','trophy'],['games','Games','game']]]];
 const sbIco=k=>`<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${SBI[k]||''}</svg>`;
 (()=>{const a=document.createElement('aside');a.className='side';a.id='side';a.setAttribute('aria-label','Sections');
  a.innerHTML=SBG.map(([g,l],gi)=>(g?`<div class="sbh">${g}</div>`:'')+`<div class="sbg${gi>=2?' two':''}">`+l.map(([v,t,i,d,sub])=>sub?`<a class="sbsub" href="#${v}" data-v="${v}"><span><b>↳ ${t}</b></span></a>`:`<a href="#${v}" data-v="${v}"><i class="sbx">${sbIco(i)}</i><span><b>${t}</b></span></a>`).join('')+'</div>').join('');
