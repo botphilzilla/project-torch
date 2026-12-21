@@ -1,557 +1,234 @@
 {
  "t": "2026-12-21",
  "mixed": {
-  "cadia": {
-   "kept": 1,
-   "dropped": 4,
-   "dropped_titles": [
-    "Masa Romansa",
-    "Asmara Sesaat",
-    "Sempat Hampir",
-    "I'm Luving it"
-   ]
-  },
-  "dasthenomad": {
-   "kept": 19,
-   "dropped": 31,
-   "dropped_titles": [
-    "Dissonance",
-    "Last Days (feat. Joshua Kriese & YUNGN)",
-    "Wasn't Easy",
-    "ON 'EM (feat. mica, Johnny The Light Bearer & YUNGN)",
-    "Armored Truck",
-    "No Gahenna, Pt. 1 (feat. Kvesselmusic, Charlie Carbone & YUNGN)",
-    "Locked In Pt. 2 (feat. Lyrical_Levite & BTB Jxsh)",
-    "Love To Party (feat. Xay Hill)",
-    "RIP (feat. Craig Wallace & Eyejaykay)",
-    "ETERNAL CEPHALECTOMY (feat. KXINGXCLUTXCH & Zippy)",
-    "Eternally (feat. YUNGN)",
-    "No Time Outs"
-   ]
-  },
-  "deadsilence": {
-   "kept": 5,
-   "dropped": 29,
-   "dropped_titles": [
-    "Soulection",
-    "Hustle In My Dna",
-    "Shaolin Nights",
-    "The Last Days",
-    "Fasho (feat. LayLo)",
-    "The Uplift, Pt. 2",
-    "The Uplift",
-    "Forgive Me",
-    "Everything's in The Way",
-    "Rollercoaster Heart",
-    "Thru The Fire",
-    "ASHY"
-   ]
-  },
-  "derekjohnson": {
-   "kept": 7,
-   "dropped": 58,
-   "dropped_titles": [
-    "More Honkytonks",
-    "Leave Me Like This",
-    "Glad To Be Here",
-    "Never Seen Whiskey",
-    "What Her Heart Can't",
-    "Your Dog Thinks You Are",
-    "Bowtie",
-    "Any Other Girl",
-    "When I'm My Old Man",
-    "Honkytonk Itself",
-    "America's Back",
-    "Stayin' Gone"
-   ]
-  },
-  "ewellnetter": {
-   "kept": 3,
-   "dropped": 18,
-   "dropped_titles": [
-    "Ministry Over Music 3",
-    "MOREMPAC II",
-    "Elevate",
-    "Already (feat. Petey Rock)",
-    "I'm Moving",
-    "Old No Limit Cash Money",
-    "MOREMPAC",
-    "Run It (feat. 180 Slim)",
-    "Show Up (feat. Mouthpi3ce)",
-    "4KTV (feat. Bertrand McKinney)",
-    "Ministry Over Music",
-    "Sound 5"
-   ]
-  },
-  "ezra": {
-   "kept": 35,
-   "dropped": 85,
-   "dropped_titles": [
-    "Toc Toc",
-    "Heaven's Reboot (REMASTERED)",
-    "TV Light",
-    "Candy Cane Chains",
-    "Lu Nami",
-    "Body Language",
-    "Holnap",
-    "HOME",
-    "ETERNAL HALLOWEEN, Vol. 2",
-    "Store credit",
-    "Keep the hoodie",
-    "HOME"
-   ]
-  },
-  "fern": {
+  "danielson": {
    "kept": 15,
-   "dropped": 30,
-   "dropped_titles": [
-    "love u so.",
-    "Buenos Dias",
-    "Kahit Na Umulan (ASHTRAY SESSIONS)",
-    "Oh Yes",
-    "take it slow",
-    "Kahit Na Umulan",
-    "BRAND NU",
-    "PERSONA:2000",
-    "GILIW",
-    "IBALING",
-    "Still_In_My_Room",
-    "What’s Yo Name?"
-   ]
-  },
-  "flame": {
-   "kept": 7,
    "dropped": 27,
    "dropped_titles": [
-    "Extra Nos Music",
-    "Neo Ethos",
-    "Another Man's Shoes",
-    "This Is Christianity",
-    "Freedom Lessons",
-    "1525",
-    "Word And Water",
-    "DayBreak",
-    "Set My Sails",
-    "Extra Nos",
-    "Capes",
-    "Next"
+    "Libère-Moi",
+    "Draining",
+    "Stems from the Ground",
+    "Amsterdam (Higher + Reverb)",
+    "Amsterdam (Lower + Reverb)",
+    "Amsterdam",
+    "Mi camino",
+    "Budapest (Higher + Reverb)",
+    "Budapest (Lower + Reverb)",
+    "Budapest",
+    "Sweet Vibing",
+    "Chops & Changes"
    ]
   },
-  "foeva": {
+  "danjohnson": {
    "kept": 5,
-   "dropped": 16,
+   "dropped": 25,
    "dropped_titles": [
-    "Life Line (feat. FOEVA)",
-    "Fallin In Love",
-    "Write My Wrongs",
-    "Exotic",
-    "R.I.P",
-    "Need Me",
-    "W.T.M.O.L",
-    "Never Again",
-    "Will Ferrell (Chopped and Screwed)",
-    "Will Ferrell",
-    "Serve (feat. yokedbyGod)",
-    "Heel"
+    "The Storyteller: Dan Johnson Live from Marvin's Place",
+    "Ghost",
+    "Something To Say",
+    "Come Pick Me Up",
+    "Aperture",
+    "Salt Cedar Rebels II",
+    "Across the Moon",
+    "Mary Did You Know",
+    "Fighting Giants",
+    "Oh Danny Boy",
+    "Golden Heart",
+    "Louisiana Rain"
    ]
   },
-  "freewill": {
-   "kept": 5,
-   "dropped": 115,
+  "davidgarcia": {
+   "kept": 24,
+   "dropped": 74,
    "dropped_titles": [
-    "who am i",
-    "Electric Shocker",
-    "Inori (Prayer)",
-    "HEROES/CRY",
-    "THIS IS",
-    "Overload",
-    "Work That Body",
-    "Transmutation",
-    "THE MYSTERY",
-    "Gnosis",
-    "Breathe",
-    "Yo"
+    "Blanco & Negro",
+    "Pal Compa Yayo (Mariachi)",
+    "El Corazón de Yayo",
+    "A Mí Nadie Me Deja",
+    "Sagrada Mãe",
+    "Forever",
+    "BASIC",
+    "YOUR BODY",
+    "União de Natal (Live)",
+    "SUAVESONGO",
+    "All Over Me",
+    "Menina da Escola"
    ]
   },
-  "gravity": {
-   "kept": 8,
-   "dropped": 112,
+  "davidhodges": {
+   "kept": 10,
+   "dropped": 27,
    "dropped_titles": [
-    "Stephan’s Quintet",
-    "Сверхтекучесть",
-    "Cassiopeia",
-    "Body 2",
-    "ARTONAAD",
-    "Champion",
-    "Walls Of Jericho",
-    "3:16",
-    "Body",
-    "I FEEL LIKE!",
-    "TOO BAD",
-    "MIRROR"
+    "Songs For Grownups",
+    "A War Inside Of Me",
+    "I'm Not Ready Yet",
+    "Go It Alone",
+    "Weather For Climate",
+    "Nothing Good Will Ever Come From This",
+    "Maybe We'll Get To Come Back",
+    "Nobody Makes It Out Alive",
+    "You Will Be Loved",
+    "If You're Even Out There",
+    "I Smiled The Whole Time",
+    "The World That I Remembered"
    ]
   },
-  "guardian": {
-   "kept": 12,
-   "dropped": 47,
+  "jasonalvarez": {
+   "kept": 9,
+   "dropped": 17,
    "dropped_titles": [
-    "3 To Get Ready (English)",
-    "90 dB notifications",
-    "The Guide / The Path",
-    "Traveler",
-    "Wasteland",
-    "TRUST NO ONE",
-    "The Final Stone",
-    "合家欢 庆团圆",
-    "Fuck 5AM",
-    "Talking To Myself",
-    "Quantum Company",
-    "Remember"
+    "She Used 2 / I Wanna Show You Love",
+    "Feels So Different",
+    "Recuerdos",
+    "Confessions",
+    "Recuerdos",
+    "Jeff Hardy",
+    "Rockstar Girl",
+    "DNYL",
+    "Anything (Demo)",
+    "We'll Figure It Out",
+    "More",
+    "A Timeless Romance"
    ]
   },
-  "hylem": {
+  "jeffanderson": {
    "kept": 6,
-   "dropped": 15,
+   "dropped": 10,
    "dropped_titles": [
-    "GROW",
-    "THE EDGE",
-    "WEEKENDS",
-    "SET ME FREE",
-    "RALPH LAUREN",
-    "GIFTS",
-    "SOMEBODY ELSE",
-    "GON DIE (feat. Joseph Goulding)",
-    "so much more",
-    "Lose My Head",
-    "Lay Low",
-    "WIN (feat. Parris Chariz)"
+    "Sisu (Hype Mix)",
+    "Sisu",
+    "Found You (Stripped Version)",
+    "Found You",
+    "Moonshiners Lament",
+    "Thrilling",
+    "Cutoff Jeans",
+    "It Is What It Is",
+    "TV Dinner",
+    "Soldiers Home Road"
+   ]
+  },
+  "kelo": {
+   "kept": 40,
+   "dropped": 80,
+   "dropped_titles": [
+    "Lock Down",
+    "Igqom Lisiko",
+    "You Are My For Ever",
+    "Motions",
+    "MONEYLOVE",
+    "Kyyneleitä Säilössä",
+    "El loco de la mata de coco",
+    "Kelloween",
+    "4th Street (feat. FunkyBuddies)",
+    "Brother’s Keeper",
+    "Heartbreaks & Shadows",
+    "run it up (feat. bankmoneystein)"
    ]
   }
  },
  "off": {
-  "aaronrobinson": {
-   "old": 566814,
-   "releases": 14,
-   "videos": 57
+  "1timothy": {
+   "old": 137949762,
+   "releases": 16,
+   "videos": 16
   },
-  "adestefideles": {
-   "old": 458255,
+  "amandagrace": {
+   "old": 5749600,
+   "releases": 11,
+   "videos": 29
+  },
+  "beccabradley": {
+   "old": 7257584,
+   "releases": 10,
+   "videos": 45
+  },
+  "charmaine": {
+   "old": 242942,
+   "releases": 67,
+   "videos": 29
+  },
+  "hannahrose": {
+   "old": 1599464,
+   "releases": 48,
+   "videos": 29
+  },
+  "ilia": {
+   "old": 351146942,
+   "releases": 10,
+   "videos": 30
+  },
+  "isaacramos": {
+   "old": 49993022,
+   "releases": 9,
+   "videos": 27
+  },
+  "jag": {
+   "old": 110628,
+   "releases": 73,
+   "videos": 30
+  },
+  "jasmine": {
+   "old": 96366512,
    "releases": 6,
+   "videos": 72
+  },
+  "jessesmith": {
+   "old": 1020161,
+   "releases": 13,
+   "videos": 60
+  },
+  "jimmyjavier": {
+   "old": 10806350,
+   "releases": 6,
+   "videos": 178
+  },
+  "jonknox": {
+   "old": 5499173,
+   "releases": 7,
    "videos": 96
   },
-  "anthonybrown": {
-   "old": 4639145,
+  "josephsolomon": {
+   "old": 7041039,
+   "releases": 18,
+   "videos": 30
+  },
+  "jro": {
+   "old": 108482,
+   "releases": 19,
+   "videos": 65
+  },
+  "julieelias": {
+   "old": 2597491,
    "releases": 16,
-   "videos": 81
-  },
-  "avalon": {
-   "old": 430079651,
-   "releases": 70,
-   "videos": 30
-  },
-  "beanbag": {
-   "old": 242626,
-   "releases": 12,
-   "videos": 103
-  },
-  "benjamindube": {
-   "old": 73551,
-   "releases": 26,
-   "videos": 31
-  },
-  "btee": {
-   "old": 10939626,
-   "releases": 15,
-   "videos": 68
-  },
-  "cameronmoore": {
-   "old": 1434791,
-   "releases": 22,
-   "videos": 34
-  },
-  "cedric": {
-   "old": 287331,
-   "releases": 110,
-   "videos": 61
-  },
-  "celines": {
-   "old": 491709,
-   "releases": 46,
-   "videos": 295
-  },
-  "channel3": {
-   "old": 81499,
-   "releases": 29,
-   "videos": 48
-  },
-  "christian-edm": {
-   "old": 366593212,
-   "releases": 9,
-   "videos": 30
-  },
-  "christianray": {
-   "old": 1288023,
-   "releases": 29,
-   "videos": 127
-  },
-  "cjae": {
-   "old": 158688742,
-   "releases": 36,
-   "videos": 83
-  },
-  "credo": {
-   "old": 99236,
-   "releases": 42,
-   "videos": 37
-  },
-  "dalethompson": {
-   "old": 4817099,
-   "releases": 5,
-   "videos": 95
-  },
-  "danyork": {
-   "old": 5373494,
-   "releases": 11,
-   "videos": 33
-  },
-  "davidlcook": {
-   "old": 4866944,
-   "releases": 5,
-   "videos": 162
-  },
-  "dayoungdisciples": {
-   "old": 68389902,
-   "releases": 6,
-   "videos": 16
-  },
-  "dellybenson": {
-   "old": 10884728,
-   "releases": 7,
-   "videos": 577
-  },
-  "dicegamble": {
-   "old": 243347,
-   "releases": 8,
-   "videos": 31
-  },
-  "docbeats": {
-   "old": 93239422,
-   "releases": 13,
-   "videos": 99
-  },
-  "doe": {
-   "old": 190904,
-   "releases": 42,
-   "videos": 28
-  },
-  "dougwilliams": {
-   "old": 106367,
-   "releases": 13,
-   "videos": 26
-  },
-  "eins": {
-   "old": 74974962,
-   "releases": 58,
-   "videos": 79
-  },
-  "eline": {
-   "old": 120479552,
-   "releases": 21,
-   "videos": 62
-  },
-  "enoch": {
-   "old": 339376341,
-   "releases": 27,
-   "videos": 16
-  },
-  "fedel": {
-   "old": 1166579,
-   "releases": 43,
-   "videos": 70
-  },
-  "fused": {
-   "old": 489877,
-   "releases": 15,
-   "videos": 32
-  },
-  "gal": {
-   "old": 819798,
-   "releases": 120,
-   "videos": 34
-  },
-  "goodwill": {
-   "old": 794409,
-   "releases": 13,
    "videos": 19
   },
-  "knick": {
-   "old": 7527860,
-   "releases": 35,
-   "videos": 85
-  },
-  "lev": {
-   "old": 14596031,
-   "releases": 14,
-   "videos": 117
-  },
-  "marcy": {
-   "old": 116184382,
-   "releases": 28,
-   "videos": 68
-  },
-  "martyr": {
-   "old": 81546,
-   "releases": 73,
-   "videos": 58
-  },
-  "marv4mobeats": {
-   "old": 10551569,
-   "releases": 5,
-   "videos": 376
-  },
-  "mbnel": {
-   "old": 13370397,
-   "releases": 105,
-   "videos": 49
-  },
-  "metanoia": {
-   "old": 373959351,
-   "releases": 8,
-   "videos": 20
-  },
-  "nathanwagner": {
-   "old": 8035653,
+  "kangchan": {
+   "old": 5061845,
    "releases": 120,
-   "videos": 105
-  },
-  "paulclark": {
-   "old": 1068889,
-   "releases": 28,
-   "videos": 52
-  },
-  "philipanthony": {
-   "old": 1433450,
-   "releases": 5,
-   "videos": 232
-  },
-  "push": {
-   "old": 76450,
-   "releases": 27,
-   "videos": 26
-  },
-  "raid": {
-   "old": 12927209,
-   "releases": 11,
-   "videos": 74
-  },
-  "rocketboy": {
-   "old": 8653238,
-   "releases": 7,
-   "videos": 20
-  },
-  "ryanstevenson": {
-   "old": 180106027,
-   "releases": 8,
-   "videos": 280
-  },
-  "silvan": {
-   "old": 327973,
-   "releases": 103,
-   "videos": 280
-  },
-  "stephendevassy": {
-   "old": 5953708,
-   "releases": 43,
-   "videos": 18
-  },
-  "tau": {
-   "old": 172240157,
-   "releases": 20,
-   "videos": 257
-  },
-  "thehoax": {
-   "old": 100419,
-   "releases": 17,
-   "videos": 34
-  },
-  "thekingdom": {
-   "old": 59171,
-   "releases": 17,
-   "videos": 42
-  },
-  "thewhisnants": {
-   "old": 1197151,
-   "releases": 10,
-   "videos": 26
-  },
-  "toddballard": {
-   "old": 4075218,
-   "releases": 5,
-   "videos": 107
-  },
-  "toddsmith": {
-   "old": 1481142,
-   "releases": 19,
-   "videos": 24
-  },
-  "tommygreen": {
-   "old": 1575044,
-   "releases": 12,
-   "videos": 38
-  },
-  "tribeofjudah": {
-   "old": 1145338,
-   "releases": 37,
-   "videos": 58
-  },
-  "v8": {
-   "old": 1004808,
-   "releases": 37,
-   "videos": 95
-  },
-  "venna": {
-   "old": 433795,
-   "releases": 14,
-   "videos": 26
-  },
-  "vssls": {
-   "old": 134278142,
-   "releases": 8,
-   "videos": 43
+   "videos": 75
   }
  },
- "repinned": {
-  "amandacook": {
-   "old": 348081,
-   "new": 375549581,
-   "matches": 19
-  },
-  "citizens": {
-   "old": 1445472,
-   "new": 515332,
-   "matches": 34
-  },
-  "dantepride": {
-   "old": 14018445,
-   "new": 289836041,
-   "matches": 8
-  },
-  "zao": {
-   "old": 8605,
-   "new": 51479842,
-   "matches": 7
-  }
- },
+ "repinned": {},
  "channel_review": {
+  "allanhall": {
+   "releases": 5,
+   "known_label_share": 0.4,
+   "videos": 26
+  },
   "allthingsnew": {
    "releases": 7,
    "known_label_share": 1.0,
-   "videos": 70
+   "videos": 55
   },
   "antestor": {
    "releases": 6,
    "known_label_share": 0.67,
    "videos": 19
+  },
+  "bobbyjones": {
+   "releases": 17,
+   "known_label_share": 0.41,
+   "videos": 37
   },
   "brucecarroll": {
    "releases": 10,
@@ -561,12 +238,27 @@
   "chandlermoore": {
    "releases": 24,
    "known_label_share": 0.67,
-   "videos": 20
+   "videos": 10
+  },
+  "charliehall": {
+   "releases": 18,
+   "known_label_share": 0.67,
+   "videos": 26
+  },
+  "christianpaul": {
+   "releases": 17,
+   "known_label_share": 0.76,
+   "videos": 16
   },
   "disciplesofchrist": {
    "releases": 6,
    "known_label_share": 0.5,
    "videos": 30
+  },
+  "donfrancisco": {
+   "releases": 20,
+   "known_label_share": 0.35,
+   "videos": 43
   },
   "dustinsmith": {
    "releases": 9,
@@ -581,12 +273,37 @@
   "harmony": {
    "releases": 6,
    "known_label_share": 1.0,
-   "videos": 623
+   "videos": 590
   },
   "immortalsouls": {
    "releases": 6,
    "known_label_share": 0.5,
-   "videos": 81
+   "videos": 49
+  },
+  "jamalroberts": {
+   "releases": 10,
+   "known_label_share": 0.6,
+   "videos": 15
+  },
+  "jamily": {
+   "releases": 26,
+   "known_label_share": 0.42,
+   "videos": 263
+  },
+  "jennjohnson": {
+   "releases": 15,
+   "known_label_share": 1.0,
+   "videos": 36
+  },
+  "johnelefante": {
+   "releases": 8,
+   "known_label_share": 0.75,
+   "videos": 18
+  },
+  "jonathanmanalo": {
+   "releases": 27,
+   "known_label_share": 0.93,
+   "videos": 40
   },
   "jonathannelson": {
    "releases": 18,
@@ -596,27 +313,32 @@
   "jonathanogden": {
    "releases": 36,
    "known_label_share": 0.86,
-   "videos": 26
+   "videos": 13
+  },
+  "jonathanpierce": {
+   "releases": 8,
+   "known_label_share": 0.75,
+   "videos": 21
+  },
+  "joshmorales": {
+   "releases": 28,
+   "known_label_share": 0.71,
+   "videos": 30
+  },
+  "justcordell": {
+   "releases": 12,
+   "known_label_share": 0.83,
+   "videos": 46
   },
   "kingdomheirs": {
    "releases": 42,
    "known_label_share": 0.98,
-   "videos": 26
-  },
-  "millennialreign": {
-   "releases": 9,
-   "known_label_share": 0.89,
-   "videos": 18
+   "videos": 13
   },
   "moglitheiceburg": {
    "releases": 43,
    "known_label_share": 1.0,
    "videos": 12
-  },
-  "newsong": {
-   "releases": 49,
-   "known_label_share": 0.55,
-   "videos": 68
   },
   "randomhero": {
    "releases": 9,
@@ -646,8 +368,8 @@
   "themartins": {
    "releases": 107,
    "known_label_share": 0.95,
-   "videos": 22
+   "videos": 11
   }
  },
- "checked": 1599
+ "checked": 1710
 }
