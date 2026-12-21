@@ -1,211 +1,45 @@
 {
  "t": "2026-12-21",
  "mixed": {
-  "danielson": {
+  "luminate": {
    "kept": 15,
-   "dropped": 27,
+   "dropped": 40,
    "dropped_titles": [
-    "Libère-Moi",
-    "Draining",
-    "Stems from the Ground",
-    "Amsterdam (Higher + Reverb)",
-    "Amsterdam (Lower + Reverb)",
-    "Amsterdam",
-    "Mi camino",
-    "Budapest (Higher + Reverb)",
-    "Budapest (Lower + Reverb)",
-    "Budapest",
-    "Sweet Vibing",
-    "Chops & Changes"
-   ]
-  },
-  "danjohnson": {
-   "kept": 5,
-   "dropped": 25,
-   "dropped_titles": [
-    "The Storyteller: Dan Johnson Live from Marvin's Place",
-    "Ghost",
-    "Something To Say",
-    "Come Pick Me Up",
-    "Aperture",
-    "Salt Cedar Rebels II",
-    "Across the Moon",
-    "Mary Did You Know",
-    "Fighting Giants",
-    "Oh Danny Boy",
-    "Golden Heart",
-    "Louisiana Rain"
-   ]
-  },
-  "davidgarcia": {
-   "kept": 24,
-   "dropped": 74,
-   "dropped_titles": [
-    "Blanco & Negro",
-    "Pal Compa Yayo (Mariachi)",
-    "El Corazón de Yayo",
-    "A Mí Nadie Me Deja",
-    "Sagrada Mãe",
-    "Forever",
-    "BASIC",
-    "YOUR BODY",
-    "União de Natal (Live)",
-    "SUAVESONGO",
-    "All Over Me",
-    "Menina da Escola"
-   ]
-  },
-  "davidhodges": {
-   "kept": 10,
-   "dropped": 27,
-   "dropped_titles": [
-    "Songs For Grownups",
-    "A War Inside Of Me",
-    "I'm Not Ready Yet",
-    "Go It Alone",
-    "Weather For Climate",
-    "Nothing Good Will Ever Come From This",
-    "Maybe We'll Get To Come Back",
-    "Nobody Makes It Out Alive",
-    "You Will Be Loved",
-    "If You're Even Out There",
-    "I Smiled The Whole Time",
-    "The World That I Remembered"
-   ]
-  },
-  "jasonalvarez": {
-   "kept": 9,
-   "dropped": 17,
-   "dropped_titles": [
-    "She Used 2 / I Wanna Show You Love",
-    "Feels So Different",
-    "Recuerdos",
-    "Confessions",
-    "Recuerdos",
-    "Jeff Hardy",
-    "Rockstar Girl",
-    "DNYL",
-    "Anything (Demo)",
-    "We'll Figure It Out",
-    "More",
-    "A Timeless Romance"
-   ]
-  },
-  "jeffanderson": {
-   "kept": 6,
-   "dropped": 10,
-   "dropped_titles": [
-    "Sisu (Hype Mix)",
-    "Sisu",
-    "Found You (Stripped Version)",
-    "Found You",
-    "Moonshiners Lament",
-    "Thrilling",
-    "Cutoff Jeans",
-    "It Is What It Is",
-    "TV Dinner",
-    "Soldiers Home Road"
-   ]
-  },
-  "kelo": {
-   "kept": 40,
-   "dropped": 80,
-   "dropped_titles": [
-    "Lock Down",
-    "Igqom Lisiko",
-    "You Are My For Ever",
-    "Motions",
-    "MONEYLOVE",
-    "Kyyneleitä Säilössä",
-    "El loco de la mata de coco",
-    "Kelloween",
-    "4th Street (feat. FunkyBuddies)",
-    "Brother’s Keeper",
-    "Heartbreaks & Shadows",
-    "run it up (feat. bankmoneystein)"
+    "Shadow of You",
+    "Fading",
+    "Light In The Dark",
+    "On My Darkest",
+    "Feel The Night (feat. Calen Gray)",
+    "Light Ahead (feat. Julia Nowak)",
+    "No Way Back (feat. Julia Nowak)",
+    "Fell Into Blue (feat. Calen Gray)",
+    "Still Learning (feat. Julia Nowak)",
+    "Electric Heartbeat (feat. Calen Gray)",
+    "Falling Behind",
+    "Dreams in Punta Cana"
    ]
   }
  },
  "off": {
-  "1timothy": {
-   "old": 137949762,
-   "releases": 16,
-   "videos": 16
+  "lighttheway": {
+   "old": 6919421,
+   "releases": 15,
+   "videos": 30
   },
-  "amandagrace": {
-   "old": 5749600,
-   "releases": 11,
-   "videos": 29
+  "loso": {
+   "old": 252021,
+   "releases": 9,
+   "videos": 171
   },
-  "beccabradley": {
-   "old": 7257584,
-   "releases": 10,
+  "malice": {
+   "old": 168388467,
+   "releases": 64,
    "videos": 45
   },
-  "charmaine": {
-   "old": 242942,
-   "releases": 67,
-   "videos": 29
-  },
-  "hannahrose": {
-   "old": 1599464,
-   "releases": 48,
-   "videos": 29
-  },
-  "ilia": {
-   "old": 351146942,
-   "releases": 10,
-   "videos": 30
-  },
-  "isaacramos": {
-   "old": 49993022,
-   "releases": 9,
-   "videos": 27
-  },
-  "jag": {
-   "old": 110628,
-   "releases": 73,
-   "videos": 30
-  },
-  "jasmine": {
-   "old": 96366512,
-   "releases": 6,
-   "videos": 72
-  },
-  "jessesmith": {
-   "old": 1020161,
-   "releases": 13,
-   "videos": 60
-  },
-  "jimmyjavier": {
-   "old": 10806350,
-   "releases": 6,
-   "videos": 178
-  },
-  "jonknox": {
-   "old": 5499173,
-   "releases": 7,
-   "videos": 96
-  },
-  "josephsolomon": {
-   "old": 7041039,
-   "releases": 18,
-   "videos": 30
-  },
-  "jro": {
-   "old": 108482,
-   "releases": 19,
-   "videos": 65
-  },
-  "julieelias": {
-   "old": 2597491,
-   "releases": 16,
-   "videos": 19
-  },
-  "kangchan": {
-   "old": 5061845,
-   "releases": 120,
-   "videos": 75
+  "markhall": {
+   "old": 4448624,
+   "releases": 8,
+   "videos": 23
   }
  },
  "repinned": {},
@@ -335,6 +169,11 @@
    "known_label_share": 0.98,
    "videos": 13
   },
+  "leviticus": {
+   "releases": 21,
+   "known_label_share": 0.33,
+   "videos": 20
+  },
   "moglitheiceburg": {
    "releases": 43,
    "known_label_share": 1.0,
@@ -347,7 +186,7 @@
   },
   "singout": {
    "releases": 6,
-   "known_label_share": 0.33,
+   "known_label_share": 0.83,
    "videos": 83
   },
   "theboothbrothers": {
@@ -362,7 +201,7 @@
   },
   "thekingsmen": {
    "releases": 57,
-   "known_label_share": 0.7,
+   "known_label_share": 0.88,
    "videos": 42
   },
   "themartins": {
@@ -371,5 +210,5 @@
    "videos": 11
   }
  },
- "checked": 1710
+ "checked": 1759
 }
