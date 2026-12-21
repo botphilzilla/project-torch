@@ -24,7 +24,8 @@ GKEY = os.environ.get("GEMINI_API_KEY", "").strip()
 YKEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 # Newest Flash first; if Google retires one for new keys (404), the next one is tried
 # Paid tier (Philip, Dec 21: $40 credit, $15 cap for now): 3.1 Flash-Lite reads video at $0.25 per 1M tokens (~5 cents a service)
-MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "")] if m] + ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-flash-latest"]
+# Philip (Dec 21): Flash-Lite isn't good enough, use 3.5 Flash (~28 cents a 2-hour service)
+MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "")] if m] + ["gemini-3.5-flash", "gemini-flash-latest"]
 # USD per 1M tokens (input, output), from ai.google.dev pricing, Dec 21 2026
 PRICE = {"gemini-3.1-flash-lite": (0.25, 1.50), "gemini-3.5-flash": (1.50, 9.00)}
 BUDGET = float(os.environ.get("GEMINI_BUDGET_USD", "15"))

@@ -31,6 +31,10 @@ MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "")] if m] + ["gemini-3.5-f
 SECONDS = int(os.environ.get("GEMINI_CH_SECONDS", "2700"))
 MAXREQ = int(os.environ.get("GEMINI_CH_MAX", "80"))
 GAP = float(os.environ.get("GEMINI_GAP", "20"))
+# Paid tier (Philip, Dec 21): one spending log and cap shared with the church setlists (data/gemini_spend.json)
+SPEND = ROOT / "data/gemini_spend.json"
+BUDGET = float(os.environ.get("GEMINI_BUDGET_USD", "15"))
+PRICE = {"gemini-3.5-flash": (1.50, 9.00), "gemini-2.5-flash-lite": (0.10, 0.40)}
 PER = 5
 COLS = ["key", "artist", "channel_url", "channel_id", "kind", "confidence", "note"]
 INFO = ["genre", "subgenre", "country", "active_from", "hometown", "wikipedia", "website", "instagram", "label", "recent_releases", "musicbrainz", "discogs"]
@@ -87,6 +91,15 @@ def ask(rows):
                 time.sleep(20)
                 continue
             raise RuntimeError(f"{type(e).__name__} {e}") from None
+    um = j.get("usageMetadata", {})
+    tot, pin = um.get("totalTokenCount", 0), um.get("promptTokenCount", 0)
+    a, b = PRICE.get(MODELS[0], (1.50, 9.00))
+    usd = (pin * a + (tot - pin) * b) / 1e6 + (0.014 * len(((j.get("candidates") or [{}])[0].get("groundingMetadata") or {}).get("webSearchQueries") or []) if os.environ.get("GEMINI_SEARCH_PAID") else 0)
+    sp = json.loads(SPEND.read_text(encoding="utf-8")) if SPEND.exists() else {"usd": 0.0, "calls": 0}
+    sp["usd"] = round(sp.get("usd", 0) + usd, 4)
+    sp["finder_usd"] = round(sp.get("finder_usd", 0) + usd, 4)
+    sp["calls"] = sp.get("calls", 0) + 1
+    SPEND.write_text(json.dumps(sp, indent=0), encoding="utf-8")
     out = "".join(p.get("text", "") for p in (j.get("candidates") or [{}])[0].get("content", {}).get("parts", []))
     out = re.sub(r"^```\w*\s*|```\s*$", "", out.strip(), flags=re.M)
     i = out.find("key,artist")
@@ -135,6 +148,10 @@ def main():
     t0, reqs, found, stopped = time.time(), 0, 0, False
     for i in range(0, len(todo), PER):
         if time.time() - t0 > SECONDS or reqs >= MAXREQ:
+            break
+        if (json.loads(SPEND.read_text(encoding="utf-8")) if SPEND.exists() else {}).get("usd", 0) >= BUDGET:
+            print(f"  spending cap ${BUDGET:.0f} reached: stopping")
+            stopped = True
             break
         chunk = todo[i:i + PER]
         try:
