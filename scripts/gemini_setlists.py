@@ -57,8 +57,8 @@ def yt_status(ids):
             r = urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?" + q, headers={"User-Agent": "TORCH charts (https://torchcharts.com)"})
             j = json.loads(urllib.request.urlopen(r, timeout=20).read())
         except urllib.error.HTTPError as e:
-            print("  videos.list failed", e.code, e.read().decode("utf-8", "ignore")[:300])
-            raise SystemExit("gemini setlists: YouTube check failed, nothing sent to Gemini (tried again next run)")
+            print("  videos.list failed", e.code, e.read().decode("utf-8", "ignore")[:160].replace("\n", " "))
+            return None  # quota used up: main() falls back to the free oEmbed check
         for x in j.get("items", []):
             m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", x["contentDetails"].get("duration", ""))
             d = sum(int(v or 0) * k for v, k in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0
@@ -141,10 +141,27 @@ def main():
     cand = sorted(best.values(), key=lambda v: hist[v].get("e", ""), reverse=True)[:MAXN]
     print(f"gemini setlists: {len(cand)} streams to read")
     stat = yt_status(cand) if cand else {}
+    if stat is None:  # no YouTube API quota left today: oEmbed (no key) answers only for public/unlisted videos
+        stat = {}
+        for v in cand:
+            try:
+                r = urllib.request.Request("https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=" + v,
+                                           headers={"User-Agent": "TORCH charts (https://torchcharts.com)"})
+                t = json.loads(urllib.request.urlopen(r, timeout=20).read()).get("title", "")
+                h = hist[v]
+                stat[v] = (True, int((iso(h["e"]) - iso(h["s"])).total_seconds()), t)
+            except Exception as e:  # noqa: BLE001
+                code = getattr(e, "code", 0)
+                if code in (401, 403, 404):
+                    stat[v] = (False, 0, "")
+                else:
+                    print(f"  oEmbed check failed for {v}: {e}; tried again next run")
     spent = 0
     for v in cand:
         h = hist[v]
-        ok, dur, title = stat.get(v, (False, 0, ""))
+        if v not in stat:
+            continue
+        ok, dur, title = stat[v]
         if not ok or not dur:
             done[v] = {"at": now.strftime("%F"), "n": "skip: not public on YouTube"}
             print(f"  {h['k']} {v}: not public, skipped")
