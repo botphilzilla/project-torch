@@ -39,7 +39,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add data/gemini_channels_ok.csv data/gemini_channels_review.csv
+          git add data/gemini_channels_ok.csv data/gemini_channels_review.csv data/disco_fix.csv
           git diff --cached --quiet && exit 0
           git commit -m "Gemini channel check $(date -u +%F' '%H:%M)"
           for i in 1 2 3 4; do git pull --rebase -X theirs origin main && git push && break; sleep 10; done

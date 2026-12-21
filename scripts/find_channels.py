@@ -215,24 +215,61 @@ def gem_check(r, a, used):
     """Returns (channel_id, reason); reason is "" when the channel is verified."""
     cid = gem_cid(r)
     if not cid:
-        return "", "no channel id"
+        return "", "no channel id", None
     if cid in used:
-        return cid, "channel already used by another artist (or blocked)"
+        return cid, "channel already used by another artist (or blocked)", None
     name = a["artist"]
     hits = [h for h in ((dz("/search/artist?" + urllib.parse.urlencode({"q": name, "limit": 10})) or {}).get("data") or []) if nrm(h.get("name")) == nrm(name)]
-    songs = set()
+    by = {}
     for h in hits[:3]:
-        songs |= {core({"a": name, "t": x.get("title", "")}) for x in (dz(f"/artist/{h['id']}/top?limit=50") or {}).get("data") or []}
-    songs.discard("")
+        t = {core({"a": name, "t": x.get("title", "")}) for x in (dz(f"/artist/{h['id']}/top?limit=50") or {}).get("data") or []}
+        t.discard("")
+        if t:
+            by[h["id"]] = t
     own = {core({"a": name, "t": t}) for t in feed_titles(cid)}
     own.discard("")
-    if not songs:
-        return cid, "artist not found on Deezer, check by hand"
+    if not by:
+        return cid, "artist not found on Deezer, check by hand", None
     if not own:
-        return cid, "channel has no public videos"
-    if not own & songs:
-        return cid, "no song titles match the artist's Deezer songs"
-    return cid, ""
+        return cid, "channel has no public videos", None
+    # The Deezer artist whose songs match the channel is the right one (same-name artists are common, like Bodie)
+    best = max(by, key=lambda i: len(own & by[i]))
+    if not own & by[best]:
+        return cid, "no song titles match the artist's Deezer songs", None
+    return cid, "", best
+
+
+DFIX = ROOT / "data/disco_fix.csv"
+
+
+def pin_disco(k, dzid):
+    """Philip (Dec 21): make sure the artist's songs and albums are the same artist as the verified channel.
+    If the discography came from another Deezer artist with the same name, pin the matching one in
+    data/disco_fix.csv (discography.py then fetches it again)."""
+    if not dzid:
+        return
+    rows = list(csv.DictReader(open(DFIX, encoding="utf-8"))) if DFIX.exists() else []
+    if any(r["key"] == k for r in rows):
+        return  # a hand fix always wins
+    cur = None
+    f = ROOT / f"site/disco/{k}.json"
+    if f.exists():
+        try:
+            cur = json.loads(f.read_text(encoding="utf-8")).get("dz")
+        except ValueError:
+            pass
+    if cur is None:
+        cur = (json.loads((ROOT / "data/disco_dz.json").read_text(encoding="utf-8")).get(k) or {}).get("dz") if (ROOT / "data/disco_dz.json").exists() else None
+    if cur is not None and str(cur) == str(dzid):
+        return
+    with LOCK:
+        with open(DFIX, "a", encoding="utf-8", newline="") as fh:
+            csv.writer(fh).writerow([k, dzid, f"auto {date.today().isoformat()}: Deezer artist matching the verified YouTube channel (was {cur or 'none'})"])
+    print(f"  discography fix: {k} -> Deezer {dzid} (was {cur})")
+
+
+import threading  # noqa: E402
+LOCK = threading.Lock()
 
 
 def gemini():
@@ -265,7 +302,7 @@ def gemini():
 
     def save_all():
         with open(GEM_OK, "w", encoding="utf-8", newline="") as fh:
-            w = csv.DictWriter(fh, fieldnames=["key", "channel_id", "kind", "checked"])
+            w = csv.DictWriter(fh, fieldnames=["key", "channel_id", "kind", "dz", "checked"])
             w.writeheader()
             w.writerows(ok[k] for k in sorted(ok))
         with open(GEM_REVIEW, "w", encoding="utf-8", newline="") as fh:
@@ -278,14 +315,15 @@ def gemini():
             if time.time() - t0 > MAX_SECONDS:
                 break
             chunk = todo[i:i + 40]
-            for (src, k, r, a), (cid, why) in zip(chunk, ex.map(lambda x: gem_check(x[2], x[3], used), chunk)):
+            for (src, k, r, a), (cid, why, dzid) in zip(chunk, ex.map(lambda x: gem_check(x[2], x[3], used), chunk)):
                 if not why and cid in used:
                     why = "channel already used by another artist (or blocked)"
                 if why:
                     review[k] = {"key": k, "artist": a["artist"], "channel_id": cid, "channel_url": r.get("channel_url", ""), "gemini_note": r.get("note", "") or r.get("confidence", ""), "reason": why, "src": src}
                     nbad += 1
                 else:
-                    ok[k] = {"key": k, "channel_id": cid, "kind": "topic" if "topic" in (r.get("kind") or "").lower() else "own", "checked": date.today().isoformat()}
+                    ok[k] = {"key": k, "channel_id": cid, "kind": "topic" if "topic" in (r.get("kind") or "").lower() else "own", "dz": dzid, "checked": date.today().isoformat()}
+                    pin_disco(k, dzid)
                     used.add(cid)
                     review.pop(k, None)
                     nok += 1
