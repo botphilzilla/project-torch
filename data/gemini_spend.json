@@ -1,9 +1,9 @@
 {
-"usd": 2.8913,
-"calls": 97,
+"usd": 3.1977,
+"calls": 110,
 "last": {
 "model": "gemini-3.1-flash-lite",
-"usd": 0.0103,
-"tokens": 41147
+"usd": 0.0346,
+"tokens": 137798
 }
 }
