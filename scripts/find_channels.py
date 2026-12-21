@@ -105,6 +105,9 @@ def main():
     DZ = json.loads(dzp.read_text(encoding="utf-8")) if dzp.exists() else {}
     cutoff = (date.today() - timedelta(days=RETRY_DAYS)).isoformat()
     todo = [a for a in arts if a["key"] not in old or (old[a["key"]].get("kind") == "-" and old[a["key"]].get("checked", "") < cutoff)]
+    # Artists whose wrong channel was just cleared (named in channel_block.txt) are searched first.
+    fix = {nrm(l.split("#", 1)[1]) for l in BLOCK.read_text(encoding="utf-8").splitlines() if "#" in l and not l.startswith("#")} if BLOCK.exists() else set()
+    todo.sort(key=lambda a: nrm(a["artist"]) not in fix)
     t0, tried, found = time.time(), 0, 0
     for a in todo:
         if tried >= BUDGET or time.time() - t0 > MAX_SECONDS:
