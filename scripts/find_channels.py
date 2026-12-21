@@ -173,5 +173,87 @@ def main():
     print(f"channels: checked {tried}, verified {found} new; {have} found so far; {len(todo) - tried} left to check")
 
 
+GEM = ROOT / "data/gemini_channels"  # CSV files of channels Gemini suggested (see /mnt/project-files/artist-channels/)
+GEM_REVIEW = ROOT / "data/gemini_channels_review.csv"
+
+
+def gem_cid(r):
+    """Channel id from a Gemini row: the channel_id column, a /channel/UC... URL, or an @handle page."""
+    for v in (r.get("channel_id", ""), r.get("channel_url", "")):
+        m = re.search(r"UC[\w-]{22}", v or "")
+        if m:
+            return m.group(0)
+    u = (r.get("channel_url") or "").strip()
+    if re.search(r"youtube\.com/(@|c/|user/)", u):
+        x = get(u.split("?")[0])
+        m = re.search(r'"(?:channelId|externalId)":"(UC[\w-]{22})"', x or "")
+        if m:
+            return m.group(1)
+    return ""
+
+
+def gemini():
+    """Check channels Gemini suggested. Only a channel whose uploads share a song title with the
+    artist's Deezer songs is saved; everything else goes to data/gemini_channels_review.csv."""
+    if not GEM.exists():
+        return
+    arts = {r["key"]: r for r in csv.DictReader(open(ARTS, encoding="utf-8"))}
+    used = {r["channel_id"] for r in arts.values() if r["channel_id"]} | blocked()
+    old = load()
+    review = {r["key"]: r for r in csv.DictReader(open(GEM_REVIEW, encoding="utf-8"))} if GEM_REVIEW.exists() else {}
+    t0, ok, bad = time.time(), 0, 0
+    for f in sorted(GEM.glob("*.csv")):
+        for r in csv.DictReader(open(f, encoding="utf-8-sig")):
+            k = (r.get("key") or "").strip()
+            a = arts.get(k)
+            if not a or a["channel_id"] or (old.get(k) or {}).get("kind") in ("own", "topic"):
+                continue
+            if k in review and review[k].get("src") == f.name:
+                continue
+            if time.time() - t0 > MAX_SECONDS:
+                break
+            cid = gem_cid(r)
+            why = ""
+            if not cid:
+                why = "no channel id"
+            elif cid in used:
+                why = "channel already used by another artist (or blocked)"
+            else:
+                name = a["artist"]
+                hits = [h for h in ((dz("/search/artist?" + urllib.parse.urlencode({"q": name, "limit": 10})) or {}).get("data") or []) if nrm(h.get("name")) == nrm(name)]
+                songs = set()
+                for h in hits[:3]:
+                    songs |= {core({"a": name, "t": x.get("title", "")}) for x in (dz(f"/artist/{h['id']}/top?limit=50") or {}).get("data") or []}
+                songs.discard("")
+                own = {core({"a": name, "t": t}) for t in feed_titles(cid)}
+                own.discard("")
+                if not songs:
+                    why = "artist not found on Deezer, check by hand"
+                elif not own:
+                    why = "channel has no public videos"
+                elif not own & songs:
+                    why = "no song titles match the artist's Deezer songs"
+            if why:
+                review[k] = {"key": k, "artist": a["artist"], "channel_id": cid, "channel_url": r.get("channel_url", ""), "gemini_note": r.get("note", "") or r.get("confidence", ""), "reason": why, "src": f.name}
+                bad += 1
+            else:
+                kind = "topic" if "topic" in (r.get("kind") or "").lower() else "own"
+                old[k] = {"key": k, "channel_id": cid, "kind": kind, "title": "gemini", "checked": date.today().isoformat()}
+                used.add(cid)
+                review.pop(k, None)
+                ok += 1
+    save(old)
+    with open(GEM_REVIEW, "w", encoding="utf-8", newline="") as fh:
+        w = csv.DictWriter(fh, fieldnames=["key", "artist", "channel_id", "channel_url", "gemini_note", "reason", "src"])
+        w.writeheader()
+        w.writerows(review[k] for k in sorted(review))
+    print(f"gemini channels: {ok} verified, {bad} sent to review")
+
+
 if __name__ == "__main__":
-    apply() if "--apply" in sys.argv else main()
+    if "--apply" in sys.argv:
+        apply()
+    elif "--gemini" in sys.argv:
+        gemini()
+    else:
+        main()
