@@ -1,0 +1,155 @@
+#show=Stellar Award
+#source=https://www.bet.com/bet-gospel-stellar-awards/articles/ot93u6/stellar-gospel-2022-music-awards-nominations-full-list-cece-winans
+# 37th Stellar Awards (2022) nominees from BET's full list; winners from thestellarawards.com (stellar_official_winners.txt).
+@2022|Artist of the Year
+N CeCe Winans; Believe For It
+N Jonathan McReynolds & Mali Music; Jonny x Mali: Live in L.A. EP
+N Maverick City Music; Jubilee: Juneteenth Edition
+N Pastor Mike Jr.; I Got It: Single's Ministry Vol 1
+N Tamela Mann; Overcomer
+@2022|Song of the Year
+N Ricky Dillard; All of My Help
+N Pastor Mike Jr.; Amazing
+N CeCe Winans; Believe For It
+N Tamela Mann; Help Me
+N Maverick City Music; Jireh (ft. Chandler Moore & Naomi Raine)
+@2022|Male Artist of the Year
+N Israel Houghton; Feels Like Home, Vol. 1
+N Kelontae Gavin; The N.O.W. Experience
+N Pastor Mike Jr.; I Got It: Single's Ministry Vol 1
+N Todd Dulaney; Anthems & Glory
+N Travis Greene; Oil + Water
+@2022|Albertina Walker Female Artist of the Year
+N Bri Babineaux; The Encounter Continues
+N CeCe Winans; Believe For It
+N Kelly Price; Grace
+N Kim Person; Journey 2.0
+N Tamela Mann; Overcomer
+@2022|Duo/Chorus Group of the Year
+N 1K Phew & Lecrae; No Church in a While
+N Dawkins & Dawkins; Never Gets Old Vol 2
+N Israel & New Breed; Feels Like Home, Vol. 1
+N Jonathan McReynolds & Mali Music; Jonny x Mali: Live in L.A. EP
+N Maverick City Music; Jubilee: Juneteenth Edition
+@2022|New Artist of the Year
+N E. Dewey Smith; God Period
+N Evvie McKinney; This Is Evvie McKinney EP
+N Jason McGee & The Choir; Power
+N Josh Copeland; No Fear
+N Lasha' Knox; God of Miracles
+@2022|Album of the Year
+N Todd Dulaney; Anthems & Glory
+N CeCe Winans; Believe For It
+N Pastor Mike Jr.; I Got It: Single's Ministry Vol 1
+N Jonathan McReynolds & Mali Music; Jonny x Mali: Live in L.A. EP
+N Tamela Mann; Overcomer
+@2022|Choir of the Year
+N Charles Jenkins & Fellowship Chicago; Praise Party Vol 1
+N Jason Clayborn & The Atmosphere Changers; God Made It Beautiful
+N Kevin Lemons & Higher Calling; Third Round
+N Pastor David Wright & NY Fellowship Mass Choir; Miracles
+N Ricky Dillard; Breakthrough: The Exodus
+@2022|Producer of the Year
+N Anson Dawkins, Eric Dawkins, Warryn Campbell & others; Never Gets Old Vol 2
+N CeCe Winans, Dwan Hill, Kyle Lee, Greg Ham, Derek Spirk & Chaz Corzine; Believe For It
+N Michael McClure Jr. & Jevon Hill; I Got It: Single's Ministry Vol 1
+N Todd Dulaney & Dontaniel Jamel Kimbrough; Anthems & Glory
+N Warryn Campbell, Gerald Haddon & Marcus Hodge; Power
+@2022|Contemporary Duo/Chorus Group of the Year
+N Dawkins & Dawkins; Never Gets Old Vol 2
+N Israel & New Breed; Feels Like Home, Vol. 1
+N Jonathan McReynolds & Mali Music; Jonny x Mali: Live in L.A. EP
+N Maverick City Music; Jubilee: Juneteenth Edition
+@2022|Contemporary Male Artist of the Year
+N Israel Houghton; Feels Like Home, Vol. 1
+N Pastor Mike Jr.; I Got It: Single's Ministry Vol 1
+N Todd Dulaney; Anthems & Glory
+N Travis Greene; Oil + Water
+@2022|Traditional Male Artist of the Year
+N Charles Jenkins; Praise Party Vol 1
+N E. Dewey Smith; God Period
+N Kelontae Gavin; The N.O.W. Experience
+N Ricky Dillard; Breakthrough: The Exodus
+@2022|Contemporary Female Artist of the Year
+N Bri Babineaux; The Encounter Continues
+N CeCe Winans; Believe For It
+N Kelly Price; Grace
+N Tamela Mann; Overcomer
+@2022|Traditional Female Artist of the Year
+N Christina Bell; Still Faithful
+N Kim Person; Journey 2.0
+N Martha Munizzi; Best Days
+N Merry Clayton; Beautiful Scars
+@2022|Contemporary Album of the Year
+N Todd Dulaney; Anthems & Glory
+N Pastor Mike Jr.; I Got It: Single's Ministry Vol 1
+N Jonathan McReynolds & Mali Music; Jonny x Mali: Live in L.A. EP
+N Tamela Mann; Overcomer
+@2022|Traditional Album of the Year
+N Jason Clayborn & The Atmosphere Changers; God Made It Beautiful
+N E. Dewey Smith; God Period
+N Kim Person; Journey 2.0
+N Kelontae Gavin; The N.O.W. Experience
+@2022|Urban/Inspirational Single or Performance of the Year
+N Pastor Mike Jr.; Amazing
+N CeCe Winans; Believe For It
+N Dante Bowe; Joyful
+N Jason Nelson; Residue
+N Lil Baby & Kirk Franklin; We Win
+@2022|Music Video of the Year
+N David Mann Jr.; Help Me
+N Olu Samuel Emedobi; Never Let Me Down
+N Caleb Seales & Jerrell Green; One Call
+N Jason Clayborn; You're All I Need
+@2022|Traditional Choir of the Year
+N Charles Jenkins & Fellowship Chicago; Praise Party Vol 1
+N Kevin Lemons & Higher Calling; Third Round
+N Pastor David Wright & NY Fellowship Mass Choir; Miracles
+N Ricky Dillard; Breakthrough: The Exodus
+@2022|Instrumental Album of the Year
+N Kirk Whalum; How Does Christmas Sound?
+N Bart Orr; No Fear
+N Ben Tankard; Shine!
+N Charles Butler & Trinity; The Good News (Instrumental)
+@2022|Special Event Album of the Year
+N Maverick City Choir; A Very Maverick Christmas
+N Jonathan McReynolds & Mali Music; Jonny x Mali: Live in L.A. EP
+N E. Dewey Smith; Let Praises Ring
+N Dawkins & Dawkins; Never Gets Old Holiday Volume
+@2022|Rap/Hip Hop Gospel Album of the Year
+N 1K Phew & Lecrae; No Church in a While
+N Bizzle; Soul Therapy
+N Aaron Cole; Two Up Two Down
+N indie tribe; UPPERHAND
+@2022|Youth Project of the Year
+N Alana Inez; Thank You Lord
+N Janessa Smith; Finish This Race
+N Rodney Iler; Secrets
+N Sa'Vannah Aaliyah; I Got It
+@2022|Quartet of the Year
+N Alphonso D. Bowen; He's a Wonder
+N The Brown Boyz; The Reintroduction
+N The Mighty Gospel Warriors; The Live Virtual Experience
+N Tim White & ReFocused; Always There: Live Virtual Experience
+@2022|Recorded Music Packaging of the Year
+N J. Lynn Stemley; Anthems & Glory
+N Drew Kellum; Breakthrough: The Exodus
+N Tyler Siemen; Jonny x Mali: Live in L.A. EP
+N Keston McKinnon; Overcomer
+@2022|Praise and Worship Album of the Year
+N Todd Dulaney; Anthems & Glory
+N CeCe Winans; Believe For It
+N Maverick City Music; Jubilee: Juneteenth Edition
+N Kelontae Gavin; The N.O.W. Experience
+@2022|Praise and Worship Song of the Year
+N CeCe Winans; Believe For It
+N Kelontae Gavin; Great
+N Dante Bowe; Joyful
+N Jason Nelson; Residue
+N Jason Clayborn & The Atmosphere Changers; You're All I Need
+@2022|Rap/Hip Hop Song of the Year
+N G.I.; Heal the Land
+N Jor'Dan Armstrong; My God
+N 1K Phew & Lecrae; One Call
+N Amethyst; Redeemed ft. Mali Music
+N Deitrick Haddon x Zaytoven; Sick World
