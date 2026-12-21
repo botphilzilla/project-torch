@@ -7,6 +7,12 @@
 "at": "2026-12-21",
 "n": "skip: description already lists the songs"
 },
+"2ItHGWexaRY": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 4,
+"tok": 183944
+},
 "2Nm3PXidYGc": {
 "at": "2026-12-21",
 "m": "gemini-3.1-flash-lite",
@@ -45,11 +51,21 @@
 "n": 3,
 "tok": 183966
 },
+"At7mn1yGR70": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 2,
+"tok": 183934
+},
 "B3VjsIRo-oo": {
 "at": "2026-12-21",
 "m": "gemini-3.5-flash",
 "n": 5,
 "tok": 184070
+},
+"Eh2f1v8CZMM": {
+"at": "2026-12-21",
+"n": "skip: under 40 minutes (not a full service)"
 },
 "Eo6gaWAZ8MQ": {
 "at": "2026-12-21",
@@ -72,6 +88,12 @@
 "m": "gemini-3.1-flash-lite",
 "n": 3,
 "tok": 183861
+},
+"Jjp7VmRlPGg": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 0,
+"tok": 183781
 },
 "KxrKRpoX39k": {
 "at": "2026-12-21",
@@ -101,6 +123,12 @@
 "n": 5,
 "tok": 183942
 },
+"PRyEOJHop7I": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 3,
+"tok": 183927
+},
 "PblTWoBOL6U": {
 "at": "2026-12-21",
 "m": "gemini-3.1-flash-lite",
@@ -124,6 +152,10 @@
 "n": "skip: description already lists the songs"
 },
 "Tnc8b0gCv3s": {
+"at": "2026-12-21",
+"n": "skip: under 40 minutes (not a full service)"
+},
+"WGHDhWBMq40": {
 "at": "2026-12-21",
 "n": "skip: under 40 minutes (not a full service)"
 },
@@ -213,6 +245,12 @@
 "n": 5,
 "tok": 180158
 },
+"jRYIbA_2T5I": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 7,
+"tok": 183997
+},
 "jlZH3hQia_c": {
 "at": "2026-12-21",
 "m": "gemini-3.1-flash-lite",
@@ -271,6 +309,10 @@
 "n": 6,
 "tok": 184132
 },
+"rrPuUQZn4Qw": {
+"at": "2026-12-21",
+"n": "skip: under 40 minutes (not a full service)"
+},
 "rtBV6H3E-5Y": {
 "at": "2026-12-21",
 "m": "gemini-3.1-flash-lite",
@@ -280,6 +322,12 @@
 "tB1t2GQyJo4": {
 "at": "2026-12-21",
 "n": "skip: description already lists the songs"
+},
+"v44xiRnbBUk": {
+"at": "2026-12-21",
+"m": "gemini-3.1-flash-lite",
+"n": 6,
+"tok": 179244
 },
 "vB9qzzHbay0": {
 "at": "2026-12-21",
