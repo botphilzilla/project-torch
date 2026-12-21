@@ -58,8 +58,18 @@ jobs:
           git diff --cached --quiet && exit 0
           echo "MORE=1" >> "$GITHUB_ENV"
           git commit -m "Discography backfill $(date -u +%F' '%H:%M)"
-          git pull --rebase --autostash -X theirs origin main
-          git push
+          # A file this run deleted (wrong artist, refetch) but another run changed = modify/delete conflict, which -X theirs
+          # can't settle. Keep this run's side: deleted stays deleted, changed keeps our version.
+          if ! git pull --rebase --autostash -X theirs origin main; then
+            for n in 1 2 3 4 5 6 7 8 9 10; do
+              [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ] || break
+              for f in $(git diff --name-only --diff-filter=U); do
+                if git cat-file -e "REBASE_HEAD:$f" 2>/dev/null; then git checkout --theirs -- "$f" && git add "$f"; else git rm -q --cached "$f" 2>/dev/null; rm -f "$f"; fi
+              done
+              GIT_EDITOR=true git rebase --continue || true
+            done
+          fi
+          for i in 1 2 3 4; do git push && break; sleep 5; git pull --rebase --autostash -X theirs origin main || true; done
       - name: Start the next run (GitHub runs our schedules only now and then)
         if: success() && env.MORE == '1' && fromJSON(inputs.chain || '0') < 8
         env:
