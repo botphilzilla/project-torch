@@ -213,7 +213,7 @@
 "k": "1kphew",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 357415,
+"sc": 330128,
 "song": true,
 "src": "ai",
 "sum": "Running from danger and getting shot at on the highway, I was praying: God kept me safe.",
@@ -658,6 +658,75 @@
 ],
 "v": []
 },
+"m:aaronshust:eveninmyoldagepsalm71": {
+"a": "Aaron Shust",
+"d": "2026-12-21",
+"ids": [
+"IeaDNylMvuo"
+],
+"k": "aaronshust",
+"sc": 717915,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "\"Even in My Old Age (Psalm 71)\" [Official Lyric Video]",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 71,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:aaronshust:isaiah53": {
+"a": "Aaron Shust",
+"d": "2026-12-21",
+"ids": [
+"GnIurhYRHYg"
+],
+"k": "aaronshust",
+"sc": 722353,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Isaiah 53 (feat. Shai Sol) [Official Video]",
+"tp": [],
+"v": [
+{
+"book": "ISA",
+"chapter": 53,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:aaronshust:shadowofshaddaipsalm91": {
+"a": "Aaron Shust",
+"d": "2026-12-21",
+"ids": [
+"Y-vyZrAWxyM"
+],
+"k": "aaronshust",
+"sc": 593338,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Shadow of Shaddai (Psalm 91) [Official Lyric Video]",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 91,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:abbiegamboa:theregoesthatman": {
 "a": "Abbie Gamboa",
 "d": "2026-12-21",
@@ -668,7 +737,7 @@
 "k": "abbiegamboa",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 1118122,
+"sc": 621795,
 "song": true,
 "src": "ai",
 "sum": "You asked me to lay my wounded heart to rest; all I lost is found in You; there goes that Man, always moving.",
@@ -734,6 +803,29 @@
 "to": 36,
 "verse": 36,
 "why": "To whom be glory for ever."
+}
+]
+},
+"m:abercrombiemusic:iwillfearnoevilpsalm23": {
+"a": "Abercrombie Music",
+"d": "2026-12-21",
+"ids": [
+"lyauUN3ePbg"
+],
+"k": "abercrombiemusic",
+"sc": 1696,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "I Will Fear No Evil (Psalm 23) - Abercrombie Music (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -1553,7 +1645,7 @@
 "k": "adjoasika",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 4425,
+"sc": 2326,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -1895,16 +1987,17 @@
 "a": "aftrthght",
 "d": "2026-12-21",
 "ids": [
-"IE9lv-25R9M"
+"IE9lv-25R9M",
+"ThmrPAJzo6g"
 ],
 "k": "aftrthght",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 164415,
+"sc": 247092,
 "song": true,
 "src": "ai",
 "sum": "Soldier stepping up, gripping the sword, telling the devil to get back; intercepting the darts; Jesus is coming back.",
-"t": "aftrthght - SOLDIER (Official Music Video)",
+"t": "aftrthght - SOLDIER (official audio + lyrics)",
 "tp": [
 "Spiritual Warfare",
 "The Return of Jesus"
@@ -4906,6 +4999,29 @@
 }
 ]
 },
+"m:alexsampedro:mateo28alexsampedrolyricvideo": {
+"a": "Alex Sampedro",
+"d": "2026-12-21",
+"ids": [
+"xzWMuFFojpQ"
+],
+"k": "alexsampedro",
+"sc": 25838,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MATEO 28 · Alex Sampedro · LyricVideo",
+"tp": [],
+"v": [
+{
+"book": "MAT",
+"chapter": 28,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:alexxander:otravueltaxx": {
 "a": "Alexxander",
 "d": "2026-12-21",
@@ -4996,7 +5112,7 @@
 "k": "alexxander",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 350059,
+"sc": 334059,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -13180,7 +13296,7 @@
 "k": "anthonybrown",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 118845,
+"sc": 84421,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -16167,6 +16283,29 @@
 "tp": [],
 "v": []
 },
+"m:arthurcallazans:juan20porsiempre": {
+"a": "Arthur Callazans",
+"d": "2026-12-21",
+"ids": [
+"Rsm11e1355c"
+],
+"k": "arthurcallazans",
+"sc": 595225,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Juan 20 + Por Siempre - Arthur Callazans (Video Oficial)",
+"tp": [],
+"v": [
+{
+"book": "JHN",
+"chapter": 20,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:articleone:articleonevideoblog27throughtheroof": {
 "a": "Article One",
 "d": "2026-12-21",
@@ -18911,16 +19050,17 @@
 "a": "Bekah Costa",
 "d": "2026-12-21",
 "ids": [
-"3M2smmxjtnk"
+"3M2smmxjtnk",
+"BWqUpb0Kbhw"
 ],
 "k": "bekahcosta",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 6124,
+"sc": 1552883,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "Bekah Costa - Descansarei | Ao Vivo",
+"t": "Bekah Costa - Descansarei - Ensaio Aberto",
 "tp": [],
 "v": []
 },
@@ -22766,6 +22906,75 @@
 "tp": [],
 "v": []
 },
+"m:bigguccidame:cantcarrythehatepsalm692930": {
+"a": "BigGucciDame",
+"d": "2026-12-21",
+"ids": [
+"kHm3N_7P8XM"
+],
+"k": "bigguccidame",
+"sc": 5185,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "BigGucciDame - Can’t Carry The Hate (Psalm 69:29-30) (Official Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 69,
+"to": 30,
+"verse": 29,
+"why": "Named in the song's title."
+}
+]
+},
+"m:bigguccidame:james168interlude": {
+"a": "BigGucciDame",
+"d": "2026-12-21",
+"ids": [
+"HUPCkTaGCrQ"
+],
+"k": "bigguccidame",
+"sc": 56,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "BigGucciDame -  JAMES 1:6-8 INTERLUDE (Official Visualizer)",
+"tp": [],
+"v": [
+{
+"book": "JAS",
+"chapter": 1,
+"to": 8,
+"verse": 6,
+"why": "Named in the song's title."
+}
+]
+},
+"m:bigguccidame:john142": {
+"a": "BigGucciDame",
+"d": "2026-12-21",
+"ids": [
+"oqdh5U_n5UQ"
+],
+"k": "bigguccidame",
+"sc": 4357,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "BigGucciDame - John 14:2 (Official Audio)",
+"tp": [],
+"v": [
+{
+"book": "JHN",
+"chapter": 14,
+"to": 2,
+"verse": 2,
+"why": "Named in the song's title."
+}
+]
+},
 "m:bigmamaandthegoldensix:bigmamaandthegoldensixglorytrain": {
 "a": "Big Mama & The Golden Six",
 "d": "2026-12-21",
@@ -23109,6 +23318,121 @@
 "tp": [],
 "v": []
 },
+"m:bizzle:jessfaithproverbs3rbible": {
+"a": "Bizzle",
+"d": "2026-12-21",
+"ids": [
+"Udst9ADvvuQ"
+],
+"k": "bizzle",
+"sc": 6000,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Jess fAIth - Proverbs 3 - R&Bible (Bible Scripture Music for Sleep, Prayer & Study)",
+"tp": [],
+"v": [
+{
+"book": "PRO",
+"chapter": 3,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:bizzle:jessfaithproverbs4rbible": {
+"a": "Bizzle",
+"d": "2026-12-21",
+"ids": [
+"2zWkchQoyG8"
+],
+"k": "bizzle",
+"sc": 3599,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Jess fAIth - Proverbs 4 - R&Bible (Bible Scripture Music for Sleep, Prayer & Study)",
+"tp": [],
+"v": [
+{
+"book": "PRO",
+"chapter": 4,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:bizzle:jessfaithproverbs5rbible": {
+"a": "Bizzle",
+"d": "2026-12-21",
+"ids": [
+"KCwZHhRvzf4"
+],
+"k": "bizzle",
+"sc": 2318,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Jess fAIth - Proverbs 5 - R&Bible (Bible Scripture Music for Sleep, Prayer & Study)",
+"tp": [],
+"v": [
+{
+"book": "PRO",
+"chapter": 5,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:bizzle:jessfaithproverbs6rbible": {
+"a": "Bizzle",
+"d": "2026-12-21",
+"ids": [
+"HPNN5NtHYCg"
+],
+"k": "bizzle",
+"sc": 1624,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Jess fAIth - Proverbs 6 - R&Bible (Bible Scripture Music for Sleep, Prayer & Study)",
+"tp": [],
+"v": [
+{
+"book": "PRO",
+"chapter": 6,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:bizzle:jessfaithproverbs8rbible": {
+"a": "Bizzle",
+"d": "2026-12-21",
+"ids": [
+"KwY-0Im5cHk"
+],
+"k": "bizzle",
+"sc": 1471,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Jess fAIth - Proverbs 8 - R&Bible (Bible Scripture Music for Sleep, Prayer, Meditation & Study)",
+"tp": [],
+"v": [
+{
+"book": "PRO",
+"chapter": 8,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:bizzle:jessfaithproverbs9": {
 "a": "Bizzle",
 "d": "2026-12-21",
@@ -23125,6 +23449,29 @@
 "t": "Jess fAIth - Proverbs 9 (R&Bible Bible Scripture Music for Sleep , Prayer  & Study )",
 "tp": [],
 "v": []
+},
+"m:bizzle:jessfalthproverbs7rbible": {
+"a": "Bizzle",
+"d": "2026-12-21",
+"ids": [
+"O2Q9GrFEq2Q"
+],
+"k": "bizzle",
+"sc": 1155,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Jess fAlth - Proverbs 7 - R&Bible (Bible Scripture Music for Sleep, Prayer & Study)",
+"tp": [],
+"v": [
+{
+"book": "PRO",
+"chapter": 7,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:bizzle:myfewcentsaimusicthedeathofrealartists": {
 "a": "Bizzle",
@@ -24620,6 +24967,29 @@
 "tp": [],
 "v": []
 },
+"m:boazdanken:uongezekeyesujohn330godisrealpenuelalbum": {
+"a": "Boaz Danken",
+"d": "2026-12-21",
+"ids": [
+"YG7ajzYyE1I"
+],
+"k": "boazdanken",
+"sc": 10022792,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "BOAZ DANKEN - UONGEZEKE YESU ( Official Video) John 3:30 #GodisReal #PenuelAlbum",
+"tp": [],
+"v": [
+{
+"book": "JHN",
+"chapter": 3,
+"to": 30,
+"verse": 30,
+"why": "Named in the song's title."
+}
+]
+},
 "m:bodie:anotherlosttoothvlogsgivingday17": {
 "a": "bodie",
 "d": "2026-12-21",
@@ -25191,7 +25561,7 @@
 "k": "brandonlake",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 567947,
+"sc": 298197,
 "song": true,
 "src": "ai",
 "sum": "Who do you call King when the sky falls? Only one Man wears that crown; no idols; praying for revival.",
@@ -25775,7 +26145,8 @@
 "a": "Breanna Nix",
 "d": "2026-12-21",
 "ids": [
-"1ayNyDCtMk0"
+"1ayNyDCtMk0",
+"Lr-4ECd6ssQ"
 ],
 "k": "breannanix",
 "ly": 1,
@@ -27133,7 +27504,7 @@
 "k": "briannhira",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 43140,
+"sc": 24368,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -28819,6 +29190,29 @@
 ],
 "v": []
 },
+"m:c4crotona:james516healingthroughhonesty": {
+"a": "C4 Crotona",
+"d": "2026-12-21",
+"ids": [
+"IKUrrf5307Y"
+],
+"k": "c4crotona",
+"sc": 377,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "James 5:16 | Healing Through Honesty",
+"tp": [],
+"v": [
+{
+"book": "JAS",
+"chapter": 5,
+"to": 16,
+"verse": 16,
+"why": "Named in the song's title."
+}
+]
+},
 "m:c4crotona:theghost": {
 "a": "C4 Crotona",
 "d": "2026-12-21",
@@ -28853,6 +29247,29 @@
 "tp": [],
 "v": []
 },
+"m:cadelegat:mckinneydawsonleadmepsalm119145152cadelegatremix": {
+"a": "Cade Legat",
+"d": "2026-12-21",
+"ids": [
+"Dxs6zaZdLhs"
+],
+"k": "cadelegat",
+"sc": 47,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "McKinney Dawson - Lead Me (Psalm 119:145-152) [Cade Legat Remix]",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 119,
+"to": 152,
+"verse": 145,
+"why": "Named in the song's title."
+}
+]
+},
 "m:cain:livingwater": {
 "a": "CAIN",
 "d": "2026-12-21",
@@ -28863,7 +29280,7 @@
 "k": "cain",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 926095,
+"sc": 731717,
 "song": true,
 "src": "ai",
 "sum": "I could drink from the world's well and still be empty; just one drop from Your river of living water.",
@@ -31132,20 +31549,113 @@
 "tp": [],
 "v": []
 },
+"m:carolinecobb:findrestmatthew11": {
+"a": "Caroline Cobb",
+"d": "2026-12-21",
+"ids": [
+"_tsjUX0b8pU"
+],
+"k": "carolinecobb",
+"sc": 16292,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Find Rest (Matthew 11) [Official Lyric Video]",
+"tp": [],
+"v": [
+{
+"book": "MAT",
+"chapter": 11,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:carolinecobb:findrestmatthew11live": {
+"a": "Caroline Cobb",
+"d": "2026-12-21",
+"ids": [
+"rVycyDaAMgI"
+],
+"k": "carolinecobb",
+"sc": 3062,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Find Rest (Matthew 11) - Live (Official Video)",
+"tp": [],
+"v": [
+{
+"book": "MAT",
+"chapter": 11,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:carolinecobb:shepherdwalkbesidemepsalm23live": {
+"a": "Caroline Cobb",
+"d": "2026-12-21",
+"ids": [
+"UT15jfqSY5s"
+],
+"k": "carolinecobb",
+"sc": 2622,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Shepherd, Walk Beside Me (Psalm 23) - Live (Official Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:carolinecobb:theyearofhisfavorisaiah61live": {
+"a": "Caroline Cobb",
+"d": "2026-12-21",
+"ids": [
+"-yw5JRKFliE"
+],
+"k": "carolinecobb",
+"sc": 2820,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Year of His Favor (Isaiah 61) - Live (Official Video)",
+"tp": [],
+"v": [
+{
+"book": "ISA",
+"chapter": 61,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:carolmujokoro:rumbidzondeyenyu": {
 "a": "Carol Mujokoro",
 "d": "2026-12-21",
 "ids": [
+"K9NxFWfMh24",
 "lc4DxQjL00w"
 ],
 "k": "carolmujokoro",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 356250,
+"sc": 908825,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "Carol Mujokoro - Rumbidzo Ndeyenyu | The Live Video Edition | Ft. Pastor Loice Muparadzi",
+"t": "Carol Mujokoro - Rumbidzo Ndeyenyu | Makatendeka Medley",
 "tp": [],
 "v": []
 },
@@ -31918,6 +32428,29 @@
 "t": "Yeshua + Espontâneo | Casa Worship @JullianySouza | Momentos",
 "tp": [],
 "v": []
+},
+"m:casdapro:romanos831": {
+"a": "casdapro",
+"d": "2026-12-21",
+"ids": [
+"5ww4mKgwDbg"
+],
+"k": "casdapro",
+"sc": 12000,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Casdapro - Romanos 8:31 (Official Video)",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 31,
+"verse": 31,
+"why": "Named in the song's title."
+}
+]
 },
 "m:cassiane:amigoespiritosantoaovivo": {
 "a": "Cassiane",
@@ -33586,7 +34119,7 @@
 "k": "cecewinans",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 638920,
+"sc": 541069,
 "song": true,
 "src": "ai",
 "sum": "Great is Thy faithfulness; morning by morning new mercies I see; all I have needed Thy hand hath provided.",
@@ -34317,6 +34850,29 @@
 "t": "All Dressed Up And Nowhere To Go (Matthew 23) | Marcellius Hamilton",
 "tp": [],
 "v": []
+},
+"m:cellushamilton:respectyoelderspsalm71marcelliushamilton": {
+"a": "Cellus Hamilton",
+"d": "2026-12-21",
+"ids": [
+"G8PvoXy5VQM"
+],
+"k": "cellushamilton",
+"sc": 32,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Respect Yo Elders [Psalm 71] - Marcellius Hamilton",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 71,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:cesarebonizzi:alleluiavideofratellodisanguecom": {
 "a": "Cesare Bonizzi",
@@ -35578,16 +36134,17 @@
 "a": "Chevelle Franklyn",
 "d": "2026-12-21",
 "ids": [
+"4fa789HjdLQ",
 "K9whH1yCe7U"
 ],
 "k": "chevellefranklyn",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 3381,
+"sc": 369349,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "Chevelle Franklyn - No Longer Slaves (Official Audio)",
+"t": "No Longer Slaves - Chevelle Franklyn, Spirit Life Conference @House On the Rock, Lagos Nigeria 2019.",
 "tp": [],
 "v": []
 },
@@ -36188,6 +36745,29 @@
 "to": 2,
 "verse": 2,
 "why": "But thou, Bethlehem."
+}
+]
+},
+"m:christawells:sanctuarysong3withloveinmyarms": {
+"a": "Christa Wells",
+"d": "2026-12-21",
+"ids": [
+"gGgwBJfwMus"
+],
+"k": "christawells",
+"sc": 101,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "SANCTUARY SONG 3 - With Love In My Arms",
+"tp": [],
+"v": [
+{
+"book": "SNG",
+"chapter": 3,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -37664,7 +38244,7 @@
 "k": "christinedclario",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 1108768,
+"sc": 1109957,
 "song": true,
 "src": "ai",
 "sum": "Christ hung on the tree in my place, carried the world's weight, beat death and won me: I am Yours.",
@@ -38918,6 +39498,29 @@
 "tp": [],
 "v": []
 },
+"m:christynockels:asformepsalm2": {
+"a": "Christy Nockels",
+"d": "2026-12-21",
+"ids": [
+"BFWjFsxp4Sc"
+],
+"k": "christynockels",
+"sc": 103837,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Christy Nockels - As For Me (Psalm 2) [Official Live Video]",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 2,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:christynockels:christynockelsthethrillofhopeadventhymn": {
 "a": "Christy Nockels",
 "d": "2026-12-21",
@@ -39146,7 +39749,9 @@
 "a": "Citizens",
 "d": "2026-12-21",
 "ids": [
-"a2_vp1pACig"
+"5SlJOE4M0GE",
+"a2_vp1pACig",
+"aBAuovawaoc"
 ],
 "k": "citizens",
 "ly": 0,
@@ -41109,7 +41714,7 @@
 "k": "collectifcieuxouverts",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 13637,
+"sc": 10615,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -41355,7 +41960,7 @@
 "k": "collectifcieuxouverts",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 39372,
+"sc": 37228,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -41465,7 +42070,7 @@
 "k": "collectifcieuxouverts",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 29188,
+"sc": 26007,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -41483,7 +42088,7 @@
 "k": "collectifcieuxouverts",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 19659,
+"sc": 15689,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -42902,7 +43507,7 @@
 "k": "convictions",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 111964,
+"sc": 73034,
 "song": true,
 "src": "ai",
 "sum": "Break the chains of paranoia; surrender to eternal metanoia (repentance), in the steps of the thief on the cross.",
@@ -43790,6 +44395,52 @@
 }
 ]
 },
+"m:coreypaul:genesis3asachristianrapsongnotai": {
+"a": "Corey Paul",
+"d": "2026-12-21",
+"ids": [
+"ICAQgH9u24o"
+],
+"k": "coreypaul",
+"sc": 4876,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Genesis 3 as a Christian Rap Song (NOT AI 🤯) - Corey Paul | Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "GEN",
+"chapter": 3,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:coreypaul:ifpsalm67droppedasachristianrapsongnamesofgod": {
+"a": "Corey Paul",
+"d": "2026-12-21",
+"ids": [
+"_xaHpjKRaas"
+],
+"k": "coreypaul",
+"sc": 3865,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "If Psalm 67 Dropped as a Christian Rap Song | Names of God",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 67,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:coreypaul:irappedgenesis3": {
 "a": "Corey Paul",
 "d": "2026-12-21",
@@ -43806,6 +44457,52 @@
 "t": "I Rapped Genesis 3 | (Official Music Video)",
 "tp": [],
 "v": []
+},
+"m:coreypaul:iturnedproverbs1intoachristianrapsongandithitsofficialmusicvideobycoreypaul": {
+"a": "Corey Paul",
+"d": "2026-12-21",
+"ids": [
+"zqIq8syPzkA"
+],
+"k": "coreypaul",
+"sc": 29119,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "I Turned PROVERBS 1 into a CHRISTIAN RAP Song And It HITS! | Official Music Video by Corey Paul",
+"tp": [],
+"v": [
+{
+"book": "PRO",
+"chapter": 1,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:coreypaul:psalm67": {
+"a": "Corey Paul",
+"d": "2026-12-21",
+"ids": [
+"F0XMOr6N_gY"
+],
+"k": "coreypaul",
+"sc": 2168,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Corey Paul - PSALM 67 (Visualizer)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 67,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:coreypaul:whichoneareyoudwellingin": {
 "a": "Corey Paul",
@@ -44259,7 +44956,7 @@
 "k": "cwesioteng",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 4371,
+"sc": 3700,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -44271,16 +44968,17 @@
 "a": "Cwesi Oteng",
 "d": "2026-12-21",
 "ids": [
+"guQlr7j25bo",
 "vfa1YIvovXY"
 ],
 "k": "cwesioteng",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 202,
+"sc": 634,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "Hallelujah | Cwesi Oteng | Anthems (EP) | Gospel Music 2025",
+"t": "Cwesi Oteng - Hallelujah  (Audio Visualiser)",
 "tp": [],
 "v": []
 },
@@ -44358,16 +45056,17 @@
 "a": "Cwesi Oteng",
 "d": "2026-12-21",
 "ids": [
-"XFMHl-EcQdI"
+"XFMHl-EcQdI",
+"ohrPYjgLybk"
 ],
 "k": "cwesioteng",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 320,
+"sc": 1279,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "YESU | Cwesi Oteng | Anthems (EP) | Akan Gospel Song",
+"t": "Yesu - Cwesi Oteng & Penjani Ngu'uni [Bemba Version - Zambia] [Yesu EP]",
 "tp": [],
 "v": []
 },
@@ -46965,6 +47664,29 @@
 }
 ]
 },
+"m:danielcalveti:apocalipsis4": {
+"a": "Daniel Calveti",
+"d": "2026-12-21",
+"ids": [
+"qIX6xbqMagE"
+],
+"k": "danielcalveti",
+"sc": 226735,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Daniel Calveti - Apocalipsis 4",
+"tp": [],
+"v": [
+{
+"book": "REV",
+"chapter": 4,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:danielcalveti:laninadetusojos": {
 "a": "Daniel Calveti",
 "d": "2026-12-21",
@@ -48636,7 +49358,7 @@
 "k": "dannygokey",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 674441,
+"sc": 439450,
 "song": true,
 "src": "ai",
 "sum": "Every December I remember our King's humble entrance; in one night the whole world changed as the heavenly host proclaimed glory to God and peace on earth.",
@@ -49329,6 +50051,29 @@
 "to": 5,
 "verse": 5,
 "why": "God hemming the singer in before and behind underlies the behind-me, beside-me line."
+}
+]
+},
+"m:darrinmiller:shepherdpsalms23darrinmillerofficiallyricvideo": {
+"a": "Darrin Miller",
+"d": "2026-12-21",
+"ids": [
+"3ULL1aFLy7o"
+],
+"k": "darrinmiller",
+"sc": 317,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Shepherd (Psalms 23)- Darrin Miller | Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -52819,7 +53564,7 @@
 "k": "deitrickhaddon",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 459548,
+"sc": 403659,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -52854,7 +53599,7 @@
 "k": "deitrickhaddon",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 150867,
+"sc": 144204,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -52974,7 +53719,7 @@
 "k": "dellmac",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 37847,
+"sc": 33880,
 "song": true,
 "src": "ai",
 "sum": "A man of sorrows, His body broken for my sake so I could see tomorrow and find peace today: Gethsemane.",
@@ -55905,6 +56650,75 @@
 "tp": [],
 "v": []
 },
+"m:dizzykfalola:keeperofmysoul": {
+"a": "Dizzy K Falola",
+"d": "2026-12-21",
+"ids": [
+"VfcaVTAW3zY"
+],
+"k": "dizzykfalola",
+"sc": 5435,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Keeper of My Soul | Powerful Christian Worship Song | Psalm 121 | Dizzy K Falola",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 121,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:dizzykfalola:timileyingodseternalsupport": {
+"a": "Dizzy K Falola",
+"d": "2026-12-21",
+"ids": [
+"DmR3-UVWB8Q"
+],
+"k": "dizzykfalola",
+"sc": 1141,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Timileyin (God’s Eternal Support) | Yoruba Gospel Song | Psalm 23 – Dizzy K Falola",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:dizzykfalola:yourgodwillbemygod": {
+"a": "Dizzy K Falola",
+"d": "2026-12-21",
+"ids": [
+"_l12T_Xs_6U"
+],
+"k": "dizzykfalola",
+"sc": 11563,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Your God Will Be My God | Ruth 1:16 Worship Song | Original Christian Worship | Dizzy K Falola",
+"tp": [],
+"v": [
+{
+"book": "RUT",
+"chapter": 1,
+"to": 16,
+"verse": 16,
+"why": "Named in the song's title."
+}
+]
+},
 "m:djjarvis:all4u": {
 "a": "DJ JARVIS",
 "d": "2026-12-21",
@@ -56046,16 +56860,17 @@
 "a": "DJ Nicholas",
 "d": "2026-12-21",
 "ids": [
-"22hfGqfu7K8"
+"22hfGqfu7K8",
+"lOaXBF44ia4"
 ],
 "k": "djnicholas",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 4853,
+"sc": 138944,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "DJ Nicholas - Earth Lord (Performance Video)",
+"t": "DJ Nicholas - Earth Lord (Official Music Video)",
 "tp": [],
 "v": []
 },
@@ -57379,6 +58194,29 @@
 "tp": [],
 "v": []
 },
+"m:doriderrell:bubbleephesians418": {
+"a": "Dori Derrell",
+"d": "2026-12-21",
+"ids": [
+"sZKfGtCMdp4"
+],
+"k": "doriderrell",
+"sc": 5302,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Dori Derrell - Bubble (Ephesians 4:18) (Ft. THAIBEATS) OFFICIAL LYRIC VIDEO",
+"tp": [],
+"v": [
+{
+"book": "EPH",
+"chapter": 4,
+"to": 18,
+"verse": 18,
+"why": "Named in the song's title."
+}
+]
+},
 "m:doriderrell:comfort2corinthians15officiallyricvideo": {
 "a": "Dori Derrell",
 "d": "2026-12-21",
@@ -58409,7 +59247,7 @@
 "k": "dudaandrade",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 34482,
+"sc": 34517,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -59685,7 +60523,7 @@
 "k": "ebukasongs",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1386638,
+"sc": 1387562,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -59702,7 +60540,7 @@
 "k": "ebukasongs",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1665976,
+"sc": 1666991,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -59753,7 +60591,7 @@
 "k": "ebukasongs",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1173007,
+"sc": 1173853,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -59804,7 +60642,7 @@
 "k": "ebukasongs",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1396062,
+"sc": 1396690,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -59821,7 +60659,7 @@
 "k": "ebukasongs",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1100804,
+"sc": 1101318,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -59855,7 +60693,7 @@
 "k": "ebukasongs",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1841328,
+"sc": 1842084,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -60184,7 +61022,7 @@
 "k": "efenathan",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 2414,
+"sc": 1125,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -60378,6 +61216,29 @@
 "t": "EKO DYDDA X VJ PATELO - HAUNGAM (Official music video)",
 "tp": [],
 "v": []
+},
+"m:ekodydda:psalms23": {
+"a": "Eko Dydda",
+"d": "2026-12-21",
+"ids": [
+"TWGHDlHG4VQ"
+],
+"k": "ekodydda",
+"sc": 627005,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "EKO DYDDA -  PSALMS 23 (OFFICIAL VIDEO)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:elainedejesus:ateofim": {
 "a": "Elaine de Jesus",
@@ -60872,7 +61733,7 @@
 "k": "elevationrhythm",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 1251490,
+"sc": 1253382,
 "song": true,
 "src": "ai",
 "sum": "After all the running, God throws His arms around me: Abba, I know nothing separates me from Your love.",
@@ -62770,16 +63631,18 @@
 "a": "Eliane Silva",
 "d": "2026-12-21",
 "ids": [
-"14M0_5DnPCo"
+"14M0_5DnPCo",
+"_BXICHAFZ5Y",
+"rGp7NLOS-Qc"
 ],
 "k": "elianesilva",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 312635,
+"sc": 340525,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "O MÉDICO ERROU | ELIANE SILVA | CLIPE OFICIAL",
+"t": "O MÉDICO ERROU | ELIANE SILVA | LYRIC VÍDEO",
 "tp": [],
 "v": []
 },
@@ -66086,6 +66949,52 @@
 }
 ]
 },
+"m:ellieholcomb:allofmydays": {
+"a": "Ellie Holcomb",
+"d": "2026-12-21",
+"ids": [
+"NGzJxSS2W8Y"
+],
+"k": "ellieholcomb",
+"sc": 1160620,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "\"All of My Days - Psalm 23\" | Ellie Holcomb | OFFICIAL LYRIC VIDEO",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:ellieholcomb:waitforyou": {
+"a": "Ellie Holcomb",
+"d": "2026-12-21",
+"ids": [
+"xovPlI-0DjA"
+],
+"k": "ellieholcomb",
+"sc": 1176733,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "\"Wait for You - Psalm 130\" | Ellie Holcomb | OFFICIAL LYRIC VIDEO",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 130,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:ellieholcomb:waterfalling": {
 "a": "Ellie Holcomb",
 "d": "2026-12-21",
@@ -66120,6 +67029,29 @@
 "to": 7,
 "verse": 7,
 "why": "At the noise of Thy waterspouts."
+}
+]
+},
+"m:ellieholcomb:wherecanigo": {
+"a": "Ellie Holcomb",
+"d": "2026-12-21",
+"ids": [
+"eb2mpkdhRHM"
+],
+"k": "ellieholcomb",
+"sc": 3189946,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "\"Where Can I Go - Psalm 139\" | Ellie Holcomb | OFFICIAL LYRIC VIDEO",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 139,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -66985,7 +67917,7 @@
 "k": "emersonday",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 5328098,
+"sc": 3083489,
 "song": true,
 "src": "ai",
 "sum": "When fear and worry strike, Emerson Day calls out the devil's lies in Jesus' name and tells him to get behind.",
@@ -67147,7 +68079,7 @@
 "k": "emery",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 81913,
+"sc": 81969,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -67965,6 +68897,29 @@
 }
 ]
 },
+"m:emmyrose:psalm63": {
+"a": "Emmy Rose",
+"d": "2026-12-21",
+"ids": [
+"nc6CR2a17F0"
+],
+"k": "emmyrose",
+"sc": 346197,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 63 - Emmy Rose, Bethel Music",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 63,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:emumusic:apostlescreedacoustic25thanniversaryeditionemumusic": {
 "a": "Emu Music",
 "d": "2026-12-21",
@@ -68141,6 +69096,29 @@
 "to": 9,
 "verse": 9,
 "why": "A peculiar people; shew forth the praises."
+}
+]
+},
+"m:enjoyworship:aworshipmomentatenjoysummitthesongwesingyouarepsalm91empireyouth": {
+"a": "Enjoy Worship",
+"d": "2026-12-21",
+"ids": [
+"kC92h3umVrA"
+],
+"k": "enjoyworship",
+"sc": 3647,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "A Worship Moment at Enjoy Summit (The Song We Sing + You Are / Psalm 91) | Empire Youth",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 91,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -69072,7 +70050,7 @@
 "k": "evancraft",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 25455,
+"sc": 25470,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -69318,6 +70296,29 @@
 "t": "Evan Craft - Resurrection Day",
 "tp": [],
 "v": []
+},
+"m:evancraft:thefoolishnessofgod1corinthians125": {
+"a": "Evan Craft",
+"d": "2026-12-21",
+"ids": [
+"uLvxqFcJRWI"
+],
+"k": "evancraft",
+"sc": 18746,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Evan Craft - The Foolishness of God (1 Corinthians 1:25)",
+"tp": [],
+"v": [
+{
+"book": "1CO",
+"chapter": 1,
+"to": 25,
+"verse": 25,
+"why": "Named in the song's title."
+}
+]
 },
 "m:evancraft:tuiglesiacantara": {
 "a": "Evan Craft",
@@ -69949,6 +70950,282 @@
 "tp": [],
 "v": []
 },
+"m:evenbkim:gloriouswayspsalm1451013prodbyprosperus1": {
+"a": "Even Bkim",
+"d": "2026-12-21",
+"ids": [
+"4Zr1wLjGAh8"
+],
+"k": "evenbkim",
+"sc": 1078,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "even bkim - Glorious Ways (Psalm 145:10-13) prod. by Prosperus 1 - Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 145,
+"to": 13,
+"verse": 10,
+"why": "Named in the song's title."
+}
+]
+},
+"m:evenbkim:ishallnotwantpsalm23officiallyricvideo": {
+"a": "Even Bkim",
+"d": "2026-12-21",
+"ids": [
+"93A12WIc3PA"
+],
+"k": "evenbkim",
+"sc": 653,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "even bkim - I Shall Not Want (Psalm 23) Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:evenbkim:iwillrejoicehabakkuk31718officiallyricvideo": {
+"a": "Even Bkim",
+"d": "2026-12-21",
+"ids": [
+"KCUpIDkShcM"
+],
+"k": "evenbkim",
+"sc": 2717,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "even bkim - I Will Rejoice (Habakkuk 3:17-18) Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "HAB",
+"chapter": 3,
+"to": 18,
+"verse": 17,
+"why": "Named in the song's title."
+}
+]
+},
+"m:evenbkim:kingdomcomematthew610officiallyricvideo": {
+"a": "Even Bkim",
+"d": "2026-12-21",
+"ids": [
+"Mt9Yn098x5A"
+],
+"k": "evenbkim",
+"sc": 1596,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "even bkim - Kingdom Come (Matthew 6:10) Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "MAT",
+"chapter": 6,
+"to": 10,
+"verse": 10,
+"why": "Named in the song's title."
+}
+]
+},
+"m:evenbkim:restmatthew1128officiallyricvideo": {
+"a": "Even Bkim",
+"d": "2026-12-21",
+"ids": [
+"6boTkXcA5XQ"
+],
+"k": "evenbkim",
+"sc": 472,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "even bkim - Rest (Matthew 11:28) Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "MAT",
+"chapter": 11,
+"to": 28,
+"verse": 28,
+"why": "Named in the song's title."
+}
+]
+},
+"m:evenbkim:saylessromans826": {
+"a": "Even Bkim",
+"d": "2026-12-21",
+"ids": [
+"DjtJU8TeP9o"
+],
+"k": "evenbkim",
+"sc": 1150,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "even bkim - Say Less (Romans 8:26) ft. Me.Kai (Official Music Video)",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 26,
+"verse": 26,
+"why": "Named in the song's title."
+}
+]
+},
+"m:evenbkim:searchmeogod": {
+"a": "Even Bkim",
+"d": "2026-12-21",
+"ids": [
+"N-PZHExNNHU"
+],
+"k": "evenbkim",
+"sc": 1449,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "even bkim - Search Me O God ft. Terence Liggett (Psalms 139:23-24) Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 139,
+"to": 24,
+"verse": 23,
+"why": "Named in the song's title."
+}
+]
+},
+"m:evenbkim:shieldpsalm334officiallyricvideo": {
+"a": "Even Bkim",
+"d": "2026-12-21",
+"ids": [
+"0H8u1g93Kvw"
+],
+"k": "evenbkim",
+"sc": 898,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "even bkim - Shield (Psalm 3:3-4) Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 3,
+"to": 4,
+"verse": 3,
+"why": "Named in the song's title."
+}
+]
+},
+"m:evenbkim:songsofdeliverancepsalm327officiallyricvideo": {
+"a": "Even Bkim",
+"d": "2026-12-21",
+"ids": [
+"ZYrBRReGMCw"
+],
+"k": "evenbkim",
+"sc": 712,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "even bkim - Songs of Deliverance (Psalm 32:7) Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 32,
+"to": 7,
+"verse": 7,
+"why": "Named in the song's title."
+}
+]
+},
+"m:evenbkim:steadyrockmatthew72425officiallyricvideo": {
+"a": "Even Bkim",
+"d": "2026-12-21",
+"ids": [
+"2GcoS6GfI3E"
+],
+"k": "evenbkim",
+"sc": 781,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "even bkim - Steady Rock (Matthew 7:24-25) Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "MAT",
+"chapter": 7,
+"to": 25,
+"verse": 24,
+"why": "Named in the song's title."
+}
+]
+},
+"m:evenbkim:sundaynightrevelation2216officiallyricvideo": {
+"a": "Even Bkim",
+"d": "2026-12-21",
+"ids": [
+"3wfoQYYp1P0"
+],
+"k": "evenbkim",
+"sc": 642,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "even bkim - Sunday Night (Revelation 22:16) Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "REV",
+"chapter": 22,
+"to": 16,
+"verse": 16,
+"why": "Named in the song's title."
+}
+]
+},
+"m:evenbkim:transformedromans1212officiallyricvideo": {
+"a": "Even Bkim",
+"d": "2026-12-21",
+"ids": [
+"rFP5VVFg3S8"
+],
+"k": "evenbkim",
+"sc": 2856,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "even bkim - Transformed (Romans 12:1-2) Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 12,
+"to": 2,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:evertonmlalazi:angekekulunge": {
 "a": "Everton Mlalazi",
 "d": "2026-12-21",
@@ -69976,7 +71253,7 @@
 "k": "everynationmusic",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 188570,
+"sc": 188974,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -70118,6 +71395,29 @@
 "t": "Eternel - EXO Eclats 1",
 "tp": [],
 "v": []
+},
+"m:exolouange:exolademeuredubergerpsaume23": {
+"a": "EXO Louange",
+"d": "2026-12-21",
+"ids": [
+"Ws4AdmNV_yY"
+],
+"k": "exolouange",
+"sc": 11459,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "EXO - La Demeure du Berger (Psaume 23)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:exolouange:hosannaexoeclats1": {
 "a": "EXO Louange",
@@ -71489,6 +72789,29 @@
 "tp": [],
 "v": []
 },
+"m:fazummilagreemmim:oracaodamanhasalmo23": {
+"a": "Faz um Milagre em Mim",
+"d": "2026-12-21",
+"ids": [
+"-2fi9-SNpMk"
+],
+"k": "fazummilagreemmim",
+"sc": 7,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "ORAÇÃO DA MANHÃ - SALMO 23",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:feedem:bbcsundaymorningliveperformance": {
 "a": "Feed'em",
 "d": "2026-12-21",
@@ -71510,6 +72833,7 @@
 "a": "Feed'em",
 "d": "2026-12-21",
 "ids": [
+"Cx8HV3LRHOA",
 "WcCREZGqMzo"
 ],
 "k": "feedem",
@@ -71668,7 +72992,7 @@
 "k": "fernandabrum",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 245958,
+"sc": 246711,
 "song": true,
 "src": "ai",
 "sum": "Nothing else matters: I closed the door and turned off the screens to hear You; speak to me today and I won't fall.",
@@ -71734,6 +73058,29 @@
 "t": "Pra. Fernanda Brum - Chega de Passado, Porque Ele Nos Freia | Mensagem",
 "tp": [],
 "v": []
+},
+"m:fernandabrum:romanos826aovivo": {
+"a": "Fernanda Brum",
+"d": "2026-12-21",
+"ids": [
+"aaxfp4kQ0FY"
+],
+"k": "fernandabrum",
+"sc": 16649110,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Fernanda Brum - Romanos 8:26 (Ao Vivo)",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 26,
+"verse": 26,
+"why": "Named in the song's title."
+}
+]
 },
 "m:fernandabrum:teagradecoaovivo": {
 "a": "Fernanda Brum",
@@ -73926,7 +75273,7 @@
 "k": "fitforaking",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 70361,
+"sc": 70414,
 "song": true,
 "src": "ai",
 "sum": "Blue venom running through my veins: walking a tightrope where there are only fatal mistakes.",
@@ -74038,7 +75385,7 @@
 "k": "fitforaking",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 58249,
+"sc": 58300,
 "song": true,
 "src": "ai",
 "sum": "At the mercy of the monolith, our voices made meaningless: choose a side.",
@@ -74256,6 +75603,29 @@
 "t": "Flordelis - De joelhos/Em fervente oração (DVD FLORDELIS)",
 "tp": [],
 "v": []
+},
+"m:flordelis:livesalmos11942": {
+"a": "Flordelis",
+"d": "2026-12-21",
+"ids": [
+"vvQc63dW9sY"
+],
+"k": "flordelis",
+"sc": 95959,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "#Live Salmos 119:42 - Flordelis",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 119,
+"to": 42,
+"verse": 42,
+"why": "Named in the song's title."
+}
+]
 },
 "m:flosmariae:cancionamen": {
 "a": "Flos Mariae",
@@ -75141,7 +76511,7 @@
 "k": "forkingandcountry",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 160283,
+"sc": 161411,
 "song": true,
 "src": "ai",
 "sum": "What will I sing with no voice and my hope out of reach? In death and in life, in darkness and light, alleluia.",
@@ -75483,7 +76853,7 @@
 "k": "forkingandcountry",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 459231,
+"sc": 460300,
 "song": true,
 "src": "ai",
 "sum": "What if your life is a musical full of the broken and beautiful, joy in the difficult: every breath is powerful, you are a miracle.",
@@ -76486,7 +77856,7 @@
 "k": "francescabattistelli",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 649884,
+"sc": 530291,
 "song": true,
 "src": "ai",
 "sum": "Face to face with the impossible: when has He ever failed me? Down in the lowest valley He still comes through.",
@@ -78168,7 +79538,7 @@
 "k": "gablepriceandfriends",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 90551,
+"sc": 54393,
 "song": true,
 "src": "ai",
 "sum": "Chasing greener pastures from Indiana to New York, counting blessings and afflictions, walking through the valley.",
@@ -78763,7 +80133,7 @@
 "k": "gabrielarocha",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 546031,
+"sc": 546752,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -78823,7 +80193,7 @@
 "k": "gabrielarocha",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 954647,
+"sc": 955035,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -80811,7 +82181,7 @@
 "k": "gatewayworship",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 69292,
+"sc": 58252,
 "song": true,
 "src": "ai",
 "sum": "I walk by faith and not by sight, pressing on toward the prize: I won't fear what I can't see, my best days are ahead.",
@@ -81159,7 +82529,7 @@
 "k": "gatewayworship",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 115043,
+"sc": 103753,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -81628,7 +82998,7 @@
 "k": "gatewayworshipespaol",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 241138,
+"sc": 225649,
 "song": true,
 "src": "ai",
 "sum": "I raise my hands to You, wonderful Jesus: I believe in You and what You'll do in me; I am the apple of Your eye.",
@@ -82196,7 +83566,7 @@
 "k": "gatewayworshipespaol",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 295250,
+"sc": 289534,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -82402,7 +83772,7 @@
 "k": "gawvi",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 210263,
+"sc": 210596,
 "song": true,
 "src": "ai",
 "sum": "To someone heartbroken by betrayal and false promises: that isn't love, be patient.",
@@ -85778,7 +87148,7 @@
 "k": "giftedhands",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 424211,
+"sc": 360494,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -85796,7 +87166,7 @@
 "k": "giftedhands",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 51187,
+"sc": 46806,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -85831,7 +87201,7 @@
 "k": "giftedhands",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 87773,
+"sc": 82455,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -85849,7 +87219,7 @@
 "k": "giftedhands",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 67940,
+"sc": 59073,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -85867,7 +87237,7 @@
 "k": "giftedhands",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 49404,
+"sc": 44730,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -85884,7 +87254,7 @@
 "k": "giftedhands",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 249288,
+"sc": 249603,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -86298,7 +87668,7 @@
 "k": "gilbertodaza",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 2153048,
+"sc": 2142658,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -86457,6 +87827,29 @@
 "to": 18,
 "verse": 18,
 "why": "Perfect love casteth out fear."
+}
+]
+},
+"m:gilbertodaza:salmo103": {
+"a": "Gilberto Daza",
+"d": "2026-12-21",
+"ids": [
+"nRZPX6XBLDY"
+],
+"k": "gilbertodaza",
+"sc": 4072455,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Gilberto Daza Ft. Danilo Montero - Salmo 103 - 4K",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 103,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -87062,7 +88455,7 @@
 "k": "gio",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 45821,
+"sc": 35412,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -88158,7 +89551,7 @@
 "k": "glowdakidd",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 85444,
+"sc": 85818,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -88192,7 +89585,7 @@
 "k": "glowdakidd",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 190548,
+"sc": 191099,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -88226,7 +89619,7 @@
 "k": "glowdakidd",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 136764,
+"sc": 137270,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -88243,7 +89636,7 @@
 "k": "glowdakidd",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 239881,
+"sc": 240344,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -88260,7 +89653,7 @@
 "k": "glowdakidd",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 152528,
+"sc": 152910,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -95817,6 +97210,29 @@
 "tp": [],
 "v": []
 },
+"m:gzeal:mommareadsisaiah1235": {
+"a": "GZeal",
+"d": "2026-12-21",
+"ids": [
+"PcBplJjLPNs"
+],
+"k": "gzeal",
+"sc": 22,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Momma Reads! (Isaiah 12 3-5) (Official Audio)",
+"tp": [],
+"v": [
+{
+"book": "ISA",
+"chapter": 12,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:hakunagroupmusic:aleluya": {
 "a": "Hakuna Group Music",
 "d": "2026-12-21",
@@ -96584,6 +98000,29 @@
 "t": "In The Middle Of It - Middle Mini (An Empty Nursery On Holy Ground)",
 "tp": [],
 "v": []
+},
+"m:hannahkerr:inthemiddleofitmiddleminiworshipasaweapon2chronicles20": {
+"a": "Hannah Kerr",
+"d": "2026-12-21",
+"ids": [
+"bygH61owr18"
+],
+"k": "hannahkerr",
+"sc": 663,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "In The Middle Of It - Middle Mini (Worship as a Weapon, 2 Chronicles 20)",
+"tp": [],
+"v": [
+{
+"book": "2CH",
+"chapter": 20,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:hannahkerr:inthemiddleofitparkerandmckennashaymiscarriageandpregnancyafterloss": {
 "a": "Hannah Kerr",
@@ -104161,7 +105600,7 @@
 "k": "hopedarst",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 27214,
+"sc": 27458,
 "song": true,
 "src": "ai",
 "sum": "Mary's fear and faith: is this an angel or a warrior? Be born in me.",
@@ -104191,7 +105630,7 @@
 "k": "hopedarst",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 273093,
+"sc": 256895,
 "song": true,
 "src": "ai",
 "sum": "One is seated on the throne; through Him all things were made. Lift your hands to the Lamb, we're forever His.",
@@ -104286,7 +105725,7 @@
 "k": "hopedarst",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 275131,
+"sc": 275741,
 "song": true,
 "src": "ai",
 "sum": "I pray into the atmosphere: by His stripes I'm healed, His blood says I'm free, and I pray in the mighty name of Jesus.",
@@ -104330,7 +105769,7 @@
 "k": "hopedarst",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 2101137,
+"sc": 2089891,
 "song": true,
 "src": "ai",
 "sum": "We wait in the silence for breakthrough; we want more of You and won't move until You do.",
@@ -105278,7 +106717,7 @@
 "k": "hulvey",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 119136,
+"sc": 119361,
 "song": true,
 "src": "ai",
 "sum": "A Georgia boy with a new date of birth: I didn't know my worth until You made me serve. Waiting on sunshine.",
@@ -105416,7 +106855,7 @@
 "k": "hulvey",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 142628,
+"sc": 142911,
 "song": true,
 "src": "ai",
 "sum": "Night night: stay awake, don't get left behind; hell is hot, so slide while you still can.",
@@ -105551,7 +106990,7 @@
 "k": "hulvey",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 141052,
+"sc": 141388,
 "song": true,
 "src": "ai",
 "sum": "We'll sing Your name from the rooftop and won't stop: it's not for us, it's for Your heart, all praises due.",
@@ -107086,6 +108525,213 @@
 }
 ]
 },
+"m:immanuelworship:abbafatherv1317esv": {
+"a": "Immanuel Worship",
+"d": "2026-12-21",
+"ids": [
+"n3R41ytsZuE"
+],
+"k": "immanuelworship",
+"sc": 4570,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Abba! Father! [V. 13-17 ESV] | ImmanuelWorship | Romans 8 LIVE",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:immanuelworship:allthingsv2628esv": {
+"a": "Immanuel Worship",
+"d": "2026-12-21",
+"ids": [
+"g947lBXP1bA"
+],
+"k": "immanuelworship",
+"sc": 1879,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "All Things [V. 26-28 ESV] | ImmanuelWorship | Romans 8 LIVE",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:immanuelworship:ifchristisinyouv1011esv": {
+"a": "Immanuel Worship",
+"d": "2026-12-21",
+"ids": [
+"Qn_Ser_vKto"
+],
+"k": "immanuelworship",
+"sc": 3821,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "If Christ Is In You [V. 10-11 ESV] | ImmanuelWorship | Romans 8 LIVE",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:immanuelworship:ifgodisforusv3134esv": {
+"a": "Immanuel Worship",
+"d": "2026-12-21",
+"ids": [
+"beRF40J5RUo"
+],
+"k": "immanuelworship",
+"sc": 2042,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "If God Is For Us [V. 31-34 ESV] | ImmanuelWorship | Romans 8 LIVE",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:immanuelworship:nocondemnationv14esv": {
+"a": "Immanuel Worship",
+"d": "2026-12-21",
+"ids": [
+"dH_HeVec6I0"
+],
+"k": "immanuelworship",
+"sc": 3061,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "No Condemnation [V. 1-4 ESV] | ImmanuelWorship | Romans 8 LIVE",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:immanuelworship:romans8live": {
+"a": "Immanuel Worship",
+"d": "2026-12-21",
+"ids": [
+"6djyxuSyHWQ"
+],
+"k": "immanuelworship",
+"sc": 984,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "ImmanuelWorship | ROMANS 8 LIVE",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:immanuelworship:sonsofgodv1215esv": {
+"a": "Immanuel Worship",
+"d": "2026-12-21",
+"ids": [
+"3KKUkY6sRts"
+],
+"k": "immanuelworship",
+"sc": 4188,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Sons of God [V. 12-15 ESV] | ImmanuelWorship | Romans 8 LIVE",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:immanuelworship:wewaitv1925esv": {
+"a": "Immanuel Worship",
+"d": "2026-12-21",
+"ids": [
+"XDqAtlbU2TM"
+],
+"k": "immanuelworship",
+"sc": 2654,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "We Wait [V. 19-25 ESV] | Immanuel Worship | Romans 8 LIVE",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:immanuelworship:whoshallseparateusv3539esv": {
+"a": "Immanuel Worship",
+"d": "2026-12-21",
+"ids": [
+"082QSMxB1Ww"
+],
+"k": "immanuelworship",
+"sc": 3645,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Who Shall Separate Us? [V. 35-39 ESV] | ImmanuelWorship | Romans 8 LIVE",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:impact:celuiquemoncoeuraimeimpacthomesessions": {
 "a": "IMPACT",
 "d": "2026-12-21",
@@ -107214,7 +108860,7 @@
 "k": "impendingdoom",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 46960,
+"sc": 46987,
 "song": true,
 "src": "ai",
 "sum": "Walking through the valley of the shadow of death I fear no evil: Christ is King.",
@@ -107356,6 +109002,29 @@
 ],
 "v": []
 },
+"m:indeliblegracemusic:mightycomforteracousticindeliblegracemusic": {
+"a": "Indelible Grace Music",
+"d": "2026-12-21",
+"ids": [
+"YlJzC3D-H8E"
+],
+"k": "indeliblegracemusic",
+"sc": 791,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Mighty Comforter   Acoustic   Indelible Grace Music feat  Mikey Rogers & Kaylee James   04 46s   202",
+"tp": [],
+"v": [
+{
+"book": "JAS",
+"chapter": 4,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:indietribe:holiestshooter": {
 "a": "indie tribe",
 "d": "2026-12-21",
@@ -107365,7 +109034,7 @@
 "k": "indietribe",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 96022,
+"sc": 96268,
 "song": true,
 "src": "ai",
 "sum": "God doesn't play about His daughters and sons: any deceiver, demon or idol is coming down.",
@@ -107400,7 +109069,7 @@
 "k": "indietribe",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 193963,
+"sc": 194369,
 "song": true,
 "src": "ai",
 "sum": "Drop the location: goodness and mercy are coming wherever we pull up.",
@@ -107463,7 +109132,7 @@
 "k": "indietribe",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 109353,
+"sc": 109625,
 "song": true,
 "src": "ai",
 "sum": "Out on a limb and on my own in the world: maybe my faith isn't strong, maybe I've been up too long. What do you see?",
@@ -107498,7 +109167,7 @@
 "k": "indiomar",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 330590,
+"sc": 330837,
 "song": true,
 "src": "ai",
 "sum": "The wind blew hard but I'm still standing: if You're with me in the boat I lack nothing.",
@@ -107541,7 +109210,7 @@
 "k": "indiomar",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 766454,
+"sc": 766817,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -108771,7 +110440,7 @@
 "k": "ingridrosario",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 33741,
+"sc": 33768,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -109615,7 +111284,7 @@
 "k": "isaiah6tyone",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 25199,
+"sc": 13259,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -110597,7 +112266,7 @@
 "k": "isaiassaad",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 364753,
+"sc": 364974,
 "song": true,
 "src": "ai",
 "sum": "What can I do to never drift from You? Your peace is all I want, my rest to face this desert; You are with me every moment.",
@@ -110640,7 +112309,7 @@
 "k": "isaiassaad",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 545135,
+"sc": 545416,
 "song": true,
 "src": "ai",
 "sum": "All things are possible to him who believes: I won't fear, my fortress and deliverer fights for me.",
@@ -110954,7 +112623,7 @@
 "k": "israelhoughton",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 129786,
+"sc": 130093,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -111196,7 +112865,7 @@
 "k": "israelhoughton",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 270471,
+"sc": 270797,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -111506,7 +113175,7 @@
 "k": "israelmbonyi",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 3840121,
+"sc": 3843596,
 "song": true,
 "src": "ai",
 "sum": "I won't let Him go: nothing will separate us; though the fig tree doesn't blossom I'll rejoice, the shepherd who left the 99 for me.",
@@ -111573,7 +113242,7 @@
 "k": "israelmbonyi",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1538801,
+"sc": 1542079,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -111607,7 +113276,7 @@
 "k": "israelmbonyi",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 2280224,
+"sc": 2282711,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -111979,7 +113648,7 @@
 "k": "jackiehillperry",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 168670,
+"sc": 168916,
 "song": true,
 "src": "ai",
 "sum": "Who's gonna bully me? A rap about fear, bullets and the lighthouse that brings you home.",
@@ -112014,7 +113683,7 @@
 "k": "jackiehillperry",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 216118,
+"sc": 216452,
 "song": true,
 "src": "ai",
 "sum": "I remember being in the grave like the walking dead, and the devil plays, but this ain't a game.",
@@ -112038,6 +113707,30 @@
 "to": 8,
 "verse": 8,
 "why": "Your adversary the devil."
+}
+]
+},
+"m:jackiehillperry:psalms88": {
+"a": "Jackie Hill Perry",
+"d": "2026-12-21",
+"ids": [
+"KUnpuYZRB1Q",
+"MZBSswwtY4E"
+],
+"k": "jackiehillperry",
+"sc": 298729,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Jackie Hill Perry - Psalms 88 (Visualizer)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 88,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -112966,7 +114659,7 @@
 "k": "jamiemacdonald",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 733637,
+"sc": 468683,
 "song": true,
 "src": "ai",
 "sum": "Every miracle story started with impossible; my God has a history of showing up, so there's no way He lets me down.",
@@ -113004,17 +114697,18 @@
 "a": "Jamie MacDonald",
 "d": "2026-12-21",
 "ids": [
+"1C9bbMbIcMY",
 "5l11uny5ARk",
 "HpplfvTaFYs"
 ],
 "k": "jamiemacdonald",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 226997,
+"sc": 1392570,
 "song": true,
 "src": "ai",
 "sum": "Falling down again and wanting to throw in the towel, but I know Someone who uses all my mistakes and gives a million chances.",
-"t": "Jamie MacDonald, Tori Kelly - A Million Chances (Official Lyric Video)",
+"t": "Jamie MacDonald - A Million Chances (Official Visualizer)",
 "tp": [
 "Grace",
 "Perseverance",
@@ -113054,7 +114748,7 @@
 "k": "jamiemacdonald",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 6656322,
+"sc": 6080563,
 "song": true,
 "src": "ai",
 "sum": "At the end of herself, the singer begs God for a miracle, desperate for heaven to break in and restore her peace.",
@@ -114104,6 +115798,29 @@
 }
 ]
 },
+"m:jasonnelson:isaiah6": {
+"a": "Jason Nelson",
+"d": "2026-12-21",
+"ids": [
+"l4hWABhVUfs"
+],
+"k": "jasonnelson",
+"sc": 126439,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Jason Nelson - Isaiah 6 (Live Official Video)",
+"tp": [],
+"v": [
+{
+"book": "ISA",
+"chapter": 6,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:jasonnelson:madenewlivefromnashville": {
 "a": "Jason Nelson",
 "d": "2026-12-21",
@@ -114777,6 +116494,29 @@
 "tp": [],
 "v": []
 },
+"m:jbpac:luke15": {
+"a": "JB Pac",
+"d": "2026-12-21",
+"ids": [
+"6W_So6letFo"
+],
+"k": "jbpac",
+"sc": 786,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "JB Pac - Luke 15 (Official Music Video)",
+"tp": [],
+"v": [
+{
+"book": "LUK",
+"chapter": 15,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:jccworship:bergerakdenganimanpdtdavidhersonjcccijantung": {
 "a": "JCC Worship",
 "d": "2026-12-21",
@@ -115364,7 +117104,7 @@
 "k": "jekalyncarr",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 728009,
+"sc": 728346,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -115689,7 +117429,7 @@
 "k": "jeremycamp",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 546079,
+"sc": 328801,
 "song": true,
 "src": "ai",
 "sum": "It takes a heart willing to receive and a fire willing to burn: rise up, trust the hand that leads you, and be set free.",
@@ -115720,6 +117460,29 @@
 "to": 6,
 "verse": 6,
 "why": "Revive us again."
+}
+]
+},
+"m:jeremyjameswhitaker:hebrews4lyricvideo": {
+"a": "Jeremy James Whitaker",
+"d": "2026-12-21",
+"ids": [
+"R9EhAeW3tsU"
+],
+"k": "jeremyjameswhitaker",
+"sc": 1284,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "hebrews 4 (official audio) - lyric video",
+"tp": [],
+"v": [
+{
+"book": "HEB",
+"chapter": 4,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -115812,6 +117575,52 @@
 "to": 8,
 "verse": 7,
 "why": "The bride clothed in fine, clean white linen."
+}
+]
+},
+"m:jeremyriddle:psalm63": {
+"a": "Jeremy Riddle",
+"d": "2026-12-21",
+"ids": [
+"li6DuyRBAW0"
+],
+"k": "jeremyriddle",
+"sc": 5738917,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "PSALM 63 – LIVE IN THE PRAYER ROOM | JEREMY RIDDLE",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 63,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:jeremyriddle:revelation1": {
+"a": "Jeremy Riddle",
+"d": "2026-12-21",
+"ids": [
+"r6fNGxGQyFs"
+],
+"k": "jeremyriddle",
+"sc": 1403196,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "REVELATION 1 – LIVE IN THE PRAYER ROOM | JEREMY RIDDLE",
+"tp": [],
+"v": [
+{
+"book": "REV",
+"chapter": 1,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -116143,6 +117952,29 @@
 "t": "Wake Up – Jermaine Edwards (Official Audio | Track 6 | Songs for the Journey)",
 "tp": [],
 "v": []
+},
+"m:jessray:jessraypsalm103": {
+"a": "Jess Ray",
+"d": "2026-12-21",
+"ids": [
+"1B2HRkdYMzY"
+],
+"k": "jessray",
+"sc": 183960,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Jess Ray \"Psalm 103\" [Lyric Video]",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 103,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:jesusculture:beenthronedgivemejesus": {
 "a": "Jesus Culture",
@@ -117891,6 +119723,29 @@
 "tp": [],
 "v": []
 },
+"m:johncooper:thevoiceofthelordpsalm29lyricvideo": {
+"a": "John Cooper",
+"d": "2026-12-21",
+"ids": [
+"ex5lkpqEisc"
+],
+"k": "johncooper",
+"sc": 49,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Voice of the Lord (Psalm 29) lyric video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 29,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:johnedwards:asurvivorsquestion": {
 "a": "John Edwards",
 "d": "2026-12-21",
@@ -119463,7 +121318,7 @@
 "k": "jonathancain",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 37323,
+"sc": 37379,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -119480,7 +121335,7 @@
 "k": "jonathancain",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 20373,
+"sc": 20401,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -119556,7 +121411,7 @@
 "k": "jonathanmcreynolds",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 94701,
+"sc": 94982,
 "song": true,
 "src": "ai",
 "sum": "Silent prayers I prayed in the dark of a dorm room come back like echoes, reminding me whose I am.",
@@ -119716,6 +121571,29 @@
 "tp": [],
 "v": []
 },
+"m:jonbuller:amenpsalm145": {
+"a": "Jon Buller",
+"d": "2026-12-21",
+"ids": [
+"FkUH2Gu5B94"
+],
+"k": "jonbuller",
+"sc": 4882,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Amen (Psalm 145) | Jon Buller | Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 145,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:jonbuller:fantastic": {
 "a": "Jon Buller",
 "d": "2026-12-21",
@@ -119829,7 +121707,7 @@
 "k": "jonkeith",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 76242,
+"sc": 61784,
 "song": true,
 "src": "ai",
 "sum": "I came from the dirt and now it's diamond; I watched the sky fall down, and now it feels like heaven.",
@@ -120010,7 +121888,7 @@
 "k": "jonreddick",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 990828,
+"sc": 927881,
 "song": true,
 "src": "ai",
 "sum": "I confess my attention wandered; of a thousand things only You satisfy, so I choose You because You chose me.",
@@ -120195,7 +122073,7 @@
 "k": "jonreddick",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 283199,
+"sc": 283473,
 "song": true,
 "src": "ai",
 "sum": "I'm done chasing the world's lies, and the devil has no grip on me: Jesus is the way.",
@@ -120274,7 +122152,7 @@
 "k": "jordanarmstrong",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 424480,
+"sc": 424721,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -120394,7 +122272,7 @@
 "k": "jordangwelch",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 895523,
+"sc": 895849,
 "song": true,
 "src": "ai",
 "sum": "Adonai, Elohim, El Shaddai, Prince of Peace, Emmanuel: worthy, holy and mighty You were, are and will be forever.",
@@ -123201,7 +125079,7 @@
 "k": "joyceblessing",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 409819,
+"sc": 409276,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -123342,16 +125220,17 @@
 "a": "Joyce Blessing",
 "d": "2026-12-21",
 "ids": [
-"9VLuGLu3lIk"
+"9VLuGLu3lIk",
+"Qz0D22TJ-Iw"
 ],
 "k": "joyceblessing",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 5648,
+"sc": 795043,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "Joyce Blessing -  Oluwa Is Involved (Audio Visualizer)",
+"t": "Joyce Blessing - Oluwa Is Involved (Music Video)",
 "tp": [],
 "v": []
 },
@@ -125516,7 +127395,7 @@
 "k": "judikay",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1063281,
+"sc": 1063759,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -126171,7 +128050,7 @@
 "k": "jullianysouza",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 93582,
+"sc": 94452,
 "song": true,
 "src": "ai",
 "sum": "Men want to be gods, but the true God humbled Himself to the cross; God exalted Him: to Christ be the glory.",
@@ -126343,7 +128222,7 @@
 "k": "jullianysouza",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 175502,
+"sc": 176249,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -126853,6 +128732,29 @@
 "t": "10 성령의 바람 Wind of the Holy Spirit | 제이어스 J-US | 𝐀𝐑𝐈𝐒𝐄, 𝑺𝒉𝒊𝒏𝒆 (KOR / ENG / VIET Sub)",
 "tp": [],
 "v": []
+},
+"m:jusministry:139acousticverpsalm139justhebeginning": {
+"a": "J-US Ministry",
+"d": "2026-12-21",
+"ids": [
+"wpBQVkjpqtw"
+],
+"k": "jusministry",
+"sc": 4050286,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "시편 139편(Acoustic Ver.) Psalm 139 | 제이어스 J-US [The Beginning]",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 139,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:jusministry:139psalm139jusliveworshipthebeginning": {
 "a": "J-US Ministry",
@@ -127943,6 +129845,29 @@
 }
 ]
 },
+"m:kairoworship:almamiasalmo42": {
+"a": "Kairo Worship",
+"d": "2026-12-21",
+"ids": [
+"ehZVlJTiX3s"
+],
+"k": "kairoworship",
+"sc": 12045387,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Alma Mía (Salmo 42) - Kairo Worship | Encuentro Live",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 42,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:kairoworship:hermosomomento": {
 "a": "Kairo Worship",
 "d": "2026-12-21",
@@ -128056,6 +129981,29 @@
 "to": 39,
 "verse": 38,
 "why": "Nothing separating the singer from God's presence reflects this promise."
+}
+]
+},
+"m:kairoworship:lavamesalmos51kairoworshipsesionacusticalive": {
+"a": "Kairo Worship",
+"d": "2026-12-21",
+"ids": [
+"98knZ59Pfko"
+],
+"k": "kairoworship",
+"sc": 11546799,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Lávame (Salmos 51) - Kairo Worship (Sesión Acústica) Live",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 51,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -128446,7 +130394,7 @@
 "k": "karijobe",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 291747,
+"sc": 292087,
 "song": true,
 "src": "ai",
 "sum": "Psalm 63: my soul thirsts for You in a dry land; Your love is better than life.",
@@ -128608,6 +130556,98 @@
 }
 ]
 },
+"m:kathytroccoli:psalm34": {
+"a": "Kathy Troccoli",
+"d": "2026-12-21",
+"ids": [
+"IzhBbCix0wU"
+],
+"k": "kathytroccoli",
+"sc": 35349,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Kathy Troccoli - Psalm 34",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 34,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:katycrawford:dwellpsalm23": {
+"a": "Katy Crawford",
+"d": "2026-12-21",
+"ids": [
+"bxWxWCHTtAI"
+],
+"k": "katycrawford",
+"sc": 1168,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Katy Crawford - Dwell (Psalm 23) (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:katycrawford:dwellpsalm23behindthesong": {
+"a": "Katy Crawford",
+"d": "2026-12-21",
+"ids": [
+"p8GcOLpEhyU"
+],
+"k": "katycrawford",
+"sc": 40,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Katy Crawford - Dwell (Psalm 23) (Behind the Song)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:katycrawford:musicmondaynotforsakenisaiah49": {
+"a": "Katy Crawford",
+"d": "2026-12-21",
+"ids": [
+"NZRHbohL4iM"
+],
+"k": "katycrawford",
+"sc": 180,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Music Monday! Not Forsaken - Isaiah 49",
+"tp": [],
+"v": [
+{
+"book": "ISA",
+"chapter": 49,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:katynichole:haveyourway": {
 "a": "Katy Nichole",
 "d": "2026-12-21",
@@ -128618,7 +130658,7 @@
 "k": "katynichole",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 2424090,
+"sc": 1701419,
 "song": true,
 "src": "ai",
 "sum": "Having crawled through the valley and run from the Father, Katy Nichole surrenders: Lord, have Your way, Your plans are better.",
@@ -128785,16 +130825,17 @@
 "a": "Katy Nichole",
 "d": "2026-12-21",
 "ids": [
+"EH87xXauLoI",
 "lWR7irz-UoI"
 ],
 "k": "katynichole",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 1841126,
+"sc": 5203510,
 "song": true,
 "src": "ai",
 "sum": "When she can't find God and is losing hope, Katy Nichole begs Him to meet her and hold her when she falls.",
-"t": "Katy Nichole - \"When I Fall\" (Official Music Video)",
+"t": "Katy Nichole - \"When I Fall\" (Official Lyric Video)",
 "tp": [
 "Depression & Mental Health",
 "Doubt & Questions",
@@ -128985,7 +131026,7 @@
 "k": "kb",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 511448,
+"sc": 494707,
 "song": true,
 "src": "ai",
 "sum": "Humble and walking in the light: keep drinking your water and keep God in your life.",
@@ -129056,7 +131097,7 @@
 "k": "kb",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 139008,
+"sc": 139364,
 "song": true,
 "src": "ai",
 "sum": "A South Florida flex: it's for the kingdom, from the 904 to the 305.",
@@ -129186,7 +131227,7 @@
 "k": "kb",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 229338,
+"sc": 127121,
 "song": true,
 "src": "ai",
 "sum": "Speak through me: fighting giants like David and Goliath, You are my provider and set me on fire.",
@@ -129265,7 +131306,7 @@
 "k": "kb",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 406206,
+"sc": 269064,
 "song": true,
 "src": "ai",
 "sum": "In the silence I hear You speak: nothing changed, I'm too unfazed.",
@@ -130953,7 +132994,7 @@
 "k": "kennyrivers",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 188681,
+"sc": 159896,
 "song": true,
 "src": "ai",
 "sum": "The Lord's Prayer: Our Father in heaven, hallowed be Your name.",
@@ -133026,7 +135067,7 @@
 "k": "kieranthelight",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 112238,
+"sc": 112538,
 "song": true,
 "src": "ai",
 "sum": "Letting go of a relationship: I don't want you back, but I still bless you.",
@@ -133673,7 +135714,7 @@
 "k": "kijanboone",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 51337,
+"sc": 51363,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -135717,7 +137758,7 @@
 "1tz_51qQLb4"
 ],
 "k": "kngdmrevival",
-"sc": 1996,
+"sc": 1998,
 "song": true,
 "src": "title",
 "sum": "",
@@ -135740,7 +137781,7 @@
 "CkQtI4rqEG0"
 ],
 "k": "kngdmrevival",
-"sc": 1357,
+"sc": 1358,
 "song": true,
 "src": "title",
 "sum": "",
@@ -135763,7 +137804,7 @@
 "rHwALrtbeCk"
 ],
 "k": "kngdmrevival",
-"sc": 1267,
+"sc": 1268,
 "song": true,
 "src": "title",
 "sum": "",
@@ -135820,7 +137861,7 @@
 "IBOGD5LM1ec"
 ],
 "k": "kngdmrevival",
-"sc": 1590,
+"sc": 1592,
 "song": true,
 "src": "title",
 "sum": "",
@@ -135843,7 +137884,7 @@
 "TJV6O8sTlDs"
 ],
 "k": "kngdmrevival",
-"sc": 4435,
+"sc": 4439,
 "song": true,
 "src": "title",
 "sum": "",
@@ -135866,7 +137907,7 @@
 "gDltMx8XwFU"
 ],
 "k": "kngdmrevival",
-"sc": 1388,
+"sc": 1391,
 "song": true,
 "src": "title",
 "sum": "",
@@ -135889,7 +137930,7 @@
 "cbzsGEUs1BA"
 ],
 "k": "kngdmrevival",
-"sc": 1666,
+"sc": 1668,
 "song": true,
 "src": "title",
 "sum": "",
@@ -136258,16 +138299,17 @@
 "a": "Kofi Karikari",
 "d": "2026-12-21",
 "ids": [
-"4zbvroqniZQ"
+"4zbvroqniZQ",
+"PCW5LHqrpcE"
 ],
 "k": "kofikarikari",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 4930,
+"sc": 326560,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "Kofi Karikari - Something New (Lyrics Video)",
+"t": "Kofi Karikari - Something New (Official Video)",
 "tp": [],
 "v": []
 },
@@ -136577,7 +138619,7 @@
 "k": "korynhawthorne",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 683454,
+"sc": 425328,
 "song": true,
 "src": "ai",
 "sum": "They said I wouldn't survive, but look how He's blessing me: I must be His favorite, walking in victory.",
@@ -136818,7 +138860,7 @@
 "k": "kristianstanfill",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 258230,
+"sc": 258887,
 "song": true,
 "src": "ai",
 "sum": "I've got the joy of the Lord deep down and can't hide it: He broke my chains and bought my freedom, He's just that good.",
@@ -137438,6 +139480,52 @@
 "t": "Pate camp last day prog vlog❤️20/8/2026 Jacob Prayer mount ",
 "tp": [],
 "v": []
+},
+"m:lank:rbscripturesvolume7musicvideoclip1peter3822rnbscripturebiblernbvibesvideo": {
+"a": "Lank",
+"d": "2026-12-21",
+"ids": [
+"-vusUEAh1GE"
+],
+"k": "lank",
+"sc": 68,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "R&B Scriptures Volume 7 Music Video Clip (1 Peter 3 8-22) #rnb #Scripture #Bible #rnbvibes #video ",
+"tp": [],
+"v": [
+{
+"book": "1PE",
+"chapter": 3,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:lank:rbscripturesvolume7musicvideoclip1peter5111rnbscripturebiblernbvibesvideo": {
+"a": "Lank",
+"d": "2026-12-21",
+"ids": [
+"UbGQEXaoqdA"
+],
+"k": "lank",
+"sc": 74,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "R&B Scriptures Volume 7 Music Video Clip (1 Peter 5 1-11 #rnb #Scripture #Bible #rnbvibes #video ",
+"tp": [],
+"v": [
+{
+"book": "1PE",
+"chapter": 5,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:larsgerfen:larsreyermorgenzalikerzijn": {
 "a": "Lars Gerfen",
@@ -139046,7 +141134,7 @@
 "k": "lawrenceoyor",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1397226,
+"sc": 1397918,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -139157,7 +141245,7 @@
 "k": "lawrenceoyor",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1168086,
+"sc": 1168820,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -139269,7 +141357,7 @@
 "k": "lawrenceoyor",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1660849,
+"sc": 1661651,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -139286,7 +141374,7 @@
 "k": "lawrenceoyor",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 3637493,
+"sc": 3638384,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -139303,7 +141391,7 @@
 "k": "lawrenceoyor",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 171897,
+"sc": 172708,
 "song": false,
 "src": "ai",
 "sum": "A long teaching and worship session.",
@@ -139975,6 +142063,52 @@
 "t": "Darkness | Official Music Video | Part 1",
 "tp": [],
 "v": []
+},
+"m:legin:thegospelofjohnforgodsolovedtheworldjohn31621": {
+"a": "Legin",
+"d": "2026-12-21",
+"ids": [
+"0KKksFiOP68"
+],
+"k": "legin",
+"sc": 52,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Gospel of John  | For God So Loved the World (John 3:16–21)",
+"tp": [],
+"v": [
+{
+"book": "JHN",
+"chapter": 3,
+"to": 21,
+"verse": 16,
+"why": "Named in the song's title."
+}
+]
+},
+"m:legin:thegospelofjohnjesusgloryisrevealedjohn2112": {
+"a": "Legin",
+"d": "2026-12-21",
+"ids": [
+"22zXTNThd9o"
+],
+"k": "legin",
+"sc": 43,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Gospel of John | Jesus’ Glory Is Revealed (John 2:1–12)",
+"tp": [],
+"v": [
+{
+"book": "JHN",
+"chapter": 2,
+"to": 8,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:leofonseca:autordavidaacustico": {
 "a": "Leo Fonseca",
@@ -142089,7 +144223,7 @@
 "k": "lifeworship",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 6169,
+"sc": 5951,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -142420,7 +144554,7 @@
 "k": "limoblaze",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 129655,
+"sc": 87726,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -142901,7 +145035,7 @@
 "k": "limoblaze",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 966522,
+"sc": 967250,
 "song": true,
 "src": "ai",
 "sum": "I can't outrun Your love: in the valley or on the mountain You are everywhere.",
@@ -143041,7 +145175,7 @@
 "k": "lind",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 2195489,
+"sc": 2192564,
 "song": true,
 "src": "ai",
 "sum": "Not looking for an audience: LIN D lives for the glory of the Lord and wants to act the way Jesus acts.",
@@ -143120,7 +145254,7 @@
 "k": "lind",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 426750,
+"sc": 427141,
 "song": true,
 "src": "ai",
 "sum": "Not looking for an audience: LIN D lives for the glory of the Lord and wants to act the way Jesus acts.",
@@ -145526,7 +147660,7 @@
 "k": "lucygrimble",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 40398,
+"sc": 34360,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -145561,7 +147695,7 @@
 "k": "lucygrimble",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 31363,
+"sc": 29047,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -145760,16 +147894,17 @@
 "a": "Luigi Maclean",
 "d": "2026-12-21",
 "ids": [
-"3t3mvi3NdLk"
+"3t3mvi3NdLk",
+"ExNlwVGyPCk"
 ],
 "k": "luigimaclean",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 9807,
+"sc": 126974,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "Luigi Maclean - Worship Session",
+"t": "Worship Session - Luigi Maclean",
 "tp": [],
 "v": []
 },
@@ -148489,7 +150624,7 @@
 "k": "majoydan",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 2304625,
+"sc": 1864658,
 "song": true,
 "src": "ai",
 "sum": "Majo y Dan dream of the day they finally embrace Jesus in the garden, dancing by a sea of glass in sweet eternity.",
@@ -152823,7 +154958,7 @@
 "k": "marcobarrientos",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 580820,
+"sc": 490201,
 "song": true,
 "src": "ai",
 "sum": "Here I am, Lord, send me: like clay in Your hands, I'll obey without reservations or conditions.",
@@ -153438,6 +155573,29 @@
 "to": 17,
 "verse": 17,
 "why": "The longing to be changed inwardly draws on becoming a new creation in Christ."
+}
+]
+},
+"m:marcoswitt:salmo45ereselmashermosomarcoswittenvivo": {
+"a": "Marcos Witt",
+"d": "2026-12-21",
+"ids": [
+"tNYJBzEsBho"
+],
+"k": "marcoswitt",
+"sc": 17643898,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Salmo 45 / Eres El Más Hermoso - Marcos Witt EN VIVO (Video Oficial)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 45,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -155822,6 +157980,121 @@
 }
 ]
 },
+"m:martygoetz:forzionssakeisaiah62": {
+"a": "Marty Goetz",
+"d": "2026-12-21",
+"ids": [
+"L8thxVtFmw4"
+],
+"k": "martygoetz",
+"sc": 121651,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "For Zion's Sake (Isaiah 62) | Marty Goetz & Misha 'Live from Jerusalem'",
+"tp": [],
+"v": [
+{
+"book": "ISA",
+"chapter": 62,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:martygoetz:heismydefensepsalm62martygoetzlivefromjerusalemisraelsunginhebrewandrussian": {
+"a": "Marty Goetz",
+"d": "2026-12-21",
+"ids": [
+"hIEVJxbUSOs"
+],
+"k": "martygoetz",
+"sc": 368263,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "He Is My Defense (Psalm 62) | Marty Goetz #LIVE from #Jerusalem #Israel - Sung in Hebrew AND Russian",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 62,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:martygoetz:olordourlordpsalm8martygoetzliveatmjaaconference": {
+"a": "Marty Goetz",
+"d": "2026-12-21",
+"ids": [
+"V2AGK15lt0w"
+],
+"k": "martygoetz",
+"sc": 33809,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "O Lord Our Lord (Psalm 8) - Marty Goetz LIVE at MJAA Conference",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 8,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:martygoetz:psalm23sunginmemoryofcharliekirkandonthis911charliekirkseptember11": {
+"a": "Marty Goetz",
+"d": "2026-12-21",
+"ids": [
+"1Q7VGJk5ys8"
+],
+"k": "martygoetz",
+"sc": 8349,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 23 - Sung in memory of Charlie Kirk and on this 9/11 🙏🏼💔 #charliekirk #september11",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:martygoetz:shepherdofisraelpsalm23": {
+"a": "Marty Goetz",
+"d": "2026-12-21",
+"ids": [
+"9KhYqNF30FM"
+],
+"k": "martygoetz",
+"sc": 176745,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Shepherd of Israel (Psalm 23) - Marty Goetz (Official Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:martygoetz:yudheyvavhey": {
 "a": "Marty Goetz",
 "d": "2026-12-21",
@@ -157038,7 +159311,7 @@
 "k": "matthewwest",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 454743,
+"sc": 260534,
 "song": true,
 "src": "ai",
 "sum": "I had my back to Jesus and thought He had His back to me; after all my wandering in shame, I turned around and He was there.",
@@ -157141,7 +159414,7 @@
 "k": "matthewwest",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 1989821,
+"sc": 1234264,
 "song": true,
 "src": "ai",
 "sum": "Matthew West once thought grace was a ladder to climb, but learned he's good at falling and God is good at never giving up.",
@@ -160187,7 +162460,7 @@
 "k": "mattredman",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 29829,
+"sc": 20917,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -161667,7 +163940,7 @@
 "k": "meganwoods",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 6485347,
+"sc": 4632563,
 "song": true,
 "src": "ai",
 "sum": "Lost and tempted to doubt, Megan Woods chooses to believe God's word that He is fighting for her and her story isn't over.",
@@ -162116,7 +164389,7 @@
 "k": "mercychinwo",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1915028,
+"sc": 1915728,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -162252,7 +164525,7 @@
 "k": "mercychinwo",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1306358,
+"sc": 1306960,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -162270,7 +164543,7 @@
 "k": "mercychinwo",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 1518035,
+"sc": 1476708,
 "song": true,
 "src": "ai",
 "sum": "Mercy Chinwo praises Okaka, the great one of Israel who has never lost a battle and won it before it started.",
@@ -162348,7 +164621,7 @@
 "k": "mercychinwo",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 2789398,
+"sc": 2723772,
 "song": true,
 "src": "ai",
 "sum": "Mercy Chinwo and Nathaniel Bassey praise Jesus, the promise keeper: what He says, He does, and His word never returns void.",
@@ -162612,7 +164885,7 @@
 "k": "mercychinwo",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 1375913,
+"sc": 1278565,
 "song": true,
 "src": "ai",
 "sum": "Mercy Chinwo thanks Jesus, her all, for not letting enemies mock her or ask 'where is your God?'",
@@ -162774,7 +165047,7 @@
 "k": "mercyme",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 7950592,
+"sc": 6522645,
 "song": true,
 "src": "ai",
 "sum": "MercyMe taunts death: it is not king anymore, has lost its sting, and will lose to the Savior who rolled the stone away.",
@@ -163297,7 +165570,7 @@
 "k": "micahtyler",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 1602220,
+"sc": 1198163,
 "song": true,
 "src": "ai",
 "sum": "I couldn't part the waters or save myself: God did it, and only One gets the credit.",
@@ -163341,7 +165614,7 @@
 "k": "micahtyler",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 1683247,
+"sc": 1237197,
 "song": true,
 "src": "ai",
 "sum": "Micah Tyler falls short every day, but God takes his failures and gives grace, loving him perfectly.",
@@ -164791,7 +167064,7 @@
 "k": "milesminnick",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 93247,
+"sc": 93659,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -164809,7 +167082,7 @@
 "k": "milesminnick",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 219615,
+"sc": 195827,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -165453,6 +167726,397 @@
 "t": "Minister Taf - Still Inna Di Game ",
 "tp": [],
 "v": []
+},
+"m:miqedem:halleluhupsalm150albumversion": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"7I2dIHKspYY"
+],
+"k": "miqedem",
+"sc": 565085,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM - HALLELUHU (Psalm 150-Album Version) מקדם- הללוהו",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 150,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:miqedemahavtipsalm116live": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"4-Vq7pTcGEw"
+],
+"k": "miqedem",
+"sc": 262748,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM || AHAVTI (Psalm 116) - LIVE",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 116,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:miqedemashreihaishpsalm1officialvideo": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"2ZHoHhTZuoc"
+],
+"k": "miqedem",
+"sc": 367642,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM || ASHREI HA'ISH [Psalm 1] - Official Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 1,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:miqedembetzetyisraelpsalm114live": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"0gXFIu4uW1M"
+],
+"k": "miqedem",
+"sc": 122961,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM || Betzet Yisrael (Psalm 114) - Live",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 114,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:miqedemeverkayonapsalm55officialvideo": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"sq6VzYuF5OI"
+],
+"k": "miqedem",
+"sc": 82029,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM || EVER KAYONA [Psalm 55] - Official Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 55,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:miqedemharpubestillpsalm46live": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"jw04_vZ-F9c"
+],
+"k": "miqedem",
+"sc": 279727,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM || HARPU (“Be Still” - Psalm 46) - LIVE",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 46,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:miqedemharpupsalm46officialvideo": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"jbtVzT4SWao"
+],
+"k": "miqedem",
+"sc": 322728,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM || HARPU [Psalm 46] - Official Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 46,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:miqedemkileolampsalm136live": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"UFsRBL6DdFE"
+],
+"k": "miqedem",
+"sc": 139123,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM || KI LE'OLAM (Psalm 136) - LIVE",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 136,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:miqedemnavatehilapsalm147officialvideo": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"vc2oDVJHHp8"
+],
+"k": "miqedem",
+"sc": 304614,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM || NAVA TEHILA [Psalm 147] - Official Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 147,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:miqedempsalm23adonairoiliveintelaviv": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"1T7vj10ahiQ"
+],
+"k": "miqedem",
+"sc": 268271,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM || Psalm 23 (Adonai Ro'i) - LIVE IN TEL AVIV",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:psalm111112liveinstudio": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"q-7KNsAIy3k"
+],
+"k": "miqedem",
+"sc": 998625,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM - Psalm 111/112 (Live in Studio)  תהילים קי״א/קי״ב",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 111,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:psalm114liveinstudio": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"jQBKX8DMeNY"
+],
+"k": "miqedem",
+"sc": 549313,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM - Psalm 114 (Live in Studio) תהילים קי״ד",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 114,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:psalm150fromhome": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"qqmKsAtFyNc"
+],
+"k": "miqedem",
+"sc": 1037854,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM & friends across the globe - Psalm 150 (from home)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 150,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:psalm150live": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"DKR86Pha-kc"
+],
+"k": "miqedem",
+"sc": 3071349,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM - PSALM 150 (LIVE)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 150,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:psalm1acousticversionliveinjaffa": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"mBqFA9mZP8w"
+],
+"k": "miqedem",
+"sc": 1006385,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 1 - Acoustic Version (Live in Jaffa)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 1,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:psalm23": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"uvBcr4Em6CQ"
+],
+"k": "miqedem",
+"sc": 913212,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM - PSALM 23 - Quarantine Version",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:miqedem:psalm23liveinstudio": {
+"a": "MIQEDEM",
+"d": "2026-12-21",
+"ids": [
+"RWM8gSSnz_8"
+],
+"k": "miqedem",
+"sc": 6304401,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "MIQEDEM - Psalm 23 (Live in Studio) תהילים כ״ג",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:mirielypolanco:admirable": {
 "a": "Miriely Polanco",
@@ -166991,7 +169655,7 @@
 "k": "mojishortbabaa",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 698793,
+"sc": 587446,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -168665,7 +171329,7 @@
 "k": "morada",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 107937,
+"sc": 108348,
 "song": false,
 "src": "ai",
 "sum": "A one-hour collection.",
@@ -168858,7 +171522,7 @@
 "k": "morada",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 364502,
+"sc": 365379,
 "song": true,
 "src": "ai",
 "sum": "I remember when the hunger started and Jesus woke me up: a presence I didn't know, like a fire that never went out.",
@@ -168973,7 +171637,7 @@
 "k": "morada",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 171943,
+"sc": 172408,
 "song": true,
 "src": "ai",
 "sum": "Our unity pleases Your heart and draws Your presence: be the center of our communion and first in everything.",
@@ -169133,7 +171797,7 @@
 "k": "morada",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 306005,
+"sc": 306855,
 "song": true,
 "src": "ai",
 "sum": "Today we preach about the One nailed to a cross: how can we stay silent about what we've seen and heard?",
@@ -170086,7 +172750,7 @@
 "k": "mosaicmsc",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 121672,
+"sc": 121940,
 "song": true,
 "src": "ai",
 "sum": "You're better than anything I know; I build my life on You alone and with open hands I give and take.",
@@ -170116,6 +172780,29 @@
 "to": 6,
 "verse": 5,
 "why": "My expectation is from Him."
+}
+]
+},
+"m:mosaicmsc:isaiah4028interlude": {
+"a": "Mosaic MSC",
+"d": "2026-12-21",
+"ids": [
+"lxIhduzrLQQ"
+],
+"k": "mosaicmsc",
+"sc": 662,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Mosaic MSC - Isaiah 40:28 (Interlude) (Visualizer)",
+"tp": [],
+"v": [
+{
+"book": "ISA",
+"chapter": 40,
+"to": 28,
+"verse": 28,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -171062,7 +173749,7 @@
 "k": "mosesbliss",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 625170,
+"sc": 598366,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -172012,6 +174699,29 @@
 }
 ]
 },
+"m:mrbigfaith:joshua19mrbigfaithgivehimallthepraise": {
+"a": "MrBigFaith",
+"d": "2026-12-21",
+"ids": [
+"968FVmtbUvI"
+],
+"k": "mrbigfaith",
+"sc": 2405,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Joshua 1:9 + MrBigFaith - Give Him All The Praise (Official Music Video)",
+"tp": [],
+"v": [
+{
+"book": "JOS",
+"chapter": 1,
+"to": 9,
+"verse": 9,
+"why": "Named in the song's title."
+}
+]
+},
 "m:mrjohnson:heknowsmynamemrjohnson": {
 "a": "Mr. Johnson",
 "d": "2026-12-21",
@@ -172430,16 +175140,17 @@
 "a": "MxPx",
 "d": "2026-12-21",
 "ids": [
+"a4HURRgdEI8",
 "zODdo01DfR8"
 ],
 "k": "mxpx",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 114269,
+"sc": 4198946,
 "song": true,
 "src": "ai",
 "sum": "Growing up: a landscaping job at fourteen, a car at sixteen. Let's ride.",
-"t": "MxPx - Let's Ride (Official Music Video)",
+"t": "MxPx - \"Let's Ride\"",
 "tp": [
 "Testimony"
 ],
@@ -172478,6 +175189,29 @@
 "t": "MxPx \"Panic Attack\" (Official Music Video)",
 "tp": [],
 "v": []
+},
+"m:myammee:proverbs31wyflgospelchristianfreestyle": {
+"a": "Myammee",
+"d": "2026-12-21",
+"ids": [
+"JdG5_LQSciI"
+],
+"k": "myammee",
+"sc": 11099,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Myammee - Proverbs 31 (WYFL Gospel & Christian Freestyle)",
+"tp": [],
+"v": [
+{
+"book": "PRO",
+"chapter": 31,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:mylesmaestro:slowburn2026midtermsdowedeservethis": {
 "a": "Myles Maestro",
@@ -174253,6 +176987,8 @@
 "a": "naveszn",
 "d": "2026-12-21",
 "ids": [
+"ASg00xiqnls",
+"XaVudm6fuoo",
 "wuqdNTDewPA"
 ],
 "k": "naveszn",
@@ -175582,7 +178318,7 @@
 "k": "needtobreathe",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 35996,
+"sc": 36040,
 "song": true,
 "src": "ai",
 "sum": "I've tried to stay alive long enough for a drug strong enough to break what binds me, but nothing does: I'm never gonna deserve Your love.",
@@ -175688,7 +178424,7 @@
 "k": "needtobreathe",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 27463,
+"sc": 27501,
 "song": true,
 "src": "ai",
 "sum": "A plea to be pulled close and delivered in the night.",
@@ -175707,7 +178443,7 @@
 "k": "needtobreathe",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 36820,
+"sc": 36873,
 "song": true,
 "src": "ai",
 "sum": "Sing to me, pull me close and tell me where to go, because I'm in need of deliverance.",
@@ -175759,7 +178495,7 @@
 "k": "needtobreathe",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 29775,
+"sc": 29811,
 "song": true,
 "src": "ai",
 "sum": "Tired and angry at it all, fighting just to find a breath while searching for meaning.",
@@ -175787,7 +178523,7 @@
 "k": "needtobreathe",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 40585,
+"sc": 40636,
 "song": true,
 "src": "ai",
 "sum": "I'm tired and angry at the nature of it all, fighting to find a breath: maybe today was just a little harder.",
@@ -176005,7 +178741,7 @@
 "k": "neemagospelchoir",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 3730753,
+"sc": 3519252,
 "song": true,
 "src": "ai",
 "sum": "When He promises, believe; through every trial He leads me in the valley of death's shadow; like gold through fire I am refined.",
@@ -176355,6 +179091,29 @@
 "t": "Αναμνήσεις από τον Άγιο Πορφύριο | Memories of St Porphyrios – Nektaria Karantzi (English Subtitles)",
 "tp": [],
 "v": []
+},
+"m:nektariakarantzi:psalm135eksomologisteslavitegospodanektariathechildrenchoirofstbasilofostrog": {
+"a": "Nektaria Karantzi",
+"d": "2026-12-21",
+"ids": [
+"ZS8fBAv9HJQ"
+],
+"k": "nektariakarantzi",
+"sc": 1541645,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 135 - Eksomologiste Slavite Gospoda/ Nektaria & the Children Choir of St Basil of Ostrog",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 135,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:nenrrhythm:aliveinmeofficiallyricvideosomefaithinfusedtrancethatholdsitsown": {
 "a": "NENR Rhythm",
@@ -178730,7 +181489,7 @@
 "k": "niaallen",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1385158,
+"sc": 1385175,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -180980,7 +183739,7 @@
 "k": "nobigdyl",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 245125,
+"sc": 245414,
 "song": true,
 "src": "ai",
 "sum": "Word to Athanasius and Tertullian: a freestyle about repenting from now to infinity.",
@@ -181787,7 +184546,7 @@
 "k": "nontokozomkhize",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 198575,
+"sc": 119329,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -182828,7 +185587,7 @@
 "k": "nveasoares",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 301805,
+"sc": 302054,
 "song": true,
 "src": "ai",
 "sum": "Creation waits for the day of freedom when the Son returns in glory, with no more death or pain: open the seals.",
@@ -182915,16 +185674,17 @@
 "a": "Nívea Soares",
 "d": "2026-12-21",
 "ids": [
-"jQBNT9VnAWo"
+"jQBNT9VnAWo",
+"zcWjnBQt3TI"
 ],
 "k": "nveasoares",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 674262,
+"sc": 12958888,
 "song": true,
 "src": "ai",
 "sum": "I want to be where sin is forgiven, love doesn't grow cold and the fire never goes out: in Your presence, Jesus.",
-"t": "Em Tua Presença - Nívea Soares & Italo Gonçalves",
+"t": "Em Tua Presença - Versão Estendida | Nívea Soares",
 "tp": [
 "Worship & Praise",
 "Forgiveness",
@@ -182963,7 +185723,7 @@
 "k": "nveasoares",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 450791,
+"sc": 451280,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -183055,7 +185815,7 @@
 "k": "nveasoares",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 570327,
+"sc": 570877,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -183072,7 +185832,7 @@
 "k": "nveasoares",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 766907,
+"sc": 767539,
 "song": true,
 "src": "ai",
 "sum": "Who is like our God, who heals, raises the dead and frees the oppressed? Eyes like fire, hair like snow, He will not give His glory to another.",
@@ -186588,6 +189348,21 @@
 "tp": [],
 "v": []
 },
+"m:ohsleeper:newsong12152016": {
+"a": "Oh, Sleeper",
+"d": "2026-12-21",
+"ids": [
+"HTeZMjVVOeg"
+],
+"k": "ohsleeper",
+"sc": 11727,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Oh Sleeper - New Song 12-15-2016",
+"tp": [],
+"v": []
+},
 "m:okeysokay:saigobe": {
 "a": "Okey Sokay",
 "d": "2026-12-21",
@@ -187095,7 +189870,7 @@
 "k": "onehopeproject",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 10008,
+"sc": 6155,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -191255,7 +194030,7 @@
 "k": "padrealessandrocampos",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 177905,
+"sc": 178247,
 "song": false,
 "src": "ai",
 "sum": "A cover of a secular song.",
@@ -191272,7 +194047,7 @@
 "k": "padrealessandrocampos",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 113441,
+"sc": 113580,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -191289,7 +194064,7 @@
 "k": "padrealessandrocampos",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 75954,
+"sc": 76333,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -191306,7 +194081,7 @@
 "k": "padrealessandrocampos",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 72266,
+"sc": 72465,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -191323,7 +194098,7 @@
 "k": "padrealessandrocampos",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 115038,
+"sc": 115233,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -191357,7 +194132,7 @@
 "k": "padrealessandrocampos",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 108226,
+"sc": 108465,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -191374,7 +194149,7 @@
 "k": "padrealessandrocampos",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 129461,
+"sc": 129741,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -191382,20 +194157,44 @@
 "tp": [],
 "v": []
 },
+"m:padrealessandrocampos:salmo23obompastorquandodeusquerninguemseguraaudiooficial": {
+"a": "Padre Alessandro Campos",
+"d": "2026-12-21",
+"ids": [
+"oFUUCnkgHXw"
+],
+"k": "padrealessandrocampos",
+"sc": 2806577,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Padre Alessandro Campos - Salmo 23 (O Bom Pastor) (Quando Deus Quer, Ninguém Segura) [Áudio Oficial]",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:padrealessandrocampos:teamareisenhor": {
 "a": "Padre Alessandro Campos",
 "d": "2026-12-21",
 "ids": [
+"XIlSQ6rEU-k",
 "fz6fgJyGm-o"
 ],
 "k": "padrealessandrocampos",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 210334,
+"sc": 6233744,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "Padre Alessandro Campos - Te Amarei Senhor – DVD Nunca Perca a Esperança (Vídeo Oficial)",
+"t": "Padre Alessandro Campos - Te amarei, Senhor - Aparecida Sertaneja - 18/03/14",
 "tp": [],
 "v": []
 },
@@ -191696,7 +194495,7 @@
 "k": "passion",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 593335,
+"sc": 550304,
 "song": true,
 "src": "ai",
 "sum": "We've made it complicated; bring us back to simple things: be the center of it all, my Savior, all in all.",
@@ -191899,7 +194698,7 @@
 "k": "passion",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 329663,
+"sc": 316079,
 "song": true,
 "src": "ai",
 "sum": "I was buried beneath my shame and breathing but not alive, until You called my name and I ran out of that grave: what a glorious day.",
@@ -192001,7 +194800,7 @@
 "k": "passion",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 110146,
+"sc": 87973,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -192019,7 +194818,7 @@
 "k": "passion",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 332519,
+"sc": 303742,
 "song": true,
 "src": "ai",
 "sum": "How I love You, Jesus.",
@@ -192106,7 +194905,7 @@
 "k": "passion",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 97384,
+"sc": 82740,
 "song": true,
 "src": "ai",
 "sum": "Amazing Grace: I once was lost but now am found, was blind but now I see.",
@@ -192150,7 +194949,7 @@
 "k": "passion",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 191626,
+"sc": 105569,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -192185,7 +194984,7 @@
 "k": "pastormikejr",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 6651989,
+"sc": 5525074,
 "song": true,
 "src": "ai",
 "sum": "Pastor Mike Jr. testifies about breaking cycles and letting his light shine, because Jesus died for him and joy came in the morning.",
@@ -192229,7 +195028,7 @@
 "k": "pastormikejr",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 2004094,
+"sc": 1839675,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -192332,7 +195131,7 @@
 "k": "pastormikejr",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 330909,
+"sc": 331260,
 "song": true,
 "src": "ai",
 "sum": "When life gets crazy, who can you run to? Nobody but God: if you've got a problem He'll fix it, if it's heavy He'll lift it.",
@@ -193090,7 +195889,7 @@
 "k": "patbarrett",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 124336,
+"sc": 124688,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -193653,16 +196452,17 @@
 "a": "Paul Clement",
 "d": "2026-12-21",
 "ids": [
-"E39KLN5eXbk"
+"E39KLN5eXbk",
+"wmY-5IoMSfQ"
 ],
 "k": "paulclement",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 904086,
+"sc": 1038571,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "Paul Clement ft Neema Gospel Choir - Bado Naishi ( Official Live version Video )",
+"t": "Paul Clement - Bado naishi ( Official Video )",
 "tp": [],
 "v": []
 },
@@ -195046,7 +197846,7 @@
 "k": "peterburton",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 1766419,
+"sc": 1334831,
 "song": true,
 "src": "ai",
 "sum": "Peter Burton wonders where he would be without Jesus pulling him out of the grave and away from his own ways.",
@@ -196978,7 +199778,7 @@
 "k": "philwickham",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 113352,
+"sc": 113659,
 "song": true,
 "src": "ai",
 "sum": "I see You in the morning colors and starry nights and feel Your goodness over me: everyday hallelujah.",
@@ -197422,6 +200222,29 @@
 "to": 1,
 "verse": 1,
 "why": "His mercy endureth for ever."
+}
+]
+},
+"m:philwickham:psalm23": {
+"a": "Phil Wickham",
+"d": "2026-12-21",
+"ids": [
+"q25xEFyTHFY"
+],
+"k": "philwickham",
+"sc": 15097972,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Phil Wickham - Psalm 23 (Official Music Video) ft. Tiffany Hudson",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -198555,6 +201378,7 @@
 "a": "Pigeon John",
 "d": "2026-12-21",
 "ids": [
+"0v9fLMWE1jc",
 "DtDS_ravfcE"
 ],
 "k": "pigeonjohn",
@@ -198645,7 +201469,7 @@
 "k": "pjsheehan",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 234031,
+"sc": 234128,
 "song": true,
 "src": "ai",
 "sum": "The carol O Holy Night: fall on your knees, O night when Christ was born.",
@@ -200453,7 +203277,7 @@
 "k": "pod",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 833331,
+"sc": 625443,
 "song": true,
 "src": "ai",
 "sum": "A love song: nobody ever loved me like she does, don't let me down.",
@@ -200638,7 +203462,7 @@
 "k": "pod",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 195449,
+"sc": 195494,
 "song": true,
 "src": "ai",
 "sum": "The top of every mountain is the bottom of another: some thrive and others suffer, but I won't bow down.",
@@ -201071,13 +203895,335 @@
 "k": "pompi",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 544645,
+"sc": 300359,
 "song": true,
 "src": "ai",
 "sum": "",
 "t": "Pompi - Pillow ft Solomon plate & Voh(vessels of honor) (Official lyric video)",
 "tp": [],
 "v": []
+},
+"m:poorbishophooper:1corinthians13leahrobertsofpoorbishophooper": {
+"a": "Poor Bishop Hooper",
+"d": "2026-12-21",
+"ids": [
+"LeDyBH9JXNg"
+],
+"k": "poorbishophooper",
+"sc": 713,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "1 Corinthians 13 - Leah Roberts (of Poor Bishop Hooper)",
+"tp": [],
+"v": [
+{
+"book": "1CO",
+"chapter": 13,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:poorbishophooper:psalm11everypsalm": {
+"a": "Poor Bishop Hooper",
+"d": "2026-12-21",
+"ids": [
+"_xa7sVs5jWk"
+],
+"k": "poorbishophooper",
+"sc": 70876,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Poor Bishop Hooper - Psalm 11 (EveryPsalm)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 11,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:poorbishophooper:psalm16everypsalm": {
+"a": "Poor Bishop Hooper",
+"d": "2026-12-21",
+"ids": [
+"Dls4YOM9n1g"
+],
+"k": "poorbishophooper",
+"sc": 61871,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Poor Bishop Hooper - Psalm 16 (EveryPsalm)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 16,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:poorbishophooper:psalm1everypsalm": {
+"a": "Poor Bishop Hooper",
+"d": "2026-12-21",
+"ids": [
+"FVy6M1gWNmo"
+],
+"k": "poorbishophooper",
+"sc": 228312,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Poor Bishop Hooper - Psalm 1 (EveryPsalm)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 1,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:poorbishophooper:psalm23everypsalm": {
+"a": "Poor Bishop Hooper",
+"d": "2026-12-21",
+"ids": [
+"_3WL2-U6KBc"
+],
+"k": "poorbishophooper",
+"sc": 69841,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Poor Bishop Hooper - Psalm 23 (EveryPsalm)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:poorbishophooper:psalm27everypsalm": {
+"a": "Poor Bishop Hooper",
+"d": "2026-12-21",
+"ids": [
+"fOa0EDN3h3U"
+],
+"k": "poorbishophooper",
+"sc": 81702,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Poor Bishop Hooper - Psalm 27 (EveryPsalm)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 27,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:poorbishophooper:psalm2everypsalm": {
+"a": "Poor Bishop Hooper",
+"d": "2026-12-21",
+"ids": [
+"ljOiCI7IIxs"
+],
+"k": "poorbishophooper",
+"sc": 188089,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Poor Bishop Hooper - Psalm 2 (EveryPsalm)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 2,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:poorbishophooper:psalm3everypsalm": {
+"a": "Poor Bishop Hooper",
+"d": "2026-12-21",
+"ids": [
+"50Zidpre_wA"
+],
+"k": "poorbishophooper",
+"sc": 94307,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Poor Bishop Hooper - Psalm 3 (EveryPsalm)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 3,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:poorbishophooper:psalm4everypsalm": {
+"a": "Poor Bishop Hooper",
+"d": "2026-12-21",
+"ids": [
+"SJwfZMMowjs"
+],
+"k": "poorbishophooper",
+"sc": 119076,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Poor Bishop Hooper - Psalm 4 (EveryPsalm)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 4,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:poorbishophooper:psalm6everypsalm": {
+"a": "Poor Bishop Hooper",
+"d": "2026-12-21",
+"ids": [
+"UoZA_EwtYB4"
+],
+"k": "poorbishophooper",
+"sc": 64195,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Poor Bishop Hooper - Psalm 6 (EveryPsalm)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 6,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:poorbishophooper:psalm7everypsalm": {
+"a": "Poor Bishop Hooper",
+"d": "2026-12-21",
+"ids": [
+"VAMbzxq9FII"
+],
+"k": "poorbishophooper",
+"sc": 64185,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Poor Bishop Hooper - Psalm 7 (EveryPsalm)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 7,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:poorbishophooper:psalm8everypsalm": {
+"a": "Poor Bishop Hooper",
+"d": "2026-12-21",
+"ids": [
+"jcNj7fggqGI"
+],
+"k": "poorbishophooper",
+"sc": 80129,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Poor Bishop Hooper - Psalm 8 (EveryPsalm)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 8,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:poorbishophooper:psalm91everypsalm": {
+"a": "Poor Bishop Hooper",
+"d": "2026-12-21",
+"ids": [
+"4N0mdCf5I_I"
+],
+"k": "poorbishophooper",
+"sc": 64678,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Poor Bishop Hooper - Psalm 91 (EveryPsalm)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 91,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:poorbishophooper:psalm95everypsalm": {
+"a": "Poor Bishop Hooper",
+"d": "2026-12-21",
+"ids": [
+"CpRrn_Nrwcc"
+],
+"k": "poorbishophooper",
+"sc": 1893046,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Poor Bishop Hooper - Psalm 95 (EveryPsalm)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 95,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:poorbishophooper:wouldyouconsidersupportingpbh": {
 "a": "Poor Bishop Hooper",
@@ -203383,7 +206529,7 @@
 "k": "princesspeters",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 382093,
+"sc": 382711,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -203664,6 +206810,75 @@
 "t": "Proud Refuge - I Never Knew ft. Marizu, Limoblaze (Official Music Video)",
 "tp": [],
 "v": []
+},
+"m:psallos:apriestforeverpsalm110": {
+"a": "Psallos",
+"d": "2026-12-21",
+"ids": [
+"tnJPnQczyrY"
+],
+"k": "psallos",
+"sc": 1025,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psallos - A Priest Forever (Psalm 110)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 110,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:psallos:heavenandearthhebrews114": {
+"a": "Psallos",
+"d": "2026-12-21",
+"ids": [
+"ageaRJgKKPA"
+],
+"k": "psallos",
+"sc": 32237,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psallos - Heaven and Earth (Hebrews 1:1-4) [Lyric Video]",
+"tp": [],
+"v": [
+{
+"book": "HEB",
+"chapter": 1,
+"to": 4,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:psallos:theangelsmomentinthesunhebrews1514": {
+"a": "Psallos",
+"d": "2026-12-21",
+"ids": [
+"KbDfBAS9T8o"
+],
+"k": "psallos",
+"sc": 29773,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psallos - The Angels' Moment in the Sun (Hebrews 1:5-14) [Lyric Video]",
+"tp": [],
+"v": [
+{
+"book": "HEB",
+"chapter": 1,
+"to": 12,
+"verse": 5,
+"why": "Named in the song's title."
+}
+]
 },
 "m:psalmos:jesujoba": {
 "a": "Psalmos",
@@ -204419,6 +207634,29 @@
 "tp": [],
 "v": []
 },
+"m:rafaelcaff:salmo121": {
+"a": "Rafael Caff",
+"d": "2026-12-21",
+"ids": [
+"j5mbG-b906c"
+],
+"k": "rafaelcaff",
+"sc": 133613,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Salmo 121 - Rafael Caff, GR Miza, Haniel Martins (EP El's Versos)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 121,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:raid:chabab": {
 "a": "R.A.I.D.",
 "d": "2026-12-21",
@@ -204445,7 +207683,7 @@
 "k": "raid",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 190349,
+"sc": 190530,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -204513,13 +207751,37 @@
 "k": "raid",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 181995,
+"sc": 182140,
 "song": true,
 "src": "ai",
 "sum": "",
 "t": "Raid - Symbole (Lyric Video)",
 "tp": [],
 "v": []
+},
+"m:rainforroots:hallelujahpsalm148": {
+"a": "Rain for Roots",
+"d": "2026-12-21",
+"ids": [
+"8HuJt1wxbMY",
+"StNVtHAwMcg"
+],
+"k": "rainforroots",
+"sc": 16691,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Hallelujah (Psalm 148) (feat. Flo Paris)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 148,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:raizcoral:acaridadeaovivo": {
 "a": "Raiz Coral",
@@ -206136,7 +209398,7 @@
 "k": "rareofbreed",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 456152,
+"sc": 456460,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -206153,7 +209415,7 @@
 "k": "rareofbreed",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 466858,
+"sc": 467197,
 "song": true,
 "src": "ai",
 "sum": "My hands go up to the Father: without Him I'd be broke down with no purpose on a lonely road; hold me close.",
@@ -206247,7 +209509,7 @@
 "k": "rareofbreed",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 647159,
+"sc": 647500,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -206281,7 +209543,7 @@
 "k": "rareofbreed",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 843665,
+"sc": 843936,
 "song": true,
 "src": "ai",
 "sum": "Suffocating from anxiety and reaching out to God: Rare of Breed needs to take a breath and count his blessings.",
@@ -206324,7 +209586,7 @@
 "k": "rareofbreed",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 289424,
+"sc": 289784,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -208209,7 +211471,7 @@
 "k": "redimi2",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 1277230,
+"sc": 1252586,
 "song": true,
 "src": "ai",
 "sum": "Redimi2 celebrates a joy in the soul beyond explanation: salvation, the true emancipation proclamation.",
@@ -208689,7 +211951,7 @@
 "k": "redrocksworship",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 54871,
+"sc": 48881,
 "song": true,
 "src": "ai",
 "sum": "There's no end to what I adore about You; it's all been said, but every time I sing it's more true: Jesus, I love You.",
@@ -208839,7 +212101,7 @@
 "k": "redrocksworship",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 123023,
+"sc": 123396,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -208908,7 +212170,7 @@
 "k": "redrocksworship",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 168212,
+"sc": 65711,
 "song": true,
 "src": "ai",
 "sum": "I've felt the flame and wrestled the dark and didn't know till the scars how good Your grace could be: on my lowest day You're in control.",
@@ -210854,6 +214116,29 @@
 "to": 5,
 "verse": 5,
 "why": "Love tearing apart the dark reflects light shining in darkness."
+}
+]
+},
+"m:rennymanzano:juan17": {
+"a": "Renny Manzano",
+"d": "2026-12-21",
+"ids": [
+"y507pdq3zLw"
+],
+"k": "rennymanzano",
+"sc": 181,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Juan 17 - Renny Manzano - Adoración Genuina",
+"tp": [],
+"v": [
+{
+"book": "JHN",
+"chapter": 17,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -212993,7 +216278,7 @@
 "k": "rhettwalker",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 24627,
+"sc": 24634,
 "song": true,
 "src": "ai",
 "sum": "When I fall I forget the war the cross has won, so I lift my eyes to where my help comes from: look at God.",
@@ -213346,6 +216631,29 @@
 "t": "Rhoda Isabella Live at APC Pickering ON Canada🇨🇦 |  Music For His Glory 2026",
 "tp": [],
 "v": []
+},
+"m:rhodaisabella:salmo20escritoporrhodaisabella": {
+"a": "Rhoda Isabella",
+"d": "2026-12-21",
+"ids": [
+"q4RHJcjoJf4"
+],
+"k": "rhodaisabella",
+"sc": 6136,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Salmo 20 - escrito por Rhoda Isabella",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 20,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:rhodaisabella:standing": {
 "a": "Rhoda Isabella",
@@ -219693,7 +223001,7 @@
 "k": "ruayoung",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 130581,
+"sc": 93807,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -219712,7 +223020,7 @@
 "k": "ruayoung",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 132006,
+"sc": 110534,
 "song": true,
 "src": "ai",
 "sum": "Feeling the weight of life in the dark and carrying my burdens alone: make me again or tear me apart, I'm the clay.",
@@ -219847,7 +223155,7 @@
 "k": "ruayoung",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 257065,
+"sc": 257443,
 "song": true,
 "src": "ai",
 "sum": "G-O-D D-I-D: Father, Spirit and Son got their hands on me; Jesus set me free, I walk through the flame and don't feel the pain.",
@@ -219952,7 +223260,7 @@
 "k": "ruayoung",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 212914,
+"sc": 96109,
 "song": true,
 "src": "ai",
 "sum": "A Korean-English song about the wayward street and running toward the heaven room.",
@@ -221558,7 +224866,7 @@
 "k": "samrivera",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 427817,
+"sc": 239907,
 "song": true,
 "src": "ai",
 "sum": "It didn't look good, but on bent knees we made it: my God beat the odds.",
@@ -224877,6 +228185,7 @@
 "d": "2026-12-21",
 "ids": [
 "NxiTu25aVhQ",
+"iART65rGQHY",
 "lL-1mzZnbaQ"
 ],
 "k": "sarahbeatriz",
@@ -224994,7 +228303,7 @@
 "k": "sarahkroger",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 105289,
+"sc": 106059,
 "song": true,
 "src": "ai",
 "sum": "The ancient Advent hymn Creator of the Stars of Night: Christ, Redeemer of all, You came not in splendor, hear us when we call.",
@@ -225073,7 +228382,7 @@
 "k": "sarahkroger",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 24786,
+"sc": 25264,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -225353,7 +228662,7 @@
 "k": "sarairivera",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 2849862,
+"sc": 2562391,
 "song": true,
 "src": "ai",
 "sum": "Abandoned by everyone and without hope, Sarai Rivera cried out to God from the depths, and He answered and made her new.",
@@ -225456,7 +228765,7 @@
 "k": "sarairivera",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 980869,
+"sc": 817319,
 "song": true,
 "src": "ai",
 "sum": "Unbreakable: a thousand may fall at my side but it won't come near me, God keeps me.",
@@ -225638,7 +228947,7 @@
 "k": "sarairivera",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 1113072,
+"sc": 1046560,
 "song": true,
 "src": "ai",
 "sum": "Like the Canaanite woman, I ask for just the crumbs from the Master's table, believing Jesus will answer.",
@@ -226523,6 +229832,7 @@
 "a": "Sbu Noah",
 "d": "2026-12-21",
 "ids": [
+"4It2kuH0D90",
 "ig7uuMwmmJk"
 ],
 "k": "sbunoah",
@@ -226574,16 +229884,17 @@
 "a": "Sbu Noah",
 "d": "2026-12-21",
 "ids": [
-"3SoZnNmxssg"
+"3SoZnNmxssg",
+"ne3lcDWz85s"
 ],
 "k": "sbunoah",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 25952,
+"sc": 61214,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "SbuNoah - Ikhaya Medley (Live at Goshen City Church 2023)",
+"t": "SbuNoah - Ikhaya Medley (Live at Goshen City Church 2023) (Official Audio)",
 "tp": [],
 "v": []
 },
@@ -227380,7 +230691,7 @@
 "k": "sephschlueter",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 208502,
+"sc": 208719,
 "song": true,
 "src": "ai",
 "sum": "When up feels down and found feels lost, take heart, fear not: cling to the cross where pain finds peace.",
@@ -227423,7 +230734,7 @@
 "k": "sephschlueter",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 1288734,
+"sc": 1291734,
 "song": true,
 "src": "ai",
 "sum": "Seph Schlueter invites anyone wearing a plastic smile: everyone has a prodigal story, and it's not too late to come on home.",
@@ -227543,13 +230854,13 @@
 "a": "Seph Schlueter",
 "d": "2026-12-21",
 "ids": [
-"NVBGaKWz43g",
-"3dqaEmb5wMY"
+"3dqaEmb5wMY",
+"NVBGaKWz43g"
 ],
 "k": "sephschlueter",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 507647,
+"sc": 509509,
 "song": true,
 "src": "ai",
 "sum": "Life with Jesus feels like winning the lottery without paying: real love is free, and You wrote the lyrics to my song.",
@@ -228068,7 +231379,7 @@
 "k": "seuworship",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 356955,
+"sc": 357650,
 "song": true,
 "src": "ai",
 "sum": "Son of Suffering, bruised on my behalf: You knew what would happen and still went, and with innocence You bled. Bless the blood of Jesus.",
@@ -228112,7 +231423,7 @@
 "k": "seuworship",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 2869500,
+"sc": 2039133,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -228130,7 +231441,7 @@
 "k": "seuworship",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 58080,
+"sc": 49110,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -228148,7 +231459,7 @@
 "k": "seuworship",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 72564,
+"sc": 59218,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -228367,7 +231678,7 @@
 "k": "seuworship",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 133310,
+"sc": 133757,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -228471,7 +231782,7 @@
 "k": "seuworship",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 162743,
+"sc": 144073,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -228750,6 +232061,52 @@
 "t": "Sfiso Ncwane - You Are Wonderful Jesus ( Live At The ICC RSA)",
 "tp": [],
 "v": []
+},
+"m:shaneandshane:psalm90satisfyuswithyourlove": {
+"a": "Shane & Shane",
+"d": "2026-12-21",
+"ids": [
+"PCDNZwMRYfo"
+],
+"k": "shaneandshane",
+"sc": 2008096,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 90 (Satisfy Us With Your Love) | Shane & Shane",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 90,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:shaneandshane:tellthestorypsalm8live": {
+"a": "Shane & Shane",
+"d": "2026-12-21",
+"ids": [
+"K-ry0j2uAJs"
+],
+"k": "shaneandshane",
+"sc": 154247,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Tell the Story (Psalm 8) [Live]  | Official Lyric Video | Shane & Shane",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 8,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:sharonkips:backstagegalgenwaardutrecht": {
 "a": "Sharon Kips",
@@ -229523,7 +232880,7 @@
 "k": "sherwingardner",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 9735,
+"sc": 7174,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -229746,6 +233103,98 @@
 "t": "Shieldbearer - Tidings of Comfort and Joy (Official Video) | A Cinematic Metal Christmas",
 "tp": [],
 "v": []
+},
+"m:shilobenhod:adonaipsalm1133hebrewarabiccovernathanielbasseysoluisrael": {
+"a": "Shilo Ben Hod",
+"d": "2026-12-21",
+"ids": [
+"vdJkhE7YI50"
+],
+"k": "shilobenhod",
+"sc": 5305505,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Adonai (Psalm 113:3) Hebrew & Arabic Cover | Nathaniel Bassey @SOLUIsrael",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 113,
+"to": 3,
+"verse": 3,
+"why": "Named in the song's title."
+}
+]
+},
+"m:shilobenhod:elmitowhomshallwegosubsjohn6soluisrael": {
+"a": "Shilo Ben Hod",
+"d": "2026-12-21",
+"ids": [
+"KTW5Xv5OTvg"
+],
+"k": "shilobenhod",
+"sc": 583584,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "El Mi | To Whom Shall We Go (Music Video 2024)[SUBS] JOHN 6 @SOLUIsrael",
+"tp": [],
+"v": [
+{
+"book": "JHN",
+"chapter": 6,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:shilobenhod:therulesromans82livesessionsoluisrael": {
+"a": "Shilo Ben Hod",
+"d": "2026-12-21",
+"ids": [
+"XKcZtcdgLs4"
+],
+"k": "shilobenhod",
+"sc": 113839,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Rules | Romans 8:2 (Live Session) @SOLUIsrael",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 2,
+"verse": 2,
+"why": "Named in the song's title."
+}
+]
+},
+"m:shilobenhod:yeshuamoshialivepsalm121hebrewworshipsessionssoluisrael": {
+"a": "Shilo Ben Hod",
+"d": "2026-12-21",
+"ids": [
+"wHg2JYCrpIU"
+],
+"k": "shilobenhod",
+"sc": 1236559,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Yeshua Moshia(Live) | Psalm 121 [Hebrew Worship Sessions]@SOLUIsrael",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 121,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:shirleycarvalhaes:aarvoredacruz": {
 "a": "Shirley Carvalhaes",
@@ -233940,6 +237389,52 @@
 "tp": [],
 "v": []
 },
+"m:sixteencities:psalm148highlyexaltedofficiallyricvideo": {
+"a": "Sixteen Cities",
+"d": "2026-12-21",
+"ids": [
+"uJQBgEbopOg"
+],
+"k": "sixteencities",
+"sc": 44493,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 148 (Highly Exalted) Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 148,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:sjkingdomhaven:hearmycry": {
+"a": "SJ Kingdom Haven",
+"d": "2026-12-21",
+"ids": [
+"khlwOHmnu_s"
+],
+"k": "sjkingdomhaven",
+"sc": 5316,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Hear My Cry | Psalm 13 | Songs in the Waiting | Romanian Music | God Studio |  @sjkingdomhaven",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 13,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:sjkingdomhaven:iamchosendeclarationsoffaithromanianpopgodstudioprodbysjkingdomhaven": {
 "a": "SJ Kingdom Haven",
 "d": "2026-12-21",
@@ -233956,6 +237451,29 @@
 "t": "I Am Chosen | Declarations Of Faith | Romanian Pop | God Studio | Prod by @sjkingdomhaven",
 "tp": [],
 "v": []
+},
+"m:sjkingdomhaven:myhelpmyhopeinspiredpsalm121romanianmusicgodstudioprodbysjkingdomhaven": {
+"a": "SJ Kingdom Haven",
+"d": "2026-12-21",
+"ids": [
+"RV_XPkf7lP8"
+],
+"k": "sjkingdomhaven",
+"sc": 5365,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "My Help, My Hope | Inspired Psalm 121| Romanian Music | God Studio | Prod by @sjkingdomhaven",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 121,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:skerritbwoy:satandead": {
 "a": "Skerrit Bwoy",
@@ -235961,6 +239479,29 @@
 "t": "Yucca Valley (Official Video)",
 "tp": [],
 "v": []
+},
+"m:sonicflood:psalm91live": {
+"a": "Sonicflood",
+"d": "2026-12-21",
+"ids": [
+"YkFCZc41sno"
+],
+"k": "sonicflood",
+"sc": 6111,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 91 LIVE - SONICFLOOd",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 91,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:sonofthehighest:allesschongetandancehalldeutsch": {
 "a": "Son of the Highest",
@@ -238818,7 +242359,7 @@
 "k": "starringo",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 37831,
+"sc": 38124,
 "song": true,
 "src": "ai",
 "sum": "When I hit the floor let me do my dancey dance.",
@@ -238860,6 +242401,167 @@
 "t": "Starringo \"24\" (Music Video)",
 "tp": [],
 "v": []
+},
+"m:steffanygretzinger:frompsalm121": {
+"a": "Steffany Gretzinger",
+"d": "2026-12-21",
+"ids": [
+"gu_YYlvbGcc"
+],
+"k": "steffanygretzinger",
+"sc": 158933,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Steffany Gretzinger - from Psalm 121 (Visualizer)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 121,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:steffanygretzinger:frompsalm90": {
+"a": "Steffany Gretzinger",
+"d": "2026-12-21",
+"ids": [
+"Uf8lhaiP3vU"
+],
+"k": "steffanygretzinger",
+"sc": 78183,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Steffany Gretzinger - from Psalm 90 (Visualizer)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 90,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:steffanygretzinger:psalm103": {
+"a": "Steffany Gretzinger",
+"d": "2026-12-21",
+"ids": [
+"dbXvIPpXk28"
+],
+"k": "steffanygretzinger",
+"sc": 141573,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Steffany Gretzinger - Psalm 103 (Visualizer)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 103,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:steffanygretzinger:psalm118": {
+"a": "Steffany Gretzinger",
+"d": "2026-12-21",
+"ids": [
+"_BujQB9DFng"
+],
+"k": "steffanygretzinger",
+"sc": 76895,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Steffany Gretzinger - Psalm 118 (Visualizer) ft. Elizabeth Willard",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 118,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:steffanygretzinger:psalm23wilder": {
+"a": "Steffany Gretzinger",
+"d": "2026-12-21",
+"ids": [
+"-C8toQ0w3Dw"
+],
+"k": "steffanygretzinger",
+"sc": 44389,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Steffany Gretzinger - Psalm 23 (Wilder) (Visualizer)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:steffanygretzinger:psalm27": {
+"a": "Steffany Gretzinger",
+"d": "2026-12-21",
+"ids": [
+"x8P9L1gudh0"
+],
+"k": "steffanygretzinger",
+"sc": 177612,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Steffany Gretzinger - Psalm 27 (Visualizer) ft. Michael Koulianos",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 27,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:steffanygretzinger:psalm37": {
+"a": "Steffany Gretzinger",
+"d": "2026-12-21",
+"ids": [
+"rjcKcLiSEKo"
+],
+"k": "steffanygretzinger",
+"sc": 353329,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Steffany Gretzinger - Psalm 37 (Visualizer)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 37,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:stephendevassy:enniennisthuthikkuvaan": {
 "a": "Stephen Devassy",
@@ -239892,6 +243594,29 @@
 "tp": [],
 "v": []
 },
+"m:stevierizo:proverbs31": {
+"a": "Stevie Rizo",
+"d": "2026-12-21",
+"ids": [
+"OfCJteMzOI4"
+],
+"k": "stevierizo",
+"sc": 196410,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Stevie Rizo - Proverbs 31 (Audio)",
+"tp": [],
+"v": [
+{
+"book": "PRO",
+"chapter": 31,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:stevierizo:stillwithme": {
 "a": "Stevie Rizo",
 "d": "2026-12-21",
@@ -239919,7 +243644,7 @@
 "k": "stevierizo",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 83931,
+"sc": 67748,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -239937,7 +243662,7 @@
 "k": "stevierizo",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 42797,
+"sc": 22271,
 "song": true,
 "src": "ai",
 "sum": "The more heaven pulled me in, the less I needed empty attention: love with God at the top of the triangle.",
@@ -240169,7 +243894,7 @@
 "k": "stringsandheart",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 566620,
+"sc": 567722,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -240186,7 +243911,7 @@
 "k": "stringsandheart",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 477028,
+"sc": 478057,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -240594,7 +244319,7 @@
 "k": "sunmisolaagbebi",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 2101736,
+"sc": 2056346,
 "song": true,
 "src": "ai",
 "sum": "How excellent is Your holy name in all the earth: a hallelujah to Yeshua, Lord of all.",
@@ -241260,17 +244985,20 @@
 "d": "2026-12-21",
 "ids": [
 "Fm49dzOzg9c",
+"LsM6DWRHI7M",
 "OZrrlarEEeA",
-"ecp8DTwxaMs"
+"ecp8DTwxaMs",
+"g86PTC2H_9M",
+"jeIir2l0hTk"
 ],
 "k": "susannamin",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 3349350,
+"sc": 1566342,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "Susanna Min | အသက်ရှင်သောယဇ် (Official Music Video)",
+"t": "ရှူသွင်းတဲ့ အသက်လေထက် | Susanna Min (Official Music Video)",
 "tp": [],
 "v": []
 },
@@ -242825,6 +246553,29 @@
 "tp": [],
 "v": []
 },
+"m:takesurezamarncube:rubatsirosupplicationsinsong1worshipaddictstkzamar": {
+"a": "Takesure Zamar Ncube",
+"d": "2026-12-21",
+"ids": [
+"Dp-nWSBtjKo"
+],
+"k": "takesurezamarncube",
+"sc": 513763,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "RUBATSIRO | SUPPLICATIONS IN SONG 1 | WORSHIP ADDICTS | TK ZAMAR",
+"tp": [],
+"v": [
+{
+"book": "SNG",
+"chapter": 1,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:takesurezamarncube:vhavendashouldisingmoretshivendaworship": {
 "a": "Takesure Zamar Ncube",
 "d": "2026-12-21",
@@ -242863,16 +246614,17 @@
 "a": "Takie Ndou",
 "d": "2026-12-21",
 "ids": [
+"F9X24GtU92c",
 "Gp81Mjx55LU"
 ],
 "k": "takiendou",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 215449,
+"sc": 425739,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "Takie Ndou - Imvula Iyeta ft Putuma ( Slow Down Version ) Official Video",
+"t": "Imvula Iyeta  - Takie Ndou - The Great Revival Album",
 "tp": [],
 "v": []
 },
@@ -242953,6 +246705,29 @@
 "t": "Takie Ndou  Official Litadulu Lo Vuleya Video",
 "tp": [],
 "v": []
+},
+"m:takiendou:unetulusamuyawangapsalms23": {
+"a": "Takie Ndou",
+"d": "2026-12-21",
+"ids": [
+"-l7q8IRJuxI"
+],
+"k": "takiendou",
+"sc": 276195,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Unetulusa Muya Wanga (Psalms 23) - Takie Ndou - The GLORY Live - Official Video #gospelmusic #praise",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:takiendou:vhonevhamukhethwalive": {
 "a": "Takie Ndou",
@@ -243073,7 +246848,7 @@
 "k": "tamelamann",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 333057,
+"sc": 279635,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -244094,7 +247869,7 @@
 "k": "tatebutts",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 457849,
+"sc": 459428,
 "song": true,
 "src": "ai",
 "sum": "To someone whose heart was broken in two, when home doesn't feel like home: let Him be your hideaway.",
@@ -244267,7 +248042,7 @@
 "k": "tau",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 313432,
+"sc": 156716,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -244284,7 +248059,7 @@
 "k": "tau",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 199698,
+"sc": 100173,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -244537,7 +248312,7 @@
 "k": "taurenwells",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 40129,
+"sc": 40501,
 "song": true,
 "src": "ai",
 "sum": "How great is the name of our God: nothing in this world can compare.",
@@ -244667,7 +248442,7 @@
 "k": "taurenwells",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 69739,
+"sc": 70246,
 "song": true,
 "src": "ai",
 "sum": "I was guilty and caught red-handed, but Your blood cried out from Calvary, take Me, not him: because Your blood spoke, I'm not guilty.",
@@ -245512,6 +249287,29 @@
 "tp": [],
 "v": []
 },
+"m:templosoul:isaias9naestradaccv": {
+"a": "Templo Soul",
+"d": "2026-12-21",
+"ids": [
+"Ppj3hKGnCF0"
+],
+"k": "templosoul",
+"sc": 58892,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Templo Soul feat The Brass Brother | Isaias 9 [Na Estrada CCV]",
+"tp": [],
+"v": [
+{
+"book": "ISA",
+"chapter": 9,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:templosoul:isaias9nobalancodolouvorvol01": {
 "a": "Templo Soul",
 "d": "2026-12-21",
@@ -245891,6 +249689,29 @@
 }
 ]
 },
+"m:terrian:matthew5": {
+"a": "Terrian",
+"d": "2026-12-21",
+"ids": [
+"OCZuq7LhEuI"
+],
+"k": "terrian",
+"sc": 1825130,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Terrian - Matthew 5 (feat. Anike) [Official Music Video]",
+"tp": [],
+"v": [
+{
+"book": "MAT",
+"chapter": 5,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:terrian:stayedonhimisaiah263": {
 "a": "Terrian",
 "d": "2026-12-21",
@@ -246001,7 +249822,7 @@
 "k": "terrian",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 75925,
+"sc": 76305,
 "song": true,
 "src": "ai",
 "sum": "I've cried over things I couldn't control and had fears I didn't earn, but this rock will stand.",
@@ -246764,7 +250585,7 @@
 "k": "thallesroberto",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 1195239,
+"sc": 1195765,
 "song": true,
 "src": "ai",
 "sum": "God counts every hair on your head and feeds every sparrow, so trust Him, rest on His chest, and let Him be Father.",
@@ -246807,7 +250628,7 @@
 "k": "thallesroberto",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 373300,
+"sc": 373738,
 "song": true,
 "src": "ai",
 "sum": "I won, as Jesus won: the Lord is my shepherd, my hope won't be put to shame, and there is a good future.",
@@ -246850,7 +250671,7 @@
 "k": "thallesroberto",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 915541,
+"sc": 915864,
 "song": true,
 "src": "ai",
 "sum": "From morning to work, school and the bus, You are with me; what made the Father send You to me?",
@@ -246929,7 +250750,7 @@
 "k": "thallesroberto",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 165075,
+"sc": 165276,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -246997,7 +250818,7 @@
 "k": "thallesroberto",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 272827,
+"sc": 273134,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -247014,7 +250835,7 @@
 "k": "thallesroberto",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 6379809,
+"sc": 6380271,
 "song": true,
 "src": "ai",
 "sum": "A joyful song about being restored with no condemnation, filled with the Spirit and praising a powerful, wonderful God.",
@@ -247100,7 +250921,7 @@
 "k": "thallesroberto",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 256507,
+"sc": 256794,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -247672,7 +251493,7 @@
 "k": "theafters",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 120440,
+"sc": 111023,
 "song": true,
 "src": "ai",
 "sum": "I was lost in my darkest days when You found me broken; You never gave up or let go: new day, new life.",
@@ -247762,16 +251583,17 @@
 "a": "The Afters",
 "d": "2026-12-21",
 "ids": [
-"B9NPPBCWe_g"
+"B9NPPBCWe_g",
+"zlehQxQHv-Q"
 ],
 "k": "theafters",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 230797,
+"sc": 523239,
 "song": true,
 "src": "ai",
 "sum": "I tried everything to numb the pain, dirt on my grave and covered in shame, but You never gave up on me.",
-"t": "The Afters - You Never Gave Up On Me (Official Music Video)",
+"t": "The Afters - You Never Gave Up On Me (Official Lyric Video)",
 "tp": [
 "Grace",
 "God's Love",
@@ -249444,6 +253266,584 @@
 }
 ]
 },
+"m:thecornerroom:ephesians2810": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"GGgIiQFqH_s"
+],
+"k": "thecornerroom",
+"sc": 6133,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Corner Room - \"Ephesians 2:8-10\" (Official Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "EPH",
+"chapter": 2,
+"to": 10,
+"verse": 8,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:isaiah4313": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"dTZpoxKbgDU"
+],
+"k": "thecornerroom",
+"sc": 8533,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Isaiah 43:1-3 | The Corner Room | Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "ISA",
+"chapter": 43,
+"to": 3,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:isaiah925": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"QW8OmGGIhcY"
+],
+"k": "thecornerroom",
+"sc": 1894,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Corner Room - \"Isaiah 9:2-5\" (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "ISA",
+"chapter": 9,
+"to": 5,
+"verse": 2,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:isaiah96": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"XcFU9dIEheY"
+],
+"k": "thecornerroom",
+"sc": 4860,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Corner Room - \"Isaiah 9:6\" (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "ISA",
+"chapter": 9,
+"to": 6,
+"verse": 6,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:isaiah967": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"5iniM-81Rfg"
+],
+"k": "thecornerroom",
+"sc": 140318,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Corner Room - \"Isaiah 9:6-7 (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "ISA",
+"chapter": 9,
+"to": 7,
+"verse": 6,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:jeremiah2911": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"1AVnIlMAidA"
+],
+"k": "thecornerroom",
+"sc": 2281,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Jeremiah 29: 11 - 13 | The Corner Room | Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "JER",
+"chapter": 29,
+"to": 13,
+"verse": 11,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:john115": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"LTPHJtoS4FM"
+],
+"k": "thecornerroom",
+"sc": 134155,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Corner Room - \"John 1:1-5\" (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "JHN",
+"chapter": 1,
+"to": 5,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:john1914": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"__VApfG5dQo"
+],
+"k": "thecornerroom",
+"sc": 3740,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Corner Room - \"John 1:9-14\" (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "JHN",
+"chapter": 1,
+"to": 14,
+"verse": 9,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:john31617": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"Ror2bkYvfW8",
+"lIb22SMVjTg"
+],
+"k": "thecornerroom",
+"sc": 155825,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Corner Room - \"John 3:16-17\" (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "JHN",
+"chapter": 3,
+"to": 17,
+"verse": 16,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:john812": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"H5CHIg1AECU"
+],
+"k": "thecornerroom",
+"sc": 2029,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Corner Room - \"John 8:12\" (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "JHN",
+"chapter": 8,
+"to": 12,
+"verse": 12,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:loveneverendsi1corinthians13410": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"is6NtfN7sTk"
+],
+"k": "thecornerroom",
+"sc": 135486,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Love Never Ends I 1 Corinthians 13:4-10 (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "1CO",
+"chapter": 13,
+"to": 10,
+"verse": 4,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:philippians2911": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"dvIpg98KDMw"
+],
+"k": "thecornerroom",
+"sc": 2217,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Corner Room - \"Philippians 2:9-11 (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "PHP",
+"chapter": 2,
+"to": 11,
+"verse": 9,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:psalm1": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"x5sFYvu6h-Y"
+],
+"k": "thecornerroom",
+"sc": 162207,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 1 (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 1,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:psalm100": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"9mCiHOjGC50"
+],
+"k": "thecornerroom",
+"sc": 121667,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Corner Room - \"Psalm 100\" (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 100,
+"to": 5,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:psalm1061": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"8QTJiAN4CpY"
+],
+"k": "thecornerroom",
+"sc": 2602,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 106:1 | The Corner Room | Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 106,
+"to": 1,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:psalm1193340acousticsessions": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"RKPAKRWg9GA"
+],
+"k": "thecornerroom",
+"sc": 142335,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Corner Room - \"Psalm 119:33-40\" (Acoustic Sessions)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 119,
+"to": 40,
+"verse": 33,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:psalm121": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"_vow_pW0ra8"
+],
+"k": "thecornerroom",
+"sc": 110505,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 121 (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 121,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:psalm127": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"G_iFpgTAwOI",
+"IYs4baSxdFA"
+],
+"k": "thecornerroom",
+"sc": 141072,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 127 (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 127,
+"to": 5,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:psalm139716": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"q_C0a05_w7A"
+],
+"k": "thecornerroom",
+"sc": 139366,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Corner Room - \"Psalm 139:7-16\" ( Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 139,
+"to": 14,
+"verse": 7,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:psalm16": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"apLjJIfLq-o"
+],
+"k": "thecornerroom",
+"sc": 253050,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Corner Room - \"Psalm 16\" (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 16,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:psalm19": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"J12vF9EXsy8"
+],
+"k": "thecornerroom",
+"sc": 111305,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 19 (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 19,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:psalm23": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"2JG6U-DoRfI",
+"GKgsJPAm3bg"
+],
+"k": "thecornerroom",
+"sc": 166249,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 23 | The Corner Room",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:psalm46": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"d-wVk7sDdNs"
+],
+"k": "thecornerroom",
+"sc": 166433,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Corner Room - \"Psalm 46\" (Lyric Video) | The Corner Room",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 46,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:psalm8": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"l2mxl5iGGUo"
+],
+"k": "thecornerroom",
+"sc": 107777,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 8 (Lyric Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 8,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thecornerroom:romans32324": {
+"a": "The Corner Room",
+"d": "2026-12-21",
+"ids": [
+"8jb63un4ckU"
+],
+"k": "thecornerroom",
+"sc": 2698,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Romans 3:23-24 | The Corner Room | Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 3,
+"to": 24,
+"verse": 23,
+"why": "Named in the song's title."
+}
+]
+},
 "m:thecrabbfamily:hellmakeawayliveattbn": {
 "a": "The Crabb Family",
 "d": "2026-12-21",
@@ -249504,13 +253904,59 @@
 "k": "thecrimsonarmada",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 44296,
+"sc": 44346,
 "song": false,
 "src": "ai",
 "sum": "A set of live sessions.",
 "t": "The Crimson Armada - Live Sessions 2026",
 "tp": [],
 "v": []
+},
+"m:thegenevans:psalm98": {
+"a": "The Genevans",
+"d": "2026-12-21",
+"ids": [
+"xHvyhg88t6c"
+],
+"k": "thegenevans",
+"sc": 4599,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Genevans - Psalm 98",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 98,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thegloriousunseen:thegloriousunseenanointpsalm23officiallyricvideo": {
+"a": "The Glorious Unseen",
+"d": "2026-12-21",
+"ids": [
+"hSRW5poRaPo"
+],
+"k": "thegloriousunseen",
+"sc": 741,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "The Glorious Unseen \"Anoint (Psalm 23)\" Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 23,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:thegospeltruthchoir:thegospeltruthchoirmarysprayervideo": {
 "a": "The Gospel Truth Choir",
@@ -249658,6 +254104,98 @@
 "to": 10,
 "verse": 9,
 "why": "The song points to Christ's sacrificial death as the defining picture of love."
+}
+]
+},
+"m:thekatinas:forthosewithabrokenheartpsalms3418": {
+"a": "The Katinas",
+"d": "2026-12-21",
+"ids": [
+"PauTY59p9Wk"
+],
+"k": "thekatinas",
+"sc": 1784,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "For those with a Broken Heart - Psalms 34:18",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 34,
+"to": 18,
+"verse": 18,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thekatinas:heneverchangeshebrews138": {
+"a": "The Katinas",
+"d": "2026-12-21",
+"ids": [
+"2Ogj3plrc4Q"
+],
+"k": "thekatinas",
+"sc": 746,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "He Never Changes - Hebrews 13:8",
+"tp": [],
+"v": [
+{
+"book": "HEB",
+"chapter": 13,
+"to": 8,
+"verse": 8,
+"why": "Named in the song's title."
+}
+]
+},
+"m:thekramers:psalm34": {
+"a": "The Kramers",
+"d": "2026-12-21",
+"ids": [
+"_Au2K2Z9iTM"
+],
+"k": "thekramers",
+"sc": 4983,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 34 - The Kramers - Official Lyric Video",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 34,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:themarkdubbeldfamily:markdubbeldfamilyrighteousnessagainwrittenbyjanenedubbeldbmibasedonproverbs1434": {
+"a": "The Mark Dubbeld Family",
+"d": "2026-12-21",
+"ids": [
+"uojZnBziRrg"
+],
+"k": "themarkdubbeldfamily",
+"sc": 5672,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Mark Dubbeld Family - \"Righteousness Again\" written by Janene Dubbeld/BMI based on Proverbs 14:34",
+"tp": [],
+"v": [
+{
+"book": "PRO",
+"chapter": 14,
+"to": 34,
+"verse": 34,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -250204,7 +254742,7 @@
 "k": "theophilussunday",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 481310,
+"sc": 481778,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -250256,7 +254794,7 @@
 "k": "theorubia",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 986293,
+"sc": 986627,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -250273,7 +254811,7 @@
 "k": "theorubia",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 80808,
+"sc": 81055,
 "song": true,
 "src": "ai",
 "sum": "I met You in the valleys and proved Your faithfulness in trials: Ebenezer, hitherto You have helped me.",
@@ -250302,7 +254840,7 @@
 "k": "theorubia",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1450480,
+"sc": 1450716,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -250319,7 +254857,7 @@
 "k": "theorubia",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 157736,
+"sc": 158080,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -250386,7 +254924,7 @@
 "k": "theorubia",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1127622,
+"sc": 1128000,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -250511,7 +255049,7 @@
 "k": "theorubia",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 299695,
+"sc": 299928,
 "song": true,
 "src": "ai",
 "sum": "Heal my wounds and fill my water jar; Your words are balm, You are the fountain of life whose water ends my thirst.",
@@ -251346,6 +255884,29 @@
 ],
 "v": []
 },
+"m:theportersgate:psalm126": {
+"a": "The Porter's Gate",
+"d": "2026-12-21",
+"ids": [
+"KZMm9DdwJjk"
+],
+"k": "theportersgate",
+"sc": 46398,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Psalm 126 (featuring Paul Zach and Jessica Fox)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 126,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:theresaphondo:nditayendananu": {
 "a": "Theresa Phondo",
 "d": "2026-12-21",
@@ -251356,7 +255917,7 @@
 "k": "theresaphondo",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 6488355,
+"sc": 6409868,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -251374,7 +255935,7 @@
 "k": "theresaphondo",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 866851,
+"sc": 865109,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -251392,13 +255953,36 @@
 "k": "theresaphondo",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 3992553,
+"sc": 3965348,
 "song": true,
 "src": "ai",
 "sum": "",
 "t": "Theresa Phondo & Praise Umali - Pray For Me (Official Music Video)",
 "tp": [],
 "v": []
+},
+"m:thesehearts:romans15": {
+"a": "These Hearts",
+"d": "2026-12-21",
+"ids": [
+"CPHyl5BeIBQ"
+],
+"k": "thesehearts",
+"sc": 156093,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "These Hearts - Romans 15",
+"tp": [],
+"v": [
+{
+"book": "ROM",
+"chapter": 15,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
 },
 "m:thesolomonsaga:shortfilmproofofconcept": {
 "a": "the solomon saga",
@@ -255091,7 +259675,7 @@
 "k": "tobymac",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 3419769,
+"sc": 3313724,
 "song": true,
 "src": "ai",
 "sum": "TobyMac keeps his heart on things above, knowing this world isn't home and dreaming of heaven's golden streets.",
@@ -255348,7 +259932,7 @@
 "k": "toluwanisings",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 503266,
+"sc": 504231,
 "song": false,
 "src": "ai",
 "sum": "A long praise medley.",
@@ -256477,7 +261061,7 @@
 "k": "tommyroyale",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 153591,
+"sc": 153950,
 "song": true,
 "src": "ai",
 "sum": "Too stressed and needing rest: I can't trust myself, so when I'm falling I look for You and dance with You.",
@@ -257387,7 +261971,7 @@
 "k": "topealabi",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 395609,
+"sc": 396212,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -259855,7 +264439,7 @@
 "k": "triplee",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 552718,
+"sc": 553129,
 "song": true,
 "src": "ai",
 "sum": "Bullets may fly but I lay down safe and sound on solid ground, even with the pressure on my brain.",
@@ -260671,7 +265255,7 @@
 "k": "unbrokenreign",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 20050,
+"sc": 20081,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -260688,7 +265272,7 @@
 "k": "unbrokenreign",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 29728,
+"sc": 29782,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -260705,7 +265289,7 @@
 "k": "unbrokenreign",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 21837,
+"sc": 21878,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -260723,7 +265307,7 @@
 "k": "unbrokenreign",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 62311,
+"sc": 57410,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -260804,7 +265388,7 @@
 "k": "underoath",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 18790,
+"sc": 18827,
 "song": false,
 "src": "ai",
 "sum": "An angry song with no faith content.",
@@ -263258,7 +267842,7 @@
 "k": "vashawnmitchell",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 520714,
+"sc": 403428,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -263500,6 +268084,29 @@
 }
 ]
 },
+"m:vencedoresporcristo:salmo16epgratidao": {
+"a": "Vencedores por Cristo",
+"d": "2026-12-21",
+"ids": [
+"ED7X-SX6dy0"
+],
+"k": "vencedoresporcristo",
+"sc": 11589,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Salmo 16 - EP Gratidão",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 16,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:vencedoresporcristo:salmo34vpc": {
 "a": "Vencedores por Cristo",
 "d": "2026-12-21",
@@ -263525,6 +268132,52 @@
 "to": 8,
 "verse": 1,
 "why": "Psalm 34."
+}
+]
+},
+"m:vencedoresporcristo:salmo96cantaiaosenhorvpc": {
+"a": "Vencedores por Cristo",
+"d": "2026-12-21",
+"ids": [
+"GQ5RrU5Nmjs"
+],
+"k": "vencedoresporcristo",
+"sc": 730,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "SALMO 96 (Cantai ao Senhor) - VPC",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 96,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:vencedoresporcristo:salmos19": {
+"a": "Vencedores por Cristo",
+"d": "2026-12-21",
+"ids": [
+"Ou5KardHOXw"
+],
+"k": "vencedoresporcristo",
+"sc": 14358,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "SALMOS 19 - VENCEDORES POR CRISTO - AO VIVO",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 19,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
@@ -263684,7 +268337,7 @@
 "k": "viclucas",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 216443,
+"sc": 216828,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -263773,7 +268426,7 @@
 "k": "viclucas",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 125326,
+"sc": 125725,
 "song": true,
 "src": "ai",
 "sum": "Life's a dance of highs and lows: every dawn is a chance to rise again, and He's still with you.",
@@ -263809,7 +268462,7 @@
 "k": "viclucas",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 48674,
+"sc": 49040,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -263843,7 +268496,7 @@
 "k": "viclucas",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 80276,
+"sc": 80639,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -263987,7 +268640,7 @@
 "k": "victoriaorenze",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 248366,
+"sc": 249176,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -264021,7 +268674,7 @@
 "k": "victoriaorenze",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 461703,
+"sc": 462098,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -264038,7 +268691,7 @@
 "k": "victoryworship",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 328414,
+"sc": 329107,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -264055,7 +268708,7 @@
 "k": "victoryworship",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 200283,
+"sc": 200787,
 "song": true,
 "src": "ai",
 "sum": "The hymn Holy, Holy, Holy, Lord God Almighty: all the saints adore Thee, God in three persons.",
@@ -264107,7 +268760,7 @@
 "k": "victoryworship",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 290831,
+"sc": 291438,
 "song": true,
 "src": "ai",
 "sum": "A Tagalog song: Lord, You are great and unique, faithful and humble; You gave Your life, and to You alone I give everything.",
@@ -264611,7 +269264,8 @@
 "a": "Wande",
 "d": "2026-12-21",
 "ids": [
-"A-4_1NPZoaA"
+"A-4_1NPZoaA",
+"qXjKCxYTOq4"
 ],
 "k": "wande",
 "ly": 0,
@@ -264736,7 +269390,7 @@
 "k": "waynestoddart",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 27468,
+"sc": 27470,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -264795,6 +269449,21 @@
 "src": "ai",
 "sum": "",
 "t": "Trust In God - REGGAE COVER | Wayne Stoddart",
+"tp": [],
+"v": []
+},
+"m:wayproductions:acts29": {
+"a": "Way Productions",
+"d": "2026-12-21",
+"ids": [
+"ooGJ-Rw8lck"
+],
+"k": "wayproductions",
+"sc": 6620,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Acts 29 - Way Productions",
 "tp": [],
 "v": []
 },
@@ -265728,6 +270397,98 @@
 "tp": [],
 "v": []
 },
+"m:wendellkimbrough:drawnearpsalm69wendellkimbrough": {
+"a": "Wendell Kimbrough",
+"d": "2026-12-21",
+"ids": [
+"LRiAJsVc-Gk"
+],
+"k": "wendellkimbrough",
+"sc": 29831,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Draw Near (Psalm 69) Wendell Kimbrough (Official Music Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 69,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:wendellkimbrough:ogoddonotbesilentpsalm83wendellkimbrough": {
+"a": "Wendell Kimbrough",
+"d": "2026-12-21",
+"ids": [
+"4zmkzzh9IKI"
+],
+"k": "wendellkimbrough",
+"sc": 19896,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "O God, Do Not Be Silent (Psalm 83)  Wendell Kimbrough (Official Music Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 83,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:wendellkimbrough:ohgivethankspsalm107": {
+"a": "Wendell Kimbrough",
+"d": "2026-12-21",
+"ids": [
+"VccSrmoJOug"
+],
+"k": "wendellkimbrough",
+"sc": 24823,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Oh Give Thanks (Psalm 107) - Wendell Kimbrough",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 107,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:wendellkimbrough:seehowgooditispsalm133wendellkimbrough": {
+"a": "Wendell Kimbrough",
+"d": "2026-12-21",
+"ids": [
+"XmQLBD70cak"
+],
+"k": "wendellkimbrough",
+"sc": 37517,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "See How Good It Is (Psalm 133) Wendell Kimbrough feat. Sandra McCracken (Official Music Video)",
+"tp": [],
+"v": [
+{
+"book": "PSA",
+"chapter": 133,
+"to": 3,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
 "m:wethekingdom:campfiresessions": {
 "a": "We The Kingdom",
 "d": "2026-12-21",
@@ -265822,7 +270583,8 @@
 "d": "2026-12-21",
 "ids": [
 "-MxezE9WJfc",
-"Sif4_uVsw4E"
+"Sif4_uVsw4E",
+"WyLDXjOmNd4"
 ],
 "k": "wethekingdom",
 "ly": 0,
@@ -266041,16 +270803,17 @@
 "a": "William Lee Golden",
 "d": "2026-12-21",
 "ids": [
-"10NPJ97yqkE"
+"10NPJ97yqkE",
+"HbGiIglm8iY"
 ],
 "k": "williamleegolden",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 20121,
+"sc": 30594,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "William Lee Golden & The Goldens - “Stand By Me” (Featuring Elijah Golden)",
+"t": "William Lee Golden and The Goldens - \"Stand By Me\"",
 "tp": [],
 "v": []
 },
@@ -266346,7 +271109,7 @@
 "k": "williammurphy",
 "ly": 1,
 "m": "claude-in-thread",
-"sc": 386313,
+"sc": 283677,
 "song": true,
 "src": "ai",
 "sum": "Everything He said He would do, God did: He won't let you down because God cannot fail.",
@@ -269621,16 +274384,17 @@
 "a": "Yemi Alafifuni",
 "d": "2026-12-21",
 "ids": [
+"NbmUL7gFsTA",
 "x1FFPGG3SSw"
 ],
 "k": "yemialafifuni",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 109,
+"sc": 145836,
 "song": true,
 "src": "ai",
 "sum": "",
-"t": "DNA | Yemi Alafifuni | Live at Canterbury Cathedral Lodge (Father's Heart Concert)",
+"t": "Yemi Alafifuni - DNA (4K Lyric Video)",
 "tp": [],
 "v": []
 },
@@ -269644,7 +274408,7 @@
 "k": "yemialafifuni",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 25384,
+"sc": 24419,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -270257,6 +275021,98 @@
 "to": 15,
 "verse": 15,
 "why": "If ye love Me, keep My commandments."
+}
+]
+},
+"m:zabbai:proverbs5december5thpart3": {
+"a": "zabbai",
+"d": "2026-12-21",
+"ids": [
+"VxCWJciRX5E"
+],
+"k": "zabbai",
+"sc": 6,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Proverbs 5 - December 5th (Part 3)",
+"tp": [],
+"v": [
+{
+"book": "PRO",
+"chapter": 5,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:zabbai:proverbs6december6thpart1": {
+"a": "zabbai",
+"d": "2026-12-21",
+"ids": [
+"ifFxcG0Kmk4"
+],
+"k": "zabbai",
+"sc": 8,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Proverbs 6 - December 6th (Part 1)",
+"tp": [],
+"v": [
+{
+"book": "PRO",
+"chapter": 6,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:zabbai:proverbs6december6thpart2": {
+"a": "zabbai",
+"d": "2026-12-21",
+"ids": [
+"02_V6uW5IIs"
+],
+"k": "zabbai",
+"sc": 13,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Proverbs 6 - December 6th (Part 2)",
+"tp": [],
+"v": [
+{
+"book": "PRO",
+"chapter": 6,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
+}
+]
+},
+"m:zabbai:proverbs6december6thpart3": {
+"a": "zabbai",
+"d": "2026-12-21",
+"ids": [
+"CbBccW9hk00"
+],
+"k": "zabbai",
+"sc": 6,
+"song": true,
+"src": "title",
+"sum": "",
+"t": "Proverbs 6 - December 6th (Part 3)",
+"tp": [],
+"v": [
+{
+"book": "PRO",
+"chapter": 6,
+"to": 6,
+"verse": 1,
+"why": "Named in the song's title."
 }
 ]
 },
