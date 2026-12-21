@@ -54,10 +54,11 @@ def yt_status(ids):
     for i in range(0, len(ids), 50):
         q = urllib.parse.urlencode({"part": "status,contentDetails,snippet", "id": ",".join(ids[i:i + 50]), "key": YKEY})
         try:
-            j = json.loads(urllib.request.urlopen("https://www.googleapis.com/youtube/v3/videos?" + q, timeout=20).read())
-        except Exception as e:  # noqa: BLE001
-            print("  videos.list failed", e)
-            continue
+            r = urllib.request.Request("https://www.googleapis.com/youtube/v3/videos?" + q, headers={"User-Agent": "TORCH charts (https://torchcharts.com)"})
+            j = json.loads(urllib.request.urlopen(r, timeout=20).read())
+        except urllib.error.HTTPError as e:
+            print("  videos.list failed", e.code, e.read().decode("utf-8", "ignore")[:300])
+            raise SystemExit("gemini setlists: YouTube check failed, nothing sent to Gemini (tried again next run)")
         for x in j.get("items", []):
             m = re.match(r"P(?:(\d+)D)?T?(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?", x["contentDetails"].get("duration", ""))
             d = sum(int(v or 0) * k for v, k in zip(m.groups(), (86400, 3600, 60, 1))) if m else 0
