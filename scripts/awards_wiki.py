@@ -355,7 +355,8 @@ def main():
     arts = list(csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8")))
     by_name = defaultdict(list)
     for a in arts:
-        by_name[norm(a["artist"])].append(a["key"])
+        if norm(a["artist"]):  # non-Latin names normalize to "" and used to catch every unmatched award entry
+            by_name[norm(a["artist"])].append(a["key"])
     wd = json.loads((ROOT / "data/awards_wd.json").read_text(encoding="utf-8")) if (ROOT / "data/awards_wd.json").exists() else {}
     by_title = {urllib.parse.unquote(u.rsplit("/", 1)[-1]).replace("_", " "): k for k, u in (wd.get("wiki") or {}).items()}
     ps = pages()
