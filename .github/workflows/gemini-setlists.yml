@@ -46,13 +46,13 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-          GEMINI_MAX: ${{ inputs.max || '12' }}
+          GEMINI_MAX: ${{ inputs.max || '30' }}
         run: python scripts/gemini_setlists.py live ${{ inputs.videos }}
       - name: Save
         run: |
           git config user.name "torch-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add data/church_gemini_setlists.json data/church_gemini_done.json
+          git add data/church_gemini_setlists.json data/church_gemini_done.json data/gemini_spend.json
           git diff --cached --quiet && exit 0
           echo "MORE=1" >> "$GITHUB_ENV"
           git commit -qm "Livestream songs (Gemini) $(date -u +%FT%H:%MZ) [skip ci]"

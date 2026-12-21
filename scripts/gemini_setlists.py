@@ -23,7 +23,13 @@ ROOT = Path(__file__).resolve().parent.parent
 GKEY = os.environ.get("GEMINI_API_KEY", "").strip()
 YKEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 # Newest Flash first; if Google retires one for new keys (404), the next one is tried
-MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "")] if m] + ["gemini-3.5-flash", "gemini-flash-latest", "gemini-3.5-flash-lite"]
+# Paid tier (Philip, Dec 21: $40 credit, $15 cap for now): 3.1 Flash-Lite reads video at $0.25 per 1M tokens (~5 cents a service)
+MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "")] if m] + ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-flash-latest"]
+# USD per 1M tokens (input, output), from ai.google.dev pricing, Dec 21 2026
+PRICE = {"gemini-3.1-flash-lite": (0.25, 1.50), "gemini-3.5-flash": (1.50, 9.00)}
+BUDGET = float(os.environ.get("GEMINI_BUDGET_USD", "15"))
+SPEND = Path(__file__).resolve().parent.parent / "data/gemini_spend.json"
+GAP = int(os.environ.get("GEMINI_STREAM_GAP", "5"))
 MAXN = int(os.environ.get("GEMINI_MAX", "12"))
 FIRST, LAST = 3600, 1200  # seconds read from the start and from the end
 OUT = ROOT / "data/church_gemini_setlists.json"
@@ -102,9 +108,13 @@ def ask(vid, off, end):
             if e.code == 404 and len(MODELS) > 1:
                 print(f"  model {MODELS.pop(0)} not available, trying {MODELS[0]}")
                 continue
+            if e.code == 400 and "thinking" in msg.lower() and "thinkingConfig" in body["generationConfig"]:
+                body["generationConfig"].pop("thinkingConfig")
+                continue
             t += 1
             if e.code in (429, 500, 503) and t < 4:
-                time.sleep(65 * t)  # free tier: about 250K tokens a minute, and one stream is ~180K
+                print(f"  {e.code} from Gemini, waiting {65 * t}s")
+                time.sleep(65 * t)
                 continue
             raise RuntimeError(f"{e.code} {msg}") from None
         except (TimeoutError, OSError) as e:  # a slow read must not lose the streams already read this run
@@ -113,7 +123,15 @@ def ask(vid, off, end):
                 time.sleep(20)
                 continue
             raise RuntimeError(f"{type(e).__name__} {e}") from None
-    tok = j.get("usageMetadata", {}).get("totalTokenCount", 0)
+    um = j.get("usageMetadata", {})
+    tok = um.get("totalTokenCount", 0)
+    pin, pout = PRICE.get(MODELS[0], (1.50, 9.00))
+    usd = (um.get("promptTokenCount", 0) * pin + (tok - um.get("promptTokenCount", 0)) * pout) / 1e6
+    sp = json.loads(SPEND.read_text(encoding="utf-8")) if SPEND.exists() else {"usd": 0.0, "calls": 0}
+    sp["usd"] = round(sp.get("usd", 0) + usd, 4)
+    sp["calls"] = sp.get("calls", 0) + 1
+    sp["last"] = {"model": MODELS[0], "usd": round(usd, 4), "tokens": tok}
+    SPEND.write_text(json.dumps(sp, indent=0), encoding="utf-8")
     txt = "".join(p.get("text", "") for p in (j.get("candidates") or [{}])[0].get("content", {}).get("parts", []))
     try:
         songs = json.loads(txt or "[]")
@@ -221,6 +239,10 @@ def main():
                     print(f"  oEmbed check failed for {v}: {e}; tried again next run")
     spent = 0
     for v in cand:
+        sp = json.loads(SPEND.read_text(encoding="utf-8")) if SPEND.exists() else {}
+        if sp.get("usd", 0) >= BUDGET:
+            print(f"  spending cap reached (${sp.get('usd', 0):.2f} of ${BUDGET:.0f}): stopping")
+            break
         h = hist[v]
         if v not in stat:
             continue
@@ -240,7 +262,7 @@ def main():
             parts.append((max(FIRST, dur - LAST), dur))
         songs, tok = [], 0
         if spent:
-            time.sleep(65)  # one stream a minute keeps under the per-minute token limit
+            time.sleep(GAP)
         try:
             for a, b in parts:
                 got, t = ask(v, a, b)

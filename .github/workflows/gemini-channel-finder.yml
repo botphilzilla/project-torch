@@ -36,10 +36,11 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_CH_SECONDS: "2700"
-          # Free tier (Philip, Dec 21): only 2.5 Flash-Lite includes Google Search grounding free (500 requests/day,
-          # its own allowance, so the church setlists on 3.5 Flash aren't touched). 12 runs x 42 = ~500 a day.
+          # 2.5 Flash-Lite: cheapest model with Google Search grounding (paid tier since Dec 21: 1,500 grounded
+          # requests a day free, tokens ~$0.10 per 1M). ~660 requests clear the whole list.
           GEMINI_MODEL: gemini-2.5-flash-lite
-          GEMINI_CH_MAX: "42"
+          GEMINI_CH_MAX: "150"
+          GEMINI_GAP: "4"
         run: python scripts/gemini_channels.py || echo "gemini channel search failed"
       - name: Check every suggestion against the artist's Deezer songs
         env:
