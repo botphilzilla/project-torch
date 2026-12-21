@@ -73,3 +73,45 @@ function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&'
 function testEmail() {
   doPost({postData: {contents: JSON.stringify({_subject: 'TORCH test form', name: 'Test', email: TO, message: 'If you got this, TORCH forms work.'})}});
 }
+
+/* ---------- Beta approval emails (Philip, Dec 21) ----------
+ * On the "TORCH beta access request" tab, tick the "Approved" box on a person's row and they get an email
+ * from your Gmail saying they're in, with how to log in. (Still add their email in Cloudflare Zero Trust >
+ * Policies > "Torch beta testers" first, so the login works.)
+ * One-time setup: pick setupApproval in the function menu at the top and press Run (allow the permissions).
+ * That adds the Approved and "Approval email sent" columns and switches on the trigger.
+ */
+var REQ_TAB = 'TORCH beta access request';
+
+function setupApproval() {
+  var sh = SpreadsheetApp.getActiveSpreadsheet().getSheetByName(REQ_TAB);
+  if (!sh) throw new Error('No "' + REQ_TAB + '" tab yet (it appears after the first request).');
+  var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  ['Approved', 'Approval email sent'].forEach(function (h) {
+    if (head.indexOf(h) < 0) { head.push(h); sh.getRange(1, head.length).setValue(h); }
+  });
+  var col = head.indexOf('Approved') + 1, rows = Math.max(sh.getMaxRows() - 1, 1);
+  sh.getRange(2, col, rows, 1).insertCheckboxes();
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'onApprove') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('onApprove').forSpreadsheet(SpreadsheetApp.getActive()).onEdit().create();
+}
+
+function onApprove(e) {
+  var sh = e.range.getSheet();
+  if (sh.getName() !== REQ_TAB || e.range.getRow() < 2) return;
+  var head = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  if (e.range.getColumn() !== head.indexOf('Approved') + 1 || e.range.getValue() !== true) return;
+  var row = sh.getRange(e.range.getRow(), 1, 1, head.length).getValues()[0];
+  var sentCol = head.indexOf('Approval email sent') + 1;
+  if (sentCol && row[sentCol - 1]) return;                         // already emailed once
+  var email = String(row[head.indexOf('email')] || '').trim(), name = String(row[head.indexOf('name')] || '').trim().split(/\s+/)[0] || 'there';
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return;
+  var html = '<div style="font-family:sans-serif;font-size:15px;line-height:1.5;color:#0F172A">' +
+    '<p>Hi ' + esc(name) + ',</p><p><b>You\'re in! 🔥</b> Your request to join the TORCH private beta was approved.</p>' +
+    '<p><b>How to log in:</b><br>1. Go to <a href="https://torchcharts.com">torchcharts.com</a><br>' +
+    '2. Enter this email address (' + esc(email) + ')<br>3. Type the one-time code we email you. That\'s it.</p>' +
+    '<p>Please keep TORCH private until launch, as in the beta agreement, and use the Feedback button on any page to tell us what you think. Feedback is the deal.</p>' +
+    '<p>Thank you for helping build TORCH.<br>Philip and the TORCH team</p></div>';
+  MailApp.sendEmail(email, 'You\'re in: welcome to the TORCH beta', 'You\'re approved for the TORCH beta. Go to https://torchcharts.com, enter ' + email + ' and type the one-time code we email you.', {htmlBody: html, name: 'TORCH', replyTo: TO});
+  if (sentCol) sh.getRange(e.range.getRow(), sentCol).setValue(new Date());
+}
