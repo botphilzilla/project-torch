@@ -221,13 +221,16 @@ jobs:
           if [ -n "$ONESIGNAL_APP_ID" ]; then sed -i "s/const ONESIGNAL_APP_ID='';/const ONESIGNAL_APP_ID='${ONESIGNAL_APP_ID}';/" site/index.html; fi
       - name: SEO pages and sitemap (built for the deploy only, not saved to the repo)
         run: python scripts/seo.py || echo "seo pages failed"
+      # GitHub Pages hiccups (e.g. while the repo was private, Dec 21) must never block the Cloudflare deploy below
       - uses: actions/configure-pages@v5
+        continue-on-error: true
       - name: GitHub Pages copy is only a redirect to torchcharts.com (the real site is locked behind Cloudflare Access)
         run: |
           mkdir -p ghp
           printf '%s' '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>TORCH</title><meta http-equiv="refresh" content="0;url=https://torchcharts.com/"><link rel="canonical" href="https://torchcharts.com/"></head><body><script>location.replace("https://torchcharts.com/")</script><a href="https://torchcharts.com/">TORCH has moved to torchcharts.com</a></body></html>' > ghp/index.html
           cp ghp/index.html ghp/404.html
       - uses: actions/upload-pages-artifact@v3
+        continue-on-error: true
         with:
           path: ghp
       - id: deploy
