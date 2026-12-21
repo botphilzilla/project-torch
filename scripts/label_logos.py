@@ -69,7 +69,7 @@ def main():
     retry = (date.today() - timedelta(days=30)).isoformat()
     new = 0
     for l in lab["labels"]:
-        if l.get("ind") or not l["arts"] or new >= MAX_NEW:
+        if l.get("ind") or not l["arts"] or not l.get("pg", 1) or new >= MAX_NEW:
             continue
         c = cache.get(l["k"])
         if c and (c.get("q") or c.get("t", "") >= retry):

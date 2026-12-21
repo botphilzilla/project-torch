@@ -197,7 +197,7 @@ def website(r):
 def main():
     if not SITE.exists():
         return
-    labs = [l for l in json.loads(SITE.read_text(encoding="utf-8"))["labels"] if not l.get("ind") and l.get("arts")]
+    labs = [l for l in json.loads(SITE.read_text(encoding="utf-8"))["labels"] if not l.get("ind") and l.get("arts") and l.get("pg", 1)]
     labs.sort(key=lambda l: -len(l["arts"]))
     logos = load(LOGOS, {})
     info = load(OUT, {})

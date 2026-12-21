@@ -315,6 +315,16 @@ def main():
             "sc": sum(s["sc"] or 0 for s in songs),
             "gen": Counter(a["g"] for a in arts).most_common(), "cn": Counter(a["c"] for a in arts if a["c"]).most_common(8),
         })
+    # Philip (Dec 21): a label with only one artist on TORCH gets a page only when that artist is well known
+    # (a Wikipedia page, or in the top 150 of the all-genre artist chart). Others are still named on the
+    # artist's profile, as plain text ("pg": 0).
+    wpf = ROOT / "data/wikidata.json"
+    wp = {k for k, v in (json.loads(wpf.read_text(encoding="utf-8")).get("f") or {}).items() if v.get("wp")} if wpf.exists() else set()
+    top = {e["k"] for e in data["artists"].get("All", [])[:150]}
+    for l in labels:
+        if not l["ind"] and len(l["arts"]) + len(l["past"]) <= 1 and not any(a["k"] in wp or a["k"] in top for a in l["arts"]):
+            l["pg"] = 0
+            l["songs"] = []
     labels.sort(key=lambda l: (-l["sc"], -len(l["arts"]), l["n"].lower()))
     hot_total = len(HOT)
     known_hot = sum(1 for e in HOT if e["k"] in by)

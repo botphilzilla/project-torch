@@ -1238,7 +1238,7 @@ function featSplit(t){t=String(t||'');let f=[];const m=t.match(/\s*[\(\[]\s*(?:f
 const nmk=n=>String(n||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]/g,'');let NMI=null;
 function featLink(n){if(!NMI){NMI={};(D.index||[]).forEach(x=>{const q=nmk(x.a);if(q&&!NMI[q])NMI[q]=x.k;(x.fk||[]).forEach(o=>{const z=nmk(o);if(z&&!NMI[z])NMI[z]=x.k})})}
   const k=NMI[nmk(n)];return k?`<a href="#artist-${esc(k)}">${esc(n)}</a>`:`<a href="#search-${esc(encodeURIComponent(n))}">${esc(n)}</a>`}
-function labLink(n){if(LB){const q=nmk(n).replace(/(records|recordings|music|entertainment|group|llc|inc|ltd)$/,'');const l=LB.labels.find(x=>!x.ind&&(nmk(x.n)===nmk(n)||nmk(x.n).replace(/(records|recordings|music|entertainment|group|llc|inc|ltd)$/,'')===q));if(l)return `Label: <a href="#label-${esc(l.k)}">${esc(l.n)}</a>`}
+function labLink(n){if(LB){const q=nmk(n).replace(/(records|recordings|music|entertainment|group|llc|inc|ltd)$/,'');const l=LB.labels.find(x=>!x.ind&&x.pg!==0&&(nmk(x.n)===nmk(n)||nmk(x.n).replace(/(records|recordings|music|entertainment|group|llc|inc|ltd)$/,'')===q));if(l)return `Label: <a href="#label-${esc(l.k)}">${esc(l.n)}</a>`}
   return `Label: <a href="#search-${esc(encodeURIComponent(n))}">${esc(n)}</a>`}
 /* Chart names link to that chart (Philip, Dec 20): "Hip-Hop Hot 50" opens the Hip-Hop song chart, "Top Hip-Hop Artists" the Hip-Hop artist chart. */
 function chLink(n){if(n==='Lyric Videos')return '<a href="#lyrics">Lyric Videos</a>';let kind='songs',g='All';const m1=n.match(/^(.+) Hot 50$/),m2=n.match(/^Top (.+) Artists$/);
@@ -1248,7 +1248,7 @@ function chLink(n){if(n==='Lyric Videos')return '<a href="#lyrics">Lyric Videos<
 /* Song chart history on artist pages: every song's peak on every chart, including songs that have dropped off. */
 function songHist(p){const L=(p.songs||[]).filter(s=>Object.keys(s.c||{}).length).map(s=>({s,pk:Math.min(...Object.values(s.c).map(c=>c.pk))})).sort((a,b)=>a.pk-b.pk||b.s.v-a.s.v);if(!L.length)return '';
   return `<h3 class="sh">Song chart history</h3><div class="scroll"><table class="songs shist"><thead><tr><th>Song</th><th>Chart</th><th>Peak</th><th>Weeks</th><th>Now</th></tr></thead><tbody>${L.map(({s})=>Object.entries(s.c).sort((a,b)=>a[1].pk-b[1].pk).map(([n,c],i)=>`<tr>${i===0?`<td rowspan="${Object.keys(s.c).length}"><a href="#song-${esc(p.k)}.${esc(s.id)}">${esc(s.t)}</a></td>`:''}<td>${chLink(n)}</td><td><b>${c.pk===1?'👑 #1':'#'+c.pk}</b></td><td>${c.wk}</td><td>${c.now?'#'+c.now:'<small>Off the chart</small>'}</td></tr>`).join('')).join('')}</tbody></table></div><p class="note">Peaks stay here even after a song leaves the chart.</p>`}
-function labFill(k){const el=document.getElementById('alab');if(!el||!LB)return;const l=LB.m[LB.by[k]];if(!l)return;el.innerHTML=` · ${l.ind?'Independent artist':`Label: <a href="#label-${esc(l.k)}">${esc(l.n)}</a>`}`}
+function labFill(k){const el=document.getElementById('alab');if(!el||!LB)return;const l=LB.m[LB.by[k]];if(!l)return;el.innerHTML=` · ${l.ind?'Independent artist':l.pg===0?`Label: ${esc(l.n)}`:`Label: <a href="#label-${esc(l.k)}">${esc(l.n)}</a>`}`}
 const labTop=l=>l.arts.slice(0,3).map(a=>esc(a.a)).join(' · ');
 const lbSrcs=l=>{const so=l.so||{},dom=l.ws?((l.ws.match(/^https?:\/\/([^/]+)/)||[])[1]||''):'';return [l.lo,...(l.lc||[]),so.fb&&'https://graph.facebook.com/'+encodeURIComponent(so.fb)+'/picture?type=large',so.ig&&'https://unavatar.io/instagram/'+encodeURIComponent(so.ig)+'?fallback=false',so.x&&'https://unavatar.io/x/'+encodeURIComponent(so.x)+'?fallback=false',dom&&'https://www.google.com/s2/favicons?sz=128&domain='+encodeURIComponent(dom)].filter(Boolean)};
 window.lbNext=img=>{const c=JSON.parse(img.dataset.c||'[]');if(!c.length){img.remove();return}img.dataset.c=JSON.stringify(c.slice(1));img.src=c[0]};
@@ -1256,7 +1256,7 @@ const lbLogo=(l,cls='')=>{const c=lbSrcs(l);return `<div class="art lblogo${cls}
 const lbSoc=l=>{const so=l.so||{};const L=[['ig','Instagram','https://www.instagram.com/'],['tt','TikTok','https://www.tiktok.com/@'],['x','X','https://x.com/'],['fb','Facebook','https://www.facebook.com/'],['yt','YouTube','https://www.youtube.com/'],['bc','Bandcamp',''],['sc','SoundCloud','https://soundcloud.com/']].filter(([k])=>so[k]&&!(k==='yt'&&l.yt));return L.length?`<div class="slinks">${L.map(([k,n,u])=>`<a href="${esc(k==='bc'?'https://'+so[k]+'.bandcamp.com':u+so[k])}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>`:''};
 function labels(){
   if(!LB){view.innerHTML='<p class="empty">Loading labels…</p>';return}
-  const L=LB.labels.filter(l=>!l.ind&&l.arts.length),ind=LB.m['independent'];
+  const L=LB.labels.filter(l=>!l.ind&&l.arts.length&&l.pg!==0),ind=LB.m['independent'];
   const hk=LB.hot_known||0,ih=ind?ind.hot:0,top=L[0];
   view.innerHTML=`<div class="vh"><div><h2>Record labels</h2><p>Labels ranked by how their artists are doing on this week's charts. Each artist is credited to the label on their newest release. Tap a label for its roster, charting songs and insights.</p></div></div>
   <div class="kpis"><div><b>${fmt(L.length)}</b><span>labels tracked</span></div><div><b>${hk?Math.round(100*(hk-ih)/hk)+'%':'–'}</b><span>of Hot 100 songs (with a known label) are on a label</span></div><div><b>${hk?Math.round(100*ih/hk)+'%':'–'}</b><span>are from <a href="#label-independent">independent artists</a></span></div>${top?`<div><b>${esc(top.n)}</b><span>top label this week</span></div>`:''}</div>
@@ -1267,7 +1267,8 @@ function labels(){
 function label(){
   if(!LB){view.innerHTML='<p class="empty">Loading label…</p>';return}
   const l=LB.m[st.lk];if(l)T(l.n+' – record label');if(!l){view.innerHTML='<p class="empty">We don&#39;t have this label yet. <a href="#labels">Back to Labels</a></p>';return}
-  const rank=l.ind?0:LB.labels.filter(x=>!x.ind&&x.arts.length).indexOf(l)+1;
+  if(l.pg===0){const a=(l.arts[0]||l.past[0]);view.innerHTML=`<p class="empty">${esc(l.n)} doesn&#39;t have a label page on TORCH.${a?` See <a href="#artist-${esc(a.k)}">${esc(a.a)}</a>, the artist on it.`:''} <a href="#labels">Back to Labels</a></p>`;return}
+  const rank=l.ind?0:LB.labels.filter(x=>!x.ind&&x.arts.length&&x.pg!==0).indexOf(l)+1;
   const hot=LB.hot_total?Math.round(100*l.hot/LB.hot_total):0;
   const bars=(arr,lnk)=>{const m=Math.max(1,...arr.map(x=>x[1]));return `<div class="lbars">${arr.map(([n,c])=>`<div class="lbar"><span>${lnk(n)}</span><i style="width:${Math.max(4,100*c/m)}%"></i><b>${c}</b></div>`).join('')}</div>`};
   view.innerHTML=`<a class="back" href="#labels">← Labels</a><div class="ahead">${lbLogo(l,' big')}<div><h2>${esc(l.n)}</h2><div class="fbw">${fbtn('label',l.k)}</div><div id="lbclaim" data-k="${esc(l.ind?'':l.k)}"></div><div class="by">${l.ind?'Artists releasing music on their own':'Record label'}${l.pa&&!l.ind?` · part of ${LB.m[slugify(l.pa)]?`<a href="#label-${esc(slugify(l.pa))}">${esc(l.pa)}</a>`:esc(l.pa)}`:''}${l.ws?` · <a href="${esc(l.ws)}" target="_blank" rel="noopener">Website</a>`:''}${l.yt?` · <a href="${esc(l.yt)}" target="_blank" rel="noopener">YouTube channel</a>`:''}</div>${lbSoc(l)}</div></div>
@@ -1358,7 +1359,7 @@ function search(){
   const news=NW?(NW.items||[]).filter(x=>hit(x.t+' '+x.o)).slice(0,10):[];
   const evs=EV?(EV.events||[]).filter(e=>hit([e.a,e.tour,e.v,e.c,e.r,e.cn].join(' '))).slice(0,10):[];
   const prods=PR?PR.producers.filter(p=>hit(p.n)).slice(0,10):[];
-  const labs=LB?LB.labels.filter(l=>!l.ind&&hit(l.n)).slice(0,10):[];
+  const labs=LB?LB.labels.filter(l=>!l.ind&&l.pg!==0&&hit(l.n)).slice(0,10):[];
   const hyms=HY?HY.filter(h=>hit(h.t+' '+(h.w||''))).slice(0,10):[];
   const pages=SPAGES.filter(([t,,k])=>hit(t+' '+k));if(!SCR)loadSCR().then(()=>{if(st.v==='search')search()});const scx=SCR?scrHits(st.q):[];
   const sec=(t,n,body)=>n?`<h3>${t} <small>${n}</small></h3>${body}`:'';
