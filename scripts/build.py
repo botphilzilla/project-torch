@@ -295,7 +295,7 @@ def main():
                         gain = v["v"]
                     else:
                         continue
-                    if age <= 730:
+                    if True:  # every song counts, old or new (Philip, Dec 21); catalog.py adds older songs to the snapshot
                         songs.append({**base, **xm(v), "id": v["id"], "t": v["t"][:110], "v": v["v"], "w": gain, "d": age, "p": v["p"], "sc": gain, **({"tp": 1} if v.get("tp") else {})})
                     total += gain
                 else:
