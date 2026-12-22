@@ -5,12 +5,14 @@ Loading each section's full data file just to show one number would cost megabyt
 files the nightly update already built and saves the handful of facts the home page needs:
 
   site/home.json {"asof", "n": {counts}, "media", "creators", "pod", "events", "sung", "church", "pulse",
-                  "otd", "radar", "newrel", "press"}
+                  "otd", "radar", "newrel", "press", "cov": {video id: album cover, for the Top 5}}
 
 Every value is copied from a file in site/ (nothing is made up here). A section whose file is missing is left out,
 and the home page hides that proof instead of showing a blank. Run at the end of the nightly update.
 """
 import json
+import re
+import unicodedata
 from datetime import date
 from pathlib import Path
 
@@ -25,6 +27,51 @@ def load(name):
     except Exception as e:
         print("  home digest: could not read", name, str(e)[:80])
         return None
+
+
+JUNK = re.compile(r"\s*[\(\[【][^\)\]】]*[\)\]】]")
+FEAT = re.compile(r"\s+(feat\.?|ft\.?|featuring|with)\s+.*$", re.I)
+
+
+def nk(s):
+    """A title boiled down for matching: no brackets, no "feat. ...", letters and digits only."""
+    s = FEAT.sub("", JUNK.sub("", str(s or "")))
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]", "", s)
+
+
+def covers(d):
+    """Album art for the songs in the home page's Top 5: video id -> Deezer cover.
+
+    The home Top 5 can show any country's Daily or main chart, so this looks at the top 7 of each. A song gets a
+    cover only when one of the artist's own releases (site/disco/<artist>.json) has a track with the same title:
+    the earliest such release, so it is the record the song first came out on. No match = the video thumbnail stays.
+    """
+    if not d:
+        return {}
+    lists = []
+    for src in (d, (d.get("periods") or {}).get("day") or {}):
+        lists.append(((src.get("songs") or {}).get("All") or [])[:7])
+        for g in (src.get("rsongs") or {}).values():
+            lists.append((g.get("All") or [])[:7])
+    out, disco = {}, {}
+    for x in (x for l in lists for x in l):
+        if x["id"] in out or not x.get("k"):
+            continue
+        k = x["k"]
+        if k not in disco:
+            p = SITE / "disco" / f"{k}.json"
+            try:
+                disco[k] = json.loads(p.read_text(encoding="utf-8")).get("al") or [] if p.exists() else []
+            except Exception:
+                disco[k] = []
+        # the song's name as the site shows it: the part of the video title that isn't the artist's name
+        parts = [nk(p) for p in re.split(r"\s+[-–|/]+\s+|\s*//\s*", str(x.get("t") or ""))]
+        names = {p for p in parts if len(p) >= 3 and p != nk(x.get("a"))}
+        hits = [al for al in disco[k] if al.get("c") and any(nk(tr[0]) in names for tr in al.get("tr") or [])]
+        if hits:
+            out[x["id"]] = min(hits, key=lambda al: al.get("d") or "9999")["c"]
+    return out
 
 
 def main():
@@ -139,6 +186,10 @@ def main():
                 break
         out["press"] = press
         n["news"] = len(j.get("items") or [])
+
+    cov = covers(d)
+    if cov:
+        out["cov"] = cov
 
     (SITE / "home.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print("home digest:", ", ".join(f"{k} {v}" for k, v in sorted(n.items())))
