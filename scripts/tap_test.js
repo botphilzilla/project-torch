@@ -70,7 +70,9 @@ const floating = p => p.evaluate(() => [...document.querySelectorAll('body *')].
     if (await p.evaluate(() => !!document.querySelector('#v2dlg'))) await p.evaluate(() => document.querySelector('#v2dlg').close());
     await tap(p, '#tmore'); s = await st(); check('tap Explore opens the sheet', /sheet/.test(s.d)); await close('Explore');
     await tap(p, '[data-filters]'); s = await st(); check('tap Filters opens the drawer', /drawer/.test(s.d)); await close('Filters');
-    await tap(p, '.clist li:nth-child(4) .thumb'); s = await st(); check('tap a chart row opens Quick-Peek', !!s.d); await close('Quick-Peek');
+    await tap(p, '.clist li:nth-child(4) .thumb'); s = await st(); check('tap a chart row opens Quick-Peek', !!s.d);
+    await p.waitForSelector('.peek .pka a'); await p.evaluate(() => Promise.all(document.querySelector('.peek').getAnimations().map(a => a.finished))); s = await p.evaluate(() => [...document.querySelectorAll('.peek .x,.peek .pka .v2btn')].map(x => { const r = x.getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && x.contains(document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2)) }));
+    check('Quick-Peek: close and all three buttons on screen', s.length === 4 && s.every(Boolean), s.join()); await close('Quick-Peek');
     await tap(p, '.clist li:nth-child(2) [data-star]'); check('tap a star saves the song', await p.evaluate(() => document.querySelector('.clist li:nth-child(2) [data-star]').getAttribute('aria-pressed') === 'true'));
     c = await covered(p); check(`Hot 100: ${c.n} links and buttons, none covered`, c.n > 40 && !c.out.length, c.out.slice(0, 5).join(' | '));
     await tap(p, '.clist li:nth-child(3) .t>a'); s = await st(); check('tap a chart song opens it', s.v === 'song', s.h);

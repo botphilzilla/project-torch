@@ -10,6 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOP = 100
+DEEP = 250
 NON = re.compile(r"#shorts|#short\b|podcast|interview|live ?stream|livestream|vlog|reaction|episode|epis[oó]dio|\bep\.? ?\d|sermon|q ?& ?a|unboxing|behind the scenes|teaser|trailer|snippet|preview|announcement|giveaway|tutorial|breakdown|first time hearing|react|addresses|allegation|drama|explained|review|news|debate|pov:|#fanvideo|throwback|racing|stream|24/7|live show|🔴|my few cents|no ads|no ai|\(but |w/ |pr[eê]mio|award show|interview|entrevista|podcast|sermon|vlog|type beat|reaction", re.I)
 # DJ mixes, sets, hour-long playlists and full albums are not single songs, so they never chart (Philip, Dec 18).
 MIXES = re.compile(r"\bdj (?:mix|set)\b|\b(?:full|live|dj|festival|minute|min) set\b|\[full set\]|\bmix ?set\b|\bmegamix\b|\bminimix\b|\bcontinuous mix\b|\bnon-?stop\b|\bmix (?:vol|volume|#|no\.?|pt|part|series|20\d\d)\b|\b(?:\d+(?:\.\d+)?|one|two|three) ?hours?\b|(?<!:)\b(?:[2-9]\d|1\d\d) ?min(?:ute)?s?\b|\b(?:christian|gospel|worship|edm|praise|party|workout|gym|summer|best|club|dance|deep|progressive|melodic|tech|euphoric|playlist|beat)(?: \w+)? (?:house |edm |dance |club )?mix\b|\bmix\s*#?\d|\bfull album\b|\bcompilation\b|\bboiler room\b|\bradio show\b|\bguest mix\b|\bbeat tape\b", re.I)
@@ -342,19 +343,24 @@ def main():
                     days[t] = out
     day = cur["date"]
 
+    deep = {}  # positions 101-250 of every chart, kept apart so the pages everyone opens stay small (v2_data.py ships them)
+
     def chart(key, lst, idf, at=None):
         at = at or day
-        lst = [dict(x) for x in lst[:TOP * 2]]
+        full = [dict(x) for x in lst[:DEEP]]
+        lst = full[:TOP * 2]
         h = hist.setdefault(key, {})
         h[at] = [idf(x) for x in lst[:TOP]]
         dates = sorted(x for x in h if x < at)
         last = h[dates[-1]] if dates else []
-        for x in lst:
+        for x in full:
             i_d = idf(x)
             x["lw"] = last.index(i_d) + 1 if i_d in last else None
             ranks = [h[t].index(i_d) + 1 for t in sorted(h) if i_d in h[t]]
             x["pk"] = min(ranks) if ranks else None
             x["wk"] = len(ranks)
+        if len(full) > TOP:
+            deep[key] = [dict(x) for x in full[TOP:]]
         return lst
 
     data = {"asof": day, "mode": mode, "prev": prev["date"] if prev else None, "subs": SUBS, "genres": GENRES, "songs": {}, "artists": {}}
@@ -480,6 +486,7 @@ def main():
     if lat_songs is None:
         lat_songs = songs if latest is cur else rank(latest, {}, None)[0]
     data["fresh"] = sorted([x for x in lat_songs if x["d"] <= 14], key=lambda x: x["p"], reverse=True)[:150]
+    (ROOT / "data/deep.json").write_text(json.dumps(deep, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     data["counts"] = {"artists": len(artists), "channels": len(latest["artists"]), "videos": sum(len(v) for v in latest["artists"].values())}
 
     # Artist pages: every song seen in any snapshot, where they chart now, and their history.

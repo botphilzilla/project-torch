@@ -110,10 +110,14 @@ def main():
     vid = {v["id"]: (k, v) for k, l in okv.items() for v in l}
     adays = {}
     for k, l in okv.items():
-        # Only videos measured on every step count, so a day with more videos tracked is not "growth".
-        ids = [v["id"] for v in l if all(v["id"] in g for _, g in G)]
-        if ids:
-            adays[k] = [sum(g[i] for i in ids) for _, g in G]
+        # Only videos measured on every step count, so a day with more videos tracked is not "growth". Artists first read
+        # after tracking began use the longest run of recent days that still covers most of today's views.
+        tot = sum(last.get(v["id"], 0) for v in l)
+        for n in range(len(G), 0, -1):
+            ids = [v["id"] for v in l if all(v["id"] in g for _, g in G[-n:])]
+            if ids and (n == 1 or sum(last[i] for i in ids) >= .6 * tot):
+                adays[k] = [sum(g[i] for i in ids) for _, g in G[-n:]]
+                break
     sp_song = lambda i: spark([g.get(i) for _, g in G])
 
     # ---- who made it and who put it out: carried with the rows, so no page needs the two big files ------------
@@ -165,6 +169,7 @@ def main():
             wr(f"c/{p}-r-{slug(r)}.json", {"s": {"All": c["s"].pop("All", [])}, "a": {"All": c["a"].pop("All", [])}, "av": {x["k"]: AV[x["k"]] for x in P["rartists"].get(r, {}).get("All", []) if x["k"] in AV}})
             wr(f"c/{p}-x-{slug(r)}.json", c)
             rg.setdefault(p, {})[r] = [g for g in D["genres"] if gs.get(g) or P["rartists"].get(r, {}).get(g)]
+    make_deep(D, slim, AV)
     hp = "day" if "day" in pers and D["mode"] != "weekly" else "week"
     H = pers[hp]
     lite = lambda l, n: [slim(x, "id" in x) for x in (l or [])[:n]]
@@ -272,6 +277,9 @@ def main():
     make_insights(D, IDX, G, every, last, asof, miles, radar, why, bible_top, AV)
     make_graph(IDX, AV, reach)
 
+    make_birthdays(IDX, reach, asof)
+    proof = make_proof(IDX, adays, S)
+
     # ---- artist pages ----------------------------------------------------------------------------------------
     near = defaultdict(list)
     for m in miles:
@@ -310,6 +318,7 @@ def main():
             l = lab_of[k]
             p["lab"] = [l["k"], l["n"], l.get("ind", 0), l.get("pg", 1)]
         if k in info:
+            p["os"] = proof.get(k, {})
             p["v2"] = {**info[k], "dr": arank.get(k, 0), "sp": spark(adays.get(k, []))}
         f.write_text(json.dumps(p, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     for n, o in sh.items():
@@ -478,7 +487,7 @@ def make_radar(D, IDX, AV, adays, okv, last, G, aw, arank, reach):
         mp = max(0, min(1, .5 + math.log2(m) / 3)) if m and elig else .4
         score = 100 * (.55 * pct[k] + .25 * mp + .1 * min(1, (wins[k] + 2 * sung.get(k, 0)) / 12) + .1 * min(1, len(okv[k]) / 60))
         info[k] = {"st": stage, "sc": round(score), "m": round(m, 2) if elig else None, "p": round(100 * pct[k], 1), "y": debut.get(k)}
-        if elig:
+        if elig and len(l) > 2:  # at least two earlier days to compare with
             # velocity: how far above normal today is, damped for tiny audiences
             vel = (m - 1) * math.log10(l[-1])
             rows.append([k, IDX[k]["a"], IDX[k]["g"], IDX[k]["c"], stage, round(score), round(m, 2), round(vel, 2), spark(l), arank.get(k, 0), AV.get(k, "")])
@@ -579,13 +588,91 @@ def make_miles(IDX, okv, G):
             if not m or n < .95 * m:
                 continue
             pace = [g[v["id"]] for _, g in G if v["id"] in g]
-            if len(pace) < len(G) or not pace[-1]:  # measured on every step, so the pace is real
+            if len(pace) < 2 or v["id"] not in G[-1][1] or not pace[-1]:  # read more than once, and in the newest reading
                 continue
             p = pace[-1]
             eta = (m - n) / p
             if eta <= 60:
                 out.append({"i": v["id"], "k": k, "a": IDX[k]["a"], "g": IDX[k]["g"], "c": IDX[k]["c"], "t": v["t"][:110], "m": int(m), "p": round(100 * n / m, 2), "e": round(eta, 2)})
     out.sort(key=lambda x: x["e"])
+    return out
+
+
+def make_deep(D, slim, AV):
+    """d/x/: positions 101-250 (Bubbling Under), one file per chart, opened only from the bottom of a chart.
+    build.py leaves them in data/deep.json, keyed the way it keeps chart history: "day:songs:Gospel@Brazil"."""
+    f = ROOT / "data/deep.json"
+    if not f.exists():
+        return
+    world, place = defaultdict(lambda: {"s": [], "a": [], "av": {}}), defaultdict(dict)
+    for key, rows in json.loads(f.read_text(encoding="utf-8")).items():
+        chart, _, r = key.partition("@")
+        b = chart.split(":")
+        per = b.pop(0) if b[0] in ("day", "month") else "week"
+        if b[0] not in ("songs", "artists") or len(b) != 2:
+            continue
+        kind, g = b[0][0], b[1]
+        o = place[per, r].setdefault(g, {"s": [], "a": [], "av": {}}) if r else world[per, g]
+        o[kind] = [slim(x, kind == "s") for x in rows]
+        if kind == "a":
+            o["av"] = {x["k"]: AV[x["k"]] for x in rows if x["k"] in AV}
+    for (per, g), o in world.items():
+        wr(f"x/{per}-w-{slug(g)}.json", o)
+    for (per, r), o in place.items():
+        wr(f"x/{per}-r-{slug(r)}.json", o)
+
+
+def make_birthdays(IDX, reach, asof, cap=5):
+    """d/b/MM-DD.json: what came out on that day of the year, from the discography pages. Per year: albums first, then the
+    artists with the bigger audience. January 1 is skipped for older years, where it usually means "date unknown"."""
+    days, seen = defaultdict(lambda: defaultdict(list)), set()
+    for f in sorted((SITE / "disco").glob("*.json")):
+        d = json.loads(f.read_text(encoding="utf-8"))
+        k = d.get("k")
+        if k not in IDX:
+            continue
+        for r in d.get("al") or []:
+            dt = r.get("d") or ""
+            if r["id"] in seen or len(dt) != 10 or not "1950" < dt <= asof or (dt[5:] == "01-01" and dt < "2015") or r.get("ty") not in ("album", "ep", "single"):
+                continue
+            seen.add(r["id"])
+            ty = {"album": 2, "ep": 1, "single": 0}[r["ty"]]
+            days[dt[5:]][dt[:4]].append([-ty, -reach.get(k, 0), [int(dt[:4]), r["id"], r["ti"][:80], k, IDX[k]["a"], ty, r.get("c") or ""]])
+    for md, ys in days.items():
+        wr(f"b/{md}.json", [x[2] for y in sorted(ys, reverse=True) for x in sorted(ys[y], key=lambda x: x[:2])[:cap]])
+
+
+def make_proof(IDX, adays, S):
+    """What the one-sheet adds to an artist file: place inside the genre, churches that sang their songs, Bible books behind them.
+    Church ids only let a tour package count each church once. No church is ever ranked."""
+    out = defaultdict(dict)
+    by = defaultdict(list)
+    for k, l in adays.items():
+        by[IDX[k]["g"]].append((l[-1], k))
+    for g, l in by.items():
+        l.sort(reverse=True)
+        for n, (v, k) in enumerate(l):
+            if v and len(l) >= 10:
+                out[k]["gp"] = [max(1, math.ceil(100 * (n + 1) / len(l))), len(l)]
+    CS = rd("church_songs.json")
+    cid = {c: n for n, c in enumerate(sorted(CS.get("churches", {})))}
+    sang = defaultdict(set)
+    for c, sets in (CS.get("sets") or {}).items():
+        for v in sets:
+            for x in v.get("s", []):
+                if x.get("k") and c in cid:
+                    sang[x["k"]].add(cid[c])
+    for k, cs in sang.items():
+        out[k]["ch"] = sorted(cs)
+    books, n = defaultdict(Counter), Counter()
+    for x in S.get("songs", {}).values():
+        if isinstance(x, dict) and x.get("v") and x.get("k") in IDX:  # a plain id = another upload of a song already counted
+            n[x["k"]] += 1
+            books[x["k"]].update({v[0] for v in x["v"]})
+    for k, c in books.items():
+        if n[k] >= 3:
+            out[k]["bk"] = [[S["books"][b][1], m] for b, m in c.most_common(3)]
+            out[k]["bn"] = n[k]
     return out
 
 
