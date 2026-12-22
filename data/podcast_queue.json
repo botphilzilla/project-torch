@@ -1,0 +1,416 @@
+{
+ "about": "Shows to check by hand. status: new | yes (added to podcasts_curated.json) | no (never again).",
+ "turn": 2,
+ "at": 150,
+ "l": [
+  {
+   "id": "UCfPCojDpZUNpypBNbwokiFQ",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "artist_hosted",
+   "artist": "claptonkibonge",
+   "name": "Clapton Kibonge",
+   "genre": "Gospel",
+   "source": "own video lists",
+   "why": "4 long talk videos in 6 months",
+   "sample": [
+    "UMUSHINGA W'UBUKWE EP8;Kalisa abwiye ibanga Mwari ati kandi mwirinde wowe na Mugisha,Mbega Bea!",
+    "UMUTURANYI S16 EP10;Gatogo arasabwa kwivuza mubuhinde ese ubushobozi buravahe?mbega Muganga!",
+    "UMUTURANYI S16 EP08;Mbega Kazungu noneho ibintu akoreye Brenda!!Muganga aremera kujya kureba Gatogo?"
+   ],
+   "url": "https://www.youtube.com/channel/UCfPCojDpZUNpypBNbwokiFQ"
+  },
+  {
+   "id": "UC0EG61N1rkZkSWIW_52t38g",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "artist_hosted",
+   "artist": "terrymacalmon",
+   "name": "Terry MacAlmon",
+   "genre": "CCM / Pop",
+   "source": "own video lists",
+   "why": "25 long talk videos in 6 months",
+   "sample": [
+    "Deep Worship in God’s Presence with Terry MacAlmon | An Hour With Jesus S08E16",
+    "Deep Worship in God’s Presence with Terry MacAlmon | An Hour With Jesus S08E15",
+    "Deep Worship in God’s Presence with Terry MacAlmon | An Hour With Jesus S08E15"
+   ],
+   "url": "https://www.youtube.com/channel/UC0EG61N1rkZkSWIW_52t38g"
+  },
+  {
+   "id": "UC1c1MQJzHp7NCQ-mge54FmA",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "artist_hosted",
+   "artist": "matthijnbuwalda",
+   "name": "Matthijn Buwalda",
+   "genre": "CCM / Pop",
+   "source": "own video lists",
+   "why": "4 long talk videos in 6 months",
+   "sample": [
+    "#4 - Podcast 'Je zou eens moeten weten' - over 'Op mijn manier' en 'Je zou eens moeten weten'",
+    "#3 - Podcast 'Je zou eens moeten weten' - over liedjes 'De rest mag je hebben' en 'Liefde genoeg'",
+    "#2 - Podcast 'Je zou eens moeten weten' - Over liedjes 'Strijdplan' & 'Voor een nieuwe dag'"
+   ],
+   "url": "https://www.youtube.com/channel/UC1c1MQJzHp7NCQ-mge54FmA"
+  },
+  {
+   "id": "UCbjiNWBpe3HK1Ps9bEUL1MQ",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "artist_hosted",
+   "artist": "caminodevidamusica",
+   "name": "caminodevida música",
+   "genre": "Praise & Worship",
+   "source": "own video lists",
+   "why": "38 long talk videos in 6 months",
+   "sample": [
+    "LA SAL PODCAST — \"Termina lo que empezaste\" ft. Al Furey",
+    "HACIENDO IGLESIA PODCAST EP - 352 || TERMÓMETRO Y TERMOSTATO",
+    "HACIENDO IGLESIA PODCAST EP - 351 || LEER EL CUARTO"
+   ],
+   "url": "https://www.youtube.com/channel/UCbjiNWBpe3HK1Ps9bEUL1MQ"
+  },
+  {
+   "id": "UCmM8FJjescAYunumCX5QjZw",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "artist_hosted",
+   "artist": "jacqliencelosse",
+   "name": "Jacqlien Celosse",
+   "genre": "Praise & Worship",
+   "source": "own video lists",
+   "why": "8 long talk videos in 6 months",
+   "sample": [
+    "ZERO TO THE MAX!?! | With Guest Remax Harvest | Life Story Podcast",
+    "TUHAN LEBIH DARI CUKUP! | Berkat Pagi with Ps. Jacqlien Celosse | Episode 61",
+    "KEBANGKITAN! | Berkat Pagi with Ps. Jacqlien Celosse | Episode 60"
+   ],
+   "url": "https://www.youtube.com/channel/UCmM8FJjescAYunumCX5QjZw"
+  },
+  {
+   "id": "UCL8KHC4R8eAm6Pt5myCXTww",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "artist_hosted",
+   "artist": "adia",
+   "name": "ADIA",
+   "genre": "Gospel",
+   "source": "own video lists",
+   "why": "5 long talk videos in 6 months",
+   "sample": [
+    "VLOGMAS-ish Ep. 02 | Taking Marketing Back to the Streets | Thanksgiving, Family & Day in the Life",
+    "VLOGMAS-ish Ep. 01 | Finding Beauty in Everyday Life | Studio Sessions, Creativity & Life Lately",
+    "STELLAR AWARDS 2026: WE WON!!! 🏆 PRE SHOW DAY PT. 2 + FIRST TIME HOSTING! | ADIATHON Ep. 4"
+   ],
+   "url": "https://www.youtube.com/channel/UCL8KHC4R8eAm6Pt5myCXTww"
+  },
+  {
+   "id": "7242533",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "artist_hosted",
+   "artist": "alexgibson",
+   "name": "The Drop",
+   "genre": "Rock & Metal",
+   "source": "Podcast Index",
+   "why": "the feed's author has this artist's name; check it is the same person",
+   "url": "https://podcastindex.org/podcast/7242533",
+   "rss": "https://feed.podbean.com/mulliganthedrop/feed.xml"
+  },
+  {
+   "id": "7896778",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "artist_hosted",
+   "artist": "alisky",
+   "name": "Beyond The Therapy Room",
+   "genre": "Hip-Hop",
+   "source": "Podcast Index",
+   "why": "the feed's author has this artist's name; check it is the same person",
+   "url": "https://podcastindex.org/podcast/7896778",
+   "rss": "https://rss.buzzsprout.com/2606208.rss"
+  },
+  {
+   "id": "7916684",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "artist_hosted",
+   "artist": "amygrant",
+   "name": "The Me That Remains Podcast - Amy Grant & Khalil Ekulona",
+   "genre": "CCM / Pop",
+   "source": "Podcast Index",
+   "why": "the feed's author has this artist's name; check it is the same person",
+   "url": "https://podcastindex.org/podcast/7916684",
+   "rss": "https://feeds.transistor.fm/the-me-that-remains-podcast"
+  },
+  {
+   "id": "4964443",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "artist_hosted",
+   "artist": "andrewhite",
+   "name": "Redacted History",
+   "genre": "Gospel",
+   "source": "Podcast Index",
+   "why": "the feed's author has this artist's name; check it is the same person",
+   "url": "https://podcastindex.org/podcast/4964443",
+   "rss": "https://feeds.megaphone.fm/ARML1766556837"
+  },
+  {
+   "id": "UCFDhxALb3ByivO7RfLxqGzQ",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Kingdom Minded with Shane Blackledge",
+   "genre": "CHH",
+   "source": "YouTube search",
+   "why": "Christian hip hop podcast hosted by rapper",
+   "sample": [
+    "🔥 Welcome to Kingdom Minded with Shane Blackledge!\n\nFrom prison to purpose, from addiction to freedom, my life testifies to the transforming power of Jesus Chri"
+   ],
+   "url": "https://www.youtube.com/channel/UCFDhxALb3ByivO7RfLxqGzQ"
+  },
+  {
+   "id": "UCjPTfpJklctipvJI5OJyYMw",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Bibletheory Podcast",
+   "genre": "CHH",
+   "source": "YouTube search",
+   "why": "Christian hip hop podcast hosted by rapper",
+   "sample": [
+    "Welcome to Bibletheory Podcast!\n🎥 Learning more about the church 🙏\nThrough interviews we ask the hard questions needed to uncover the doctrine of the church. Br"
+   ],
+   "url": "https://www.youtube.com/channel/UCjPTfpJklctipvJI5OJyYMw"
+  },
+  {
+   "id": "UCdZNKPWvAjlTIHR66rZO2UA",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Jesus Loves Hip Hop the Podcast",
+   "genre": "CHH",
+   "source": "YouTube search",
+   "why": "Christian hip hop podcast hosted by rapper",
+   "sample": [
+    "On this podcast, we connect with Kingdom creatives like rappers, entrepreneurs, DJs, Kingdom builders, to talk about the Word, their ministry, and their testimo"
+   ],
+   "url": "https://www.youtube.com/channel/UCdZNKPWvAjlTIHR66rZO2UA"
+  },
+  {
+   "id": "UCxm47-yRU-YKdjzTQ7xM5iA",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Testimony Stories",
+   "genre": "CHH",
+   "source": "YouTube search",
+   "why": "Christian hip hop podcast hosted by rapper",
+   "sample": [
+    "An interview podcast series about Christian hip hop artists, their music, and the role God plays in their life."
+   ],
+   "url": "https://www.youtube.com/channel/UCxm47-yRU-YKdjzTQ7xM5iA"
+  },
+  {
+   "id": "UCDD517K6je7t2UZL3K8Ytlg",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Da' Refill Show :: Christian Hop Hip Podcast",
+   "genre": "CHH",
+   "source": "YouTube search",
+   "why": "Christian hip hop podcast hosted by rapper",
+   "sample": [
+    "Christian Hip Hop's Premium Podcast Show. Celebrating the Christian Hip Hop Community GLOBALWIDE!"
+   ],
+   "url": "https://www.youtube.com/channel/UCDD517K6je7t2UZL3K8Ytlg"
+  },
+  {
+   "id": "UC2kjy54DdzqEX3Klh6YgOmg",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Kingdom Praise FM “Christian and Gospel Rap” Holy Hip Hop and Rhythm & Praise",
+   "genre": "CHH",
+   "source": "YouTube search",
+   "why": "Christian hip hop podcast hosted by rapper",
+   "sample": [
+    "“Kingdom Praise” (KP) is about “Kingdom people handling, Kingdom business, Kingdom building with “Kingdom Praise!” The show is a 1 hr session every Sunday that "
+   ],
+   "url": "https://www.youtube.com/channel/UC2kjy54DdzqEX3Klh6YgOmg"
+  },
+  {
+   "id": "UCRIOZbVig7D2XWDFqLAceDA",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Christway",
+   "genre": "CHH",
+   "source": "YouTube search",
+   "why": "Christian hip hop podcast hosted by rapper",
+   "sample": [
+    "Welcome to Christway!\n\nChristway is a Christian platform dedicated to glorifying God and sharing the Gospel through music, media, and events.\n\nOur mission: Guid"
+   ],
+   "url": "https://www.youtube.com/channel/UCRIOZbVig7D2XWDFqLAceDA"
+  },
+  {
+   "id": "UCEyzJbke5ZdcXIy8JoCLd6w",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "BJ Suter",
+   "genre": "CHH",
+   "source": "YouTube search",
+   "why": "Christian hip hop podcast hosted by rapper",
+   "sample": [
+    "Born sinner, ain't no need to pretend but redeemed because Christ died for me and my sins! \nChristian Rapper and professional DJ\nHost of The Re-Rap Podcast\nRecu"
+   ],
+   "url": "https://www.youtube.com/channel/UCEyzJbke5ZdcXIy8JoCLd6w"
+  },
+  {
+   "id": "UCRwFqtN-ruBY-x4DJeW_UrA",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "BE HOLY PODCAST",
+   "genre": "CHH",
+   "source": "YouTube search",
+   "why": "Christian hip hop podcast hosted by rapper",
+   "sample": [
+    "\nWeekly podcast tapping into the world of Christian hip-hop — music, faith, culture, real conversations, and the voices pushing the Kingdom forward. Hosted by O"
+   ],
+   "url": "https://www.youtube.com/channel/UCRwFqtN-ruBY-x4DJeW_UrA"
+  },
+  {
+   "id": "UCq4SYC32j7sZm0U-apvfPqQ",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Beyond Sunday Worship | David Santistevan",
+   "genre": "worship",
+   "source": "YouTube search",
+   "why": "worship leader podcast hosted by artist",
+   "sample": [
+    "Hey friends, David Santistevan here. Most people know me as a worship leader and host of the Beyond Sunday Podcast. That's mostly what I talk about and share on"
+   ],
+   "url": "https://www.youtube.com/channel/UCq4SYC32j7sZm0U-apvfPqQ"
+  },
+  {
+   "id": "UCY1Bd6cS9XyDfAVJbEgwGSQ",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "artist_hosted",
+   "artist": "mattredman",
+   "name": "Matt Redman",
+   "genre": "worship",
+   "source": "YouTube search",
+   "why": "worship leader podcast hosted by artist",
+   "sample": [
+    "Matt Redman is a GRAMMY®-Award winning worship leader and songwriter who has been a leading contributor to the global Church’s songbook over the last 20 years.\r"
+   ],
+   "url": "https://www.youtube.com/channel/UCY1Bd6cS9XyDfAVJbEgwGSQ"
+  },
+  {
+   "id": "UC2u62Iaq7iKiv7EI3kpKSgQ",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Worship Afterisms Podcast ",
+   "genre": "worship",
+   "source": "YouTube search",
+   "why": "worship leader podcast hosted by artist",
+   "sample": [
+    "Welcome to the WORSHIP AFTERISMS PODCAST  the podcast where we have real conversations about what happens after the music stops on a Sunday! While growing our c"
+   ],
+   "url": "https://www.youtube.com/channel/UC2u62Iaq7iKiv7EI3kpKSgQ"
+  },
+  {
+   "id": "UCrVKmIWAAK7Ui5mryu3dNLw",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Nineties Worship Podcast",
+   "genre": "worship",
+   "source": "YouTube search",
+   "why": "worship leader podcast hosted by artist",
+   "sample": [
+    "Dive into the world of '90s worship music. From iconic songs to the artists who shaped a generation, this podcast explores the tunes that defined an era in Chri"
+   ],
+   "url": "https://www.youtube.com/channel/UCrVKmIWAAK7Ui5mryu3dNLw"
+  },
+  {
+   "id": "UC38bNJV-Z15_bObHOwCiPSA",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "We Need to Talk ",
+   "genre": "worship",
+   "source": "YouTube search",
+   "why": "worship leader podcast hosted by artist",
+   "sample": [
+    "\"This is not a podcast, its a deliverance ministry\", designed by God to give space for vessels to Testify of God's Mighty Works, Expose Darkness and Teach the T"
+   ],
+   "url": "https://www.youtube.com/channel/UC38bNJV-Z15_bObHOwCiPSA"
+  },
+  {
+   "id": "UCl_uD4HEm3t_1oDwAeGsQrg",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Worship Probs",
+   "genre": "worship",
+   "source": "YouTube search",
+   "why": "worship leader podcast hosted by artist",
+   "sample": [
+    "Worship Probs is for worship leaders, worship pastors, worship teams and the church production and church tech volunteers who serve alongside them.\n\nCreated in "
+   ],
+   "url": "https://www.youtube.com/channel/UCl_uD4HEm3t_1oDwAeGsQrg"
+  },
+  {
+   "id": "UCAVPrQDtVWp552bGN5LHfAA",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Ivory McDonald",
+   "genre": "worship",
+   "source": "YouTube search",
+   "why": "worship leader podcast hosted by artist",
+   "sample": [
+    "Ivory McDonald is a Christian artist and a Minister of the Gospel of Jesus Christ with her worship. Her passion and excitement for worship is contagious and wil"
+   ],
+   "url": "https://www.youtube.com/channel/UCAVPrQDtVWp552bGN5LHfAA"
+  },
+  {
+   "id": "UCAK5AyswzH1J9DM5GjE1LHg",
+   "status": "new",
+   "found": "2026-12-22",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Worship Leader Magazine",
+   "genre": "worship",
+   "source": "YouTube search",
+   "why": "worship leader podcast hosted by artist",
+   "sample": [
+    "Worship Leader Magazine is the home for worship leaders, worship teams, pastors and Christian musicians. Watch full episodes of The Walk podcast and Worshipolog"
+   ],
+   "url": "https://www.youtube.com/channel/UCAK5AyswzH1J9DM5GjE1LHg"
+  }
+ ]
+}
