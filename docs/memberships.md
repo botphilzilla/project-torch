@@ -39,6 +39,10 @@ Test memberships land in the same database as real ones. Before going live, empt
 
 Make a secret key with only these permissions: Checkout Sessions write, Customer portal write, Subscriptions read, Invoices read, Charges read, PaymentIntents read. Test the same set in the sandbox first. Never put a key in the repo or in chat.
 
+## The free Pro trial
+A first membership on Pro starts with 7 free days, card first, then the normal price. Checkout gives it only to someone with no row in `memberships`, so an ended membership never gets a second one. The number is `TRIAL` in `functions/api/checkout.js` and in `site/v2/shell.js`: change both.
+Card networks require a reminder before a trial turns into a charge. Before going live, switch on trial reminder emails in Stripe: Settings, Billing, Subscriptions and emails. Stripe does not send them in a sandbox.
+
 ## Refunds and disputes
 
 A full refund or a dispute closes access until the next paid period. It does not cancel the subscription, so cancel it in Stripe too if the person is leaving. A part refund changes nothing.

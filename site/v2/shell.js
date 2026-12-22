@@ -30,6 +30,7 @@ const V2 = window.V2 = {
   preview: /\.torchcharts\.pages\.dev$|^localhost$|^127\.|^\[::1\]/.test(location.hostname),
   TIERS: ['Free', 'Torchbearer', 'Pro', 'Team'],
   NEED: { radar: 1, countdown: 1, compare: 1, deep: 1, deep1000: 2, birthday: 1, first: 1, perks: 1, drop: 1, radar50: 2, countdown50: 2, compare4: 2, why: 2, insights: 2, workspace: 2, onesheet: 2, pew: 2, smap: 2, pro: 2, team: 3 },
+  TRIAL: 7, // free days of Pro for a first membership; functions/api/checkout.js is what grants them
   sell: () => V2.preview || V2.SALE,
   tier: () => { if (!V2.preview) return V2.ent || 0; const v = localStorage.getItem('torch-tier'); return v == null ? localStorage.getItem('torch-pro-preview') === '1' ? 2 : 0 : Math.max(0, Math.min(3, +v || 0)) },
   fan: () => V2.tier() >= 1, pro: () => V2.tier() >= 2, team: () => V2.tier() >= 3,

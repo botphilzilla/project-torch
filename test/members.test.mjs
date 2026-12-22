@@ -105,6 +105,12 @@ test("sandbox prices are used only with a test key, and settings win over them",
   const t = { STRIPE_SECRET_KEY: "sk_test_x" }; for (const p of ["fan_m", "fan_y", "pro_m", "pro_y", "team_m", "team_y"]) assert.equal(planOf(t, priceOf(t, p)), p);
   assert.equal(priceOf({ STRIPE_SECRET_KEY: "sk_live_x" }, "pro_m"), ""); assert.equal(priceOf({ ...t, STRIPE_PRICE_PRO_M: "price_own" }, "pro_m"), "price_own");
 });
+test("7 free days: Pro only, card first, and only for a first membership", async () => {
+  const days = async (plan, rows) => { const log = fake(u => u.includes("/auth/") ? { id: "u1", email: "a@b.co", email_confirmed_at: "x" } : u.includes("stripe.com") ? { url: "https://checkout.stripe.com/x" } : rows); await buy(plan); const f = new URLSearchParams(log.find(l => l[0].endsWith("checkout/sessions"))[1].body); return [f.get("subscription_data[trial_period_days]"), f.get("payment_method_collection")]; };
+  assert.deepEqual(await days("pro_m", []), ["7", "always"]); assert.deepEqual(await days("team_y", []), [null, null]);
+  assert.deepEqual(await days("pro_m", [{ status: "canceled", customer_id: "cus_1" }]), [null, null]);
+  assert.equal(toRow(E, sub({ status: "trialing" })).tier, 2);
+});
 test("a double tap on a plan reuses one checkout; another plan gets its own", async () => {
   const now = Date.now; Date.now = () => 18e11; try {
     const log = fake(u => u.includes("/auth/") ? { id: "u1", email: "a@b.co", email_confirmed_at: "x" } : u.includes("stripe.com") ? { url: "https://checkout.stripe.com/x" } : []);
