@@ -81,6 +81,8 @@ const floating = p => p.evaluate(() => [...document.querySelectorAll('body *')].
     await tap(p, '.clist li:nth-child(2) [data-star]'); check('tap a star saves the song', await p.evaluate(() => document.querySelector('.clist li:nth-child(2) [data-star]').getAttribute('aria-pressed') === 'true'));
     c = await covered(p); check(`Hot 100: ${c.n} links and buttons, none covered`, c.n > 40 && !c.out.length, c.out.slice(0, 5).join(' | '));
     await tap(p, '.clist li:nth-child(3) .t>a'); s = await st(); check('tap a chart song opens it', s.v === 'song', s.h);
+    await p.evaluate(() => { location.hash = '#archive' }); await p.waitForSelector('#adl .adc', { timeout: 6000 }).catch(() => {});
+    { const count = () => p.evaluate(() => document.querySelectorAll('#adl .adc').length), was = await count(); if (await p.evaluate(() => !!document.querySelector('#adl [data-more]'))) await tap(p, '#adl [data-more]'); const now = await count(); check('Archive Drop: Show More adds pieces', was > 0 && (now > was || was < 24), was + ' to ' + now); }
     await tap(p, '#v2pvb [data-pm]'); check('tap the Preview pill opens the bar', await p.evaluate(() => document.querySelector('#v2pvb').dataset.min === '0'));
     await tap(p, '#v2pvb [data-pf="1"]'); check('tap Torch Premium turns Pro on', await p.evaluate(() => V2.pro()));
     /* the bar must keep the same buttons while its speed readings change (a swap mid-tap makes iPhones drop the tap) */
