@@ -2,7 +2,7 @@
 // Used by functions/_middleware.js and functions/api/*. Settings are listed in docs/memberships.md.
 // Without SUPABASE_SECRET_KEY and MEMBER_COOKIE_SECRET everything here says no: the live site stays on the free files.
 export const SB_URL = "https://mdulvyiuzsvqwkppacwy.supabase.co";
-export const COOKIE = "torch_m", HOURS = 12;
+export const COOKIE = "torch_m", HOURS = 2; // the page renews it while the member is around, so an ended membership closes within 2 hours
 export const json = (o, status = 200, h = {}) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store", ...h } });
 const enc = s => new TextEncoder().encode(s);
 export const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
@@ -36,7 +36,8 @@ export function isMember(pathname) {
 export async function guard({ request, env, next }) {
   const path = new URL(request.url).pathname; if (!isMember(path)) return next();
   const need = +(path.match(PLAIN) || [])[1]; if (!need) return json({ error: "not found" }, 404);
-  if (await readPass(env.MEMBER_COOKIE_SECRET, request) < need) return json({ error: "membership", need }, 402);
+  // no pass: 401, sign in. A pass for a lower plan: 403.
+  const has = await readPass(env.MEMBER_COOKIE_SECRET, request); if (has < need) return json({ error: has ? "membership" : "sign in", need }, has ? 403 : 401, { vary: "cookie" });
   const r = await next(), o = new Response(r.body, r);
   o.headers.set("cache-control", "private, max-age=600"); // never in a shared cache
   o.headers.set("vary", "cookie");
@@ -59,3 +60,10 @@ export async function user(env, request) {
   return u && u.id ? { id: u.id, email: u.email_confirmed_at || u.confirmed_at ? String(u.email || "").toLowerCase() : "" } : null;
 }
 export const tierOf = async (env, u) => +await rpc(env, "member_tier", { uid: u.id, mail: u.email }) || 0;
+// The sign-in and plan check for a paid Function: const g = await need(env, request, 2); if (g instanceof Response) return g;
+// g = { u, tier }. 401 without a sign-in, 403 when the plan is too low (1 Torchbearer, 2 Pro, 3 Team). The tier is read fresh each time.
+export async function need(env, request, min) {
+  if (!env.SUPABASE_SECRET_KEY) return json({ error: "not set up" }, 501);
+  try { const u = await user(env, request); if (!u) return json({ error: "sign in" }, 401); const tier = await tierOf(env, u); return tier >= min ? { u, tier } : json({ error: "membership", need: min }, 403); }
+  catch (e) { return json({ error: "try again" }, 502); }
+}

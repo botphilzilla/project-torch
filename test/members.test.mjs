@@ -2,7 +2,8 @@
 import test from "node:test"; import assert from "node:assert/strict";
 import { makePass, readPass, hmac, isMember } from "../server/members.js";
 import { verify, toRow, priceOf, planOf } from "../server/stripe.js";
-import { digest, mail } from "../server/alerts.js";
+import { digest, alertMail } from "../server/alerts.js";
+import { layout } from "../server/mail.js";
 import { send } from "../server/email.js";
 import { onRequestPost as hook } from "../functions/api/stripe-webhook.js";
 import { onRequestPost as checkout } from "../functions/api/checkout.js";
@@ -15,12 +16,12 @@ const E = { SUPABASE_SECRET_KEY: "k", MEMBER_COOKIE_SECRET: S, STRIPE_SECRET_KEY
 const real = globalThis.fetch, fake = f => { const log = []; globalThis.fetch = async (u, o = {}) => { log.push([String(u), o]); const r = f(String(u), o); return new Response(JSON.stringify(r === undefined ? null : r), { status: r && r.__s || 200 }); }; return log; };
 test.afterEach(() => { globalThis.fetch = real; });
 test("files are closed by default, and with a missing secret", async () => {
-  for (const f of [m1, m2]) { assert.equal((await f({ request: req(), env: E, next, data: {} })).status, 402); assert.equal((await f({ request: req("3.9999999999.u.x"), env: {}, next, data: {} })).status, 402); }
+  for (const f of [m1, m2]) { assert.equal((await f({ request: req(), env: E, next, data: {} })).status, 401); assert.equal((await f({ request: req("3.9999999999.u.x"), env: {}, next, data: {} })).status, 401); }
 });
 test("each tier opens its own files and not the next one's", async () => {
   const p1 = await makePass(S, 1, "u"), p2 = await makePass(S, 2, "u");
   assert.equal((await m1({ request: req(p1), env: E, next, data: {} })).status, 200);
-  assert.equal((await m2({ request: req(p1), env: E, next, data: {} })).status, 402);
+  assert.equal((await m2({ request: req(p1), env: E, next, data: {} })).status, 403);
   const r = await m2({ request: req(p2), env: E, next, data: {} }); assert.equal(r.status, 200); assert.match(r.headers.get("cache-control"), /^private/);
 });
 test("other spellings of a member file's address are refused", async () => {
@@ -70,7 +71,7 @@ test("checkout: right price for the right person; members go to billing; no setu
   assert.equal((await buy("fan_m")).status, 501); assert.equal((await buy("__proto__")).status, 400);
 });
 const rows = [["a", "Ann", "Latin", "", "", 90, 2.1, 0, [], 40], ["b", "Bo <b>", "Rap", "", "", 50, 1.2, 0, [], 0]], ws = { lists: [{ n: "Tour", l: [{ k: "b" }] }], rules: [{ sc: -1, g: "All", f: "m", v: 1.1 }, { sc: 0, g: "All", f: "dr", v: 100 }] };
-test("alerts mail new matches once, and names are escaped", () => { const d = digest(ws, rows); assert.equal(d.hits.length, 1); assert.equal(d.hits[0].rows.length, 2); assert.equal(digest(ws, rows, d.seen).hits.length, 0); const m = mail(d.hits, "2026-12-21"); assert.match(m.subject, /2 artists/); assert.ok(m.html.includes("Bo &lt;b&gt;") && !m.html.includes("Bo <b>")); });
+test("alerts mail new matches once, and names are escaped", () => { const d = digest(ws, rows); assert.equal(d.hits.length, 1); assert.equal(d.hits[0].rows.length, 2); assert.equal(digest(ws, rows, d.seen).hits.length, 0); const m = layout("alerts", alertMail(d.hits), "2026-12-21", "https://torchcharts.com/api/unsubscribe?u=1", ""); assert.match(m.subject, /2 artists/); assert.match(m.headers["List-Unsubscribe-Post"], /One-Click/); assert.ok(m.html.includes("Bo &lt;b&gt;") && !m.html.includes("Bo <b>")); });
 test("mail: each provider gets its own shape; log sends nothing; bad settings stop", async () => {
   const log = fake(() => ({ id: "m1" })), m = { to: "a@b.co", subject: "Hi\nBcc: x", html: "x", text: "x", tags: ["k"] }, k = { EMAIL_API_KEY: "k", EMAIL_FROM: "TORCH <a@t.co>" };
   await send({}, m); assert.equal(log.length, 0); await send({ ...k, EMAIL_PROVIDER: "resend" }, m); await send({ ...k, EMAIL_PROVIDER: "brevo" }, m); assert.equal(JSON.parse(log[0][1].body).subject, "Hi Bcc: x"); assert.equal(JSON.parse(log[1][1].body).sender.email, "a@t.co");

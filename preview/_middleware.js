@@ -21,8 +21,8 @@ export async function onRequest({ request, next }) {
     if (!await valid(t)) return page(true);
     return new Response(null, { status: 303, headers: { location: "/", "cache-control": "no-store", "set-cookie": `${COOKIE}=${t}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=2592000` } });
   }
-  // Stripe's test messages can't type a passphrase. That one address checks Stripe's signature itself.
-  if (url.pathname === "/api/stripe-webhook" && request.method === "POST") return next();
+  // Stripe's test messages can't type a passphrase. Those two addresses check Stripe's signature themselves.
+  if (/^\/api\/(stripe-webhook|webhooks\/stripe)$/.test(url.pathname) && request.method === "POST") return next();
   const m = (request.headers.get("cookie") || "").match(/(?:^|;\s*)torch_preview=([^;]+)/);
   if (!m || !await valid(m[1])) return page(false);
   const r = await next(), o = new Response(r.body, r);

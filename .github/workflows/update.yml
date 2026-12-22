@@ -259,3 +259,11 @@ jobs:
             npx -y wrangler@3 pages deploy site --project-name=torchcharts --branch=main --commit-dirty=true && exit 0
           done
           echo "::error::Cloudflare deploy failed 3 times; the next update will try again"; exit 1
+      # Asks the freshly deployed site to send tonight's alerts, and on Fridays the two weekly mails. The site remembers who got what,
+      # so a second run the same day sends nothing twice. Does nothing until the CRON_SECRET secret is saved here and in Cloudflare.
+      - name: Member emails (once CRON_SECRET is saved)
+        if: env.CF_ON == 'true'
+        timeout-minutes: 20
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: if [ -n "$CRON_SECRET" ]; then sleep 30; node scripts/alerts.mjs || echo "::warning::some member emails did not go out"; fi

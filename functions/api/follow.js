@@ -7,7 +7,7 @@ export async function onRequestPost({ request, env }) {
   let b; try { b = JSON.parse((await request.text()).slice(0, 9000)); } catch (e) { return json({ error: "bad request" }, 400); }
   const ks = [...new Set((Array.isArray(b && b.artists) ? b.artists : []).map(String))].filter(k => KEY.test(k)).slice(0, 40);
   try {
-    const u = await user(env, request); if (!u) return json({ error: "sign in" }, 401); if (await tierOf(env, u) < 1) return json({ error: "membership", need: 1 }, 402);
+    const u = await user(env, request); if (!u) return json({ error: "sign in" }, 401); if (await tierOf(env, u) < 1) return json({ error: "membership", need: 1 }, 403);
     const rows = (await records(env, request.url, ks)).map(r => ({ user_id: u.id, artist_slug: r.k, rank_at_follow: r.sm[4] || null }));
     if (rows.length) await db(env, "user_follows?on_conflict=user_id,artist_slug", { method: "POST", headers: { prefer: "resolution=ignore-duplicates,return=minimal" }, body: JSON.stringify(rows) });
     return json({ follows: await db(env, `user_follows?user_id=eq.${u.id}&select=artist_slug,followed_at,rank_at_follow&order=followed_at.desc&limit=500`) });

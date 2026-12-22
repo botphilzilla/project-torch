@@ -1,8 +1,10 @@
 /* #pro: the memberships, what each one opens, what it costs. */
 const { $, $$ } = V2; const e = s => TX.esc(s);
 /* Go-live, pick one: leave '' and checkout goes through functions/api/checkout.js (Stripe price ids live in Cloudflare),
-   or paste a Stripe Payment Link here to skip that. Nothing is sold until V2.SALE is on (docs/memberships.md). */
-const BILLING = { fan_m: '', fan_y: '', pro_m: '', pro_y: '', team_m: '', team_y: '' };
+   or paste a Stripe Payment Link (https://buy.stripe.com/...) here to skip that. A link can't tell a first membership from a
+   second one, so it must not carry the free trial. Nothing is sold until V2.SALE is on (docs/memberships.md). */
+const BILLING = { torchbearer_m: '', torchbearer_y: '', pro_m: '', pro_y: '', team_m: '', team_y: '' };
+const BID = { fan: 'torchbearer', pro: 'pro', team: 'team' };
 const PLAN = { fan: [1, 'Torchbearer', '4.99', '49'], pro: [2, 'Pro', '14.99', '149'], team: [3, 'Team', '49', '490'] };
 /* what, Free, Torchbearer, Pro, Team */
 const GRID = [['Every chart, profile, church, event and the Bible', 1, 1, 1, 1], ['How deep the charts go', '#1 to #100', 'To #250', 'To #1,000', 'To #1,000'], ['Every song’s rank on artist pages, to #1,000', 0, 0, 1, 1], ['Radar', 'Top 10', 'Top 50', 'Everyone', 'Everyone'], ['Milestone countdowns', '12', '50', 'All', 'All'], ['Compare', '2', '4', '10', '10'], ['Birthday Week', '1 release', 'Full week', 'Full week', 'Full week'], ['Themes, badge frames, numbered Founding card', 0, 1, 1, 1], ['Monthly streak and streak frames', 0, 1, 1, 1], ['“I Was Here First” cards', 'On this device', 'Recorded by TORCH', 'Recorded by TORCH', 'Recorded by TORCH'], ['Weekly Fan Briefing', 0, 1, 1, 1], ['TORCH Labs Early Access', 0, 1, 1, 1], ['Community vote', '1×', '2×', '2×', '2×'], ['No sponsor spots', 0, 1, 1, 1], ['Archive Drop a day early, with a member price', 0, 1, 1, 1], ['Insights, Why It Moved, Scripture Map', 'Preview', 'Preview', 'Full', 'Full'], ['Velocity and Retention on artists, songs, albums', 0, 0, 1, 1], ['Credit graphs, Producer and Writer Leaderboard', 0, 0, 1, 1], ['Church rotation and Scripture-to-Song Heatmap', 0, 0, 1, 1], ['Breakout Early-Warning feed', 0, 0, 1, 1], ['Alert rules on one artist, song or album', 0, 0, 1, 1], ['Workspace: shortlists, alerts, exports', 0, 0, 1, 1], ['Living One-Sheets', 'TORCH mark', 'TORCH mark', 'Clean, editable', 'Your branding'], ['Tour Package One-Sheets', 0, 0, 0, 1], ['Live one-sheet links', 0, 0, 0, 1], ['Private read-only API', 0, 0, 0, 1], ['White-label roster and signal embeds', 0, 0, 0, 1], ['Seats', '1', '1', '1', '5']];
@@ -11,7 +13,10 @@ let yr = false;
 const signed = () => { try { return Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)) } catch (_) { return false } };
 async function buy(k) {
   const id = k + (yr ? '_y' : '_m'), n = PLAN[k][0];
-  if (BILLING[id]) return void (location.href = BILLING[id]);
+  const pay = BILLING[BID[k] + (yr ? '_y' : '_m')], value = +PLAN[k][yr ? 3 : 2];
+  /* every buy button, once per press. In Google Analytics: Admin > Key events > begin_checkout */
+  try { gtag('event', 'begin_checkout', { currency: 'USD', value, plan: BID[k], billing: yr ? 'yearly' : 'monthly', items: [{ item_id: BID[k] + (yr ? '_y' : '_m'), item_name: 'TORCH ' + PLAN[k][1], item_variant: yr ? 'yearly' : 'monthly', price: value, quantity: 1 }], transport_type: 'beacon' }) } catch (_) {}
+  if (/^https:\/\/buy\.stripe\.com\//.test(pay)) { const uid = await V2.load('members').then(m => m.uid()).catch(() => null); if (uid) return void (location.href = pay + (pay.includes('?') ? '&' : '?') + 'client_reference_id=' + uid); V2.toast('Sign in first, then pick your plan.'); location.hash = 'torchbearer'; return }
   if (!V2.preview || signed()) { const m = await V2.load('members'), r = await m.checkout(id); if (r === true) return; if (r === 'signin' && !V2.preview) { V2.toast('Sign in first, then pick your plan.'); location.hash = 'torchbearer'; return } }
   const d = V2.dialog('modal', `<div class="v2pad"><h2 class="v2h2">Checkout isn't open yet</h2><p class="v2p" style="margin:12px 0 18px">Nothing is charged today.${V2.preview ? ` You can use everything in ${PLAN[k][1]} in this preview.` : ''}</p>${V2.preview ? `<button class="v2btn ${n > 1 ? 'gold' : 'p'}" type="button" data-un>Try ${PLAN[k][1]}</button>` : ''}</div>`, 'Checkout');
   const x = $('[data-un]', d); if (x) x.onclick = () => { V2.closeAll(); V2.setTier(n); V2.toast(`${PLAN[k][1]} is on in this preview.`) }

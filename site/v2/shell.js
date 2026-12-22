@@ -36,8 +36,9 @@ const V2 = window.V2 = {
   fan: () => V2.tier() >= 1, pro: () => V2.tier() >= 2, team: () => V2.tier() >= 3,
   adfree: () => V2.fan(), // sponsor modules and promoted spots step aside for members
   /* a data file in the cut this member may have: d/ free, d/m1/ Torchbearer, d/m2/ Pro and Team. A refusal falls back to the free cut. */
-  cut(n, fan) { const t = V2.tier(), d = t >= 2 ? 'm2/' : t === 1 && fan ? 'm1/' : ''; return TX.jget('d/' + d + n + '.json').catch(x => { if (d) return TX.jget('d/' + n + '.json'); throw x }) },
-  extra: k => TX.jget('d/m2/a/' + TX.hex2(TX.fnv(k) & 127) + '.json').then(j => j[k] || {}).catch(() => ({})),
+  cut(n, fan) { const t = V2.tier(), d = t >= 2 ? 'm2/' : t === 1 && fan ? 'm1/' : ''; return (d ? V2.paid(d + n + '.json') : TX.jget('d/' + n + '.json')).catch(x => { if (d) return TX.jget('d/' + n + '.json'); throw x }) },
+  paid: f => TX.jget('d/' + f).catch(async x => { if (V2.preview || !V2.SALE || !V2.tier() || !await V2.load('members').then(m => m.renew())) throw x; return TX.jget('d/' + f) }),
+  extra: k => V2.paid('m2/a/' + TX.hex2(TX.fnv(k) & 127) + '.json').then(j => j[k] || {}).catch(() => ({})),
   setTier(n) { try { localStorage.setItem('torch-tier', n) } catch (_) {} torchLabs.reset(); ga('tier_preview', { tier: V2.TIERS[n] }); V2.topbar(); V2.dress(); TX.render() },
   /* profile theme and badge frames for members: v2/perks.js, only fetched for them */
   dress() { if (V2.fan() || document.documentElement.dataset.fan) V2.load('perks').then(m => m.dress()).catch(() => {}) },

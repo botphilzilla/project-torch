@@ -15,7 +15,7 @@ export async function onRequest({ request, env }) {
   if (!env.SUPABASE_SECRET_KEY) return json({ error: "not set up" }, 501);
   if (!["GET", "POST"].includes(request.method)) return json({ error: "method" }, 405);
   try {
-    const [u, t] = await who(env, request); if (!u) return json({ error: "sign in" }, 401); if (!t) return json({ error: "membership", need: 3 }, 402);
+    const [u, t] = await who(env, request); if (!u) return json({ error: "sign in" }, 401); if (!t) return json({ error: "membership", need: 3 }, 403);
     if (request.method === "GET") return json(await show(env, u, t));
     const raw = await request.text(); if (raw.length > 20000) return json({ error: "too big" }, 413);
     let b; try { b = JSON.parse(raw); } catch (e) { return json({ error: "bad request" }, 400); }
