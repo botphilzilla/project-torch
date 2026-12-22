@@ -1,0 +1,445 @@
+#show=ASCAP Christian Music Awards
+# ASCAP (American Society of Composers, Authors and Publishers) honors the writers and publishers of the past year's most-performed Christian songs.
+# Awards go to the songwriters, so each row names a writer; the recording artist is in brackets after the song when it is someone else.
+# Most-performed song lists: 2013 (MusicRow) and 2020-2024 (ascap.com/christianawardsYY). Other years: top honors only.
+#source=https://www.jesusfreakhideout.com/news/April05.asp
+@2005|Songwriter of the Year
+W Jeremy Camp; Right Here, Walk by Faith
+@2005|Song of the Year
+W Matthew West; More
+#source=https://www.jesusfreakhideout.com/news/April06.asp
+@2006|Songwriter of the Year
+W Jeremy Camp;
+@2006|Song of the Year
+W Jeremy Camp; Take You Back
+@2006|Publisher of the Year
+W EMI CMG Publishing;
+@2006|Crescendo Award
+W Keith Green;
+@2006|Impact Award
+W Jon Foreman;
+#source=https://www.jesusfreakhideout.com/news/May07.asp
+@2007|Songwriter of the Year
+W Chris Tomlin; How Great Is Our God, Made to Worship
+@2007|Song of the Year
+W Mark Hall; Praise You in This Storm (Casting Crowns)
+@2007|Publisher of the Year
+W EMI CMG Publishing;
+@2007|Vision Award
+W DeGarmo & Key [degarmoandkey];
+#source=https://www.jesusfreakhideout.com/news/2008/05/01.RUSH%20OF%20FOOLS%20AWARDED%20ASCAP%20SONG%20OF%20THE%20YEAR%20AT%20THE%202008%20CHRISTIAN%20MUSIC%20AWARDS.asp
+@2008|Song of the Year
+W Kevin Huguley; Undo (Rush of Fools)
+W Wes Willis; Undo (Rush of Fools)
+W Scott Davis; Undo (Rush of Fools)
+#source=https://www.jesusfreakhideout.com/news/2009/04/24.MATTHEW%20WEST%20WINS%20ASCAP%20AWARD%20FOR%20SONG%20OF%20THE%20YEAR%20WITH%20YOU%20ARE%20EVERYTHING.asp
+@2009|Song of the Year
+W Matthew West; You Are Everything
+W Sam Mizell; You Are Everything (Matthew West)
+#source=https://musicrow.com/2010/10/ascap-christian-music-award-winners/
+@2010|Songwriter of the Year
+W Ben Glover; Before the Morning, Let the Waters Rise, Savior Please, The Lost Get Found
+@2010|Songwriter/Artist of the Year
+W Jeremy Camp;
+@2010|Song of the Year
+W Jason Houser; The Motions (Matthew West)
+W Sam Mizell; The Motions (Matthew West)
+W Matthew West; The Motions
+@2010|Publisher of the Year
+W EMI CMG Publishing;
+#source=https://americansongwriter.com/dan-muckala-named-songwriter-of-the-year-at-annual-ascap-christian-music-awards/
+@2011|Songwriter of the Year
+W Dan Muckala; All of Creation, Beautiful, Light Up the Sky
+@2011|Songwriter/Artist of the Year
+W MercyMe;
+@2011|Song of the Year
+W MercyMe; All of Creation
+W Brown Bannister; All of Creation (MercyMe)
+W Dan Muckala; All of Creation (MercyMe)
+@2011|Publisher of the Year
+W EMI CMG Publishing;
+@2011|Vanguard Award
+W Third Day;
+#source=https://musicrow.com/2012/03/ascap-presents-christian-music-awards/
+@2012|Songwriter of the Year
+W Ben Glover; Stronger, Waiting for Tomorrow, Dear X, I Refuse
+@2012|Songwriter/Artist of the Year
+W Josh Wilson;
+@2012|Song of the Year
+W Michael Bleecker; Glorious Day (Casting Crowns)
+@2012|Publisher of the Year
+W EMI CMG Publishing;
+#source=https://musicrow.com/2013/05/ascap-honors-top-christian-songs/
+@2013|Songwriter of the Year
+W Ben Glover;
+@2013|Songwriter/Artist of the Year
+W Matthew West;
+@2013|Song of the Year
+W Matt Redman; 10,000 Reasons (Bless the Lord)
+@2013|Publisher of the Year
+W Capitol CMG Publishing;
+@2013|Golden Note Award
+W Phil Keaggy;
+@2013|Most Performed Songs
+W Nick de Partee; Carry Me to the Cross (Kutless)
+W Matt Redman; 10,000 Reasons
+W Matt Redman; White Flag (Passion ft. Chris Tomlin)
+W Daniel Bashta; God's Not Dead (Newsboys)
+W Ben Glover; Live Like That (Sidewalk Prophets)
+W Mia Fields; Proof of Your Love (for KING & COUNTRY)
+W Ben Glover; Proof of Your Love (for KING & COUNTRY)
+W Joel Smallbone; Proof of Your Love (for KING & COUNTRY)
+W Ben Glover; Busted Heart (for KING & COUNTRY)
+W Joel Smallbone; Busted Heart (for KING & COUNTRY)
+W Matthew West; Jesus, Friend of Sinners (Casting Crowns)
+W Matthew West; Forgiveness
+W Jon Egan; Overcome (Jeremy Camp)
+W Benji Cowart; Overcome (Jeremy Camp)
+W Michael Weaver; Overcome (Jeremy Camp)
+W David Carr; I Need a Miracle (Third Day)
+W Mac Powell; I Need a Miracle (Third Day)
+W Mark Lee; I Need a Miracle (Third Day)
+W Tai Anderson; I Need a Miracle (Third Day)
+W David Carr; Trust in Jesus (Third Day)
+W Mac Powell; Trust in Jesus (Third Day)
+W Mark Lee; Trust in Jesus (Third Day)
+W Tai Anderson; Trust in Jesus (Third Day)
+W Dan Muckala; The Light in Me (Brandon Heath)
+W Brandon Heath; The Light in Me
+W Jason Gray; Good to Be Alive
+W Brandon Heath; Good to Be Alive (Jason Gray)
+W Joel Parisien; Learning to Be the Light (Newworldson)
+W Thomas Salter; Learning to Be the Light (Newworldson)
+W Michael Weaver; Love Come to Life (Big Daddy Weave)
+W Benji Cowart; Redeemed (Big Daddy Weave)
+W Michael Weaver; Redeemed (Big Daddy Weave)
+W Brian Johnson; One Thing Remains (Passion ft. Kristian Stanfill)
+W Jeremy Riddle; One Thing Remains (Passion ft. Kristian Stanfill)
+W Bart Millard; The Hurt & the Healer (MercyMe)
+W Barry Graul; The Hurt & the Healer (MercyMe)
+W Jim Bryson; The Hurt & the Healer (MercyMe)
+W Nathan Cochran; The Hurt & the Healer (MercyMe)
+W Mike Scheuchzer; The Hurt & the Healer (MercyMe)
+W Robby Shaffer; The Hurt & the Healer (MercyMe)
+W Jeff Pardo; When Mercy Found Me (Rhett Walker Band)
+W Tim Rosenau; You Lead (Jamie Grace)
+W David Wyatt; You Lead (Jamie Grace)
+W David Garcia; Me Without You (TobyMac)
+W Ben Glover; He Said (Group 1 Crew ft. Chris August)
+W David Garcia; He Said (Group 1 Crew ft. Chris August)
+W David Garcia; All This Time (Britt Nicole)
+W Britt Nicole; All This Time
+W Ben Glover; All This Time (Britt Nicole)
+W Ben Glover; Center of It (Chris August)
+W Chris August; Center of It
+#source=https://musicrow.com/2014/05/matthew-west-leads-36th-annual-ascap-christian-music-awards/
+@2014|Songwriter of the Year
+W Matthew West;
+@2014|Song of the Year
+W Matthew West; Hello, My Name Is
+@2014|Publisher of the Year
+W Capitol CMG Publishing;
+@2014|Century Award
+W Amy Grant;
+W Michael W. Smith;
+#source=https://www.jesusfreakhideout.com/news/2015/03/24.David%20Garcia%20and%20Ben%20Glover%20Named%20Christian%20Music%20Songwriters%20of%20the%20Year%20at%20ASCAP.asp
+@2015|Songwriter of the Year
+W David Garcia;
+W Ben Glover;
+@2015|Songwriter/Artist of the Year
+W Matthew West;
+@2015|Song of the Year
+W Josh Farro; This Is Amazing Grace (Phil Wickham)
+W Jeremy Riddle; This Is Amazing Grace (Phil Wickham)
+@2015|Publisher of the Year
+W Capitol CMG Publishing;
+#source=https://musicrow.com/2016/09/ascap-christian-music-awards-honor-ben-glover-matthew-west-mark-lowry/
+@2016|Songwriter of the Year
+W Ben Glover;
+@2016|Songwriter/Artist of the Year
+W Matthew West; Grace Wins, Day One, Just Be Held
+@2016|Song of the Year
+W Ben Glover; Flawless (MercyMe)
+W David Garcia; Flawless (MercyMe)
+@2016|Publisher of the Year
+W Capitol CMG Publishing;
+@2016|Golden Note Award
+W Mark Lowry;
+@2016|Creative Voice Award
+W Jaci Velasquez;
+#source=https://musicrow.com/2017/09/ascap-honors-top-christian-songs-performers-at-39th-annual-christian-awards/
+@2017|Songwriter of the Year
+W Matthew West; Mended, One Step Away
+@2017|Songwriter/Artist of the Year
+W Joel Smallbone; Priceless, It’s Not Over Yet
+@2017|Song of the Year
+W Colby Wedgeworth; The River (Jordan Feliz)
+@2017|Publisher of the Year
+W Capitol CMG Publishing;
+#source=https://musicrow.com/2018/10/colby-wedgeworth-named-ascap-christian-songwriter-of-the-year/
+@2018|Songwriter of the Year
+W Colby Wedgeworth; Beloved, Old Church Choir
+@2018|Song of the Year
+W Ben Glover; Even If (MercyMe)
+W David Garcia; Even If (MercyMe)
+W Crystal Lewis; Even If (MercyMe)
+@2018|Publisher of the Year
+W Capitol CMG Publishing;
+@2018|Golden Note Award
+W Twila Paris;
+@2018|Partners in Music Award
+W Gospel Music Association;
+#source=https://www.jesusfreakhideout.com/news/2019/09/16.WinnersAnnouncedfor41stAnnualASCAPChristianMusicAwards.asp
+@2019|Songwriter of the Year
+W David Garcia; Everything, Grace Got You, The Breakup Song
+@2019|Song of the Year
+W Cory Asbury; Reckless Love
+W Caleb Culver; Reckless Love (Cory Asbury)
+@2019|Publisher of the Year
+W Capitol CMG Publishing;
+@2019|Golden Note Award
+W Russ Taff;
+W Tori Taff;
+#source=https://www.ascap.com/christianawards20
+@2020|Songwriter of the Year
+W Matthew West; Nobody, The God Who Stays
+@2020|Song of the Year
+W Matthew West; Nobody (Casting Crowns)
+@2020|Publisher of the Year
+W Capitol CMG Publishing;
+@2020|Most Performed Songs
+W Ben Glover; Almost Home
+W David Garcia; Best News Ever
+W Ben Glover; Best News Ever
+W Pat Barrett; Build My Life
+W Kirby Kaple; Build My Life
+W Matt Redman; Build My Life
+W Brett Younker; Build My Life
+W Joel Smallbone; Burn the Ships
+W Michael Cochren; Church (Take Me Back)
+W Emily Weisband; Dead Man Walking
+W Paul Duncan; Faith
+W Colby Wedgeworth; Faith
+W Riley Friesen; Fear No More
+W Jordan Reynolds; God Only Knows
+W Joel Smallbone; God Only Knows
+W Emily Weisband; God's Not Done with You
+W AJ Pruis; The God Who Stays
+W Matthew West; The God Who Stays
+W Colby Wedgeworth; Greatness of Our God
+W Colby Wedgeworth; Haven't Seen it Yet
+W Andrew Bergthold; Holy Water
+W Crowder; Let it Rain (Is There Anybody)
+W Michael Cochren; One Day
+W Kyle Williams; Power
+W Jonathan David Helser; Raise a Hallelujah
+W Melissa Helser; Raise a Hallelujah
+W Molly Skaggs; Raise a Hallelujah
+W Jake J. Stevens; Raise a Hallelujah
+W Jonathan Lowry; Reason
+W Chad Mattson; Reason
+W Dameon Aranda; Symphony
+W Louis Biancaniello; Symphony
+W Michael Biancaniello; Symphony
+W David Charles Fischer; Up Again
+W Ryan Stevenson; With Lifted Hands
+W Eddie Hoagland; Yes I Will
+#source=https://www.ascap.com/christianawards21
+@2021|Songwriter of the Year
+W Matthew West; Keep Me in the Moment, Love Moved First, Start Right Here, Truth Be Told
+@2021|Songwriter/Artist of the Year
+W Cory Asbury; The Father's House, Sparrows
+@2021|Song of the Year
+W Alexis Slifer; Famous For (I Believe) (Tauren Wells ft. Jenn Johnson)
+@2021|Publisher of the Year
+W Capitol CMG Publishing;
+@2021|Most Performed Songs
+W Ryan Stevenson; Amadeo (Still My God)
+W Brian Johnson; Battle Belongs
+W Josh Baldwin; Evidence
+W Cory Asbury; The Father's House
+W Jordan St Cyr; Fires
+W Andrew Bergthold; God So Loved
+W Crowder; Good God Almighty
+W Ben Glover; Good God Almighty
+W Brandon Lake; Graves Into Gardens
+W Benji Cowart; I Know
+W Mike Weaver; I Know
+W Keith Everette Smith; Into the Sea (It's Gonna Be Ok)
+W Matthew West; Keep Me in the Moment
+W Ben Glover; Love God Love People
+W Colby Wedgeworth; Love God Love People
+W Matthew West; Love Moved First
+W Michael Jade; Miracles
+W Colton Dixon; Miracles
+W Logan Cain; Rise Up (lazarus)
+W Madison Cain; Rise Up (lazarus)
+W Taylor Cain; Rise Up (lazarus)
+W Jared Anderson; Sparrows
+W Cory Asbury; Sparrows
+W Matthew West; Start Right Here
+W Paul Duncan; Still Rolling Stones
+W Joel Smallbone; Together
+W AJ Pruis; Truth Be Told
+W Matthew West; Truth Be Told
+W Cason Cooley; Who Am I
+W Jordan Reynolds; Who Am I
+W Dave Haywood; Who You Are to Me
+#source=https://www.ascap.com/christianawards22
+@2022|Songwriter of the Year
+W Matthew West; Look What You've Done, My Jesus, Scars in Heaven, Weary Traveler, What If
+@2022|Song of the Year
+W Matthew West; My Jesus (Anne Wilson)
+@2022|Publisher of the Year
+W Capitol CMG Publishing;
+@2022|Most Performed Songs
+W Joel Smallbone; Amen
+W Sean Cook; Be Alright
+W Evan Craft; Be Alright
+W Dwan Hill; Believe for it
+W Sam Ellis; Brighter Days
+W Blessing Offor; Brighter Days
+W Andrew Bergthold; Child of Love
+W Ryan Ellis; Heart of the Father
+W Mac Montgomery; Heart of the Father
+W Paul Duncan; Hold on to Me
+W David Spencer; In Jesus Name (God of Possible)
+W Crowder; In the House
+W Ben Glover; In the House
+W Paul Duncan; Jesus is Coming Back
+W Colby Wedgeworth; Jesus is Coming Back
+W AJ Pruis; Look What You've Done
+W Keith Everette Smith; Look What You've Done
+W Matthew West; Look What You've Done
+W Benji Cowart; My God is Still the Same
+W Chris Rohman; My God is Still the Same
+W Nolan Sipe; Next to Me
+W Dan Read; On Our Way
+W Lemuel Marin; Promises
+W Brandon Lake; Rattle!
+W Joel Smallbone; Relate
+W Matthew West; Scars in Heaven
+W Corey Crowder; Thank You Lord
+W David Garcia; Thank You Lord
+W AJ Pruis; Weary Traveler
+W Jordan St. Cyr; Weary Traveler
+W Matthew West; Weary Traveler
+W AJ Pruis; What If
+W Matthew West; What If
+W Benji Cowart; When You Speak
+W Logan Cain; Yes He Can
+W Madison Cain; Yes He Can
+W Taylor Cain Matz; Yes He Can
+W BeBo Norman; You Say
+#source=https://www.ascap.com/christianawards23
+@2023|Songwriter of the Year
+W Brandon Lake; Ain't Nobody, Gratitude, Honey in the Rock, Same God, This Is Our God
+@2023|Song of the Year
+W David Spencer; In Jesus Name (God of Possible) (Katy Nichole)
+@2023|Publisher of the Year
+W Capitol CMG Publishing;
+@2023|Golden Note Award
+W Matthew West;
+@2023|Most Performed Songs
+W Brandon Lake; Ain't Nobody
+W Daniel Carson; Always
+W Ben Glover; Always
+W Pete Becker; Build a Boat
+W Colton Dixon; Build a Boat
+W Mikey Gormley; Build a Boat
+W Johan Lindbrandt; Build a Boat
+W Jon Oliva; Christmas Eve/sarajevo 12/24
+W Jordan Reynolds; For God is with Us
+W Joel Smallbone; For God is with Us
+W Colby Wedgeworth; For the Good
+W Crowder; God Really Loves Us
+W Ben Glover; God Really Loves Us
+W Brandon Lake; Gratitude
+W Brandon Lake; Honey in the Rock
+W AJ Pruis; How Far
+W Keith Everette Smith; How Far
+W Matthew West; How Far
+W Bill Johnson; Hymn of Heaven
+W Brian Johnson; Hymn of Heaven
+W Logan Cain; I'm So Blessed
+W Madison Cain; I'm So Blessed
+W Taylor Cain Matz; I'm So Blessed
+W Matthew West; I'm So Blessed
+W Matthew West; I See Grace
+W Joel Smallbone; Love Me Like I Am
+W Matthew West; Me on Your Mind
+W Mac Powell; New Creation
+W Rachael Lampa; Perfectly Loved
+W Pat Barrett; Same God
+W Brandon Lake; Same God
+W Kyle Williams; See Me Through it
+W Ben Glover; Sunday Sermons
+W Nate Ruess; Thank God I Do
+W Kyle Williams; The Goodness
+W Pat Barrett; This is Our God
+W Brandon Lake; This is Our God
+W Krystal Polychronis; Who I Am
+W David Spencer; Who I Am
+#source=https://www.ascap.com/christianawards24
+@2024|Songwriter of the Year
+W Matthew West; Any More, Don’t Stop Praying, Heaven Changes Everything, Never, Running Home, Strong
+@2024|Songwriter/Artist of the Year
+W Brandon Lake; Fear Is Not My Future, Praise, Praise You Anywhere, Trust in God
+@2024|Song of the Year
+W Nate Ruess; Thank God I Do (Lauren Daigle)
+@2024|Publisher of the Year
+W Essential Music Publishing;
+@2024|Most Performed Songs
+W Logan Cain; Any More
+W Madison Cain-Johnson; Any More
+W Taylor Cain-Matz; Any More
+W Matthew West; Any More
+W Matthew West; Don't Stop Praying
+W Josh Baldwin; Every Hour
+W Kyle Williams; Faithfully
+W Brandon Lake; Fear is Not My Future
+W Crowder; Grave Robber
+W Ben Glover; Grave Robber
+W Mike Weaver; Heaven Changes Everything
+W Matthew West; Heaven Changes Everything
+W Brian Johnson; Holy Forever
+W Jenn Johnson; Holy Forever
+W Daniel Carson; I Believe it (The Life of Jesus)
+W Jess Cates; I Believe it (The Life of Jesus)
+W Andrew Bergthold; Jesus Does
+W AJ Pruis; Never
+W Keith Everette Smith; Never
+W Matthew West; Never
+W Pat Barrett; Praise
+W Brandon Lake; Praise
+W Brandon Lake; Praise You Anywhere
+W Jordan St. Cyr; Rescue
+W Michael Cochren; Running Home
+W Matthew West; Running Home
+W Rachael Lampa; Somebody to You
+W Matthew West; Strong
+W Blessing Offor; That's the Thing About Praise
+W Paul Duncan; These Days
+W Emily Weisband; These Days
+W Brown Bannister; To Not Worship You
+W Brandon Lake; Trust in God
+W Joel Smallbone; What Are We Waiting For?
+W Benj Pasek; You Will Be Found
+W Justin Paul; You Will Be Found
+#source=https://www.jesusfreakhideout.com/news/2025/11/10.BrandonLakeWinsASCAPChristianMusicSongwriteroftheYear.asp
+@2025|Songwriter of the Year
+W Brandon Lake; Praise, Hard Fought Hallelujah, That’s Who I Praise
+@2025|Song of the Year
+W Brandon Lake; Praise (Elevation Worship ft. Brandon Lake, Chris Brown & Chandler Moore)
+W Pat Barrett; Praise (Elevation Worship ft. Brandon Lake, Chris Brown & Chandler Moore)
+@2025|Publisher of the Year
+W Essential Music Publishing;
+#source=https://musicrow.com/2026/11/ascap-honors-top-country-christian-songwriters-at-2026-nashville-songwriters-celebration/
+@2026|Songwriter of the Year
+W Matthew West; God Story, No Fear, Unashamed
+@2026|Songwriter/Artist of the Year
+W Josiah Queen; Can't Steal My Joy, Demons, Dusty Bibles
+@2026|Song of the Year
+W Pera Krstajic; Your Way's Better (Forrest Frank)
+@2026|Publisher of the Year
+W Capitol CMG Publishing;

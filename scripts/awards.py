@@ -294,7 +294,10 @@ def read_source(path):
             work = work.strip().strip('"“” ')
             m = re.match(r"(.*?)\s*\[([a-z0-9]+)\]$", name.strip())  # 'Name [torchkey]' pins the TORCH artist
             name, key = (m.group(1), m.group(2)) if m else (name.strip(), "")
-            out.append({"s": show, "y": y, "c": cat.strip(), "n": name, "r": "win" if line[0] == "W" else "nom",
+            sh, c = show, cat.strip()
+            if sh == "Rapzilla Awards" and c.lower().startswith("readers' choice:"):  # Philip (Dec 22): Reader's Choice is its own group
+                sh, c = "Rapzilla Readers' Choice", c.split(":", 1)[1].strip()
+            out.append({"s": sh, "y": y, "c": c, "n": name, "r": "win" if line[0] == "W" else "nom",
                         "w": work, "u": src.replace("{year}", str(y)), "k": key, "t": "", "o": mode == "winners"})
     return out
 
