@@ -12,7 +12,7 @@ Everything below is built on `feat/tiers-and-onesheets` and switched off. The li
 
 1. **YouTube.** Get the quota application approved and a written OK for paid exports and one-sheets.
 2. **Stripe.** Make three products with the six prices above. Turn on the customer billing page.
-   - If the account uses **Managed Payments** ("Let us handle it"): add `STRIPE_MANAGED` = `1` in step 4, and give each product a category marked "Eligible for Managed Payments". Closest fits: Website Information Services, personal use for Torchbearer and business use for Pro and Team.
+   - TORCH uses **Managed Payments** ("Let us handle it", Philip, Dec 22 2026). It is on by default; `STRIPE_MANAGED` = `0` turns it off. Give each product a category marked "Eligible for Managed Payments". In the sandbox: Website Information Services, personal use for Torchbearer and business use for Pro and Team.
    - Stripe adds sales tax on top of the price unless "Include tax in prices" is on in its Tax settings.
    - Buyers see "Sold through Link" on receipts and `LINK.COM*` on statements. Stripe can refund within 60 days, and may do so if a support question goes unanswered for 48 hours, so keep the support email current.
    - Stripe reviews each account for eligibility, and only subscriptions bought after it is switched on are covered.
@@ -27,12 +27,11 @@ Also before charging: put Cloudflare Access on `*.torchcharts.pages.dev`, and ma
 
 Everything here uses a Stripe sandbox and the preview, so no real card is charged.
 
-1. In Stripe, open a sandbox. Make three products (Torchbearer, Pro, Team), each with a monthly and a yearly price.
-2. In the sandbox, turn on the customer portal. Allow people to cancel and to switch between the six prices.
-3. In the sandbox, add a webhook to `https://v2-preview.torchcharts.pages.dev/api/stripe-webhook` with the events from step 5 above.
-4. In Supabase, run `supabase/memberships.sql`, and add `https://v2-preview.torchcharts.pages.dev/**` under Authentication > URL Configuration > Redirect URLs.
-5. In Cloudflare Pages > torchcharts > Settings > Variables, choose **Preview** (not Production) and add as secrets: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, the six price ids, `MEMBER_COOKIE_SECRET` and `SUPABASE_SECRET_KEY`. Then rebuild the preview.
-6. On the preview, sign in to My TORCH, open `#pro`, pick a plan and pay with card 4242 4242 4242 4242, any later date, any code.
+Already done in the TORCH sandbox (Dec 22 2026): three products, six prices, the billing page (cancel at period end, switch between the six prices) and the webhook to `https://v2-preview.torchcharts.pages.dev/api/stripe-webhook`. The sandbox price ids are in `server/stripe.js` and are used only with a test key. What is left:
+
+1. In Supabase, run `supabase/memberships.sql`, and add `https://v2-preview.torchcharts.pages.dev/**` under Authentication > URL Configuration > Redirect URLs.
+2. In Cloudflare Pages > torchcharts > Settings > Variables, choose **Preview** (not Production) and add as secrets: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `MEMBER_COOKIE_SECRET` and `SUPABASE_SECRET_KEY`. Then rebuild the preview.
+3. On the preview, sign in to My TORCH, open `#pro`, pick a plan and pay with card 4242 4242 4242 4242, any later date, any code.
 
 Test memberships land in the same database as real ones. Before going live, empty the `memberships` table.
 

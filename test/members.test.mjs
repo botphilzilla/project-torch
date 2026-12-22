@@ -1,7 +1,7 @@
 // node --test test/  : the gate, the pass, Stripe's signature and webhook, alerts and mail. No network: fetch is faked.
 import test from "node:test"; import assert from "node:assert/strict";
 import { makePass, readPass, hmac, isMember } from "../server/members.js";
-import { verify, toRow } from "../server/stripe.js";
+import { verify, toRow, priceOf, planOf } from "../server/stripe.js";
 import { digest, mail } from "../server/alerts.js";
 import { send } from "../server/email.js";
 import { onRequestPost as hook } from "../functions/api/stripe-webhook.js";
@@ -71,8 +71,8 @@ test("mail: each provider gets its own shape; log sends nothing; bad settings st
   await send({}, m); assert.equal(log.length, 0); await send({ ...k, EMAIL_PROVIDER: "resend" }, m); await send({ ...k, EMAIL_PROVIDER: "brevo" }, m); assert.equal(JSON.parse(log[0][1].body).subject, "Hi Bcc: x"); assert.equal(JSON.parse(log[1][1].body).sender.email, "a@t.co");
   await assert.rejects(send({ EMAIL_PROVIDER: "resend" }, m)); await assert.rejects(send({}, { ...m, to: "a@b.co, c@d.co" }));
 });
-test("Managed Payments: asked for only when STRIPE_MANAGED is 1", async () => {
-  for (const [v, want] of [["1", "true"], ["", null]]) {
+test("Managed Payments: on unless STRIPE_MANAGED is 0", async () => {
+  for (const [v, want] of [["", "true"], ["0", null]]) {
     const log = fake(u => u.includes("/auth/") ? { id: "u1", email: "a@b.co", email_confirmed_at: "x" } : u.includes("stripe.com") ? { url: "https://checkout.stripe.com/x" } : []);
     await checkout({ env: { ...E, STRIPE_MANAGED: v }, request: new Request("https://torchcharts.com/api/checkout", { method: "POST", headers: { authorization: "Bearer t" }, body: JSON.stringify({ plan: "pro_m" }) }) });
     const c = log.find(l => l[0].includes("stripe.com"))[1];
@@ -95,4 +95,15 @@ test("a refunded period stays closed on later messages and opens again when the 
 test("someone refunded but still subscribed is sent to billing, never charged twice", async () => {
   const log = fake(u => u.includes("/auth/") ? { id: "u1", email: "" } : u.includes("stripe.com") ? { url: "https://billing.stripe.com/x" } : [{ status: "refunded", customer_id: "cus_1" }]);
   await buy("pro_m"); assert.ok(log.some(l => l[0].endsWith("billing_portal/sessions"))); assert.ok(!log.some(l => l[0].endsWith("checkout/sessions")));
+});
+test("sandbox prices are used only with a test key, and settings win over them", () => {
+  const t = { STRIPE_SECRET_KEY: "sk_test_x" }; for (const p of ["fan_m", "fan_y", "pro_m", "pro_y", "team_m", "team_y"]) assert.equal(planOf(t, priceOf(t, p)), p);
+  assert.equal(priceOf({ STRIPE_SECRET_KEY: "sk_live_x" }, "pro_m"), ""); assert.equal(priceOf({ ...t, STRIPE_PRICE_PRO_M: "price_own" }, "pro_m"), "price_own");
+});
+test("a double tap on a plan reuses one checkout; another plan gets its own", async () => {
+  const now = Date.now; Date.now = () => 18e11; try {
+    const log = fake(u => u.includes("/auth/") ? { id: "u1", email: "a@b.co", email_confirmed_at: "x" } : u.includes("stripe.com") ? { url: "https://checkout.stripe.com/x" } : []);
+    await buy("pro_m"); await buy("pro_m"); await buy("team_y"); const k = log.filter(l => l[0].endsWith("checkout/sessions")).map(l => l[1].headers["idempotency-key"]);
+    assert.ok(k[0]); assert.equal(k[0], k[1]); assert.notEqual(k[0], k[2]);
+  } finally { Date.now = now; }
 });
