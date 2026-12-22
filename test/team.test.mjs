@@ -28,7 +28,7 @@ test("api: speed limit is 429 and says when to come back", async () => { fake({ 
 test("api: websites off the list are refused, listed ones are named in the answer, servers need no website", async () => {
   fake(); assert.equal((await get("roster", { origin: "https://evil.com" })).status, 403);
   fake(); const r = await get("roster", { origin: "https://agency.com" }); assert.equal(r.status, 200); assert.equal(r.headers.get("access-control-allow-origin"), "https://agency.com");
-  fake(); const s = await get("roster"); assert.equal(s.status, 200); assert.equal(s.headers.get("cache-control"), "private, max-age=300"); assert.equal(s.headers.get("access-control-allow-origin"), null);
+  fake(); const s = await get("roster"); assert.equal(s.status, 200); assert.match(s.headers.get("vary"), /authorization/); assert.equal(s.headers.get("cache-control"), "private, max-age=300"); assert.equal(s.headers.get("access-control-allow-origin"), null);
   assert.equal((await pre({ request: new Request(SITE, { method: "OPTIONS", headers: { origin: "https://a.co" } }) })).status, 204);
 });
 test("api: roster holds only shortlisted artists, and other artists cannot be read", async () => {
