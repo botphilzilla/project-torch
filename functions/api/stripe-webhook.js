@@ -22,7 +22,9 @@ export async function onRequestPost({ request, env }) {
     if (stop && old && !same) return json({ ok: true, skipped: "an older subscription was " + stop });
     if (alive(row.status) && (stop || (same && stopped(old.status) && Date.parse(old.current_period_end) === Date.parse(row.current_period_end)))) row.status = stop || old.status;
     if (!row.tier) delete row.tier;
-    await db(env, "memberships?on_conflict=user_id", { method: "POST", headers: { prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(row) });
+    let gone = false;
+    await db(env, "memberships?on_conflict=user_id", { method: "POST", headers: { prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(row) }).catch(e => { if (/^supabase 409 /.test(e.message)) gone = true; else throw e; });
+    if (gone) return json({ ok: true, skipped: "that TORCH account was deleted" }); // or Stripe would keep trying for days
     // Founding numbers are for real payments: the database hands one out when a paid row is saved, so a test payment gives it straight back.
     // Only one made in the last ten minutes, never the number of a real member who tries the test checkout.
     if (testKey(env)) await db(env, `member_badges?user_id=eq.${encodeURIComponent(row.user_id)}&created_at=gt.${new Date(Date.now() - 6e5).toISOString()}`, { method: "DELETE", headers: { prefer: "return=minimal" } });

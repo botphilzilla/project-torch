@@ -126,3 +126,7 @@ test("a Stripe test payment gives its founding number back, a real one keeps it"
     const del = log.filter(l => l[1].method === "DELETE"); assert.equal(del.length, n); if (n) assert.match(del[0][0], /member_badges\?user_id=eq\.u1&created_at=gt\./);
   }
 });
+test("a late Stripe message about a deleted account is accepted and dropped", async () => {
+  fake((u, o) => u.includes("stripe.com") ? sub() : []); const f = globalThis.fetch; globalThis.fetch = async (u, o = {}) => o.method === "POST" && /memberships/.test(u) ? new Response('{"code":"23503"}', { status: 409 }) : f(u, o);
+  const r = await call({ type: "customer.subscription.deleted", data: { object: { id: "sub_1" } } }); assert.equal(r.status, 200); assert.match((await r.json()).skipped, /deleted/);
+});
