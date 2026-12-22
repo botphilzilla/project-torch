@@ -9,12 +9,14 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: chrome, pw: 1.63.0, skip: 1, test: scripts/probe/play2.js}
-          - {name: safari new, pw: 1.63.0, test: scripts/tap_test.js}
-          - {name: safari old, pw: 1.44.0, test: scripts/pod_only.js}
+          - {name: safari old, pw: 1.44.0, ref: main}
+          - {name: before the fix, pw: 1.44.0, ref: 62bbfc00}
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
+      - run: cp scripts/probe/diag.js scripts/pod_only.js /tmp/
+      - uses: actions/checkout@v4
+        with: {ref: "${{ matrix.ref }}"}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: |
@@ -23,4 +25,4 @@ jobs:
           if [ "${{ matrix.skip }}" != 1 ]; then /tmp/t/node_modules/.bin/playwright install --with-deps webkit > /tmp/pw.log 2>&1; fi
           bash scripts/build_preview.sh > /tmp/b.log 2>&1 || tail -20 /tmp/b.log
           python3 -m http.server 8130 --directory site > /dev/null 2>&1 &
-          sleep 2; URL=http://localhost:8130 PW=/tmp/t/node_modules/playwright timeout 420 node ${{ matrix.test }}
+          sleep 2; URL=http://localhost:8130 PW=/tmp/t/node_modules/playwright timeout 200 node /tmp/diag.js
