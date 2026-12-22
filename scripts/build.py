@@ -239,7 +239,8 @@ def main():
     for r in ALI:
         if r["key"] not in artists:
             continue
-        FK.setdefault(r["key"], []).append(r["former"])
+        if not (r.get("note") or "").startswith("Short name"):  # a short name still in use is not shown as "formerly"
+            FK.setdefault(r["key"], []).append(r["former"])
         o = r.get("old_key") or ""
         if o and o in artists and o != r["key"]:
             OLDK[o] = r["key"]
