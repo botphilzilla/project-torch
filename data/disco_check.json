@@ -171,7 +171,7 @@
   },
   "theimpressions": {
    "releases": 35,
-   "known_label_share": 0.8,
+   "known_label_share": 0.54,
    "videos": 29
   },
   "thekingsmen": {
@@ -195,5 +195,5 @@
    "videos": 74
   }
  },
- "checked": 1911
+ "checked": 1898
 }
