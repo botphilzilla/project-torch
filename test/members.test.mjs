@@ -51,6 +51,11 @@ test("webhook saves the plan it reads back from Stripe", async () => {
   assert.equal((await call({ type: "customer.subscription.created", data: { object: { id: "sub_1", status: "incomplete" } } })).status, 200);
   const row = JSON.parse(log.find(l => l[1].method === "POST")[1].body); assert.equal(row.tier, 2); assert.equal(row.plan, "pro_m"); assert.equal(row.user_id, "u1"); assert.equal(row.current_period_end, "2033-05-18T03:33:20.000Z");
 });
+test("a cancel from the billing page is saved, and access stays until the paid time ends", () => {
+  const on = toRow(E, sub()), off = toRow(E, sub({ cancel_at: 2e9, cancel_at_period_end: false })), old = toRow(E, sub({ cancel_at_period_end: true }));
+  assert.equal(on.cancel_at_period_end, false); assert.equal(off.cancel_at_period_end, true); assert.equal(old.cancel_at_period_end, true);
+  assert.equal(off.tier, 2); assert.equal(off.status, "active");
+});
 test("an old subscription ending never cancels the new one", async () => {
   const log = fake((u, o) => u.includes("stripe.com") ? sub({ id: "sub_old", status: "canceled" }) : [{ subscription_id: "sub_new", status: "active" }]);
   assert.match((await (await call({ type: "customer.subscription.deleted", data: { object: { id: "sub_old" } } })).json()).skipped, /older/); assert.ok(!log.some(l => l[1].method === "POST"));

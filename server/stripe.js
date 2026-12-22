@@ -20,10 +20,11 @@ export async function verify(secret, header, raw, now = Date.now()) {
   const want = await hmac(secret, t + "." + raw);
   return v.some(x => same(x, want)) ? JSON.parse(raw) : null;
 }
-// A subscription as a memberships row. Newer Stripe versions keep the period end on the item.
+// A subscription as a memberships row. Newer Stripe versions keep the period end on the item, and a cancel
+// from the billing page arrives as a cancel_at date with cancel_at_period_end still false.
 export function toRow(env, sub) {
   const it = ((sub.items || {}).data || [])[0] || {}, plan = planOf(env, (it.price || {}).id), end = sub.current_period_end || it.current_period_end;
-  return { user_id: (sub.metadata || {}).uid || null, tier: PLANS[plan] || 0, plan, status: sub.status, customer_id: typeof sub.customer === "string" ? sub.customer : (sub.customer || {}).id, subscription_id: sub.id, current_period_end: end ? new Date(end * 1000).toISOString() : null, cancel_at_period_end: !!sub.cancel_at_period_end, updated_at: new Date().toISOString() };
+  return { user_id: (sub.metadata || {}).uid || null, tier: PLANS[plan] || 0, plan, status: sub.status, customer_id: typeof sub.customer === "string" ? sub.customer : (sub.customer || {}).id, subscription_id: sub.id, current_period_end: end ? new Date(end * 1000).toISOString() : null, cancel_at_period_end: !!(sub.cancel_at_period_end || sub.cancel_at), updated_at: new Date().toISOString() };
 }
 // Which subscription a payment belongs to: payment -> invoice -> subscription. Null for a payment that is not a membership.
 export async function subOfPayment(env, o) {
