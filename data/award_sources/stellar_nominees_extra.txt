@@ -1,0 +1,219 @@
+#show=Stellar Award
+# Extra nominees found by research (Dec 21; checked against the linked sources). Winners come from the other lists.
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Albertina Walker Female Artist of the Year
+N Dorinda Clark Cole; I Survived
+N Le'Andria Johnson; The Awakening Of Le'Andria Johnson
+N Maurette Brown Clark; The Sound Of Victory
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Artist of the Year
+N Andrae Crouch; The Journey
+N Charles Jenkins & Fellowship Chicago; The Best Of Both Worlds
+N Donald Lawrence & Company; YRM (Your Righteous Mind)
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Album of the Year
+N Andrae Crouch; The Journey
+N Fred Hammond; God, Love & Romance
+N Marvin Sapp; IWin
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Male Artist of the Year
+N Deitrick Haddon; A Beautiful Soul
+N Fred Hammond; God, Love & Romance
+N Jason Nelson; Shifting The Atmosphere
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Song of the Year
+N Andrae Crouch; Let The Church Say Amen – The Journey
+N Marvin Sapp & Aaron Lindsey; My Testimony – IWin
+N Tina Campbell, Erica Campbell & Warryn Campbell; Go Get It – Go Get It
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Albertina Walker Female Artist of the Year
+N SHIRLEY CAESAR; GOOD GOD
+N TASHA COBBS; GRACE
+N TWINKIE CLARK; TWINKIE CLARK LIVE & UNPLUGGED
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Artist of the Year
+N BISHOP PAUL S. MORTON; BEST DAYS YET
+N TASHA COBBS; GRACE
+N TYE TRIBBETT; GREATER THAN
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Male Artist of the Year
+N BISHOP PAUL S. MORTON; BEST DAYS YET
+N JONATHAN NELSON; FINISH STRONG
+N VASHAWN MITCHELL; CREATED4THIS
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Song of the Year
+N ANTHONY BROWN; TESTIMONY – ANTHONY BROWN & GROUP THERAPY
+N DONALD LAWRENCE; YOUR BEST DAYS YET – BEST DAYS YET
+N WILLIAMS REAGAN; BREAK EVERY CHAIN – GRACE
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Albertina Walker Female Artist of the Year
+N ANITA WILSON; VINTAGE WORSHIP
+N MICHELLE WILLIAMS; JOURNEY TO FREEDOM
+N TASHA PAGE-LOCKHART; HERE RIGHT NOW
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Artist of the Year
+N RICKY DILLARD & NEW G; AMAZING
+N SMOKIE NORFUL; FOREVER YOURS
+N THE WALLS GROUP; FAST FORWARD
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Album of the Year
+N ARKANSAS GOSPEL MASS CHOIR; YOU ALONE
+N RICKY DILLARD & NEW G; AMAZING
+N THE WALLS GROUP; FAST FORWARD
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Male Artist of the Year
+N MALI MUSIC; MALI IS...
+N RICKY DILLARD; AMAZING
+N SMOKIE NORFUL; FOREVER YOURS
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Song of the Year
+N CAMPBELL; HELP FT. LECRAE – HELP (ERICA CAMPBELL)
+N HARMONY SAMUELS, MICHELLE WILLIAMS, H. "CARMEN REECE" CULVER & AL SHERROD LAMBERT; SAY YES FT. BEYONCE & KELLY ROWLAND – JOURNEY TO FREEDOM (MICHELLE WILLIAMS)
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Artist of the Year
+N Erica Campbell; Help 2.0
+N Jonathan McReynolds; Life Music: Stage Two
+N Tasha Cobbs; One Place Live
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Album of the Year
+N Erica Campbell; Help 2.0
+N Tasha Cobbs; One Place Live
+N Charles Jenkins & Fellowship Chicago; Any Given Sunday
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Male Artist of the Year
+N Travis Greene; Intentional (Single)
+N Fred Hammond; I Will Trust
+N Jonathan McReynolds; Life Music: Stage Two
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Song of the Year
+N Dorinda Clark Cole, Shanika Deshun Bereal, Rodrick Cliché, Saaed Renaud, & Field Blanchard; Bless This House – Living It (Dorinda Clark Cole)
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Albertina Walker Female Artist of the Year
+N Bri Babineaux;
+N Shirley Caesar;
+N Jekalyn Carr;
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Artist of the Year
+N Jekalyn Carr;
+N Kirk Franklin;
+N William McDowell;
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Album of the Year
+N Todd Dulaney; A Worshipper's Heart
+N Kirk Franklin; Losing My Religion
+N Tamela Mann; One Way
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Male Artist of the Year
+N Todd Dulaney;
+N Donnie McClurkin;
+N Hezekiah Walker;
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Song of the Year
+N Jekalyn Carr; You're Bigger
+N Kirk Franklin; God Provides
+N JJ Hairston & Youthful Praise; You Deserve It
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Albertina Walker Female Artist of the Year
+N CeCe Winans; Let Them Fall in Love
+N Le'Andria Johnson; Bigger Than Me
+N Tina Campbell; It's Still Personal
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Artist of the Year
+N Anthony Brown & group therAPy; A Long Way from Sunday
+N JJ Hairston & Youthful Praise; You Deserve It
+N Tasha Cobbs Leonard; Heart. Passion. Pursuit
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Album of the Year
+N Anthony Brown & group therAPy; A Long Way from Sunday
+N Tasha Cobbs Leonard; Heart. Passion. Pursuit
+N Travis Greene; Crossover Live in Music City
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Male Artist of the Year
+N Anthony Brown; A Long Way from Sunday
+N JJ Hairston; You Deserve It
+N Marvin Sapp; Close
+#source=https://journalofgospelmusic.com/breakingnews/33rd-annual-stellar-gospel-music-award-nominees/
+@2018|Song of the Year
+N Anthony Brown; Trust in You – A Long Way from Sunday
+N Derrick Starks & J.D. Sheard II; Hang On (Feat: Kierra Sheard) – Bishop J. Drew Sheard Presents: GEI LIVE
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Albertina Walker Female Artist of the Year
+N Jekalyn Carr;
+N Maranda Curtis;
+N Tasha Cobbs Leonard;
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Album of the Year
+N Donald Lawrence presents the Tri-City Singers; Goshen
+N JJ Hairston; Miracle Worker
+N Tasha Cobbs Leonard; Heart. Passion. Pursuit.
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Artist of the Year
+N Donald Lawrence presents the Tri-City Singers; Goshen
+N JJ Hairston; Miracle Worker
+N Kirk Franklin; Long Live Love
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Male Artist of the Year
+N JJ Hairston; Miracle Worker
+N Todd Dulaney; To Africa With Love
+N William Murphy; Settle Here
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Song of the Year
+N Michael McClure & Curtiss Glenn & Rodeny Turner; Big
+N Kirk Franklin; Love Theory
+N Tasha Cobbs Leonard, Tony Brown, Brandon Lake, & Nate Moore; This Is A Move (Live)
+#source=https://blackgospelradio.net/2021/05/23/the-36th-annual-stellar-award-nominees-announced/
+@2021|Albertina Walker Female Artist of the Year
+N CeCe Winans; Never Lost
+N Jekalyn Carr; Changing Your Story
+N Kierra Sheard; Kierra
+N Naomi Raine; Maverick City Music Vol 3 Part 1
+#source=https://blackgospelradio.net/2021/05/23/the-36th-annual-stellar-award-nominees-announced/
+@2021|Album of the Year
+N Pastor Mike Jr.; Big: Freedom Sessions
+N Jekalyn Carr; Changing Your Story
+N Kierra Sheard; Kierra
+N Jonathan McReynolds; People
+#source=https://blackgospelradio.net/2021/05/23/the-36th-annual-stellar-award-nominees-announced/
+@2021|Artist of the Year
+N Anthony Brown & group therAPy; 2econd Wind: Ready
+N Jonathan McReynolds; People
+N Kierra Sheard; Kierra
+N Maverick City Music; Maverick City Music Vol 3 Part 1
+#source=https://blackgospelradio.net/2021/05/23/the-36th-annual-stellar-award-nominees-announced/
+@2021|Male Artist of the Year
+N Anthony Brown; 2econd Wind: Ready
+N Chandler Moore; Maverick City Music Vol 3 Part 1
+N Marvin Sapp; Chosen Vessel
+N Pastor Mike Jr.; Big: Freedom Sessions
+#source=https://www.gmusicplus.com/36th-stellar-gospel-music-awards-2021-nominees-revealed/
+@2021|Song of the Year
+N PJ Morton Ft. Le'Andria Johnson & Mary Mary; All in His Plan
+N Jonathan Jay, Nathan Jess, Chandler Moore & Tony Brown; Man of Your Word
+N Jonathan McReynolds & Mali Music; Movin' On
+N James Fortune ft. Lisa Knowles Smith; Nobody Like Jesus
+#source=https://www.godkulture.global/2023-stellar-awards-nominees-announced/
+@2023|Albertina Walker Female Artist of the Year
+N Cece Winans;
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Album of the Year
+N Zacardi Cortez; Imprint
+N Maverick City Music x Kirk Franklin; Kingdom Book One
+N Tamela Mann; Overcomer Deluxe
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Artist of the Year
+N Doe; Clarity
+N Maverick City Music x Kirk Franklin; Kingdom Book One
+N Tasha Cobbs Leonard; Hymns
+N Tye Tribbett; All Things New
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Male Artist of the Year
+N Brian Courtney Wilson; Transitions
+N JJ Hairston; Believe Again
+N Tye Tribbett; All Things New
+N Zacardi Cortez; Imprint
+#source=https://www.godkulture.global/2023-stellar-awards-nominees-announced/
+@2023|Song of the Year
+N Kirk Franklin, Chandler Moore, Jonathan Jay & Jacob Poole; Kingdom (feat. Naomi Raine & Chandler Moore)
+N Tye Tribbett; New
+N Erica Campbell, Warryn Campbell & Juan Winans; Positive
+N Dominique Jones & Dewitt Jones; When I Pray

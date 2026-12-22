@@ -1,0 +1,2341 @@
+#show=Dove Award
+#source=https://cmnexus.org/awards/Dove_Awards/{year}
+# Full Dove Awards nominee ballots 1969-1993 from CMnexus (a CCM magazine index). 1971 winners were rescinded, so 1971 is all nominees.
+@1969|Song
+W R. E. Winsett; Jesus Is Coming Soon
+N Rusty Goodman; Had It Not Been
+N Dottie Rambo; He Looked Beyond My Faults
+N Bill Gaither; He Touched Me
+N David Ingles; Now I Have Everything
+N Hemphill; Pity the Man
+N Rusty Goodman; Who Am I?
+N Jim Hill; For God So Loved
+N Bill Gaither; A Hill Called Mt. Calvary
+N Carl Perkins; Daddy Sang Bass
+@1969|Songwriter
+W Bill Gaither;
+N Dottie Rambo;
+N Duane Allen;
+N Rusty Goodman;
+N Jim Hill;
+@1969|Female Vocalist
+W Vestal Goodman;
+N Eva Mae LeFerve;
+N Dottie Rambo;
+N Reba Rambo;
+N Ann Downing;
+@1969|Male Vocalist
+W James Blackwood;
+N Jim Hill;
+N J.D. Sumner;
+N Duane Allen;
+N Jake Hess;
+@1969|Instrumentalist
+W Dwayne Friend;
+N Billy Blackwood;
+N Tony Brown;
+N Duke Dumas;
+N Henry Slaughter;
+@1969|Male Group
+W The Imperials;
+N The Statesmen;
+N The Blackwood Brothers;
+N The Oak Ridge Boys;
+N The Stamps;
+@1969|Mixed Group
+W The Speers;
+N The LeFevres;
+N The Happy Goodman Family;
+N The Dixie Echoes;
+N The Singing Rambos;
+@1969|Album
+W The Oak Ridge Boys; It's Happening
+N The Imperials; Now
+N The Happy Goodman Family; Portrait of Excitement
+N The Stamps; Signs of a Good Life
+N The Statesmen; Thanks to Calvary
+@1969|Album Jacket
+W The Oak Ridge Boys; It's Happening
+N The Imperials; Now
+N The Happy Goodman Family; Portrait of Excitement
+N The Statesmen; Thanks to Calvary
+N Tony Brown; Tony Brown Plays Piano
+@1969|Gospel Disk Jockey
+W J. G. Whitfield;
+N J. Bazzel Mull;
+N David Ingles;
+N Warren Roberts;
+N Wes Gilmer;
+@1969|Television Program
+W The Florida Boys; Gospel Singing Jubilee
+N Rex Humbard; Cathedral of Tomorrow
+N The Speers, The LeFevres; Gospel Singing Caravan
+N Jake Hess; Gospel Singing Convention
+N Thrasher Brothers; America Sings
+@1970|Song
+W Various; The Night Before Easter
+N Dottie Rambo; If That Isn't Love
+N Rusty Goodman; Had It Not Been
+N R. E. Winsett; Jesus Is Coming Soon
+N Dottie Rambo; He Looked Beyond My Faults
+N Bill Gaither; The Old Rugged Cross Made The Difference
+N Bill Gaither; He Touched Me
+N Dottie Rambo; Sheltered In The Arms of God
+N Bill Gaither; I Believe In a Hill Called Mt. Calvary
+N McFall; Thank God I'm Free
+@1970|Songwriter
+W Bill Gaither;
+N Dottie Rambo;
+N Donnie Sumner;
+N Dwayne Friend;
+N Rusty Goodman;
+@1970|Female Vocalist
+W Ann Downing;
+N Reba Rambo;
+N Sue Chenault;
+N Vestal Goodman;
+N Dottie Rambo;
+@1970|Male Vocalist
+W James Blackwood;
+N Donnie Sumner;
+N Duane Allen;
+N Jack Hess;
+N Sherrill Neilson;
+@1970|Instrumentalist
+W Dwayne Friend;
+N Tony Brown;
+N Duke Dumas;
+N Henry Slaughter;
+N Billy Blackwood;
+@1970|Male Group
+W The Oak Ridge Boys;
+N The Blackwood Brothers;
+N The Imperials;
+N The Stamps;
+N The Statesmen;
+@1970|Mixed Group
+W The Speers;
+N The Downings;
+N The Happy Goodman Family;
+N The LeFevres;
+N The Singing Rambos;
+@1970|Most Promising New Gospel Talent
+W Four Gallileans;
+N Reba Rambo;
+N Rosie Rozell;
+N Donnie Sumner;
+N Sue Chenault;
+@1970|Album
+W Lord, The Blackwood Brothers; Fill My Cup
+N The Rambos; This Is My Valley
+N The Downings; Happiness is the Downings
+N The Imperials; Love Is the Thing
+N The Speers; The Old Rugged Cross Made The Difference
+@1970|Graphic Layout And Design
+W Thrasher Brothers At Fantastic Caverns, Thrasher Brothers;
+N This Is My Valley, The Rambos;
+N The Old Rugged Cross Made The Difference, The Speers;
+N Fill My Cup, Lord, Bobby Jones, The Blackwood Brothers;
+N Love Is the Thing, The Imperials;
+@1970|Backliner Notes
+W Ain't That Beautiful Singin', Jake Hess;
+N James Blackwood Sings His Favorite Solos; London Parris, James Blackwood;
+N The Old Rugged Cross Made The Difference; Bob Benson, The Speers;
+N This Is My Valley; Bob Benson, The Rambos;
+N Fill My Cup, Lord; Larry Scott, The Blackwood Brothers;
+@1970|Cover Photo or Cover Art
+W This Is My Valley, Bill Grine;
+N The Old Rugged Cross Made The Difference, The Speers;
+N Fill My Cup, Lord, The Blackwood Brothers;
+N Happiness is the Downings, The Downings;
+N Love Is the Thing, The Imperials;
+@1970|Gospel Disk Jockey
+W J. G. Whitfield;
+N Tillie Lowry;
+N J. Bazzel Mull;
+N Jan Cain;
+N Windy Johnson;
+@1970|Television Program
+W The Florida Boys; Gospel Singing Jubilee
+N The Speers, The LeFevres; Gospel Caravan
+N The Oak Ridge Boys; It's Happening
+N The Thrasher Brothers; America Sings
+N Rex Humbard; Cathedral of Tomorrow
+@1971|Album
+N The Oak Ridge Boys; International
+N The Speers; The King Is Coming
+N The Blackwood Brothers; Sheltered in the Arms of God
+N The Blackwood Brothers; My God and I
+N The Imperials; Gospel Is Alive and Well
+@1971|Graphic Layout And Design
+N The King Is Coming, The Speers;
+N Amazing Grace, The Blackwood Brothers;
+N Sheltered in the Arms of God, The Blackwood Brothers;
+N Gospel Is Alive and Well, The Imperials;
+N International, The Oak Ridge Boys;
+@1971|Backliner Notes
+N Gospel Is Alive and Well, Bob Benson, The Imperials;
+N The King Is Coming, Bob Benson, The Speers;
+N Amazing Grace, The Blackwood Brothers;
+N My God and I, The Blackwood Brothers;
+N Sheltered in the Arms of God, The Blackwood Brothers;
+@1971|Cover Photo or Cover Art
+N The King Is Coming, The Speers;
+N My God and I, The Blackwood Brothers;
+N Sheltered in the Arms of God, The Blackwood Brothers;
+N Gospel Is Alive and Well, The Imperials;
+N International, The Oak Ridge Boys;
+@1971|Television Program
+N Thrasher Brothers; America Sings
+N The Florida Boys; Gospel Singing Jubilee
+N The LeFevres, The Speers; Gospel Singing Caravan
+N Johnny Cash; Make a Joyful Noise
+N The Oak Ridge Boys; It's Happening
+@1972|Song
+W Ron Hinson; The Lighthouse
+N Bill Gaither; Because He Lives
+N Gordon Jensen; Redemption Draweth Nigh
+N Bill Gaither; Jesus - There's Just Something About That Name
+N Andraé Crouch; Through It All
+N Bill Gaither; The King Is Coming
+N Albert E. Brumley; Turn Your Radio On
+N Dottie Rambo; Build My Mansion Next Door to Jesus
+N Laverne Tripp; After Calvary
+N J.D. Sumner; I Can Feel the Touch of His Hand
+@1972|Songwriter
+W Bill Gaither;
+N Laverne Tripp;
+N Andraé Crouch;
+N Gordon Jensen;
+N Dottie Rambo;
+@1972|Female Vocalist
+W Sue Chenault;
+N Ann Downing;
+N Joy McGuire;
+N Vestal Goodman;
+N Dottie Rambo;
+@1972|Male Vocalist
+W James Blackwood;
+N Duane Allen;
+N Doug Oldham;
+N Jimmy Swaggart;
+N Laverne Tripp;
+@1972|Instrumentalist
+W Tony Brown;
+N Dwayne Friend;
+N Billy Blackwood;
+N Henry Slaughter;
+N Tommy Fairchild;
+@1972|Male Group
+W The Oak Ridge Boys;
+N The Inspirations;
+N The Imperials;
+N The Stamps;
+N The Blackwood Brothers;
+@1972|Mixed Group
+W The Speers;
+N Andraé Crouch;
+N Bill Gaither Trio;
+N The Blackwood Singers;
+N The Downings;
+@1972|Most Promising New Gospel Talent
+W London Parris & the Apostles;
+N The Hinsons;
+N Kenny Parker Trio;
+N Higher Ground Singers;
+N Oaks Band;
+@1972|Album
+W The Oak Ridge Boys; Light
+N The Blackwood Brothers; L-O-V-E Love
+N The Imperials; Imperials
+N The Downings; This Is How It Is... Live
+N The Blackwood Brothers; He's Still King of Kings
+@1972|Graphic Layout And Design
+W L-O-V-E Love, The Blackwood Brothers;
+@1972|Backliner Notes
+W Light, The Oak Ridge Boys;
+@1972|Cover Photo or Cover Art
+W Street Gospel, The Oak Ridge Boys;
+@1972|Gospel Disk Jockey
+W J. G. Whitfield, Pensacola, FL;
+N Grant Ford, WYCA-FM, Hammond, Ind.;
+N Sid Hughes, WWGM, Nashville;
+N Tillie Lowry, WLTC, Gastonia, NC;
+N Jim Black, WWGM, Nashville;
+@1972|Television Program
+W The Florida Boys; Gospel Singing Jubilee
+N Jake Hess;
+N The Blue Ridge Quartet;
+N Thrasher Brothers; America Sings
+N The Blackwood Brothers; Blackwood Brothers TV Show
+@1973|Song
+W Kris Kristofferson; Why Me, Lord?
+@1973|Songwriter
+W Bill Gaither;
+@1973|Female Vocalist
+W Sue Chenault;
+@1973|Male Vocalist
+W James Blackwood;
+@1973|Instrumentalist
+W Henry Slaughter;
+@1973|Male Group
+W The Blackwood Brothers;
+@1973|Mixed Group
+W The Speers;
+@1973|Most Promising New Gospel Talent
+W John Matthews Family;
+@1973|Album
+W The Oak Ridge Boys; Street Gospel
+@1973|Graphic Layout And Design
+W Street Gospel, The Oak Ridge Boys;
+@1973|Backliner Notes
+W Release Me, The Blackwood Brothers;
+@1973|Gospel Disk Jockey
+W Sid Hughes;
+@1973|Television Program
+W The Florida Boys; Gospel Singing Jubilee
+@1974|Song
+W Bill Gaither; Because He Lives
+N Eddie Miller, William McCall; Release Me (From My Sin)
+N Ray Overholt; Hallelujah Square
+N Elmer Cole; Ten Thousand Years
+N Lanny Wolfe; Greater Is He
+N Harold Lane; Touring That City
+N Bill Gaither; Let's Just Praise the Lord
+N Marion Easterling; When I Wake Up To Sleep No More
+N Marijohn Wilkin, Kris Kristofferson; One Day at a Time
+N Bill Gaither; God Gave the Song
+@1974|Songwriter
+W Bill Gaither;
+N Harold Lane;
+N Laverne Tripp;
+N Andraé Crouch;
+N Kris Kristofferson;
+@1974|Female Vocalist
+W Sue Chenault;
+N Jeanne Johnson;
+N Joy McGuire;
+N Ann Downing;
+N Gloria Gaither;
+@1974|Male Vocalist
+W James Blackwood;
+N Danny Gaither;
+N Doug Oldham;
+N Jimmy Swaggart;
+N Duane Allen;
+@1974|Instrumentalist
+W Henry Slaughter;
+N Jimmy Swaggart;
+N Tony Brown;
+N Tommy Fairchild;
+N Hovie Lister;
+@1974|Male Group
+W The Blackwood Brothers;
+N The Imperials;
+N The Inspirations;
+N The Kingsmen;
+N The Oak Ridge Boys;
+@1974|Mixed Group
+W The Speers;
+N Bill Gaither Trio;
+N The Downings;
+N The LeFevres;
+N Andraé Crouch;
+@1974|Associate Membership Award
+W The Blackwood Brothers;
+W Big And Live, The Kingsmen;
+N A Father's Prayer, The Blackwood Brothers;
+N Alleluia! A Praise Gathering For Believers, Bill Gaither;
+N Oak Ridge Boys, The Oak Ridge Boys;
+N Follow the Man with the Music, The Imperials;
+@1974|Graphic Layout And Design
+W On Stage, The Blackwood Brothers;
+@1974|Backliner Notes
+W On Stage, The Blackwood Brothers;
+@1974|Cover Photo or Cover Art
+W On Stage, The Blackwood Brothers;
+@1974|Gospel Disk Jockey
+W Jim Black;
+N J. G. Whitfield;
+N Sid Hughes;
+N Scott Campbell;
+N Tillie Lowry;
+@1974|Television Program
+W The Florida Boys; Gospel Singing Jubilee
+N Thrasher Brothers; America Sings
+N The Blackwood Brothers, The Blackwood Singers; Blackwood Brothers TV Show
+N Old Time Singing Convention;
+N The Couriers; The Couriers Show
+@1975|Song
+W Marijohn Wilkin, Kris Kristofferson; One Day at a Time
+N Neil Enloe; Statue Of Liberty
+N Lanny Wolfe; God's Wonderful People
+N Linda Stalls; Stepping On The Clouds
+N Lanny Wolfe; Greater Is He
+N Dottie Rambo; Tears Will Never Stain the Streets of That City
+N Ray Overholt; Hallelujah Square
+N Eddie Crook, Aaron Wilburn; What A Beautiful Day For the Lord to Come Again
+N Bill Gaither; I Just Feel Like Something Good Is About To Happen
+N Lou Wills Hildreth, Ralph Green; Bought By The Blood
+@1975|Songwriter
+W Bill Gaither;
+N Lanny Wolfe;
+N Neil Enloe;
+N Squire Parsons;
+N Marijohn Wilkin;
+@1975|Female Vocalist
+W Jeanne Johnson;
+N Vestal Goodman;
+N Joy McGuire;
+N Ann Downing;
+N Gloria Gaither;
+@1975|Male Vocalist
+W James Blackwood;
+N Danny Gaither;
+N Doug Oldham;
+N Jimmy Swaggart;
+N Johnny Cook;
+@1975|Instrumentalist
+W Henry Slaughter;
+N Dony McGuire;
+N Nick Bruno;
+N Eddie Crook;
+N Tommy Fairchild;
+@1975|Male Group
+W The Imperials;
+N The Blackwood Brothers;
+N The Cathedrals;
+N The Florida Boys;
+N The Kingsmen;
+@1975|Mixed Group
+W The Speers;
+N The Downings;
+N Gaither Trio;
+N The Hinsons;
+N The Blackwood Singers;
+@1975|Associate Membership Award
+W Statue Of Liberty Neil Enloe;
+W I Just Feel Like Something Good Is About To Happen, The Speers, Doug Oldham;
+N Happy Goodman Family Hour, The Happy Goodman Family;
+N I Feel So Good About It, The Downings;
+N Jubilation, The Kingsmen;
+N Rejoicing... Live, Lanny Wolfe Trio;
+@1975|Graphic Layout And Design
+W There He Goes; Charles Hopper, The Blackwood Brothers;
+N I'm A Promise; Bob McConnell, Bill Gaither Trio;
+N Sky High; Bill Barnes, Judy Holiner, The Oak Ridge Boys;
+N Create the Demand; Bob McConnell, The Blackwood Singers;
+N Praise Him... Live; Bob McConnell, The Downings;
+@1975|Backliner Notes
+W Bust Out Laffin', Wendy Bagwell, Wendy Bagwell & the Sunliters;
+N There He Goes; Eddie Miller, The Blackwood Brothers;
+N Sky High; Charlie Monk, The Oak Ridge Boys;
+N I Just Feel Like Something Good Is About To Happen; Steve Speer, The Speers, Doug Oldham;
+N I Feel So Good About It; Bob MacKenzie, The Downings;
+@1975|Cover Photo or Cover Art
+W Praise Him... Live; Bill Beaty, The Downings;
+N Happy Goodman Family Hour; J.C. Kitchen, The Happy Goodman Family;
+N Sky High; Al Clayton, The Oak Ridge Boys;
+N I Feel So Good About It; Bill Grine, The Downings;
+@1975|Gospel Disk Jockey
+W Jim Black;
+N Scott Campbell;
+N Sid Hughes;
+N Tillie Lowry;
+N Gary McCollum;
+@1975|Television Program
+W The Florida Boys; Gospel Singing Jubilee
+N Thrasher Brothers; America Sings
+N The Happy Goodman Family; Happy Goodman Family Hour
+N Old Time Singing Convention;
+N The Lewis Family; The Lewis Family
+@1976|Song
+W Neil Enloe; Statue Of Liberty
+N Marijohn Wilkin; The Scars In the Hands of Jesus
+N Bob MacKenzie; No Shortage
+N Gordon Jensen; It Made News In Heaven
+N Jerry Goff; Please Search the Book Again
+N Various; Jesus Is Mine
+N John Stallings; Learning to Lean
+N Dottie Rambo; Tears Will Never Stain the Streets of That City
+N Marijohn Wilkin, Kris Kristofferson; One Day at a Time
+N Johnny Cook; Here They Come
+N Tim Sheppard; Would You Believe In Me?
+N Various; Jesus Is The Key To The Kingdom
+@1976|Songwriter
+W Bill Gaither;
+N Joel Hemphill;
+N Marijohn Wilkin;
+N Steve Adams;
+N Ron Hinson;
+N Andraé Crouch;
+N Gordon Jensen;
+N Neil Enloe;
+N Squire Parsons;
+N Lanny Wolfe;
+N Dottie Rambo;
+@1976|Female Vocalist
+W Joy McGuire;
+N Ann Downing;
+N Connie Hopper;
+N Marijohn Wilkin;
+N Vestal Goodman;
+N Jeanne Johnson;
+N Chris Hawkins;
+N Lillie Knauls;
+N LaBreeska Hemphill;
+N Dottie Rambo;
+N Diana Hopper;
+N Evie Karlsson;
+@1976|Male Vocalist
+W Johnny Cook;
+N Rusty Goodman;
+N Duane Allen;
+N Kenny Hinson;
+N Terry Blackwood;
+N Doug Oldham;
+N James Blackwood;
+N Jimmy Swaggart;
+N Danny Gaither;
+@1976|Instrumentalist
+W Henry Slaughter;
+N Dony McGuire;
+N Little Roy Lewis;
+N Darrell Stewart;
+N Tommy Fairchild;
+N Jimmy Swaggart;
+N Haskell Cooley;
+N Bruce Watkins;
+N Nick Bruno;
+@1976|Male Group
+W The Imperials;
+N The Florida Boys;
+N The Stamps;
+N The Blackwood Brothers;
+N The Inspirations;
+N Willie Wynn & The Tennesseans;
+N The Cathedral Quartet;
+N The Kingsmen;
+N The Couriers;
+N The Oak Ridge Boys;
+N The Dixie Echoes;
+N The Orrells;
+@1976|Mixed Group
+W The Speers;
+N The Singing Rambos;
+N The Downings;
+N John Matthews Family;
+N The Happy Goodman Family;
+N Lanny Wolfe Trio;
+N The Hemphills;
+N The LeFevres;
+N Andraé Crouch;
+N The Hinsons;
+N The Lewis Family;
+N Bill Gaither Trio;
+N The Hoppers, Connie Hopper;
+@1976|Associate Membership Award
+W The Blackwood Brothers;
+W Sunday Morning With Charley Pride, Charley Pride;
+N How Great Thou Art, Guy and Ralna;
+N New Friends, Carol Lawrence;
+N This Time, Lord, Ray Price;
+@1976|Contemporary Album
+W The Imperials; No Shortage
+N The Downings; Spiritfest
+N Truth; Would You Believe?
+@1976|Graphic Layout And Design
+W No Shortage, The Imperials;
+@1976|Inspirational Album
+W We Just Want To Thank You, Bill Gaither Trio; Jesus
+N The Speers; Between The Cross And Heaven (There's A Whole Lot Of Living Going On
+N Lillie Knauls; Lillie... Reaching
+@1976|Southern Gospel Album
+W The Speers; Between The Cross And Heaven (There's A Whole Lot Of Living Going On
+N Willie Wynn & The Tennesseans; Presenting...
+N The Rambos; We Three Are One
+N The Kingsmen; It Made News In Heaven
+N Rusty Goodman; Singer
+N The Blackwood Brothers; Learning to Lean
+N The Stamps; Live at Murray State University
+N The Lewis Family; Lewis Family Style Gospel
+N The Hemphills; That's One Family Live
+N The Hinsons; Harvest of Hits
+N Down Home, Hand Clappin', Foot Stomping, Southern Style, Gospel Quartet Music, The Oak Ridge Boys; Old Fashion
+N The Kingsmen; 24 Karat Gospel
+N The Florida Boys; Here they Come
+@1976|Backliner Notes
+W Just A Little Talk With Jesus, Cleavant Derricks Family;
+@1976|Cover Photo or Cover Art
+W Old Fashion, Down Home, Hand Clappin', Foot Stomping, Southern Style, Gospel Quartet Music, The Oak Ridge Boys;
+@1976|Gospel Disk Jockey
+W Sid Hughes;
+N J. G. Whitfield;
+N Scott Campbell;
+N Tillie Lowry;
+N D.R. Lutz;
+N Benton White;
+@1976|Television Program
+W The Florida Boys; Gospel Singing Jubilee
+N The Couriers; The Couriers
+N The Lewis Family; Lewis Family Show
+N Music City Special;
+N Nashville Gospel Music;
+@1977|Song
+W John Stallings; Learning To Lean
+N Lari Goss; Cornerstone
+N Bill Gaither, Gloria Gaither; It Is Finished
+N Gary S. Paxton; He Was There All The Time
+N Gordon Jensen; It Made News In Heaven
+N Dottie Rambo; Holy Spirit Thou Art Welcome
+N Jim Wood, Roger Holmes; One Way Flight
+N Aaron Brown, Garland Craft; I Wanna Be Ready
+N Dallas Holm; Rise Again
+N Harold Lane; I'm Standing on the Rock
+@1977|Songwriter
+W Bill Gaither;
+N Lanny Wolfe;
+N Dottie Rambo;
+N Gary S. Paxton;
+N Gordon Jensen;
+@1977|Female Vocalist
+W Evie Karlsson;
+N Reba Rambo;
+N Vestal Goodman;
+N LaBreeska Hemphill;
+N Joy McGuire;
+@1977|Male Vocalist
+W James Blackwood;
+N Johnny Cook;
+N Danny Gaither;
+N Dallas Holm;
+N Jimmy Swaggart;
+@1977|Instrumentalist
+W Henry Slaughter;
+N Little Roy Lewis;
+N Jimmy Swaggart;
+N Tommy Fairchild;
+N Dino Kartsonakis;
+@1977|Male Group
+W The Cathedral Quartet;
+N The Blackwood Brothers;
+N The Couriers;
+N The Inspirations;
+N The Kingsmen;
+@1977|Mixed Group
+W The Speers;
+N Andraé Crouch;
+N Bill Gaither Trio;
+N The Cruse Family;
+N The Happy Goodman Family;
+N Rex Nelon;
+@1977|Associate Membership Award
+W The Blackwood Brothers;
+W Home Where I Belong, B. J. Thomas;
+@1977|Contemporary Album
+W Reba; Lady
+N The Imperials; The Imperials: 1976-72
+N Evie Karlsson; Mirror
+N Walt Mills; Peace
+N Dallas Holm; Dallas Holm & Praise
+@1977|Graphic Layout And Design
+W Then and Now, The Cathedrals;
+N Cornerstone; Bob McConnell, The Speers;
+N Ovation; D. Brent Harris, The Couriers;
+N Lord, We Praise You; Charles Hopper, The Blackwood Brothers;
+N Without a Doubt; Bob McConnell, The Hemphills;
+@1977|Inspirational Album
+W The Couriers; Ovation
+N Marijohn Wilkin; Reach Up and Touch God's Hand
+N John Stallings; Learning to Learn
+N The Rambos; Naturally
+N Bill Gaither Trio; Praise
+@1977|Soul/Black Gospel Album
+W Andraé Crouch; This Is Another Day
+N Teddy Huffam & the Gems; That All May Be One
+N The Soul Stirrers; Time Has Made a Change
+N The Gospel Keynotes; Ride the Ship to Zion
+N Walter Hawkins; Jesus Christ Is the Way
+@1977|Southern Gospel Album
+W The Cathedrals; Then and Now
+N The Kingsmen; Just A Little Closer Home
+N The Hemphills; Without a Doubt
+N The Blackwood Brothers; Bill Gaither Songs
+N The Speers; Cornerstone
+@1977|Backliner Notes
+W Cornerstone; Joe Huffman, The Speers;
+N Lord, We Praise You; Joel Gentry, The Blackwood Brothers;
+N Mighty Power; Jim Black, The Couriers;
+N Ovation; Jesse Peterson, The Couriers;
+N Live From Nashville; Joel Gentry, The Blackwood Brothers;
+@1977|Cover Photo or Cover Art
+W Then and Now; Roy Tremble, The Cathedrals;
+N Birthplace; Bill Beaty, The Downings;
+N Cornerstone; Bill Beaty, The Speers;
+N Lady; Fabray Studio, Reba;
+N Lord, We Praise You; Webb Studios, The Blackwood Brothers;
+@1977|Gospel Disk Jockey
+W Sid Hughes;
+N Benton White;
+N J. G. Whitfield;
+N Larry Black;
+N J. Bazzel Mull;
+@1977|Television Program
+W Jim Bakker; PTL Club
+N The Florida Boys; Gospel Singing Jubilee
+N Jimmy Swaggart; Jimmy Swaggart Telecast
+N Jerry Goff; Cornerstone
+N Pat Robertson; 700 Club
+@1978|Song
+W Dallas Holm; Rise Again
+N Danniebelle Hall; Ordinary People
+N Rusty Goodman; I Believe He's Coming Back
+N Rex Nelon; Sun's Coming Up
+N Rusty Goodman; You Make It Rain For Me
+N Andrew Culverwell; Born Again
+N Keith Green, Randy Stonehill, Todd Fishkind; Your Love Broke Through
+N (The Florida Boys); I'm Standing on the Solid Rock
+N The Cruse Family; Free
+N John Stallings; Learning to Lean
+N Don Francisco; He's Alive
+@1978|Songwriter
+W Dallas Holm;
+N Bill Gaither;
+N Harold Lane;
+N Gary S. Paxton;
+N Dottie Rambo;
+N Chris Christian;
+@1978|Female Vocalist
+W Evie Karlsson;
+N Reba Rambo;
+N Vestal Goodman;
+N Janet Paschal;
+N Cynthia Clawson;
+@1978|Male Vocalist
+W Dallas Holm;
+N James Blackwood;
+N Larnelle Harris;
+N Rex Nelon;
+N Doug Oldham;
+@1978|Instrumentalist
+W Dino Kartsonakis;
+N Dony McGuire;
+N Henry Slaughter;
+N Jimmy Swaggart;
+N Little Roy Lewis;
+@1978|Male Group
+W The Imperials;
+N The Kingsmen;
+N Teddy Huffam & the Gems;
+N The Cathedral Quartet;
+N The Couriers;
+@1978|Mixed Group
+W Dallas Holm and Praise;
+N The Cruse Family;
+N The Happy Goodman Family;
+N Rex Nelon;
+N The Speers;
+@1978|Associate Membership Award
+W Dallas Holm;
+W First Class, The Boones, The Boone Girls;
+N Behold, Billy Preston;
+N Precious Memories, Anita Kerr Singers;
+N Holy Bible: The Old and New Testaments, The Statler Brothers;
+N How Great Thou Art, Ray Price;
+@1978|Contemporary Album
+W The Cruse Family; Transformation
+N The Archers; Fresh Surrender
+N Andrus, Blackwood, and Co.; Grand Opening
+N Dallas Holm; Tell 'Em Again
+N Reba; The Lady Is a Child
+@1978|Graphic Layout And Design
+W Grand Opening, Bob McConnell, Andrus, Blackwood, and Co.;
+N Transformation; Dennis Hill, The Cruse Family;
+N In God's Sunshine, Bob McConnell, The Hemphills;
+N Live in London, Robert August, Andraé Crouch;
+N Refreshing, Dennis Hill, The Happy Goodman Family;
+@1978|Inspirational Album
+W Bill Gaither Trio; Pilgrim's Progress
+N Walt Mills; Expressions
+N Phil Johnson; Somebody Like You
+N Lanny Wolfe; Have A Nice Day
+N Larnelle Harris; Free
+@1978|Soul/Black Gospel Album
+W Andraé Crouch; Live in London
+N The Soul Stirrers; I Will Travel On
+N Jessy Dixon; It's All Right Now
+N Danniebelle Hall; Let Me Have a Dream
+N Teddy Huffam & the Gems; Souled Out - Live
+@1978|Southern Gospel Album
+W The Kingsmen; Kingsmen Live In Chattanooga
+N The Hemphills; In God's Sunshine
+N The Happy Goodman Family; Refreshing
+N The Cathedral Quartet; Sunshine and Roses
+N Rex Nelon; The Sun's Coming Up
+@1978|Backliner Notes
+W Transformation, The Cruse Family;
+N Marietta Wolfe; Lanny Wolfe, Marietta Wolfe;
+N Jesus, Let Me Write You a Song, Barbara Miller, The Blackwood Brothers;
+N Pilgrim's Progress, Bob Benson, Bill Gaither Trio;
+N The Way I Feel, Cynthia Clawson;
+@1978|Cover Photo or Cover Art
+W Live in London, Andraé Crouch;
+N The Sun's Coming Up; Jimmy Moore, Rex Nelon;
+N Sunshine and Roses, Roy Tremble, The Cathedral Quartet;
+N The Lady Is a Child; Bill Beaty, Reba;
+N Pilgrim's Progress, Bill Beaty, Bill Gaither Trio;
+@1978|Gospel Disk Jockey
+W Sid Hughes;
+N J. Bazzel Mull;
+N Benton White;
+N J. G. Whitfield;
+N Ross Bagley;
+@1978|Television Program
+W The Florida Boys; Gospel Singing Jubilee
+N Jim Bakker; P.T.L. Club
+N Pat Robertson; 700 Club
+N Doug, Doug Oldham; Hi
+N Jimmy Swaggart; Jimmy Swaggart Show
+@1980|Song
+W Don Francisco; He's Alive
+N Brown Bannister, Mark Hudson; Praise the Lord
+N Larry Stallings; You Make It Rain For Me
+N Chris Waters, John Randolph Cox; The Highest Praise
+N Dallas Holm; Rise Again
+N Bill Gaither, Gloria Gaither; I Am Loved
+N Phil Johnson; The Day He Wore My Crown
+N Joel Hemphill; I'm In This Church
+N Harold Lane; What Sins Are You Talking About
+N Harold Lane; I'm Standing On The Solid Rock
+N George Gagliardi; Words and Music
+@1980|Songwriter
+W Don Francisco;
+N Bill Gaither;
+N Dallas Holm;
+N Harold Lane;
+N Lanny Wolfe;
+@1980|Female Vocalist
+W Cynthia Clawson;
+N Vestal Goodman;
+N Amy Grant;
+N Evie Karlsson;
+N Janet Paschal;
+N Dottie Rambo;
+@1980|Male Vocalist
+W Dallas Holm;
+N Danny Gaither;
+N Rusty Goodman;
+N Gary McSpadden;
+N Doug Oldham;
+@1980|Instrumentalist
+W Dino Kartsonakis;
+N Phil Keaggy;
+N Little Roy Lewis;
+N Stephen Nielson, David Young;
+N Henry Slaughter;
+@1980|Male Group
+W The Imperials;
+N Mercy River Boys;
+N The Cathedral Quartet;
+N Dallas Holm;
+N The Kingsmen;
+@1980|Mixed Group
+W Bill Gaither Trio;
+N Andrus, Blackwood, and Co.;
+N The Hemphills;
+N The Nelons;
+N The Speers;
+@1980|Album by a Secular Artist
+W Bob Dylan; Slow Train Coming
+N Jeannie C. Riley; Wings To Fly
+N B. J. Thomas; You Gave Me Love (When Nobody Gave Me a Prayer)
+@1980|Contemporary Album
+W Dallas Holm; All That Matters
+N Don Francisco; Got to Tell Somebody
+N The Imperials; Heed the Call
+N Amy Grant; My Father's Eyes
+N Barry McGuire; Cosmic Cowboy
+@1980|Graphic Layout And Design
+W Special Delivery, Bob McConnell, Doug Oldham;
+N Hallelujah Turnpike; Dennis Hill, Patrick Poller, The Lewis Family;
+N All That Matters, Bob McConnell, Bill Beaty, Dallas Holm;
+N You Make It Rain For Me; Michael Harris, Rusty Goodman;
+N It Was His Love; Michael Harris, Cynthia Clawson;
+@1980|Inspirational Album
+W Doug Oldham; Special Delivery
+N Cynthia Clawson; It Was His Love
+N The Speers; Promises to Keep
+N Bill Gaither Trio; The Very Best Of The Very Best
+N Rusty Goodman; You Make It Rain For Me
+@1980|Soul/Black Gospel Album
+W Walter Hawkins; Love Alive 2
+N Rev. James Cleveland; It's a New Day
+N Gene Martin; Let Them Laugh
+N Teddy Huffam & the Gems; Cookin'
+@1980|Southern Gospel Album
+W The Kingsmen; From Out of the Past
+N Mercy River Boys; Breakout
+N The Nelons; Feelings
+N The Hemphills; Home Cookin'
+N The Cathedral Quartet; You Ain't Heard Nothing Yet!
+@1980|Backliner Notes
+W Breakout, Mercy River Boys;
+N Hallelujah Turnpike; Cecil Norcross, The Lewis Family;
+N Promises to Keep; John Mays, The Speers;
+@1980|Cover Photo or Cover Art
+W You Make It Rain For Me; Mike Borum, Rusty Goodman;
+N From Out of the Past; Bill Beaty, The Kingsmen;
+N Promises to Keep; Bill Beaty, The Speers;
+N It Was His Love; Michael Harris, Cynthia Clawson;
+N We Are Persuaded; John Miller, Bill Gaither Trio;
+@1980|Television Program
+W The Hemphills; Hemphill Family Time
+N Jim Bakker; P.T.L. Club
+N Rex Humbard; Rex Humbard Family Hour
+N Pat Robertson; 700 Club
+N The Florida Boys; Gospel Singing Jubilee
+@1981|Song
+W Brown Bannister; Praise The Lord
+N Gary Chapman; Father's Eyes
+N Rusty Goodman; Leaving On My Mind
+N Joel Hemphill; He's Still Workin' On Me
+N Michael Omartian, Stormie Omartian; One More Song For You
+N Don Francisco; Got To Tell Somebody
+N Lanny Wolfe; Surley the Presence of the Lord Is In This Place
+N Russ Taff, Tori Taff; Eagle Song
+N Dottie Rambo; Behold the Lamb
+N Chris Waters, John Randolph Cox; Highest Praise
+@1981|Songwriter
+W Gary Chapman;
+N Joel Hemphill;
+N Dallas Holm;
+N Harold Lane;
+N Aaron Wilburn;
+N Lanny Wolfe;
+@1981|Female Vocalist
+W Cynthia Clawson;
+N Amy Grant;
+N Tramaine Hawkins;
+N LaBreeska Hemphill;
+N Debby Boone;
+@1981|Male Vocalist
+W Russ Taff;
+N Walter Hawkins;
+N Dallas Holm;
+N B. J. Thomas;
+N Rusty Goodman;
+@1981|Group
+W The Imperials;
+N Andrus, Blackwood, and Co.;
+N Bill Gaither Trio;
+N Dallas Holm;
+N Walter Hawkins;
+@1981|Instrumentalist
+W Dino Kartsonakis;
+N Rick Foster;
+N Phil Keaggy;
+N Little Roy Lewis;
+N Jimmy Swaggart;
+@1981|Album by a Secular Artist
+W Debby Boone; With My Song I Will Praise Him
+@1981|Children's Music Album
+W Bill Gaither Trio; The Very Best Of The Very Best For Kids
+N Jimmy Swaggart; Color Me A Story
+N Cam Floria; Twinkle Twinkle Little Star A Christmas Musical For Everyone
+N Tom & Robin Brooks; Super Gang!
+N Candle; The Birthday Party
+@1981|Contemporary Album
+W The Imperials; One More Song for You
+N Andrus, Blackwood, and Co.; Live
+N Joe English; Lights In The World
+N Amy Grant; Never Alone
+N DeGarmo and Key; This Ain't Hollywood
+@1981|Contemporary Black Gospel Album
+W Larnelle Harris; Give Me More Love in My Heart
+N Kristle Murden; I Can't Let Go
+N Donn Thomas; Live Wires
+N Tramaine Hawkins; Tramaine
+N Bobby Jones & New Life; Caught Up
+@1981|Inspirational Album
+W Cynthia Clawson; You're Welcome Here
+N The Cruse Family; Harmony
+N The Speers; Interceding
+N Doug Oldham; What's It Gonna Take
+N Lanny Wolfe Trio; Can't Stop The Music
+@1981|Inspirational Black Gospel Album
+W Shirley Caesar; Rejoice
+N The Voices Supreme; Brand New
+N Beverly Glenn; Take Me Higher
+@1981|Praise & Worship Album
+W Rambo/McGuire; The Lord's Prayer
+N Maranatha Praise; 4: In His Time
+N Jimmy Swaggart; Worship
+N John Michael Talbot; Come to the Quiet
+N Paul Johnson; Rise Again... He's Alive
+@1981|Recorded Music Packaging
+W Clark Thomas, Cynthia Clawson; You're Welcome Here; Bill Barnes
+N Donald Miller, Joe English; Lights In The World; Stan Evenson
+N Robin Hendrick, Rhonda Dempsey, Dino Kartsonakis; Rush Hour; Dave Pavol
+N Thel Eichmann, Tramaine Hawkins; Tramaine; Alan Bergman
+N Clark Thomas, The Hemphills; Workin'; Bill Barnes
+@1981|Southern Gospel Album
+W The Hemphills; Workin'
+N The Nelons; Expressions of Love
+N The Rambos; Crossing Over
+N The Happy Goodman Family; Better Hurry Up
+N Jimmy Swaggart; Homeward Bound
+@1981|Traditional Black Gospel Album
+W Teddy Huffam & the Gems; Incredible
+N Rev. Cleophus Robinson; Savior Lead Me When I Stray
+N Rev. James Cleveland, The Voices Of Cornerstone; A Praying Spirit
+N Walter Hawkins; The Walter Hawkins Family
+N Willie Banks; Mother Why?
+@1981|Musical Album
+W London Philharmonic Orchestra; The Messiah
+@1982|Song
+W Dottie Rambo; We Shall Behold Him
+N Dallas Holm; Rise Again
+N The Cruse Family; A New Song
+N David Baroni, Gary S. Paxton; Soldiers of Light
+N Joel Hemphill; He's Still Working on Me
+N Michael Omartian, Stormie Omartian; Trumpet of Jesus
+N Michael Omartian, Stormie Omartian; I'd Rather Believe In You
+N David Meece; We are the Reason
+N Gary Chapman; I'm Yours
+N Rex Nelon; We Shall Wear a Robe and Crown
+@1982|Songwriter
+W Dottie Rambo;
+N Joel Hemphill;
+N Dallas Holm;
+N Gary Chapman;
+N Cindy Cruse-Ratcliff;
+@1982|Female Vocalist
+W Sandi Patty;
+N Reba Rambo;
+N Christine Wyrtzen;
+N Cynthia Clawson;
+N Tanya Goodman-Sykes;
+N Amy Grant;
+@1982|Male Vocalist
+W Russ Taff;
+N Gary McSpadden;
+N David Meece;
+N Rusty Goodman;
+N Dallas Holm;
+@1982|Artist
+W Sandi Patty;
+N Dallas Holm;
+N The Imperials;
+N Cynthia Clawson;
+N Andraé Crouch;
+@1982|Group
+W The Imperials;
+N Andrus, Blackwood, and Co.;
+N The Cruse Family;
+N The Hawkins Family;
+N Dallas Holm;
+@1982|Instrumentalist
+W Dino Kartsonakis;
+N Fletch Wiley;
+N Joe English;
+N Phil Keaggy;
+N Michael Omartian;
+@1982|Album by a Secular Artist
+W B. J. Thomas; Amazing Grace
+N Terry Bradshaw; Here In My Heart
+N Chris Christian; Just Sit Back
+N Bob Dylan; Shot of Love
+N Jeannie C. Riley; From Harper Valley To The Mountain Top
+@1982|Children's Music Album
+W various artists; Kids Under Construction
+N Candle; Animals and Other Things
+N Agape Force; Antshillvania
+N Tom & Robin Brooks; Supergang On The Road For Jesus
+N various artists; A Certain Small Shepherd
+@1982|Contemporary Album
+W The Imperials; Priority
+N The Cruse Family; For Every Heart
+N Dallas Holm; I Saw the Lord
+N Amy Grant; In Concert Volume One
+N Andrus, Blackwood, and Co.; Soldiers of the Light
+@1982|Contemporary Black Gospel Album
+W Walter Hawkins; The Walter Hawkins Family
+N Passage (Jazz); Passage
+N The Mighty Clouds of Joy; Cloudburst
+N Leon Patillo; Don't Give In
+N Edwin Hawkins; Imagine Heaven
+@1982|Inspirational Album
+W Joni Eareckson Tada; Joni's Song
+N Steve and Annie Chapman; You Alone are Good
+N Cynthia Clawson; Finest Hour
+N Kenneth Copeland; He Is Jehovah
+N Gary McSpadden; It Was Enough
+N The Gaither Vocal Band; The New Gaither Vocal Band
+@1982|Inspirational Black Gospel Album
+W Vol. 1, Edwin Hawkins; Live With The Oakland Symphony Orchestra
+N NY Community Choir; The Gathering
+N Keith Pringle; True Victory
+N I'll Be Praying For You, James Moore; Brothers and Sisters
+N Willie Nelson; Sweet Revival
+@1982|Praise & Worship Album
+W Ronn Huff; Exaltation
+N John Michael Talbot; For the Bride
+N Ragan Courtney; Carpenter's Town
+N My Soul Arise, Bridge; Arise
+N Maranatha Praise; 5: It's Time to Praise the Lord
+@1982|Recorded Music Packaging
+W Cynthia Clawson; Finest Hour
+N Sweet Comfort Band; Hearts of Fire!
+N Joni Eareckson Tada; Joni's Song
+N Phil Keaggy; Town To Town
+@1982|Southern Gospel Album
+W The Nelons; One Step Closer
+N The Speers; 60th Anniversary Celebration
+N The Hemphills; Good Things
+N The Kingsmen; Live Naturally
+N The Rambos; Reunion
+@1982|Traditional Black Gospel Album
+W Shirley Caesar; Go
+N Teddy Huffam & the Gems; Turn Around
+N Rev. James Cleveland; Where Is Your Faith
+N Tommy Dorsey, National Convention of Gospel Choirs Mass Choir; Faith In the Power of God
+N Patrick Henderson, West Angeles Church of God In Christ Sanctuary Choir; Look To Jesus
+@1982|Musical Album
+W Don Wyrtzen; The Love Story
+N David T. Clydesdale; The Reason for the Season
+N various artists; Free To Be
+N Don Marsh, Bill Gaither; God Has Always Had A People
+N Flo Price; A Miracle Happened at Christmas
+@1983|Song
+W Michael Card; El Shaddai
+N Joel Hemphill; He's Still Workin' On Me
+N Rich Mullins; Sing Your Praise to the Lord
+N Scott Wesley Brown; He Will Carry You
+N Dottie Rambo; We Shall Behold Him
+N Michael Card; How Majestic Is Your Name
+N Jeff Gibson; Canaanland Is In Sight
+N Michael Card; I Have Decided
+N Kye Fleming, Dennis Morgan, Tom Collins; He Set My Life to Music
+N Dallas Holm; I Saw the Lord
+@1983|Songwriter
+W Michael Card;
+N Dallas Holm;
+N Aaron Wilburn;
+N Lanny Wolfe;
+N Scott Wesley Brown;
+N Joel Hemphill;
+@1983|Female Vocalist
+W Sandi Patty;
+N Amy Grant;
+N Barbara Mandrell;
+N Kelly Nelon Thompson;
+N Tanya Goodman-Sykes;
+@1983|Male Vocalist
+W Larnelle Harris;
+N Rusty Goodman;
+N Dallas Holm;
+N Leon Patillo;
+N Wayne Watson;
+@1983|Artist
+W Amy Grant;
+N The Nelons;
+N Sandy Patti;
+N Deanna McClary;
+N The Cathedrals;
+@1983|Group
+W The Imperials;
+N The Cathedrals;
+N The Cruse Family;
+N Dallas Holm;
+N The Nelons;
+N The Hemphills;
+N Bobby Jones & New Life;
+@1983|Instrumentalist
+W Dino Kartsonakis;
+N Phil Keaggy;
+N Michael Omartian;
+N Michael W. Smith;
+N Joe English;
+@1983|Album by a Secular Artist
+W Barbara Mandrell; He Set My Life to Music
+N Kansas; Vinyl Confessions
+N Maria Muldaur; There Is a Love
+N B. J. Thomas; Miracle
+N B. J. Thomas; Peace in the Valley
+@1983|Children's Music Album
+W various artists; Lullabies And Nursery Rhymes
+N Pam Mark Hall; Good Night Sleep Tight
+N Hal Spencer; Here We Come Rejoicing
+N Lynne Brower, Carol McMillan; Time Tunnel
+N Marjorie Ainsborough Decker; The Christian Mother Goose
+@1983|Contemporary Album
+W Amy Grant; Age to Age
+N Petra; More Power to Ya
+N The Imperials; Stand by the Power
+N Andrus, Blackwood, and Co.; Step Out of the Night
+N The Cruse Family; Cruse
+@1983|Contemporary Black Gospel Album
+W Leon Patillo; I'll Never Stop Lovin' You
+N Andraé Crouch; Finally
+N The Mighty Clouds of Joy; Miracle Man
+N Jessy Dixon; Satisfied/Live
+N Patrick Henderson; This Is Love
+@1983|Inspirational Album
+W Sandi Patty; Lift Up the Lord
+N Lanny Wolfe Trio; Through The Years
+N Wayne Watson; New Lives for Old
+N Joni Eareckson Tada; Spirit Wings
+N Bill Gaither Trio; Bless The Lord Who Reigns In Beauty
+N Danny Gaither; Heartmender
+@1983|Inspirational Black Gospel Album
+W Lord, Larnelle Harris; Touch Me
+N The Clark Sisters; Sincerely
+N Bobby Jones & New Life; Soul Set Free
+N Richard Smallwood Singers; Richard Smallwood Singers
+N Morris Chapman; Longtime Friends
+@1983|Praise & Worship Album
+W John Michael Talbot; Light Eternal
+N Trust the Lord, Cam Floria; Come
+N Terry Talbot; On Wings of the Wind
+N Maranatha Praise; 6
+N Don Wyrtzen; Sunday Morning
+@1983|Recorded Music Packaging
+W Amy Grant; Age to Age
+N The Cruse Family; Cruse
+N The Nelons; Feeling At Home
+N Grady Nutt & The Kingsmen; Give The World A Smile
+N Petra; More Power to Ya
+N Candy Hemphill; Candy Hemphill
+@1983|Southern Gospel Album
+W The Nelons; Feeling At Home
+N The Speers; Hallelujah
+N The Continental Singers; Continental Country
+N The Goodmans; Chosen
+N Grady Nutt & The Kingsmen; Give The World A Smile
+@1983|Traditional Black Gospel Album
+W Al Green; Precious Lord
+N Rev. James Cleveland; James Cleveland & the Cleveland Singers
+N Genesis Gems; Just For You
+N Keith Pringle; I Feel Like Going On
+N Ebenezer Baptist Church Choir; The Unclouded Day
+@1983|Musical Album
+W David T. Clydesdale; The Day He Wore My Crowns
+N Don Marsh; Thou Shall Call His Name Jesus
+N Walt Harrah; Dawn of Promise
+N Neal Joseph; Hosanna
+N various artists; Man of Destiny
+@1984|Song
+W Lanny Wolfe Trio; More Than Wonderful
+N Bob Farrell, Billy Smiley; Because of Who You Are
+N Bob Hartman; More Power To Ya
+N Debbie Smith, Michael W. Smith; Great Is The Lord
+N Kirk Talley; Step Into The Water
+N Joel Hemphill; He's Still Workin' On Me
+N Gloria Gaither, Dony McGuire; Upon This Rock
+N Scott Wesley Brown; He Will Carry You
+N Russ Taff, Tori Taff; We Will Stand
+N Bob Bailey, Marvin Morrow; I'm Walkin
+@1984|Songwriter
+W Lanny Wolfe;
+N Michael Card;
+N Joel Hemphill;
+N Michael W. Smith;
+N Scott Wesley Brown;
+@1984|Female Vocalist
+W Sandi Patty;
+N Amy Grant;
+N Michele Pillar;
+N Kelly Nelon Thompson;
+N Cynthia Clawson;
+N Tanya Goodman-Sykes;
+@1984|Male Vocalist
+W Russ Taff;
+N Leon Patillo;
+N Michael W. Smith;
+N John Michael Talbot;
+N Big John Hall;
+@1984|Artist
+W Sandi Patty;
+N Amy Grant;
+N Dino Kartsonakis;
+N Petra;
+N John Michael Talbot;
+@1984|Instrumentalist
+W Phil Driscoll;
+N Koinonia;
+N Michael W. Smith;
+N Keith Thomas;
+N Dino Kartsonakis;
+@1984|Album by a Secular Artist
+W Debby Boone; Surrender
+N B. J. Thomas; Love Shines
+N Tennessee Ernie Ford; Sunday School Songs For Children of All Ages
+N B. J. Thomas; The Best of B.J. Thomas Vol. II
+N Kansas; Drastic Measures
+@1984|Children's Music Album
+W Candle; The Music Machine II
+N Agape Force; Adventures in Agapeland
+N Kathie Hill; Back at the Creekbank
+N Greg Nelson; The Late Great Potentate
+N Bob Farnsworth; Word Birds
+@1984|Contemporary Album
+W The Imperials; Side by Side
+N Amy Grant; A Christmas Album
+N Cynthia Clawson; Forever
+N Whiteheart; White Heart
+N Sheila Walsh; War of Love
+@1984|Contemporary Black Gospel Album
+W Bobby Jones & New Life; Come Together
+N Jessy Dixon; Sanctuary
+N Al Green; I'll Rise Again
+N New Orleans Gospel Soul Children; Live in Nashville
+N The Winans; Long Time Comin'
+@1984|Inspirational Album
+W Sandi Patty; More Than Wonderful (Live)
+N Sandi Patty; The Gift Goes On
+N Kelly Nelon; Her Father's Child
+N Phil Driscoll; I Exalt Thee
+N The Gaither Vocal Band; Passin' the Faith Along
+@1984|Praise & Worship Album
+W David T. Clydesdale; Celebrate The Joy
+N The Maranatha Singers; Psalms Alive
+N Evie Karlsson, Pelle Karlsson; Restoration
+N Gordon Jensen; Grace Upon Grace
+N Don Marsh; Great Is Thy Faithfulness
+@1984|Recorded Music Packaging
+W Amy Grant; A Christmas Album
+N John Michael Talbot; Songs For Worship Vol. 1
+N The Hemphills; Louisiana Live
+N Petra; More Power to Ya
+N Sandi Patty; More Than Wonderful (Live)
+@1984|Southern Gospel Album
+W The Nelons; We Shall Behold The King
+N The Cathedrals; Live in Atlanta
+N The Kingsmen; Live at the University of Alabama
+N The Rambos; Memories Made New
+N Tanya Goodman-Sykes; More Than A Dream
+@1984|Traditional Black Gospel Album
+W Sandra Crouch; We Sing Praises
+N I Love Calling Your Name, Shirley Caesar; Jesus
+N Vanessa Bell Armstrong; Peace Be Still
+N Al Green; White Christmas
+N Tramaine Hawkins; Determined
+@1984|Musical Album
+W The Continental Singers; Dreamer
+N Stephen Nielson, David Young; Song of Thanksgiving
+N Steve Fry; We Are Called
+N Dennis Worley; Jesus Never Fails
+N Mark Hayes; Sing The Mighty Power of God
+@1985|Song
+W Gloria Gaither, Dony McGuire; Upon This Rock
+N Twila Paris; Warrior Is A Child
+N David Binion; O For a Thousand Tounges
+N Russ Taff, Tori Taff, James Hollihan; We Will Stand
+N Niles Borop, Dwight Liles; Proclaim the Glory of the Lord
+N Greg Davis, Greg Fisher; Yeshua Ha Mashiach
+N Tanya Goodman-Sykes, Michael Sykes; The King of Who I Am
+N Brown Bannister, Gary Chapman, Amy Grant, Michael W. Smith; Angels
+N Billy Sprague, Niles Borop; Via Dolorosa
+N Greg Nelson, Phill McHugh; Lamb of God
+@1985|Songwriter
+W Michael W. Smith;
+N Joel Hemphill;
+N Lanny Wolfe;
+N Niles Borop;
+N Gloria Gaither;
+@1985|Female Vocalist
+W Sandi Patty;
+N Kathy Troccoli;
+N Michele Pillar;
+N Twila Paris;
+N Amy Grant;
+@1985|Male Vocalist
+W Steve Green;
+N Doug Oldham;
+N Jimmy Swaggart;
+N Leon Patillo;
+N Russ Taff;
+@1985|Artist
+W Sandi Patty;
+N Scott Wesley Brown;
+N Steve Taylor;
+N Amy Grant;
+N Jimmy Swaggart;
+@1985|Album by a Secular Artist
+W LuLu Roman-Smith; You Were Loving Me
+N Kerry Livgren AD; Time Line
+N Donna Summer; Cats without Claws
+N Barbara Mandrell; Christmas At Our House
+N Vern Gosdin; If Jesus Comes Tomorrow (What Then)
+@1985|Children's Music Album
+W Ron W. Griffin; Ten New Songs With Kids For Kids About Life
+N Greg Nelson; Amazing Grace
+N Debby Kerner & Ernie Rettino; Psalty's Singalongathon
+N John Mays; Surprise-R-Cise
+N Agape Force; The Story of Little Tree: An Endaring Easter Fable
+@1985|Contemporary Album
+W Amy Grant; Straight Ahead
+N Steve Taylor; Meltdown
+N Michael W. Smith; Michael W. Smith 2
+N Kathy Troccoli; Heart & Soul
+N Candy Hemphill; Heart of Fire
+@1985|Contemporary Black Gospel Album
+W Andraé Crouch; No Time to Lose
+N Al Green; Trust in God
+N The Brooklyn Tabernacle Choir; You're My Praise
+N Paul Beasley; My Soul's Set Free
+N Richard Smallwood Singers; Psalms
+@1985|Inspirational Album
+W Sandi Patty; Songs from the Heart
+N Lanny Wolfe Trio; I'm Gonna Praise the Lord (Anyway That I Can)
+N Steve Green; Steve Green
+N Twila Paris; The Warrior Is a Child
+N The Gaither Vocal Band; A New Point of View
+@1985|Instrumental Album
+W Phil Driscoll; Celebrate Freedom
+N Koinonia; Celebration
+N Dino Kartsonakis; Great Is The Lord
+N Michael W. Smith; Michael W. Smith 2
+N Little Roy Lewis; The Heart of Dixie
+@1985|Praise & Worship Album
+W Neal Joseph; The Praise In Us
+N Nathan P. Digesare; Just Piano Praise III
+N Ronn Huff; O Magnify the Lord: A Christmas Service of Worship
+N David T. Clydesdale; Upon This Rock
+N London Philharmonic Orchestra; Hymns Triumphant Vol. II
+@1985|Recorded Music Packaging
+W Eddie Yip, Stan Evenson, Don Putnam, Scott Wesley Brown; Kingdom of Love
+N Mark Tucker, McConnell, Eva Oglander, Rusty Goodman; Family Band
+N Jimmy Swaggart; Living Waters
+N Messiah;
+N Post of Praise;
+@1985|Southern Gospel Album
+W Rex Nelon; The Best Of And A Whole Lot More
+N The Florida Boys; Reaching Out
+N The Talleys; Wherever I Am
+N The Hemphills; Hemphills Together
+N Jimmy Swaggart; Living Waters
+@1985|Traditional Black Gospel Album
+W Shirley Caesar; Sailin'
+N The Winans; Tomorrow
+N Vanessa Bell Armstrong; Chosen
+N Walter Hawkins; Love Alive 3
+N Rev. Milton Brunson; Miracle Live
+@1985|Musical Album
+W Steven V. Taylor; The The Race Is On: Exercise Your Faith
+N Phil Brower; Forever Christmas
+N David T. Clydesdale; How Great Thou Art
+N Mark Hayes; Love Found a Way
+N various artists; Masterworks
+@1986|Song
+W Billy Sprague; Via Dolorosa
+@1986|Songwriter
+W Gloria Gaither;
+@1986|Female Vocalist
+W Sandi Patty;
+@1986|Male Vocalist
+W Larnelle Harris;
+@1986|Artist
+W Amy Grant;
+@1986|Album by a Secular Artist
+W Glen Campbell; No More Night
+@1986|Children's Music Album
+W Agape Force; Bullfrogs and Butterflies Part 2
+@1986|Contemporary Album
+W Russ Taff; Medals
+@1986|Contemporary Black Gospel Album
+W The Winans; Let My People Go
+@1986|Inspirational Album
+W Larnelle Harris; I've Just Seen Jesus
+@1986|Instrumental Album
+W Dino Kartsonakis; Regal Reign
+@1986|Praise & Worship Album
+W Bill Gaither; I've Just Seen Jesus
+@1986|Recorded Music Packaging
+W Amy Grant; Unguarded
+@1986|Southern Gospel Album
+W The Hemphills; Excited
+@1986|Traditional Black Gospel Album
+W Koinonia; Celebration
+@1986|Musical Album
+W Don Marsh, Claire Cloninger, Neal Joseph; Come Celebrate Jesus
+@1987|Song
+W Dick and Melodie Tunney; How Excellent Is Thy Name
+N Gloria Gaither, Bill Gaither, Danny Daniels; I've Just Seen Jesus
+N Melodie Tunney; Undivided
+N Phill McHugh, Gloria Gaither, Sandy Patti; In the Name of the Lord
+N Jim Croegaert; Was It a Morning Like This?
+N Jon Mohr, John Mays; Love In Any Language
+N Mark Baldwin, Niles Borop; My Soul Desire
+N Phill McHugh; God and God Alone
+N Greg Nelson, Phill McHugh; People Need the Lord
+@1987|Songwriter
+W Dick and Melodie Tunney;
+N Claire Cloninger;
+N Bill George;
+N Joel Hemphill;
+N Phill McHugh;
+@1987|Female Vocalist
+W Sandi Patty;
+N Cynthia Clawson;
+N Amy Grant;
+N Twila Paris;
+N Deniece Williams;
+@1987|Male Vocalist
+W Steve Green;
+N Derek Floyd;
+N Larnelle Harris;
+N Russ Taff;
+N Wayne Watson;
+@1987|Artist
+W Sandi Patty;
+N Amy Grant;
+N Larnelle Harris;
+N Petra;
+N Steve Green;
+@1987|Group
+W First Call;
+N Whiteheart;
+N DeGarmo and Key;
+N Mylon & Broken Heart;
+N Petra;
+@1987|Children's Music Album
+W Joel & LaBreeska Hemphill; God Likes Kids
+@1987|Contemporary Album
+W Michael W. Smith; The Big Picture
+N Deniece Williams; So Glad I Know
+N Carman; A Long Time Ago...In a Land Called Bethlehem
+N Petra; Back to the Street
+N The Gaither Vocal Band; One X 1
+@1987|Contemporary Black Gospel Album
+W The Clark Sisters; Heart & Soul
+N Derek Floyd; Once Again
+N Tramaine Hawkins; The Search Is Over
+N Bobby Jones & New Life; Another Time
+N Debbie McClendon; I Can Hardly Wait
+@1987|Inspirational Album
+W Sandi Patty; Morning Like This
+N Steve and Annie Chapman; Time and Seasons
+N First Call; Undivided
+N Steve Green; For God and God Alone
+N Larnelle Harris; From a Servant's Heart
+@1987|Instrumental Album
+W Phil Driscoll; Instrument of Praise
+N Michael Omartian; Conversations
+N Keith Thomas; Kaleidoscope
+N various artists; Meadowlark Records Sampler 1986
+N Dino Kartsonakis; A Place For Us
+@1987|Praise & Worship Album
+W 2nd Chapter of Acts; Hymns
+N John Michael Talbot; Be Exalted
+N Ronn Huff; Hymns For All Seasons Vol. 3
+N Church in the City; I Just Want to Praise You
+N The Maranatha Singers; Psalms Alive 3
+@1987|Recorded Music Packaging
+W Whiteheart; Don't Wait for the Movie
+@1987|Southern Gospel Album
+W The Cathedrals; The Master Builder
+@1987|Traditional Black Gospel Album
+W Shirley Caesar; Christmasing
+@1987|Short Form Music Video
+W The Nelons; Famine In Their Land
+N DeGarmo and Key; Every Moment
+N Russ Taff; I'm Not Alone
+N Brent Lamb; Line of Fire
+N Morgan Cryar; Pray in the U.S.A.
+N Prodigal; Jump Cut
+@1987|Long Form Video
+W Steve Taylor; Limelight: The Film
+N Debby Kerner & Ernie Rettino; Kid's Praise Five [video]
+N various artists; HiTops [video]
+N Tom Key; Cotton Patch Gospel
+N various artists; Praise in the Rockies
+@1987|Musical Album
+W Steve Green; A Mighty Fortress
+@1988|Song
+W Sandi Patty; In The Name Of The Lord
+N Larnelle Harris; I Miss My Time With You
+N Bill Gaither, Gloria Gaither; I've Just Seen Jesus
+N Larnelle Harris; The Father Hath Provided Again
+N Bebe & CeCe Winans; I.O.U. Me
+N Wayne Watson, Claire Cloninger; Friend Of A Wounded Heart
+N Twila Paris; Lamb Of God
+N Steven Curtis Chapman; Hiding Place
+N Melodie Tunney, Dick Tunney; Let There Be Praise
+N Geron Davis; Holy Ground
+@1988|Songwriter
+W Larnelle Harris;
+N Claire Cloninger;
+N Joel Hemphill;
+N Michael Card;
+N Twila Paris;
+@1988|Female Vocalist
+W Sandi Patty;
+N Twila Paris;
+N CeCe Winans;
+N Cynthia Clawson;
+N Margaret Becker;
+@1988|Male Vocalist
+W Larnelle Harris;
+N Wayne Watson;
+N BeBe Winans;
+N Michael W. Smith;
+N Steve Green;
+@1988|Artist
+W Sandi Patty;
+N First Call;
+N Larnelle Harris;
+N Steve Green;
+N Wayne Watson;
+@1988|Group
+W First Call;
+N Petra;
+N DeGarmo and Key;
+N The Imperials;
+N Mylon & Broken Heart;
+@1988|New Artist
+W Bebe & CeCe Winans;
+N Kim Boyce;
+N Margaret Becker;
+N Buddy Greene;
+N Greg Buchanan;
+N Karla Worley;
+@1988|Children's Music Album
+W Agape Force; Bullfrogs and Butterflies Part 3
+@1988|Contemporary Album
+W Wayne Watson; Watercolour Ponies
+N Bebe & CeCe Winans; Bebe & Cece Winans
+N Steven Curtis Chapman; First Hand
+N Twila Paris; Same Girl
+N First Call; Somethin' Takes Over
+@1988|Contemporary Black Gospel Album
+W The Winans; Decisions
+N Richard Smallwood Singers; Textures
+N Jessy Dixon; The Winning Side
+N Debbie McClendon; Count It All Joy
+N Tramaine Hawkins; Freedom
+@1988|Country Album
+W Steve and Annie Chapman; An Evening Together
+@1988|Inspirational Album
+W Larnelle Harris; The Father Hath Provided
+N Vol. 2, First Call; An Evening In December
+N Steve Green; Joy to the World
+N Bill Gaither Trio; Welcome Back Home
+N Dallas Holm; Against the Wind
+@1988|Instrumental Album
+W Phil Keaggy; The Wind and the Wheat
+@1988|Praise & Worship Album
+W Michael Card; The Final Word
+@1988|Recorded Music Packaging
+W Greg Buchanan; Peaceful Meditation
+@1988|Rock Album
+W Mylon & Broken Heart; Crack the Sky
+N Steve Camp; After God's Own Heart
+N DeGarmo and Key; D & K
+N Steve Taylor; I Predict 1990
+N Petra; This Means War!
+@1988|Southern Gospel Album
+W The Cathedrals; Symphony of Praise
+@1988|Traditional Black Gospel Album
+W One Faith, One Baptism, Aretha Franklin; One Lord
+@1988|Short Form Music Video
+W Amy Grant; Stay For A While
+N Mylon & Broken Heart; Love God, Hate Sin
+N Kenny Marks; The Party's Over
+N Harvest; Give Them Back
+N iDEoLA; Is It Any Wonder
+@1988|Long Form Video
+W Michael W. Smith; The Big Picture Tour Video
+@1988|Musical Album
+W Claire Cloninger; A Son! A Savior!
+@1989|Song
+W Wayne Watson; Friend Of A Wounded Heart
+@1989|Songwriter
+W Steven Curtis Chapman;
+N Ray Boltz;
+N Phill McHugh;
+N Larnelle Harris;
+N Wayne Watson;
+@1989|Female Vocalist
+W Sandi Patty;
+N Amy Grant;
+N CeCe Winans;
+N Margaret Becker;
+N Twila Paris;
+@1989|Male Vocalist
+W Wayne Watson;
+N Carman;
+N Larnelle Harris;
+N Steve Green;
+N BeBe Winans;
+@1989|Artist
+W Amy Grant;
+N Carman;
+N Sandy Patti;
+N Steve Green;
+N Bebe & CeCe Winans;
+@1989|Group
+W Take 6;
+N First Call;
+N Mylon & Broken Heart;
+N Petra;
+N Bebe & CeCe Winans;
+@1989|New Artist
+W Take 6;
+N Bruce Carroll;
+N Kim Boyce;
+N Geoff Moore;
+N Kim Hill;
+N Billy & Sarah Gaines;
+@1989|Children's Music Album
+W Kathie Hill; Wise Guys And Starry Skies
+@1989|Contemporary Album
+W Amy Grant; Lead Me On
+N Carman; Carman Live... Radically Saved
+N Steven Curtis Chapman; Real Life Conversations
+N Twila Paris; For Every Heart
+N Michael W. Smith; i 2 (EYE)
+@1989|Contemporary Black Gospel Album
+W Take 6; Take 6
+@1989|Contemporary Black Gospel Recorded Song
+W Take 6; If We Ever
+@1989|Contemporary Recorded Song
+W Steven Curtis Chapman; His Eyes
+@1989|Country Album
+W Bruce Carroll; The Richest Man in Town
+@1989|Country Recorded Song
+W Bruce Carroll; Above And Beyond
+@1989|Inspirational Album
+W Sandi Patty; Make His Praise Glorious
+@1989|Inspirational Recorded Song
+W Sandi Patty; In Heaven's Eyes
+@1989|Instrumental Album
+W David T. Clydesdale, Sandi Patty; A Symphony of Praise
+@1989|Metal Album
+W Stryper; In God We Trust
+N Resurrection Band; Silence Screams
+N Whitecross; Hammer and Nail
+N Shout; It Won't Be Long
+N Bloodgood; Rock in a Hard Place
+@1989|Metal Recorded Song
+W Stryper; In God We Trust
+@1989|Praise & Worship Album
+W Maranatha Praise; 10
+@1989|Recorded Music Packaging
+W Russ Taff; Russ Taff
+@1989|Rock Album
+W Russ Taff; Russ Taff
+N DeGarmo and Key; Rock Solid - Absolutely Live
+N Margaret Becker; The Reckoning
+N Mylon & Broken Heart; Face the Music
+N Petra; On Fire!
+@1989|Rock Recorded Song
+W Mylon & Broken Heart; Won By One
+@1989|Southern Gospel Album
+W The Cathedrals; Goin' in Style
+@1989|Southern Gospel Recorded Song
+W The Cathedrals; Champion Of Love
+@1989|Traditional Black Gospel Album
+W Shirley Caesar; Live... In Chicago
+@1989|Traditional Black Gospel Recorded Song
+W Shirley Caesar; Hold My Mule
+@1989|Short Form Music Video
+W Amy Grant; Lead Me On
+N Steve Taylor; Babylon
+N The Allies; It's Never Easy
+N DeGarmo and Key; Rock Solid
+@1989|Long Form Video
+W Carman; Carman Live... Radically Saved [Video]
+@1989|Choral Collection Album
+W Greg Nelson; Sandi Patti Choral Praise
+@1989|Musical Album
+W Dick and Melodie Tunney; In His Presence: The Risen King
+@1990|Song
+W Ray Boltz; Thank You
+N Rich Mullins; Awesome God
+N Wayne Watson; Watercolour Ponies
+N Steven Curtis Chapman; More To This Life
+N Twila Paris; Every Heart That Is Breaking
+N Claire Cloninger; Forever Friends
+N Steven Curtis Chapman; His Strength Is Perfect
+N Larnelle Harris, Dave Clark; I Can Begin Again
+N Bruce Carroll; Above And Beyond
+N Phill McHugh; In Heaven's Eyes
+@1990|Songwriter
+W Steven Curtis Chapman;
+N Phill McHugh;
+N Ray Boltz;
+N Claire Cloninger;
+N Gloria Gaither;
+@1990|Female Vocalist
+W Sandi Patty;
+N Kim Hill;
+N Twila Paris;
+N CeCe Winans;
+N Margaret Becker;
+@1990|Male Vocalist
+W Steven Curtis Chapman;
+N Russ Taff;
+N Michael W. Smith;
+N Steve Green;
+N BeBe Winans;
+@1990|Artist
+W Steven Curtis Chapman;
+N Carman;
+N Michael W. Smith;
+N Sandy Patti;
+N Take 6;
+@1990|Group
+W Bebe & CeCe Winans;
+N Take 6;
+N Petra;
+N DeGarmo and Key;
+N First Call;
+@1990|New Artist
+W David Mullen;
+@1990|Children's Music Album
+W Sandi Patty; Sandi Patti and The Friendship Company
+@1990|Contemporary Album
+W Bebe & CeCe Winans; Heaven
+N Margaret Becker; Immigrant's Daughter
+N Steven Curtis Chapman; More to This Life
+N various artists; Our Hymns
+N Carman; Revival in the Land
+N Kim Hill; Talk About Life
+@1990|Contemporary Black Gospel Album
+W Commissioned; Will You Be Ready?
+@1990|Contemporary Black Gospel Recorded Song
+W Bebe & CeCe Winans; With My Whole Heart
+@1990|Contemporary Recorded Song
+W Bebe & CeCe Winans; Heaven
+N Steven Curtis Chapman, Geoff Moore; For Who He Really Is
+@1990|Country Album
+W Heirloom; Heirloom
+@1990|Country Recorded Song
+W Amy Grant; Tis So Sweet To Trust In Jesus
+@1990|Inspirational Album
+W Steve Green; The Mission
+@1990|Inspirational Recorded Song
+W Steven Curtis Chapman; His Strength Is Perfect
+N Steven Curtis Chapman;
+@1990|Instrumental Album
+W Kerry Livgren; One of Several Possible Musiks
+@1990|Metal Album
+W Whitecross; Triumphant Return
+N Guardian; First Watch
+N Shout; In Your Face
+N Mastedon; It's a Jungle Out There
+N Barren Cross; State of Control
+@1990|Metal Recorded Song
+W Shout; In Your Face
+N Sacred Warrior; Holy, Holy, Holy
+N Mastedon; This Is The Day
+N Whitecross; Attention Please
+N Shout; Give Me an Answer
+@1990|Praise & Worship Album
+W various artists; Our Hymns
+@1990|Recorded Music Packaging
+W Petra; Petra Praise... The Rock Cries Out
+@1990|Rock Album
+W Russ Taff; The Way Home
+N Mylon & Broken Heart; Big World
+N Petra; Petra Praise... The Rock Cries Out
+N Whiteheart; Freedom
+N DeGarmo and Key; The Pledge
+@1990|Rock Recorded Song
+W Russ Taff; The River Unbroken
+@1990|Southern Gospel Album
+W The Cathedrals; I Just Started Living
+@1990|Southern Gospel Recorded Song
+W The Cathedrals; I Can See The Hand Of God
+@1990|Traditional Black Gospel Album
+W West Angeles Church of God In Christ Mass Choir; Saints In Praise
+@1990|Traditional Black Gospel Recorded Song
+W Beau Williams; Wonderful
+@1990|Short Form Music Video
+W Michael W. Smith; I Miss The Way
+N Eddie DeGarmo;
+N dc Talk;
+N Bebe & CeCe Winans;
+N Al Green;
+@1990|Long Form Video
+W Petra; Petra-On Fire Video Event
+N David Mullen;
+N The Choir;
+N Dino Kartsonakis;
+N Shirley Caesar;
+@1990|Choral Collection Album
+W Greg Nelson; The Acapella Collection
+@1990|Musical Album
+W Part 2, Billy Sprague; Friends Forever
+@1991|Song
+W Sandy Patti; Another Time, Another Place
+N Steven Curtis Chapman; I Will Be Here
+N Rich Mullins; Awesome God
+N Marvin Winans; It's Time
+N Babbie Mason; Each One Reach One
+N Billy Simon; Where There Is Faith
+N Larnelle Harris, Dave Clark; I Can Begin Again
+N Bruce Carroll, C. Aaron Wilburn; Who Will Be Jesus
+N Mervyn Warren, Mark Kibble; I L-O-V-E U
+N Barry Jennings, Suzanne Gaither Jennings; A Few Good Men
+@1991|Songwriter
+W Steven Curtis Chapman;
+N Wayne Watson;
+N Bruce Carroll;
+N Wayne Kirkpatrick;
+N Michael W. Smith;
+@1991|Female Vocalist
+W Sandi Patty;
+N Margaret Becker;
+N Kim Hill;
+N Babbie Mason;
+N Twila Paris;
+@1991|Male Vocalist
+W Steven Curtis Chapman;
+N BeBe Winans;
+N Steve Green;
+N Michael W. Smith;
+N Wayne Watson;
+@1991|Artist
+W Steven Curtis Chapman;
+N Carman;
+N Steve Green;
+N Sandy Patti;
+N Michael W. Smith;
+@1991|Group
+W Petra;
+N 4Him;
+N First Call;
+N Take 6;
+N Bebe & CeCe Winans;
+@1991|New Artist
+W 4Him;
+N Donna McElroy;
+N Mom and Pop Winans;
+N Julie Miller;
+N Wes King;
+@1991|Children's Music Album
+W Steve Green, Betsy Hernandez; Hide 'Em In Your Heart Vol 1
+@1991|Contemporary Album
+W Michael W. Smith; Go West Young Man
+N Wayne Watson; Home Free
+N 4Him; 4-Him
+N The Gaither Vocal Band; A Few Good Men
+N Twila Paris; Cry for the Desert
+@1991|Contemporary Black Gospel Album
+W Take 6; So Much 2 Say
+N Commissioned; State of Mind
+N Helen Baylor; Highly Recommended
+N The Winans; Return
+N Clifton Davis; Say Amen
+N Deniece Williams; Special Love
+@1991|Contemporary Black Gospel Recorded Song
+W Take 6; I L-O-V-E You
+N The Winans; Everyday The Same
+N Bebe & CeCe Winans; Meantime
+N Billy & Sarah Gaines; While You Wait
+N The Winans; A Friend
+@1991|Contemporary Recorded Song
+W Sandi Patty; Another Time, Another Place
+N The Gaither Vocal Band; A Few Good Men
+N Steven Curtis Chapman; I Will Be Here
+N Michael W. Smith; Place In This World
+N 4Him; Where There Is Faith
+@1991|Country Album
+W Buddy Greene; Sojourner's Song
+@1991|Country Recorded Song
+W Paul Overstreet; Seein' My Father In Me
+@1991|Inspirational Album
+W Sandi Patty; Another Time... Another Place
+N GLAD; The Acapella Project II
+N John Michael Talbot; The Birth of Jesus: A Celebration of Christmas
+N Michael Coleman; Christmas
+N Babbie Mason; With All My Heart
+@1991|Inspirational Recorded Song
+W Bruce Carroll; Who Will Be Jesus?
+N Rich Mullins; Bound to Come Some Trouble
+N Babbie Mason; Each One Reach One
+N Steve Green; Embrace the Cross
+N Sandy Patti; I'll Give You Peace
+@1991|Instrumental Album
+W Dick Tunney; Come Before Him
+@1991|Metal Album
+W Holy Soldier; Holy Soldier
+N Tourniquet; Stop the Bleeding
+N One Bad Pig; Swine Flew
+N Ken Tamplin; An Axe to Grind
+N X-Sinner; Get It
+@1991|Metal Recorded Song
+W Holy Soldier; Stranger
+N Holy Soldier; See No Evil
+N Whitecross; Attention Please
+N One Bad Pig; Judas Kiss
+N Tourniquet; You Get What You Pray For
+@1991|Praise & Worship Album
+W Voices of Praise; Strong and Mighty Hands
+N various artists; Rock Power Praise Volume I: Hymns
+@1991|Rap/Hip Hop/Dance Album
+W dc Talk; Nu Thang
+N D-Boy Rodriguez; Plantin' a Seed
+N Stephen Wiley; Rhythm and Poetry
+N D-Boy Rodriguez; The Lyrical Strength of One Street Poet
+N Michael Peace; Loud N Clear
+@1991|Rap/Hip Hop/Dance Recorded Song
+W The Winans; It's Time
+N Michael Peace; I'll See You There
+N dc Talk; Nu Thang
+N Stephen Wiley; Attitude
+N dc Talk; Heavenbound
+@1991|Recorded Music Packaging
+W Petra; Beyond Belief
+@1991|Rock Album
+W Petra; Beyond Belief
+N Phil Keaggy; Find Me In These Fields
+N Greg and Rebecca Sparks; Through Flood and Fire
+N Mylon & Broken Heart; Crank It Up
+N David and the Giants; Distant Journey
+@1991|Rock Recorded Song
+W Petra; Beyond Belief
+N Charlie Peacock; Big Man's Hat
+N Mylon & Broken Heart; Crank It Up
+N Rich Mullins; Higher Education and the Book of Love
+N David Mullen; God Can Use You
+@1991|Southern Gospel Album
+W The Cathedrals; Climbing Higher and Higher
+@1991|Southern Gospel Recorded Song
+W The Talleys; He Is Here
+@1991|Traditional Black Gospel Album
+W Tramaine Hawkins; Tramaine Hawkins
+@1991|Traditional Black Gospel Recorded Song
+W Tramaine Hawkins; The Potter's House
+@1991|Short Form Music Video
+W Carman; Revival In The Land
+N DeGarmo and Key; Hand In Hand
+N Kenny Marks; I'll Be A Friend To You
+N Deliverance; To Be Loved
+N Carman; A Witch's Invitation
+@1991|Long Form Video
+W Carman; Revival In The Land [video]
+N Petra; Beyond Belief: The Movie [video]
+N Michael Card; Front Row [video]
+N Sandy Patti; Make His Praise Glorious [video]
+N DeGarmo and Key, various artists; Take the Pledge [Video]
+@1991|Choral Collection Album
+W Steve Green; I Call You To Praise
+@1991|Musical Album
+W various artists; Handel's Young Messiah
+N Gaither Chorale; Come Let Us Adore Him
+N Steven Curtis Chapman; Live at the Palace
+N DeGarmo and Key; The Pledge
+N Claire Cloninger, Tom Fettke; The Word
+@1992|Song
+W Amy Grant, Michael W. Smith, Wayne Kirkpatrick; Place In This World
+N Barry Jennings, Suzanne Gaither Jennings; A Few Good Men
+N Wayne Watson; Home Free
+N Al Denson, Don Koch, Dave Clark; Be the One
+N Twila Paris; I See You Standing
+N Bob Hartman; Beyond Belief
+N Kathy Troccoli, Jeff Franzel; Love Was Never Meant To Die
+N Steven Curtis Chapman; For the Sake of the Call
+N Bruce Carroll, C. Aaron Wilburn; Sometimes Miracles Hide
+N Don Moen; God Will Make A Way
+@1992|Songwriter
+W Steven Curtis Chapman;
+N Wayne Watson;
+N Wayne Kirkpatrick;
+N Twila Paris;
+N Bruce Carroll;
+@1992|Female Vocalist
+W Sandi Patty;
+N Kim Hill;
+N Twila Paris;
+N Margaret Becker;
+N Amy Grant;
+@1992|Male Vocalist
+W Michael English;
+N Wayne Watson;
+N BeBe Winans;
+N Steven Curtis Chapman;
+N Michael W. Smith;
+@1992|Artist
+W Amy Grant;
+N Michael W. Smith;
+N Bebe & CeCe Winans;
+N Twila Paris;
+N Sandy Patti;
+@1992|Group
+W Bebe & CeCe Winans;
+N Petra;
+N Whiteheart;
+N dc Talk;
+N First Call;
+N 4Him;
+@1992|New Artist
+W Michael English;
+N Dick and Melodie Tunney;
+N Susan Ashton;
+N Novella;
+N Rachel Rachel;
+@1992|Children's Music Album
+W Sandi Patty and The Friendship Company; Open For Business
+@1992|Contemporary Album
+W Steven Curtis Chapman; For the Sake of the Call
+N Kathy Troccoli; Pure Attraction
+N Russ Taff; Under Their Influence
+N Bebe & CeCe Winans; Different Lifestyles
+N Michael English; Michael English
+@1992|Contemporary Black Gospel Album
+W Take 6; He Is Christmas
+N Billy & Sarah Gaines; No One Loves Me Like You
+N Deniece Williams; From the Beginning
+N Helen Baylor; Look a Little Closer
+N Witness; Mean What You Say
+@1992|Contemporary Black Gospel Recorded Song
+W Bebe & CeCe Winans; Addictive Love
+N Deniece Williams; I Am Sure
+N I'll Take You There Bebe & CeCe Winans;
+N Witness; Mean What You Say
+N Any Day, Any Minute Now Margaret Bell;
+@1992|Contemporary Recorded Song
+W Wayne Watson; Home Free
+N Al Denson; Be The One
+N Steven Curtis Chapman; For the Sake of the Call
+N Kathy Troccoli; Love Was Never Meant to Die
+N Michael English; Solid as the Rock
+@1992|Country Album
+W Bruce Carroll; Sometimes Miracles Hide
+@1992|Country Recorded Song
+W Bruce Carroll; Sometimes Miracles Hide
+@1992|Inspirational Album
+W Larnelle Harris, The Brooklyn Tabernacle Choir; Larnelle Live: Psalms Hymns & Spiritual Songs
+@1992|Inspirational Recorded Song
+W Sandi Patty; For All The World
+@1992|Instrumental Album
+W Phil Keaggy; Beyond Nature
+@1992|Metal Album
+W Whitecross; In the Kingdom
+N One Bad Pig; I Scream Sunday
+N Bride; Kinetic Faith
+N Novella; One Big Sky
+N Tourniquet; Psycho Surgery
+@1992|Metal Recorded Song
+W Bride; Everybody Knows My Name
+N Guardian; Never Say Goodbye
+N Whitecross; No Second Chances
+N King's X; We are Finding Who We Are
+N Stryper; Believe
+@1992|Praise & Worship Album
+W Twila Paris; Sanctuary
+@1992|Rap/Hip Hop/Dance Album
+W Mike-E; Mike-E and the G-Rap Crew
+N Disciples of Christ; So How Ya Livin'?
+N End Time Warriors; Stop! The Wild Hype
+N True 4 U; We R Here
+N Stephen Wiley; Rhapsody
+@1992|Rap/Hip Hop/Dance Recorded Song
+W dc Talk; I Luv Rap Music
+N Carman; Addicted To Jesus
+N Mike-E; Housin'
+N Disciples of Christ; Spirit Keep Movin'
+N Bebe & CeCe Winans; The Blood
+@1992|Recorded Music Packaging
+W Kim Hill; Brave Heart
+@1992|Rock Album
+W Margaret Becker; Simple House
+N Rachel Rachel; Way To My Heart
+N Rick Cua; Within Reach
+N David Mullen; Faded Blues
+N Whiteheart; Powerhouse
+@1992|Rock Recorded Song
+W Margaret Becker; Simple House
+N David Mullen; Faded Blues
+N Petra; I Am The Rock
+N Whiteheart; Power House
+N Mark Farner; Some Kind of Wonderful
+@1992|Southern Gospel Album
+W The Gaither Vocal Band; Homecoming
+@1992|Southern Gospel Recorded Song
+W Glen Campbell; Where Shadows Never Fall
+@1992|Traditional Black Gospel Album
+W Yolanda Adams; Through the Storm
+@1992|Traditional Black Gospel Recorded Song
+W Yolanda Adams; Through The Storm
+@1992|Short Form Music Video
+W Sandi Patty, Wayne Watson; Another Time, Another Place
+N Bebe & CeCe Winans; Addictive Love
+N DeGarmo and Key; Family Reunion
+N dc Talk; Nu Thang
+N The Goads; Veterans of the U.S.A.
+@1992|Long Form Video
+W Rock & Soul, dc Talk; Rap
+N The Newsboys; Boyz Will Be Boyz [video]
+N DeGarmo and Key; Go To The Top [video]
+N The Gaither Vocal Band; Homecoming Video Album
+N Whiteheart; Live at the Powerhouse [video]
+@1992|Choral Collection Album
+W Michael W. Smith; The Michael W. Smith Collection
+@1992|Musical Album
+W Michael W. Smith; The Big Picture Musical
+@1993|Song
+W Steven Curtis Chapman, Geoff Moore; The Great Adventure
+N Shawn Craig, Don Koch; In Christ Alone
+N Twila Paris; The Joy of the Lord
+N Mark Lowry, Buddy Greene; Mary, Did You Know?
+N Greg Nelson, Bob Farrell, Sandy Patti; Who Will Call Him King of Kings?
+N Rich Mullins; Sometimes By Step
+N Charlie Peacock; Amen, Praise, and Glory
+N Bruce Carroll, C. Aaron Wilburn; Sometimes Miracles Hide
+N Michael W. Smith; I Will Be Here For You
+N Mark Harris, Don Koch; The Basics of Life
+@1993|Songwriter
+W Steven Curtis Chapman;
+N Bruce Carroll;
+N Charlie Peacock;
+N Twila Paris;
+N Wayne Watson;
+@1993|Female Vocalist
+W Twila Paris;
+N Cindy Morgan;
+N Kathy Troccoli;
+N Susan Ashton;
+N Amy Grant;
+@1993|Male Vocalist
+W Michael English;
+N Larnelle Harris;
+N Michael W. Smith;
+N Steven Curtis Chapman;
+N Bruce Carroll;
+@1993|Artist
+W Steven Curtis Chapman;
+N Michael English;
+N Michael W. Smith;
+N 4Him;
+N Amy Grant;
+@1993|Group
+W 4Him;
+N Petra;
+N Whiteheart;
+N Bebe & CeCe Winans;
+N dc Talk;
+@1993|New Artist
+W Cindy Morgan;
+N PFR;
+N Angelo and Veronica;
+N Out of the Grey;
+N Phillips, Craig, and Dean;
+@1993|Children's Music Album
+W Stories, and Songs from the Bible, Carman; Yo! Kidz: Heroes
+@1993|Contemporary Album
+W Steven Curtis Chapman; The Great Adventure
+N Cindy Morgan; Real Life
+N 4Him; The Basics of Life
+N Susan Ashton; Angels of Mercy
+N Michael W. Smith; Change Your World
+@1993|Contemporary Black Gospel Album
+W various artists; Handel's Messiah: A Soulful Celebration
+N Al Green; Love Is Reality
+N Richard Smallwood Singers; Testimony
+N Urban Hope; Urban Hope
+N Daryl Coley; When the Music Stops
+@1993|Contemporary Black Gospel Recorded Song
+W Daryl Coley; Real
+N Sandra Crouch; Abide In Me
+N Al Green; Again
+N Commissioned; Kings of Glory
+N Richard Smallwood Singers; What He's Done For Me
+@1993|Contemporary Recorded Song
+W Steven Curtis Chapman; The Great Adventure
+N Michael W. Smith; I Will Be Here For You
+N Michael English; Mary, Did You Know?
+N Carman, Cindy Morgan; Somewhere Within the Heart
+N 4Him; The Basics of Life
+@1993|Country Album
+W Paul Overstreet; Love Is Strong
+N Ricky Skaggs; My Father's Son
+N Jeff and Sheri Easter; Pickin' The Best Live
+N White River; Rodeo Preacher
+N Michael James; Shoulder to the Wind
+@1993|Country Recorded Song
+W Bruce Carroll; If We Only Had The Heart
+N Jeff and Sheri Easter; Roses Will Bloom Again
+N Ricky Skaggs; Somebody's Prayin
+N Michael James; That's What A Brother Is For
+N Paul Overstreet; Till the Answer Comes
+N Jeff and Sheri Easter; Keep Walkin' On
+@1993|Inspirational Album
+W various artists; Generation 2 Generation
+N Ray Boltz; Seasons Change
+N Glen Campbell; Wings of Victory
+N Don Moen; Worship With Don Moen
+@1993|Inspirational Recorded Song
+W Michael English; In Christ Alone
+N Twila Paris; Come, Worship the Lord
+N Susan Ashton; Grand Canyon
+N Rich Mullins; Sometimes By Step
+N Larnelle Harris; There Stands the Cost
+@1993|Instrumental Album
+W Dino Kartsonakis; Somewhere In Time
+N Craig Crawford Players; Our Weapons are Not Carnal
+N David T. Clydesdale; The Piano Project
+N Larry Dalton; Praise Magnificat
+N Tom Howard; Beyond the Barriers
+@1993|Metal Recorded Song
+W Bride; Rattlesnake
+N Holy Soldier; Last Train
+N Applehead; Crutch
+N Undercover; Devotion
+N Bride; Hired Gun
+@1993|Praise & Worship Album
+W various artists; Coram Deo
+@1993|Rap/Hip Hop/Dance Album
+W Mike-E; Good News for the Bad Timez
+N Soldiers For Christ; Phase III
+N J.C. Crew; Serius Bizness
+N Michael Peace; Threat to Society
+N J.C. & the Boyz; Chill 4 Awhile
+@1993|Rap/Hip Hop/Dance Recorded Song
+W dc Talk; Can I Get A Witness?
+N End Time Warriors; This Is What Time It Is
+N dc Talk; Walls
+N Disciples of Christ; Get Anointed
+N Soldiers For Christ; Hoods of Good
+N J.C. Crew; No Guts, No Glory
+@1993|Recorded Music Packaging
+W various artists; Coram Deo
+@1993|Rock Album
+W PFR; Pray For Rain
+N Hoi Polloi; Hoi Polloi
+N Whiteheart; Tales of Wonder
+N Petra; Unseen Power
+N Geoff Moore & the Distance; A Friend Like U
+@1993|Rock Recorded Song
+W Petra; Destiny
+N Vince Ebo; (I Will Not Be) Shaken
+N PFR; Do You Want Some Love?
+N Whiteheart; His Heart was Always in It
+N Geoff Moore & the Distance; House of Faith
+@1993|Southern Gospel Album
+W Bill Gaither, Gloria Gaither; Reunion: A Gospel Homecoming Celebration
+@1993|Southern Gospel Recorded Song
+W Gold City; There Rose A Lamb
+@1993|Traditional Black Gospel Album
+W Sandra Crouch; With All of My Heart
+@1993|Traditional Black Gospel Recorded Song
+W Richard Smallwood Singers; T'will Be Sweet
+@1993|Short Form Music Video
+W Steven Curtis Chapman; The Great Adventure
+N Vince Ebo; Make It Work
+N Petra; Sight Unseen
+N dc Talk; Walls
+N Lisa Bevill; My Chaperone
+@1993|Long Form Video
+W Carman; Addicted To Jesus [Video]
+N Bill Gaither, Gloria Gaither; Reunion: A Gospel Homecoming Celebration
+N Al Denson; The Extra Mile [video]
+N Steve Green, Betsy Hernandez; Hide 'Em In Your Heart Vol 2
+N Larnelle Harris; I Choose Joy [video]
+@1993|Choral Collection Album
+W Tom Hartley; The Steven Curtis Chapman Choral Collection
+@1993|Musical Album
+W Tom Fettke, Billy Ray Hearn; The Majesty and Glory of Christmas

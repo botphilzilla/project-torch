@@ -1,0 +1,433 @@
+#show=K-LOVE Fan Award
+# Extra nominees found by research (Dec 21; checked against the linked sources). Winners come from the other lists.
+#source=https://freeccm.com/2013/05/02/nominees-and-performers-revealed-for-the-k-love-fan-voted-awards/
+@2013|Artist of the Year
+N Casting Crowns;
+N Newsboys;
+N MercyMe;
+N Third Day;
+#source=https://freeccm.com/2013/05/02/nominees-and-performers-revealed-for-the-k-love-fan-voted-awards/
+@2013|Male Artist of the Year
+N Brandon Heath;
+#source=https://www.klove.com/music/blog/music/best-of-the-k-love-fan-awards-2013-5399
+@2013|Song of the Year
+N Chris Tomlin; Whom Shall I Fear (God of Angel Armies)
+N TobyMac; Me Without You
+#source=https://en.everybodywiki.com/2014_K-Love_Fan_Awards
+@2014|Artist of the Year
+N Chris Tomlin;
+N Matthew West;
+N MercyMe;
+N TobyMac;
+#source=https://en.everybodywiki.com/2014_K-Love_Fan_Awards
+@2014|Female Artist of the Year
+N Britt Nicole;
+N Francesca Battistelli;
+N Jamie Grace;
+N Natalie Grant;
+N Plumb;
+#source=https://en.everybodywiki.com/2014_K-Love_Fan_Awards
+@2014|Group/Duo of the Year
+N Building 429;
+N Casting Crowns;
+N MercyMe;
+N Sidewalk Prophets;
+N Tenth Avenue North;
+#source=https://en.everybodywiki.com/2014_K-Love_Fan_Awards
+@2014|Male Artist of the Year
+N Matthew West;
+N Colton Dixon;
+N Jeremy Camp;
+N Steven Curtis Chapman;
+N TobyMac;
+#source=https://en.everybodywiki.com/2014_K-Love_Fan_Awards
+@2014|Song of the Year
+N Big Daddy Weave; The Only Name
+N Matt Maher; Lord I Need You
+N Matthew West; Hello My Name Is
+N Phil Wickham; This Is Amazing Grace
+#source=https://en.everybodywiki.com/2015_K-Love_Fan_Awards
+@2015|Artist of the Year
+N Casting Crowns;
+N Chris Tomlin;
+N MercyMe;
+N Newsboys;
+N TobyMac;
+#source=https://en.everybodywiki.com/2015_K-Love_Fan_Awards
+@2015|Female Artist of the Year
+N Jamie Grace;
+N Kari Jobe;
+N Mandisa;
+N Natalie Grant;
+N Plumb;
+#source=https://en.everybodywiki.com/2015_K-Love_Fan_Awards
+@2015|Group/Duo of the Year
+N Casting Crowns;
+N MercyMe;
+N Newsboys;
+N Tenth Avenue North;
+N Third Day;
+#source=https://en.everybodywiki.com/2015_K-Love_Fan_Awards
+@2015|Male Artist of the Year
+N Colton Dixon;
+N Crowder;
+N Jeremy Camp;
+N Matthew West;
+N Steven Curtis Chapman;
+#source=https://en.everybodywiki.com/2015_K-Love_Fan_Awards
+@2015|Song of the Year
+N Danny Gokey; Hope In Front of Me
+N For King & Country; Fix My Eyes
+N Francesca Battistelli; He Knows My Name
+N Matthew West; Do Something
+N MercyMe; Greater
+#source=https://gospelmusic.org/news/news-the-2016-k-love-fan-awards-nominees-officially-announced-for-june-5-awards-show
+@2016|Artist of the Year
+N Casting Crowns;
+N Chris Tomlin;
+N for KING & COUNTRY;
+N Newsboys;
+N TobyMac;
+#source=https://gospelmusic.org/news/news-the-2016-k-love-fan-awards-nominees-officially-announced-for-june-5-awards-show
+@2016|Female Artist of the Year
+N Blanca;
+N Francesca Battistelli;
+N Kari Jobe;
+N Natalie Grant;
+N Plumb;
+#source=https://gospelmusic.org/news/news-the-2016-k-love-fan-awards-nominees-officially-announced-for-june-5-awards-show
+@2016|Group/Duo of the Year
+N Big Daddy Weave;
+N Casting Crowns;
+N Hillsong UNITED;
+N MercyMe;
+N Newsboys;
+#source=https://gospelmusic.org/news/news-the-2016-k-love-fan-awards-nominees-officially-announced-for-june-5-awards-show
+@2016|Male Artist of the Year
+N Chris Tomlin;
+N Crowder;
+N Jeremy Camp;
+N Matthew West;
+N TobyMac;
+#source=https://gospelmusic.org/news/news-the-2016-k-love-fan-awards-nominees-officially-announced-for-june-5-awards-show
+@2016|Song of the Year
+N Casting Crowns; Just Be Held
+N for KING & COUNTRY; Shoulders
+N Lauren Daigle; First
+N MercyMe; Flawless
+N TobyMac featuring Mr. TalkBox; Feel It
+#source=https://www.thechristianbeat.org/nominees-revealed-for-2017-k-love-fan-awards/
+@2017|Artist of the Year
+N Chris Tomlin;
+N Danny Gokey;
+N Lauren Daigle;
+N MercyMe;
+N TobyMac;
+#source=https://www.thechristianbeat.org/nominees-revealed-for-2017-k-love-fan-awards/
+@2017|Female Artist of the Year
+N Francesca Battistelli;
+N Hillary Scott & The Scott Family;
+N Meredith Andrews;
+N Natalie Grant;
+N Nichole Nordeman;
+#source=https://www.thechristianbeat.org/nominees-revealed-for-2017-k-love-fan-awards/
+@2017|Group/Duo of the Year
+N Big Daddy Weave;
+N Casting Crowns;
+N MercyMe;
+N NEEDTOBREATHE;
+N Skillet;
+#source=https://www.thechristianbeat.org/nominees-revealed-for-2017-k-love-fan-awards/
+@2017|Male Artist of the Year
+N Chris Tomlin;
+N Crowder;
+N Jeremy Camp;
+N Matthew West;
+N TobyMac;
+#source=https://www.thechristianbeat.org/nominees-revealed-for-2017-k-love-fan-awards/
+@2017|Song of the Year
+N Hillary Scott & The Scott Family; Thy Will
+N Lauren Daigle; Trust In You
+N Ryan Stevenson; Eye of the Storm
+N TobyMac; Move (Keep Walkin')
+N Zach Williams; Chain Breaker
+#source=http://www.themcollective.com/klovefanawards
+@2018|Artist of the Year
+N Casting Crowns;
+N Danny Gokey;
+N for KING & COUNTRY;
+N TobyMac;
+N Zach Williams;
+#source=http://www.themcollective.com/klovefanawards
+@2018|Female Artist of the Year
+N Jasmine Murray;
+N Kim Walker-Smith;
+N Mandisa;
+N Natalie Grant;
+N Plumb;
+#source=http://www.themcollective.com/klovefanawards
+@2018|Group/Duo of the Year
+N Big Daddy Weave;
+N Casting Crowns;
+N for KING & COUNTRY;
+N Newsboys;
+N Skillet;
+#source=http://www.themcollective.com/klovefanawards
+@2018|Male Artist of the Year
+N Chris Tomlin;
+N Crowder;
+N Danny Gokey;
+N Matthew West;
+N Zach Williams;
+#source=http://www.themcollective.com/klovefanawards
+@2018|Song of the Year
+N Casting Crowns; Oh My Soul
+N Cory Asbury; Reckless Love
+N Mandisa; Bleed The Same (feat. TobyMac)
+N TobyMac; I just need U.
+N Zach Williams; Fear Is A Liar
+#source=https://en.everybodywiki.com/2019_K-Love_Fan_Awards
+@2019|Artist of the Year
+N Casting Crowns;
+N Danny Gokey;
+N For King & Country;
+N MercyMe;
+N TobyMac;
+#source=https://en.everybodywiki.com/2019_K-Love_Fan_Awards
+@2019|Female Artist of the Year
+N Francesca Battistelli;
+N Mandisa;
+N Tori Kelly;
+#source=https://en.everybodywiki.com/2019_K-Love_Fan_Awards
+@2019|Group/Duo of the Year
+N Casting Crowns;
+N Elevation Worship;
+N Newsboys;
+N MercyMe;
+N We Are Messengers;
+#source=https://en.everybodywiki.com/2019_K-Love_Fan_Awards
+@2019|Male Artist of the Year
+N Chris Tomlin;
+N Matthew West;
+N Tauren Wells;
+N TobyMac;
+N Zach Williams;
+#source=https://en.everybodywiki.com/2019_K-Love_Fan_Awards
+@2019|Song of the Year
+N Casting Crowns; Only Jesus
+N Crowder; Red Letters
+N Danny Gokey; Haven't Seen It Yet
+N Lauren Daigle; You Say
+#source=https://en.everybodywiki.com/2021_K-Love_Fan_Awards
+@2021|Artist of the Year
+N Elevation Worship;
+N Lauren Daigle;
+N Maverick City Music;
+N TobyMac;
+N Zach Williams;
+#source=https://en.everybodywiki.com/2021_K-Love_Fan_Awards
+@2021|Female Artist of the Year
+N Kari Jobe;
+N Leanna Crawford;
+N Mandisa;
+N Natalie Grant;
+N Riley Clemmons;
+#source=https://en.everybodywiki.com/2021_K-Love_Fan_Awards
+@2021|Group/Duo of the Year
+N Casting Crowns;
+N Elevation Worship;
+N Maverick City Music;
+N MercyMe;
+N We the Kingdom;
+#source=https://en.everybodywiki.com/2021_K-Love_Fan_Awards
+@2021|Male Artist of the Year
+N Crowder;
+N Danny Gokey;
+N Matthew West;
+N Tauren Wells;
+N TobyMac;
+#source=https://en.everybodywiki.com/2021_K-Love_Fan_Awards
+@2021|Song of the Year
+N Crowder; Good God Almighty
+N Elevation Worship and Brandon Lake; Graves into Gardens
+N For King & Country, Tori Kelly and Kirk Franklin; Together
+N Kari Jobe; The Blessing (featuring Cody Carnes)
+N TobyMac; Help Is On The Way (Maybe Midnight)
+#source=https://www.thechristianbeat.org/2022-k-love-fan-awards-winners-list/
+@2022|Artist of the Year
+N Casting Crowns;
+N Crowder;
+N Maverick City Music;
+N TobyMac;
+N Zach Williams;
+#source=https://www.thechristianbeat.org/2022-k-love-fan-awards-winners-list/
+@2022|Female Artist of the Year
+N Blanca;
+N CeCe Winans;
+N Katy Nichole;
+N Riley Clemmons;
+N Tasha Layton;
+#source=https://www.thechristianbeat.org/2022-k-love-fan-awards-winners-list/
+@2022|Group/Duo of the Year
+N CAIN;
+N Casting Crowns;
+N Elevation Worship;
+N Maverick City Music;
+N MercyMe;
+#source=https://www.thechristianbeat.org/2022-k-love-fan-awards-winners-list/
+@2022|Male Artist of the Year
+N Crowder;
+N Danny Gokey;
+N Tauren Wells;
+N TobyMac;
+N Zach Williams;
+#source=https://www.thechristianbeat.org/2022-k-love-fan-awards-winners-list/
+@2022|Song of the Year
+N Anne Wilson; My Jesus
+N Brandon Lake & Jenn Johnson; Too Good To Not Believe
+N CAIN; The Commission
+N Casting Crowns; Scars In Heaven
+N TobyMac; Promised Land
+#source=https://www.thechristianbeat.org/2023-k-love-fan-awards-winners-list/
+@2023|Artist of the Year
+N Brandon Lake;
+N CAIN;
+N Lauren Daigle;
+N Matthew West;
+N Phil Wickham;
+N Steven Curtis Chapman;
+N Tobymac;
+#source=https://www.thechristianbeat.org/2023-k-love-fan-awards-winners-list/
+@2023|Female Artist of the Year
+N Anne Wilson;
+N Brooke Ligertwood;
+N Katy Nichole;
+N Natalie Grant;
+N Rachael Lampa;
+N Tasha Layton;
+#source=https://www.thechristianbeat.org/2023-k-love-fan-awards-winners-list/
+@2023|Group of the Year
+N CAIN;
+N Casting Crowns;
+N Consumed By Fire;
+N Elevation Worship;
+N Maverick City Music;
+N We The Kingdom;
+#source=https://www.thechristianbeat.org/2023-k-love-fan-awards-winners-list/
+@2023|Male Artist of the Year
+N Chris Tomlin;
+N Jeremy Camp;
+N Matthew West;
+N Phil Wickham;
+N Tobymac;
+N Zach Williams;
+#source=https://www.thechristianbeat.org/2023-k-love-fan-awards-winners-list/
+@2023|Song of the Year
+N Colton Dixon f/Gabby Barrett; Build A Boat
+N Steven Curtis Chapman; Don't Lose Heart
+N Andrew Ripp; Fill My Cup
+N Phil Wickham; Hymn of Heaven
+N CAIN; I'm So Blessed
+N for King & Country f/Jordin Sparks; Love Me Like I Am
+N Rachael Lampa f/Tobymac; Perfectly Loved
+N Tobymac f/Blessing Offor; The Goodness
+#source=https://www.thechristianbeat.org/11th-annual-k-love-fan-awards-winners-list/
+@2024|Artist of the Year
+N Anne Wilson;
+N Brandon Lake;
+N Casting Crowns;
+N Lauren Daigle;
+N Matthew West;
+N Phil Wickham;
+N TobyMac;
+#source=https://www.thechristianbeat.org/11th-annual-k-love-fan-awards-winners-list/
+@2024|Female Artist of the Year
+N CeCe Winans;
+N Katy Nichole;
+N Lauren Daigle;
+N Natalie Grant;
+N Rachael Lampa;
+N Tasha Layton;
+N Terrian;
+#source=https://www.thechristianbeat.org/11th-annual-k-love-fan-awards-winners-list/
+@2024|Group of the Year
+N CAIN;
+N Casting Crowns;
+N Big Daddy Weave;
+N Maverick City Music;
+N MercyMe;
+N We Are Messengers;
+N We The Kingdom;
+#source=https://www.thechristianbeat.org/11th-annual-k-love-fan-awards-winners-list/
+@2024|Male Artist of the Year
+N Chris Tomlin;
+N Crowder;
+N Jeremy Camp;
+N Matthew West;
+N Phil Wickham;
+N Tauren Wells;
+N TobyMac;
+#source=https://www.thechristianbeat.org/11th-annual-k-love-fan-awards-winners-list/
+@2024|Song of the Year
+N Stephen McWhirter; Come Jesus Come
+N Matthew West; Don't Stop Praying
+N Housefires f/JWLKRS & Ryan Ellis; I Thank God
+N Elevation Worship; Praise
+N Brandon Lake; Praise You Anywhere
+N Rachael Lampa f/Andrew Ripp; Somebody To You
+N Anne Wilson; Strong
+#source=https://www.thechristianbeat.org/12th-k-love-fan-awards-winners/
+@2025|Artist of the Year
+N Crowder;
+N Anne Wilson;
+N TobyMac;
+N Tauren Wells;
+N Josh Baldwin;
+N for KING & COUNTRY;
+N MercyMe;
+N CeCe Winans;
+N Forrest Frank;
+#source=https://www.thechristianbeat.org/12th-k-love-fan-awards-winners/
+@2025|Female Artist of the Year
+N Anne Wilson;
+N Lauren Daigle;
+N Tasha Layton;
+N Terrian;
+N Jamie MacDonald;
+N Megan Woods;
+N Leanna Crawford;
+N Katy Nichole;
+N Samantha Ebert;
+#source=https://www.thechristianbeat.org/12th-k-love-fan-awards-winners/
+@2025|Group of the Year
+N CAIN;
+N MercyMe;
+N We Are Messengers;
+N Elevation Worship;
+N Caleb & John;
+N Big Daddy Weave;
+N JWLKRS Worship;
+N ELEVATION RHYTHM;
+N We The Kingdom;
+#source=https://www.thechristianbeat.org/12th-k-love-fan-awards-winners/
+@2025|Male Artist of the Year
+N Crowder;
+N Jeremy Camp;
+N Tauren Wells;
+N Josh Baldwin;
+N TobyMac;
+N Forrest Frank;
+N Phil Wickham;
+N Matthew West;
+N Josiah Queen;
+#source=https://www.thechristianbeat.org/12th-k-love-fan-awards-winners/
+@2025|Song of the Year
+N Josh Baldwin; Made for More
+N Tauren Wells; Take It All Back
+N Crowder; Somebody Prayed
+N Megan Woods; The Truth
+N Leanna Crawford; Still Waters
+N Jamie MacDonald; Desperate
+N CeCe Winans; That's My King
+N MercyMe; Oh Death
+N TobyMac; Nothin' Sweeter

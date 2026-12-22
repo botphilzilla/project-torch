@@ -1,0 +1,125 @@
+#show=We Love Christian Music Awards
+# Extra nominees found by research (Dec 21; checked against the linked sources). Winners come from the other lists.
+#source=http://www.hallels.com/articles/687/20131108/nominees-2nd-annual-love-christian-music-awards.htm
+@2013|Album of the Year
+N Audio Adrenaline; Kings & Queens
+N Everfound; Everfound
+N Hawk Nelson; Made
+N Royal Tailor; Royal Tailor
+#source=http://www.hallels.com/articles/687/20131108/nominees-2nd-annual-love-christian-music-awards.htm
+@2013|Best Collaboration
+N Chris Tomlin featuring Lecrae; Awaken My Soul
+N Family Force 5 featuring Tedashii; Chainsaw
+N Hawk Nelson featuring Bart Millard; Words
+N Jonathan Thulin featuring Charmaine; Dead Come to Life
+N Royal Tailor featuring Capital Kings; Ready Set Go
+#source=http://www.hallels.com/articles/687/20131108/nominees-2nd-annual-love-christian-music-awards.htm
+@2013|EP of the Year
+N Finding Favour; Finding Favour EP
+N Ryan Stevenson; Holding Nothing Back EP
+N The Jellyrox; Embellish EP
+N Unspoken; The World Is Waking EP
+#source=http://www.hallels.com/articles/687/20131108/nominees-2nd-annual-love-christian-music-awards.htm
+@2013|Female Artist of the Year
+N Audrey Assad;
+N Laura Story;
+N Natalie Grant;
+N Plumb;
+#source=http://www.hallels.com/articles/687/20131108/nominees-2nd-annual-love-christian-music-awards.htm
+@2013|Group of the Year
+N Audio Adrenaline;
+N Everfound;
+N Hawk Nelson;
+N Skillet;
+#source=http://www.hallels.com/articles/687/20131108/nominees-2nd-annual-love-christian-music-awards.htm
+@2013|Male Artist of the Year
+N Andy Mineo;
+N Jonathan Thulin;
+N Phil Wickham;
+N Tim Timmons;
+#source=http://www.hallels.com/articles/687/20131108/nominees-2nd-annual-love-christian-music-awards.htm
+@2013|New Artist/Group of the Year
+N Andy Mineo;
+N Hillsong Young & Free;
+N Love & The Outcome;
+N Shine Bright Baby;
+#source=http://www.hallels.com/articles/687/20131108/nominees-2nd-annual-love-christian-music-awards.htm
+@2013|Song of the Year
+N Audio Adrenaline; Believer
+N Chris Tomlin; God's Great Dance Floor
+N Hawk Nelson; Words
+N Newsboys; Live With Abandon
+#source=http://www.hallels.com/articles/687/20131108/nominees-2nd-annual-love-christian-music-awards.htm
+@2013|Video of the Year
+N Abandon Kansas; Marching Around Me
+N Jonathan Thulin; Bombs Away
+N Jonathan Thulin; Dead Come to Life
+N Lecrae; Fakin
+#source=https://www.frontgatemedia.com/year-4-of-the-we-love-christian-music-awards-is-the-most-diverse-yet-as-five-artists-tie-for-most-nominations/
+@2015|Album of the Year
+N Hillsong UNITED; Empires
+#source=https://kingdomboiz.com/andy-mineo-nf-more-earn-nominations-for-2015-we-love-christian-music-awards/
+@2015|Best Indie Artist/Group of the Year
+N Beacon Light;
+N Fireflight;
+N JJ Heller;
+#source=https://en.wikipedia.org/wiki/Hollyn
+@2015|EP of the Year
+N Hollyn; Hollyn
+#source=https://kingdomboiz.com/andy-mineo-nf-more-earn-nominations-for-2015-we-love-christian-music-awards/
+@2015|Mainstream Impact Award
+N Andy Mineo;
+N Jon Foreman;
+N Mat Kearney;
+#source=https://kingdomboiz.com/andy-mineo-nf-more-earn-nominations-for-2015-we-love-christian-music-awards/
+@2015|Male Artist of the Year
+N Andy Mineo;
+N NF;
+N Matt Maher;
+N TobyMac;
+#source=https://kingdomboiz.com/andy-mineo-nf-more-earn-nominations-for-2015-we-love-christian-music-awards/
+@2015|Music Video of the Year
+N NF; Wake Up
+#source=https://www.frontgatemedia.com/year-4-of-the-we-love-christian-music-awards-is-the-most-diverse-yet-as-five-artists-tie-for-most-nominations/
+@2015|Song of the Year
+N Hillsong UNITED;
+#source=https://kingdomboiz.com/andy-mineo-nf-more-earn-nominations-for-2015-we-love-christian-music-awards/
+@2015|The Hype Award (Urban/Rap Album of the Year)
+N Alex Faith & Dre Murray; Southern Lights: Overexposed
+N JGivens; Fly Exam
+N KB; Tomorrow We Live
+N Roy Tosh; Death Before Love
+#source=https://www.thechristianbeat.org/derek-minor-single-change-the-world-no-1-on-billboard-chr-chart/
+@2016|Male Artist of the Year
+N Derek Minor;
+#source=https://en.wikipedia.org/wiki/One-Way_Conversations
+@2017|Album of the Year
+N Hollyn; One-Way Conversations
+#source=https://en.wikipedia.org/wiki/Hollyn
+@2017|Female Artist of the Year
+N Hollyn;
+#source=https://en.wikipedia.org/wiki/Hollyn
+@2017|Song of the Year
+N Hollyn; Can't Live Without
+#source=https://en.wikipedia.org/wiki/One-Way_Conversations
+@2017|The Hook Award (Pop Album of the Year)
+N Hollyn; One-Way Conversations
+#source=https://en.wikipedia.org/wiki/Living_Hope_(album)
+@2018|Album of the Year
+N Phil Wickham; Living Hope
+N Lauren Daigle;
+#source=https://gospelmusic.org/news/nrt-7th-year-we-love-christian-music-awards
+@2018|Best "Reckless Love" Cover
+N Anthem Lights; Reckless Love
+N Israel Houghton; Reckless Love
+N Passion feat. Melodie Malone; Reckless Love
+N VERSES; Reckless Love
+#source=https://www.hallels.com/reporters/hallels-news/page95.htm
+@2019|EP of the Year
+N Switch;
+#source=https://www.hallels.com/reporters/hallels-news/page95.htm
+@2019|Pop Song of the Year
+N Switch;
+#source=https://www.hallels.com/reporters/hallels-news/page95.htm
+@2019|Song of the Year
+N Switch;

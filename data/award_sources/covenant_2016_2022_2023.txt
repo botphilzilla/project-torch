@@ -1,0 +1,155 @@
+#show=GMA Canada Covenant Award
+# Covenant Awards years missing from Wikipedia (Dec 21 research; checked against the linked sources). Winner not confirmed for some categories.
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Album of the Year
+N Andrew Marcus; Constant
+N Thousand Foot Krutch; Exhale
+N Lightfall; Lost In Who You Are
+N Jaylene Johnson; Potter & Clay
+N Impact; Scriptura
+N Jon Bauer; The Light In Us
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Artist of the Year
+N Andrew Marcus;
+N Jon Bauer;
+N The Color;
+N Thousand Foot Krutch;
+N Tim Neufeld;
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Song of the Year
+N David Leonard, Dustin Smith, Richie Fike; God Who Moves The Mountains
+N Melina Dulluku; My Whole Life Changed
+N Steve Augustine, Joel Bruyere And Trevor Mcnevan; Running With Giants
+N Jon Bauer And Rusty Varenkamp; Say Something
+N Andrew Marcus, Paul Baloche, Scott Cash; You Are With Me
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Recorded Song of the Year
+N Impact; Mon Secours Est En Toi
+N Melina Dulluku; My Whole Life Changed
+N Jon Bauer; Starts With Us
+N The Color; What I Would Say To You
+N Andrew Marcus; You Are With Me
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Female Vocalist of the Year
+N Ali Matthews;
+N Charmaine Brown;
+N Nicole Crisp;
+N Jaylene Johnson;
+N Laura-Lee;
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Male Vocalist of the Year
+N Greg Sykes;
+N Jacob Moon;
+N Jon Bauer;
+N Matt Maher;
+N Tim Neufeld;
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Group of the Year
+N Impact;
+N Sky Terminal;
+N The Amundruds;
+N The City Harmonic;
+N The Color;
+N Tim Neufeld And The Glory Boys;
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|New Artist of the Year
+N Lightfall;
+N Mat & Nicole Crisp;
+N Mitchell Borrows;
+N Soap Box Duo;
+N The Pilkey Sisters;
+N Warren Dean Flandez;
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Album of the Year
+W Jordan St. Cyr; Jordan St. Cyr
+N The Color; No Greater Love
+N Steve Bell; Wouldn't You Love to Know
+N Movement Worship; Devotion - Live
+N Alisha Eich; I'm Listening
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Artist of the Year
+W Jordan St. Cyr;
+N The Color;
+N Steve Bell;
+N Jon Buller;
+N Marika Siewert;
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Canadian Christian Song of the Year
+W Brant Pethick, Jaylene Johnson, Arun Chaturvedi; Hope (feat. Chelsea Amber)
+N Andrew Marcus; Abide In Me
+N Jake Fretz; Here Comes The Kingdom
+N Elenee; Good to Me (feat. Ricardo Hatfield)
+N Darren Hamilton; Not Powerless (Pray)
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Female Vocalist of the Year
+W Brooke Nicholls;
+N Chelsea Amber;
+N Marika Siewert;
+N Carolyn Arends;
+N Jennifer Lewin;
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Male Vocalist of the Year
+W Jordan St. Cyr;
+N Steve Bell;
+N Jon Buller;
+N K-Anthony;
+N Jon Slater;
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Group of the Year
+W The Color;
+N Kevin Adams & Voices of Praise;
+N Manic Drive;
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Breakthrough Artist of the Year
+W Movement Worship;
+N Rachelle Luk;
+N Jake Fretz;
+N Damara Melissa;
+N Marika Siewert;
+#source=https://www.chvnradio.com/articles/manitobans-stand-out-in-gma-covenant-awards-nominations
+@2023|Album of the Year
+N Tuzee; Alive
+N K-Anthony; Arrow
+N Fresh IE; The Wind and the Waves
+N Joshua Leventhal; All Ye Lepers
+N Elias Dummer; The Work Vol. II
+#source=https://www.chvnradio.com/articles/manitobans-stand-out-in-gma-covenant-awards-nominations
+@2023|Artist of the Year
+N K-Anthony;
+N Jordan St.Cyr;
+N Elias Dummer;
+N Joshua Leventhal;
+N The Color;
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Canadian Christian Song of the Year
+W Carine Bado; Second Chances
+N Alysha Kyle; Look To Me
+N Jason Silver; All Of You (Phil. 2:17-18)
+N Joshua Leventhal; Daniel Klenner; The Gallows
+N Stephanie Israelson; Rise Up Canada
+#source=https://www.chvnradio.com/articles/manitobans-stand-out-in-gma-covenant-awards-nominations
+@2023|Female Vocalist of the Year
+N Tuzee;
+N Elenee;
+N Amy Savin;
+N Katie Williams;
+N Natasha Zimbaro;
+#source=https://www.chvnradio.com/articles/manitobans-stand-out-in-gma-covenant-awards-nominations
+@2023|Male Vocalist of the Year
+N Stirling John;
+N K-Anthony;
+N Jake Fretz;
+N Jordan St.Cyr;
+N Elias Dummer;
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Group of the Year
+W The Color;
+N Folarin and Keziah;
+N One8tea and Fresh IE;
+#source=https://www.chvnradio.com/articles/manitobans-stand-out-in-gma-covenant-awards-nominations
+@2023|Breakthrough Artist of the Year
+N Carine Bado;
+N Stirling John;
+N Tuzee;
+N K-Anthony;
+N Joshua Leventhal;
