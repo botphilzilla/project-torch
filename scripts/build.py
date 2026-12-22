@@ -547,6 +547,7 @@ def main():
                     l.append({"k": g, "n": artists[g]["artist"], "nm": nm, **({"e": 1} if m.get("e") else {})})
 
     index = []
+    DIRX = []  # artist directory (#directory): key, sub-genre, all-time views; the rest comes from data.json index
     cwp = ROOT / "data/news_common_names.txt"
     CWN = {l.strip() for l in cwp.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if cwp.exists() else set()
     sop = ROOT / "data/socials.json"
@@ -622,8 +623,10 @@ def main():
         if GRP.get(k):
             page["grp"] = [{kk: vv for kk, vv in x.items() if kk != "nm"} for x in GRP[k]]
         (adir / f"{k}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        DIRX.append([k, sub(a) or "", sum((t.get("v") or 0) for t in tracks if isinstance(t, dict))])
         index.append({"k": k, "a": a["artist"], "g": g, "c": CN[k], "l": LN[k], **({"cw": 1} if k in CWN else {}), **({"fk": FK[k]} if FK.get(k) else {}), **({} if a["channel_id"] or tracks else {"nc": 1})})
     data["index"] = sorted(index, key=lambda x: x["a"].lower())
+    (ROOT / "site/directory.json").write_text(json.dumps(DIRX, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # Artist talks & podcasts chart for the Creators page: views gained this week (total views on the first week).
     rec = [x for x in ALLTALK if (today - d(x["p"])).days <= 120]
     data["talks"] = sorted(rec, key=lambda x: -(x["w"] if x["w"] is not None else x["v"]))[:100]
