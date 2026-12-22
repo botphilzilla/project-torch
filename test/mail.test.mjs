@@ -5,6 +5,7 @@ import { onRequestPost as cron } from "../functions/api/cron/send-alerts.js";
 import { onRequest as stop } from "../functions/api/unsubscribe.js";
 import { onRequestPost as hook } from "../functions/api/webhooks/stripe.js";
 import { onRequestPost as hook0 } from "../functions/api/stripe-webhook.js";
+import { onRequestPost as testMail } from "../functions/api/mail-preview.js";
 import { need } from "../server/members.js";
 import { stopUrl } from "../server/mail.js";
 const A = "11111111-1111-1111-1111-111111111111", B = "22222222-2222-2222-2222-222222222222", KEY = "c".repeat(32), SITE = "https://torchcharts.com";
@@ -25,7 +26,7 @@ test("no secret, a wrong one or a short one: nothing runs", async () => {
 test("alerts: both kinds of rules in one mail, then both are remembered", async () => {
   world([{ uid: A, email: "a@x.co", tier: 2, data: { rules: [RULE], ws: { data: { lists: [], rules: [{ sc: -1, g: "Gospel", f: "m", v: 2 }] }, seen: {} } } }, { uid: B, email: "b@x.co", tier: 2, data: { rules: [{ ...RULE, id: B, last_value: 40 }], ws: null } }]);
   assert.deepEqual(await (await run()).json(), { sent: 1, quiet: 1, failed: 0, more: false }); const m = of("mail")[0], d = of("mail_done");
-  assert.deepEqual(m.to, ["a@x.co"]); assert.match(m.html, /now #40, inside the Top 50/); assert.match(m.html, /2\.50×/); assert.ok(!m.html.includes("Ann <b>")); assert.match(m.headers["List-Unsubscribe"], /^<https:\/\/torchcharts\.com\/api\/unsubscribe\?u=1111/);
+  assert.deepEqual(m.to, ["a@x.co"]); assert.equal(calls.find(c => c[0] === "mail")[2].headers["idempotency-key"], `alerts-${A}-2026-12-25`); assert.match(m.html, /now #40, inside the Top 50/); assert.match(m.html, /2\.50×/); assert.ok(!m.html.includes("Ann <b>")); assert.match(m.headers["List-Unsubscribe"], /^<https:\/\/torchcharts\.com\/api\/unsubscribe\?u=1111/);
   assert.equal(d[0].result, "sent"); assert.deepEqual(d[0].vals, { [A]: 40 }); assert.deepEqual(d[0].went, [A]); assert.deepEqual(Object.values(d[0].seen_now.r)[0], ["ann"]); assert.equal(d[1].result, "none");
 });
 test("the mail service says no: marked failed, rules untouched, the next person still gets theirs", async () => {
@@ -51,4 +52,9 @@ test("the shared check: 401 signed out, 403 on a lower plan, through on the righ
   const r = h => new Request(SITE + "/api/x", { headers: h || {} }), T = { authorization: "Bearer t" };
   world([], undefined, { user: 401 }); assert.equal((await need(env, r(), 2)).status, 401); assert.equal((await need(env, r(T), 2)).status, 401);
   world([], undefined, { user: { id: A, email: "a@x.co" }, member_tier: 1 }); assert.equal((await need(env, r(T), 2)).status, 403); assert.equal((await need(env, r(T), 1)).tier, 1); assert.equal(hook, hook0);
+});
+test("test mails: preview only, signed in only, and only to the person who asked", async () => {
+  const P = "https://v2-preview.torchcharts.pages.dev", go = (o, h) => testMail({ env, request: new Request(o + "/api/mail-preview?kind=pulse&to=x@y.co", { method: "POST", headers: h || {}, body: '{"to":"x@y.co"}' }) }), T = { authorization: "Bearer t" };
+  world([], undefined, { user: { id: A, email: "a@x.co" } }); assert.equal((await go(SITE, T)).status, 404); assert.equal((await go(P)).status, 401); assert.equal(of("mail").length, 0);
+  assert.equal((await go(P, T)).status, 200); const c = calls.find(c => c[0] === "mail"); assert.deepEqual(c[1].to, ["a@x.co"]); assert.match(c[1].subject, /^\[Test\]/); assert.match(c[2].headers["idempotency-key"], /^test-pulse-/);
 });
