@@ -20,6 +20,7 @@ const W = {
   pew: ['See the full church list', 'Pro opens every song churches are singing next to its chart rank.'],
   smap: ['Open every chapter', 'Pro opens every song tied to every chapter.'],
   team: ['Put your name on it', 'Team adds your logo and color, five seats, and one-sheets for a whole tour package.'],
+  labs: ['Try new features first', 'Torchbearer, Pro and Team members switch on features TORCH is still building, and vote on what launches next.'],
   procards: ['See how it is really moving', 'Pro opens velocity and retention, producer and writer credits, and church rotation with Scripture on every artist, song and album.'],
   credits: ['See who is behind the songs', 'Pro opens the quarterly Producer and Writer Leaderboard, and every credit graph.'],
   rules: ['Hear about it first', 'Pro watches an artist, song or album for you: entering the Top 50, a 10-spot jump, or new churches singing it.'],

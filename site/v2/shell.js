@@ -19,7 +19,7 @@ const V2 = window.V2 = {
   views: {}, ic, $, $$, LS, save, ga,
   /* page -> file. A file exports {render, needs?}. */
   LAZY: { compare: 'compare', radar: 'radar', workspace: 'workspace', pro: 'pro', magazine: 'magazine', story: 'magazine', archive: 'archive', watchlist: 'watchlist',
-    why: 'why', pew: 'pew', smap: 'smap', countdown: 'countdown', degrees: 'degrees', first: 'first', onesheet: 'onesheet', tour: 'tour', birthday: 'birthday', perks: 'perks', podcasts: 'podcasts', credits: 'credits' },
+    why: 'why', pew: 'pew', smap: 'smap', countdown: 'countdown', degrees: 'degrees', first: 'first', onesheet: 'onesheet', tour: 'tour', birthday: 'birthday', perks: 'perks', podcasts: 'podcasts', credits: 'credits', labs: 'labs' },
   LISTS: ['compare', 'workspace'], // these also need every artist's name (people.json)
   load(name) { return V2._m = V2._m || {}, V2._m[name] || (V2._m[name] = import('./' + name + '.js?v=' + window.V2V).catch(() => new Promise(k => setTimeout(k, 600)).then(() => import('./' + name + '.js?v=' + window.V2V + '&again=1'))).then(m => m.default).catch(x => { delete V2._m[name]; throw x })) },
 
@@ -29,7 +29,7 @@ const V2 = window.V2 = {
   SALE: false, // the go-live switch: true shows prices, checkout and member sign-in on the live site (steps in docs/memberships.md)
   preview: /\.torchcharts\.pages\.dev$|^localhost$|^127\.|^\[::1\]/.test(location.hostname),
   TIERS: ['Free', 'Torchbearer', 'Pro', 'Team'],
-  NEED: { radar: 1, countdown: 1, compare: 1, deep: 1, deep1000: 2, birthday: 1, first: 1, perks: 1, drop: 1, radar50: 2, countdown50: 2, compare4: 2, why: 2, insights: 2, workspace: 2, onesheet: 2, pew: 2, smap: 2, procards: 2, credits: 2, rules: 2, pro: 2, team: 3, api: 3 },
+  NEED: { radar: 1, countdown: 1, compare: 1, deep: 1, deep1000: 2, birthday: 1, labs: 1, first: 1, perks: 1, drop: 1, radar50: 2, countdown50: 2, compare4: 2, why: 2, insights: 2, workspace: 2, onesheet: 2, pew: 2, smap: 2, procards: 2, credits: 2, rules: 2, pro: 2, team: 3, api: 3 },
   TRIAL: 7, // free days of Pro for a first membership; functions/api/checkout.js is what grants them
   sell: () => V2.preview || V2.SALE,
   tier: () => { if (!V2.preview) return V2.ent || 0; const v = localStorage.getItem('torch-tier'); return v == null ? localStorage.getItem('torch-pro-preview') === '1' ? 2 : 0 : Math.max(0, Math.min(3, +v || 0)) },
@@ -38,7 +38,7 @@ const V2 = window.V2 = {
   /* a data file in the cut this member may have: d/ free, d/m1/ Torchbearer, d/m2/ Pro and Team. A refusal falls back to the free cut. */
   cut(n, fan) { const t = V2.tier(), d = t >= 2 ? 'm2/' : t === 1 && fan ? 'm1/' : ''; return TX.jget('d/' + d + n + '.json').catch(x => { if (d) return TX.jget('d/' + n + '.json'); throw x }) },
   extra: k => TX.jget('d/m2/a/' + TX.hex2(TX.fnv(k) & 127) + '.json').then(j => j[k] || {}).catch(() => ({})),
-  setTier(n) { try { localStorage.setItem('torch-tier', n) } catch (_) {} ga('tier_preview', { tier: V2.TIERS[n] }); V2.topbar(); V2.dress(); TX.render() },
+  setTier(n) { try { localStorage.setItem('torch-tier', n) } catch (_) {} torchLabs.reset(); ga('tier_preview', { tier: V2.TIERS[n] }); V2.topbar(); V2.dress(); TX.render() },
   /* profile theme and badge frames for members: v2/perks.js, only fetched for them */
   dress() { if (V2.fan() || document.documentElement.dataset.fan) V2.load('perks').then(m => m.dress()).catch(() => {}) },
   /* At most one membership prompt per page: the first caller gets it, everyone else gets nothing. */
@@ -82,9 +82,9 @@ const V2 = window.V2 = {
   /* ---- routing ---- */
   enter() { V2._pr = 0; V2.closeAll(); const t = $('#v2toast'); if (t) t.hidden = true },
   route(h) { const st = TX.st, go = (v, a = '') => { st.v = v; st.arg = a; return true };
-    if (['magazine', 'watchlist', 'archive', 'radar', 'workspace', 'pro', 'first', 'pew', 'why', 'countdown', 'birthday', 'perks', 'podcasts', 'credits', 'notfound'].includes(h)) return go(h);
+    if (['magazine', 'watchlist', 'archive', 'radar', 'workspace', 'pro', 'first', 'pew', 'why', 'countdown', 'birthday', 'perks', 'podcasts', 'credits', 'labs', 'notfound'].includes(h)) return go(h);
     if (h === 'insights') return go('pulse'); if (h === 'scripture-map') return go('smap');
-    for (const [p, v] of [['story-', 'story'], ['workspace-', 'workspace'], ['why-', 'why'], ['onesheet-', 'onesheet'], ['tour-', 'tour'], ['birthday-', 'birthday'], ['degrees-', 'degrees'], ['scripture-map-', 'smap'], ['podcasts-', 'podcasts']]) if (h.startsWith(p)) return go(v, decodeURIComponent(h.slice(p.length)));
+    for (const [p, v] of [['story-', 'story'], ['workspace-', 'workspace'], ['why-', 'why'], ['onesheet-', 'onesheet'], ['tour-', 'tour'], ['birthday-', 'birthday'], ['degrees-', 'degrees'], ['scripture-map-', 'smap'], ['podcasts-', 'podcasts'], ['labs-', 'labs']]) if (h.startsWith(p)) return go(v, decodeURIComponent(h.slice(p.length)));
     if (h === 'degrees') return go('degrees'); return false },
   needs(v) { return V2.LISTS.includes(v) ? ['people', 'av'].filter(n => !TX.haveX(n)).map(n => TX.loadX(n)) : v === 'songs' || v === 'artists' ? (TX.haveC(TX.st.p, TX.st.r, TX.st.g) ? [] : [TX.loadC(TX.st.p, TX.st.r, TX.st.g)]) : [] },
   boot() { for (const v in V2.LAZY) V2.views[v] = () => lazyView(v); V2.views.songs = () => chart('songs'); V2.views.artists = () => chart('artists'); V2.views.notfound = notfound; V2.views.pulse = insights;
@@ -198,6 +198,20 @@ V2._page = {
     v.insertAdjacentHTML('beforeend', V2.onward(V2.key(o)));
     V2.seo({ t: o.n + ' by ' + x.a, d: `${o.n} by ${x.a} on TORCH${x.dr ? ': #' + x.dr + ' on the Daily chart' : ''}. Watch, see where it charts and the verses behind it.`, img: `https://i.ytimg.com/vi/${x.id}/hqdefault.jpg`, ld: { '@type': 'MusicRecording', name: o.n, byArtist: { '@type': 'MusicGroup', name: x.a }, url: 'https://torchcharts.com/' + V2.href(o) } }) }
 };
+/* TORCH Labs helper. Wrap anything unreleased: if (torchLabs.isEnabled('my_flag')) { ... }
+   The answer comes from the server (GET /api/labs/flags), which reads the membership itself; until it arrives, and whenever it fails,
+   everything is off. The first question asks the server and draws the page again if something turned out to be on.
+   In an async page, `await torchLabs.ready()` first and there is no second draw. Before memberships launch nothing is asked or shown. */
+const LB = { d: null, p: null, asked: false };
+window.torchLabs = {
+  ready() { if (!V2.sell()) return Promise.resolve(false); return LB.p || (LB.p = V2.load('labs').then(m => m.flags()).then(d => { LB.d = d; return true }).catch(() => { LB.p = null; return false })) },
+  isEnabled(id) { if (LB.d) return LB.d.flags[id] === true; if (!LB.asked && V2.sell()) { LB.asked = true; torchLabs.ready().then(ok => { LB.asked = false; if (ok && Object.values(LB.d.flags).some(Boolean)) TX.render() }) } return false },
+  gone: id => !!LB.d && LB.d.gone.includes(id), // retired: leave no trace of it, not even a teaser
+  list: () => LB.d ? LB.d.list : [], reset() { LB.d = LB.p = null },
+  /* the LABS PREVIEW pill for a corner of the feature. Nothing once it graduates or the member dismisses it. */
+  pill(id) { return torchLabs.isEnabled(id) && torchLabs.list().some(f => f.id === id) && !LS('torch-labs-pill', []).includes(id) ? `<span class="lbp"><button type="button" data-lbp="${id}" data-track="labs_pill_open">LABS PREVIEW</button><button type="button" data-lbx="${id}" aria-label="Hide this label">✕</button></span>` : '' }
+};
+
 /* the three Pro cards (v2/procards.js), once for every artist, song and album page */
 const procards = (o, at, where) => { if (at && (V2.pro() || V2.sell())) V2.load('procards').then(m => m.mount(o, at, where)).catch(() => {}) };
 V2.album = (p, ids) => { const t = $('.trk', TX.view); if (p && ids.length) procards({ kind: 'album', p, ids }, t, 'afterend') };
@@ -216,6 +230,8 @@ const eta = V2.eta = d => d < 1 / 24 ? 'under an hour' : d < 1 ? (Math.round(d *
 document.addEventListener('click', ev => { const t = ev.target.closest ? ev.target : null; if (!t || !window.TX || !TX.D) return;
   const q = s => t.closest(s); let b;
   if (b = q('[data-star]')) { ev.preventDefault(); ev.stopPropagation(); V2.toggle(JSON.parse(b.dataset.star)); return }
+  if (b = q('[data-lbp]')) { V2.load('labs').then(m => m.menu(b.dataset.lbp)); return }
+  if (b = q('[data-lbx]')) { save('torch-labs-pill', [...LS('torch-labs-pill', []), b.dataset.lbx]); b.closest('.lbp').remove(); return }
   if (b = q('[data-card]')) { ev.preventDefault(); V2.card(JSON.parse(b.dataset.card)); return }
   if (b = q('[data-mile]')) { ev.preventDefault(); V2.card(JSON.parse(b.dataset.mile), 'mile'); return }
   if (b = q('[data-lock]')) { ev.preventDefault(); V2.lock(b.dataset.lock); return }

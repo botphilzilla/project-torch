@@ -3,7 +3,7 @@
 const CK = 'torch-member', { LS, save } = V2;
 const sess = async () => { const s = await (await TX.sbLoad()).auth.getSession(); return s.data && s.data.session };
 const api = async (path, body, method = 'POST') => { const s = await sess(); if (!s) return { status: 401 }; const r = await fetch('/api/' + path, { method, headers: { authorization: 'Bearer ' + s.access_token, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); return { status: r.status, ...(await r.json().catch(() => ({}))) } };
-const set = t => { if (V2.preview) return V2.setTier(t); const was = V2.ent || 0; V2.ent = t; save(CK, { t, at: Date.now() }); if (was !== t) { V2.topbar(); V2.dress(); TX.render() } };
+const set = t => { if (V2.preview) return V2.setTier(t); const was = V2.ent || 0; V2.ent = t; if (was !== t) torchLabs.reset(); save(CK, { t, at: Date.now() }); if (was !== t) { V2.topbar(); V2.dress(); TX.render() } };
 /* back from Stripe's billing page: ask now, and again shortly after in case Stripe's message is still on its way */
 async function billed() { history.replaceState(null, '', location.pathname + location.hash); let was = V2.preview ? null : V2.ent || 0; for (const wait of [0, 4000, 8000]) { if (wait) await new Promise(k => setTimeout(k, wait)); const r = await api('entitle'); if (r.status === 401) return set(0); if (r.status !== 200) continue; if (was !== null && was !== r.tier && r.tier) V2.toast(`You are on ${V2.TIERS[r.tier]} now.`); if (was !== r.tier) set(r.tier); was = r.tier } }
 /* asks once an hour; right after checkout it waits for Stripe's message to arrive */

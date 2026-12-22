@@ -83,10 +83,26 @@ The page only decides what to draw. The files themselves are guarded on Cloudfla
 
 Keys: at most 2 per Team, shown once, stored only as a SHA-256 hash. `?key=` in an address is not accepted, because addresses end up in logs and browser history. On the preview, a made-up Team called `demo` answers `/p/demo/philwickham`, `/p/demo-paused/x` and `/embed/team/demo/roster`; live it doesn't exist.
 
+## TORCH Labs
+
+Members switch on unreleased features at `#labs`. SQL: `supabase/migrations/2026_12_torch_labs.sql` (adds only, run after `supabase/memberships.sql`).
+
+| Status | Who has it |
+|---|---|
+| `experimental`, `beta` | paying members of `min_tier` or higher who switched it on (`default_enabled` = starts on) |
+| `graduated` | everyone, signed in or not |
+| `retired` | nobody |
+
+- Wrap a feature in the page: `if (torchLabs.isEnabled('my_flag')) { ... }`. In an async page, `await torchLabs.ready()` first. Put `${torchLabs.pill('my_flag')}` in its corner for the LABS PREVIEW label. The helper is in `site/v2/shell.js`, not `pro.js`, because `pro.js` is only downloaded on the plans page.
+- Wrap a Function: `if (!await flagOn(env, request, 'my_flag')) return json({ error: 'not found' }, 404)` from `server/labs.js`.
+- The answer comes from `GET /api/labs/flags`, which reads the membership each time. A canceled member gets false for everything not graduated; their choices come back if they do.
+- **Features a plan sells keep their plan check.** `producer_leaderboards` and `scripture_heatmap` read files in `d/m2/`, which Cloudflare opens for Pro and Team only, whatever the flag says. Graduating them takes them out of Labs and gives nothing away.
+- Move a feature along at `#labs-admin` (people in `site_admins` only; the SQL file says how to add yourself) or with one `update` in the SQL editor.
+
 ## Settings (Cloudflare Pages, never in the repo)
 
 `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SUPABASE_SECRET_KEY`, `MEMBER_COOKIE_SECRET`, and for mail `EMAIL_PROVIDER` (`resend`, `brevo` or `log`), `EMAIL_API_KEY`, `EMAIL_FROM`. The nightly alert job reads the same mail settings from GitHub secrets. While `EMAIL_PROVIDER` is empty or `log`, rules and the Weekly Fan Briefing choice are saved and nothing is sent.
 
 ## Checks
 
-`node --test test/members.test.mjs test/team.test.mjs` covers the gate, the pass, Stripe's signature, webhook order, checkout, alerts and mail, and for Teams the API, live links, embeds, key limits and dated follows.
+`node --test test/members.test.mjs test/team.test.mjs test/labs.test.mjs` covers the gate, the pass, Stripe's signature, webhook order, checkout, alerts and mail, and for Teams the API, live links, embeds, key limits and dated follows.
