@@ -19,7 +19,7 @@ const V2 = window.V2 = {
   views: {}, ic, $, $$, LS, save, ga,
   /* page -> file. A file exports {render, needs?}. */
   LAZY: { compare: 'compare', radar: 'radar', workspace: 'workspace', pro: 'pro', magazine: 'magazine', story: 'magazine', archive: 'archive', watchlist: 'watchlist',
-    why: 'why', pew: 'pew', smap: 'smap', countdown: 'countdown', degrees: 'degrees', first: 'first', onesheet: 'onesheet', tour: 'tour', birthday: 'birthday', perks: 'perks', podcasts: 'podcasts' },
+    why: 'why', pew: 'pew', smap: 'smap', countdown: 'countdown', degrees: 'degrees', first: 'first', onesheet: 'onesheet', tour: 'tour', birthday: 'birthday', perks: 'perks', podcasts: 'podcasts', credits: 'credits' },
   LISTS: ['compare', 'workspace'], // these also need every artist's name (people.json)
   load(name) { return V2._m = V2._m || {}, V2._m[name] || (V2._m[name] = import('./' + name + '.js?v=' + window.V2V).catch(() => new Promise(k => setTimeout(k, 600)).then(() => import('./' + name + '.js?v=' + window.V2V + '&again=1'))).then(m => m.default).catch(x => { delete V2._m[name]; throw x })) },
 
@@ -29,7 +29,7 @@ const V2 = window.V2 = {
   SALE: false, // the go-live switch: true shows prices, checkout and member sign-in on the live site (steps in docs/memberships.md)
   preview: /\.torchcharts\.pages\.dev$|^localhost$|^127\.|^\[::1\]/.test(location.hostname),
   TIERS: ['Free', 'Torchbearer', 'Pro', 'Team'],
-  NEED: { radar: 1, countdown: 1, compare: 1, deep: 1, deep1000: 2, birthday: 1, first: 1, perks: 1, drop: 1, radar50: 2, countdown50: 2, compare4: 2, why: 2, insights: 2, workspace: 2, onesheet: 2, pew: 2, smap: 2, pro: 2, team: 3 },
+  NEED: { radar: 1, countdown: 1, compare: 1, deep: 1, deep1000: 2, birthday: 1, first: 1, perks: 1, drop: 1, radar50: 2, countdown50: 2, compare4: 2, why: 2, insights: 2, workspace: 2, onesheet: 2, pew: 2, smap: 2, procards: 2, credits: 2, rules: 2, pro: 2, team: 3, api: 3 },
   TRIAL: 7, // free days of Pro for a first membership; functions/api/checkout.js is what grants them
   sell: () => V2.preview || V2.SALE,
   tier: () => { if (!V2.preview) return V2.ent || 0; const v = localStorage.getItem('torch-tier'); return v == null ? localStorage.getItem('torch-pro-preview') === '1' ? 2 : 0 : Math.max(0, Math.min(3, +v || 0)) },
@@ -52,7 +52,7 @@ const V2 = window.V2 = {
   star(o) { const on = V2.watched(o); return `<button class="ib st" type="button" aria-pressed="${on}" aria-label="${on ? 'Remove from' : 'Add to'} watchlist: ${e(o.n)}" title="Watchlist" data-star="${e(JSON.stringify(o))}" data-track="${e(TX.st.v)}_watchlist_toggle">${ic.star}</button>` },
   watch: () => LS('torch-watch', []),
   watched(o) { const k = V2.key(o); return V2.watch().some(x => V2.key(x) === k) },
-  toggle(o) { let L = V2.watch(); const k = V2.key(o), on = !L.some(x => V2.key(x) === k); L = on ? [{ ...o, d: new Date().toISOString().slice(0, 10), at: Date.now() }, ...L].slice(0, 300) : L.filter(x => V2.key(x) !== k); save('torch-watch', L); V2.topbar();
+  toggle(o) { if (!V2.preview && V2.SALE && V2.fan() && o.t !== 's' && !V2.watched(o)) V2.load('members').then(m => m.follow([o.k])).catch(() => {}); let L = V2.watch(); const k = V2.key(o), on = !L.some(x => V2.key(x) === k); L = on ? [{ ...o, d: new Date().toISOString().slice(0, 10), at: Date.now() }, ...L].slice(0, 300) : L.filter(x => V2.key(x) !== k); save('torch-watch', L); V2.topbar();
     $$('[data-star]').forEach(b => { const y = JSON.parse(b.dataset.star); if (V2.key(y) === k) b.setAttribute('aria-pressed', on) });
     V2.toast(on ? `${e(o.n)} is on your watchlist${o.r ? `, saved at #${o.r}` : ''}. <a href="#watchlist">Open</a>` : `${e(o.n)} removed.`); return on },
   seen(o) { save('torch-recent', [o, ...LS('torch-recent', []).filter(x => V2.key(x) !== V2.key(o))].slice(0, 24)) },
@@ -82,7 +82,7 @@ const V2 = window.V2 = {
   /* ---- routing ---- */
   enter() { V2._pr = 0; V2.closeAll(); const t = $('#v2toast'); if (t) t.hidden = true },
   route(h) { const st = TX.st, go = (v, a = '') => { st.v = v; st.arg = a; return true };
-    if (['magazine', 'watchlist', 'archive', 'radar', 'workspace', 'pro', 'first', 'pew', 'why', 'countdown', 'birthday', 'perks', 'podcasts', 'notfound'].includes(h)) return go(h);
+    if (['magazine', 'watchlist', 'archive', 'radar', 'workspace', 'pro', 'first', 'pew', 'why', 'countdown', 'birthday', 'perks', 'podcasts', 'credits', 'notfound'].includes(h)) return go(h);
     if (h === 'insights') return go('pulse'); if (h === 'scripture-map') return go('smap');
     for (const [p, v] of [['story-', 'story'], ['workspace-', 'workspace'], ['why-', 'why'], ['onesheet-', 'onesheet'], ['tour-', 'tour'], ['birthday-', 'birthday'], ['degrees-', 'degrees'], ['scripture-map-', 'smap'], ['podcasts-', 'podcasts']]) if (h.startsWith(p)) return go(v, decodeURIComponent(h.slice(p.length)));
     if (h === 'degrees') return go('degrees'); return false },
@@ -186,7 +186,7 @@ V2._page = {
     <div class="v2card" id="v2why" style="min-height:104px">${(p.why || []).length ? `<p class="v2k0" style="margin:0 0 8px">Why it moved <span style="text-transform:none;letter-spacing:0">(possible)</span></p><p style="margin:0 0 10px;font-weight:600">${e(p.why[0].x)}</p><a href="#why-${e(p.k)}" data-track="artist_why_open" style="font-weight:700;font-size:14px">${p.whyn > 1 ? `See all ${p.whyn} possible reasons →` : 'How this works →'}</a>` : `<p class="v2k0" style="margin:0 0 8px">Why it moved</p><p class="v2s" style="margin:0">Nothing stands out this week: no new release, show or headline we can point to.</p>`}</div></div></div>
     ${(p.near || []).length ? `<div class="v2card" style="margin-top:12px"><div class="v2sh" style="margin:0 0 6px"><p class="v2k0" style="margin:0">Closing in on a milestone</p><a href="#countdown" style="padding:0" data-track="artist_countdown_open">All countdowns →</a></div>${p.near.slice(0, 2).map(m => `<p style="margin:9px 0 5px;display:flex;justify-content:space-between;gap:12px"><a style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--tx1);font-weight:600;text-decoration:none" href="#song-${e(m.k)}.${e(m.i)}">${e(TX.songName({ t: m.t, a: m.a }))}</a><span class="v2n" style="flex:none">${big(m.m)} · ${eta(m.e)}</span></p><div class="v2bar"><i style="width:${m.p}%"></i></div>`).join('')}</div>` : ''}${slots(p)}</div>`);
     if (V2.pro()) V2.load('deep').then(m => m.ranks(p)).catch(() => {});
-    else if (p.n1k && V2.sell()) { const t = $('#asongs', v); if (t) (t.closest('.scroll') || t).insertAdjacentHTML('beforebegin', V2.prompt('deep1000', `<b>${p.n1k} ${e(p.a)} ${p.n1k === 1 ? 'song ranks' : 'songs rank'} in the TORCH 1000 today.</b> Pro shows where each one stands.`)) }
+    procards({ kind: 'artist', p }, ($('.amom', v) || box).closest('.v2') || box, 'afterend');
     const f = $('#afal', v); if (f) { const s = $('h3', f); if (s) s.textContent = 'Fans also explore' }
     v.insertAdjacentHTML('beforeend', V2.onward(V2.key(o)));
     V2.seo({ t: p.a + (p.g ? ': ' + p.g + ' charts, songs and momentum' : ''), d: `${p.a} on TORCH: ${z.dr ? '#' + z.dr + ' on the Daily artist chart, ' : ''}${p.songs.length} songs tracked, chart history, awards, shows and videos.`, img: im ? TX.AVU(im, 500) : '', ld: { '@type': 'MusicGroup', name: p.a, genre: p.g, url: 'https://torchcharts.com/#artist-' + p.k, ...(im ? { image: TX.AVU(im, 500) } : {}), ...(p.ch ? { sameAs: [p.ch] } : {}) } })
@@ -194,9 +194,13 @@ V2._page = {
   song(p, x, where) { const v = TX.view, o = { t: 's', k: x.k, id: x.id, n: TX.songName(x), a: x.a, g: x.g, r: x.dr || 0 }, a = $('.acts', v), m = ((p && p.near) || []).find(y => y.i === x.id);
     if (a) a.insertAdjacentHTML('beforeend', `${V2.star(o)}<button class="v2btn sm" type="button" data-card="${e(JSON.stringify(o))}" data-track="song_rankcard_share">Rank Card</button>${m ? `<button class="v2btn sm" type="button" data-mile="${e(JSON.stringify(m))}" data-track="song_countdown_share">${big(m.m)} in ${eta(m.e)}</button>` : ''}`);
     if (V2.fan()) V2.load('perks').then(m => m.song()).catch(() => {});
+    procards({ kind: 'song', p, id: x.id, x }, $('#sglyr', v), 'beforebegin');
     v.insertAdjacentHTML('beforeend', V2.onward(V2.key(o)));
     V2.seo({ t: o.n + ' by ' + x.a, d: `${o.n} by ${x.a} on TORCH${x.dr ? ': #' + x.dr + ' on the Daily chart' : ''}. Watch, see where it charts and the verses behind it.`, img: `https://i.ytimg.com/vi/${x.id}/hqdefault.jpg`, ld: { '@type': 'MusicRecording', name: o.n, byArtist: { '@type': 'MusicGroup', name: x.a }, url: 'https://torchcharts.com/' + V2.href(o) } }) }
 };
+/* the three Pro cards (v2/procards.js), once for every artist, song and album page */
+const procards = (o, at, where) => { if (at && (V2.pro() || V2.sell())) V2.load('procards').then(m => m.mount(o, at, where)).catch(() => {}) };
+V2.album = (p, ids) => { const t = $('.trk', TX.view); if (p && ids.length) procards({ kind: 'album', p, ids }, t, 'afterend') };
 /* Slots for numbers that arrive after launch. scripts/v2_data.py copies data/social_stats.json and data/airplay.json into the
    artist files; with no data the slots are not there at all. Compare reads the same two fields.
    socials: {asof, src, rows:[{n,h,u,f,g,e}]}  f followers, g growth % over 30 days, e engagement %

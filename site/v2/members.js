@@ -17,4 +17,12 @@ const sheets = async () => { const s = await sess(); if (!s) return []; const { 
 const saveSheet = async b => (await api('sheet', b)).id || null;
 /* shortlists and alert rules: one row per member, a team shares its owner's row (workspace_owner() in the database) */
 const ws = { async pull() { const s = await sess(); if (!s) return null; const { data } = await (await TX.sbLoad()).rpc('workspace_get'); return data || null }, async push(d) { const s = await sess(); if (s) await (await TX.sbLoad()).rpc('workspace_put', { d }) } };
-export default { check, checkout, look, team, sheets, saveSheet, ws };
+const teamApi = b => api('team', b, b ? 'POST' : 'GET');
+/* "I Was Here First": TORCH writes the date and rank (functions/api/follow.js). Answers every record this member has. */
+const follow = async ks => { const r = await api('follow', { artists: ks }); return r.follows || [] };
+/* founding number, streak and the weekly briefing choice */
+const card = async () => { const s = await sess(); if (!s) return null; const sb = await TX.sbLoad(), [b, p] = await Promise.all([sb.from('member_badges').select('founding_no,member_since,streak_start').maybeSingle(), sb.from('member_prefs').select('briefing').maybeSingle()]); return { ...(b.data || {}), briefing: !!(p.data && p.data.briefing) } };
+const briefing = async on => { const s = await sess(); if (s) return mine('member_prefs', { user_id: s.user.id, briefing: !!on }) };
+/* alert rules on one artist, song or album (table watchlist_alert_rules) */
+const rules = { async list() { const s = await sess(); if (!s) return []; const { data, error } = await (await TX.sbLoad()).from('watchlist_alert_rules').select('id,target_type,target_id,rule_type,threshold,active,last_sent_at').order('created_at', { ascending: false }); if (error) throw error; return data }, async add(r) { const { error } = await (await TX.sbLoad()).from('watchlist_alert_rules').insert({ target_type: r.target_type, target_id: r.target_id, rule_type: r.rule_type, threshold: r.threshold }); if (error) throw error }, async set(id, active) { const { error } = await (await TX.sbLoad()).from('watchlist_alert_rules').update({ active }).eq('id', id); if (error) throw error }, async del(id) { const { error } = await (await TX.sbLoad()).from('watchlist_alert_rules').delete().eq('id', id); if (error) throw error } };
+export default { teamApi, follow, card, briefing, rules, check, checkout, look, team, sheets, saveSheet, ws };

@@ -24,6 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build import XMAS, song_ok  # noqa: E402  same rules as the charts
+import v2_member_data  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
@@ -289,6 +290,9 @@ def main():
     make_graph(IDX, AV, reach)
     make_birthdays(IDX, reach, asof)
     proof, vel = make_proof(IDX, adays, S), velocity(views, okv, IDX)
+    member = v2_member_data.make(ROOT, wr, rd, IDX, views, G, last, okv, vid, adays, cred, S, ranks, info, XMAS, asof, spark)
+
+    card = v2_member_data.card(ROOT, D, H, hp, IDX, AV, asof)
 
     # ---- artist pages ----------------------------------------------------------------------------------------
     near = defaultdict(list)
@@ -321,7 +325,9 @@ def main():
         at = {r[0] for r in rk.values() if r[0]}
         if at and max(at) > 100:
             p["n1k"] = len(at)  # how many of their songs rank, free to see; where they rank is in the member file
-        extra = {**proof.get(k, {}), **({"rk": rk} if rk else {}), **({"why": w} if len(w) > 1 else {}), **({"vel": vel[k]} if k in info and k in vel else {})}
+        extra = {**proof.get(k, {}), **member.get(k, {}), **({"rk": rk} if rk else {}), **({"why": w} if len(w) > 1 else {}), **({"vel": vel[k]} if k in info and k in vel else {})}
+        if k in info:
+            extra.update(card(p, info[k], {i: r[0] for i, r in rk.items() if r[0]}))
         if extra:
             pro[fnv(k) & 127][k] = extra
         # Optional: data/social_stats.json and data/airplay.json ({artistKey: {...}}). No file or no row = the page shows nothing.
@@ -349,6 +355,7 @@ def main():
     for r in radar[:5]:
         if r[0] in AV:
             core["av"][r[0]] = AV[r[0]]
+    wr("asof.json", {"asof": asof})
     wr("core.json", core)
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file())
     print(f"v2: core {(OUT / 'core.json').stat().st_size // 1024} KB, {sum(1 for _ in OUT.rglob('*.json'))} files, {size // 1048576} MB; "

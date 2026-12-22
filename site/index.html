@@ -2113,7 +2113,7 @@ function album(){const m=st.alb.match(/^(\d+)-(.+)$/);if(!m){view.innerHTML='<p 
     ${rows?`<h3 class="sh">Tracklist</h3><ol class="trk">${rows}</ol>`:''}
     ${more.length?`<h3 class="sh">More from ${esc(an)}</h3><div class="dgrid">${more.map(x=>`<a class="dcard" href="#album-${x.id}-${esc(k)}"><span class="dimg">${x.c?`<img src="${DCV(x.c,250)}" alt="" loading="lazy">`:''}</span><b>${esc(x.ti)}</b><small>${esc((x.d||'').slice(0,4))}</small></a>`).join('')}</div>`:''}
     <p class="note">Release info from Deezer. Chart stats are from TORCH charts, matched to the artist's YouTube uploads.</p>`;
-    rateFill('album:'+id,k,'albrate');
+    rateFill('album:'+id,k,'albrate');if(window.V2&&V2.album)V2.album(p,[...new Set((r.tr||[]).map(t=>(hit(t[0])||{}).id).filter(Boolean))]);
     tbVotes(VIDS).then(V=>{if(st.v!=='album')return;document.querySelectorAll('#albvote,.tvote').forEach(el=>voteUI(el.dataset.vid,V[el.dataset.vid],el,document.getElementById('albvn')))})})}
 /* News on artist profiles (Philip, Dec 21): stories that name the artist, newest first. Two side by side (one
    takes the full width), "Show more" for the rest, nothing when there are none. The name must appear as written

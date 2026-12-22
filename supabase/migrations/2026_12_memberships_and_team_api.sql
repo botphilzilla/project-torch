@@ -233,6 +233,15 @@ $$;
 revoke execute on function public.team_sheet_open(uuid, text) from public, anon, authenticated;
 grant execute on function public.team_sheet_open(uuid, text) to service_role;
 
+-- What the Team sees next to each key: requests in the last 24 hours, and how many were turned away for going too fast.
+create or replace function public.team_usage(t uuid) returns table (key_id uuid, day bigint, over bigint)
+language sql stable security definer set search_path = public as $$
+  select k.id, coalesce(sum(u.n), 0), coalesce(sum(u.over), 0) from team_api_keys k left join team_api_usage u on u.key_id = k.id and u.minute > now() - interval '1 day'
+  where k.team_id = t group by k.id
+$$;
+revoke execute on function public.team_usage(uuid) from public, anon, authenticated;
+grant execute on function public.team_usage(uuid) to service_role;
+
 grant select, insert, update, delete on public.member_badges, public.user_follows, public.member_prefs, public.watchlist_alert_rules,
   public.team_profiles, public.team_one_sheets, public.team_api_keys, public.team_api_usage to service_role;
 commit;

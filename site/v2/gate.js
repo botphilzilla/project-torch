@@ -7,8 +7,8 @@ const W = {
   deep: ['The chart keeps going', 'The TORCH 1000 picks up where the Hot 100 stops. Torchbearer opens #101 to #250. Pro opens all of it.'],
   deep1000: ['Open the full TORCH 1000', 'Torchbearer stops at #250. Pro ranks up to 1,000 deep on every chart, and shows where each of an artist’s songs stands.'],
   birthday: ['See the whole week', 'Free shows one release from your birthday. Torchbearer opens the full week, year by year.'],
-  first: ['Put a timestamp on it', 'Torchbearer stamps your “I Was Here First” card with the exact minute you starred them.'],
-  perks: ['Make your profile yours', 'Torchbearer adds profile themes, badge frames, the Founding Torchbearer badge and a community vote that counts twice.'],
+  first: ['Put a timestamp on it', 'Torchbearer has TORCH itself record the date and rank when you star an artist, so your card is real proof.'],
+  perks: ['Make your profile yours', 'Torchbearer adds profile themes, badge frames, your numbered Founding card, a monthly streak and a community vote that counts twice.'],
   drop: ['First look at the Archive Drop', 'Torchbearer gets new pieces 24 hours early and money off at jesusvintage.com.'],
   radar50: ['Work the full Radar', 'Torchbearer stops at the top 50. Pro opens every artist we measure.'],
   countdown50: ['Plan the post before it happens', 'Torchbearer stops at 50. Pro shows every countdown running.'],
@@ -20,6 +20,10 @@ const W = {
   pew: ['See the full church list', 'Pro opens every song churches are singing next to its chart rank.'],
   smap: ['Open every chapter', 'Pro opens every song tied to every chapter.'],
   team: ['Put your name on it', 'Team adds your logo and color, five seats, and one-sheets for a whole tour package.'],
+  procards: ['See how it is really moving', 'Pro opens velocity and retention, producer and writer credits, and church rotation with Scripture on every artist, song and album.'],
+  credits: ['See who is behind the songs', 'Pro opens the quarterly Producer and Writer Leaderboard, and every credit graph.'],
+  rules: ['Hear about it first', 'Pro watches an artist, song or album for you: entering the Top 50, a 10-spot jump, or new churches singing it.'],
+  api: ['Put your roster to work', 'Team adds live one-sheet links, a private read-only API and white-label embeds for up to 3 websites.'],
   pro: ['Know before the chart does', 'Pro opens the full Radar, every Insight, the Workspace and clean one-sheets.']
 };
 const PRICE = ['', '$4.99 a month or $49 a year', '$14.99 a month or $149 a year', '$49 a month or $490 a year'];

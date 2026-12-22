@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: "22"
       - name: Membership checks (gate, Stripe webhook, alerts, mail)
-        run: node --test test/members.test.mjs
+        run: node --test test/members.test.mjs test/team.test.mjs
       - name: Build the site from saved data
         run: bash scripts/build_preview.sh --deploy
       - name: iPhone tap test in WebKit, behind a copy of the lock with a throwaway passphrase (nothing deploys if a tap does nothing)
@@ -56,7 +56,7 @@ jobs:
       - name: Check that nothing opens without the passphrase
         run: |
           sleep 15; bad=0
-          for p in / /d/core.json /v2/shell.js /data.json /artists/skillet.json /d/m1/radar.json /d/m2/radar.json /api/entitle; do
+          for p in / /d/core.json /v2/shell.js /data.json /artists/skillet.json /d/m1/radar.json /d/m2/radar.json /api/entitle /api/v1/roster /p/demo/philwickham /embed/team/demo/roster; do
             c=$(curl -s -o /dev/null -w '%{http_code}' "$URL$p"); echo "$c $p"
             case "$c" in 401|302|403) ;; *) bad=1 ;; esac
           done

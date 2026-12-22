@@ -67,6 +67,26 @@ The page only decides what to draw. The files themselves are guarded on Cloudfla
 - Archive Drop: the member code and the 24-hour-early collection need to exist in Shopify, then go into `DROP` in `site/v2/archive.js`.
 - One-sheet link opens are counted from the day the live `/api/sheet` links work. Preview links carry the text inside the link and count nothing.
 
+## Team API, live one-sheets and embeds
+
+**Hold until YouTube says yes in writing.** The Team API and the paid embeds give signals built from YouTube data to paying customers. They send ranks, scores and multiples only, never view counts, but don't sell them before that answer arrives.
+
+1. Paste `supabase/migrations/2026_12_memberships_and_team_api.sql` into the Supabase SQL editor, after `supabase/memberships.sql`. It only adds; it can be run twice.
+2. If Cloudflare Access is on for the site, let these through without a sign-in: `/p/*`, `/embed/*`, `/api/v1/*` (and `/api/sheet`, `/api/stripe-webhook`). Each checks its own Team, key or website.
+3. Nothing else to set: `/api/v1`, `/p` and `/embed/team` use the same `SUPABASE_SECRET_KEY`.
+
+| Address | Who can open it | When the Team lapses |
+|---|---|---|
+| `/api/v1/roster`, `/api/v1/artist/:slug/signals`, `/api/v1/artist/:slug/church`, `/api/v1/one-sheet/:slug` | `Authorization: Bearer torch_live_…`, shortlisted artists only, 60 a minute | 402 |
+| `/p/:team/:artist` | anyone with the link | "Live data paused" |
+| `/embed/team/:team/roster`, `/embed/team/:team/:artist`, `…/badge.svg` | the Team's saved websites (up to 3) | "Live data paused" |
+
+Keys: at most 2 per Team, shown once, stored only as a SHA-256 hash. `?key=` in an address is not accepted, because addresses end up in logs and browser history. On the preview, a made-up Team called `demo` answers `/p/demo/philwickham`, `/p/demo-paused/x` and `/embed/team/demo/roster`; live it doesn't exist.
+
+## Settings (Cloudflare Pages, never in the repo)
+
+`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SUPABASE_SECRET_KEY`, `MEMBER_COOKIE_SECRET`, and for mail `EMAIL_PROVIDER` (`resend`, `brevo` or `log`), `EMAIL_API_KEY`, `EMAIL_FROM`. The nightly alert job reads the same mail settings from GitHub secrets. While `EMAIL_PROVIDER` is empty or `log`, rules and the Weekly Fan Briefing choice are saved and nothing is sent.
+
 ## Checks
 
-`node --test test/members.test.mjs` covers the gate, the pass, Stripe's signature, webhook order, checkout, alerts and mail.
+`node --test test/members.test.mjs test/team.test.mjs` covers the gate, the pass, Stripe's signature, webhook order, checkout, alerts and mail, and for Teams the API, live links, embeds, key limits and dated follows.
