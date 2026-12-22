@@ -143,6 +143,9 @@ def videos(shows, cache, today, review):
             pg = [i["contentDetails"]["videoId"] for i in r.get("items", [])]
             new += pg
             got, _ = facts([i for i in pg if i not in vids], iso)
+            for v in got.values():
+                if not v["ok"] or v["d"] < s.get("min_sec", 480):
+                    v["t"] = ""  # never an episode: only remember that it was checked
             vids.update(got)
             tok = r.get("nextPageToken")
             if not tok or sum(1 for i in new if i in vids and wanted(s, vids[i])) >= 6:
@@ -215,9 +218,17 @@ def audio(s):
         f = PI.api("podcasts/byitunesid", id=s["itunes_id"]).get("feed")
     else:
         return None, []
-    if not f or not isinstance(f, dict) or not f.get("id"):
-        return None, []
-    return f, PI.api("episodes/byfeedid", id=f["id"], max=12).get("items") or []
+    f = f if isinstance(f, dict) and f.get("id") else None
+    eps = (PI.api("episodes/byfeedid", id=f["id"], max=12).get("items") or []) if f else []
+    apple = s.get("itunes_id") or (f or {}).get("itunesId")
+    if not eps and apple:  # Podcast Index lost the feed: ask Apple's free lookup where it lives now
+        try:
+            u = json.loads(fetch(f"https://itunes.apple.com/lookup?id={apple}&entity=podcast")[1])["results"][0]["feedUrl"]
+            g, eps = rss(u)
+            f = {**(f or {}), **{k: v for k, v in g.items() if v or k == "dead"}} if eps else f
+        except (ValueError, LookupError):
+            pass
+    return f, eps
 
 
 def mirror(vs, eps):
@@ -265,7 +276,7 @@ def main():
         aud = dict(zip([s["key"] for s in shows], ex.map(audio, shows)))
     prev = {x["k"]: x for x in load(OUT / "audio.json", {}).get("shows", [])}
     keys = {a["key"]: a["artist"] for a in csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8"))}
-    find, pinned = artist_finder(), cur.get("episode_links", {})
+    find, pinned, nobody = artist_finder(), cur.get("episode_links", {}), set(cur.get("not_artists", []))
     out, first, more, sound = [], [], [], []
     for s in sorted(shows, key=lambda s: s.get("featured_rank", 999)):
         k, vs, (f, eps) = s["key"], vid.get(s["key"], []), aud[s["key"]]
@@ -320,7 +331,7 @@ def main():
             else:
                 g = []
                 for m in find(v["t"]):
-                    if m[0][0] in links:
+                    if m[0][0] in links or m[0][0] in nobody:
                         continue
                     if s.get("music") and len(m) == 1:
                         g.append(list(m[0]))
