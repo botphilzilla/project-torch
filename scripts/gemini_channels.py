@@ -33,8 +33,9 @@ MAXREQ = int(os.environ.get("GEMINI_CH_MAX", "80"))
 GAP = float(os.environ.get("GEMINI_GAP", "20"))
 # Paid tier (Philip, Dec 21): one spending log and cap shared with the church setlists (data/gemini_spend.json)
 SPEND = ROOT / "data/gemini_spend_finder.json"
-SPENT = lambda: sum(json.loads(p.read_text(encoding="utf-8")).get("usd", 0) for p in SPEND.parent.glob("gemini_spend*.json"))
-BUDGET = float(os.environ.get("GEMINI_BUDGET_USD", "15"))
+import gemini_cap
+SPENT = gemini_cap.spent  # this month, all Gemini jobs together
+BUDGET = gemini_cap.CAP  # monthly cap (scripts/gemini_cap.py)
 PRICE = {"gemini-3.5-flash": (1.50, 9.00), "gemini-2.5-flash-lite": (0.10, 0.40)}
 PER = 5
 COLS = ["key", "artist", "channel_url", "channel_id", "kind", "confidence", "note"]
@@ -95,9 +96,9 @@ def ask(rows):
     um = j.get("usageMetadata", {})
     tot, pin = um.get("totalTokenCount", 0), um.get("promptTokenCount", 0)
     a, b = PRICE.get(MODELS[0], (1.50, 9.00))
-    usd = (pin * a + (tot - pin) * b) / 1e6 + (0.014 * len(((j.get("candidates") or [{}])[0].get("groundingMetadata") or {}).get("webSearchQueries") or []) if os.environ.get("GEMINI_SEARCH_PAID") else 0)
+    usd = (pin * a + (tot - pin) * b) / 1e6 + gemini_cap.search_fee(j)
     sp = json.loads(SPEND.read_text(encoding="utf-8")) if SPEND.exists() else {"usd": 0.0, "calls": 0}
-    sp["usd"] = round(sp.get("usd", 0) + usd, 4)
+    gemini_cap.add(sp, usd)
     sp["finder_usd"] = round(sp.get("finder_usd", 0) + usd, 4)
     sp["calls"] = sp.get("calls", 0) + 1
     SPEND.write_text(json.dumps(sp, indent=0), encoding="utf-8")

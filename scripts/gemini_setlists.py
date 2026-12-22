@@ -29,9 +29,10 @@ YKEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 MODELS = [m for m in [os.environ.get("GEMINI_MODEL", "")] if m] + ["gemini-3.1-flash-lite", "gemini-3.5-flash"]
 # USD per 1M tokens (input, output), from ai.google.dev pricing, Dec 21 2026
 PRICE = {"gemini-3.1-flash-lite": (0.25, 1.50), "gemini-3.5-flash": (1.50, 9.00)}
-BUDGET = float(os.environ.get("GEMINI_BUDGET_USD", "15"))
 SPEND = Path(__file__).resolve().parent.parent / "data/gemini_spend_setlists.json"
-SPENT = lambda: sum(json.loads(p.read_text(encoding="utf-8")).get("usd", 0) for p in SPEND.parent.glob("gemini_spend*.json"))
+import gemini_cap
+SPENT = gemini_cap.spent  # this month, all Gemini jobs together
+BUDGET = gemini_cap.CAP  # monthly cap (scripts/gemini_cap.py)
 GAP = int(os.environ.get("GEMINI_STREAM_GAP", "5"))
 MAXN = int(os.environ.get("GEMINI_MAX", "12"))
 FIRST, LAST = 3600, 1200  # seconds read from the start and from the end
@@ -131,7 +132,7 @@ def ask(vid, off, end):
     pin, pout = PRICE.get(MODELS[0], (1.50, 9.00))
     usd = (um.get("promptTokenCount", 0) * pin + (tok - um.get("promptTokenCount", 0)) * pout) / 1e6
     sp = json.loads(SPEND.read_text(encoding="utf-8")) if SPEND.exists() else {"usd": 0.0, "calls": 0}
-    sp["usd"] = round(sp.get("usd", 0) + usd, 4)
+    gemini_cap.add(sp, usd)
     sp["calls"] = sp.get("calls", 0) + 1
     sp["last"] = {"model": MODELS[0], "usd": round(usd, 4), "tokens": tok}
     SPEND.write_text(json.dumps(sp, indent=0), encoding="utf-8")
@@ -262,7 +263,7 @@ def main():
         parts = [(0, min(FIRST, dur))]
         if dur > FIRST + 300:
             parts.append((max(FIRST, dur - LAST), dur))
-        songs, tok = [], 0
+        songs, tok, endn = [], 0, 0  # endn: songs found in the last 20 minutes (Philip asked if that read pays off)
         if spent:
             time.sleep(GAP)
         try:
@@ -272,6 +273,7 @@ def main():
                 for x in got:
                     st = int(x.get("start") or 0)
                     if a - 60 <= st <= b + 60:
+                        endn += a > 0
                         songs.append([tidy(x["title"]), tidy(x.get("artist", "")), ""] + ([] if "lite" in MODELS[0] else [st]))
         except RuntimeError as e:
             print(f"  {h['k']} {v}: Gemini error {e}")
@@ -285,7 +287,7 @@ def main():
                 clean.append(x)
         if clean:
             out[v] = {"k": h["k"], "p": (iso(PUB[v] if v in extra and len(PUB.get(v, "")) > 5 else h["s"]) - timedelta(hours=6)).strftime("%F"), "t": title or h.get("t", ""), "s": clean, "src": "gemini"}
-        done[v] = {"at": now.strftime("%F"), "n": len(clean), "tok": tok, "m": MODELS[0]}
+        done[v] = {"at": now.strftime("%F"), "n": len(clean), "tok": tok, "m": MODELS[0], "end": endn, "parts": len(parts)}
         print(f"  {h['k']} {v}: {len(clean)} songs ({tok} tokens): " + "; ".join((f"{x[0]} @{x[3]}s" if len(x) > 3 else x[0]) for x in clean))
         OUT.write_text(json.dumps(out, ensure_ascii=False, sort_keys=True, indent=0), encoding="utf-8")  # save after each stream
         DONE.write_text(json.dumps(done, sort_keys=True, indent=0), encoding="utf-8")

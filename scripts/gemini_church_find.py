@@ -15,10 +15,11 @@ REPORT = ROOT / "data/church_report.csv"
 EXTRA = ROOT / "data/gemini_extra_streams.csv"
 LOG = ROOT / "data/gemini_church_find.json"
 SPEND = ROOT / "data/gemini_spend_churchfind.json"
-SPENT = lambda: sum(json.loads(p.read_text(encoding="utf-8")).get("usd", 0) for p in SPEND.parent.glob("gemini_spend*.json"))
+import gemini_cap
+SPENT = gemini_cap.spent  # this month, all Gemini jobs together
 GKEY = os.environ.get("GEMINI_API_KEY", "")
 MODEL = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash")
-BUDGET = float(os.environ.get("GEMINI_BUDGET_USD", "15"))
+BUDGET = gemini_cap.CAP  # monthly cap (scripts/gemini_cap.py)
 STOP = {"church", "the", "of", "saint", "st", "first", "and", "ucc", "united", "baptist", "cathedral", "temple", "fellowship",
         "assembly", "god", "christ", "holy", "a", "at", "in", "community", "ministries", "methodist", "presbyterian", "orthodox"}
 
@@ -41,9 +42,9 @@ def gemini(text):
     j = json.loads(urllib.request.urlopen(req, timeout=240).read())
     um = j.get("usageMetadata", {})
     tot, pin = um.get("totalTokenCount", 0), um.get("promptTokenCount", 0)
-    usd = (pin * 1.50 + (tot - pin) * 9.00) / 1e6
+    usd = (pin * 1.50 + (tot - pin) * 9.00) / 1e6 + gemini_cap.search_fee(j)
     sp = json.loads(SPEND.read_text(encoding="utf-8")) if SPEND.exists() else {"usd": 0.0, "calls": 0}
-    sp["usd"] = round(sp.get("usd", 0) + usd, 4)
+    gemini_cap.add(sp, usd)
     sp["calls"] = sp.get("calls", 0) + 1
     SPEND.write_text(json.dumps(sp, indent=0), encoding="utf-8")
     out = "".join(p.get("text", "") for p in (j.get("candidates") or [{}])[0].get("content", {}).get("parts", []))
