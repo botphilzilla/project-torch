@@ -151,7 +151,9 @@ Google Analytics: every buy button sends `begin_checkout` with `plan`, `billing`
 
 `node --test test/members.test.mjs test/team.test.mjs test/labs.test.mjs test/mail.test.mjs` covers the gate, the pass, Stripe's signature, webhook order, checkout, alerts and mail, and for Teams the API, live links, embeds, key limits and dated follows.
 
-## Songwriter Studio (Pro and Team)
+## Songwriter Studio (parked for a future update)
+
+Philip parked this on Dec 22 2026 to save money. One switch, `STUDIO` in `site/v2/shell.js`, is `false`: no page, menu entry, plans wording or data, and the endpoints answer 404. Its SQL has not been run and it has no AI key. To bring it back, set `STUDIO: true` and follow the steps below.
 
 Page: `#studio` (torchcharts.com/studio sends there). Files: `site/v2/studio.js` (page), `site/v2/songcheck.js` (worn-out phrases, syllables, vocal range), `functions/api/studio/*` (endpoints), `server/studio.js` and `server/llm.js` (reviewer), `scripts/studio_data.py` (nightly passage list; tones and themes in `data/studio_tones.csv`).
 

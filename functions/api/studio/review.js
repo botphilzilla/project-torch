@@ -3,11 +3,12 @@
 // nobody can have someone else's draft reviewed. Nothing about the draft is logged. Charts, scores and Radar never read any of this.
 import { json, need, rpc, db } from "../../../server/members.js";
 import { ready } from "../../../server/llm.js";
-import { review } from "../../../server/studio.js";
+import { on, review } from "../../../server/studio.js";
 import { sections } from "../../../site/v2/songcheck.js";
 const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i;
 const SAY = { refused: ["The reviewer could not read this draft. No review was used.", 422], busy: ["The reviewer is busy. No review was used. Try again in a minute.", 503], setup: ["The reviewer is not switched on yet. No review was used.", 501] };
 async function run({ request, env }) {
+  if (!await on(env, request.url)) return json({ error: "not found" }, 404);
   const g = await need(env, request, 2); if (g instanceof Response) return g;
   const me = { uid: g.u.id, mail: g.u.email }, no = why => json({ error: why, say: SAY[why][0] }, SAY[why][1]);
   const id = (await request.json().catch(() => null) || {}).draft_id; if (!UUID.test(id || "")) return json({ error: "bad request" }, 400);

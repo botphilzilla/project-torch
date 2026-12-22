@@ -4,6 +4,8 @@ import { findCliches, singability, count, passage, verses } from "../site/v2/son
 import { complete } from "./llm.js";
 
 export const file = async (env, url, path) => { const r = await env.ASSETS.fetch(new Request(new URL(path, url))); return r.ok ? r.json().catch(() => null) : null; };
+// Off unless V2.STUDIO in site/v2/shell.js is true: only then does scripts/studio_data.py write this file, and without it every endpoint answers 404.
+export const on = async (env, url) => !!(await file(env, url, "/d/studio.json"));
 // Monday of this week on TORCH's clock (Central)
 export const monday = (now = new Date()) => { const d = new Date(new Intl.DateTimeFormat("en-CA", { timeZone: "America/Chicago" }).format(now) + "T00:00:00Z"); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 6) % 7); return d.toISOString().slice(0, 10); };
 

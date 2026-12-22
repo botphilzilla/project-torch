@@ -161,7 +161,21 @@ def people(PJ, IDX):
     return out
 
 
+# torchcharts.com/studio
+PAGE = """<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>TORCH Songwriter Studio</title>
+<script>location.replace('/#studio')</script><meta http-equiv="refresh" content="0;url=/#studio"><link rel="canonical" href="https://torchcharts.com/"></head><body style="background:#0F172A;color:#F8FAFC;font:17px system-ui,sans-serif;padding:40px"><a style="color:#FFB800" href="/#studio">Open the Songwriter Studio</a></body></html>
+"""
+
+
 def main():
+    # One switch: V2.STUDIO in site/v2/shell.js. Off = no data, no /studio address, and the endpoints answer 404.
+    made = [SITE / "d/studio.json", SITE / "d/m2/studio.json", SITE / "d/m2/studio_people.json", SITE / "studio/index.html"]
+    if not re.search(r"^\s*STUDIO: true,", (SITE / "v2/shell.js").read_text(encoding="utf-8"), re.M):
+        for f in made:
+            f.unlink(missing_ok=True)
+        return print("studio: off (V2.STUDIO in site/v2/shell.js), nothing written")
+    made[3].parent.mkdir(exist_ok=True)
+    made[3].write_text(PAGE, encoding="utf-8")
     S = rd(SITE / "scripture.json")
     D = rd(SITE / "data.json")
     if not S or not D or not (SITE / "d").exists():
