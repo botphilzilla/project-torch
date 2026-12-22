@@ -323,7 +323,7 @@ def gemini():
         except (OSError, ValueError):
             day = {}
         today = date.today().isoformat()
-        n = min(int(os.environ.get("FIND_GEMINI_MAX", "30")), max(0, 150 - day.get(today, 0)))
+        n = min(int(os.environ.get("FIND_GEMINI_MAX", "30")), max(0, int(os.environ.get("FIND_DAY_MAX", "150")) - day.get(today, 0)))
         todo = todo[:n]
         dp.write_text(json.dumps({today: day.get(today, 0) + len(todo)}), encoding="utf-8")
     t0, nok, nbad = time.time(), 0, 0
