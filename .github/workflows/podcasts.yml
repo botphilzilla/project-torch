@@ -9,7 +9,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {name: "main baseline", ref: main, test: scripts/tap_test.js}
           - {name: "podcasts only", ref: podcasts-tap-test, test: scripts/pod_only.js}
     name: ${{ matrix.name }}
     steps:
