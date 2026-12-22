@@ -79,6 +79,14 @@
 "n": 3,
 "tok": 183934
 },
+"8v31eLm-fpo": {
+"at": "2026-12-22",
+"n": "skip: under 40 minutes (not a full service)"
+},
+"A46EktDE1VY": {
+"at": "2026-12-22",
+"n": "skip: under 40 minutes (not a full service)"
+},
 "AEviI0jUICo": {
 "at": "2026-12-21",
 "m": "gemini-3.1-flash-lite",
@@ -120,6 +128,18 @@
 "m": "gemini-3.1-flash-lite",
 "n": 4,
 "tok": 137861
+},
+"EQQfP37cULU": {
+"at": "2026-12-22",
+"n": "skip: under 40 minutes (not a full service)"
+},
+"EcrjLHnnwJE": {
+"at": "2026-12-22",
+"end": 1,
+"m": "gemini-3.1-flash-lite",
+"n": 5,
+"parts": 2,
+"tok": 172559
 },
 "Eh2f1v8CZMM": {
 "at": "2026-12-21",
@@ -167,11 +187,23 @@
 "at": "2026-12-21",
 "n": "skip: under 40 minutes (not a full service)"
 },
+"J93u-R2U2lw": {
+"at": "2026-12-22",
+"n": "skip: under 40 minutes (not a full service)"
+},
 "Jjp7VmRlPGg": {
 "at": "2026-12-21",
 "m": "gemini-3.1-flash-lite",
 "n": 0,
 "tok": 183781
+},
+"K0_s8-PS904": {
+"at": "2026-12-22",
+"end": 2,
+"m": "gemini-3.1-flash-lite",
+"n": 5,
+"parts": 2,
+"tok": 183977
 },
 "K8sYt_oEEHQ": {
 "at": "2026-12-21",
@@ -329,6 +361,14 @@
 "at": "2026-12-21",
 "n": "skip: not public on YouTube"
 },
+"ZC0h44tPxv8": {
+"at": "2026-12-22",
+"end": 0,
+"m": "gemini-3.1-flash-lite",
+"n": 5,
+"parts": 1,
+"tok": 137895
+},
 "ZC5Y_a_WYkE": {
 "at": "2026-12-21",
 "m": "gemini-3.1-flash-lite",
@@ -352,6 +392,10 @@
 "m": "gemini-3.1-flash-lite",
 "n": 2,
 "tok": 149672
+},
+"_QpNdKmMrtA": {
+"at": "2026-12-22",
+"n": "skip: under 40 minutes (not a full service)"
 },
 "bl1X52oVNPo": {
 "at": "2026-12-21",
@@ -449,6 +493,14 @@
 "n": 11,
 "tok": 184316
 },
+"i1YORqwXZIM": {
+"at": "2026-12-22",
+"end": 0,
+"m": "gemini-3.1-flash-lite",
+"n": 6,
+"parts": 2,
+"tok": 164872
+},
 "iNHp-vNE8V4": {
 "at": "2026-12-21",
 "m": "gemini-3.1-flash-lite",
@@ -502,6 +554,14 @@
 "m": "gemini-3.1-flash-lite",
 "n": 2,
 "tok": 183856
+},
+"nbpWekaf_SA": {
+"at": "2026-12-22",
+"n": "skip: under 40 minutes (not a full service)"
+},
+"oAASjBp8uOg": {
+"at": "2026-12-22",
+"n": "skip: under 40 minutes (not a full service)"
 },
 "oilI3MY6YkQ": {
 "at": "2026-12-21",
@@ -660,6 +720,10 @@
 "m": "gemini-3.1-flash-lite",
 "n": 9,
 "tok": 184115
+},
+"zI4z7dlJXcU": {
+"at": "2026-12-22",
+"n": "skip: under 40 minutes (not a full service)"
 },
 "zPpU0If1aaM": {
 "at": "2026-12-21",
