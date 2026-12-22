@@ -54,7 +54,8 @@ def dz(path):
 
 def feed_titles(cid):
     out = []
-    for q in (f"playlist_id=UULF{cid[2:]}", f"playlist_id=UULP{cid[2:]}", f"channel_id={cid}"):
+    import ytpause
+    for q in () if ytpause.RSS else (f"playlist_id=UULF{cid[2:]}", f"playlist_id=UULP{cid[2:]}", f"channel_id={cid}"):  # RSS paused: API only
         x = get("https://www.youtube.com/feeds/videos.xml?" + q)
         if x:
             out += [re.sub(r"&amp;", "&", t) for t in re.findall(r"<entry>.*?<title>([^<]*)</title>", x, re.S)]
@@ -215,7 +216,8 @@ def gem_cid(r):
             items = []
         if items:
             return items[0]["id"]
-    if re.search(r"youtube\.com/(@|c/|user/)", u):
+    import ytpause
+    if not ytpause.PAGES and re.search(r"youtube\.com/(@|c/|user/)", u):  # channel pages paused: API lookup above only
         x = get(u.split("?")[0])
         m = re.search(r'"(?:channelId|externalId)":"(UC[\w-]{22})"', x or "")
         if m:
@@ -313,6 +315,17 @@ def gemini():
                 review[k] = {"key": k, "artist": a["artist"], "channel_id": "", "channel_url": "", "gemini_note": r.get("note", ""), "reason": "Gemini found no channel", "src": f.name}
                 continue
             todo.append((f.name, k, r, a))
+    import ytpause
+    if ytpause.RSS:  # each check now costs YouTube API units instead of free RSS reads: at most 150 checks a day
+        dp = ROOT / "data/find_channels_day.json"
+        try:
+            day = json.loads(dp.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            day = {}
+        today = date.today().isoformat()
+        n = min(int(os.environ.get("FIND_GEMINI_MAX", "30")), max(0, 150 - day.get(today, 0)))
+        todo = todo[:n]
+        dp.write_text(json.dumps({today: day.get(today, 0) + len(todo)}), encoding="utf-8")
     t0, nok, nbad = time.time(), 0, 0
 
     def save_all():

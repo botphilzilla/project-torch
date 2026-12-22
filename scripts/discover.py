@@ -120,6 +120,9 @@ def subs_num(t):
 
 def yt_channels(name):
     """Channel results for a name: [(channel_id, title, subscribers)]."""
+    import ytpause
+    if ytpause.PAGES:  # youtube.com search pages are paused (data/youtube_pause.json); search.list costs 100 units
+        return None
     h = get("https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": name, "sp": "EgIQAg=="}))
     if not h:
         return None
@@ -134,6 +137,18 @@ def yt_channels(name):
 
 def yt_page(url):
     """(channel_id, title, subscribers) read from an official channel link, or None."""
+    import ytpause
+    if ytpause.PAGES:  # youtube.com pages are paused: channels.list instead (1 unit)
+        import ytapi
+        if not ytapi.KEY:
+            return None
+        global _YTC
+        try:
+            _YTC
+        except NameError:
+            _YTC = ytapi.Client(300)
+        got = ytapi.channel_lookup(_YTC, url)
+        return got[:3] if got else None
     h = get(url if url.startswith("http") else "https://" + url)
     if not h:
         return None

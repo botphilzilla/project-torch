@@ -5,6 +5,24 @@ P = "data/avatars.json"
 UA = {"User-Agent": "Mozilla/5.0", "Accept-Language": "en"}
 av = json.load(open(P)) if os.path.exists(P) else {}
 rows = [r for r in csv.DictReader(open("data/artists.csv", encoding="utf-8")) if r["channel_id"] and r["channel_id"] not in av]
+import sys
+sys.path.insert(0, __import__("os").path.dirname(__file__))
+import ytpause  # noqa: E402
+if ytpause.PAGES:  # channel pages paused: channels.list, 50 channels a unit
+    import ytapi
+    C = ytapi.Client(100)
+    ids = [r["channel_id"] for r in rows]
+    for n in range(0, len(ids), 50):
+        r = C.call("channels", part="snippet", id=",".join(ids[n:n + 50]), maxResults=50)
+        if r is None:
+            break
+        for it in r.get("items", []):
+            th = (it["snippet"].get("thumbnails", {}).get("high") or {}).get("url", "")
+            m = re.search(r"yt3\.(?:googleusercontent|ggpht)\.com/([^=]+)", th)
+            av[it["id"]] = m.group(1) if m else ""
+    json.dump(av, open(P, "w"), separators=(",", ":"))
+    print(f"avatars (API): {sum(1 for v in av.values() if v)} of {len(av)} channels; {C.used} units")
+    sys.exit(0)
 
 def one(cid):
     for a in range(2):

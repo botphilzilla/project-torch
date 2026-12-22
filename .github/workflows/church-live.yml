@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p live
           if git fetch -q --depth 1 origin live; then
-            for f in state.json history.json live.json totals.json; do git show origin/live:$f > live/$f 2>/dev/null || rm -f live/$f; done
+            for f in state.json history.json live.json totals.json check.json; do git show origin/live:$f > live/$f 2>/dev/null || rm -f live/$f; done
           fi
       - name: Check which churches are live
         env:

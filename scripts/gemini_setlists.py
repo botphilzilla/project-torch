@@ -15,6 +15,8 @@ Free checks first, so Gemini is only paid for when needed:
 
 Needs GEMINI_API_KEY and YOUTUBE_API_KEY. Usage: python scripts/gemini_setlists.py <live folder> [video id ...]
 """
+import sys as _s, os as _o
+_s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
 import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -150,6 +152,9 @@ def tidy(t):
 
 
 def main():
+    import ytpause
+    if ytpause.GEMINI_VIDEO:
+        return ytpause.note("Gemini church setlists (reads YouTube videos)")
     if not GKEY or not YKEY:
         print("gemini setlists: no GEMINI_API_KEY / YOUTUBE_API_KEY, skipped")
         return

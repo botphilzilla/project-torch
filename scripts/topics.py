@@ -38,6 +38,9 @@ def topic_titles(cid):
 
 
 def main():
+    import ytpause
+    if ytpause.RSS:  # this lookup only works through RSS feeds
+        return ytpause.note("topic channel lookup")
     arts = [r for r in csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8")) if r["channel_id"] and not r.get("hub")]
     old = {r["key"]: r for r in csv.DictReader(open(OUT, encoding="utf-8"))} if OUT.exists() else {}
     snaps = sorted((ROOT / "data/snapshots").glob("*.json"))

@@ -19,10 +19,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 API = "https://www.googleapis.com/youtube/v3/"
-BUDGET = 6000  # the nightly job spends ~2,800 before this; leaves ~1,200 a day for church_live.py (~100-450/day) and the rest
+BUDGET = int(os.environ.get("ALLVIDEOS_BUDGET", "6000"))  # the nightly job spends ~2,800 before this; leaves ~1,200 a day for church_live.py (~100-450/day) and the rest
 MAXV = 5000  # newest videos kept for the very largest channels
 OUT = ROOT / "site/videos"
 lock = threading.Lock()
+KIDS = []  # videos.list answers, for the Made for Kids list (ytapi.note_kids); status costs no extra quota
 used = 0
 dead = False
 
@@ -77,9 +78,10 @@ def channel(cid):
             break
     vids = []
     for n in range(0, len(ids), 50):
-        r = call("videos", part="snippet,statistics,contentDetails", id=",".join(ids[n:n + 50]), maxResults=50)
+        r = call("videos", part="snippet,statistics,contentDetails,status", id=",".join(ids[n:n + 50]), maxResults=50)
         if r is None:
             return None
+        KIDS.extend({"id": x["id"], "status": {"madeForKids": (x.get("status") or {}).get("madeForKids")}} for x in r.get("items", []) if "madeForKids" in (x.get("status") or {}))
         for v in r.get("items", []):
             vids.append({"id": v["id"], "t": v["snippet"]["title"][:110], "p": v["snippet"]["publishedAt"][:10],
                          "v": int(v.get("statistics", {}).get("viewCount", 0)), "d": secs(v["contentDetails"].get("duration"))})
@@ -123,11 +125,12 @@ def views(ids):
     out, answered = {}, set()
     for n in range(0, len(ids), 50):
         batch = ids[n:n + 50]
-        r = call("videos", part="statistics", id=",".join(batch), maxResults=50)
+        r = call("videos", part="statistics,status", id=",".join(batch), maxResults=50)
         if r is None:
             return None
         if "items" not in r:
             continue
+        KIDS.extend({"id": x["id"], "status": {"madeForKids": (x.get("status") or {}).get("madeForKids")}} for x in r["items"] if "madeForKids" in (x.get("status") or {}))
         answered.update(batch)
         for v in r["items"]:
             out[v["id"]] = int(v.get("statistics", {}).get("viewCount", 0))
@@ -228,6 +231,9 @@ def main():
     due = [p for p in allp if p[0] in state and days_since(state[p[0]], today) >= FULL_DAYS[p[2]]]
     due.sort(key=lambda p: state.get(p[0], ""))
     full(due)
+    import ytapi
+    mk = ytapi.note_kids(KIDS)
+    print(f"allvideos: {len(mk)} videos marked Made for Kids (never embedded on TORCH)")
     sp.write_text(json.dumps(state, separators=(",", ":")), encoding="utf-8")
     vp.write_text(json.dumps(vstate, separators=(",", ":")), encoding="utf-8")
     left = sum(1 for p in allp if p[0] not in state)

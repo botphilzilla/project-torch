@@ -49,12 +49,17 @@ jobs:
         run: python scripts/discover.py || echo "artist discovery failed"
       - name: Take this week's snapshot
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only && !inputs.no_views)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          FETCH_BUDGET: "2900"  # RSS paused (data/youtube_pause.json): channel upload lists through the API
         run: |
           python scripts/topics.py || echo "topic channel lookup failed"
           python scripts/find_channels.py --apply || echo "channel apply failed"
           python scripts/resolve.py && python scripts/fetch.py
       - name: Look up new artist photos
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/avatars.py && python scripts/countries.py && python scripts/socials.py
       - name: Churches and songs from setlist reports Philip shares (data/church_report.csv, videos checked first)
         env:
@@ -78,7 +83,14 @@ jobs:
         if: github.event_name != 'push' && !inputs.no_views
         env:
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          ALLVIDEOS_BUDGET: "4300"  # was 6000; the API snapshot above now uses ~2,600 (RSS paused)
         run: python scripts/allvideos.py
+      - name: Today's views for the snapshot (API snapshot only; from the lists above, the rest by videos.list)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only && !inputs.no_views)
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          VIEWS_BUDGET: "700"
+        run: python scripts/fetch.py --views
       - name: Save the full video lists to the videos branch
         if: github.event_name != 'push' && !inputs.no_views
         env:
@@ -233,6 +245,7 @@ jobs:
         run: python scripts/seo.py || echo "seo pages failed"
       - name: Small per-page data files, then the first songs placed in the page (deploy only, not saved to the repo)
         run: |
+          cp data/made_for_kids.json site/mfk.json  # Made for Kids videos: the site never embeds these
           python scripts/v2_data.py
           python scripts/first_paint.py || echo "first paint skipped"
           python scripts/shard.py --deploy  # fewer files: warns at 18,000, stops at Cloudflare's 20,000

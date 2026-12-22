@@ -5,6 +5,10 @@ from pathlib import Path
 P = Path(__file__).resolve().parent.parent / "data/artists.csv"
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept-Language": "en"}
 rows = list(csv.DictReader(open(P, encoding="utf-8")))
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ytapi  # noqa: E402
+API = ytapi.Client(200)
 done = 0
 for r in rows:
     url = r.get("channel_url", "")
@@ -14,6 +18,14 @@ for r in rows:
     if m:
         r["channel_id"] = m.group(1)
         done += 1
+        continue
+    import ytpause
+    if ytpause.PAGES:  # youtube.com pages paused: ask the Data API (channels.list, 1 unit)
+        import ytapi
+        got = ytapi.channel_lookup(API, url) if ytapi.KEY else None
+        if got:
+            r["channel_id"] = got[0]
+            done += 1
         continue
     for a in range(2):
         try:
