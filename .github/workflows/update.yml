@@ -224,6 +224,11 @@ jobs:
           if [ -n "$ONESIGNAL_APP_ID" ]; then sed -i "s/const ONESIGNAL_APP_ID='';/const ONESIGNAL_APP_ID='${ONESIGNAL_APP_ID}';/" site/index.html; fi
       - name: SEO pages and sitemap (built for the deploy only, not saved to the repo)
         run: python scripts/seo.py || echo "seo pages failed"
+      - name: Small per-page data files, then the first songs placed in the page (deploy only, not saved to the repo)
+        run: |
+          python scripts/v2_data.py
+          python scripts/first_paint.py || echo "first paint skipped"
+          python scripts/shard.py --deploy  # fewer files: warns at 18,000, stops at Cloudflare's 20,000
       # GitHub Pages deploys were removed Dec 22 (Philip got "Failed to deploy to github-pages" emails): torchcharts.com
       # is served by Cloudflare Pages only. The old github.io address keeps its last deploy (a redirect to torchcharts.com).
       - name: Deploy to Cloudflare Pages (once CLOUDFLARE_API_TOKEN is saved)

@@ -32,7 +32,7 @@ RESERVED = {"seo", "app", "p", "artists", "disco", "videos", "brand", "beta", "r
             "events", "news", "song", "songs", "artist", "album", "albums", "search", "about", "contact", "submit", "promote",
             "account", "torchbearer", "feed", "tip", "videos", "lyrics", "shorts", "producers", "rising", "new", "pulse",
             "buzz", "podcasts", "versus", "compare", "admin", "index", "sitemap", "robots", "llms", "favicon", "manifest",
-            "checkout", "campaign", "countries", "insight", "thanks", "symbols", "churchsongs", "topic", "home", "api", "cdn-cgi", "privacy", "terms"}
+            "magazine", "insights", "radar", "archive", "watchlist", "workspace", "pro", "pew", "why", "countdown", "degrees", "scripture-map", "first", "d", "v2", "checkout", "campaign", "countries", "insight", "thanks", "symbols", "churchsongs", "topic", "home", "api", "cdn-cgi", "privacy", "terms"}
 VERSION_TAGS = ["live", "acoustic", "remix", "radio-edit", "extended", "reprise", "instrumental", "lyric", "visualizer",
                 "spanish", "espanol", "piano", "demo", "cover", "audio", "performance", "session", "medley", "karaoke"]
 
@@ -183,8 +183,20 @@ def main():
                            ("churches", "churches", "Churches on TORCH"), ("creators", "creators", "Christian YouTube creators"),
                            ("media", "media", "Top Christian media outlets"), ("labels", "labels", "Christian record labels"),
                            ("hymns", "hymns", "Classic hymns: words and every version"), ("bible", "bible", "The Bible on TORCH (KJV)"),
-                           ("podcasts", "podcasts", "Top Christian podcasts"), ("about", "about", "About TORCH")]:
+                           ("podcasts", "podcasts", "Top Christian podcasts"), ("insights", "insights", "TORCH Insights: who Christian music is reaching today"),
+                           ("radar", "radar", "Radar: Christian artists breaking out now"), ("compare", "compare", "Compare Christian artists and songs"),
+                           ("countdown", "countdown", "Countdown to a Million: songs about to hit a milestone"), ("scripture-map", "scripture-map", "The Scripture Map: which books of the Bible people are hearing"),
+                           ("pew", "pew", "Pew to Playlist: songs churches sing and songs people play"), ("degrees", "degrees", "Six Degrees of TORCH: connect any two Christian artists"),
+                           ("magazine", "magazine", "TORCH Magazine: stories from the charts"), ("about", "about", "About TORCH")]:
         add(path, {"t": "v", "h": h, "n": title}, 0.7)
+
+    # --- Magazine stories (site/v2/stories.js), public ones only
+    src = (SITE / "v2/stories.js").read_text(encoding="utf-8") if (SITE / "v2/stories.js").exists() else ""
+    q = r"'((?:[^'\\]|\\.)*)'"
+    for m in re.finditer(rf"\{{ id: {q}, status: 'live', hero_image: {q},.*?date: {q}.*? t: {q}, dek: {q}", src):
+        sid, img, day, t, dek = (re.sub(r"\\(.)", r"\1", x) for x in m.groups())
+        img = "img/mag/" + (img or f"{sid}-card.png")
+        add(f"magazine/{sid}", {"t": "m", "h": f"story-{sid}", "d": {"t": t, "k": dek, "p": day, "im": img if (SITE / img).exists() else ""}}, 0.8)
 
     # --- Write shards
     rs, ks = defaultdict(dict), defaultdict(dict)
@@ -221,6 +233,13 @@ def main():
             f"- [Top artists]({BASE}charts/top-artists)"] + [f"- [Top {g} songs]({BASE}charts/{slug(g)})" for g in (data.get("songs") or {}) if g != "All"] + [
             "", "## This week's top 10 songs"] + [f"{i + 1}. [{song_name(x.get('t', ''), x.get('a', ''))} by {x.get('a', '')}]({BASE}{spath(x['k'], x['id']) or apath.get(x['k'], '')})" for i, x in enumerate(top)] + [
             "", "## This week's top 10 artists"] + [f"{i + 1}. [{x.get('a', '')}]({BASE}{apath.get(x['k'], '')}) ({x.get('g', '')})" for i, x in enumerate(toa)] + [
+            "", "## How the numbers work", "- Ranks: YouTube views gained in the period, counted the same way for everyone. Paying never changes a rank.",
+            "- Momentum and TORCH Score are TORCH's own measures. Momentum is today's views against the artist's own recent average, on the same videos both days.",
+            "- Churches are never ranked. Song counts from church services say how many tracked churches sang a song.",
+            "- When citing TORCH, name the chart and its date, for example: TORCH Hot 100, week of " + str(data.get("asof", today)) + ".",
+            "", "## Data stories and tools", f"- [Insights]({BASE}insights): genre share, movers, milestones", f"- [Radar]({BASE}radar): artists growing faster than their own normal",
+            f"- [Countdown to a Million]({BASE}countdown): songs closing in on a view milestone", f"- [The Scripture Map]({BASE}scripture-map): listening tied to each of the 66 books",
+            f"- [Pew to Playlist]({BASE}pew): songs churches sing against songs people play", f"- [Compare]({BASE}compare): artists and songs side by side", f"- [Six Degrees of TORCH]({BASE}degrees): how two artists connect",
             "", "## More", f"- [Events]({BASE}events)", f"- [News]({BASE}news)", f"- [New releases]({BASE}new)", f"- [Hymns]({BASE}hymns)",
             f"- [Record labels]({BASE}labels)", f"- [Churches]({BASE}churches)", f"- [About TORCH]({BASE}about)", ""]
     (SITE / "llms.txt").write_text("\n".join(llms), encoding="utf-8")

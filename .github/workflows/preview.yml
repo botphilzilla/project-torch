@@ -1,0 +1,58 @@
+name: V2 preview
+# Private preview of the V2 redesign. Runs only on redesign/v2-preview and deploys to a Cloudflare Pages *preview*
+# branch, never to main, so torchcharts.com is not touched.
+on:
+  push:
+    branches: [redesign/v2-preview]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v2-preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/redesign/v2-preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      URL: https://v2-preview.torchcharts.pages.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the site from saved data
+        run: bash scripts/build_preview.sh --deploy
+      - name: iPhone tap test in WebKit, behind a copy of the lock with a throwaway passphrase (nothing deploys if a tap does nothing)
+        run: |
+          export PASS=$(openssl rand -hex 16)
+          python3 - <<'PY'
+          import hashlib, os, re
+          s = open("preview/_middleware.js").read()
+          salt = os.urandom(16)
+          proof = hashlib.pbkdf2_hmac("sha256", os.environ["PASS"].encode(), salt, 10000, 32).hex()
+          s = re.sub(r'SALT = "\w+", CHECK = "\w+"', f'SALT = "{salt.hex()}", CHECK = "{hashlib.sha256(proof.encode()).hexdigest()}"', s, count=1)
+          open("functions/_middleware.js", "w").write(s)
+          PY
+          mkdir -p /tmp/t && npm i --silent --prefix /tmp/t playwright@1.63.0 wrangler@4 && /tmp/t/node_modules/.bin/playwright install --with-deps webkit > /tmp/pw.log 2>&1 || { tail -20 /tmp/pw.log; exit 1; }
+          /tmp/t/node_modules/.bin/wrangler pages dev site --port 8130 --ip 127.0.0.1 --compatibility-date=2026-01-01 > /tmp/wr.log 2>&1 &
+          for i in $(seq 40); do curl -s -o /dev/null http://localhost:8130/ && break; sleep 1; done
+          URL=http://localhost:8130 PW=/tmp/t/node_modules/playwright node scripts/tap_test.js || { tail -20 /tmp/wr.log; exit 1; }
+          kill %1; rm -f functions/_middleware.js
+      - name: Lock the preview with a passphrase
+        run: cp preview/_middleware.js functions/_middleware.js
+      - name: Deploy to the preview address
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: fb5856b6d3ca7ff1900f2a56e5758aab
+          command: pages deploy site --project-name=torchcharts --branch=v2-preview --commit-dirty=true
+      - name: Check that nothing opens without the passphrase
+        run: |
+          sleep 15; bad=0
+          for p in / /d/core.json /v2/shell.js /data.json /artists/skillet.json; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' "$URL$p"); echo "$c $p"
+            case "$c" in 401|302|403) ;; *) bad=1 ;; esac
+          done
+          [ $bad = 0 ] || { echo "::error::The preview is reachable without the passphrase"; exit 1; }
