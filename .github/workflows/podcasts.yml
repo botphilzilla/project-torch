@@ -10,7 +10,8 @@ jobs:
       matrix:
         include:
           - {name: safari old, pw: 1.44.0, ref: main}
-          - {name: before the fix, pw: 1.44.0, ref: 62bbfc00}
+          - {name: safari new, pw: 1.63.0, ref: main}
+          - {name: before the fix, pw: 1.44.0, ref: 62bbfc000a735e5bf392ec9e4c0c8739e112199a}
     name: ${{ matrix.name }}
     steps:
       - uses: actions/checkout@v4
