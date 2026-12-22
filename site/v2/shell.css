@@ -107,3 +107,4 @@ body.v2pv{padding-bottom:58px}
 /* the older chart filters (rising, new, videos, lyrics): one line that scrolls sideways, like the V2 charts */
 #ctl{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;height:62px;padding:12px 0 8px;gap:8px 18px}#ctl::-webkit-scrollbar{display:none}#ctl .pills,#ctl .src{flex-wrap:nowrap;flex:none}#ctl .pills:empty{display:none}#ctl .pill{white-space:nowrap}#ctl #genres{order:1}#ctl #regions{order:2}#ctl #srcp{order:3}
 @media(max-width:760px){.hx-trend{min-height:42px}}
+.brk{background:#A81538!important;color:#fff!important}.cr .t p a{text-decoration:underline;text-decoration-color:rgba(255,255,255,.28);text-underline-offset:3px}
