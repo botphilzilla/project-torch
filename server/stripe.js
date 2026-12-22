@@ -4,7 +4,7 @@ const VERSION = "2026-12-16.endive"; // sent with every call, so a change in the
 export const PLANS = { fan_m: 1, fan_y: 1, pro_m: 2, pro_y: 2, team_m: 3, team_y: 3 };
 // The sandbox's own prices, used only with a test key, so the preview needs no price settings. Price ids are not secret.
 const TEST_PRICES = { fan_m: "price_1UpP7m11cXz2oDJFrDdISnsA", fan_y: "price_1UpP7n11cXz2oDJFKXDHNNXh", pro_m: "price_1UpP7n11cXz2oDJFmBJiBe99", pro_y: "price_1UpP7o11cXz2oDJF15lRNYlD", team_m: "price_1UpP7p11cXz2oDJFgNZG7Unw", team_y: "price_1UpP7p11cXz2oDJFl2Ac4bNF" };
-const testKey = env => /^(sk|rk)_test_/.test(env.STRIPE_SECRET_KEY || "");
+export const testKey = env => /^(sk|rk)_test_/.test(env.STRIPE_SECRET_KEY || "");
 export const priceOf = (env, plan) => PLANS[plan] ? env["STRIPE_PRICE_" + plan.toUpperCase()] || (testKey(env) ? TEST_PRICES[plan] : "") : "";
 export const planOf = (env, price) => Object.keys(PLANS).find(p => price && priceOf(env, p) === price) || "";
 export async function stripe(env, path, form, once) {

@@ -4,7 +4,7 @@
 // Events to switch on in Stripe: checkout.session.completed, customer.subscription.created / updated / deleted / paused / resumed,
 // invoice.paid, invoice.payment_failed, charge.refunded, charge.dispute.created.
 import { json, db } from "../../server/members.js";
-import { stripe, verify, toRow, alive, stopped, subOfPayment, subOfInvoice } from "../../server/stripe.js";
+import { stripe, verify, toRow, alive, stopped, subOfPayment, subOfInvoice, testKey } from "../../server/stripe.js";
 export async function onRequestPost({ request, env }) {
   if (!env.STRIPE_WEBHOOK_SECRET || !env.STRIPE_SECRET_KEY || !env.SUPABASE_SECRET_KEY) return json({ error: "not set up" }, 501);
   const raw = await request.text(), ev = await verify(env.STRIPE_WEBHOOK_SECRET, request.headers.get("stripe-signature"), raw).catch(() => null);
@@ -23,6 +23,9 @@ export async function onRequestPost({ request, env }) {
     if (alive(row.status) && (stop || (same && stopped(old.status) && Date.parse(old.current_period_end) === Date.parse(row.current_period_end)))) row.status = stop || old.status;
     if (!row.tier) delete row.tier;
     await db(env, "memberships?on_conflict=user_id", { method: "POST", headers: { prefer: "resolution=merge-duplicates,return=minimal" }, body: JSON.stringify(row) });
+    // Founding numbers are for real payments: the database hands one out when a paid row is saved, so a test payment gives it straight back.
+    // Only one made in the last ten minutes, never the number of a real member who tries the test checkout.
+    if (testKey(env)) await db(env, `member_badges?user_id=eq.${encodeURIComponent(row.user_id)}&created_at=gt.${new Date(Date.now() - 6e5).toISOString()}`, { method: "DELETE", headers: { prefer: "return=minimal" } });
     return json({ ok: true });
   } catch (e) { console.log(ev.type, e.message); return json({ error: "try again" }, 500); }
 }

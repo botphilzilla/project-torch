@@ -119,3 +119,10 @@ test("a double tap on a plan reuses one checkout; another plan gets its own", as
     assert.ok(k[0]); assert.equal(k[0], k[1]); assert.notEqual(k[0], k[2]);
   } finally { Date.now = now; }
 });
+test("a Stripe test payment gives its founding number back, a real one keeps it", async () => {
+  for (const [key, n] of [["sk_test_x", 1], ["sk_live_x", 0]]) {
+    const log = fake((u, o) => u.includes("stripe.com") ? sub() : o.method ? undefined : []), was = E.STRIPE_SECRET_KEY; E.STRIPE_SECRET_KEY = key;
+    try { assert.equal((await call({ type: "customer.subscription.created", data: { object: { id: "sub_1" } } })).status, 200); } finally { E.STRIPE_SECRET_KEY = was; }
+    const del = log.filter(l => l[1].method === "DELETE"); assert.equal(del.length, n); if (n) assert.match(del[0][0], /member_badges\?user_id=eq\.u1&created_at=gt\./);
+  }
+});
