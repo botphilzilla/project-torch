@@ -61,22 +61,48 @@ def feed_titles(cid):
             out += [re.sub(r"&amp;", "&", t) for t in re.findall(r"<entry>.*?<title>([^<]*)</title>", x, re.S)]
         if len(out) >= 30:
             break
-    key = os.environ.get("YOUTUBE_API_KEY", "")
-    if not out and key and re.fullmatch(r"UC[\w-]{22}", cid or ""):
-        # YouTube's RSS feeds often answer nothing to GitHub's servers: ask the API (playlistItems, 1 quota unit)
-        x = get("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(
-            {"part": "snippet", "playlistId": "UU" + cid[2:], "maxResults": 50, "key": key}))
-        try:
-            j = json.loads(x or "{}")
-            out = [i["snippet"]["title"] for i in (j.get("items") or [])]
-            if "items" in j:  # a real answer (not a quota error): an empty channel really is empty
-                API_USED.add(cid)
-        except (ValueError, KeyError):
-            out = []
+    if not out and re.fullmatch(r"UC[\w-]{22}", cid or ""):
+        out = api_titles(cid)
     return out
 
 
-API_USED = set()
+API_USED = set()   # channels the API really answered for (an empty answer there means no public videos)
+NO_ANSWER = set()  # channels the API didn't answer (quota, errors): not rejected, checked again next run
+YT = None
+
+
+def api_titles(cid):
+    """Song titles from the channel's uploads, through the Data API (1-2 units). Topic channels sometimes have no
+    UU playlist through the API, so channels.list (videoCount + the real uploads playlist) is asked next."""
+    global YT
+    import ytapi
+    if YT is None:
+        YT = ytapi.Client(int(os.environ.get("CHANNELS_API_BUDGET", "1200")))
+    r = YT.call("playlistItems", part="snippet", playlistId="UU" + cid[2:], maxResults=50)
+    if r is None:
+        NO_ANSWER.add(cid)
+        return []
+    if r.get("items"):
+        API_USED.add(cid)
+        return [i["snippet"]["title"] for i in r["items"]]
+    c = YT.call("channels", part="statistics,contentDetails", id=cid)
+    if c is None:
+        NO_ANSWER.add(cid)
+        return []
+    it = (c.get("items") or [{}])[0]
+    up = ((it.get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads")
+    n = int((it.get("statistics") or {}).get("videoCount") or 0)
+    if up and n and up != "UU" + cid[2:]:
+        r = YT.call("playlistItems", part="snippet", playlistId=up, maxResults=50)
+        if r and r.get("items"):
+            API_USED.add(cid)
+            return [i["snippet"]["title"] for i in r["items"]]
+    if it and not n:
+        API_USED.add(cid)  # the channel exists and really has 0 videos
+    elif n:
+        NO_ANSWER.add(cid)  # has videos the API won't list: leave for a later check, don't reject
+        print(f"channel check: {cid} has {n} videos but no readable uploads list")
+    return []
 
 
 def load():
@@ -268,6 +294,8 @@ def gem_check(r, a, used):
     own.discard("")
     if not by:
         return cid, "artist not found on Deezer, check by hand", None
+    if not own and cid in NO_ANSWER:
+        return cid, "NO_ANSWER", None
     if not own:
         return cid, "channel has no public videos" + (" (API)" if cid in API_USED else ""), None
     # The Deezer artist whose songs match the channel is the right one (same-name artists are common, like Bodie)
@@ -330,12 +358,13 @@ def gemini():
             a = arts.get(k)
             if not a or a["channel_id"] or k in ok or (old.get(k) or {}).get("kind") in ("own", "topic"):
                 continue
-            if k in review and review[k].get("src") == f.name:
-                continue  # checked already (RSS paused: no free re-checks, each one costs API units)
+            if k in review and review[k].get("src") == f.name and review[k].get("reason") != "channel has no public videos":
+                continue  # checked already; "no public videos" without "(API)" came from failed reads, so it's checked once more
             if not (r.get("channel_url") or r.get("channel_id") or "").strip():
                 review[k] = {"key": k, "artist": a["artist"], "channel_id": "", "channel_url": "", "gemini_note": r.get("note", ""), "reason": "Gemini found no channel", "src": f.name}
                 continue
             todo.append((f.name, k, r, a))
+    todo.sort(key=lambda x: not x[0].startswith("found-"))  # the channel-search batches first, then old re-checks
     import ytpause
     if ytpause.RSS:  # each check now costs YouTube API units instead of free RSS reads: at most 150 checks a day
         dp = ROOT / "data/find_channels_day.json"
@@ -365,6 +394,8 @@ def gemini():
                 break
             chunk = todo[i:i + 40]
             for (src, k, r, a), (cid, why, dzid) in zip(chunk, ex.map(lambda x: gem_check(x[2], x[3], used), chunk)):
+                if why == "NO_ANSWER":
+                    continue  # the API didn't answer: checked again next run
                 if not why and cid in used:
                     why = "channel already used by another artist (or blocked)"
                 if why:
@@ -379,7 +410,7 @@ def gemini():
             save_all()
             print(f"  {i + len(chunk)}/{len(todo)} checked, {nok} verified so far")
     save_all()
-    print(f"gemini channels: {nok} verified, {nbad} sent to review, {len(todo) - nok - nbad} left for the next run; {len(ok)} verified in all")
+    print(f"gemini channels: {nok} verified, {nbad} sent to review, {len(todo) - nok - nbad} left for the next run ({len(NO_ANSWER)} unanswered by the API); {len(ok)} verified in all")
 
 
 if __name__ == "__main__":
