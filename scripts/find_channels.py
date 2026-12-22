@@ -320,6 +320,26 @@ def gem_check(r, a, used):
 DFIX = ROOT / "data/disco_fix.csv"
 
 
+def gem_group(rows, a, used):
+    """Check every candidate row of one artist. One verified channel: take it. Several: the own channel wins
+    (Philip: own first, Topic only if none); two different matching channels of the same kind = pick by hand.
+    Returns (row, (channel_id, reason, deezer id))."""
+    res = [(r, gem_check(r, a, used)) for r in rows]
+    if len(res) == 1:
+        return res[0]
+    good = [x for x in res if not x[1][1] and x[1][0] not in used]
+    if not good:
+        if any(x[1][1] == "NO_ANSWER" for x in res):
+            return rows[0], ("", "NO_ANSWER", None)
+        return res[0][0], (res[0][1][0], res[0][1][1] + f" ({len(rows)} candidates)", None)
+    if len({x[1][0] for x in good}) == 1:
+        return good[0]
+    own = [x for x in good if (x[0].get("kind") or "").lower() == "own"]
+    if len(own) == 1:
+        return own[0]
+    return good[0][0], (good[0][1][0], f"{len(good)} different channels match the artist's songs, pick by hand", None)
+
+
 def pin_disco(k, dzid):
     """Philip (Dec 21): make sure the artist's songs and albums are the same artist as the verified channel.
     If the discography came from another Deezer artist with the same name, pin the matching one in
@@ -376,6 +396,12 @@ def gemini():
                 review[k] = {"key": k, "artist": a["artist"], "channel_id": "", "channel_url": "", "gemini_note": r.get("note", ""), "reason": "Gemini found no channel", "src": f.name}
                 continue
             todo.append((f.name, k, r, a))
+    # Several rows for one artist in one file (same-name ties, or a possible own channel next to the Topic one) are
+    # checked together: one artist = one item.
+    groups = {}
+    for src, k, r, a in todo:
+        groups.setdefault((src, k), (src, k, [], a))[2].append(r)
+    todo = list(groups.values())
     todo.sort(key=lambda x: not x[0].startswith("found-"))  # the channel-search batches first, then old re-checks
     import ytpause
     if ytpause.RSS:  # each check now costs YouTube API units instead of free RSS reads: at most 150 checks a day
@@ -405,7 +431,9 @@ def gemini():
             if time.time() - t0 > MAX_SECONDS:
                 break
             chunk = todo[i:i + 40]
-            for (src, k, r, a), (cid, why, dzid) in zip(chunk, ex.map(lambda x: gem_check(x[2], x[3], used), chunk)):
+            for (src, k, _rows, a), (r, (cid, why, dzid)) in zip(chunk, ex.map(lambda x: gem_group(x[2], x[3], used), chunk)):
+                if k in ok:
+                    continue  # verified from another file in this run
                 if why == "NO_ANSWER":
                     continue  # the API didn't answer: checked again next run
                 if not why and cid in used:
