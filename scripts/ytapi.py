@@ -24,6 +24,7 @@ class Client:
             self.used += 1
         q["key"] = KEY
         url = API + path + "?" + urllib.parse.urlencode(q)
+        last = ""
         for n in range(3):
             try:
                 with urllib.request.urlopen(url, timeout=30) as r:
@@ -38,9 +39,12 @@ class Client:
                     if path == "search" or e.code != 404:
                         print(f"youtube api {path}: HTTP {e.code} {body[:200]!r}")
                     return {}
+                last = f"HTTP {e.code} {body[:200]!r}"
                 time.sleep(2 * (n + 1))
-            except Exception:  # noqa: BLE001
+            except Exception as e:  # noqa: BLE001
+                last = repr(e)[:200]
                 time.sleep(2 * (n + 1))
+        print(f"youtube api {path}: no answer after 3 tries ({last})")
         return None
 
     def uploads(self, cid, kind="UU", n=15):
