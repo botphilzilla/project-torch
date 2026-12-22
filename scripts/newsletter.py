@@ -79,13 +79,21 @@ def main():
             break
     shows = "".join(f'<tr><td style="padding:7px 0;font:14px Arial,sans-serif;color:#f1f5f9"><a href="{E(e["u"])}" style="color:#ffffff;font-weight:700;text-decoration:none">{E(e["a"])}</a>'
                     f'<br><span style="color:#94a3b8">{E(e["d"])} · {E(", ".join(x for x in (e.get("v"), e.get("c"), e.get("r")) if x))}</span></td></tr>' for e in ev)
+    # The Archive Drop (Philip, Dec 21): three in-stock vintage pieces from jesusvintage.com (site/archive.json, scripts/archive_drop.py)
+    utm = "?utm_source=torchcharts&utm_medium=email&utm_campaign=archive_drop"
+    drop = "".join(
+        f'<tr><td style="padding:8px 10px 8px 0;width:96px"><a href="https://jesusvintage.com/products/{E(p["h"])}{utm}"><img src="{E(p["img"])}{"&" if "?" in p["img"] else "?"}width=192" width="96" height="96" alt="" style="border-radius:6px;display:block;background:#ffffff"></a></td>'
+        f'<td style="padding:8px 0;font:14px Arial,sans-serif;color:#f1f5f9"><a href="https://jesusvintage.com/products/{E(p["h"])}{utm}" style="color:#ffffff;font-weight:700;text-decoration:none">{E(p["t"])}</a><br>'
+        f'<span style="color:#94a3b8">${E(str(p["p"]))}{(" · Size " + E(p["sz"])) if p.get("sz") else ""}{" · 1 of 1" if "1 of 1" in (p.get("bd") or []) else ""}</span></td></tr>'
+        for p in (load("site/archive.json", {}).get("items") or [])[:3])
     no1 = hot[0] if hot else None
     hero = (f'<tr><td style="padding:10px 0"><a href="{E(song_url(no1))}"><img src="https://i.ytimg.com/vi/{no1["id"]}/hqdefault.jpg" width="560" alt="" style="width:100%;max-width:560px;border-radius:12px;display:block"></a>'
             f'<p style="margin:12px 0 0;font:700 13px Arial,sans-serif;color:#FF6600;letter-spacing:1px">NO. 1 THIS WEEK</p>'
             f'<p style="margin:4px 0 0;font:800 26px Arial,sans-serif;color:#ffffff">{E(name(no1))}</p><p style="margin:2px 0 0;font:16px Arial,sans-serif;color:#cbd5e1">{E(no1["a"])}</p></td></tr>') if no1 else ""
     body = (hero + section("Torch Hot 100: the top 10", top) + (section("Biggest climbers", climbers) if climbers else "")
             + (section("New releases", fresh) if fresh else "") + (section("In the news", news) if news else "")
-            + (section("Upcoming shows", shows) if shows else ""))
+            + (section("Upcoming shows", shows) if shows else "")
+            + (section("The Archive Drop · jesusvintage.com", drop) if drop else ""))
     page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>The weekly TORCH email · {E(week)}</title></head>
 <body style="margin:0;background:#0F172A"><table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#0F172A"><tr><td align="center" style="padding:24px 14px">

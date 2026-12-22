@@ -19,7 +19,7 @@
 <meta name="claude:search" content="Beta website for Project Torch, a Christian music chart that ranks songs and artists across hip-hop, worship, CCM, gospel, rock and more by YouTube views. Visitors switch between song charts, top artists and new releases, and filter by genre and sub-genre. Bold flame-orange header over a clean chart list, like a Billboard chart page.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,500..800&family=IBM+Plex+Mono:wght@500;600&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#15121a,#f3eff2);--mute:light-dark(#5d5866,#b3adb8);--line:light-dark(#e7e3ea,#2b2730);--card:light-dark(#f6f3f7,#1c1920);--flame:#ff4f17;--flame2:light-dark(#c2310a,#ff7a4d);--link:light-dark(#2340d8,#8fa4ff);--up:light-dark(#0a7d4f,#3ddc97);--down:light-dark(#c2310a,#ff8a7a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -140,20 +140,18 @@ svg circle:has(title){cursor:pointer;transition:r .12s}svg circle.gon{r:6;stroke
 </div>
 </header>
 <div class="wrap">
-<div class="hero" id="hero">
-<div>
-<span class="eyebrow"><b></b>Live · updated nightly</span>
-<h1>The pulse of <span>Christian music</span> and media.</h1>
-<p>Real charts from real views. Every genre, every country, plus the outlets, creators and churches shaping the culture.</p>
-<div class="cta"><a class="btn p" href="#songs">See the Hot 100 →</a><a class="btn g" href="#countries">Explore the world</a></div>
-<div class="stats">
-<div><b id="s-art">–</b><span>artists</span></div>
-<div><b id="s-ch">–</b><span>channels tracked</span></div>
-<div><b id="s-vid">–</b><span>videos counted</span></div>
+<div class="hx" id="hero">
+<div class="hx-tick" aria-label="Live highlights from TORCH"><span class="hx-live"><i></i>LIVE</span><div class="hx-tk" id="hxtk"><div class="hx-tkr" style="animation:none"><span><span class="hx-sk" style="width:210px;height:10px"></span></span><span><span class="hx-sk" style="width:210px;height:10px"></span></span><span><span class="hx-sk" style="width:210px;height:10px"></span></span><span><span class="hx-sk" style="width:210px;height:10px"></span></span><span><span class="hx-sk" style="width:210px;height:10px"></span></span></div></div></div>
+<div class="hx-hero">
+<div class="hx-head"><span class="hx-eye"><i></i><span id="hxeye">Live data · Updated nightly</span></span>
+<h1>The charts Christian music <em>never had.</em></h1>
+<p class="hx-lede"><b id="s-art">–</b> artists. <b id="s-vid">–</b> videos. <b id="s-ch">–</b> channels. Ranked every night by real YouTube views<span class="hx-lx">, in every genre and country, with the labels, producers, creators and churches moving the culture</span>.</p></div>
+<div class="hx-find"><form class="hx-search" id="hxs" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg><input id="hxq" type="search" placeholder="Search artists, songs, churches, verses…" aria-label="Search all of TORCH" autocomplete="off" enterkeyhint="search"><button type="submit" data-track="hero_search">Search</button></form><div class="hx-trend" id="hxtrend"></div></div>
+<div class="hx-spotw"><a class="hx-spot" id="hxspot" href="#artists" data-track="hero_spotlight"><span class="hx-sk" style="width:84px;height:84px;border-radius:50%"></span><span><span class="hx-sk" style="height:12px;width:170px"></span><span class="hx-sk" style="height:26px;width:230px;margin-top:10px"></span></span></a></div>
+<section class="hx-top5" id="hxtop" aria-label="The Top 5 right now"><div class="hx-t5h"><div><span class="hx-kick">Loading the chart</span><h2>The Top 5 right now</h2></div><div class="hx-seg" aria-hidden="true"><button type="button" tabindex="-1" aria-selected="true">Songs</button><button type="button" tabindex="-1">Artists</button></div></div><div class="hx-t5s"><span>Ranked by views gained since yesterday</span><span class="hx-sk" style="width:92px;height:30px;flex:none"></span></div><ol class="hx-t5"><li><div class="ph"><span class="hx-sk" style="width:26px;height:30px"></span><span class="hx-sk" style="width:100%;aspect-ratio:16/9"></span><span><span class="hx-sk" style="height:13px;width:70%"></span><span class="hx-sk" style="height:11px;width:40%;margin-top:7px"></span></span><span class="hx-sk" style="width:44px;height:14px"></span></div></li><li><div class="ph"><span class="hx-sk" style="width:26px;height:30px"></span><span class="hx-sk" style="width:100%;aspect-ratio:16/9"></span><span><span class="hx-sk" style="height:13px;width:70%"></span><span class="hx-sk" style="height:11px;width:40%;margin-top:7px"></span></span><span class="hx-sk" style="width:44px;height:14px"></span></div></li><li><div class="ph"><span class="hx-sk" style="width:26px;height:30px"></span><span class="hx-sk" style="width:100%;aspect-ratio:16/9"></span><span><span class="hx-sk" style="height:13px;width:70%"></span><span class="hx-sk" style="height:11px;width:40%;margin-top:7px"></span></span><span class="hx-sk" style="width:44px;height:14px"></span></div></li><li><div class="ph"><span class="hx-sk" style="width:26px;height:30px"></span><span class="hx-sk" style="width:100%;aspect-ratio:16/9"></span><span><span class="hx-sk" style="height:13px;width:70%"></span><span class="hx-sk" style="height:11px;width:40%;margin-top:7px"></span></span><span class="hx-sk" style="width:44px;height:14px"></span></div></li><li><div class="ph"><span class="hx-sk" style="width:26px;height:30px"></span><span class="hx-sk" style="width:100%;aspect-ratio:16/9"></span><span><span class="hx-sk" style="height:13px;width:70%"></span><span class="hx-sk" style="height:11px;width:40%;margin-top:7px"></span></span><span class="hx-sk" style="width:44px;height:14px"></span></div></li></ol><span class="hx-btn" style="opacity:.35" aria-hidden="true">View Full Chart →</span></section>
 </div>
 </div>
-<a class="no1" id="no1" href="#songs"><img class="cover" id="n1i" alt="" hidden><div class="c"><div class="k">No. 1 this week · all genres</div><div class="big">01</div><h2 id="n1t">Loading…</h2><div class="by" id="n1a"></div><div class="m" id="n1m"></div></div></a>
-</div>
+<script>(function(){var h=location.hash.slice(1)||(window.TORCH_ROUTE||"");if(h&&h!=="home")document.getElementById("hero").hidden=true})()</script>
 </div>
 <nav class="tabs" aria-label="Quick menu"><a href="#home" data-t="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11 12 4l9 7v9H3z"/></svg>Home</a><a href="#songs" data-t="songs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Charts</a><a href="#search" data-t="search" id="tsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4-4"/></svg>Search</a><a href="#feed" data-t="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10 21a2 2 0 0 0 4 0"/></svg>My TORCH</a><a href="#more" data-t="more" id="tmore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</a></nav>
 
@@ -352,7 +350,7 @@ body:has(#ctot) #fbk{bottom:calc(196px + env(safe-area-inset-bottom))}@media(max
 </main>
 <footer class="wrap">
 <form class="nlf" id="nlf"><div><b>✉️ The weekly TORCH email</b><span>The new chart, biggest movers, new releases, news and shows. Every Friday, free.</span></div><input type="email" name="e" required placeholder="Your email" aria-label="Your email" autocomplete="email"><button class="btn p">Sign up</button><p class="note" id="nlm"></p></form>
-<p><b>How the charts rank.</b> The chart week runs Friday to Thursday, the same as the music industry, so each week starts on New Music Friday. Every Thursday at 9 PM Central, before that week's new songs come out, the site takes a snapshot of each tracked artist's latest YouTube uploads, and the new chart goes up that night. Songs are ranked by views gained that week; top artists by views gained across all their songs. Shorts, podcasts, interviews, livestreams and reaction videos are left out.</p>
+<p id="hxmethod"><b>How the charts rank.</b> The chart week runs Friday to Thursday, the same as the music industry, so each week starts on New Music Friday. Every Thursday at 9 PM Central, before that week's new songs come out, the site takes a snapshot of each tracked artist's latest YouTube uploads, and the new chart goes up that night. Songs are ranked by views gained that week; top artists by views gained across all their songs. Shorts, podcasts, interviews, livestreams and reaction videos are left out.</p>
 <p>Chart week: <span id="asof"></span>. Genres are TORCH's own tags, set from labels, awards, radio and our editors (not YouTube categories). They are automatic in this beta, so a few artists may sit in the wrong lane.</p>
 <p>Paid placements are always labeled Promoted and never change a chart position.</p>
 <p class="fol" id="pushp" hidden><button type="button" class="btn g" onclick="pushAsk(this)">🔔 Get alerts</button> <span class="note">Browser alerts when the new chart drops on Thursday night and when an artist you follow posts a new song.</span></p>
@@ -405,7 +403,7 @@ const GEM={'All':'🔥','Hip-Hop':'🎤','Praise & Worship':'🙌','CCM / Pop':'
 const JLY={English:'Jesus loves you',Portuguese:'Jesus te ama',Spanish:'Jesús te ama',German:'Jesus liebt dich',French:'Jésus t’aime',Swedish:'Jesus älskar dig',Dutch:'Jezus houdt van jou',Finnish:'Jeesus rakastaa sinua',Norwegian:'Jesus elsker deg',Polish:'Jezus cię kocha',Italian:'Gesù ti ama',Korean:'예수님은 당신을 사랑합니다',Indonesian:'Yesus mengasihimu',Japanese:'イエスはあなたを愛しています',Chinese:'耶稣爱你',Russian:'Иисус любит тебя',Arabic:'يسوع يحبك',Romanian:'Isus te iubește',Danish:'Jesus elsker dig',Ukrainian:'Ісус любить тебе',Czech:'Ježíš tě miluje',Hungarian:'Jézus szeret téged',Hindi:'यीशु तुमसे प्यार करता है',Swahili:'Yesu anakupenda',Kinyarwanda:'Yesu agukunda',Yoruba:'Jésù fẹ́ràn rẹ',Tagalog:'Mahal ka ni Hesus',Afrikaans:'Jesus is lief vir jou',Zulu:'UJesu uyakuthanda',Hebrew:'ישוע אוהב אותך',Greek:'Ο Ιησούς σε αγαπά',Turkish:'İsa seni seviyor',Vietnamese:'Chúa Giê-xu yêu bạn',Thai:'พระเยซูทรงรักคุณ'};
 function pills(){
   const pe=document.getElementById('periods');const PS=D.periods||{};
-  pe.innerHTML=(st.v==='songs'||st.v==='artists')?`<span class="lbl">Period</span> `+(AT()?[['week','All-Time'],['day','Daily'],['wk','Weekly'],['month','Monthly']]:[['day','Daily'],['week','Weekly'],['month','Monthly']]).map(([k,t])=>(k==='week'||(PS[k]&&!(AT()&&k==='day')))?`<button class="pill" aria-pressed="${st.p===k}" data-p="${k}">${t}</button>`:`<button class="pill off" disabled>${t} <span class="tag">Coming soon</span></button>`).join(''):'';
+  pe.innerHTML=(st.v==='songs'||st.v==='artists')?`<span class="lbl">Period</span> `+(AT()?[['week','All-Time'],['day','Daily'],['wk','Weekly'],['month','Monthly']]:[['day','Daily'],['week','Weekly'],['month','Monthly']]).map(([k,t])=>(k==='week'||(PS[k]&&(HOME_DAILY||!(AT()&&k==='day'))))?`<button class="pill" aria-pressed="${st.p===k}" data-p="${k}">${t}</button>`:`<button class="pill off" disabled>${t} <span class="tag">Coming soon</span></button>`).join(''):'';
   const rg=document.getElementById('regions');
   if(st.v==='promote'){rg.innerHTML=''}else rg.innerHTML=`<span class="lbl">Chart</span> `+(()=>{const all=D.regions||[];let show=st.rall?all:all.slice(0,5);if(!st.rall&&st.r!=='World'&&!show.includes(st.r))show=[...show,st.r];const b=['World',...show].map(r=>`<button class="pill" aria-pressed="${st.r===r}" data-r="${esc(r)}">${r==='World'?'🌍':(FL[r]||'')} ${esc(RN(r))}</button>`).join('');const rest=all.length-5;return b+(rest>0?`<button class="pill more-r" data-more="1" aria-expanded="${!!st.rall}">${st.rall?'− Fewer':'+ '+rest+' more'}</button>`:'')})()+((D.langs||[]).length?`<span class="rnote" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"><span class="lbl">Language</span> ${D.langs.map(l=>`<button class="pill" aria-pressed="${st.r==='lang:'+l}" data-r="lang:${esc(l)}">${esc(l)}</button>`).join('')} <a class="lk" href="#countries">All countries and languages</a></span>`:'')+(st.r!=='World'?`<span class="rnote">${st.r.startsWith('lang:')?'Artists who mainly sing in '+esc(RN(st.r)):'Artists from '+esc(RN(st.r))}. Views counted worldwide. <a class="lk" href="#${st.r.startsWith('lang:')?'language-'+encodeURIComponent(st.r.slice(5)):'country-'+encodeURIComponent(st.r)}">${esc(RN(st.r))} insights</a></span>`:'');
   const g=document.getElementById('genres');
@@ -466,14 +464,6 @@ function fresh(){
 }
 // Prices Philip approved (Dec 18). Free during launch; checkout via his Shopify when it switches on.
 const SHOP='';const P=[['Genre chart slot','One week on any genre chart, between rows','$25 a week'],['Hot 100 slot','One week on the all-genre chart','$50 a week'],['New Releases spotlight','Pinned above the release list for one week','$50 a week'],['Media chart slot','One week beside the Media, Creators or Churches charts','$25 to $50 a week'],['Home page banner','The top of the home page for one week','$100 to $250 a week'],['Release bundle','Chart slot, home banner and social shoutouts, launch week','$150 to $300']];
-function no1(){
-  const h=document.getElementById('hero');h.hidden=st.v!=='home';if(h.hidden||!D)return;
-  const H=hsel(),hg=H.hg,t=H.L[0];const el=document.getElementById('no1');if(!t)return;
-  document.querySelector('#no1 .k').textContent=(AT()?'No. 1 all-time chart · ':'No. 1 this week · ')+H.rn+(hg==='All'?'':' · '+hg);
-  const ci=document.getElementById('n1i');ci.hidden=false;ci.onerror=()=>{if(!ci.src.includes('hqdefault'))ci.src='https://i.ytimg.com/vi/'+t.id+'/hqdefault.jpg';else ci.hidden=true};ci.src='https://i.ytimg.com/vi/'+t.id+'/maxresdefault.jpg';
-  document.getElementById('n1t').textContent=songName(t);document.getElementById('n1a').textContent=t.a;
-  document.getElementById('n1m').textContent=(D.mode==='weekly'&&t.w!=null?'+'+fmt(t.w)+' views this week · ':'')+fmt(t.v)+' views';
-  el.href=SPG(t);el.removeAttribute('target')}
 const songName=x=>{const c=String(x.t).replace(/\s*[\(\[][^\)\]]*(official|video|lyric|audio|visuali|ao vivo|live|clipe)[^\)\]]*[\)\]]/ig,'').split(/\s+[-–|]\s+/);return (c.length>1&&c[0].toLowerCase().includes(String(x.a).toLowerCase().slice(0,4))?c.slice(1).join(' - '):c[0]).trim()||x.t};
 const songRow=(x,i,big,pos)=>`<li class="row${big?' t10':''}"><div class="rk">${pos||x.r||i+1}${pos?'':mv({...x,r:x.r||i+1})}</div>${thumb(x)}<div><a class="ti" href="${SPG(x)}">${esc(songName(x))}</a><div class="by"><a href="#artist-${esc(x.k)}">${esc(x.a)}</a>${FT(x)} · ${GL(x.g,x.s||x.g)}</div></div><div class="nums"><b>${GW()&&x.w!=null?'+'+fmt(x.w):fmt(x.v)}</b>${GW()&&x.w!=null?'this week':'views'}</div></li>`;
 const climb=l=>l.map((x,i)=>({...x,r:i+1})).filter(x=>x.lw&&x.lw>x.r).sort((a,b)=>(b.lw-b.r)-(a.lw-a.r)||a.r-b.r);
@@ -484,44 +474,185 @@ function hsel(){const regs=HREG();const hr=regs.includes(st.hr)?st.hr:(regs.incl
   const src=hr==='World'?D.songs:(D.rsongs[hr]||{});const hg=st.hg&&(src[st.hg]||[]).length?st.hg:'All';
   const L=(src[hg]&&src[hg].length?src[hg]:(hr==='World'?D.songs.All:[]))||[];const rn=hr==='World'?'World':(RSH[hr]||hr);
   return {hr,hg,src,L,rn,regs,title:AT()?'All-Time Chart '+rn+(hg==='All'?'':' · '+hg):hg==='All'?'Torch Hot 100 '+rn:'Torch '+hg+' Hot 50 '+rn}}
+/* ---------- Home (redesign, Dec 21): live ticker, split hero with the Top 5, What's Moving, Inside TORCH,
+   The Dispatch (stories written from chart data), The Archive Drop (jesusvintage.com) and the sign-up block.
+   Every number and name comes from data.json, home.json (scripts/home_digest.py), archive.json
+   (scripts/archive_drop.py) or the church live feed. Nothing on the page is a placeholder.
+   HOME_DAILY: until the weekly chart has its first full week, home uses the Daily chart, which has real
+   day-over-day movement. Set it to false to show the official chart only (the Daily pill goes back to Coming soon). */
+const HOME_DAILY=true;
+let HD=null,AD=null,ADR=0,HXPOD=null,HXFAN=null;
+const HDP=fetch('home.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{HD=j||{n:{}};HD.n=HD.n||{};return HD});
+const ADP=fetch('archive.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null).then(j=>{AD=j&&j.items&&j.items.length?j:null;return AD});
+/* The shop's stock, refreshed every hour on the "shop" branch (.github/workflows/archive-drop.yml). Same idea as LIVEURL. */
+const ADURL='https://raw.githubusercontent.com/botphilzilla/project-torch/shop/archive.json';
+const hxDay=()=>(HOME_DAILY&&D.mode!=='weekly'&&D.periods&&D.periods.day)||null;
+/* The chart home shows: Daily (or the weekly Hot 100 once it runs), else the all-time chart. live = it has rank moves. */
+function hxSrc(kind,hr){const P=hxDay(),rk=kind==='songs'?'rsongs':'rartists',pick=o=>o?(hr==='World'?(o[kind]||{}).All:((o[rk]||{})[hr]||{}).All):null;
+  let L=pick(P),per='day';if(!L||L.length<5){L=pick(D)||[];per='week'}
+  return {L:L.map((x,i)=>({...x,r:i+1})),per,live:per==='day'||D.mode==='weekly'}}
+const hxBig=n=>n>=1e9?(n/1e9).toFixed(1)+'B':fmt(n);
+const hxMet=(x,kind,S)=>{const g=kind==='songs'?x.w:x.sc;return S.per==='day'&&g!=null?['+'+fmt(g),'today']:S.live&&g!=null?['+'+fmt(g),'this week']:[hxBig(kind==='songs'?x.v:x.sc),'views']};
+const hxMv=(x,S)=>!S.live?'':x.lw==null?`<span class="hx-mv nw">${x.wk>1?'RE':'NEW'}</span>`:x.lw>x.r?`<span class="hx-mv u">▲ ${x.lw-x.r}</span>`:x.lw<x.r?`<span class="hx-mv d">▼ ${x.r-x.lw}</span>`:'<span class="hx-mv">—</span>';
+const hxAv=(k,s)=>{const h=D.av&&D.av[k];return h?`<img src="${AVU(h,s||240)}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''};
+const hxD=s=>{try{return new Date(String(s).slice(0,10)+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}catch(e){return s}};
+const hxYt=(id,q)=>`https://i.ytimg.com/vi/${esc(id)}/${q||'mqdefault'}.jpg`;
+const hxDz=(c,s)=>`https://e-cdns-images.dzcdn.net/images/cover/${esc(c)}/${s||250}x${s||250}-000000-80-0-0.jpg`;
+const hxGo=(S,hr,g)=>`data-hp="${S.per}"`+(hr&&hr!=='World'?` data-hr="${esc(hr)}"`:g&&g!=='All'?` data-hg="${esc(g)}"`:'');
+const hxShop=(h,c)=>'https://jesusvintage.com/'+(h?'products/'+encodeURIComponent(h):'')+'?utm_source=torchcharts&utm_medium=homepage&utm_campaign=archive_drop'+(c?'&utm_content='+c:'');
+const hxImg=(u,w)=>esc(u+(u.includes('?')?'&':'?')+'width='+w);
+/* Six pieces a day: up to two tour pieces of artists on TORCH first, then vintage pieces. The set changes each day. */
+function hxPick(items){const day=Math.floor(Date.now()/864e5),a=items.filter(x=>x.ak),v=items.filter(x=>!x.ak&&(x.bd||[]).length),b=v.length>=4?v:items.filter(x=>!x.ak),rot=(L,n)=>Array.from({length:Math.min(n,L.length)},(_,i)=>L[(day*n+i)%L.length]);const lead=[];rot(a,a.length).forEach(x=>{if(lead.length<2&&!lead.some(y=>y.ak===x.ak))lead.push(x)});return [...lead,...rot(b,6-lead.length)]}
+
+function no1(){const h=document.getElementById('hero');h.hidden=st.v!=='home';const nf=document.getElementById('nlf');if(nf)nf.style.display=st.v==='home'?'none':'';if(h.hidden||!D)return;hxHero()}
+function hxHero(){const P=hxDay(),A=hxSrc('artists','World'),q=document.getElementById('hxq');
+  if(q&&!q.dataset.ph){q.dataset.ph=1;q.placeholder=`Search ${D.counts.artists.toLocaleString()} artists, songs, churches, verses…`}
+  document.getElementById('hxeye').textContent='Live data · Updated '+hxD(P?P.asof:D.asof);
+  document.getElementById('hxtrend').innerHTML=`<span>${A.per==='day'?'Top today':'Top artists'}</span>`+A.L.slice(0,4).map(x=>`<a href="#artist-${esc(x.k)}" data-track="hero_top_artist">${esc(x.a)}</a>`).join('');
+  const s=A.L[0],el=document.getElementById('hxspot');
+  if(s&&el){const vid=(hxSrc('songs','World').L.find(x=>x.k===s.k)||(D.songs.All||[]).find(x=>x.k===s.k)||{}).id,m=hxMet(s,'artists',A);
+    el.href='#artist-'+s.k;el.innerHTML=`${vid?`<span class="bg" style="background-image:url(${hxYt(vid,'hqdefault')})"></span>`:''}<span class="hx-sav" style="background:${col(s.a)}">${esc(s.a[0])}${hxAv(s.k,240)}</span><span style="min-width:0"><span class="hx-kick">Spotlight · No. 1 ${A.per==='day'?'today':D.mode==='weekly'?'this week':'all-time'}</span><b>${esc(s.a)}</b><small>${m[0]} ${m[1]==='views'?'views':'views '+m[1]} · ${esc(s.s||s.g)}${s.cn?' · '+esc(s.cn):''}</small></span><span class="hx-btn">See Why They’re No. 1 →</span>`}
+  hxTop();hxTick()}
+function hxTop(){const el=document.getElementById('hxtop');if(!el||!D)return;const kind=st.hk==='artists'?'artists':'songs',H=hsel(),hr=H.hr,S=hxSrc(kind,hr),L=S.L.slice(0,5);
+  el.innerHTML=`<div class="hx-t5h"><div><span class="hx-kick">${S.per==='day'?'Last 24 hours':D.mode==='weekly'?'This week':'All-time chart'} · ${esc(H.rn)}</span><h2>The Top 5 right now</h2></div><div class="hx-seg" role="tablist" aria-label="Songs or artists"><button type="button" role="tab" aria-selected="${kind==='songs'}" data-hxk="songs">Songs</button><button type="button" role="tab" aria-selected="${kind==='artists'}" data-hxk="artists">Artists</button></div></div>
+  <div class="hx-t5s"><span>${S.per==='day'?'Ranked by views gained since yesterday':S.live?'Ranked by views gained this week':'Ranked by total views'}</span><select id="hxreg" aria-label="Chart country">${H.regs.map(r=>`<option value="${esc(r)}"${r===hr?' selected':''}>${r==='World'?'🌍':(FL[r]||'')} ${esc(r==='World'?'World':(RSH[r]||r))}</option>`).join('')}</select></div>
+  <ol class="hx-t5">${L.map(x=>{const m=hxMet(x,kind,S),n=`<span class="hx-n"><b>${x.r}</b>${hxMv(x,S)}</span>`,mm=`<span class="hx-m"><b>${m[0]}</b>${m[1]}</span>`;
+    return kind==='songs'?`<li><a href="${SPG(x)}" data-track="top5_song">${n}<span class="hx-th" style="background:${col(x.a)}"><img src="${hxYt(x.id)}" alt="" width="88" height="50" decoding="async" onerror="this.remove()"></span><span class="hx-tt"><b>${esc(songName(x))}</b><i>${esc(x.a)}</i></span>${mm}</a></li>`
+      :`<li><a href="#artist-${esc(x.k)}" data-track="top5_artist">${n}<span class="hx-th rd" style="background:${col(x.a)}">${esc(x.a[0])}${hxAv(x.k,120)}</span><span class="hx-tt"><b>${esc(x.a)}</b><i>${esc(x.s||x.g)}${x.cn?' · '+esc(x.cn):''}</i></span>${mm}</a></li>`}).join('')}</ol>
+  <a class="hx-btn" href="#${kind}" ${hxGo(S,hr)} data-track="top5_full_chart">View Full Chart →</a>`}
+/* Ticker: one line of what is happening right now. Every item is a link. */
+function hxTick(){const el=document.getElementById('hxtk');if(!el||!D||st.v!=='home')return;const I=[],S=hxSrc('songs','World'),A=hxSrc('artists','World'),when=S.per==='day'?' today':'',H=HD||{};
+  const add=(k,t,h,tr,ext)=>I.push(`<a href="${esc(h)}"${ext?' target="_blank" rel="noopener"':''} data-track="ticker_${tr}"><b>${k}</b><span>${t}</span></a>`);
+  if(LV&&LV.live){const ks=Object.keys(LV.live);if(ks.length)add('Live now',`<em>${ks.length}</em> ${ks.length===1?'church':'churches'} streaming · ${fmt((LV.tot&&LV.tot.all)||ks.reduce((s,k)=>s+(LV.live[k].n||0),0))} watching`,'#live','live')}
+  if(S.L[0])add('No. 1 song'+when,`${esc(songName(S.L[0]))} · ${esc(S.L[0].a)}`,SPG(S.L[0]),'no1_song');
+  if(A.L[0])add('No. 1 artist'+when,esc(A.L[0].a),'#artist-'+A.L[0].k,'no1_artist');
+  const mv=S.live?climb(S.L)[0]:null;if(mv)add('Biggest mover',`<em>▲ ${mv.lw-mv.r}</em> ${esc(songName(mv))} · ${esc(mv.a)}`,SPG(mv),'mover');
+  if(H.newrel&&H.newrel[0])add('New release',`${esc(H.newrel[0].ti)} · ${esc(H.newrel[0].a)}`,'#new','new_release');
+  if(H.sung&&H.sung[0])add('Sung in church',`${esc(H.sung[0].t)} · ${H.sung[0].n} churches this week`,'#churchsongs','sung');
+  {const d=new Date(),o=(H.otd||{})[String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')],b=o&&(o.b||[]).find(x=>x.kind==='born'&&x.age);if(b)add('On this day',`${esc(b.a)} turns ${b.age}`,'#artist-'+b.k,'birthday')}
+  if(H.events&&H.events[0])add('Next show',`${hxD(H.events[0].d)} · ${esc(H.events[0].a)}${H.events[0].c?' · '+esc(H.events[0].c):''}`,'#events','event');
+  if(H.press&&H.press[0])add('In the news',`${esc(H.press[0].t)}${H.press[0].o?' · '+esc(H.press[0].o):''}`,'#news','news');
+  if(AD){const p=hxPick(AD.items)[0];if(p)add('Archive drop live',`${esc(p.t)} · <em>$${p.p}</em>`,hxShop(p.h,'ticker'),'archive',1)}
+  const row=I.join('');if(el.dataset.row===row)return;el.dataset.row=row;
+  el.innerHTML=`<div class="hx-tkr" style="--hx-dur:${Math.max(45,I.length*10)}s">${row}${row.replace(/<a /g,'<a tabindex="-1" aria-hidden="true" ')}</div>`}
+
+/* What's moving: filter pills swap the cards in place. Every list is read from data already on the page. */
+const HXM=[['movers','Breakout movers'],['artists','Top artists'],['new','New releases'],['genres','By genre'],['world','By country'],['shorts','Shorts'],['podcasts','Podcasts'],['fans','Fan favorites']];
+const hxCard=o=>`<a class="hx-card" href="${esc(o.h)}"${o.ext?' target="_blank" rel="noopener"':''} data-track="moving_${o.tr}" ${o.x||''}><span class="hx-ci${o.fit?' fit':''}${o.rd?' rd2':''}" style="background:${col(o.s||o.t||'a')}">${o.im?(o.fit?`<img class="bl" src="${o.im}" alt="" loading="lazy" aria-hidden="true" onerror="this.remove()">`:'')+`<img${o.fit?' class="fg"':''} src="${o.im}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}${o.rk?`<b class="hx-rk">${o.rk}</b>`:''}${o.bd?`<span class="hx-bdg${o.q?' q':''}">${o.bd}</span>`:''}</span><b class="hx-ct">${esc(o.t)}</b><span class="hx-cs">${esc(o.s||'')}</span>${o.m?`<span class="hx-cm">${o.m}</span>`:''}</a>`;
+const HXSK=Array(8).fill('<div class="hx-card"><span class="hx-ci hx-sk"></span><span class="hx-sk" style="height:15px;width:82%"></span><span class="hx-sk" style="height:12px;width:48%;margin-top:6px"></span></div>').join('');
+function hxSet(k){const S=hxSrc('songs','World'),A=hxSrc('artists','World'),P=hxDay(),t24=S.per==='day'?'today':'this week',N=(HD&&HD.n)||{};
+  const song=(x,o={})=>hxCard({h:SPG(x),im:hxYt(x.id),rk:x.r,t:songName(x),s:x.a,m:S.live&&x.w!=null?`<em>+${fmt(x.w)}</em> ${t24}`:fmt(x.v)+' views',tr:k,...o});
+  if(k==='movers'){if(!S.live)return {none:'Movers switch on after the first full chart week. Until then, the all-time chart is open.',more:['Open the All-Time Chart →','#songs','data-hp="week"']};
+    const L=climb(S.L).slice(0,8);return {cards:L.map(x=>song(x,{bd:'▲ '+(x.lw-x.r),m:`<em>+${fmt(x.w)}</em> ${t24} · was No. ${x.lw}`})),none:'No song has climbed yet today. Check back after tonight’s update.',more:S.per==='day'?['See the Full Daily Chart →','#songs','data-hp="day"']:['See Everything Rising →','#rising','']}}
+  if(k==='artists')return {cards:A.L.slice(0,8).map(x=>{const m=hxMet(x,'artists',A);return hxCard({h:'#artist-'+x.k,im:D.av&&D.av[x.k]?AVU(D.av[x.k],240):'',fit:1,rd:1,rk:x.r,bd:A.live&&x.lw>x.r?'▲ '+(x.lw-x.r):A.live&&x.lw==null?'NEW':'',t:x.a,s:(x.s||x.g)+(x.cn?' · '+x.cn:''),m:`<em>${m[0]}</em> ${m[1]==='views'?'views':'views '+m[1]}`,tr:k})}),more:[`See the Top ${A.L.length} Artists →`,'#artists',hxGo(A)]};
+  if(k==='new'){if(!HD)return {wait:1};const L=(HD.newrel||[]).slice(0,8);return {cards:L.map(x=>hxCard({h:'#artist-'+x.k,im:hxDz(x.c),fit:1,bd:x.ty==='ep'?'EP':x.ty==='single'?'SINGLE':'ALBUM',q:1,t:x.ti,s:x.a,m:hxD(x.d)+(x.n?` · ${x.n} ${x.n===1?'track':'tracks'}`:''),tr:k})),none:'New releases are being collected.',more:[`See All ${N.newrel||''} New Releases →`,'#new','']}}
+  if(k==='genres'){const src=P?P.songs:D.songs,L=D.genres.filter(g=>g!=='All'&&(src[g]||[]).length).map(g=>({g,x:src[g][0]})).sort((a,b)=>(b.x.w||b.x.v||0)-(a.x.w||a.x.v||0)).slice(0,8);
+    return {cards:L.map(({g,x})=>hxCard({h:'#songs',x:hxGo(S,null,g),im:hxYt(x.id),bd:'No. 1',q:1,t:(GEM[g]||'')+' '+g,s:songName(x)+' · '+x.a,m:S.live&&x.w!=null?`<em>+${fmt(x.w)}</em> ${t24}`:fmt(x.v)+' views',tr:k})),more:[`Browse All ${D.genres.length-1} Genre Charts →`,'#songs',hxGo(S)]}}
+  if(k==='world'){const rs=(P&&P.rsongs)||D.rsongs||{},L=(D.regions||[]).filter(c=>((rs[c]||{}).All||[]).length).slice(0,8);
+    return {cards:L.map(c=>{const x=rs[c].All[0];return hxCard({h:'#songs',x:hxGo(S,c),im:hxYt(x.id),bd:'No. 1',q:1,t:(FL[c]||'')+' '+(RSH[c]||c),s:songName(x)+' · '+x.a,m:S.live&&x.w!=null?`<em>+${fmt(x.w)}</em> ${t24}`:fmt(x.v)+' views',tr:k})}),more:[`Explore All ${(D.regions||[]).length} Countries →`,'#countries','']}}
+  if(k==='shorts')return {cards:(D.shorts||[]).slice(0,8).map((x,i)=>hxCard({h:SPG(x),im:hxYt(x.id),rk:i+1,t:x.t,s:x.a,m:fmt(x.v)+' views',tr:k})),none:'The Shorts chart is being built.',more:[`See the Shorts Chart →`,'#shorts','']};
+  if(k==='podcasts'){if(!HXPOD){fetch('podcasts.json?v='+(D.asof||''),{cache:'no-store'}).then(r=>r.ok?r.json():{l:[]}).catch(()=>({l:[]})).then(j=>{HXPOD=j.l||[];if(st.v==='home'&&st.hmv==='podcasts')hxMoving(true)});return {wait:1}}
+    return {cards:HXPOD.slice(0,8).map((x,i)=>hxCard({h:'#podcasts',im:esc(x.im||''),fit:1,rk:i+1,bd:x.lw&&x.lw>i+1?'▲ '+(x.lw-i-1):'',t:x.t,s:x.au||'',tr:k})),none:'The podcast chart is being built.',more:[`See All ${HXPOD.length} Podcasts →`,'#podcasts','']}}
+  if(k==='fans')return {cards:(HXFAN||[]).map((y,i)=>{const x=songById(y.id)||{id:y.id,k:y.k,a:(D.index.find(z=>z.k===y.k)||{}).a||y.k,t:'Song'};return hxCard({h:'#song-'+y.k+'.'+y.id,im:hxYt(y.id),rk:i+1,t:songName(x),s:x.a,m:`<em>${(y.s/y.n/2).toFixed(1)}</em> of 5 · ${y.n} ${y.n===1?'rating':'ratings'}`,tr:k})}),more:['Rate a Song on the Hot 100 →','#songs',''],fix:1};
+  return {cards:[]}}
+function hxMoving(anim){const el=document.getElementById('hxmove');if(!el||!D)return;const tabs=HXM.filter(([k])=>k!=='fans'||(HXFAN&&HXFAN.length)),k=tabs.some(([x])=>x===st.hmv)?st.hmv:'movers',R=hxSet(k),S=hxSrc('songs','World');
+  el.innerHTML=`<div class="hx-sh"><div><span class="hx-kick">Discover · ${S.per==='day'?'last 24 hours':D.mode==='weekly'?'this week':'all-time'} · worldwide</span><h2>What’s moving</h2></div>${R.more?`<a class="hx-more" href="${R.more[1]}" ${R.more[2]} data-track="moving_see_all_${k}">${R.more[0]}</a>`:''}</div>
+  <div class="hx-pills" role="tablist" aria-label="Pick a chart to preview">${tabs.map(([x,t])=>`<button type="button" role="tab" aria-selected="${x===k}" data-hxm="${x}" data-track="moving_pill_${x}">${t}</button>`).join('')}</div>
+  <div class="hx-rail${anim?' in':''}" role="tabpanel">${R.wait?HXSK:R.cards&&R.cards.length?R.cards.join(''):`<p class="hx-none">${R.none||''}</p>`}</div>`;
+  if(R.fix)fixSongTitles(el)}
+
+/* Inside TORCH: one tile for every section of the site, each with a live number or name and one link. */
+const hxB=o=>`<${o.btn?'button type="button"':`a href="${o.h}"`} class="hx-b${o.cls?' '+o.cls:''}" style="--c:${o.c};--r:${o.r||1};--t:${o.t||3};--m:${o.m||2}" data-track="bento_${o.k}"${o.x?' '+o.x:''}>${o.b}<span class="hx-go">${o.go}</span></${o.btn?'button':'a'}>`;
+function hxBento(){const el=document.getElementById('hxin');if(!el||!D)return;const H=HD||{n:{}},N={...H.n,...D.counts},nf=v=>v!=null?Number(v).toLocaleString():'–',top=(D.artists.All||[]).slice(0,7),T=[];
+  const avs=(L,f)=>`<span class="hx-avs">${L.map(f).join('')}</span>`,oav2=o=>`<span style="background:${col(o.n)}">${esc(o.n[0])}${o.im?`<img src="${AVU(o.im,120)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span>`;
+  T.push(hxB({k:'artists',h:'#artists',c:5,r:2,t:6,cls:'big',b:`<span class="hx-kick">Artist directory</span><span class="hx-bn">${nf(N.artists)}</span><span class="hx-bt">artists across ${N.genres||D.genres.length-1} genres and ${(D.regions||[]).length} countries</span>${avs(top,x=>`<span style="background:${col(x.a)}">${esc(x.a[0])}${hxAv(x.k,120)}</span>`)}<ul class="hx-ul hx-rkl">${top.slice(0,5).map((x,i)=>`<li><span class="k">No. ${i+1}</span><span>${esc(x.a)} <small>· ${esc(x.s||x.g)}</small></span></li>`).join('')}</ul><span class="hx-bs">Charts, discography, awards and tour dates on every profile. New artists are added every night.</span>`,go:`Explore ${nf(N.artists)} Artists →`}));
+  T.push(`<span id="hxlive" style="display:contents">${hxLiveTile()}</span>`);
+  if(H.sung&&H.sung[0])T.push(hxB({k:'sung',h:'#churchsongs',c:3,m:1,b:`<span class="hx-kick">Sung in church</span><span class="hx-bn">${H.sung[0].n}</span><span class="hx-bt">churches sang “${esc(H.sung[0].t)}” this week</span>`,go:'See What Churches Sing →'}));
+  {const seen=new Set(),ev=(H.events||[]).filter(e=>!seen.has(e.a)&&seen.add(e.a)).slice(0,3);if(ev.length)T.push(hxB({k:'events',h:'#events',c:4,b:`<span class="hx-kick">Tours and events</span><ul class="hx-ul">${ev.map(e=>`<li><time>${hxD(e.d)}</time><span>${esc(e.a)}${e.c||e.v?` <small>· ${esc(e.c||e.v)}</small>`:''}</span></li>`).join('')}</ul>`,go:`See All ${nf(N.events)} Dates →`}))}
+  if(H.pod&&H.pod[0])T.push(hxB({k:'podcasts',h:'#podcasts',c:3,m:1,b:`<span class="hx-kick">Podcast chart</span><span class="hx-pod">${H.pod[0].im?`<img src="${esc(H.pod[0].im)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><span class="hx-bt">${esc(H.pod[0].t)}</span><span class="hx-bs">No. 1 of ${nf(N.podcasts)} shows</span>`,go:'See the Podcast Chart →'}));
+  T.push(hxB({k:'bible',h:'#bible',c:5,t:6,x:'id="hxvotd"',b:`<span class="hx-kick">Verse of the day</span><span class="hx-sk" style="height:16px;width:96%;margin-top:12px"></span><span class="hx-sk" style="height:16px;width:88%;margin-top:8px"></span><span class="hx-sk" style="height:16px;width:60%;margin-top:8px"></span>`,go:'Open the Bible on TORCH →'}));
+  if(H.media&&H.media[0])T.push(hxB({k:'media',h:'#media',c:4,m:1,b:`<span class="hx-kick">Media power ranking</span>${avs(H.media,oav2)}<span class="hx-bt">${esc(H.media[0].n)} leads ${nf(N.outlets)} outlets</span><span class="hx-bs">Power score ${H.media[0].sc} · ${esc(H.media[0].cat)}</span>`,go:'See the Power Ranking →'}));
+  if(H.creators&&H.creators[0])T.push(hxB({k:'creators',h:'#creators',c:3,m:1,b:`<span class="hx-kick">Creators</span>${avs(H.creators,oav2)}<span class="hx-bt">${esc(H.creators[0].n)} is No. 1 of ${nf(N.creators)}</span>`,go:'Meet the Top Creators →'}));
+  if(N.award_wins)T.push(hxB({k:'awards',h:'#awards',c:4,m:1,b:`<span class="hx-kick">Awards archive</span><span class="hx-bn">${nf(N.award_wins)}</span><span class="hx-bt">wins across ${N.award_shows} award shows</span><span class="hx-bs">GRAMMY, Dove, Stellar and more · ${nf(N.award_artists)} artists honored</span>`,go:'Open the Awards Archive →'}));
+  T.push(hxB({k:'countries',h:'#countries',c:4,m:1,b:`<span class="hx-kick">World charts</span><span class="hx-flags" aria-hidden="true">${(D.regions||[]).slice(0,10).map(c=>FL[c]||'').join('')}</span><span class="hx-bt">${(D.regions||[]).length} countries · ${(D.langs||[]).length} languages</span>`,go:'Explore the World Charts →'}));
+  if(H.pulse)T.push(hxB({k:'pulse',h:'#pulse',c:4,t:6,b:`<span class="hx-kick">TORCH Pulse</span><span class="hx-bn">${hxBig(H.pulse.views)}</span><span class="hx-bt">views measured on Christian music</span><span class="hx-bs">${H.pulse.gain?`<b>+${fmt(H.pulse.gain)}</b> in the last day across `:''}${nf(H.pulse.vids)} videos</span>`,go:'Read the Pulse →'}));
+  [['labels','#labels',N.labels,'record labels','Browse Every Label →'],['producers','#producers',N.producers,'producers credited','Find Who Made the Hits →'],['hymns','#hymns',N.hymns,'classic hymns with full lyrics','Sing the Classics →'],['games','#games',N.trivia,'trivia questions to play','Play TORCH Trivia →']].forEach(([k,h,v,t,go])=>{if(v)T.push(hxB({k,h,c:3,m:1,b:`<span class="hx-bn">${nf(v)}</span><span class="hx-bt">${t}</span>`,go}))});
+  T.push(hxB({k:'method',btn:1,c:12,t:6,cls:'strip',x:'data-hxscroll="hxmethod"',b:`<span><span class="hx-kick">How the charts rank</span><span class="hx-bs" style="display:block;margin-top:6px">Real YouTube views, counted every night. The chart week runs Friday to Thursday. Paid spots are labeled and never move a rank.</span></span>`,go:'Read the Method →'}));
+  el.innerHTML=`<div class="hx-sh"><div><span class="hx-kick">Everything on the site</span><h2>Inside TORCH</h2></div></div><div class="hx-bento">${T.join('')}</div>`;
+  hxVotd()}
+function hxLiveTile(){const H=HD||{n:{}},N=H.n,ks=LV&&LV.live?Object.keys(LV.live):[],nm=k=>(CS&&CS.churches&&CS.churches[k])||(LV.live[k].t||k);
+  if(ks.length&&!CS){loadCS();if(CSP)CSP.then(()=>{const e=document.getElementById('hxlive');if(e&&st.v==='home')e.innerHTML=hxLiveTile()})}
+  if(ks.length){const tot=(LV.tot&&LV.tot.all)||ks.reduce((s,k)=>s+(LV.live[k].n||0),0);return hxB({k:'live',h:'#live',c:4,b:`<span class="hx-ldot"><i></i>Live in church now</span><span class="hx-bn">${ks.length}</span><span class="hx-bt">${ks.length===1?'church is':'churches are'} streaming · ${fmt(tot)} watching</span><span class="hx-bs" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${ks.slice(0,3).map(k=>esc(nm(k))).join(' · ')}</span>`,go:'Watch Who’s Live →'})}
+  return hxB({k:'churches',h:'#churches',c:4,b:`<span class="hx-kick">Churches</span><span class="hx-bn">${N.churches?Number(N.churches).toLocaleString():'–'}</span><span class="hx-bt">churches tracked, with a LIVE badge when they stream</span>${H.church?`<span class="hx-bs"><b>${fmt(H.church.all)}</b> peak viewers across ${H.church.n} live services on ${hxD(H.church.d)}</span>`:''}`,go:`Browse ${N.churches?Number(N.churches).toLocaleString()+' ':''}Churches →`})}
+function hxLive(){if(st.v!=='home')return;const el=document.getElementById('hxlive');if(el)el.innerHTML=hxLiveTile();hxTick()}
+/* Verse of the day: the Bible data is large, so it loads only when the tile scrolls into view (it used to load with the page). */
+function hxVotd(){const el=document.getElementById('hxvotd');if(!el)return;const fill=()=>loadSCR().then(()=>{const t=document.getElementById('hxvotd');if(!t||st.v!=='home')return;let K=Object.keys(SCV).filter(k=>SCR.text[k]&&SCV[k].length);const K2=K.filter(k=>SCV[k].length>=3);if(K2.length>=20)K=K2;
+    if(!K.length){t.innerHTML=`<span class="hx-kick">The Bible on TORCH</span><span class="hx-bt">Read the Bible and see the songs each verse inspired</span><span class="hx-go">Open the Bible on TORCH →</span>`;return}
+    const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);K.sort();const k=K[(day*7919)%K.length],[b,c,v]=k.split('.').map(Number),n=SCV[k].length;
+    t.href=bhref(b,c,v);t.innerHTML=`<span class="hx-kick">Verse of the day · ${esc(vref(b,c,v,v))} ${bvAb()}</span><span class="hx-vq">“${vtext(b,c,v,v)}”</span><span class="hx-bs">${n} ${n===1?'song':'songs'} on TORCH ${n===1?'draws':'draw'} on this verse</span><span class="hx-go">Hear the Songs It Inspired →</span>`}).catch(()=>{});
+  if(SCR){fill();return}if(!('IntersectionObserver' in window)){fill();return}
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io.disconnect();fill()}},{rootMargin:'300px'});io.observe(el)}
+
+/* The Dispatch: headlines written from the chart data itself (TORCH's own stories), with press headlines kept small and credited. */
+function hxStories(){const out=[],S=hxSrc('songs','World'),A=hxSrc('artists','World'),H=HD||{},day=S.per==='day',t24=day?'in 24 hours':'this week';
+  const mv=S.live?climb(S.L)[0]:null,n1=S.L[0];
+  if(mv)out.push({tag:'Chart move',h:`${mv.lw-mv.r} spots in ${day?'24 hours':'one week'}: “${songName(mv)}” is ${day?'today’s':'this week’s'} biggest climber`,d:`${mv.a} · No. ${mv.lw} to No. ${mv.r} on the ${day?'Daily chart':'Hot 100'} · +${fmt(mv.w)} views ${t24}`,u:SPG(mv),im:hxYt(mv.id,'hqdefault'),big:hxYt(mv.id,'maxresdefault'),go:'See the Full Climb →',tr:'mover'});
+  if(n1)out.push({tag:'No. 1',h:!S.live?`“${songName(n1)}” is the most-watched song on TORCH`:n1.lw===1?`“${songName(n1)}” holds No. 1 for another ${day?'day':'week'}`:n1.lw?`“${songName(n1)}” takes No. 1${day?' today':''}, up from No. ${n1.lw}`:`“${songName(n1)}” debuts at No. 1`,d:`${n1.a} · ${S.live&&n1.w!=null?'+'+fmt(n1.w)+' views '+t24+' · ':''}${hxBig(n1.v)} views all-time`,u:SPG(n1),im:hxYt(n1.id,'hqdefault'),big:hxYt(n1.id,'maxresdefault'),go:'See Who Climbed to No. 1 →',tr:'no1'});
+  const am=A.live?climb(A.L)[0]:null;if(am&&am.lw-am.r>=3)out.push({tag:'Artist on the rise',h:`${am.a} jumps ${am.lw-am.r} spots on Top Artists`,d:`No. ${am.lw} to No. ${am.r} · +${fmt(am.sc)} views ${t24}`,u:'#artist-'+am.k,im:D.av&&D.av[am.k]?AVU(D.av[am.k],400):'',go:'Open the Profile →',tr:'artist_mover'});
+  if(H.sung&&H.sung[0])out.push({tag:'Sung in church',h:`${H.sung[0].n} churches sang “${H.sung[0].t}” this week`,d:`The most-sung song across ${H.n.church_services||''} services${H.sung[1]?`, ahead of “${H.sung[1].t}”`:''}`,u:'#churchsongs',num:H.sung[0].n,go:'See the Setlists →',tr:'sung'});
+  {const d=new Date(),o=(H.otd||{})[String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')]||{},b=(o.b||[]).find(x=>x.kind==='born'&&x.age),r=(o.r||[])[0];
+    if(b)out.push({tag:'On this day',h:`${b.a} turns ${b.age} today`,d:'Charts, discography and awards on the artist page',u:'#artist-'+b.k,im:D.av&&D.av[b.k]?AVU(D.av[b.k],400):'',go:'Open the Profile →',tr:'birthday'});
+    else if(r&&r.age)out.push({tag:'On this day',h:`“${r.ti}” by ${r.a} came out ${r.age} ${r.age===1?'year':'years'} ago today`,d:'See where the artist charts now',u:'#artist-'+r.k,im:r.c?hxDz(r.c,500):'',go:'Open the Profile →',tr:'anniversary'})}
+  if(H.newrel&&H.newrel[0]){const x=H.newrel[0];out.push({tag:'New music',h:`${x.a} releases “${x.ti}”`,d:`${x.ty==='ep'?'EP':x.ty==='single'?'Single':'Album'}${x.n?` · ${x.n} ${x.n===1?'track':'tracks'}`:''} · out ${hxD(x.d)}${x.g?' · '+x.g:''}`,u:'#artist-'+x.k,im:hxDz(x.c,500),go:'Open the Profile →',tr:'new_music'})}
+  return out}
+function hxWire(){const el=document.getElementById('hxwire');if(!el||!D)return;const L=hxStories(),lead=L[0],side=L.slice(1,5),P=hxDay(),press=((HD||{}).press||[]).slice(0,3);if(!lead){el.hidden=true;return}el.hidden=false;
+  const pic=x=>x.num!=null?`<span class="im" style="display:grid;place-items:center;font:800 44px/1 var(--hx-disp);font-stretch:75%;background:linear-gradient(135deg,rgba(255,51,102,.3),rgba(255,184,0,.18))">${x.num}</span>`:`<span class="im" style="background:${col(x.h)}">${x.im?`<img src="${x.im}" alt="" loading="lazy" decoding="async" onerror="this.remove()">`:''}</span>`;
+  el.innerHTML=`<div class="hx-sh"><div><span class="hx-kick">The Dispatch · written from the ${hxD(P?P.asof:D.asof)} data</span><h2>Stories the charts are telling</h2></div><a class="hx-more" href="#news" data-track="dispatch_all_news">Read All the News →</a></div>
+  <div class="hx-wire"><a class="hx-lead" href="${esc(lead.u)}" data-track="dispatch_lead_${lead.tr}">${lead.im?`<img src="${lead.big||lead.im}" alt="" loading="lazy" decoding="async" onerror="if(this.dataset.f){this.remove()}else{this.dataset.f=1;this.src='${lead.im}'}" onload="if(this.naturalWidth<200&&!this.dataset.f){this.dataset.f=1;this.src='${lead.im}'}">`:''}<span class="hx-tag">${lead.tag}</span><h3>${esc(lead.h)}</h3><p>${esc(lead.d)}</p><span class="hx-go">${lead.go}</span></a>
+  <div class="hx-side">${side.map(x=>`<a class="hx-st" href="${esc(x.u)}" data-track="dispatch_${x.tr}">${pic(x)}<span style="min-width:0"><span class="hx-tag">${x.tag}</span><h4>${esc(x.h)}</h4><small>${esc(x.d)}</small></span></a>`).join('')}</div></div>
+  ${press.length?`<div class="hx-press"><span class="hx-kick" style="padding-top:3px">From the press</span>${press.map(x=>`<div><a href="${esc(x.u)}" target="_blank" rel="noopener" data-track="dispatch_press">${esc(x.t)}</a><small>${esc(x.o||'')} ↗</small></div>`).join('')}</div>`:''}`}
+
+/* The Archive Drop: in-stock vintage from jesusvintage.com (Feu de Dieu, TORCH's sponsor). The saved copy shows at once;
+   the hourly copy on the "shop" branch replaces it if it is newer. With no data the whole section stays hidden. */
+function hxDrop(){const el=document.getElementById('hxdrop');if(!el)return;if(!AD){el.hidden=true;return}el.hidden=false;const L=hxPick(AD.items),mins=Math.round((Date.now()-Date.parse(AD.asof))/6e4),ago=!isFinite(mins)||mins<0?'':mins<90?'Stock checked '+Math.max(1,mins)+' min ago':mins<2880?'Stock checked '+Math.round(mins/60)+' hours ago':'Stock checked '+hxD(AD.asof);
+  el.innerHTML=`<div class="hx-drop"><div class="hx-sh"><div><span class="hx-kick">Wear the culture</span><h2>The Archive Drop</h2><span class="hx-by">Powered by <a href="${hxShop('','powered_by')}" target="_blank" rel="noopener" data-track="archive_powered_by">JesusVintage.com</a></span><p>${AD.n} vintage Jesus pieces in stock right now, sourced and measured by Feu de Dieu. Most are one of one: when a piece sells, it is gone.</p></div><a class="hx-more" href="${hxShop('','browse_all')}" target="_blank" rel="noopener" data-track="archive_browse_all">Browse All Vintage Drops →</a></div>
+  <div class="hx-pg">${L.map((p,i)=>{const u=hxShop(p.h,'card_'+(i+1)),era=[p.era,...(p.bd||[]).filter(b=>!/^(1 of 1|archive piece)$/i.test(b))].filter(Boolean).slice(0,3).join(' · '),b1=(p.bd||[]).find(b=>/^(1 of 1|archive piece)$/i.test(b));
+    return `<article class="hx-pc"><a class="hx-pi" href="${u}" target="_blank" rel="noopener" data-track="archive_product_image" aria-label="${esc(p.full||p.t)}"><img class="a" src="${hxImg(p.img,600)}" srcset="${hxImg(p.img,360)} 360w, ${hxImg(p.img,600)} 600w, ${hxImg(p.img,900)} 900w" sizes="${i?'(max-width:640px) 46vw, (max-width:1000px) 30vw, 280px':'(max-width:640px) 46vw, (max-width:1000px) 30vw, 600px'}" width="600" height="600" alt="${esc(p.t)}" loading="lazy" decoding="async">${p.img2?`<img class="b" src="${hxImg(p.img2,600)}" width="600" height="600" alt="" loading="lazy" decoding="async">`:''}${b1?`<span class="hx-pb">${b1==='1 of 1'?'1 of 1<i> vintage</i>':esc(b1)}</span>`:''}${p.sz?`<span class="hx-psz">Size ${esc(p.sz)}</span>`:''}</a>
+    <div class="hx-pm">${era?`<span class="hx-pera">${esc(era)}</span>`:''}<a class="hx-pt" href="${u}" target="_blank" rel="noopener" data-track="archive_product_title" title="${esc(p.full||p.t)}">${esc(p.t)}</a>${p.sub?`<span class="hx-psub">${esc(p.sub)}</span>`:''}${p.ak?`<a class="hx-pa" href="#artist-${esc(p.ak)}" data-track="archive_artist_link">${esc(p.an)} on TORCH${p.ar?' · No. '+p.ar+' artist':''} →</a>`:''}
+    <div class="hx-pf"><b class="hx-pp">$${Number(p.p).toLocaleString()}${p.cp?`<s>$${Number(p.cp).toLocaleString()}</s>`:''}</b><a class="hx-btn" href="${u}" target="_blank" rel="noopener" data-track="archive_shop_piece">Shop Piece →</a></div></div></article>`}).join('')}</div>
+  <div class="hx-dfoot"><span>Feu de Dieu sponsors TORCH. A sponsor never changes a chart position.${ago?' · '+ago:''}</span><a class="hx-more" href="${hxShop('','browse_all_foot')}" target="_blank" rel="noopener" data-track="archive_browse_all" style="padding:0">Browse All ${AD.n} Pieces →</a></div></div>`;
+  if(!ADR){ADR=1;fetch(ADURL+'?t='+Math.floor(Date.now()/3e5)).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.items&&j.items.length&&String(j.asof)>String(AD.asof)){AD=j;if(st.v==='home'){hxDrop();hxTick()}}}).catch(()=>{})}}
+
+/* Proof, then the two sign-ups: fans (weekly email) and artists (claim or submit a profile). */
+function hxJoin(){const el=document.getElementById('hxjoin');if(!el||!D)return;const H=HD||{},n=D.counts;
+  el.innerHTML=`<div class="hx-trust"><div><b>${n.artists.toLocaleString()}</b><span>Artists tracked</span></div><div><b>${n.channels.toLocaleString()}</b><span>Artist channels counted</span></div><div><b>${n.videos.toLocaleString()}</b><span>Videos measured</span></div><div><b>${H.pulse?hxBig(H.pulse.views):'Nightly'}</b><span>${H.pulse?'Views on the record · charts rebuilt nightly':'Every chart rebuilt from real views'}</span></div></div>
+  <div class="hx-dual"><div class="hx-cv fan"><span class="hx-kick">For fans</span><h3>Get the chart before everyone else.</h3><p>The new chart, the biggest movers and new releases, plus a first look at the week’s Archive Drop. Every Friday. Free.</p><form class="hx-f" id="hxnl"><input type="email" name="e" required placeholder="Your email" aria-label="Your email" autocomplete="email"><button class="hx-btn" data-track="join_newsletter">Send Me the Chart →</button></form><p class="hx-fn" id="hxnlm"></p></div>
+  <div class="hx-cv"><span class="hx-kick">For artists, managers and labels</span><h3>Your profile is already here. Claim it.</h3><p>TORCH tracks ${n.artists.toLocaleString()} artists. Claim yours to keep the bio, links and photo right, or submit an artist we are missing. Free, and it never changes a chart position.</p><form class="hx-f" id="hxclaim"><input type="search" name="a" required placeholder="Type your artist name" aria-label="Your artist name" autocomplete="off"><button class="hx-btn" data-track="join_claim_profile">Claim Your Profile →</button></form><p class="hx-fn" id="hxcm">Not listed yet? <a href="#submit" data-track="join_submit_profile">Submit your artist profile →</a></p></div></div>`;
+  const tb=()=>{const m=document.getElementById('hxnlm');if(!m||m.dataset.done)return;m.innerHTML=TB&&TB.name?`Welcome back, ${esc(TB.name)}. <a href="#feed" data-track="join_open_mytorch">Open My TORCH →</a>`:`Want more? <a href="#torchbearer" data-track="join_mytorch">Join My TORCH free</a> to save songs, follow artists and vote.`};
+  tb();if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)))tbMe().then(tb).catch(()=>{});
+  const f=document.getElementById('hxnl');f.onsubmit=e=>{e.preventDefault();const m=document.getElementById('hxnlm'),em=f.e.value.trim().toLowerCase();m.dataset.done=1;m.textContent='Adding you…';
+    fetch(SB_URL+'/rest/v1/newsletter',{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify({email:em,source:'form'})}).then(r=>{if(r.ok){m.textContent='You are on the list. See you Friday.';f.reset();try{gtag('event','newsletter_signup',{source:'home'})}catch(_){}}else m.textContent=r.status===409?'You are already on the list.':'That did not work. Try again in a minute.'}).catch(()=>{m.textContent='That did not work. Try again in a minute.'})};
+  const c=document.getElementById('hxclaim'),cm=document.getElementById('hxcm'),find=q=>{q=q.trim().toLowerCase();return q.length<2?null:D.index.find(x=>x.a.toLowerCase()===q)||D.index.find(x=>x.a.toLowerCase().startsWith(q))||(q.length>3?D.index.find(x=>x.a.toLowerCase().includes(q)):null)};
+  c.a.oninput=()=>{const x=find(c.a.value);cm.innerHTML=x?`On TORCH: <a href="#account-${esc(x.k)}" data-track="join_claim_match">Claim ${esc(x.a)} →</a>`:c.a.value.trim().length>2?`No artist by that name yet. <a href="#submit" data-track="join_submit_profile">Submit your artist profile →</a>`:`Not listed yet? <a href="#submit" data-track="join_submit_profile">Submit your artist profile →</a>`};
+  c.onsubmit=e=>{e.preventDefault();const x=find(c.a.value);location.hash=x?'account-'+x.k:'submit'}}
+
 function home(){
-  const H=hsel(),hg=H.hg,hr=H.hr,top=H.L.slice(0,10).map((x,i)=>({...x,r:i+1}));const rise=climb(D.songs.All||[]).slice(0,6);const ar=(D.artists.All||[]).slice(0,8);
-  view.innerHTML=`<div class="hchips hreg" role="tablist" aria-label="Pick World or a country">${H.regs.map(r=>`<button type="button" role="tab" aria-selected="${r===hr}" data-hhr="${esc(r)}">${r==='World'?'🌍':(FL[r]||'')} ${esc(r==='World'?'World':(RSH[r]||r))}</button>`).join('')}</div><div class="hchips" role="tablist" aria-label="Pick a genre">${D.genres.filter(g=>g==='All'||(H.src[g]||[]).length).map(g=>`<button type="button" role="tab" aria-selected="${g===hg}" data-hhg="${esc(g)}">${GEM[g]||''} ${g==='All'?'All genres':esc(g)}</button>`).join('')}</div>
-  <section class="hsec" id="hchart"><div class="shd"><h3>${esc(H.title)}</h3><a href="#songs" ${hr==='World'?(hg==='All'?'':`data-hg="${esc(hg)}"`):`data-hr="${esc(hr)}"`}>Full chart →</a></div><ol class="list h2col">${top.map((x,i)=>songRow(x,i,false)).join('')}</ol></section>
-  <section class="hsec" id="hvotd" hidden></section>
-  ${promo('Home')}
-  <section class="hsec"><div class="shd"><h3>Rising${AT()?' <span class="soon">Not active yet</span>':''}</h3>${AT()?'':'<a href="#rising">All rising →</a>'}</div>${AT()?RISE_OFF:rise.length?`<ol class="list h2col">${rise.map((x,j)=>songRow(x,j,false,j+1).replace('<div class="nums">',`<div class="nums"><b class="up">▲${x.lw-x.r}</b>was #${x.lw}</div><div hidden>`)).join('')}</ol>`:'<p class="empty">The biggest movers show up after the first full week of charts.</p>'}</section>
-  <section class="hsec"><div class="shd"><h3>Top artists</h3><a href="#artists">All artists →</a></div><div class="harts">${ar.map((x,i)=>{const h=D.av&&D.av[x.k];return `<a href="#artist-${esc(x.k)}"><div class="ph"><div style="background:${col(x.a)}">${esc(x.a[0])}${h?`<img src="${AVU(h,240)}" alt="" loading="lazy" onerror="this.remove()">`:''}</div></div><b>${esc(x.a)}</b><span>#${i+1} · ${esc(x.s||x.g)}</span></a>`}).join('')}</div></section>
-  <section class="hsec" id="hfan" hidden></section>
-  <section class="hsec" id="htb"></section>
-  <section class="hsec" id="hmedia"></section>
-  <section class="hsec" id="hnews" hidden></section>`;homeExtras();
-  const fill=()=>{const el=document.getElementById('hmedia');if(!el||st.v!=='home'||!M)return;const L=(k,n)=>(M.charts[k]||[]).slice(0,n).map(([k])=>M.outlets[k]).filter(Boolean);
-    const card=o=>`<a href="#outlet-${esc(o.k)}">${oav(o)}<div style="min-width:0"><b>${esc(o.n)}</b><span>${esc(o.cat)}</span></div><div class="s">${o.sc.toFixed(0)}</div></a>`;
-    el.innerHTML=`<div class="shd"><h3>Media power ranking</h3><a href="#media">All media →</a></div><div class="hmed">${L('All',6).map(card).join('')}</div>
-    <div class="shd" style="margin-top:30px"><h3>Top creators</h3><a href="#creators">All creators →</a></div><div class="hmed">${L('cr:All',3).map(card).join('')}</div>
-    <div id="hlive"></div>`;liveMark(true)};
-  view.querySelectorAll('[data-hhg]').forEach(b=>b.onclick=()=>{st.hg=b.dataset.hhg;const y=scrollY;render();scrollTo(0,y)});
-  view.querySelectorAll('[data-hhr]').forEach(b=>b.onclick=()=>{st.hr=b.dataset.hhr;const y=scrollY;render();scrollTo(0,y)});
-  const fillN=()=>{const el=document.getElementById('hnews');if(!el||st.v!=='home'||!NW)return;const Mp=new Map((NW.items||[]).map(x=>[x.u,x])),B=(NW.breaking||[]).map(u=>Mp.get(u)).filter(Boolean).slice(0,3);if(!B.length)return;
-    el.hidden=false;/* Philip (Dec 21): headlines aren't ours yet, so home shows a small list near the bottom, not big cards */
-    el.innerHTML=`<div class="shd"><h3>In the news</h3><a href="#news">All news →</a></div><ul class="hnl">${B.map(x=>`<li><a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.t)}</a><span>${esc(x.o||'')}</span></li>`).join('')}</ul>`};
-  if(NW)fillN();else loadNW().then(fillN);
-  if(M)fill();else{if(!MP)MP=fetch('media.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{M=j}).catch(()=>{MP=null});MP.then(fill)}
-}
-/* Home: Verse of the day (Bible feature), Torchbearer sign-up / My TORCH, fan favorites from reviews (Dec 19). */
-function homeExtras(){const ok=()=>st.v==='home';
-  loadSCR().then(()=>{const el=document.getElementById('hvotd');if(!el||!ok())return;let K=Object.keys(SCV).filter(k=>SCR.text[k]&&SCV[k].length);const K2=K.filter(k=>SCV[k].length>=3);if(K2.length>=20)K=K2;if(!K.length)return;
-    const day=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5);K.sort();const k=K[(day*7919)%K.length];const [b,c,v]=k.split('.').map(Number);
-    el.hidden=false;el.innerHTML=`<div class="shd"><h3>📖 Verse of the day</h3><a href="#bible">The Bible on TORCH →</a></div><div class="votd"><a class="vtx" href="${bhref(b,c,v)}"><span class="kjv">“${vtext(b,c,v,v)}”</span><b>${esc(vref(b,c,v,v))} <small>${bvAb()}</small></b></a><div><p class="note">Songs on TORCH inspired by this verse</p>${scrSongList(SCV[k],3)}</div></div>`});
-  const tb=()=>{const el=document.getElementById('htb');if(!el||!ok())return;
-    if(TB&&TB.name){const n=alertCount();el.innerHTML=`<div class="tbhome"><div><b>🔥 Welcome back, ${esc(TB.name)}</b><span>${n?n+' new from the artists and outlets you follow.':'See what is new from everything you follow.'}</span></div><a class="btn p" href="#feed">Open My TORCH</a></div>`;return}
-    el.innerHTML=`<div class="tbhome"><div><b>🔥 Join My TORCH</b><span>Free account: save songs, follow artists, labels, producers and outlets, vote and review songs, and get the weekly TORCH email.</span></div><a class="btn p" href="#torchbearer">Join free</a></div>`};
-  tb();if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)))tbMe().then(tb);
-  sbRest('reviews?select=song_id,artist_key,rating&order=updated_at.desc&limit=1000').then(R=>{const el=document.getElementById('hfan');if(!el||!ok()||!R.length)return;const m={};
-    R.forEach(r=>{const x=m[r.song_id]=m[r.song_id]||{id:r.song_id,k:r.artist_key,n:0,s:0};x.n++;x.s+=r.rating});
-    const L=Object.values(m).sort((a,b)=>(b.s/b.n+Math.min(b.n,10)/10)-(a.s/a.n+Math.min(a.n,10)/10)).slice(0,6);
-    el.hidden=false;el.innerHTML=`<div class="shd"><h3>⭐ Fan favorites</h3><span class="note">Rated by TORCH fans. Never changes the chart.</span></div><ol class="list h2col">${L.map((y,i)=>{const x=songById(y.id)||{id:y.id,k:y.k,a:(D.index.find(z=>z.k===y.k)||{}).a||y.k,t:'Song'};return `<li class="row"><div class="rk">${i+1}</div>${thumb(x)}<div><a class="ti" href="#song-${esc(y.k)}.${esc(y.id)}">${esc(songName(x))}</a><div class="by">${esc(x.a)}</div></div><div class="nums">${flames(y.s/y.n/2)}<br>${(y.s/y.n/2).toFixed(1)} · ${y.n}</div></li>`}).join('')}</ol>`;fixSongTitles(el)}).catch(()=>{})}
+  view.innerHTML=`<div class="hx-home"><section class="hx-sec" id="hxmove" style="margin-top:44px"></section>${promo('Home')}<section class="hx-sec" id="hxin"></section><section class="hx-sec" id="hxwire"></section><section class="hx-sec" id="hxdrop"><div class="hx-drop"><span class="hx-sk" style="height:44px;width:min(360px,70%)"></span><div class="hx-pg" style="margin-top:26px"></div></div></section><section class="hx-sec" id="hxjoin"></section></div>`;
+  hxMoving();hxBento();hxWire();hxJoin();
+  const late=()=>{if(st.v!=='home')return;hxBento();hxWire();hxJoin();hxTick();if(st.hmv==='new')hxMoving()};
+  if(!HD)HDP.then(late);
+  ADP.then(()=>{if(st.v!=='home')return;hxDrop();hxTick()});
+  if(!HXFAN)sbRest('reviews?select=song_id,artist_key,rating&order=updated_at.desc&limit=1000').then(R=>{const m={};R.forEach(r=>{const x=m[r.song_id]=m[r.song_id]||{id:r.song_id,k:r.artist_key,n:0,s:0};x.n++;x.s+=r.rating});
+    HXFAN=Object.values(m).sort((a,b)=>(b.s/b.n+Math.min(b.n,10)/10)-(a.s/a.n+Math.min(a.n,10)/10)).slice(0,8);if(st.v==='home'&&HXFAN.length)hxMoving()}).catch(()=>{HXFAN=[]})}
+/* Home clicks: every link and button with data-track is counted (Google Analytics event "cta_click", with where it
+   went), the Top 5 and What's Moving switch in place, and chart links open the same period home is showing. */
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-track]');if(t)try{gtag('event','cta_click',{cta:t.dataset.track,dest:String(t.getAttribute('href')||'').slice(0,160),outbound:t.target==='_blank'})}catch(_){}
+  const p=e.target.closest&&e.target.closest('[data-hp]');if(p){st.p=p.dataset.hp;st.n=50;st.s='All';if(!p.dataset.hr&&!p.dataset.hg){st.r='World';st.g='All'}}
+  const k=e.target.closest&&e.target.closest('[data-hxk]');if(k){st.hk=k.dataset.hxk;hxTop();return}
+  const m=e.target.closest&&e.target.closest('[data-hxm]');if(m){st.hmv=m.dataset.hxm;hxMoving(true);return}
+  const s=e.target.closest&&e.target.closest('[data-hxscroll]');if(s){const x=document.getElementById(s.dataset.hxscroll);if(x)x.scrollIntoView({behavior:'smooth',block:'center'})}},true);
+document.addEventListener('change',e=>{if(e.target.id==='hxreg'){st.hr=e.target.value;hxTop();try{gtag('event','cta_click',{cta:'top5_country',dest:st.hr})}catch(_){}}});
+document.addEventListener('submit',e=>{if(e.target.id!=='hxs')return;e.preventDefault();const q=document.getElementById('hxq').value.trim();if(!q)return;document.getElementById('hxq').blur();document.getElementById('gq').value=q;try{gtag('event','search',{search_term:q,source:'home_hero'})}catch(_){}if(location.hash!=='#search')location.hash='search';else{st.q=q;render();scrollTo(0,0)}});
 /* Songs that aren't on a chart right now have no title in data.json: fill it in from the artist's file (Philip, Dec 21). */
 const AFJ={};const artFile=k=>AFJ[k]||(AFJ[k]=fetch('artists/'+encodeURIComponent(k)+'.json?v='+((D&&D.asof)||'')).then(r=>r.ok?r.json():null).catch(()=>null));
 function fixSongTitles(el){if(!el)return;el.querySelectorAll('a.ti[href^="#song-"]').forEach(a=>{if(a.textContent.trim()!=='Song')return;const h=a.getAttribute('href').slice(6),i=h.indexOf('.');if(i<0)return;const k=h.slice(0,i),id=h.slice(i+1);
@@ -638,7 +769,7 @@ function csBox(){loadCS();const L=CS&&((CS.charts.month||[]).length?CS.charts.mo
 function csSong(id){loadCS();const c=CS&&CS.vid&&CS.vid[id];if(!c)return '';return `<p class="cssg">⛪ <a href="#churchsongs">Sung in ${c[0]} ${c[0]===1?'church':'churches'}</a>${c[1]?' · '+c[1]+' in the last 30 days':''}</p>`}
 // LIVE badges: churches streaming on YouTube right now (.github/workflows/church-live.yml writes the live branch)
 const LIVEURL='https://raw.githubusercontent.com/botphilzilla/project-torch/live/live.json';let LV=null;
-function loadLive(){fetch(LIVEURL+'?t='+Math.floor(Date.now()/12e4)).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;if(Date.now()-Date.parse(j.asof)>75*6e4){j.live={};j.soon={}}LV=j;liveMark(true);if(st.v==='pulse')pulse();if(st.v==='live')liveNow()}).catch(()=>{})}
+function loadLive(){fetch(LIVEURL+'?t='+Math.floor(Date.now()/12e4)).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;if(Date.now()-Date.parse(j.asof)>75*6e4){j.live={};j.soon={}}LV=j;liveMark(true);hxLive();if(st.v==='pulse')pulse();if(st.v==='live')liveNow()}).catch(()=>{})}
 const liveTxt=l=>'🔴 LIVE'+(l.n!=null?' · '+fmt(l.n)+' watching':'');
 function liveMark(fresh){if(!LV)return;if(fresh){view.querySelectorAll('.livebdg').forEach(e=>e.remove());view.querySelectorAll('[data-lv]').forEach(e=>delete e.dataset.lv);const o=document.getElementById('olive');if(o)delete o.dataset.done}
   view.querySelectorAll('a[href^="#outlet-"]:not([data-lv])').forEach(a=>{a.dataset.lv=1;if(a.closest('.olivep'))return;const k=decodeURIComponent(a.getAttribute('href').slice(8)),l=LV.live[k];if(l)a.insertAdjacentHTML('afterend',` <a class="livebdg" href="${yt(l.id)}" target="_blank" rel="noopener" title="${esc(l.t)}">${liveTxt(l)}</a>`)});
@@ -2796,6 +2927,238 @@ h2 .rate{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;font-siz
 .probdg.sm{font-size:9px;padding:2px 6px;margin-left:4px;vertical-align:middle}
 .soon{display:inline-block;vertical-align:middle;font:800 11px Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:rgba(255,184,0,.15);color:#FFB800;margin-left:8px}
 .lvlist .row{grid-template-columns:auto 1fr auto}.lvth{position:relative;display:block;width:160px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#1e293b}.lvth img{width:100%;height:100%;object-fit:cover}.lvth .livebdg{position:absolute;left:6px;top:6px}.lvlist .nums{display:flex;flex-direction:column;align-items:flex-end}@media (max-width:600px){.lvth{width:110px}}
+</style>
+<style id="home2">
+/* ===== Home redesign (Dec 21). Sits on top of the Ember theme and keeps its colors, logo and fonts.
+   Every class is namespaced .hx- and is only used on #home, so no other page changes.
+   Type: Bricolage Grotesque at its condensed width for headlines and chart numerals, Inter Tight for copy,
+   IBM Plex Mono for rank moves, timestamps and labels. The flame gradient is kept for the things to click. ===== */
+:root{--hx-ink:#F6F1E7;--hx-mute:#98A2B5;--hx-line:rgba(255,255,255,.08);--hx-line2:rgba(255,255,255,.16);--hx-panel:#0A1020;--hx-raise:rgba(255,255,255,.035);--hx-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;--hx-disp:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif}
+.hx[hidden]{display:none}.hx{padding:14px 0 0;color:var(--hx-ink)}#view:empty{min-height:100vh}.wrap:has(>#hero:not([hidden]))~main #ctl{display:none}.hx,.hx-home{container-type:inline-size}
+.hx-kick{display:block;font:600 11px/1.2 var(--hx-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--hx-mute)}
+.hx-sk{display:block;border-radius:6px;background:linear-gradient(90deg,rgba(255,255,255,.05),rgba(255,255,255,.12),rgba(255,255,255,.05));background-size:200% 100%;animation:hxsh 1.4s linear infinite}
+@keyframes hxsh{to{background-position:-200% 0}}
+/* live ticker */
+.hx-tick{display:flex;align-items:stretch;height:38px;border:1px solid var(--hx-line);border-radius:10px;background:var(--hx-panel);overflow:hidden;font:500 12px/1 var(--hx-mono)}
+.hx-live{flex:none;display:flex;align-items:center;gap:7px;padding:0 12px;background:var(--grad);color:#1a0f05;font-weight:600;letter-spacing:.14em}
+.hx-live i{width:7px;height:7px;border-radius:50%;background:#1a0f05;animation:pulse 1.6s infinite}
+.hx-tk{flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 36px),transparent)}
+.hx-tkr{display:flex;width:max-content;height:100%;animation:hxmq var(--hx-dur,70s) linear infinite;will-change:transform}
+.hx-tk:hover .hx-tkr,.hx-tk:focus-within .hx-tkr{animation-play-state:paused}
+.hx-tkr a,.hx-tkr>span{display:inline-flex;align-items:center;gap:9px;padding:0 18px;color:var(--hx-ink);text-decoration:none;white-space:nowrap;border-right:1px solid var(--hx-line)}
+.hx-tkr a b{color:var(--hx-mute);font-weight:600;letter-spacing:.12em;text-transform:uppercase;font-size:10.5px}
+.hx-tkr a em{font-style:normal;color:var(--flame2);font-weight:600}
+.hx-tkr a:hover{background:rgba(255,255,255,.06)}.hx-tkr a:focus-visible{outline-offset:-3px}
+@keyframes hxmq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.hx-tk{overflow-x:auto;scrollbar-width:none}.hx-tkr [aria-hidden]{display:none}}
+/* split hero */
+.hx-hero{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);grid-template-areas:"head top" "find top" "spot top";grid-template-rows:auto auto 1fr;column-gap:40px;padding:34px 0 8px;align-items:start}
+.hx-head{grid-area:head}.hx-find{grid-area:find}.hx-spotw{grid-area:spot;align-self:end}.hx-top5{grid-area:top}
+.hx-eye{display:inline-flex;gap:9px;align-items:center;font:600 11.5px/1 var(--hx-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--hx-mute)}
+.hx-eye i{width:8px;height:8px;border-radius:50%;background:var(--flame);box-shadow:0 0 12px var(--flame);animation:pulse 1.6s infinite}
+.hx-hero h1{font:800 clamp(44px,6.1vw,92px)/.86 var(--hx-disp);font-stretch:75%;letter-spacing:-.015em;text-transform:uppercase;margin:16px 0 16px;color:var(--hx-ink);text-wrap:balance}
+.hx-hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hx-lede{margin:0;max-width:50ch;font-size:17px;line-height:1.5;color:#C9D0DC}.hx-lede b{color:var(--hx-ink);font-weight:700;font-variant-numeric:tabular-nums}
+.hx-search{display:flex;align-items:center;gap:10px;margin-top:22px;height:58px;padding:0 6px 0 18px;border:1px solid var(--hx-line2);border-radius:14px;background:var(--hx-panel);transition:border-color .15s,box-shadow .15s}
+.hx-search:focus-within{border-color:#FF8A1F;box-shadow:0 0 0 4px rgba(255,102,0,.16)}
+.hx-search svg{flex:none;width:20px;height:20px;color:var(--hx-mute)}
+.hx-search input{flex:1;min-width:0;height:100%;border:0;background:none;color:var(--hx-ink);font:500 17px "Inter Tight",system-ui,sans-serif;outline:0}
+.hx-search input::placeholder{color:var(--hx-mute)}
+.hx-search button{flex:none;height:46px;padding:0 20px;border:0;border-radius:10px;background:var(--grad);color:#1a0f05;font:700 15px "Inter Tight",system-ui,sans-serif;cursor:pointer}
+.hx-trend{display:flex;gap:6px 14px;flex-wrap:wrap;align-items:center;margin-top:12px;min-height:22px;font:500 12px/1.4 var(--hx-mono);color:var(--hx-mute)}
+.hx-trend a{color:var(--hx-ink);text-decoration:none;border-bottom:1px solid var(--hx-line2)}.hx-trend a:hover{border-color:var(--flame2);color:var(--flame2)}
+.hx-spot{position:relative;display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:26px;min-height:120px;padding:18px;border:1px solid var(--hx-line);border-radius:14px;background:var(--hx-panel);color:var(--hx-ink);text-decoration:none;overflow:hidden;isolation:isolate;transition:border-color .18s,transform .18s}
+.hx-spot:hover{border-color:rgba(255,140,40,.6);transform:translateY(-2px)}
+.hx-spot .bg{position:absolute;inset:0;z-index:-1;background-size:cover;background-position:center 30%;opacity:.42;filter:saturate(1.1)}
+.hx-spot:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0A1020 18%,rgba(10,16,32,.72) 62%,rgba(10,16,32,.35))}
+.hx-sav{width:84px;height:84px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font:800 30px var(--hx-disp);color:#fff;box-shadow:0 0 0 2px #0A1020,0 0 0 4px #FF6600;position:relative}
+.hx-sav img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hx-spot b{font:800 clamp(24px,2.3vw,32px)/.95 var(--hx-disp);font-stretch:75%;text-transform:uppercase;margin:7px 0 6px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hx-spot small{display:block;font-size:13.5px;color:#C9D0DC;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hx-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:46px;padding:0 20px;border-radius:99px;background:var(--grad);color:#1a0f05;font:700 15px "Inter Tight",system-ui,sans-serif;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;box-shadow:0 10px 26px -10px rgba(255,102,0,.75);transition:transform .15s,box-shadow .15s}
+.hx-btn:hover{transform:translateY(-1px);box-shadow:0 14px 30px -10px rgba(255,102,0,.9)}
+.hx-btn.ghost{background:none;color:var(--hx-ink);border:1px solid var(--hx-line2);box-shadow:none}.hx-btn.ghost:hover{border-color:var(--flame2);color:var(--flame2)}
+/* Top 5 card */
+.hx-top5{border:1px solid var(--hx-line);border-radius:16px;background:var(--hx-panel);padding:18px 18px 16px;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
+.hx-t5h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:46px}
+.hx-t5h h2{font:800 26px/1 var(--hx-disp);font-stretch:75%;text-transform:uppercase;margin:6px 0 0;color:var(--hx-ink)}
+.hx-seg{display:inline-flex;flex:none;padding:3px;border:1px solid var(--hx-line);border-radius:10px;background:rgba(255,255,255,.03)}
+.hx-seg button{height:32px;padding:0 13px;border:0;border-radius:7px;background:none;color:var(--hx-mute);font:600 13px "Inter Tight",system-ui,sans-serif;cursor:pointer;transition:background .15s,color .15s}
+.hx-seg button[aria-selected=true]{background:var(--hx-ink);color:#0A1020}
+.hx-t5s{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 4px;min-height:30px;font:500 11.5px/1.3 var(--hx-mono);color:var(--hx-mute)}
+.hx-t5s select{appearance:none;-webkit-appearance:none;height:30px;max-width:170px;padding:0 26px 0 10px;border:1px solid var(--hx-line);border-radius:8px;background:rgba(255,255,255,.04) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%2398A2B5' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 9px center/9px;color:var(--hx-ink);font:600 12.5px "Inter Tight",system-ui,sans-serif;cursor:pointer}
+.hx-t5s select option{background:#131c31;color:#F6F1E7}
+.hx-t5{list-style:none;margin:0;padding:0}
+.hx-t5 li{border-top:1px solid var(--hx-line)}
+.hx-t5 a,.hx-t5 .ph{display:grid;grid-template-columns:46px 88px minmax(0,1fr) auto;gap:12px;align-items:center;height:68px;padding:0 6px;margin:0 -6px;border-radius:10px;color:var(--hx-ink);text-decoration:none;transition:background .15s}
+.hx-t5 a:hover{background:rgba(255,255,255,.055)}
+.hx-n{display:grid;justify-items:start;gap:3px}
+.hx-n b{font:800 34px/.9 var(--hx-disp);font-stretch:75%;font-variant-numeric:tabular-nums;color:var(--hx-ink)}
+.hx-t5 li:first-child .hx-n b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hx-mv{font:600 10.5px/1 var(--hx-mono);letter-spacing:.04em;white-space:nowrap;color:var(--hx-mute)}
+.hx-mv.u{color:#FFB800}.hx-mv.nw{color:#FF8A3D}.hx-mv.d{color:#7C879B}
+.hx-th{position:relative;display:block;width:88px;aspect-ratio:16/9;border-radius:7px;overflow:hidden;background:#182036}
+.hx-th.rd{width:50px;aspect-ratio:1;border-radius:50%;justify-self:center;display:grid;place-items:center;font:800 18px var(--hx-disp);color:#fff}
+.hx-th img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hx-tt{min-width:0}.hx-tt b{display:block;font:700 15.5px/1.25 "Inter Tight",system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-tt i{display:block;font-style:normal;font-size:13px;color:var(--hx-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-m{text-align:right;font:500 10.5px/1.3 var(--hx-mono);color:var(--hx-mute);text-transform:uppercase;letter-spacing:.06em}
+.hx-m b{display:block;font:600 14.5px/1.2 var(--hx-mono);color:var(--hx-ink);letter-spacing:0;font-variant-numeric:tabular-nums}
+.hx-top5 .hx-btn{width:100%;height:52px;margin-top:14px;font-size:16px}
+/* sections */
+.hx-sec{margin:64px 0 0;color:var(--hx-ink)}
+.hx-sh{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--hx-line)}
+.hx-sh h2{font:800 clamp(34px,4.2vw,56px)/.9 var(--hx-disp);font-stretch:75%;text-transform:uppercase;letter-spacing:-.01em;margin:8px 0 0;color:var(--hx-ink)}
+.hx-sh p{margin:8px 0 0;color:var(--hx-mute);font-size:14.5px;max-width:60ch}
+.hx-more{flex:none;font:600 12px/1 var(--hx-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--flame2);text-decoration:none;padding:10px 0;white-space:nowrap}
+.hx-more:hover{text-decoration:underline;text-underline-offset:4px}
+/* What's moving */
+.hx-pills{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 16px;padding:2px 20px}
+.hx-pills::-webkit-scrollbar{display:none}
+.hx-pills button{flex:none;height:40px;padding:0 16px;border-radius:99px;border:1px solid var(--hx-line2);background:none;color:#C9D0DC;font:600 14.5px "Inter Tight",system-ui,sans-serif;white-space:nowrap;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.hx-pills button:hover{border-color:var(--hx-ink);color:var(--hx-ink)}
+.hx-pills button[aria-selected=true]{background:var(--hx-ink);color:#0A1020;border-color:var(--hx-ink)}
+.hx-rail{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 16px;min-height:236px}
+.hx-rail.in>*{animation:hxin .28s ease both}
+@keyframes hxin{from{opacity:0;transform:translateY(6px)}}
+.hx-card{display:flex;flex-direction:column;gap:3px;min-width:0;color:var(--hx-ink);text-decoration:none}
+.hx-ci{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#182036;margin-bottom:8px;transition:transform .2s}
+.hx-ci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.hx-card:hover .hx-ci:not(.fit) img{transform:scale(1.045)}.hx-card:hover .hx-ct{color:var(--flame2)}
+/* square covers and round artist photos sit centered on a blurred copy, so every card is the same height */
+.hx-ci.fit .bl{filter:blur(18px) brightness(.5) saturate(1.2);transform:scale(1.5)}
+.hx-ci.fit .fg{inset:auto;top:8%;left:50%;width:auto;height:84%;aspect-ratio:1;transform:translateX(-50%);border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.55);transition:transform .3s}
+.hx-ci.rd2 .fg{border-radius:50%;box-shadow:0 0 0 2px rgba(10,16,32,.9),0 0 0 4px rgba(255,255,255,.22)}
+.hx-card:hover .hx-ci.fit .fg{transform:translateX(-50%) scale(1.04)}
+.hx-rk{position:absolute;left:8px;top:8px;min-width:30px;height:30px;padding:0 7px;border-radius:7px;background:rgba(10,16,32,.86);display:grid;place-items:center;font:800 19px/1 var(--hx-disp);font-stretch:75%;color:var(--hx-ink);font-variant-numeric:tabular-nums}
+.hx-bdg{position:absolute;right:8px;top:8px;height:24px;padding:0 8px;border-radius:6px;background:var(--grad);color:#1a0f05;display:grid;place-items:center;font:600 11px/1 var(--hx-mono);letter-spacing:.03em;white-space:nowrap}
+.hx-bdg.q{background:rgba(10,16,32,.86);color:var(--hx-ink)}
+.hx-ct{font:700 15px/1.25 "Inter Tight",system-ui,sans-serif;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;transition:color .15s}
+.hx-cs{font-size:13px;color:var(--hx-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-cm{font:500 11.5px/1.5 var(--hx-mono);color:#C9D0DC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-cm em{font-style:normal;color:#FFB800}
+.hx-none{grid-column:1/-1;margin:0;padding:34px 18px;border:1px dashed var(--hx-line2);border-radius:12px;color:var(--hx-mute);text-align:center}
+/* Inside TORCH bento */
+.hx-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-auto-rows:minmax(158px,auto);gap:12px}
+.hx-b{position:relative;grid-column:span var(--c,3);grid-row:span var(--r,1);display:flex;flex-direction:column;gap:6px;min-width:0;padding:18px;border:1px solid var(--hx-line);border-radius:14px;background:var(--hx-raise);color:var(--hx-ink);text-decoration:none;overflow:hidden;text-align:left;font:inherit;cursor:pointer;transition:border-color .18s,transform .18s,background .18s}
+.hx-b:hover{border-color:rgba(255,140,40,.6);transform:translateY(-2px);background:rgba(255,255,255,.06)}
+.hx-bn{font:800 clamp(38px,4.3vw,62px)/.86 var(--hx-disp);font-stretch:75%;font-variant-numeric:tabular-nums;letter-spacing:-.01em;margin-top:6px}
+.hx-b.big .hx-bn{font-size:clamp(64px,8.4vw,128px)}
+.hx-bt{font:700 18px/1.2 "Inter Tight",system-ui,sans-serif;margin-top:6px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.hx-bs{font-size:13.5px;line-height:1.4;color:var(--hx-mute)}.hx-bs b{color:var(--hx-ink);font-weight:600}
+.hx-go{margin-top:auto;padding-top:10px;font:600 11.5px/1.3 var(--hx-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--flame2)}
+.hx-b:hover .hx-go{text-decoration:underline;text-underline-offset:4px}
+.hx-avs{display:flex;margin:12px 0 2px}.hx-avs span{position:relative;width:52px;height:52px;border-radius:50%;overflow:hidden;margin-right:-12px;box-shadow:0 0 0 3px #0E1526;display:grid;place-items:center;font:800 18px var(--hx-disp);color:#fff;flex:none}
+.hx-avs img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hx-b.big .hx-avs span{width:64px;height:64px}
+.hx-ldot{display:inline-flex;align-items:center;gap:7px;font:600 11px/1 var(--hx-mono);letter-spacing:.14em;color:#FF6B6B;text-transform:uppercase}
+.hx-ldot i{width:8px;height:8px;border-radius:50%;background:#F43F5E;box-shadow:0 0 10px #F43F5E;animation:pulse 1.4s infinite}
+.hx-ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:7px;font-size:14px}
+.hx-ul li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:baseline}
+.hx-ul time,.hx-ul .k{font:600 11.5px/1.3 var(--hx-mono);color:#FFB800;white-space:nowrap}
+.hx-ul span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hx-ul small{color:var(--hx-mute)}.hx-rkl{margin:10px 0 8px;font-size:15px}
+.hx-pod{display:flex;gap:12px;align-items:center;margin-top:10px}.hx-pod img,.hx-pod .i{width:64px;height:64px;border-radius:10px;object-fit:cover;flex:none;background:#182036}
+.hx-flags{font-size:24px;letter-spacing:4px;margin-top:10px;line-height:1.25}
+.hx-vq{font:500 16px/1.45 Georgia,"Times New Roman",serif;margin:8px 0 0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical}
+.hx-b.strip{flex-direction:row;align-items:center;gap:18px;min-height:0;grid-row:auto}.hx-b.strip .hx-go{margin:0 0 0 auto;padding:0;white-space:nowrap}.hx-b.strip .hx-bs{font-size:14.5px}.hx-b.strip>span:first-child{flex:1;min-width:0}
+/* The Dispatch */
+.hx-wire{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px}
+.hx-lead{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:440px;padding:26px;border-radius:14px;overflow:hidden;border:1px solid var(--hx-line);color:var(--hx-ink);text-decoration:none;isolation:isolate;background:#182036}
+.hx-lead img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.hx-lead:hover img{transform:scale(1.03)}
+.hx-lead:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(10,16,32,.05) 12%,rgba(10,16,32,.82) 46%,rgba(10,16,32,.97) 68%,#0A1020)}
+.hx-tag{align-self:flex-start;display:inline-block;padding:5px 9px;border-radius:5px;background:var(--hx-ink);color:#0A1020;font:600 10.5px/1 var(--hx-mono);letter-spacing:.12em;text-transform:uppercase}
+.hx-lead .hx-tag{background:var(--grad);color:#1a0f05}
+.hx-lead h3{font:800 clamp(30px,3.7vw,52px)/.92 var(--hx-disp);font-stretch:75%;text-transform:uppercase;margin:14px 0 10px;text-wrap:balance}
+.hx-lead p{margin:0;color:#D5DBE6;font-size:15.5px;max-width:56ch}
+.hx-lead .hx-go{margin-top:16px;padding:0}
+.hx-side{display:grid;align-content:start}
+.hx-st{display:grid;grid-template-columns:116px minmax(0,1fr);gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--hx-line);color:var(--hx-ink);text-decoration:none}
+.hx-st:first-child{padding-top:0}
+.hx-st .im{position:relative;aspect-ratio:16/10;border-radius:8px;overflow:hidden;background:#182036}.hx-st .im img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hx-st .hx-tag{background:none;color:#FFB800;padding:0}
+.hx-st h4{font:700 17px/1.22 "Inter Tight",system-ui,sans-serif;margin:6px 0 4px;transition:color .15s}.hx-st:hover h4{color:var(--flame2)}
+.hx-st small{display:block;font-size:13px;color:var(--hx-mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hx-press{margin-top:22px;display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:18px;align-items:start;padding:16px 18px;border:1px solid var(--hx-line);border-radius:12px}
+.hx-press a{color:var(--hx-ink);text-decoration:none;font:600 14px/1.35 "Inter Tight",system-ui,sans-serif;display:block}.hx-press a:hover{color:var(--flame2)}
+.hx-press small{display:block;margin-top:4px;font:500 11px/1.2 var(--hx-mono);color:var(--hx-mute);letter-spacing:.04em}
+/* The Archive Drop */
+.hx-drop{border:1px solid var(--hx-line);border-radius:18px;background:linear-gradient(180deg,#0C1324,#0A1020);padding:28px}
+.hx-drop .hx-sh{border:0;padding:0;margin-bottom:22px}
+.hx-by{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font:600 11.5px/1 var(--hx-mono);letter-spacing:.1em;text-transform:uppercase;color:#C9D0DC}
+.hx-by a{color:var(--hx-ink);text-decoration:underline;text-underline-offset:3px}
+.hx-pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px;min-height:420px}
+@container (max-width:1100px){.hx-spot{grid-template-columns:84px minmax(0,1fr)}.hx-spot .hx-btn{grid-column:1/-1;width:100%}}
+@container (min-width:961px){.hx-pc:first-child{grid-column:span 2;grid-row:span 2}.hx-pc:first-child .hx-pi{aspect-ratio:auto;flex:1;min-height:0;background:#fff}.hx-pc:first-child .hx-pi img{object-fit:contain}.hx-pc:first-child .hx-pm{flex:none}.hx-pc:first-child .hx-pt{font-size:22px}.hx-pc:first-child .hx-pp{font-size:34px}.hx-pc:first-child .hx-pf .hx-btn{height:48px;padding:0 22px;font-size:15.5px}.hx-pc:nth-child(6){display:none}}
+.hx-pc{display:flex;flex-direction:column;min-width:0}
+.hx-pi{position:relative;display:block;aspect-ratio:1;border-radius:10px;overflow:hidden;background:#EDEAE3}
+.hx-pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .28s,transform .4s}
+.hx-pi img.b{opacity:0}
+@media (hover:hover){.hx-pi:hover img.b{opacity:1}.hx-pi:hover img.a:only-of-type{transform:scale(1.04)}}
+.hx-pb,.hx-psz{position:absolute;top:10px;height:24px;padding:0 8px;border-radius:5px;display:grid;place-items:center;font:600 10.5px/1 var(--hx-mono);letter-spacing:.1em;text-transform:uppercase}
+.hx-pb{left:10px;background:#0A1020;color:var(--hx-ink)}.hx-pb i{font-style:normal;white-space:pre}.hx-pb,.hx-psz{white-space:nowrap}.hx-pb{display:inline-flex;align-items:center}.hx-psz{right:10px;background:rgba(246,241,231,.92);color:#0A1020;border:1px solid rgba(10,16,32,.15)}
+.hx-pm{display:flex;flex-direction:column;gap:4px;padding-top:12px;flex:1}
+.hx-pera{font:600 10.5px/1.3 var(--hx-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--hx-mute)}
+.hx-pt{font:700 16px/1.25 "Inter Tight",system-ui,sans-serif;color:var(--hx-ink);text-decoration:none;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.hx-pt:hover{color:var(--flame2)}
+.hx-psub{font-size:13px;color:var(--hx-mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hx-pa{align-self:flex-start;margin-top:2px;font:600 11.5px/1.3 var(--hx-mono);color:#FFB800;text-decoration:none}.hx-pa:hover{text-decoration:underline;text-underline-offset:3px}
+.hx-pf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px}
+.hx-pp{font:800 26px/1 var(--hx-disp);font-stretch:75%;font-variant-numeric:tabular-nums}.hx-pp s{font:500 13px var(--hx-mono);color:var(--hx-mute);margin-left:6px}
+.hx-pf .hx-btn{height:40px;padding:0 16px;font-size:14px}
+.hx-dfoot{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--hx-line);font:500 11.5px/1.5 var(--hx-mono);color:var(--hx-mute)}
+/* trust bar and sign-up block */
+.hx-trust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--hx-line);border-radius:14px;overflow:hidden}
+.hx-trust div{padding:22px 20px;border-right:1px solid var(--hx-line)}.hx-trust div:last-child{border:0}
+.hx-trust b{display:block;font:800 clamp(34px,4vw,54px)/.9 var(--hx-disp);font-stretch:75%;font-variant-numeric:tabular-nums}
+.hx-trust span{display:block;margin-top:8px;font:600 11px/1.35 var(--hx-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--hx-mute)}
+.hx-dual{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}#hxjoin{margin-bottom:56px}
+.hx-cv{display:flex;flex-direction:column;padding:28px;border:1px solid var(--hx-line);border-radius:14px;background:var(--hx-raise)}
+.hx-cv.fan{background:linear-gradient(135deg,rgba(255,51,102,.16),rgba(255,102,0,.09) 55%,rgba(255,184,0,.05));border-color:rgba(255,140,40,.35)}
+.hx-cv h3{font:800 clamp(30px,3.2vw,44px)/.92 var(--hx-disp);font-stretch:75%;text-transform:uppercase;margin:10px 0 10px;color:var(--hx-ink);text-wrap:balance}
+.hx-cv p{margin:0 0 18px;color:#C9D0DC;font-size:15px;max-width:48ch}
+.hx-f{display:flex;gap:8px;margin-top:auto}
+.hx-f input{flex:1;min-width:0;height:50px;padding:0 16px;border-radius:12px;border:1px solid var(--hx-line2);background:#0A1020;color:var(--hx-ink);font:500 16px "Inter Tight",system-ui,sans-serif}
+.hx-f input::placeholder{color:var(--hx-mute)}.hx-f input:focus{outline:0;border-color:#FF8A1F;box-shadow:0 0 0 4px rgba(255,102,0,.16)}
+.hx-f .hx-btn{height:50px;border-radius:12px}
+.hx-fn{min-height:20px;margin:10px 0 0!important;font:500 12px/1.5 var(--hx-mono)!important;color:var(--hx-mute)!important;max-width:none!important}
+.hx-fn a{color:var(--flame2)}
+/* tablet, and desktop when the side menu leaves the page narrow (the second copy reads the width of the home column itself) */
+@media (max-width:1000px){
+.hx-hero{grid-template-columns:1fr;grid-template-areas:"head" "find" "top" "spot";grid-template-rows:none;padding-top:26px}
+.hx-top5{margin-top:26px}.hx-spot{margin-top:16px}
+.hx-bento{grid-template-columns:repeat(6,minmax(0,1fr))}.hx-b{grid-column:span var(--t,3)}
+.hx-wire{grid-template-columns:1fr}.hx-lead{min-height:380px}
+.hx-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;gap:14px;margin:0 -20px;padding:0 20px 4px;min-height:0}.hx-rail::-webkit-scrollbar{display:none}
+.hx-rail .hx-card{flex:0 0 min(66vw,260px);scroll-snap-align:start}.hx-rail .hx-none{flex:1}
+.hx-pg{grid-template-columns:repeat(3,minmax(0,1fr))}.hx-pb i{display:none}.hx-press{grid-template-columns:1fr}.hx-trust{grid-template-columns:1fr 1fr}.hx-trust div:nth-child(2){border-right:0}.hx-trust div:nth-child(-n+2){border-bottom:1px solid var(--hx-line)}
+}
+@container (max-width:960px){
+.hx-hero{grid-template-columns:1fr;grid-template-areas:"head" "find" "top" "spot";grid-template-rows:none;padding-top:26px}
+.hx-top5{margin-top:26px}.hx-spot{margin-top:16px}
+.hx-bento{grid-template-columns:repeat(6,minmax(0,1fr))}.hx-b{grid-column:span var(--t,3)}
+.hx-wire{grid-template-columns:1fr}.hx-lead{min-height:380px}
+.hx-rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;scrollbar-width:none;gap:14px;margin:0 -20px;padding:0 20px 4px;min-height:0}.hx-rail::-webkit-scrollbar{display:none}
+.hx-rail .hx-card{flex:0 0 min(66vw,260px);scroll-snap-align:start}.hx-rail .hx-none{flex:1}
+.hx-pg{grid-template-columns:repeat(3,minmax(0,1fr))}.hx-pb i{display:none}.hx-press{grid-template-columns:1fr}.hx-trust{grid-template-columns:1fr 1fr}.hx-trust div:nth-child(2){border-right:0}.hx-trust div:nth-child(-n+2){border-bottom:1px solid var(--hx-line)}
+}
+/* phone */
+@media (max-width:640px){
+.hx{padding-top:10px}.hx-lx{display:none}.hx-trend{min-height:50px;align-content:flex-start}.hx-hero{padding-top:22px}.hx-hero h1{font-size:clamp(46px,14.5vw,68px);margin:14px 0 14px}.hx-lede{font-size:16px}
+.hx-search{height:54px;padding-left:14px}.hx-search input{font-size:16px}.hx-search button{height:42px;padding:0 15px}
+.hx-top5{padding:16px 14px 14px;border-radius:14px}.hx-t5h h2{font-size:23px}
+.hx-t5 a,.hx-t5 .ph{grid-template-columns:36px 68px minmax(0,1fr) auto;gap:10px;height:64px}.hx-th{width:68px}.hx-th.rd{width:46px}.hx-n b{font-size:29px}.hx-tt b{font-size:14.5px}.hx-m b{font-size:13px}.hx-m{font-size:9.5px}
+.hx-spot{grid-template-columns:64px minmax(0,1fr);padding:14px}.hx-sav{width:64px;height:64px}.hx-spot .hx-btn{grid-column:1/-1;width:100%}
+.hx-sec{margin-top:48px}.hx-sh{flex-wrap:wrap;margin-bottom:14px}.hx-sh h2{font-size:clamp(34px,10.5vw,44px)}
+.hx-bento{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(140px,auto);grid-auto-flow:dense;gap:10px}.hx-b{grid-column:span var(--m,2);grid-row:auto;padding:16px}.hx-b.big .hx-bn{font-size:76px}.hx-bn{font-size:40px}
+.hx-b.strip{flex-direction:column;align-items:flex-start;gap:8px}.hx-b.strip .hx-go{margin:4px 0 0}
+.hx-lead{min-height:340px;padding:18px}.hx-st{grid-template-columns:92px minmax(0,1fr);gap:12px}.hx-st h4{font-size:15.5px}
+.hx-drop{padding:18px 14px;border-radius:14px;margin-left:-8px;margin-right:-8px}.hx-pg{grid-template-columns:1fr 1fr;gap:22px 12px;min-height:0}
+.hx-pt{font-size:14.5px}.hx-pf{flex-direction:column;align-items:stretch;gap:8px}.hx-pf .hx-btn{width:100%;height:44px}.hx-pp{font-size:24px}
+.hx-pb,.hx-psz{top:8px;height:22px;padding:0 6px;font-size:9.5px}.hx-pb{left:8px}.hx-psz{right:8px}.hx-pb i{display:none}
+.hx-trust b{font-size:36px}.hx-trust div{padding:16px 14px}
+.hx-dual{grid-template-columns:1fr}.hx-cv{padding:20px 16px}.hx-f{flex-direction:column}.hx-f input{flex:none;width:100%}.hx-f .hx-btn{width:100%}
+.hx-more{padding:6px 0}
+}
 </style>
 
 </body>

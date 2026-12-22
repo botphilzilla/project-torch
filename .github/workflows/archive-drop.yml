@@ -1,0 +1,44 @@
+name: Archive Drop (jesusvintage.com)
+# The vintage shelf on the TORCH home page. Every hour this reads the shop's public product feed
+# (https://jesusvintage.com/products.json), keeps the pieces that are in stock, and saves a small file to the
+# "shop" branch, which the site reads directly
+# (https://raw.githubusercontent.com/botphilzilla/project-torch/shop/archive.json), so main and the site deploy
+# are untouched (same idea as the Church LIVE badges). A sold piece leaves the home page within the hour.
+# The nightly update also saves a copy with the site (site/archive.json): that copy shows first and is the
+# fallback if the branch can't be read. If the shop can't be reached, the last good file stays.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: archive-drop
+  cancel-in-progress: false
+jobs:
+  drop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Last good file (kept if the shop can't be reached)
+        run: |
+          mkdir -p shop
+          if git fetch -q --depth 1 origin shop; then git show origin/shop:archive.json > shop/archive.json 2>/dev/null || rm -f shop/archive.json; fi
+          [ -s shop/archive.json ] || cp site/archive.json shop/archive.json
+      - name: Read the shop's product feed
+        run: python scripts/archive_drop.py shop/archive.json
+      - name: Save to the shop branch (one commit, history not kept)
+        run: |
+          python -c "import json;j=json.load(open('shop/archive.json'));assert j['items'],'empty';print(j['asof'],j['n'],'in stock')"
+          cd shop
+          git init -q -b shop
+          git config user.name "torch-bot"
+          git config user.email "torch-bot@users.noreply.github.com"
+          git add -A && git commit -qm "Archive drop $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" shop

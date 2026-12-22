@@ -175,6 +175,8 @@ jobs:
           python scripts/scripture.py || echo "scripture failed"
       - name: Sung in Church chart (song credits in church service videos)
         run: python scripts/church_songs.py || echo "church songs failed"
+      - name: The Archive Drop (in-stock vintage from jesusvintage.com's public product feed, for the home page and the weekly email)
+        run: python scripts/archive_drop.py || echo "archive drop failed"
       - name: Weekly TORCH email issue (preview page until an email service is picked)
         run: python scripts/newsletter.py || echo "newsletter failed"
       - name: Church livestream viewer history (from the live branch, kept for later reports)
@@ -198,13 +200,15 @@ jobs:
           ONESIGNAL_APP_ID: ${{ secrets.ONESIGNAL_APP_ID }}
           ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
         run: python scripts/push.py || echo "push failed"
+      - name: Home page digest (the live numbers the home page shows for every section, one small file)
+        run: python scripts/home_digest.py || echo "home digest failed"
       - name: Shrink older daily snapshots
         run: python scripts/prune.py
       - name: Save snapshot and history
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/awhist.json site/records.json site/news.json site/radar.json site/mixtapes.json site/apple.json site/disco site/disco_index.json site/events.json site/newsletter site/scripture.json site/church_songs.json site/pulse.json site/bible site/appears.json site/awlogos site/lyrics.json site/buzz.json site/onthisday.json site/podcasts.json site/newrel.json site/xr site/OneSignalSDKWorker.js; do [ -e "$f" ] && git add "$f"; done
+          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/awhist.json site/records.json site/news.json site/radar.json site/mixtapes.json site/apple.json site/disco site/disco_index.json site/events.json site/newsletter site/scripture.json site/church_songs.json site/pulse.json site/bible site/appears.json site/awlogos site/lyrics.json site/buzz.json site/onthisday.json site/podcasts.json site/newrel.json site/xr site/OneSignalSDKWorker.js site/archive.json site/home.json; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
           # Retry: other jobs push to main often, so the push can lose a race ("cannot lock ref")
           for i in 1 2 3 4 5; do
