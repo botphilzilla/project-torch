@@ -317,8 +317,8 @@ def gemini():
             a = arts.get(k)
             if not a or a["channel_id"] or k in ok or (old.get(k) or {}).get("kind") in ("own", "topic"):
                 continue
-            if k in review and review[k].get("src") == f.name and review[k].get("reason") != "channel has no public videos":
-                continue  # (that reason came from empty RSS answers, so it is checked again through the API once)
+            if k in review and review[k].get("src") == f.name:
+                continue  # checked already (RSS paused: no free re-checks, each one costs API units)
             if not (r.get("channel_url") or r.get("channel_id") or "").strip():
                 review[k] = {"key": k, "artist": a["artist"], "channel_id": "", "channel_url": "", "gemini_note": r.get("note", ""), "reason": "Gemini found no channel", "src": f.name}
                 continue
