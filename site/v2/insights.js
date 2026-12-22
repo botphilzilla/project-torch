@@ -13,7 +13,7 @@ const CARDS = [
   { id: 'conc', t: 'How top-heavy it is', f: I => `<p class="v2h" style="font-size:58px">${I.conc[0]}%</p><p class="v2p">of the day's views go to the 10 biggest artists. The top 100 hold ${I.conc[1]}%.</p>` },
   { id: 'bible', t: 'The Bible behind it', f: I => bars(I.bible.book.slice(0, 6).map(([b, v]) => [b, Math.round(v / I.bible.book.reduce((a, x) => a + x[1], 0) * 1000) / 10])) + `<p class="v2s">${I.bible.tied}% of views go to Scripture-tied songs. Share among the top 8 books. <a href="#scripture-map" data-track="insights_smap_open">The Scripture Map</a></p>` }];
 async function render(el) {
-  const I = await TX.jget('d/insights.json'), pro = V2.pro(), T = I.trend, h = Math.max(...T.map(x => x[1])), show = CARDS.filter(c => c.free || pro);
+  const I = await V2.cut('insights'), pro = V2.pro() && !!I.country, T = I.trend, h = Math.max(...T.map(x => x[1])), show = CARDS.filter(c => c.free || pro);
   el.innerHTML = `<div class="v2"><p class="v2e"><b>TORCH Insights</b> · ${e(TX.fmtD(I.asof))}</p><h1 class="v2h" style="margin:10px 0 14px">Who Christian music is reaching today</h1><p class="v2p">Every growth figure here compares the same videos on both days, so finding more videos never looks like growth.</p>
   <div class="v2grid" style="--min:300px;margin-top:26px">${show.map(c => `<section class="v2card" id="in-${c.id}"><h2 class="v2h3" style="margin-bottom:12px">${c.t}</h2>${c.f(I)}</section>`).join('')}</div>
   ${pro ? '' : V2.prompt('insights', `<b>${CARDS.length - show.length} deeper cuts are in Pro:</b> home countries, new music against catalog, which genres are shifting, how top-heavy the audience is, and the books of the Bible behind it.`)}
