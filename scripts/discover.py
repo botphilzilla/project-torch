@@ -52,7 +52,8 @@ SOURCES = [
     ("Christian hip hop musicians", "Hip-Hop"), ("Christian hip hop groups", "Hip-Hop"),
     ("American Christian rock groups", "Rock & Metal"), ("Christian metal musical groups", "Rock & Metal"),
     ("Christian punk groups", "Rock & Metal"), ("Christian hardcore musical groups", "Rock & Metal"),
-    ("American performers of Christian music", "CCM / Pop"), ("Performers of contemporary Christian music", "CCM / Pop"),
+    # Dropped Dec 22 (artist audit): "American performers of Christian music" and "Performers of contemporary
+    # Christian music" list anyone who ever made one gospel record (Brenda Lee, Perry Como, Lou Gramm...).
     ("American gospel singers", "Gospel"), ("Southern gospel performers", "Gospel"),
     ("Performers of Christian rock music", "Rock & Metal"), ("Christian electronic dance music musicians", "Electronic & Dance"),
 ]
@@ -145,6 +146,25 @@ def yt_page(url):
     return cid.group(1), _h.unescape(t.group(1)), subs_num((st.group(1) if st else "") + " subscribers")
 
 
+def deezer_verified(name, cid):
+    """True when the YouTube channel posts at least one song from the Deezer catalog of the artist with this exact
+    name (the channel finder's check). Stops same-name strangers (baking, gaming, DIY channels) from being added."""
+    from find_channels import dz, feed_titles, nrm as fnrm  # lazy: find_channels imports this module
+    from build import core
+    r = dz("/search/artist?" + urllib.parse.urlencode({"q": name, "limit": 10}))
+    hits = [h for h in ((r or {}).get("data") or []) if fnrm(h.get("name")) == fnrm(name)]
+    songs = set()
+    for h in hits[:3]:
+        t = dz(f"/artist/{h['id']}/top?limit=50") or {}
+        songs |= {core({"a": name, "t": x.get("title", "")}) for x in t.get("data") or []}
+    songs.discard("")
+    if not songs:
+        return False
+    own = {core({"a": name, "t": t}) for t in feed_titles(cid)}
+    own.discard("")
+    return bool(own & songs)
+
+
 def main():
     t0 = time.time()
     rows = list(csv.DictReader(open(ART, encoding="utf-8")))
@@ -152,6 +172,9 @@ def main():
     have = {norm(r["artist"]) for r in rows}
     keys = {r["key"] for r in rows}
     cids = {r["channel_id"] for r in rows if r["channel_id"]}
+    bp = ROOT / "data/channel_block.txt"  # wrong channels from the artist audit
+    if bp.exists():
+        cids |= {l.split("#")[0].strip() for l in bp.read_text(encoding="utf-8").splitlines() if l.split("#")[0].strip()}
     skip = {norm(l) for l in open(SKIP, encoding="utf-8").read().splitlines() if l.strip() and not l.startswith("#")} if SKIP.exists() else set()
     log = {r["name"]: r for r in csv.DictReader(open(LOG, encoding="utf-8"))} if LOG.exists() else {}
     retry = (date.today() - timedelta(days=30)).isoformat()
@@ -216,6 +239,8 @@ def main():
             continue
         hit = next(((c, t, s) for c, t, s in res[:6] if (norm(t) == norm(n) if n not in extra else unorm(t) in ok) and s >= MIN_SUBS and c not in cids), None)
         status, cid, subs = "nomatch", "", 0
+        if hit and not src.startswith("candidates") and not deezer_verified(n, hit[0]):
+            hit, status = None, "unverified"  # Wikipedia / award-list names need a Deezer song match
         if hit:
             cid, _, subs = hit
             k = slug(n)
