@@ -88,9 +88,9 @@ const V2 = window.V2 = {
   needs(v) { return V2.LISTS.includes(v) ? ['people', 'av'].filter(n => !TX.haveX(n)).map(n => TX.loadX(n)) : v === 'songs' || v === 'artists' ? (TX.haveC(TX.st.p, TX.st.r, TX.st.g) ? [] : [TX.loadC(TX.st.p, TX.st.r, TX.st.g)]) : [] },
   boot() { for (const v in V2.LAZY) V2.views[v] = () => lazyView(v); V2.views.songs = () => chart('songs'); V2.views.artists = () => chart('artists'); V2.views.notfound = notfound; V2.views.pulse = insights;
     document.documentElement.style.setProperty('--topH', (($('.top') || {}).offsetHeight || 66) + 'px'); 
-    if (V2.SALE && !V2.preview) { document.documentElement.classList.add('sell'); const c = LS('torch-member', null); V2.ent = c && Date.now() - c.at < 432e5 ? c.t : 0; let on = !!c || /[?&]member=1/.test(location.search); try { on = on || Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)) } catch (_) {} if (on) setTimeout(() => V2.load('members').then(m => m.check()).catch(() => {}), 1500) }
+    if (V2.SALE && !V2.preview) { document.documentElement.classList.add('sell'); const c = LS('torch-member', null); V2.ent = c && Date.now() - c.at < 432e5 ? c.t : 0; let on = !!c || /[?&]member=[12]/.test(location.search); try { on = on || Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)) } catch (_) {} if (on) setTimeout(() => V2.load('members').then(m => m.check()).catch(() => {}), 1500) }
     V2.topbar(); V2.dress();
-    if (V2.preview) { const go = () => V2.load('preview').then(m => { m.start(); if (/[?&]member=1/.test(location.search)) V2.load('members').then(x => x.check()).catch(() => {}) }).catch(() => {}); document.readyState === 'complete' ? go() : addEventListener('load', go) } },
+    if (V2.preview) { const go = () => V2.load('preview').then(m => { m.start(); if (/[?&]member=[12]/.test(location.search)) V2.load('members').then(x => x.check()).catch(() => {}) }).catch(() => {}); document.readyState === 'complete' ? go() : addEventListener('load', go) } },
   topbar() { const n = V2.watch().length; $$('.v2wn').forEach(b => { b.hidden = !n; b.textContent = n > 99 ? '99+' : n }); const g = $('#v2gopro'); if (g) g.textContent = V2.pro() ? V2.TIERS[V2.tier()] + ' is on' : V2.fan() ? 'Torchbearer' : 'Go Pro' },
 
   /* ---- hooks the older pages call after they draw ---- */
