@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 API = "https://www.googleapis.com/youtube/v3/"
-BUDGET = 7500  # leaves room for catalog.py and church_live.py
+BUDGET = 6000  # the nightly job spends ~2,800 before this; leaves ~1,200 a day for church_live.py (~100-450/day) and the rest
 MAXV = 5000  # newest videos kept for the very largest channels
 OUT = ROOT / "site/videos"
 lock = threading.Lock()

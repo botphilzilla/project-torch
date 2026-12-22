@@ -48,9 +48,22 @@ def main():
                 genres.setdefault(k, []).append([day, round(n / gap)])
         music.append([day, total, per_day, len(cur)])
         prev, pd = cur, day
+    # Per genre, from the newest snapshot: how many artists and videos it has and their all-time views, so Pulse can
+    # show views per artist (Philip, Dec 22: a genre with fewer artists can pull more per artist).
+    gstat = {}
+    snaps = sorted((ROOT / "data/snapshots").glob("*.json"))
+    if snaps:
+        s = json.loads(snaps[-1].read_text(encoding="utf-8"))
+        for k, vids in s["artists"].items():
+            if not vids:
+                continue
+            x = gstat.setdefault(gen.get(k, "Other"), [0, 0, 0])
+            x[0] += 1
+            x[1] += len(vids)
+            x[2] += sum(v.get("v") or 0 for v in vids)
     ct = ROOT / "data/church_live_totals.json"
     church = json.loads(ct.read_text(encoding="utf-8")) if ct.exists() else {}
-    out = {"asof": date.today().isoformat(), "music": music, "genres": genres, "church_days": church.get("days", {})}
+    out = {"asof": date.today().isoformat(), "music": music, "genres": genres, "gstat": gstat, "church_days": church.get("days", {})}
     (ROOT / "site/pulse.json").write_text(json.dumps(out, separators=(",", ":")), encoding="utf-8")
     last = music[-1] if music else None
     print("totals:", len(music), "days of music views", last)
