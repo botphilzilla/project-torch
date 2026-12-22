@@ -522,8 +522,6 @@ def main():
                 out["ended"] = f.get("en") or m.get("e")
         if f.get("ws") and not out.get("formed") and not out.get("born"):
             out["active"] = f["ws"][:4] + ("–" + f["we"][:4] if f.get("we") else "")
-        if m.get("m"):
-            out["mem"] = m["m"]
         if f.get("wp"):
             out["wp"] = f["wp"]
         if m.get("id"):
@@ -531,6 +529,19 @@ def main():
         if f.get("q"):
             out["wd"] = f["q"]
         return out
+
+    # Group members (Philip, Dec 22): data/members.json from scripts/members.py. Groups list their members, and each
+    # member with a TORCH profile lists the groups ("Member of").
+    mfp = ROOT / "data/members.json"
+    MEM = {g: [m for m in l] for g, l in ((json.loads(mfp.read_text(encoding="utf-8")).get("g") or {}) if mfp.exists() else {}).items() if g in artists}
+    GRP = {}
+    for g in sorted(MEM, key=lambda x: (not x.startswith("the"), x)):
+        for m in MEM[g]:
+            if m.get("k") in artists:
+                nm = re.sub(r"^the ", "", artists[g]["artist"].lower())
+                l = GRP.setdefault(m["k"], [])
+                if all(x["nm"] != nm for x in l):  # "Cross Movement" and "The Cross Movement" are one group
+                    l.append({"k": g, "n": artists[g]["artist"], "nm": nm, **({"e": 1} if m.get("e") else {})})
 
     index = []
     cwp = ROOT / "data/news_common_names.txt"
@@ -603,6 +614,10 @@ def main():
         bio = facts_of(k)
         if bio:
             page["bio"] = bio
+        if MEM.get(k):
+            page["mem"] = [{kk: vv for kk, vv in m.items() if kk != "k" or vv in artists} for m in MEM[k]]
+        if GRP.get(k):
+            page["grp"] = [{kk: vv for kk, vv in x.items() if kk != "nm"} for x in GRP[k]]
         (adir / f"{k}.json").write_text(json.dumps(page, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         index.append({"k": k, "a": a["artist"], "g": g, "c": CN[k], "l": LN[k], **({"cw": 1} if k in CWN else {}), **({"fk": FK[k]} if FK.get(k) else {}), **({} if a["channel_id"] or tracks else {"nc": 1})})
     data["index"] = sorted(index, key=lambda x: x["a"].lower())

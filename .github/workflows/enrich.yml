@@ -19,7 +19,7 @@ concurrency:
 jobs:
   enrich:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,6 +33,13 @@ jobs:
         env:
           MB_SECONDS: "1500"
         run: python scripts/musicbrainz.py || echo "musicbrainz failed"
+      - name: Group members (Wikipedia, Wikidata, MusicBrainz, Discogs; hand list data/group_members.csv)
+        env:
+          MEMBERS_SECONDS: "600"
+          DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+          DISCOGS_KEY: ${{ secrets.DISCOGS_KEY }}
+          DISCOGS_SECRET: ${{ secrets.DISCOGS_SECRET }}
+        run: python scripts/members.py || echo "members failed"
       - name: Discogs + MusicBrainz releases Deezer doesn't have
         env:
           DISCOGS_SECONDS: "1100"
@@ -44,7 +51,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add data/wikidata.json data/mb.json data/discogs.json site/xr 2>/dev/null || true
+          git add data/wikidata.json data/mb.json data/discogs.json data/members.json site/xr 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Artist facts and older releases $(date -u +%F' '%H:%M) [skip ci]"
           git pull --rebase --autostash -X theirs origin main
