@@ -232,13 +232,14 @@ def main():
     reach = {k: sum(v["v"] or 0 for v in l) for k, l in okv.items()}
     arank = {x["k"]: n + 1 for n, x in enumerate(H["artists"]["All"])}
     media, labels, prods, pods, aw = rd("media.json"), rd("labels.json"), rd("producers.json"), rd("podcasts.json"), rd("awards.json")
+    shows = {x["k"]: x for f in ("pod/audio.json", "pod/shows.json") for x in rd(f).get("shows", [])}  # curated podcasts, each with its own link
     top_s = sorted(songs, key=lambda r: (-(last.get(r[0], 0)), -r[3]))[:5000]
     wr("k.json", {
         "g": D["genres"],
         "a": [[k, IDX[k]["a"], gpos.get(IDX[k]["g"], -1), arank.get(k, 0), round(math.log10(reach.get(k, 0) + 1) * 10), " ".join(IDX[k].get("fk", []))] for k in akeys],
         "s": [[i, t, apos.get(k, -1), day_rank.get(i, 0)] for i, t, k, v, p in top_s if k in apos],
         "m": [[k, o["n"], o.get("sec") or "media", o.get("cat", "")] for k, o in (media.get("outlets") or {}).items()],
-        "p": [[x["t"], x.get("au", "")] for x in (pods.get("l") or [])[:300]],
+        "p": [[x["t"], x.get("h", ""), x["k"]] for x in shows.values()] + [[x["t"], x.get("au", "")] for x in (pods.get("l") or [])[:300]],
         "l": [[x["k"], x["n"]] for x in (labels.get("labels") or []) if not x.get("ind") and x.get("arts") and x.get("pg") != 0][:700],
         "r": [[x["k"], x["n"]] for x in (prods.get("producers") or [])[:900]],
         "w": aw.get("shows") or [],
