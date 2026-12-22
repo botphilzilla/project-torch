@@ -94,7 +94,7 @@ def fetch_artist(dzid, name, keep=None):
             r["skip"] = 1
             continue
         r["lb"] = (d.get("label") or "")[:80]
-        if keep and not keep(r["lb"]):
+        if keep and not keep(r["lb"], r["ti"]):
             r["skip"] = 1
             continue
         r["n"] = d.get("nb_tracks") or 0
@@ -191,11 +191,15 @@ def main():
     ap = ROOT / "data/disco_keep_auto.json"
     for k, v in (json.loads(ap.read_text(encoding="utf-8")) if ap.exists() else {}).items():
         labs = {norm(x) for x in v.get("labels") or []}
-        KEEP[k] = lambda lb, labs=labs: norm(lb) in labs
+        KEEP[k] = lambda lb, ti="", labs=labs: norm(lb) in labs
     kp = ROOT / "data/disco_keep.csv"
     for r in csv.DictReader(kp.open(encoding="utf-8")) if kp.exists() else []:
-        rx = re.compile(r["labels"], re.I)
-        KEEP[r["key"]] = lambda lb, rx=rx: bool(rx.search(lb or ""))
+        # "title:<regex>" keeps releases by album title instead of label (crossover artists: Christian albums only)
+        rx = re.compile(r["labels"][6:] if r["labels"].startswith("title:") else r["labels"], re.I)
+        if r["labels"].startswith("title:"):
+            KEEP[r["key"]] = lambda lb, ti="", rx=rx: bool(rx.search(ti or ""))
+        else:
+            KEEP[r["key"]] = lambda lb, ti="", rx=rx: bool(rx.search(lb or ""))
         KEEPRX[r["key"]] = r["labels"]
         f = OUT / f"{r['key']}.json"
         if f.exists() and json.loads(f.read_text(encoding="utf-8")).get("keep") != r["labels"]:
