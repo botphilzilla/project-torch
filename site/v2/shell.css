@@ -1,3 +1,6 @@
+/* stand-ins while the real fonts load: same width as the real ones, so nothing jumps */
+@font-face{font-family:"TorchDispFB";src:local("Arial Bold"),local("Arial-BoldMT"),local("Roboto Bold"),local("Roboto-Bold"),local("Helvetica Bold"),local("Liberation Sans Bold"),local("Arial");size-adjust:62%;font-weight:500 800}
+@font-face{font-family:"TorchBodyFB";src:local("Arial"),local("ArialMT"),local("Roboto"),local("Helvetica"),local("Liberation Sans");size-adjust:96%}
 @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 500 800; font-stretch: 75% 100%; font-display: swap; src: url(fonts/bricolage-grotesque-500-800-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
 @font-face { font-family: 'Bricolage Grotesque'; font-style: normal; font-weight: 500 800; font-stretch: 75% 100%; font-display: swap; src: url(fonts/bricolage-grotesque-500-800-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/ibm-plex-mono-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;}
@@ -8,7 +11,7 @@
 @font-face { font-family: 'Inter Tight'; font-style: normal; font-weight: 400 700; font-display: swap; src: url(fonts/inter-tight-400-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;}
 /* TORCH V2 shell. Tokens first; every V2 page and module builds on these. Gold (--gold) marks Pro only. */
 :root{--bg0:#0B1222;--bg1:#0F172A;--bg2:#141E35;--bg3:#1B2742;--hair:rgba(255,255,255,.09);--hair2:rgba(255,255,255,.18);--tx1:#F8FAFC;--tx2:#C3CCDA;--tx3:#98A2B5;--f1:#FF3366;--f2:#FF6600;--f3:#FFB800;--flameg:linear-gradient(100deg,#FF3366,#FF6600 55%,#FFB800);--gold:#F2C94C;--goldg:linear-gradient(100deg,#F7DC8A,#E0A82E);--good:#4ADE80;--bad:#F87171;
---disp:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;--body:"Inter Tight",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+--disp:"Bricolage Grotesque","TorchDispFB","Arial Narrow",system-ui,sans-serif;--body:"Inter Tight","TorchBodyFB",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
 --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:36px;--s7:56px;--r1:8px;--r2:14px;--r3:20px;--ease:cubic-bezier(.2,.7,.2,1)}
 .v2 *,.v2{box-sizing:border-box}
 #view{min-height:100vh}#ctl{min-height:0}
@@ -87,7 +90,7 @@
 #v2toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tx1);color:#0F172A;font:600 14px/1.35 var(--body);padding:12px 18px;border-radius:12px;z-index:90;box-shadow:0 14px 40px rgba(0,0,0,.5);max-width:min(420px,90vw)}#v2toast a{color:#B23A00;margin-left:8px}
 /* artist + song blocks */
 .ah2{position:relative;margin:14px 0 0;border-radius:var(--r3);overflow:hidden;border:1px solid var(--hair);background:var(--bg2)}.ah2:before{content:"";position:absolute;inset:-30px;background:var(--img) center/cover;filter:blur(34px) saturate(1.2);opacity:.38}.ah2:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,34,.25),rgba(11,18,34,.86))}.ah2>*{position:relative;z-index:1}.ah2 .ahead{margin:0;padding:26px 24px 20px}.ah2 .slinks{padding:0 24px 20px;margin:0}
-.akp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--hair);border-top:1px solid var(--hair)}.akp>div{background:rgba(11,18,34,.72);padding:15px 18px;min-width:0}.akp b{display:block;font:800 clamp(26px,3.4vw,40px)/1 var(--disp);font-stretch:76%;font-variant-numeric:tabular-nums}.akp small{display:block;margin-top:6px;color:var(--tx3);font-size:12.5px}@media(max-width:760px){.akp{grid-template-columns:1fr 1fr}.ah2 .ahead{padding:20px 16px 16px}.ah2 .slinks{padding:0 16px 16px}}
+.akp{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--hair);border-top:1px solid var(--hair)}.akp>div{background:rgba(11,18,34,.72);padding:15px 18px;min-width:0}.akp b{display:block;font:800 clamp(26px,3.4vw,40px)/1 var(--disp);font-stretch:76%;font-variant-numeric:tabular-nums}.akp small{display:block;margin-top:6px;color:var(--tx3);font-size:12.5px}@media(max-width:760px){.akp{grid-template-columns:1fr 1fr}.ah2 .ahead{padding:20px 16px 16px}.ah2 .slinks{padding:0 16px 16px}}
 .amom{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:12px}@media(max-width:860px){.amom{grid-template-columns:minmax(0,1fr)}}
 .v2list{list-style:none;margin:0;padding:0}.v2list>li{padding:11px 0;border-top:1px solid var(--hair)}.v2list>li:first-child{border:0}
 .v2t{width:100%;border-collapse:collapse;font-size:14.5px}.v2t th{text-align:left;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--tx3);padding:9px 10px 9px 0;border-bottom:1px solid var(--hair2);white-space:nowrap}.v2t td{padding:11px 10px 11px 0;border-bottom:1px solid var(--hair)}.v2t .r{text-align:right}.v2t a{color:var(--tx1);font-weight:700;text-decoration:none}.v2scroll{overflow-x:auto}
@@ -95,3 +98,12 @@
 .v2lock{position:relative}.v2lock>.blur{filter:blur(6px);pointer-events:none;user-select:none}.v2lock>button{position:absolute;inset:0;margin:auto;width:max-content;height:46px}
 .msheet{display:none!important}
 body.v2pv{padding-bottom:58px}
+
+/* artist hero: bigger name and photo; on a phone the buttons get the full width */
+.ah2 .ahead{gap:24px}.ah2 .ahead h2{font:800 clamp(42px,6vw,84px)/.94 var(--disp);font-stretch:76%;letter-spacing:-.01em;margin-bottom:8px;text-wrap:balance}.ah2 .art.big{width:148px;height:148px;border-radius:50%;font-size:56px}
+@media(max-width:760px){.ah2 .ahead{display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 16px;align-items:start}.ah2 .ahead>:first-child{grid-row:1/span 3;align-self:center}.ah2 .art.big{width:92px;height:92px;font-size:36px}.ah2 .ahead>div:last-child{display:contents}.ah2 .ahead>div:last-child>*{grid-column:2}.ah2 .ahead>div:last-child>.fbw{grid-column:1/-1;margin-top:14px}}
+@media(max-width:860px){.mgl .mgc:not(:first-child){padding-top:116px}}
+
+/* the older chart filters (rising, new, videos, lyrics): one line that scrolls sideways, like the V2 charts */
+#ctl{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;height:62px;padding:12px 0 8px;gap:8px 18px}#ctl::-webkit-scrollbar{display:none}#ctl .pills,#ctl .src{flex-wrap:nowrap;flex:none}#ctl .pills:empty{display:none}#ctl .pill{white-space:nowrap}#ctl #genres{order:1}#ctl #regions{order:2}#ctl #srcp{order:3}
+@media(max-width:760px){.hx-trend{min-height:42px}}

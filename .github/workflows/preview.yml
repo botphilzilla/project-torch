@@ -1,0 +1,46 @@
+name: V2 preview
+# Private preview of the V2 redesign. Runs only on redesign/v2-preview and deploys to a Cloudflare Pages *preview*
+# branch, never to main, so torchcharts.com is not touched.
+on:
+  push:
+    branches: [redesign/v2-preview]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v2-preview
+  cancel-in-progress: true
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/redesign/v2-preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      URL: https://v2-preview.torchcharts.pages.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the site from saved data
+        run: bash scripts/build_preview.sh
+      - name: Too many files for Cloudflare Pages? (limit 20,000)
+        run: |
+          rm -rf site/videos/.git
+          n=$(find site -type f | wc -l); echo "$n files"; [ "$n" -lt 20000 ]
+      - name: Lock the preview with a passphrase
+        run: cp preview/_middleware.js functions/_middleware.js
+      - name: Deploy to the preview address
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: fb5856b6d3ca7ff1900f2a56e5758aab
+          command: pages deploy site --project-name=torchcharts --branch=v2-preview --commit-dirty=true
+      - name: Check that nothing opens without the passphrase
+        run: |
+          sleep 15; bad=0
+          for p in / /d/core.json /v2/shell.js /data.json /artists/skillet.json; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' "$URL$p"); echo "$c $p"
+            case "$c" in 401|302|403) ;; *) bad=1 ;; esac
+          done
+          [ $bad = 0 ] || { echo "::error::The preview is reachable without the passphrase"; exit 1; }
