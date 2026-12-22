@@ -118,11 +118,38 @@ def subs_num(t):
     return int(n * {"": 1, "K": 1e3, "M": 1e6, "B": 1e9}[m.group(2).upper()])
 
 
+_SEARCHES = [0]
+
+
+def api_search(name):
+    """search.list type=channel (counted against the project's separate 'Search Queries per day' limit of 100), then
+    channels.list for subscriber counts (1 unit). None when this run's YT_SEARCH_MAX is used up or the API refuses."""
+    import ytapi
+    if not ytapi.KEY or _SEARCHES[0] >= int(os.environ.get("YT_SEARCH_MAX", "0")):
+        return None
+    global _YTS
+    try:
+        _YTS
+    except NameError:
+        _YTS = ytapi.Client(500)
+    _SEARCHES[0] += 1
+    r = _YTS.call("search", part="snippet", type="channel", q=name, maxResults=10)
+    if r is None or "items" not in r:
+        return None
+    ids = [i["id"]["channelId"] for i in r["items"] if i.get("id", {}).get("channelId")]
+    title = {i["id"]["channelId"]: i["snippet"]["title"] for i in r["items"] if i.get("id", {}).get("channelId")}
+    subs = {}
+    if ids:
+        c = _YTS.call("channels", part="statistics", id=",".join(ids), maxResults=50) or {}
+        subs = {i["id"]: (0 if i["statistics"].get("hiddenSubscriberCount") else int(i["statistics"].get("subscriberCount", 0) or 0)) for i in c.get("items", [])}
+    return [(i, title[i], subs.get(i, 0)) for i in ids]
+
+
 def yt_channels(name):
     """Channel results for a name: [(channel_id, title, subscribers)]."""
     import ytpause
-    if ytpause.PAGES:  # youtube.com search pages are paused (data/youtube_pause.json); search.list costs 100 units
-        return None
+    if ytpause.PAGES:  # youtube.com search pages are paused (data/youtube_pause.json): the API's search.list instead,
+        return api_search(name)  # which has its own small daily limit (100 searches), so only when YT_SEARCH_MAX allows
     h = get("https://www.youtube.com/results?" + urllib.parse.urlencode({"search_query": name, "sp": "EgIQAg=="}))
     if not h:
         return None

@@ -127,7 +127,15 @@ def main():
     todo = [a for a in arts if a["key"] not in old or (old[a["key"]].get("kind") == "-" and old[a["key"]].get("checked", "") < cutoff)]
     # Artists whose wrong channel was just cleared (named in channel_block.txt) are searched first.
     fix = {nrm(l.split("#", 1)[1]) for l in BLOCK.read_text(encoding="utf-8").splitlines() if "#" in l and not l.startswith("#")} if BLOCK.exists() else set()
-    todo.sort(key=lambda a: nrm(a["artist"]) not in fix)
+    # Philip (Dec 22): best-known (a Wikipedia page) and older (first release before 2010) artists first.
+    wd = (json.loads((ROOT / "data/wikidata.json").read_text(encoding="utf-8")).get("f", {}) if (ROOT / "data/wikidata.json").exists() else {})
+    def first(k):
+        try:
+            ys = [x["d"][:4] for x in json.loads((ROOT / f"site/disco/{k}.json").read_text(encoding="utf-8")).get("al", []) if x.get("d")]
+            return min(ys) if ys else "9999"
+        except (OSError, ValueError):
+            return "9999"
+    todo.sort(key=lambda a: (nrm(a["artist"]) not in fix, not (wd.get(a["key"]) or {}).get("wp"), first(a["key"]) >= "2010"))
     t0, tried, found = time.time(), 0, 0
     for a in todo:
         if tried >= BUDGET or time.time() - t0 > MAX_SECONDS:
