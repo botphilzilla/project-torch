@@ -1,6 +1,60 @@
 {
  "asof": "2026-12-22",
- "dead": [],
+ "dead": [
+  {
+   "show": "cooper-stuff",
+   "what": "episode file is a video file",
+   "title": "Cooper Stuff Ep. 232 - Christians Say MONSTER Isn't Christian. Here's What the Bible Actually Says",
+   "url": "https://mgln.ai/e/35/traffic.libsyn.com/secure/cooperstuffpodcast/EP232.m4v?dest-id=1146728"
+  },
+  {
+   "show": "cooper-stuff",
+   "what": "episode file is a video file",
+   "title": "Cooper Stuff Ep. 231 - Why I Think We Shouldn't Say \"God Is Bigger Than The Bible\"",
+   "url": "https://mgln.ai/e/35/traffic.libsyn.com/secure/cooperstuffpodcast/EP231480.mp4?dest-id=1146728"
+  },
+  {
+   "show": "cooper-stuff",
+   "what": "episode file is a video file",
+   "title": "Cooper Stuff Ep. 230 - Make Christianity Simple Again",
+   "url": "https://mgln.ai/e/35/traffic.libsyn.com/secure/cooperstuffpodcast/EP230480.mp4?dest-id=1146728"
+  },
+  {
+   "show": "cooper-stuff",
+   "what": "episode file is a video file",
+   "title": "Cooper Stuff Ep. 229 - Bethel's (Unsatisfying) Apology",
+   "url": "https://mgln.ai/e/35/traffic.libsyn.com/secure/cooperstuffpodcast/EP229480.mp4?dest-id=1146728"
+  },
+  {
+   "show": "cooper-stuff",
+   "what": "episode file is a video file",
+   "title": "Cooper Stuff Ep. 228 - Bethel Controversy Erupts",
+   "url": "https://mgln.ai/e/35/traffic.libsyn.com/secure/cooperstuffpodcast/EP228480.mp4?dest-id=1146728"
+  },
+  {
+   "show": "cooper-stuff",
+   "what": "episode file is a video file",
+   "title": "Cooper Stuff Ep. 227 - Christian Genocide in Nigeria w/ Mike Arnold",
+   "url": "https://mgln.ai/e/35/traffic.libsyn.com/secure/cooperstuffpodcast/EP227480.mp4?dest-id=1146728"
+  },
+  {
+   "show": "cooper-stuff",
+   "what": "episode file is a video file",
+   "title": "Cooper Stuff Ep. 226 - Jesus, Joe Rogan, and Jelly Roll",
+   "url": "https://mgln.ai/e/35/traffic.libsyn.com/secure/cooperstuffpodcast/EP226480.mp4?dest-id=1146728"
+  },
+  {
+   "show": "theology-in-the-raw",
+   "what": "Apple Podcasts page is gone",
+   "id": 1601730634
+  },
+  {
+   "show": "say-dat-pod",
+   "what": "episode file answers 404",
+   "title": "Indie Tribe Beat Lecrae For A Dove. Then The Van Died | Say Dat Pod EP. 42",
+   "url": "https://dts.podtrac.com/redirect.mp3/traffic.libsyn.com/secure/817734ae-753e-4536-9c43-910e2ac430ca/EP42_libsyn.mp3?dest-id=5275555"
+  }
+ ],
  "quiet": [
   {
    "show": "cooper-stuff",
@@ -33,15 +87,27 @@
  ],
  "duplicates": [
   {
-   "id": "520167",
-   "t": "The Bible Recap",
-   "au": "Tara-Leigh Cobble",
+   "id": "406234",
+   "t": "The Carey Nieuwhof Leadership Podcast: Lead Like Never Before",
+   "au": "Carey Nieuwhof",
    "why": "same feed as a curated show"
   },
   {
-   "id": "6809353",
-   "t": "Trackstarz",
-   "au": "Trackstarz",
+   "id": "2463234",
+   "t": "The Carey Nieuwhof Leadership Podcast",
+   "au": "Art of Leadership Network",
+   "why": "same title as carey-nieuwhof"
+  },
+  {
+   "id": "1365610",
+   "t": "The Bible in a Year (with Fr. Mike Schmitz)",
+   "au": "Ascension",
+   "why": "same feed as a curated show"
+  },
+  {
+   "id": "520167",
+   "t": "The Bible Recap",
+   "au": "Tara-Leigh Cobble",
    "why": "same feed as a curated show"
   }
  ],

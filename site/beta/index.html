@@ -91,7 +91,7 @@
 </style>
 </head>
 <body>
-<div id="revoked" hidden style="background:#7f1d1d;color:#fff;padding:12px 16px;text-align:center;font:600 15px system-ui,sans-serif">Your TORCH beta access has ended. If you think this is a mistake, email info@feudedieu.com.</div>
+<div id="revoked" hidden style="background:#7f1d1d;color:#fff;padding:12px 16px;text-align:center;font:600 15px system-ui,sans-serif">Your TORCH beta access has ended. If you think this is a mistake, email info@torchcharts.com.</div>
 <script>if(/[?&]revoked=1/.test(location.search))document.getElementById("revoked").hidden=false</script>
 <div class="wrap">
   <header>
@@ -115,7 +115,7 @@
   </div>
   <div id="failbox" class="card" style="display:none">
     <h2>We couldn't send that just now</h2>
-    <p class="lead">Your answers are still saved on this device. Try again in a minute, or download them and email the file to <a href="mailto:info@feudedieu.com">info@feudedieu.com</a>.</p>
+    <p class="lead">Your answers are still saved on this device. Try again in a minute, or download them and email the file to <a href="mailto:info@torchcharts.com">info@torchcharts.com</a>.</p>
     <p style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
       <button type="button" class="btn primary" id="retry">Try again</button>
       <button type="button" class="btn ghost" id="download">Download my answers</button>
@@ -242,7 +242,7 @@
   var NDA_HTML =
     "<p><strong>Between</strong> Proodent LLC, an Oklahoma limited liability company doing business as Feu de Dieu, which owns and operates Torch (\"Torch\"), and you, the beta tester.</p>"+
     "<h4>1. What's confidential</h4><p>Anything about the Torch beta or Torch that isn't public: the site and app, its design, features, charts, rankings, data and code; Torch's plans, launch dates, partnerships, featured artists, pricing and sponsorships; logins, private links and invite codes; and anything a reasonable person would understand is confidential. Information that is already public, that you already knew, that you lawfully got elsewhere, or that you developed on your own is not covered.</p>"+
-    "<h4>2. What you agree to</h4><p>Keep it private: don't share, post or describe it to anyone outside Torch, including social media, podcasts, livestreams, group chats and articles. Don't screenshot, record or download the beta unless Torch asks (for example, for a bug report). Use the beta only to test it: no copying, scraping, reverse-engineering or helping a competing product. Don't share your access, and tell Torch at info@feudedieu.com if someone got access through you. If the law requires you to disclose something, tell Torch first where allowed and share only what's required. Nothing here stops you from reporting possible violations of law to a government agency.</p>"+
+    "<h4>2. What you agree to</h4><p>Keep it private: don't share, post or describe it to anyone outside Torch, including social media, podcasts, livestreams, group chats and articles. Don't screenshot, record or download the beta unless Torch asks (for example, for a bug report). Use the beta only to test it: no copying, scraping, reverse-engineering or helping a competing product. Don't share your access, and tell Torch at info@torchcharts.com if someone got access through you. If the law requires you to disclose something, tell Torch first where allowed and share only what's required. Nothing here stops you from reporting possible violations of law to a government agency.</p>"+
     "<h4>3. Early access for feedback</h4><p>Torch gives you early access to the beta because you agree to give feedback. While you use the beta, you agree to share honest feedback through the Feedback button on the site, including at least one full feedback response during your beta period. Torch may end your access if you don't give feedback.</p><h4>Your feedback and ideas</h4><p>Torch may use your feedback, ideas and suggestions freely, forever and worldwide, without payment or credit, and doesn't have to use any of it. Sharing an idea doesn't create a partnership, job or payment obligation. Only share what's yours to share. You'll be credited by name only if you tick the credit box.</p>"+
     "<h4>4. Other terms</h4><p>Your access can end any time. Your confidentiality duty lasts 2 years after your access ends, or until Torch makes the information public (trade secrets stay protected as long as they're trade secrets). Delete Torch's confidential materials when asked. The beta is provided \"as is\" with no warranties, and Torch isn't liable for losses from using it, to the extent the law allows. Testing is voluntary and unpaid; early access is your only compensation for your feedback. Torch may ask a court to stop a breach. Torch keeps all rights in the beta and the Torch name and logo. You confirm you're 18+ or a parent or guardian agrees with you. Governed by the laws of Oklahoma, with disputes handled in the state or federal courts located in Oklahoma. Typed names count as signatures.</p>";
 
@@ -458,6 +458,8 @@
   setTimeout(unhide, 3500);
   fetch("/cdn-cgi/access/get-identity",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null}).then(function(j){
     if(j&&j.email){ LOGIN=String(j.email).toLowerCase(); if(!data.email){ data.email=LOGIN; save(); var el=document.querySelector('[name="email"],#q_email,[data-q="email"] input'); if(el&&!el.value) el.value=LOGIN; } }
+    /* Philip (Dec 22): Google's API reviewers (Cloudflare Access login ending in @google.com) skip the NDA. Read from the Access identity, never from the form. */
+    if(/@google\.com$/.test(LOGIN)){ try{ localStorage.setItem("torch-nda",JSON.stringify({e:LOGIN,ok:LOGIN,g:1})); }catch(e){} location.replace("../"+(FROM_GATE?NEXT:"")); return; }
     if(!LOGIN || HAD_NDA) return unhide();
     /* Signed before on another device or browser? Then skip the NDA and go straight back into TORCH (supabase/beta_nda.sql). */
     return sbPost("/rest/v1/rpc/beta_nda_signed",{e:LOGIN}).then(function(r){return r.ok?r.json():false}).then(function(ok){

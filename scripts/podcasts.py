@@ -39,6 +39,24 @@ def api(path, **q):
     return {}
 
 
+def apple_gone(ids):
+    """Apple Podcasts ids that Apple's free lookup no longer knows, so the page never links to a missing show.
+    A batch without any answer proves nothing and drops nothing."""
+    ids, gone = sorted({str(i) for i in ids if str(i).isdigit()}), set()
+    for n in range(0, len(ids), 150):
+        part = ids[n:n + 150]
+        try:
+            r = urllib.request.Request("https://itunes.apple.com/lookup?entity=podcast&id=" + ",".join(part), headers={"User-Agent": UA})
+            got = {str(x.get("collectionId")) for x in json.loads(urllib.request.urlopen(r, timeout=30).read()).get("results", [])}
+        except Exception as e:
+            print("  apple lookup failed:", str(e)[:100])
+            continue
+        if len(got & set(part)) >= len(part) / 2:
+            gone |= set(part) - got
+        time.sleep(1)
+    return gone
+
+
 def name(t):
     return re.sub(r"[^a-z0-9]", "", VIDEO.sub("", t or "").lower())
 
@@ -107,6 +125,11 @@ def main():
         rows.append(x)
     rows.sort(key=lambda x: (-x["sc"], -x["ep"]))
     rows = without_curated(rows)[:500]
+    gone = apple_gone(x["ap"].rsplit("id", 1)[-1] for x in rows if x.get("ap"))
+    for x in rows:
+        if x.get("ap", "").rsplit("id", 1)[-1] in gone:
+            x.pop("ap")
+    print(f"  podcasts: {len(gone)} missing Apple Podcasts pages not linked")
     hp = ROOT / "data/podcast_history.json"
     try:
         hist = json.loads(hp.read_text())

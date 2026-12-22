@@ -290,6 +290,9 @@
 "6083542-records-dk": {
 "t": "2026-12-19"
 },
+"6135452-records-dk": {
+"t": "2026-12-22"
+},
 "6341775-records-dk": {
 "t": "2026-12-19"
 },
@@ -641,6 +644,9 @@
 "t": "2026-12-19",
 "ws": ""
 },
+"aviate-records": {
+"t": "2026-12-22"
+},
 "axiom-label-group": {
 "t": "2026-12-19"
 },
@@ -700,6 +706,9 @@
 "q": "Q142545368",
 "t": "2026-12-19",
 "ws": ""
+},
+"beam-traxx-records": {
+"t": "2026-12-22"
 },
 "bear-fruit-music": {
 "t": "2026-12-19"
@@ -1025,6 +1034,9 @@
 "cathedral-company": {
 "t": "2026-12-19"
 },
+"ccg-records": {
+"t": "2026-12-22"
+},
 "celestial-heightz-music": {
 "t": "2026-12-19"
 },
@@ -1130,6 +1142,9 @@
 "t": "2026-12-19",
 "ws": "http://www.codiscos.com/"
 },
+"coffey-global": {
+"t": "2026-12-22"
+},
 "collision-records": {
 "t": "2026-12-19"
 },
@@ -1138,6 +1153,9 @@
 "q": "Q183387",
 "t": "2026-12-19",
 "ws": "http://www.columbiarecords.com"
+},
+"come-and-live": {
+"t": "2026-12-22"
 },
 "common-exchange": {
 "t": "2026-12-19"
@@ -1202,6 +1220,12 @@
 "creative-tune-records": {
 "t": "2026-12-19"
 },
+"credential-recordings": {
+"lo": "",
+"q": "Q5183689",
+"t": "2026-12-22",
+"ws": ""
+},
 "criativa-music": {
 "t": "2026-12-19"
 },
@@ -1216,6 +1240,9 @@
 "q": "Q16248380",
 "t": "2026-12-19",
 "ws": ""
+},
+"crm-records": {
+"t": "2026-12-22"
 },
 "crossway": {
 "t": "2026-12-19"
@@ -1288,6 +1315,9 @@
 },
 "dare-records": {
 "t": "2026-12-19"
+},
+"darkwater-records": {
+"t": "2026-12-22"
 },
 "darrel-mcglothen": {
 "t": "2026-12-19"
@@ -1412,6 +1442,12 @@
 "dlw-music-group": {
 "t": "2026-12-19"
 },
+"dmg": {
+"lo": "https://commons.wikimedia.org/wiki/Special:FilePath/De_Mandemakers_Groep_Logo.png?width=240",
+"q": "Q1971014",
+"t": "2026-12-22",
+"ws": "http://www.dmg.eu/"
+},
 "done-with-heart": {
 "t": "2026-12-19"
 },
@@ -1534,6 +1570,9 @@
 },
 "embrace-the-lord-records": {
 "t": "2026-12-19"
+},
+"emo-s-not-dead": {
+"t": "2026-12-22"
 },
 "emory-tilghman-two3zne": {
 "t": "2026-12-19"
@@ -1759,6 +1798,9 @@
 },
 "folly-free": {
 "t": "2026-12-19"
+},
+"folsom-prison-records": {
+"t": "2026-12-22"
 },
 "folter-records": {
 "lo": "",
@@ -1996,6 +2038,9 @@
 },
 "goldenvine-productions": {
 "t": "2026-12-19"
+},
+"good-city-music": {
+"t": "2026-12-22"
 },
 "good-fight-music": {
 "t": "2026-12-19"
@@ -2300,6 +2345,9 @@
 "hyper-muse-studios": {
 "t": "2026-12-19"
 },
+"hypergiants-collective": {
+"t": "2026-12-22"
+},
 "i-am-for-you-music": {
 "t": "2026-12-21"
 },
@@ -2503,6 +2551,9 @@
 },
 "jayy-cee-ent-music-legacy": {
 "t": "2026-12-19"
+},
+"jdi-entertainment": {
+"t": "2026-12-22"
 },
 "jerry-thompson": {
 "t": "2026-12-19"
@@ -2999,6 +3050,9 @@
 "t": "2026-12-19",
 "ws": "http://www.maranathamusic.com"
 },
+"marc-martel-music-the-fuel-music": {
+"t": "2026-12-22"
+},
 "mark-five": {
 "t": "2026-12-19"
 },
@@ -3182,6 +3236,9 @@
 "t": "2026-12-19",
 "ws": ""
 },
+"mothmanmusic": {
+"t": "2026-12-22"
+},
 "motown-gospel": {
 "t": "2026-12-19"
 },
@@ -3196,6 +3253,9 @@
 },
 "mountain-home-music-company": {
 "t": "2026-12-19"
+},
+"mr-talkbox-worldwide": {
+"t": "2026-12-22"
 },
 "mri": {
 "t": "2026-12-19"
@@ -3410,6 +3470,12 @@
 "nt-records": {
 "t": "2026-12-19"
 },
+"nuclear-blast": {
+"lo": "",
+"q": "Q158886",
+"t": "2026-12-22",
+"ws": "https://www.nuclearblast.de/"
+},
 "nuffsaid-music": {
 "t": "2026-12-19"
 },
@@ -3610,6 +3676,9 @@
 },
 "pirk-music": {
 "t": "2026-12-19"
+},
+"pit-bull-productions": {
+"t": "2026-12-22"
 },
 "pk-records": {
 "t": "2026-12-19"
@@ -3905,6 +3974,9 @@
 "revered-musiq": {
 "t": "2026-12-19"
 },
+"revival-house": {
+"t": "2026-12-22"
+},
 "revive-5-0-entertainment": {
 "t": "2026-12-21"
 },
@@ -3916,6 +3988,9 @@
 },
 "rhema-productions": {
 "t": "2026-12-19"
+},
+"rhino-atlantic": {
+"t": "2026-12-22"
 },
 "rhino-warner-records": {
 "t": "2026-12-19"
@@ -4190,6 +4265,9 @@
 "set-you-free-productions": {
 "t": "2026-12-19"
 },
+"seven-thunders-records": {
+"t": "2026-12-22"
+},
 "sfc": {
 "t": "2026-12-19"
 },
@@ -4201,6 +4279,9 @@
 },
 "shadow-mountain-records": {
 "t": "2026-12-19"
+},
+"shae-shoc-records": {
+"t": "2026-12-22"
 },
 "shake-the-world": {
 "lo": "",
@@ -4448,6 +4529,9 @@
 "soundstripe-productions": {
 "t": "2026-12-19"
 },
+"south-broadway-music-house": {
+"t": "2026-12-22"
+},
 "southern-land-records": {
 "t": "2026-12-19"
 },
@@ -4528,6 +4612,9 @@
 },
 "stixx-wym": {
 "t": "2026-12-19"
+},
+"stone-table-records": {
+"t": "2026-12-22"
 },
 "story-house-collective": {
 "t": "2026-12-19"
@@ -4613,6 +4700,9 @@
 "syncere": {
 "t": "2026-12-19"
 },
+"syntax-records": {
+"t": "2026-12-22"
+},
 "szn-sound-music-group": {
 "t": "2026-12-19"
 },
@@ -4678,6 +4768,9 @@
 },
 "tfk-music-the-fuel-music": {
 "t": "2026-12-19"
+},
+"tfn-records": {
+"t": "2026-12-22"
 },
 "tgv-music": {
 "t": "2026-12-19"
@@ -4765,6 +4858,9 @@
 "q": "Q19898268",
 "t": "2026-12-19",
 "ws": ""
+},
+"thearchy": {
+"t": "2026-12-22"
 },
 "thehasselrecords": {
 "t": "2026-12-19"
@@ -5018,6 +5114,12 @@
 "universal-music-kenya-limited-distributed-labels": {
 "t": "2026-12-19"
 },
+"universal-music-latino": {
+"lo": "",
+"q": "Q111278315",
+"t": "2026-12-22",
+"ws": ""
+},
 "universal-music-pty": {
 "t": "2026-12-19"
 },
@@ -5180,8 +5282,14 @@
 "welove-creative-team": {
 "t": "2026-12-19"
 },
+"what-if-this-was-real": {
+"t": "2026-12-22"
+},
 "whispering-hope-records": {
 "t": "2026-12-19"
+},
+"wicked-good-records": {
+"t": "2026-12-22"
 },
 "wierok-entertainment": {
 "t": "2026-12-19"

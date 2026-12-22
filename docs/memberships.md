@@ -175,3 +175,7 @@ Privacy: a draft is readable by its writer only, or by their Team once the write
 Weekly challenge: rows in `weekly_gap_challenges`, one per Monday. A week with no row uses a passage from the top of the list.
 
 "Churches are teaching" means a church named the passage in a video title or description. There are no sermon transcripts behind it. Co-writers are matched on genre because song credits hold no tempo.
+
+## Free during the beta
+
+Since December 22, 2026 the live site opens Radar, Insights, Compare, Countdown and clean one-sheets to everyone (`V2.BETA` on `main`), at Philip's ask. This branch works differently: it reads the member files, which need a plan. So merge it to `main` only together with switching memberships on, or the free tools would close for everyone with nothing to buy.
