@@ -275,7 +275,8 @@ HIST_OUT = ROOT / "site/awhist.json"
 
 def read_source(path):
     """data/award_sources/*.txt: hand-copied award lists. Header '#show=...' and '#source=...' ({year} is filled in),
-    then '@year|category' and one line per entry: 'W Artist; Work' (winner) or 'N Artist; Work' (nominee)."""
+    then '@year|category' and one line per entry: 'W Artist; Work' (winner) or 'N Artist; Work' (nominee).
+    'W Artist [torchkey]; Work' links the entry to that TORCH artist when the name alone doesn't match."""
     show, src, y, cat, out, mode = "", "", None, "", [], ""
     for line in open(path, encoding="utf-8"):
         line = line.strip()
@@ -291,8 +292,10 @@ def read_source(path):
         elif line[:2] in ("W ", "N ") and y and show:
             name, _, work = line[2:].partition(";")
             work = work.strip().strip('"“” ')
-            out.append({"s": show, "y": y, "c": cat.strip(), "n": name.strip(), "r": "win" if line[0] == "W" else "nom",
-                        "w": work, "u": src.replace("{year}", str(y)), "k": "", "t": "", "o": mode == "winners"})
+            m = re.match(r"(.*?)\s*\[([a-z0-9]+)\]$", name.strip())  # 'Name [torchkey]' pins the TORCH artist
+            name, key = (m.group(1), m.group(2)) if m else (name.strip(), "")
+            out.append({"s": show, "y": y, "c": cat.strip(), "n": name, "r": "win" if line[0] == "W" else "nom",
+                        "w": work, "u": src.replace("{year}", str(y)), "k": key, "t": "", "o": mode == "winners"})
     return out
 
 

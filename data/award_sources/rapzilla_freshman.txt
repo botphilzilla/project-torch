@@ -1,0 +1,271 @@
+#show=Rapzilla Freshman
+# Every Rapzilla Freshmen class, from Rapzilla's 15-year all-time list (Dec 2025) and the 2026 class post. Each artist is picked only once.
+#mode=winners
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2011|Freshman Class of 2011
+W Andy Mineo
+W Bizzle
+W Canon [canon]
+W Eshon Burgundy
+W JAI
+W KamBINO
+W Kareem
+W KB
+W Phil The Voice
+W S.O.
+W Swoope
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2012|Freshman Class of 2012
+W Adriel Cruz
+W Asaiah Ziv
+W Bumps INF
+W Forever
+W Frontline Movement
+W Lee Green
+W Natalie Lauren
+W Paul Hernandez
+W Social Club Misfits
+W T-Word
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2013|Freshman Class of 2013
+W 737
+W Alex Faith
+W Brvndon P
+W Christon Gray
+W Datin
+W Jeremiah
+W JGivens
+W L9
+W Raging Moses
+W Reconcile
+W TJ Pompeo
+W Tragic Hero
+W Xavier Omär
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2014|Freshman Class of 2014
+W B. Cooper
+W Corey Paul
+W D-Tropp
+W Deraj
+W James Gardin
+W John Givez
+W Loso
+W Selah the Corner
+W Serge
+W Uncle Reece
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2015|Freshman Class of 2015
+W Flood Light Forever
+W HillaryJane
+W J. Monty
+W Jericho
+W Joey Vantes
+W Lawren
+W Levi Henson
+W Marz Ferrer
+W nobigdyl.
+W Oscar Urbina
+W Sam Ock
+W Sam Stan
+W Tony Ri’chard
+W Tres Carter
+W Wontel
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2016|Freshman Class of 2016
+W A Star
+W Aaron Cole
+W Adrian Stresow
+W Aha Gazelle
+W Dwayne Reed
+W Jarry Manna
+W Jered Sanders
+W Kaleb Mitchell
+W Kayla Starks
+W Parris Chariz
+W Steven Malcolm
+W THR3
+W Ty Brasel
+W WxNDER y
+W YourWelcomeShon
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2017|Freshman Class of 2017
+W Angie Rose
+W Byron Juane
+W Cellus Hamilton
+W Charles Goose
+W Erica Mason
+W IZZE
+W Montell Fish
+W Mogli the Iceberg
+W Phil J.
+W Rev Mizz
+W Seckond Chaynce
+W Shiwan
+W Street Hymns
+W Surf Gvng
+W TheKnuBlack
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2018|Freshman Class of 2018
+W ARTificial Christian
+W CJ King
+W Dru Bex
+W Eric Heron
+W FVMELESS
+W Jet Trouble
+W Joe Ayínde
+W Kevi Morse
+W NOT KLYDE
+W Rockstar JT
+W Th3 Saga
+W Tobe Nwigwe
+W Vic Sage
+W WHATUPRG
+W Zauntee
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2019|Freshman Class of 2019
+W Aaron Dews
+W Aklesso
+W Anike
+W Austin Lanier
+W Corey Wise
+W CZAR JOSH
+W Don Ryvcko
+W Jon Keith
+W Kid Tris
+W Peabod
+W PoetiCS
+W Ray Emmanuel
+W Rhomar Jessy
+W Torey D’Shaun
+W TROSSTHEGIANT
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2020|Freshman Class of 2020
+W A.I. The Anomaly
+W Elias
+W Hulvey
+W J. Crum
+W Jaylon Ashaun
+W Kamban
+W Kurtis Hoppie
+W Miles Minnick
+W Nic D
+W Paul Russell
+W Swaizy
+W Tommy Royale
+W Xavier Sorrow
+W Xay Hill
+W seni.
+W Thomas Iannucci
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2021|Freshman Class of 2021
+W 1KPson
+W 350
+W BigBreeze
+W Carvello
+W Cooper Hill [coop]
+W Enzo Gran
+W George.Rose
+W Graham
+W Jay Manwell
+W Jekasole
+W JXHN PVUL
+W Kham
+W Konola
+W Marc Stevens
+W OKHipHop
+W Red Tips
+W Saint James
+W Scootie Wop
+W Signature Nation
+W tylerhateslife
+W Wxlf
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2022|Freshman Class of 2022
+W A3
+W Alcott
+W Battz
+W C4 Crotona
+W Dara JT
+W Eddie Clark
+W GodFearin
+W IMRSQD
+W Jesse Calentine
+W MvkeyyJ
+W muted mike
+W NXTMIKE
+W okaywarren
+W Prodi Da Prodigal
+W Q-Flo
+W Ray Knowledge
+W Reece Lache’
+W TJ Carroll
+W Tre’Gadd
+W wow eli
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2023|Freshman Class of 2023
+W Arik Nelson
+W Childlike CiCi
+W Don Ready
+W Eli Williams
+W EmanuelDaProphet
+W I Project
+W Kashh Kade
+W Kieran the Light
+W Lazarus!
+W Leandrea Shanice
+W THE CHRIS AL3X!
+W William Cata
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2024|Freshman Class of 2024
+W 99 APEX
+W Cyrus Sonata
+W DANMAR
+W Gamfam
+W JusRzd
+W Linga TheBoss
+W Opto Music
+W Peedy Case
+W QEW
+W Solachi Voz
+W TuKool Tiff
+W Will Kellum
+#source=https://rapzilla.com/2025-12-rapzilla-freshmen-15-year-anniversary-all-time-list-poll/
+@2025|Freshman Class of 2025
+W 1kchvcho
+W Ayo Shamir
+W CeeAHNO
+W Chris Caro
+W Christyan Scarborough
+W Craig Watson
+W De’Aris
+W Edify
+W EJ Swavv
+W G.E.S
+W K. Diamond
+W LLC Flame
+W prodbyzayne
+W TDS Cam [tdscam]
+W tonyxtrotter
+W TUVÍ
+W Wayne Klassik
+W YaGirlLayC
+W Yoshi Yahu
+W Yung Drew
+#source=https://rapzilla.com/2026-02-2026-rapzilla-freshmen-class-revealed/
+@2026|Freshman Class of 2026
+W 404 chew
+W Bill B.
+W GiNŌSKŌ
+W IDEGO
+W J Lane
+W JWoodz
+W mica
+W Nat Lauren
+W IAMOPB
+W Peair
+W Stixx aka Conejo
+W Tay Stunna
+W Timmy Bone
+W YakiTheKid
+W YJO
+W yumiya!
