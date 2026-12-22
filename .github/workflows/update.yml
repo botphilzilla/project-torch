@@ -189,6 +189,13 @@ jobs:
           PODCASTINDEX_KEY: ${{ secrets.PODCASTINDEX_KEY }}
           PODCASTINDEX_SECRET: ${{ secrets.PODCASTINDEX_SECRET }}
         run: python scripts/podcasts.py || echo "podcasts failed"
+      - name: Podcasts page (curated video shows, artist podcasts, audio feeds; about 50-90 YouTube quota units)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
+        env:
+          PODCASTINDEX_KEY: ${{ secrets.PODCASTINDEX_KEY }}
+          PODCASTINDEX_SECRET: ${{ secrets.PODCASTINDEX_SECRET }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/podcast_shows.py || echo "podcast shows failed"
       - name: Browser alerts (OneSignal, once ONESIGNAL_APP_ID and ONESIGNAL_REST_KEY are saved)
         if: github.event_name == 'schedule'
         env:
@@ -203,7 +210,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/awhist.json site/records.json site/news.json site/radar.json site/mixtapes.json site/apple.json site/disco site/disco_index.json site/events.json site/newsletter site/scripture.json site/church_songs.json site/pulse.json site/bible site/appears.json site/awlogos site/lyrics.json site/buzz.json site/onthisday.json site/podcasts.json site/newrel.json site/xr site/OneSignalSDKWorker.js site/archive.json site/home.json; do [ -e "$f" ] && git add "$f"; done
+          git add -A data && for f in site/data.json site/index.html site/ui.txt site/search.json site/media.json site/producers.json site/labels.json site/awards.json site/awhist.json site/records.json site/news.json site/radar.json site/mixtapes.json site/apple.json site/disco site/disco_index.json site/events.json site/newsletter site/scripture.json site/church_songs.json site/pulse.json site/bible site/appears.json site/awlogos site/lyrics.json site/buzz.json site/onthisday.json site/podcasts.json site/pod site/newrel.json site/xr site/OneSignalSDKWorker.js site/archive.json site/home.json; do [ -e "$f" ] && git add "$f"; done
           git diff --cached --quiet || git commit -m "Chart update $(date -u +%F)"
           # Retry: other jobs push to main often, so the push can lose a race ("cannot lock ref")
           for i in 1 2 3 4 5; do

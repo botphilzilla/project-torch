@@ -43,6 +43,35 @@ def name(t):
     return re.sub(r"[^a-z0-9]", "", VIDEO.sub("", t or "").lower())
 
 
+def without_curated(rows):
+    """Shows picked by hand (data/podcasts_curated.json) have their own place at the top of the page, so the open chart
+    leaves them out, re-uploads under the same title included. Feeds that failed 3 days in a row are left out too."""
+    def load(p, d):
+        try:
+            return json.loads((ROOT / p).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            return d
+    cur = [s for s in load("data/podcasts_curated.json", {}).get("shows", []) if s.get("active")]
+    ids = {str(s["podcast_index_id"]) for s in cur if s.get("podcast_index_id")}
+    urls = {s["rss_url"] for s in cur if s.get("rss_url")}
+    apple = {str(s["itunes_id"]) for s in cur if s.get("itunes_id")}
+    titles = {name(s["title"]): s["key"] for s in cur if len(name(s["title"])) >= 12}  # short titles are often shared by chance
+    rev = load("data/podcast_review.json", {})
+    gone = {i for i, o in rev.get("raw_feeds", {}).items() if o.get("days", 0) >= 3}
+    out, dup = [], []
+    for x in rows:
+        if x["id"] in ids or x["au_url"] in urls or x.get("ap", "").rsplit("id", 1)[-1] in apple:
+            dup.append({"id": x["id"], "t": x["t"], "au": x["au"], "why": "same feed as a curated show"})
+        elif name(x["t"]) in titles:
+            dup.append({"id": x["id"], "t": x["t"], "au": x["au"], "why": "same title as " + titles[name(x["t"])]})
+        elif x["id"] not in gone:
+            out.append(x)
+    rev["duplicates"] = dup
+    (ROOT / "data/podcast_review.json").write_text(json.dumps(rev, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"  podcasts: {len(dup)} curated shows or copies left out of the open chart, {len(gone)} dead feeds hidden")
+    return out
+
+
 def main():
     if not KEY or not SECRET:
         print("  no PODCASTINDEX_KEY / PODCASTINDEX_SECRET yet; skipping the podcast chart")
@@ -77,7 +106,7 @@ def main():
             x["vpi"] = f"https://podcastindex.org/podcast/{vid['id']}"
         rows.append(x)
     rows.sort(key=lambda x: (-x["sc"], -x["ep"]))
-    rows = rows[:500]
+    rows = without_curated(rows)[:500]
     hp = ROOT / "data/podcast_history.json"
     try:
         hist = json.loads(hp.read_text())
