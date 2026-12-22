@@ -663,6 +663,13 @@ def stamp_ui():
     v = hashlib.sha1(base.encode()).hexdigest()[:10]
     vp = ROOT / "data/version.json"
     ver = json.loads(vp.read_text(encoding="utf-8")) if vp.exists() else {"major": "0.6", "n": 0, "ui": ""}
+    # The major number lives in data/version_major.txt, which jobs never write, so a job saving an old version.json
+    # can't roll it back (that happened Dec 21: 0.7 went back to 0.6). A new major starts the count again at 0.
+    mp = ROOT / "data/version_major.txt"
+    major = mp.read_text(encoding="utf-8").strip() if mp.exists() else ver.get("major", "0.6")
+    if ver.get("major") != major:
+        ver = {**ver, "major": major, "n": 0, "ui": v, "since": date.today().isoformat()}
+        vp.write_text(json.dumps(ver, indent=1), encoding="utf-8")
     if ver.get("ui") != v:
         ver = {**ver, "n": ver.get("n", 0) + 1, "ui": v, "since": date.today().isoformat()}
         vp.write_text(json.dumps(ver, indent=1), encoding="utf-8")
