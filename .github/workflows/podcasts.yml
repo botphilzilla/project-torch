@@ -15,7 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -23,12 +23,5 @@ jobs:
         env:
           PODCASTINDEX_KEY: ${{ secrets.PODCASTINDEX_KEY }}
           PODCASTINDEX_SECRET: ${{ secrets.PODCASTINDEX_SECRET }}
-        run: python scripts/podcasts.py
-      - name: Save
-        run: |
-          git config user.name "torch-bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add site/podcasts.json data/podcast_history.json 2>/dev/null || true
-          git diff --cached --quiet && exit 0
-          git commit -m "Podcast chart $(date -u +%F)"
-          for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/_probe.py
