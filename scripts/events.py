@@ -90,7 +90,7 @@ def main():
         out.append({"k": r["artist_key"] if r["artist_key"] in names else "", "a": r["artist"] or names.get(r["artist_key"], ""),
                     "tour": r["tour"], "d": r["date"], "tm": r["time"], "v": r["venue"], "c": r["city"], "r": r["region"],
                     "cn": r["country"], "u": r["tickets"], "im": r["image"], "src": "submitted",
-                    "ks": [k for k in (r.get("also") or "").split() if k in names]})
+                    "ks": [k for k in (r.get("also") or "").split() if k in names], **({"fixed": 1} if (r.get("also") or "").strip() else {})})
     # Flyers: a submitted show without an image gets the tour poster from its own announcement or ticket page
     # (the page's og:image). Cached in data/event_images.json, so each page is read once.
     cp = ROOT / "data/event_images.json"
@@ -182,7 +182,9 @@ def main():
         if e.get("k"):
             p = pkg_of(e)
             if p is not None:
-                if e["k"] not in p.setdefault("ks", []):
+                if not p.get("ks"):  # the listing has no lineup of its own yet: add this artist
+                    p["ks"] = [e["k"]]
+                elif e["k"] not in p["ks"] and not p.get("fixed"):
                     p["ks"].append(e["k"])
                 continue
         kept.append(e)
