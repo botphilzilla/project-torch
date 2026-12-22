@@ -55,6 +55,6 @@ test("the shared check: 401 signed out, 403 on a lower plan, through on the righ
 });
 test("test mails: preview only, signed in only, and only to the person who asked", async () => {
   const P = "https://v2-preview.torchcharts.pages.dev", go = (o, h) => testMail({ env, request: new Request(o + "/api/mail-preview?kind=pulse&to=x@y.co", { method: "POST", headers: h || {}, body: '{"to":"x@y.co"}' }) }), T = { authorization: "Bearer t" };
-  world([], undefined, { user: { id: A, email: "a@x.co" } }); assert.equal((await go(SITE, T)).status, 404); assert.equal((await go(P)).status, 401); assert.equal(of("mail").length, 0);
+  world([], undefined, { user: { id: A, email: "a@x.co", email_confirmed_at: "2026" } }); assert.equal((await go(SITE, T)).status, 404); assert.equal((await go(P)).status, 401); assert.equal(of("mail").length, 0);
   assert.equal((await go(P, T)).status, 200); const c = calls.find(c => c[0] === "mail"); assert.deepEqual(c[1].to, ["a@x.co"]); assert.match(c[1].subject, /^\[Test\]/); assert.match(c[2].headers["idempotency-key"], /^test-pulse-/);
 });
