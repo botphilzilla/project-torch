@@ -1,0 +1,2 @@
+# Videos taken off TORCH by hand (Philip, Dec 21). One YouTube video id per line, optional "# note".
+# They drop out of every chart, page and stored video list, and are never pulled again.

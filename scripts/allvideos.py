@@ -106,12 +106,11 @@ def profiles():
     return out
 
 
-# Philip (Dec 21): save quota. Songs matter most, so artist song views refresh daily (hot) or weekly (the rest);
+# Philip (Dec 21): save quota. Songs matter most, so every artist song's views refresh daily;
 # whole channel lists (talks, podcasts, sermons, vlogs, new uploads) are re-pulled weekly or monthly.
 # New uploads already reach the charts every day through fetch.py (free RSS feeds).
 NOSONG = re.compile(r"(?i)podcast|interview|episode|\bep\.? ?\d|vlog|sermon|livestream|live stream|q ?& ?a|reaction|behind the scenes|#shorts|devotional|teaching|\btalk")
 FULL_DAYS = {"artists": 30, "creators": 7, "churches": 30, "media": 30}
-WARM_DAYS = 7
 
 
 def songlike(x):
@@ -119,15 +118,20 @@ def songlike(x):
 
 
 def views(ids):
-    """{id: views} for these ids, or None if the quota ran out part way."""
-    out = {}
+    """({id: views}, ids YouTube really answered for), or None if the quota ran out part way. A batch that
+    errored counts as unanswered, so its videos are never treated as deleted."""
+    out, answered = {}, set()
     for n in range(0, len(ids), 50):
-        r = call("videos", part="statistics", id=",".join(ids[n:n + 50]), maxResults=50)
+        batch = ids[n:n + 50]
+        r = call("videos", part="statistics", id=",".join(batch), maxResults=50)
         if r is None:
             return None
-        for v in r.get("items", []):
+        if "items" not in r:
+            continue
+        answered.update(batch)
+        for v in r["items"]:
             out[v["id"]] = int(v.get("statistics", {}).get("viewCount", 0))
-    return out
+    return out, answered
 
 
 def days_since(d, today):
@@ -155,11 +159,14 @@ def main():
             f.unlink(); gone += 1
     state = {k: v for k, v in state.items() if k in names}
     vstate = {k: v for k, v in vstate.items() if k in names}
-    cut = date.fromordinal(date.today().toordinal() - 365).isoformat()
     done = {"creators": 0, "churches": 0, "media": 0, "artists": 0}
     nvid, nview = 0, 0
 
+    vsp = ROOT / "data/video_skip.txt"  # videos taken off TORCH by hand: never stored again
+    VSKIP = {l.split("#")[0].strip() for l in vsp.read_text(encoding="utf-8").splitlines() if l.split("#")[0].strip()} if vsp.exists() else set()
+
     def save(name, vids):
+        vids = [x for x in vids if x["id"] not in VSKIP]
         (OUT / f"{name}.json").write_text(json.dumps(vids, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
     def full(todo):
@@ -174,44 +181,50 @@ def main():
                     continue
                 save(name, vids)
                 state[name] = today
-                vstate[name] = {"hot": today, "warm": today}
+                vstate[name] = {"songs": today}
                 done[grp] += 1
                 nvid += len(vids)
 
-    def refresh(kind):
-        """Daily (hot = 100K+ views or released in the last year) / weekly (other songs) view counts for artist songs."""
+    def refresh():
+        """Every artist song's views, every day (Philip, Dec 21: so the daily chart misses nothing). Ids from all
+        artists are packed 50 to a call, so this costs about one unit per 50 songs."""
         nonlocal nview
         todo = []
         for name, cid, grp in allp:
             f = OUT / f"{name}.json"
-            if grp != "artists" or name not in state or not f.exists():
-                continue
-            last = (vstate.get(name) or {}).get(kind, "")
-            if kind == "hot" and last == today or kind == "warm" and days_since(last, today) < WARM_DAYS:
-                continue
-            todo.append((last, name, f))
+            if grp == "artists" and name in state and f.exists() and (vstate.get(name) or {}).get("songs") != today:
+                todo.append(((vstate.get(name) or {}).get("songs", ""), name, f))
         todo.sort()
+        lists, queue = {}, []
         for _, name, f in todo:
-            if used >= BUDGET or dead:
-                break
             vids = json.loads(f.read_text(encoding="utf-8"))
-            hot = lambda x: x["v"] >= 100000 or x["p"] >= cut
-            ids = [x["id"] for x in vids if songlike(x) and (hot(x) if kind == "hot" else not hot(x))]
-            if ids:
-                got = views(ids)
-                if got is None:
-                    break
-                for x in vids:
-                    if x["id"] in got:
-                        x["v"] = got[x["id"]]
-                save(name, vids)
-                nview += len(got)
-            vstate.setdefault(name, {})[kind] = today
+            lists[name] = vids
+            queue += [(name, x["id"]) for x in vids if songlike(x)]
+        got, asked = {}, set()
+        for n in range(0, len(queue), 50):
+            res = views([i for _, i in queue[n:n + 50]])
+            if res is None:
+                queue = queue[:n]
+                break
+            got.update(res[0]); asked |= res[1]
+        finished = {nm for nm, _ in queue}
+        if queue:  # the last artist in the queue may be only part done; it goes first again tomorrow
+            last = queue[-1][0]
+            if any(i not in asked for nm, i in queue if nm == last):
+                finished.discard(last)
+        for name in finished:
+            # deleted or made private on YouTube: no longer returned, so it leaves the stored list
+            vids = [x for x in lists[name] if x["id"] not in asked or x["id"] in got]
+            for x in vids:
+                if x["id"] in got:
+                    x["v"] = got[x["id"]]
+            save(name, vids)
+            vstate.setdefault(name, {})["songs"] = today
+        nview += len(got)
 
-    # 1. today's song views, 2. profiles never pulled, 3. weekly song views, 4. channel lists that are due
-    refresh("hot")
+    # 1. today's song views (all songs), 2. profiles never pulled, 3. channel lists that are due
+    refresh()
     full([p for p in allp if p[0] not in state])
-    refresh("warm")
     due = [p for p in allp if p[0] in state and days_since(state[p[0]], today) >= FULL_DAYS[p[2]]]
     due.sort(key=lambda p: state.get(p[0], ""))
     full(due)

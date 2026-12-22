@@ -221,8 +221,11 @@ def main():
                 cur.extend(v for v in ov if v["id"] not in ids)
         del artists[o]
     # Artists taken out of artists.csv (e.g. not Christian) drop out of every chart, past snapshots too.
+    # Videos taken off TORCH one at a time (data/video_skip.txt, Philip Dec 21) drop out everywhere, past snapshots too.
+    vsp = ROOT / "data/video_skip.txt"
+    VSKIP = {l.split("#")[0].strip() for l in vsp.read_text(encoding="utf-8").splitlines() if l.split("#")[0].strip()} if vsp.exists() else set()
     for s_ in snaps:
-        s_["artists"] = {k: v for k, v in s_["artists"].items() if k in artists}
+        s_["artists"] = {k: [x for x in v if x.get("id") not in VSKIP] for k, v in s_["artists"].items() if k in artists}
     snaps = remap_hubs(artists, snaps)
     latest = snaps[-1]
     # The weekly chart closes on Fridays: it compares the latest Friday snapshot with the one a week before.
@@ -370,7 +373,7 @@ def main():
         if a.get("hub") or not f.exists():
             continue
         try:
-            vl = json.loads(f.read_text(encoding="utf-8"))
+            vl = [x for x in json.loads(f.read_text(encoding="utf-8")) if x.get("id") not in VSKIP]
         except Exception:
             continue
         for v in vl:
