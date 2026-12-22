@@ -90,7 +90,9 @@ def channel(cid):
 def profiles():
     """(file name, channel id, group) for every profile, in pull priority order."""
     out = []
-    rows = list(csv.DictReader(open(ROOT / "data/outlets.csv", encoding="utf-8")))
+    skp = ROOT / "data/outlet_skip.txt"
+    skip = {l.strip() for l in skp.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")} if skp.exists() else set()
+    rows = [o for o in csv.DictReader(open(ROOT / "data/outlets.csv", encoding="utf-8")) if o["key"] not in skip]
     snaps = sorted((ROOT / "data/outlet_snapshots").glob("*.json"))
     cur = json.loads(snaps[-1].read_text(encoding="utf-8"))["outlets"] if snaps else {}
     for sec in ("creators", "churches", "media"):
@@ -104,37 +106,121 @@ def profiles():
     return out
 
 
+# Philip (Dec 21): save quota. Songs matter most, so artist song views refresh daily (hot) or weekly (the rest);
+# whole channel lists (talks, podcasts, sermons, vlogs, new uploads) are re-pulled weekly or monthly.
+# New uploads already reach the charts every day through fetch.py (free RSS feeds).
+NOSONG = re.compile(r"(?i)podcast|interview|episode|\bep\.? ?\d|vlog|sermon|livestream|live stream|q ?& ?a|reaction|behind the scenes|#shorts|devotional|teaching|\btalk")
+FULL_DAYS = {"artists": 30, "creators": 7, "churches": 30, "media": 30}
+WARM_DAYS = 7
+
+
+def songlike(x):
+    return 60 <= (x.get("d") or 0) <= 900 and not NOSONG.search(x.get("t") or "")
+
+
+def views(ids):
+    """{id: views} for these ids, or None if the quota ran out part way."""
+    out = {}
+    for n in range(0, len(ids), 50):
+        r = call("videos", part="statistics", id=",".join(ids[n:n + 50]), maxResults=50)
+        if r is None:
+            return None
+        for v in r.get("items", []):
+            out[v["id"]] = int(v.get("statistics", {}).get("viewCount", 0))
+    return out
+
+
+def days_since(d, today):
+    try:
+        return (date.fromisoformat(today) - date.fromisoformat(d)).days
+    except (TypeError, ValueError):
+        return 10 ** 6
+
+
 def main():
     if not KEY:
         print("allvideos: no YOUTUBE_API_KEY yet, skipping")
         return
     OUT.mkdir(parents=True, exist_ok=True)
-    sp = OUT / "_state.json"
+    sp, vp = OUT / "_state.json", OUT / "_views.json"
     state = json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}
+    vstate = json.loads(vp.read_text(encoding="utf-8")) if vp.exists() else {}
     today = date.today().isoformat()
     allp = profiles()
-    todo = [p for p in allp if state.get(p[0]) != today]
-    todo.sort(key=lambda p: state.get(p[0], ""))  # never pulled first (stable sort keeps priority order), then oldest
+    names = {p[0] for p in allp}
+    # Removed artists / outlets / churches: delete their stored lists so nothing is pulled or shown again
+    gone = 0
+    for f in OUT.glob("[ao]-*.json"):
+        if f.stem not in names:
+            f.unlink(); gone += 1
+    state = {k: v for k, v in state.items() if k in names}
+    vstate = {k: v for k, v in vstate.items() if k in names}
+    cut = date.fromordinal(date.today().toordinal() - 365).isoformat()
     done = {"creators": 0, "churches": 0, "media": 0, "artists": 0}
-    nvid = 0
+    nvid, nview = 0, 0
 
-    def one(p):
-        if used >= BUDGET or dead:
-            return p, None
-        return p, channel(p[1])
+    def save(name, vids):
+        (OUT / f"{name}.json").write_text(json.dumps(vids, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
-    with ThreadPoolExecutor(4) as ex:
-        for (name, cid, grp), vids in ex.map(one, todo):
-            if vids is None:
+    def full(todo):
+        nonlocal nvid
+        def one(p):
+            if used >= BUDGET or dead:
+                return p, None
+            return p, channel(p[1])
+        with ThreadPoolExecutor(4) as ex:
+            for (name, cid, grp), vids in ex.map(one, todo):
+                if vids is None:
+                    continue
+                save(name, vids)
+                state[name] = today
+                vstate[name] = {"hot": today, "warm": today}
+                done[grp] += 1
+                nvid += len(vids)
+
+    def refresh(kind):
+        """Daily (hot = 100K+ views or released in the last year) / weekly (other songs) view counts for artist songs."""
+        nonlocal nview
+        todo = []
+        for name, cid, grp in allp:
+            f = OUT / f"{name}.json"
+            if grp != "artists" or name not in state or not f.exists():
                 continue
-            (OUT / f"{name}.json").write_text(json.dumps(vids, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-            state[name] = today
-            done[grp] += 1
-            nvid += len(vids)
+            last = (vstate.get(name) or {}).get(kind, "")
+            if kind == "hot" and last == today or kind == "warm" and days_since(last, today) < WARM_DAYS:
+                continue
+            todo.append((last, name, f))
+        todo.sort()
+        for _, name, f in todo:
+            if used >= BUDGET or dead:
+                break
+            vids = json.loads(f.read_text(encoding="utf-8"))
+            hot = lambda x: x["v"] >= 100000 or x["p"] >= cut
+            ids = [x["id"] for x in vids if songlike(x) and (hot(x) if kind == "hot" else not hot(x))]
+            if ids:
+                got = views(ids)
+                if got is None:
+                    break
+                for x in vids:
+                    if x["id"] in got:
+                        x["v"] = got[x["id"]]
+                save(name, vids)
+                nview += len(got)
+            vstate.setdefault(name, {})[kind] = today
+
+    # 1. today's song views, 2. profiles never pulled, 3. weekly song views, 4. channel lists that are due
+    refresh("hot")
+    full([p for p in allp if p[0] not in state])
+    refresh("warm")
+    due = [p for p in allp if p[0] in state and days_since(state[p[0]], today) >= FULL_DAYS[p[2]]]
+    due.sort(key=lambda p: state.get(p[0], ""))
+    full(due)
     sp.write_text(json.dumps(state, separators=(",", ":")), encoding="utf-8")
+    vp.write_text(json.dumps(vstate, separators=(",", ":")), encoding="utf-8")
     left = sum(1 for p in allp if p[0] not in state)
-    print(f"allvideos: pulled {done["creators"]} creators, {done["churches"]} churches, {done['media']} media, {done['artists']} artists "
-          f"({nvid} videos, {used} quota units); {left} of {len(allp)} profiles not pulled yet")
+    print(f"allvideos: {gone} removed profiles deleted; song views refreshed for {nview} videos; full lists pulled for "
+          f"{done['creators']} creators, {done['churches']} churches, {done['media']} media, {done['artists']} artists "
+          f"({nvid} videos); {used} quota units; {left} of {len(allp)} profiles not pulled yet")
 
 
 if __name__ == "__main__":

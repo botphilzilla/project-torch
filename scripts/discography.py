@@ -143,6 +143,10 @@ def main():
     lab = json.loads(LABELS.read_text(encoding="utf-8")) if LABELS.exists() else {}
     import csv
     arts = {r["key"]: r for r in csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8"))}
+    # Removed artists (Philip, Dec 21): their albums go too, so they never show up anywhere on the site
+    for f in list(OUT.glob("*.json")) + list((ROOT / "site/xr").glob("*.json")):
+        if not f.stem.startswith("_") and f.stem not in arts:
+            f.unlink()
     D = json.loads((ROOT / "site/data.json").read_text(encoding="utf-8"))
     charting = []
     for l in list(D.get("artists", {}).values()) + list(D.get("songs", {}).values()):
