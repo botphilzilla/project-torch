@@ -2,9 +2,10 @@
 // Two locks on where a card runs: this check of the page asking for it, and frame-ancestors, which the browser itself enforces.
 // A Team that is not paid up gets a neutral card with a normal 200 answer, so nothing on the host page breaks.
 import { record, records } from "../../../server/signals.js";
-import { teamPage, artistsOf, cleanBrand } from "../../../server/team.js";
+import { TEAM, teamPage, artistsOf, cleanBrand } from "../../../server/team.js";
 import { embedArtist, embedRoster, embedPaused, embedOff, embedNone, badge } from "../../../server/page.js";
 export async function onRequestGet({ request, env, params }) {
+  if (!TEAM.api) return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
   const [t, a, b, more] = (params.path || []).map(x => String(x).toLowerCase()), pic = b === "badge.svg"; if (!t || !a || more || (b && !pic)) return embedNone();
   try {
     const T = await teamPage(env, request, t); if (!T) return pic ? badge(null) : embedNone(); if (!T.active) return pic ? badge(null) : embedPaused();

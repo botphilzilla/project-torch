@@ -27,6 +27,7 @@ const V2 = window.V2 = {
      for the signed-in member (v2/members.js), 0 until then. The page only decides what to draw. The member files in d/m1 and d/m2 are
      guarded by Cloudflare itself (functions/_middleware.js). NEED says which tier opens what; the words live in v2/gate.js. Paying never changes a rank. ---- */
   SALE: false, // the go-live switch: true shows prices, checkout and member sign-in on the live site (steps in docs/memberships.md)
+  TEAM_API: false, // Team API and white-label embeds, on hold: YouTube's rules don't allow an API built on their data (Philip, Dec 22 2026). To bring them back, set this and TEAM.api in server/team.js to true. Live one-sheet links stay on
   STUDIO: false, // Songwriter Studio, parked for a future update (Philip, Dec 22 2026). true brings back all of it: page, menu, plans wording and, through scripts/studio_data.py, the endpoints
   preview: /\.torchcharts\.pages\.dev$|^localhost$|^127\.|^\[::1\]/.test(location.hostname),
   TIERS: ['Free', 'Torchbearer', 'Pro', 'Team'],

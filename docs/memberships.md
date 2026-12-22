@@ -81,6 +81,8 @@ Resend's free plan sends 100 a day and 3,000 a month. Past about 100 mail-taking
 
 ## Team API, live one-sheets and embeds
 
+**The Team API and the white-label embeds are switched off** (Philip, December 22, 2026), because YouTube's rules don't allow an API built on their data. `V2.TEAM_API` in `site/v2/shell.js` and `TEAM.api` in `server/team.js` are both `false`: no plan wording, no Workspace sections, `/api/v1/*` and `/embed/team/*` answer 404, and no key or website can be added. The code, tables and tests stay. Live one-sheet links (`/p/...`) and the free public embed cards (`/embed/`) are not part of this. Everything below about keys and embeds applies only once both switches are `true`.
+
 **Hold until YouTube says yes in writing.** The Team API and the paid embeds give signals built from YouTube data to paying customers. They send ranks, scores and multiples only, never view counts, but don't sell them before that answer arrives.
 
 1. Paste `supabase/migrations/2026_12_memberships_and_team_api.sql` into the Supabase SQL editor, after `supabase/memberships.sql`. It only adds; it can be run twice.

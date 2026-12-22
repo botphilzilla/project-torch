@@ -1,5 +1,8 @@
 // Which Team a public address belongs to, whether it is paid up, and where its embeds may run.
 import { rpc } from "./members.js";
+// On hold (Philip, Dec 22 2026): YouTube's rules don't allow an API built on their data. While api is false, /api/v1/* and /embed/team/*
+// answer 404 and no key or website can be added. The code and tables stay. Its twin for the pages is V2.TEAM_API in site/v2/shell.js.
+export const TEAM = { api: false };
 export const TERMS = "Private/internal use only — no resale, redistribution, or competing chart products";
 export const PAUSED = "Live data paused — update billing on torchcharts.com";
 export const sha = async s => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)))].map(x => x.toString(16).padStart(2, "0")).join("");

@@ -1,7 +1,7 @@
 // The Team dashboard's own calls (site/v2/teamapi.js). GET = everything to show, POST { do, ... } = one change.
 // Anyone on the Team can make live one-sheets. Keys, allowed websites and the Team's address belong to the owner.
 import { json, user, rpc, db } from "../../server/members.js";
-import { TERMS, sha, newKey, slugOf, origin, artistsOf, cleanBrand } from "../../server/team.js";
+import { TEAM, TERMS, sha, newKey, slugOf, origin, artistsOf, cleanBrand } from "../../server/team.js";
 import { KEY, records } from "../../server/signals.js";
 const q = encodeURIComponent, UUID = /^[0-9a-f-]{36}$/, min = { prefer: "return=minimal" };
 async function who(env, request) { const u = await user(env, request); if (!u) return [null, null]; return [u, await rpc(env, "team_of", { uid: u.id, mail: u.email })]; }
@@ -21,6 +21,7 @@ export async function onRequest({ request, env }) {
     let b; try { b = JSON.parse(raw); } catch (e) { return json({ error: "bad request" }, 400); }
     const bad = (error, status = 400) => json({ error }, status), owner = u.id === t, profile = async () => (await db(env, `team_profiles?team_id=eq.${t}&select=slug,allowed_origins`))[0], done = async (extra = {}) => json({ ...await show(env, u, t), ...extra });
     if (/^(address|origins|key\.)/.test(b.do) && !owner) return bad("Only the Team's owner can change this", 403);
+    if (!TEAM.api && ["origins", "key.new"].includes(b.do)) return bad("not found", 404);
     if (b.do === "address") {
       const s = slugOf(b.slug); if (s.length < 3 || s.length > 40) return bad("Use 3 to 40 letters or numbers");
       if (["demo", "demo-paused", "torch", "team", "roster", "admin", "api"].includes(s) || ((await db(env, `team_profiles?slug=eq.${s}&select=team_id`))[0] || { team_id: t }).team_id !== t) return bad("That address is taken");

@@ -25,7 +25,7 @@ const W = {
   credits: ['See who is behind the songs', 'Pro opens the quarterly Producer and Writer Leaderboard, and every credit graph.'],
   rules: ['Hear about it first', 'Pro watches an artist, song or album for you: entering the Top 50, a 10-spot jump, or new churches singing it.'],
   studio: ['Write what nobody has written yet', 'Pro opens the Songwriter Studio: Bible passages churches are teaching that few songs use, a private Draft Vault, and 25 song reviews a month.'],
-  api: ['Put your roster to work', 'Team adds live one-sheet links, a private read-only API and white-label embeds for up to 3 websites.'],
+  api: ['Put your roster to work', V2.TEAM_API ? 'Team adds live one-sheet links, a private read-only API and white-label embeds for up to 3 websites.' : 'Team adds live one-sheet links in your branding. One link per artist or tour package, with fresh numbers every night.'],
   pro: ['Know before the chart does', 'Pro opens the full Radar, every Insight, the Workspace and clean one-sheets.']
 };
 const PRICE = ['', '$4.99 a month or $49 a year', '$14.99 a month or $149 a year', '$49 a month or $490 a year'];

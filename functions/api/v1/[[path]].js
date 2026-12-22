@@ -4,12 +4,13 @@
 // It answers only for artists on the Team's own shortlists, so nobody can walk through the whole database.
 import { json, rpc, db } from "../../../server/members.js";
 import { record, records, roster, signals, church, asof } from "../../../server/signals.js";
-import { sha, preview, teamPage, artistsOf } from "../../../server/team.js";
+import { TEAM, sha, preview, teamPage, artistsOf } from "../../../server/team.js";
 const SITE = "https://torchcharts.com";
 const allow = o => ({ "access-control-allow-origin": o, "access-control-allow-headers": "authorization", "access-control-allow-methods": "GET", "access-control-max-age": "3600", vary: "origin" });
 // A browser asks first, without the key. The real answer is still refused unless the key allows that website.
-export const onRequestOptions = ({ request }) => new Response(null, { status: 204, headers: allow(request.headers.get("origin") || "null") });
+export const onRequestOptions = ({ request }) => !TEAM.api ? json({ error: "not found" }, 404) : new Response(null, { status: 204, headers: allow(request.headers.get("origin") || "null") });
 export async function onRequest({ request, env, params }) {
+  if (!TEAM.api) return json({ error: "not found" }, 404);
   const O = request.headers.get("origin"), own = new URL(request.url).origin, no = (status, error, h = {}) => json({ error }, status, { ...(O ? allow(O) : {}), ...h });
   if (request.method !== "GET") return no(405, "Read-only: use GET", { allow: "GET" });
   let T, h = {};

@@ -1,11 +1,11 @@
 // node --test test/team.test.mjs : the Team API, live one-sheets, white-label embeds, team settings and dated follows. No network.
-import test from "node:test"; import assert from "node:assert/strict";
+import test from "node:test"; import { readFileSync } from "node:fs"; import assert from "node:assert/strict";
 import { onRequest as api, onRequestOptions as pre } from "../functions/api/v1/[[path]].js";
 import { onRequestGet as embed } from "../functions/embed/team/[[path]].js";
 import { onRequestGet as page } from "../functions/p/[[path]].js";
 import { onRequest as team } from "../functions/api/team.js";
 import { onRequestPost as follow } from "../functions/api/follow.js";
-import { sha, newKey, origin, slugOf } from "../server/team.js";
+import { TEAM, sha, newKey, origin, slugOf } from "../server/team.js";
 import { layout } from "../server/mail.js";
 import { alertMail, checkRules } from "../server/alerts.js";
 const SITE = "https://torchcharts.com", T = "11111111-1111-1111-1111-111111111111", KEY = "torch_live_" + "a".repeat(40);
@@ -15,7 +15,15 @@ const E = { SUPABASE_SECRET_KEY: "k", ASSETS }, lists = [{ n: "A", l: [{ t: "a",
 const real = globalThis.fetch; let log = [];
 const fake = (over = {}) => { log = []; const DB = { "rpc/team_key_use": [{ state: "ok", team: T, origins: ["https://agency.com"], max_per_min: 60, used: 3 }], team_profiles: [{ slug: "agency", allowed_origins: ["https://agency.com"] }], workspaces: [{ lists }], "rpc/team_page": { active: true, team: T, origins: ["https://agency.com"], brand: { name: "Agency", color: "#0F766E", foot: "Foot", agent: { n: "Jo", e: "jo@agency.com" } }, lists }, "rpc/team_sheet_open": [{ slug: "ann", artist_slugs: ["annone"], brand_color: "#0F766E", logo_url: "", footer_text: "Foot", agent_contact: { n: "Jo" } }], team_one_sheets: [{ slug: "ann", artist_slugs: ["annone"], brand_color: "#0F766E", footer_text: "Foot", is_active: true }], user: { id: T, email: "o@agency.com", email_confirmed_at: "x" }, "rpc/team_of": T, "rpc/team_usage": [], "rpc/member_tier": 3, team_settings: [{ brand: { name: "Agency" } }], team_api_keys: [], user_follows: [], ...over };
   globalThis.fetch = async (u, o = {}) => { u = String(u); const k = u.replace(/^.*\/(rest|auth)\/v1\//, "").split("?")[0]; log.push([k, u, o]); return new Response(JSON.stringify(DB[k] === undefined ? null : DB[k])); }; };
-test.afterEach(() => { globalThis.fetch = real; });
+test("the Team API and white-label embeds are on hold: nothing answers, live one-sheet links still do", async () => {
+  assert.equal(TEAM.api, false); assert.match(readFileSync(new URL("../site/v2/shell.js", import.meta.url), "utf8"), /^\s*TEAM_API: false,/m); fake();
+  assert.equal((await get("roster")).status, 404); assert.equal((await get("roster", { "x-torch-demo": "1" })).status, 404); assert.equal(pre({ request: new Request(SITE) }).status, 404); assert.equal((await at(embed, "/embed/team/", "agency/roster")).status, 404); assert.equal((await at(embed, "/embed/team/", "agency/annone/badge.svg")).status, 404); assert.equal(log.length, 0);
+  for (const b of [{ do: "key.new", label: "x", terms: true }, { do: "origins", origins: ["https://a.com"] }]) assert.equal((await team({ env: E, request: new Request(SITE + "/api/team", { method: "POST", headers: { authorization: "Bearer t" }, body: JSON.stringify(b) }) })).status, 404);
+  assert.ok(!log.some(l => (l[2].method || "GET") !== "GET" && /team_(api_keys|profiles)/.test(l[0]))); assert.equal((await at(page, "/p/", "agency/ann")).status, 200);
+});
+// the rest checks the parked code with the switch on, so it still works the day it comes back
+test.beforeEach(() => { if (parked) TEAM.api = true; parked = true; }); let parked = false;
+test.afterEach(() => { globalThis.fetch = real; TEAM.api = false; });
 const get = (path, h = {}, env = E) => api({ env, params: { path: path.split("/") }, request: new Request(`${SITE}/api/v1/${path}`, { headers: { authorization: "Bearer " + KEY, ...h } }) });
 const at = (fn, base, path, h = {}, q = "") => fn({ env: E, params: { path: path.split("/") }, request: new Request(`${SITE}${base}${path}${q}`, { headers: h }) });
 
