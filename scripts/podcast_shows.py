@@ -187,6 +187,20 @@ def fetch(url, cap=1_500_000, timeout=20):
         return 0, ""
 
 
+def playable(url):
+    """Why an episode file can't be played as audio, or "". Only a clear answer counts: a host that blocks this
+    server or times out may still work for listeners."""
+    try:
+        r = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 " + PI.UA, "Range": "bytes=0-1"})
+        with urllib.request.urlopen(r, timeout=20) as x:
+            t = (x.headers.get("Content-Type") or "").lower()
+            return "is a video file" if t.startswith("video/") else "is a web page" if t.startswith("text/html") else ""
+    except urllib.error.HTTPError as e:
+        return f"answers {e.code}" if e.code in (404, 410) else ""
+    except Exception:
+        return ""
+
+
 def rss(url):
     """A show's own RSS feed (rss_url): only its head and newest items are read."""
     st, x = fetch(url)
@@ -275,6 +289,7 @@ def main():
     with ThreadPoolExecutor(4) as ex:
         aud = dict(zip([s["key"] for s in shows], ex.map(audio, shows)))
     prev = {x["k"]: x for x in load(OUT / "audio.json", {}).get("shows", [])}
+    gone = PI.apple_gone([(aud[s["key"]][0] or {}).get("itunesId") or s.get("itunes_id") for s in shows])
     keys = {a["key"]: a["artist"] for a in csv.DictReader(open(ROOT / "data/artists.csv", encoding="utf-8"))}
     find, pinned, nobody = artist_finder(), cur.get("episode_links", {}), set(cur.get("not_artists", []))
     out, first, more, sound = [], [], [], []
@@ -301,16 +316,25 @@ def main():
             if f.get("dead") or (f.get("lastHttpStatus") or 200) >= 400:
                 review["dead"].append({"show": k, "what": f"audio feed answers {f.get('lastHttpStatus')}", "url": f.get("url")})
             rows = [[e["title"], datetime.fromtimestamp(e["datePublished"], timezone.utc).date().isoformat(), int(e.get("duration") or 0), e["enclosureUrl"]]
-                    for e in eps if e.get("title") and e.get("datePublished") and str(e.get("enclosureUrl", "")).startswith("https://")][:6]
+                    for e in eps if e.get("title") and e.get("datePublished") and str(e.get("enclosureUrl", "")).startswith("https://")][:8]
+            with ThreadPoolExecutor(8) as ex:
+                why = list(ex.map(lambda r: playable(r[3]), rows))
+            for r, w in zip(rows, why):
+                if w:
+                    review["dead"].append({"show": k, "what": "episode file " + w, "title": r[0], "url": r[3]})
+            rows = [r for r, w in zip(rows, why) if not w][:6]
             x = {**base, "im": f.get("artwork") or f.get("image") or "", "eps": rows}
             it = f.get("itunesId") or s.get("itunes_id")
-            if it:
+            if str(it) in gone:
+                review["dead"].append({"show": k, "what": "Apple Podcasts page is gone", "id": it})
+            elif it:
                 x["ap"] = f"https://podcasts.apple.com/podcast/id{it}"
             if f.get("id"):
                 x["pi"] = f"https://podcastindex.org/podcast/{f['id']}"
             if vs:
                 x["v"] = 1
-            sound.append(x)
+            if rows or not vs:  # a feed with nothing to play adds nothing next to the show's videos
+                sound.append(x)
         elif s.get("podcast_index_id") or s.get("itunes_id") or s.get("rss_url"):
             review["dead"].append({"show": k, "what": "audio feed gave no answer"})
             if k in prev:
