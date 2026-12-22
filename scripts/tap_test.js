@@ -29,7 +29,7 @@ const covered = p => p.evaluate(async () => {
   for (let y = 0; y < H; y += 500) {
     scrollTo(0, y); await wait();
     for (const e of document.querySelectorAll('a[href],button,select,input')) {
-      if (seen.has(e)) continue; const r = e.getBoundingClientRect(), x = r.x + r.width / 2, m = r.y + r.height / 2;
+      if (seen.has(e)) continue; const r = e.getClientRects()[0] || e.getBoundingClientRect(), x = r.x + r.width / 2, m = r.y + r.height / 2;
       if (r.width < 2 || r.height < 2 || x < 1 || x > innerWidth - 1 || m < 80 || m > innerHeight - 170 || !e.checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }) || e.closest('[inert],[aria-hidden=true]')) continue;
       const cut = e.parentElement.getBoundingClientRect(); if (getComputedStyle(e.parentElement).overflowX === 'hidden' && x > cut.right) continue; // cut off by '…', so it can't be seen either
       const h = document.elementFromPoint(x, m); seen.add(e); n++;
