@@ -6790,6 +6790,91 @@
 "tp": [],
 "v": []
 },
+"m:aaron:blousonnoirclipofficiel": {
+"a": "Aaron",
+"d": "2026-12-22",
+"ids": [
+"X91S0C7nmiY"
+],
+"k": "aaron",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 4974203,
+"song": true,
+"src": "ai",
+"sum": "A melancholic song about wandering a foreign city at night, wearing a black jacket as armor against despair and lost hope, with no spiritual resolution.",
+"t": "AaRON - Blouson Noir (Clip Officiel)",
+"tp": [],
+"v": []
+},
+"m:aaron:letunneldor": {
+"a": "Aaron",
+"d": "2026-12-22",
+"ids": [
+"2ALslEVwozY"
+],
+"k": "aaron",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1940651,
+"song": true,
+"src": "ai",
+"sum": "A secular French love song about a painful, one-sided romance, broken dreams, and slowly finding freedom after the relationship ends.",
+"t": "AaRON - LE TUNNEL D'OR",
+"tp": [],
+"v": []
+},
+"m:aaron:maybeonthemoon": {
+"a": "Aaron",
+"d": "2026-12-22",
+"ids": [
+"SMBoP_zvauI"
+],
+"k": "aaron",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1603587,
+"song": true,
+"src": "ai",
+"sum": "A French pop-rock song about a toxic, addictive relationship that leaves the singer lonely and worn out, longing to escape somewhere far away.",
+"t": "AaRON - Maybe on the Moon",
+"tp": [],
+"v": []
+},
+"m:aaron:onassis": {
+"a": "Aaron",
+"d": "2026-12-22",
+"ids": [
+"ImMCPP3hMyc"
+],
+"k": "aaron",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1707634,
+"song": true,
+"src": "ai",
+"sum": "A secular indie song about leaving a draining relationship, wandering free with nothing left to lose, and finding faint hope in life's long migration.",
+"t": "AaRON - Onassis",
+"tp": [],
+"v": []
+},
+"m:aaron:uturnliliclipofficiel": {
+"a": "Aaron",
+"d": "2026-12-22",
+"ids": [
+"wJRh0PlWB6g"
+],
+"k": "aaron",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 47184168,
+"song": true,
+"src": "ai",
+"sum": "A French pop song urging a friend named Lili to leave drugs and fear behind, promising to walk beside her as a guide toward a fuller life.",
+"t": "AaRON - U Turn (Lili) [CLIP OFFICIEL]",
+"tp": [],
+"v": []
+},
 "m:aaroncole:concrete": {
 "a": "Aaron Cole",
 "d": "2026-12-21",
@@ -39036,6 +39121,64 @@
 "t": "Agradecido RMX - Promesa de Dios x Alex Linares x Lizzy Parra x Jairon High",
 "tp": [],
 "v": []
+},
+"m:alexlinares:estafiestaremixalexlinareslizzyparra": {
+"a": "Alex Linares",
+"d": "2026-12-22",
+"ids": [
+"zKxU4K7LW3o"
+],
+"k": "alexlinares",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1918207,
+"song": true,
+"src": "ai",
+"sum": "An upbeat Dominican-flavored celebration of joyful, sober Christian life, inviting everyone to a party that nobody can stop while awaiting Christ's return.",
+"t": "Esta Fiesta Remix - Alex Linares ❌ Lizzy Parra Ft. Ander Bock, Jeiby, Villanova (Video Oficial)",
+"tp": [
+"Celebration",
+"Joy",
+"The Return of Jesus",
+"Testimony"
+],
+"v": [
+{
+"book": "JHN",
+"chapter": 16,
+"to": 33,
+"verse": 33,
+"why": "The opening line admits trouble in the world, yet encourages believers to take heart."
+},
+{
+"book": "JHN",
+"chapter": 4,
+"to": 14,
+"verse": 7,
+"why": "A line about sharing the Samaritan woman's water points to Jesus offering living water."
+},
+{
+"book": "EXO",
+"chapter": 23,
+"to": 28,
+"verse": 28,
+"why": "God sending wasps against pursuing enemies is echoed in the line about fearing no army."
+},
+{
+"book": "EPH",
+"chapter": 5,
+"to": 18,
+"verse": 18,
+"why": "The contrast of a party without alcohol and the presence of God recalls being filled with the Spirit instead of wine."
+},
+{
+"book": "NEH",
+"chapter": 8,
+"to": 10,
+"verse": 10,
+"why": "The joy of the Lord filling the heart and driving the celebration reflects this verse."
+}
+]
 },
 "m:alexsampedro:acustico": {
 "a": "Alex Sampedro",
@@ -74175,6 +74318,64 @@
 "tp": [],
 "v": []
 },
+"m:ananbrega:dizyousay": {
+"a": "Ana Nóbrega",
+"d": "2026-12-22",
+"ids": [
+"-bcBo6MFxi0"
+],
+"k": "ananbrega",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 12998149,
+"song": true,
+"src": "ai",
+"sum": "A Portuguese version of \"You Say\": the singer rejects voices of doubt and chooses to believe God's word that she is loved, strong, secure and belongs to Him.",
+"t": "DIZ (YOU SAY) | Ana Nóbrega",
+"tp": [
+"Identity in Christ",
+"God's Love",
+"Strength",
+"Surrender"
+],
+"v": [
+{
+"book": "2CO",
+"chapter": 12,
+"to": 10,
+"verse": 9,
+"why": "God's strength shows up in weakness, as the song says of being strong when weak."
+},
+{
+"book": "ROM",
+"chapter": 8,
+"to": 39,
+"verse": 37,
+"why": "Nothing can separate us from God's love, matching the assurance of being loved and not alone."
+},
+{
+"book": "1JN",
+"chapter": 3,
+"to": 1,
+"verse": 1,
+"why": "Declares believers are loved by the Father and called his children, grounding identity in him."
+},
+{
+"book": "ISA",
+"chapter": 43,
+"to": 1,
+"verse": 1,
+"why": "God says he has called us by name and we belong to him, echoing the belonging theme."
+},
+{
+"book": "PSA",
+"chapter": 139,
+"to": 14,
+"verse": 14,
+"why": "Affirms personal worth as made by God, against voices that say the singer is not enough."
+}
+]
+},
 "m:ananbrega:enxugueaslagrimas": {
 "a": "Ana Nóbrega",
 "d": "2026-12-22",
@@ -74220,6 +74421,174 @@
 "tp": [],
 "v": []
 },
+"m:ananbrega:naomedeixesdesistir": {
+"a": "Ana Nóbrega",
+"d": "2026-12-22",
+"ids": [
+"P_3ZbpbwDD0",
+"rs6DbWAh34M"
+],
+"k": "ananbrega",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3393974,
+"song": true,
+"src": "ai",
+"sum": "A plea for God to hold the singer's hand through hard days and fear, trusting his presence for strength to keep going and not give up.",
+"t": "Ana Nóbrega - Não Me Deixes Desistir",
+"tp": [
+"Perseverance",
+"Fear & Anxiety",
+"Strength",
+"Trust"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 41,
+"to": 13,
+"verse": 10,
+"why": "God holds the believer's hand and gives help against fear, matching the plea to be held and strengthened."
+},
+{
+"book": "1SA",
+"chapter": 7,
+"to": 12,
+"verse": 12,
+"why": "The closing line echoes Samuel's Ebenezer declaration that the Lord has helped thus far."
+},
+{
+"book": "PSA",
+"chapter": 73,
+"to": 26,
+"verse": 23,
+"why": "God holds the right hand and is strength when heart and flesh fail, like the song's dependence on his presence."
+},
+{
+"book": "PHP",
+"chapter": 4,
+"to": 13,
+"verse": 13,
+"why": "The singer relies on God's power to face the day, as Paul says he can do all things through Christ."
+}
+]
+},
+"m:ananbrega:oceanosondemeuspespodemfalhar": {
+"a": "Ana Nóbrega",
+"d": "2026-12-22",
+"ids": [
+"1XqHlWsMThA"
+],
+"k": "ananbrega",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 273657064,
+"song": true,
+"src": "ai",
+"sum": "A prayer to be led deeper into trust in God, walking on the waves in faith, resting in his faithful hand even when fear and storms rise.",
+"t": "Ana Nóbrega - Oceanos (Onde Meus Pés Podem Falhar) - Oceans Hillsong versão Português",
+"tp": [
+"Trust",
+"Surrender",
+"Faithfulness of God",
+"Fear & Anxiety"
+],
+"v": [
+{
+"book": "MAT",
+"chapter": 14,
+"to": 31,
+"verse": 28,
+"why": "The song retells Peter stepping out of the boat to walk on the water at Jesus' call."
+},
+{
+"book": "ISA",
+"chapter": 43,
+"to": 3,
+"verse": 1,
+"why": "God's promise to be with his people through the waters and to call them his own matches the belonging theme."
+},
+{
+"book": "PSA",
+"chapter": 56,
+"to": 4,
+"verse": 3,
+"why": "Trusting God in the midst of fear echoes the song's confidence when surrounded by fear."
+},
+{
+"book": "PSA",
+"chapter": 139,
+"to": 10,
+"verse": 9,
+"why": "God's guiding hand even over the farthest sea parallels being led by his strong hand."
+},
+{
+"book": "JOL",
+"chapter": 2,
+"to": 32,
+"verse": 32,
+"why": "Calling on the Lord's name is reflected in the repeated cry to his name."
+}
+]
+},
+"m:ananbrega:ohquaolindoessenomeewhatabeautifulname": {
+"a": "Ana Nóbrega",
+"d": "2026-12-22",
+"ids": [
+"mTPgy4VuXyo"
+],
+"k": "ananbrega",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 91510667,
+"song": true,
+"src": "ai",
+"sum": "A Portuguese version of Hillsong's \"What a Beautiful Name\" praising Jesus, the eternal Word who left heaven, conquered death, and reigns above every name.",
+"t": "Ana Nóbrega - Oh, quão lindo esse nome é  (What a beautiful name - Hillsong versão Português)",
+"tp": [
+"The Name of Jesus",
+"Worship & Praise",
+"Resurrection",
+"The Cross"
+],
+"v": [
+{
+"book": "JHN",
+"chapter": 1,
+"to": 5,
+"verse": 1,
+"why": "The opening lines echo Christ as the Word who was with God in the beginning."
+},
+{
+"book": "PHP",
+"chapter": 2,
+"to": 11,
+"verse": 6,
+"why": "Jesus left heaven and his name is exalted above every name."
+},
+{
+"book": "ROM",
+"chapter": 8,
+"to": 39,
+"verse": 38,
+"why": "Nothing can separate us from his love, which is greater than our sin."
+},
+{
+"book": "MAT",
+"chapter": 27,
+"to": 51,
+"verse": 50,
+"why": "The veil being torn is referenced in the song's lines about Christ's death."
+},
+{
+"book": "MAT",
+"chapter": 28,
+"to": 6,
+"verse": 5,
+"why": "The empty tomb and living Christ are proclaimed in the bridge."
+}
+]
+},
 "m:ananbrega:quandoelevem": {
 "a": "Ana Nóbrega",
 "d": "2026-12-22",
@@ -74234,6 +74603,64 @@
 "t": "Ana Nóbrega - Quando Ele vem (Lyric Vídeo) - Música Gospel",
 "tp": [],
 "v": []
+},
+"m:ananbrega:santoprasempreaovivo": {
+"a": "Ana Nóbrega",
+"d": "2026-12-22",
+"ids": [
+"-841Zit4t30"
+],
+"k": "ananbrega",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3914956,
+"song": true,
+"src": "ai",
+"sum": "A worship song in which angels, creation and the redeemed of every generation sing to the Lamb, exalting Jesus' name above every power and declaring him holy forever.",
+"t": "Ana Nóbrega - Santo pra Sempre (Ao vivo)",
+"tp": [
+"Worship & Praise",
+"Majesty & Holiness of God",
+"The Name of Jesus",
+"Redemption"
+],
+"v": [
+{
+"book": "REV",
+"chapter": 5,
+"to": 13,
+"verse": 9,
+"why": "Redeemed people, angels and all creation sing a new song to the Lamb."
+},
+{
+"book": "ISA",
+"chapter": 6,
+"to": 3,
+"verse": 1,
+"why": "The angelic cry of holy before God's throne is echoed in the chorus."
+},
+{
+"book": "PHP",
+"chapter": 2,
+"to": 11,
+"verse": 9,
+"why": "Jesus' name is exalted above every other name."
+},
+{
+"book": "EPH",
+"chapter": 1,
+"to": 21,
+"verse": 20,
+"why": "Christ's name is set above all rule, authority, power and dominion."
+},
+{
+"book": "COL",
+"chapter": 1,
+"to": 18,
+"verse": 16,
+"why": "Thrones, dominions, rulers and powers are all under Christ's supremacy."
+}
+]
 },
 "m:anberlin:adaylatedrumplaythrough": {
 "a": "Anberlin",
@@ -87369,6 +87796,64 @@
 "t": "ANGEL PIETERS ft. NEIDA & WIZZY - SEPARUH HIDUPKU (OFFICIAL LYRIC VIDEO)",
 "tp": [],
 "v": []
+},
+"m:angiecampos:vuelvoacasatuamornotienefinangiecamposcover": {
+"a": "Angie Campos",
+"d": "2026-12-22",
+"ids": [
+"vZTPxFwOqak"
+],
+"k": "angiecampos",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3530452,
+"song": true,
+"src": "ai",
+"sum": "A prodigal child returns to the Father's house, receives forgiveness and adoption through Christ's blood, and surrenders in worship to God's endless love.",
+"t": "Vuelvo a casa/ Tu amor no tiene fin | Angie campos COVER",
+"tp": [
+"God's Love",
+"Redemption",
+"Forgiveness",
+"Surrender"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 15,
+"to": 24,
+"verse": 17,
+"why": "Retells the prodigal son leaving home, returning to the father, and being welcomed as a son."
+},
+{
+"book": "HEB",
+"chapter": 4,
+"to": 16,
+"verse": 16,
+"why": "Draws near to the throne of grace with confidence."
+},
+{
+"book": "ROM",
+"chapter": 8,
+"to": 16,
+"verse": 15,
+"why": "Being called a child of the Father by the Spirit of adoption."
+},
+{
+"book": "EPH",
+"chapter": 1,
+"to": 7,
+"verse": 7,
+"why": "Redemption and forgiveness through Christ's blood."
+},
+{
+"book": "ISA",
+"chapter": 43,
+"to": 1,
+"verse": 1,
+"why": "God calls his people by name and claims them as his own."
+}
+]
 },
 "m:anitawilson:allaboutyoulive": {
 "a": "Anita Wilson",
@@ -110625,6 +111110,49 @@
 "tp": [],
 "v": []
 },
+"m:antniocirilo:abapai": {
+"a": "Antônio Cirilo",
+"d": "2026-12-22",
+"ids": [
+"7sXLJsF7PYI"
+],
+"k": "antniocirilo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2820780,
+"song": true,
+"src": "ai",
+"sum": "A worshipper calls God \"Abba, Father\", longing to embrace him, declare belonging to him, and stay in his presence forever.",
+"t": "Aba Pai | Antônio Cirilo",
+"tp": [
+"Worship & Praise",
+"God's Love",
+"Identity in Christ"
+],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 16,
+"verse": 15,
+"why": "The cry of Abba Father reflects the Spirit of adoption who lets believers call God Father."
+},
+{
+"book": "GAL",
+"chapter": 4,
+"to": 7,
+"verse": 6,
+"why": "God sends the Spirit crying Abba Father, marking us as his own children."
+},
+{
+"book": "PSA",
+"chapter": 16,
+"to": 11,
+"verse": 11,
+"why": "Joy and fullness in God's presence match the desire to be with him eternally."
+}
+]
+},
 "m:antniocirilo:alguemexplicadeus": {
 "a": "Antônio Cirilo",
 "d": "2026-12-22",
@@ -110655,6 +111183,57 @@
 "tp": [],
 "v": []
 },
+"m:antniocirilo:intimidadeantoniociriloclipeoficial": {
+"a": "Antônio Cirilo",
+"d": "2026-12-22",
+"ids": [
+"jUBi3tTc3dk"
+],
+"k": "antniocirilo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2557702,
+"song": true,
+"src": "ai",
+"sum": "A childlike prayer of longing for close friendship with Jesus, wanting to rest in his embrace, share everything with him, and never be apart.",
+"t": "INTIMIDADE  - ANTÔNIO CIRILO (CLIPE OFICIAL)",
+"tp": [
+"Worship & Praise",
+"God's Love",
+"Prayer",
+"Surrender"
+],
+"v": [
+{
+"book": "JHN",
+"chapter": 13,
+"to": 25,
+"verse": 23,
+"why": "The singer longs to rest against Jesus' chest, like the disciple who leaned on him at the supper."
+},
+{
+"book": "JHN",
+"chapter": 15,
+"to": 15,
+"verse": 13,
+"why": "Jesus calls his followers friends, which grounds the desire to be his close friend."
+},
+{
+"book": "PSA",
+"chapter": 63,
+"to": 8,
+"verse": 1,
+"why": "Expresses a deep thirst and longing to be near God and cling to him."
+},
+{
+"book": "JAS",
+"chapter": 4,
+"to": 8,
+"verse": 8,
+"why": "Draws near to God, trusting that he draws near in return."
+}
+]
+},
 "m:antniocirilo:musicanovariosdevidafluiraoaovivoprantoniocirilo": {
 "a": "Antônio Cirilo",
 "d": "2026-12-22",
@@ -110669,6 +111248,49 @@
 "t": "Música Nova | RIOS DE VIDA FLUIRÃO - (ao vivo) Pr Antônio Cirilo",
 "tp": [],
 "v": []
+},
+"m:antniocirilo:naohaoutrocomotupastorantoniocirilonaohaoutrocomotulyricvideoofficial": {
+"a": "Antônio Cirilo",
+"d": "2026-12-22",
+"ids": [
+"vX8kTizBXA0"
+],
+"k": "antniocirilo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 7694153,
+"song": true,
+"src": "ai",
+"sum": "A love song of devotion to Jesus, praising him as sweet, simple and holy, declaring no one compares, and surrendering one's whole heart to him as beloved friend.",
+"t": "Não Há Outro Como Tu | Pastor Antonio Cirilo #nãoháoutrocomoTulyricvideoofficial",
+"tp": [
+"Worship & Praise",
+"The Name of Jesus",
+"Surrender"
+],
+"v": [
+{
+"book": "SNG",
+"chapter": 2,
+"to": 16,
+"verse": 16,
+"why": "The declaration of belonging to each other echoes the beloved's words of mutual devotion."
+},
+{
+"book": "PSA",
+"chapter": 73,
+"to": 26,
+"verse": 25,
+"why": "Desiring no one above the Lord matches the song's refrain that nothing compares to Jesus."
+},
+{
+"book": "ISA",
+"chapter": 6,
+"to": 3,
+"verse": 3,
+"why": "Calling Jesus holy echoes the worship of God's holiness."
+}
+]
 },
 "m:antniocirilo:poderosodeusaovivo2024antoniociriloclipeoficial": {
 "a": "Antônio Cirilo",
@@ -110685,6 +111307,106 @@
 "tp": [],
 "v": []
 },
+"m:antniocirilo:poderosodeusaovivoprantoniocirilo": {
+"a": "Antônio Cirilo",
+"d": "2026-12-22",
+"ids": [
+"8XikuGgK6lo"
+],
+"k": "antniocirilo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 6912537,
+"song": true,
+"src": "ai",
+"sum": "A worship song giving praise, honor, glory and dominion forever to God on the throne and the Lamb, while the singer's soul longs for Him.",
+"t": "PODEROSO DEUS - AO VIVO | PR ANTÔNIO CIRILO",
+"tp": [
+"Worship & Praise",
+"Majesty & Holiness of God",
+"Heaven & Eternity"
+],
+"v": [
+{
+"book": "REV",
+"chapter": 5,
+"to": 13,
+"verse": 13,
+"why": "Praise, honor, glory and dominion to the one on the throne and the Lamb forever is taken from this verse."
+},
+{
+"book": "REV",
+"chapter": 5,
+"to": 12,
+"verse": 12,
+"why": "The Lamb is worthy of honor and glory, matching the song's ascription of praise."
+},
+{
+"book": "PSA",
+"chapter": 42,
+"to": 2,
+"verse": 1,
+"why": "The soul's longing for God echoes the psalmist's thirst for Him."
+},
+{
+"book": "PSA",
+"chapter": 63,
+"to": 1,
+"verse": 1,
+"why": "The soul yearning for God parallels David's longing in the wilderness."
+}
+]
+},
+"m:antniocirilo:poderosodeuscomletralouvoreadoracaopastorantoniocirilo": {
+"a": "Antônio Cirilo",
+"d": "2026-12-22",
+"ids": [
+"NkiuwYZsMAI"
+],
+"k": "antniocirilo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 17105323,
+"song": true,
+"src": "ai",
+"sum": "A worship song giving praise, honor, glory and dominion forever to God on the throne and to the Lamb, while the singer's soul longs for Him.",
+"t": "PODEROSO DEUS (com Letra) - Louvor e Adoração Pastor Antônio Cirilo",
+"tp": [
+"Worship & Praise",
+"Majesty & Holiness of God",
+"Heaven & Eternity"
+],
+"v": [
+{
+"book": "REV",
+"chapter": 5,
+"to": 13,
+"verse": 13,
+"why": "The song echoes this verse, where blessing, honor, glory and power are given to the One on the throne and the Lamb forever."
+},
+{
+"book": "REV",
+"chapter": 4,
+"to": 11,
+"verse": 11,
+"why": "Glory, honor and power ascribed to the worthy God on the throne is reflected in the song's praise."
+},
+{
+"book": "PSA",
+"chapter": 42,
+"to": 2,
+"verse": 1,
+"why": "The longing of the soul for God matches the song's repeated cry of the soul yearning for Him."
+},
+{
+"book": "PSA",
+"chapter": 63,
+"to": 2,
+"verse": 1,
+"why": "The singer's thirst and desire for God parallels the song's soul-longing refrain."
+}
+]
+},
 "m:antniocirilo:prantoniociriloencontreapazatravesdapresencadedeus": {
 "a": "Antônio Cirilo",
 "d": "2026-12-22",
@@ -110699,6 +111421,108 @@
 "t": "PR ANTÔNIO CIRILO | ENCONTRE A PAZ ATRAVÉS DA PRESENÇA DE DEUS",
 "tp": [],
 "v": []
+},
+"m:antniocirilo:suapresencaerealantoniocirilolyricvideoofficialsuapresencaerealinscrevaseaquinocanal": {
+"a": "Antônio Cirilo",
+"d": "2026-12-22",
+"ids": [
+"pOs4sR4uwg8"
+],
+"k": "antniocirilo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 25140563,
+"song": true,
+"src": "ai",
+"sum": "A worship song declaring God's real presence in the room, retelling Jacob's dream at Bethel and calling listeners to surrender, adore and join the angels in praising the holy Lord.",
+"t": "Sua Presença é real | Antonio Cirilo #lyricvideoofficialsuapresencaereal INSCREVA-SE AQUI NO CANAL?",
+"tp": [
+"Worship & Praise",
+"Surrender",
+"Majesty & Holiness of God",
+"Testimony"
+],
+"v": [
+{
+"book": "GEN",
+"chapter": 28,
+"to": 17,
+"verse": 10,
+"why": "The spoken section retells Jacob fleeing Esau, dreaming of the ladder, and realizing the Lord was in that place."
+},
+{
+"book": "ISA",
+"chapter": 6,
+"to": 3,
+"verse": 1,
+"why": "The chorus of seraphim crying out holy echoes Isaiah's vision of the Lord's throne."
+},
+{
+"book": "REV",
+"chapter": 4,
+"to": 8,
+"verse": 8,
+"why": "Heavenly creatures ceaselessly declare the Lord holy, mirrored in the song's angelic worship."
+},
+{
+"book": "GEN",
+"chapter": 28,
+"to": 22,
+"verse": 20,
+"why": "Jacob making a covenant vow with God is the model for the call to commit to God."
+}
+]
+},
+"m:antniocirilo:suapresencaerealaovivoprantoniocirilo": {
+"a": "Antônio Cirilo",
+"d": "2026-12-22",
+"ids": [
+"sH3KZTwmmp0"
+],
+"k": "antniocirilo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2914679,
+"song": true,
+"src": "ai",
+"sum": "A live worship song declaring God's real presence in the room, retelling Jacob's dream at Bethel, and responding with surrender and praise alongside angels crying holy.",
+"t": "SUA PRESENÇA É REAL - AO VIVO | PR ANTÔNIO CIRILO",
+"tp": [
+"Worship & Praise",
+"Surrender",
+"Majesty & Holiness of God",
+"Holy Spirit"
+],
+"v": [
+{
+"book": "GEN",
+"chapter": 28,
+"to": 17,
+"verse": 10,
+"why": "The spoken part retells Jacob's dream of the ladder and his realization that the Lord was in that place."
+},
+{
+"book": "ISA",
+"chapter": 6,
+"to": 3,
+"verse": 1,
+"why": "The chorus of 'holy' sung with seraphim echoes Isaiah's vision of the throne room."
+},
+{
+"book": "REV",
+"chapter": 4,
+"to": 8,
+"verse": 8,
+"why": "Heavenly creatures crying holy to the Lord are the model for the song's closing section."
+},
+{
+"book": "GEN",
+"chapter": 28,
+"to": 22,
+"verse": 20,
+"why": "The message about Jacob making his own covenant with God matches his vow after the dream."
+}
+]
 },
 "m:aocubo:1980": {
 "a": "Ao Cubo",
@@ -122310,7 +123134,7 @@
 "k": "asappreach",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1733,
+"sc": 1750,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -133511,6 +134335,57 @@
 "tp": [],
 "v": []
 },
+"m:averlymorillo:antetualtar": {
+"a": "Averly Morillo",
+"d": "2026-12-22",
+"ids": [
+"Fal-ROykq-4"
+],
+"k": "averlymorillo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 41388843,
+"song": true,
+"src": "ai",
+"sum": "A worship song of surrender in which the singer comes humbled and broken before God's altar, asking the Father to transform, cleanse, restore and embrace them.",
+"t": "Averly Morillo - Ante Tu Altar - Oficial",
+"tp": [
+"Surrender",
+"Worship & Praise",
+"Repentance",
+"Healing"
+],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 15,
+"verse": 15,
+"why": "The repeated cry to Abba, Father echoes the Spirit of adoption by which believers call God Abba."
+},
+{
+"book": "PSA",
+"chapter": 51,
+"to": 12,
+"verse": 10,
+"why": "The plea to be cleansed, transformed and restored reflects David's prayer for a clean heart and renewed spirit."
+},
+{
+"book": "ROM",
+"chapter": 12,
+"to": 2,
+"verse": 1,
+"why": "Offering heart and life to God and asking for inner transformation parallels the call to present ourselves as living sacrifices."
+},
+{
+"book": "PSA",
+"chapter": 51,
+"to": 17,
+"verse": 17,
+"why": "Coming humbled and broken before God matches the broken and contrite heart he does not despise."
+}
+]
+},
 "m:averlymorillo:corroati": {
 "a": "Averly Morillo",
 "d": "2026-12-22",
@@ -133525,6 +134400,268 @@
 "t": "Averly Morillo – Corro a Ti | Live One Shot (Quiero Volver)",
 "tp": [],
 "v": []
+},
+"m:averlymorillo:danzare": {
+"a": "Averly Morillo",
+"d": "2026-12-22",
+"ids": [
+"IBdGoJF068o"
+],
+"k": "averlymorillo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 10473436,
+"song": true,
+"src": "ai",
+"sum": "A song of choosing to dance and worship through hardship, longing to dwell with God forever, trusting that he answers and stays near when we call.",
+"t": "Averly Morillo - Danzaré (Video Oficial)",
+"tp": [
+"Worship & Praise",
+"Suffering & Trials",
+"Trust",
+"Joy"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 27,
+"to": 4,
+"verse": 4,
+"why": "The opening lines echo the one request to dwell in God's house and gaze on him."
+},
+{
+"book": "PSA",
+"chapter": 34,
+"to": 1,
+"verse": 1,
+"why": "The song takes up the vow to bless the Lord at all times with continual praise."
+},
+{
+"book": "PSA",
+"chapter": 30,
+"to": 12,
+"verse": 11,
+"why": "The call to turn mourning into dancing draws on this psalm of God's deliverance."
+}
+]
+},
+"m:averlymorillo:diossobreprotector": {
+"a": "Averly Morillo",
+"d": "2026-12-22",
+"ids": [
+"BGct4T3JiAc"
+],
+"k": "averlymorillo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 5784877,
+"song": true,
+"src": "ai",
+"sum": "A declaration that worship stays steady whatever happens, recalling Daniel in the lions' den and praising God as the protector who rescues from death.",
+"t": "Averly Morillo - Dios Sobreprotector ( Video Oficial )",
+"tp": [
+"Deliverance & Freedom",
+"Worship & Praise",
+"Trust",
+"Faithfulness of God"
+],
+"v": [
+{
+"book": "DAN",
+"chapter": 6,
+"to": 23,
+"verse": 16,
+"why": "Retells Daniel being thrown into the lions' den and God shutting the lions' mouths to save him."
+},
+{
+"book": "DAN",
+"chapter": 6,
+"to": 10,
+"verse": 10,
+"why": "Kneeling in worship despite the threat echoes Daniel continuing to pray on his knees."
+},
+{
+"book": "DAN",
+"chapter": 3,
+"to": 18,
+"verse": 16,
+"why": "Worship that does not change whatever happens parallels the three friends' faithfulness before the furnace."
+}
+]
+},
+"m:averlymorillo:elmantodelrey": {
+"a": "Averly Morillo",
+"d": "2026-12-22",
+"ids": [
+"e92ijWdoEpc"
+],
+"k": "averlymorillo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 15194701,
+"song": true,
+"src": "ai",
+"sum": "A declaration that touching the edge of Jesus' garment brings healing, salvation and freedom, celebrating chains broken, the lame walking and the mute speaking.",
+"t": "Averly Morillo -  El Manto del Rey - (Video Oficial)",
+"tp": [
+"Healing",
+"Deliverance & Freedom",
+"The Name of Jesus",
+"Holy Spirit"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 8,
+"to": 48,
+"verse": 43,
+"why": "The woman touches the edge of Jesus' cloak, power goes out from him, and she is healed."
+},
+{
+"book": "MAT",
+"chapter": 9,
+"to": 22,
+"verse": 20,
+"why": "The border of Jesus' garment is touched and healing follows."
+},
+{
+"book": "ISA",
+"chapter": 35,
+"to": 6,
+"verse": 5,
+"why": "The lame leaping and the mute speaking echo this promise of restoration."
+},
+{
+"book": "MRK",
+"chapter": 6,
+"to": 56,
+"verse": 56,
+"why": "Those who touched the fringe of his garment were made well."
+},
+{
+"book": "ISA",
+"chapter": 61,
+"to": 3,
+"verse": 1,
+"why": "The Spirit brings freedom for captives and healing, matching the broken chains."
+}
+]
+},
+"m:averlymorillo:estoyconvencido": {
+"a": "Averly Morillo",
+"d": "2026-12-22",
+"ids": [
+"6RZwH5xjn7w"
+],
+"k": "averlymorillo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 132017328,
+"song": true,
+"src": "ai",
+"sum": "A testimony of confidence that God has always held, comforted and provided for the singer through hard trials, never failing and arriving right on time.",
+"t": "Averly Morillo - Estoy convencido (Video Oficial)",
+"tp": [
+"Faithfulness of God",
+"Trust",
+"Comfort",
+"Provision"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 41,
+"to": 13,
+"verse": 10,
+"why": "God's upholding hand and presence beside the singer echo his promise to strengthen and hold his people."
+},
+{
+"book": "PSA",
+"chapter": 56,
+"to": 8,
+"verse": 8,
+"why": "God knowing every wound and tear matches the image of him drying the singer's tears."
+},
+{
+"book": "REV",
+"chapter": 21,
+"to": 4,
+"verse": 4,
+"why": "God wiping away tears reflects the comfort of the one who dries tears."
+},
+{
+"book": "DEU",
+"chapter": 31,
+"to": 8,
+"verse": 6,
+"why": "The claim that God never fails or leaves us rests on this promise of his constant presence."
+},
+{
+"book": "PHP",
+"chapter": 4,
+"to": 19,
+"verse": 19,
+"why": "God supplying what the singer needs reflects the promise that he meets every need."
+}
+]
+},
+"m:averlymorillo:gracia": {
+"a": "Averly Morillo",
+"d": "2026-12-22",
+"ids": [
+"0vmWBuMRXT4"
+],
+"k": "averlymorillo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 6915891,
+"song": true,
+"src": "ai",
+"sum": "A worshipper celebrates undeserved grace that removes anxiety and sin, forgives much, cleanses the heart, and gives new life through Jesus' blood.",
+"t": "Averly Morillo - Gracia (Video Oficial)",
+"tp": [
+"Grace",
+"Forgiveness",
+"Redemption",
+"The Blood of Jesus"
+],
+"v": [
+{
+"book": "ROM",
+"chapter": 5,
+"to": 21,
+"verse": 20,
+"why": "The song restates the idea that where sin increased, grace overflowed even more."
+},
+{
+"book": "PHP",
+"chapter": 4,
+"to": 7,
+"verse": 7,
+"why": "Grace that surpasses all understanding echoes the peace that goes beyond understanding, tied to the release from anxiety."
+},
+{
+"book": "LUK",
+"chapter": 7,
+"to": 47,
+"verse": 47,
+"why": "The line about those forgiven most loving most draws on Jesus' words about the woman who was forgiven much."
+},
+{
+"book": "PHP",
+"chapter": 4,
+"to": 6,
+"verse": 6,
+"why": "The opening about anxiety being taken away reflects the call to be anxious for nothing."
+},
+{
+"book": "EPH",
+"chapter": 1,
+"to": 7,
+"verse": 7,
+"why": "Forgiveness and liberation through His blood match redemption through Christ's blood."
+}
+]
 },
 "m:averlymorillo:haypoderyeshuaaverlymorillo": {
 "a": "Averly Morillo",
@@ -133541,6 +134678,390 @@
 "tp": [],
 "v": []
 },
+"m:averlymorillo:jesucristo": {
+"a": "Averly Morillo",
+"d": "2026-12-22",
+"ids": [
+"byNsBoHsFr8"
+],
+"k": "averlymorillo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2447211,
+"song": true,
+"src": "ai",
+"sum": "A worship song exalting Jesus as the Word who rules over all, declaring his name brings heaven to earth, freedom, and healing, and that no other name saves.",
+"t": "Averly Morillo - JESUCRISTO (Video Oficial)",
+"tp": [
+"The Name of Jesus",
+"Worship & Praise",
+"Deliverance & Freedom",
+"The Kingdom of God"
+],
+"v": [
+{
+"book": "ACT",
+"chapter": 4,
+"to": 12,
+"verse": 12,
+"why": "The song declares there is no other name given to people that can heal, free, and transform."
+},
+{
+"book": "ISA",
+"chapter": 66,
+"to": 1,
+"verse": 1,
+"why": "Heaven as God's throne and earth as his footstool is echoed in the opening lines."
+},
+{
+"book": "JHN",
+"chapter": 1,
+"to": 3,
+"verse": 1,
+"why": "Calling Jesus the Word who holds all things draws on John's description of the Word."
+},
+{
+"book": "PHP",
+"chapter": 2,
+"to": 11,
+"verse": 9,
+"why": "The exaltation of the name of Jesus above every name is reflected in the song's focus on his name."
+},
+{
+"book": "REV",
+"chapter": 19,
+"to": 16,
+"verse": 16,
+"why": "The title Lord of lords comes from the description of Christ as King of kings and Lord of lords."
+}
+]
+},
+"m:averlymorillo:lenanueva": {
+"a": "Averly Morillo",
+"d": "2026-12-22",
+"ids": [
+"ejimxMMlVxI"
+],
+"k": "averlymorillo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 6337857,
+"song": true,
+"src": "ai",
+"sum": "A prayer of consecration offering one's life as a pure sacrifice on God's altar, asking Him to purify the heart and keep the fire of devotion burning.",
+"t": "Leña Nueva - Averly Morillo (Video Oficial)",
+"tp": [
+"Surrender",
+"Worship & Praise",
+"Holiness",
+"Revival"
+],
+"v": [
+{
+"book": "LEV",
+"chapter": 6,
+"to": 13,
+"verse": 12,
+"why": "The fire on the altar must be kept burning and never go out, with fresh wood added."
+},
+{
+"book": "LEV",
+"chapter": 10,
+"to": 3,
+"verse": 1,
+"why": "The reference to strange fire being put out echoes Nadab and Abihu offering unauthorized fire."
+},
+{
+"book": "ROM",
+"chapter": 12,
+"to": 2,
+"verse": 1,
+"why": "Offering oneself as a pure, pleasing living sacrifice to God."
+},
+{
+"book": "PSA",
+"chapter": 51,
+"to": 17,
+"verse": 16,
+"why": "God desires a surrendered, obedient heart more than any outward sacrifice."
+},
+{
+"book": "1SA",
+"chapter": 15,
+"to": 22,
+"verse": 22,
+"why": "God wants obedience rather than sacrifice."
+}
+]
+},
+"m:averlymorillo:mesias": {
+"a": "Averly Morillo",
+"d": "2026-12-22",
+"ids": [
+"7b9z-YcDUrc"
+],
+"k": "averlymorillo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 132269952,
+"song": true,
+"src": "ai",
+"sum": "A longing prayer for the Messiah to return, with a prepared heart, a waiting church, and creation groaning for the victorious King of Glory to arrive.",
+"t": "Averly Morillo - MESÍAS (Video Oficial)",
+"tp": [
+"The Return of Jesus",
+"Worship & Praise",
+"Majesty & Holiness of God",
+"Hope"
+],
+"v": [
+{
+"book": "REV",
+"chapter": 1,
+"to": 7,
+"verse": 7,
+"why": "Every eye will see him, echoed in the song's declaration that all will see the coming King."
+},
+{
+"book": "PSA",
+"chapter": 24,
+"to": 10,
+"verse": 7,
+"why": "The call to open the gates for the King of Glory is drawn from this psalm."
+},
+{
+"book": "MAT",
+"chapter": 25,
+"to": 8,
+"verse": 1,
+"why": "The lit lamp and readiness for the coming bridegroom reflect the parable of the wise virgins."
+},
+{
+"book": "ROM",
+"chapter": 8,
+"to": 22,
+"verse": 19,
+"why": "Creation groaning and waiting for what is to come mirrors Paul's picture of creation's longing."
+},
+{
+"book": "PHP",
+"chapter": 2,
+"to": 11,
+"verse": 10,
+"why": "Everything humbling itself before him echoes every knee bowing to Jesus."
+}
+]
+},
+"m:averlymorillo:muestrame": {
+"a": "Averly Morillo",
+"d": "2026-12-22",
+"ids": [
+"OWxhbBIG45E"
+],
+"k": "averlymorillo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 5662478,
+"song": true,
+"src": "ai",
+"sum": "A worshiper longs to know God beyond emotion and ritual, asking Him to reveal Himself, show His power, and be present, since nothing else satisfies.",
+"t": "Averly Morillo - MUÉSTRAME (Video Oficial)",
+"tp": [
+"Worship & Praise",
+"Prayer",
+"Surrender"
+],
+"v": [
+{
+"book": "EXO",
+"chapter": 33,
+"to": 18,
+"verse": 18,
+"why": "Asking God to show more of Himself echoes Moses asking to see God's glory."
+},
+{
+"book": "PSA",
+"chapter": 42,
+"to": 2,
+"verse": 1,
+"why": "A deep thirst and longing for God's presence matches the song's cry for more."
+},
+{
+"book": "EXO",
+"chapter": 33,
+"to": 15,
+"verse": 15,
+"why": "Not wanting to go on without God's presence parallels wanting nothing without it."
+},
+{
+"book": "SNG",
+"chapter": 2,
+"to": 16,
+"verse": 16,
+"why": "Calling God 'beloved' and belonging to Him echoes the language of mutual belonging."
+}
+]
+},
+"m:averlymorillo:quebrantame": {
+"a": "Averly Morillo",
+"d": "2026-12-22",
+"ids": [
+"ULgvmMFn-BQ"
+],
+"k": "averlymorillo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 19217277,
+"song": true,
+"src": "ai",
+"sum": "A prayer asking God to break, purify and renew the singer, surrendering fully so the Spirit can transform and fill them like living water.",
+"t": "Averly Morillo - Quebrántame - Video Oficial",
+"tp": [
+"Surrender",
+"Repentance",
+"Holy Spirit",
+"Revival"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 51,
+"to": 12,
+"verse": 10,
+"why": "The song's repeated plea for a new heart and a renewed Spirit follows David's prayer of repentance."
+},
+{
+"book": "JHN",
+"chapter": 4,
+"to": 14,
+"verse": 10,
+"why": "Calling God living water that fills the singer echoes Jesus' offer of living water."
+},
+{
+"book": "JER",
+"chapter": 18,
+"to": 6,
+"verse": 3,
+"why": "The imagery of being a vessel shaped and changed by God draws on the potter and clay."
+},
+{
+"book": "ROM",
+"chapter": 12,
+"to": 2,
+"verse": 1,
+"why": "Giving everything to God and asking to be transformed reflects the call to surrender and renewal."
+}
+]
+},
+"m:averlymorillo:quienpodra": {
+"a": "Averly Morillo",
+"d": "2026-12-22",
+"ids": [
+"j4_Hzir24UI"
+],
+"k": "averlymorillo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 82028116,
+"song": true,
+"src": "ai",
+"sum": "A declaration of Christ's victory and worthiness: he returns in glory, defeats every power and enemy, and no one can stand against his kingdom.",
+"t": "Averly Morillo - ¿Quién Podrá? (Video Oficial)",
+"tp": [
+"Spiritual Warfare",
+"The Return of Jesus",
+"Majesty & Holiness of God",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "REV",
+"chapter": 5,
+"to": 5,
+"verse": 1,
+"why": "Christ is declared worthy to open the sealed scroll."
+},
+{
+"book": "ROM",
+"chapter": 8,
+"to": 39,
+"verse": 37,
+"why": "No rulers or powers can overcome God's people or separate them from him."
+},
+{
+"book": "ISA",
+"chapter": 54,
+"to": 17,
+"verse": 17,
+"why": "No weapon formed against God's people will prevail."
+},
+{
+"book": "MAT",
+"chapter": 24,
+"to": 30,
+"verse": 30,
+"why": "Jesus is seen coming on the clouds with power and glory."
+},
+{
+"book": "COL",
+"chapter": 2,
+"to": 15,
+"verse": 15,
+"why": "Christ disarmed principalities and powers and triumphed over them."
+}
+]
+},
+"m:averlymorillo:santoespiritu": {
+"a": "Averly Morillo",
+"d": "2026-12-22",
+"ids": [
+"v_zcvFofipg"
+],
+"k": "averlymorillo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 20748813,
+"song": true,
+"src": "ai",
+"sum": "A prayer inviting the Holy Spirit to fill and flow through the worshiper, longing to see God's glory and desiring his presence above everything else.",
+"t": "Averly Morillo - Santo Espíritu - Oficial",
+"tp": [
+"Holy Spirit",
+"Worship & Praise",
+"Revival",
+"Comfort"
+],
+"v": [
+{
+"book": "GEN",
+"chapter": 1,
+"to": 3,
+"verse": 1,
+"why": "The Spirit is described as present at creation, forming all things and dispelling darkness."
+},
+{
+"book": "MAT",
+"chapter": 3,
+"to": 17,
+"verse": 16,
+"why": "Retells the heavens opening and the Spirit descending like a dove on Jesus."
+},
+{
+"book": "JHN",
+"chapter": 14,
+"to": 17,
+"verse": 16,
+"why": "Calls the Spirit the consoler or comforter sent by the Father."
+},
+{
+"book": "EPH",
+"chapter": 5,
+"to": 18,
+"verse": 18,
+"why": "The plea to be filled by the Spirit echoes the call to be filled with the Spirit."
+}
+]
+},
 "m:averlymorillo:santoespirituantetualtarversionacustica": {
 "a": "Averly Morillo",
 "d": "2026-12-22",
@@ -133555,6 +135076,64 @@
 "t": "Santo Espíritu & Ante Tu Altar (Versión Acústica) - Averly Morillo (Video Oficial)",
 "tp": [],
 "v": []
+},
+"m:averlymorillo:tuyoeselreino": {
+"a": "Averly Morillo",
+"d": "2026-12-22",
+"ids": [
+"dTg0W6g8dIw"
+],
+"k": "averlymorillo",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 29042011,
+"song": true,
+"src": "ai",
+"sum": "A worship song inviting the Holy Spirit to flow like a river, then declaring that the kingdom and glory belong to Jesus, before whom every knee will bow.",
+"t": "Averly Morillo  Ft. Yesenia Then - Tuyo Es El Reino (Video Oficial)",
+"tp": [
+"Worship & Praise",
+"Holy Spirit",
+"The Name of Jesus",
+"Majesty & Holiness of God"
+],
+"v": [
+{
+"book": "PHP",
+"chapter": 2,
+"to": 11,
+"verse": 9,
+"why": "Every tongue confessing and every knee bowing before the name above all names comes directly from this passage."
+},
+{
+"book": "MAT",
+"chapter": 6,
+"to": 13,
+"verse": 13,
+"why": "The declaration that the kingdom and glory belong to God echoes the closing doxology of the Lord's Prayer."
+},
+{
+"book": "JHN",
+"chapter": 7,
+"to": 39,
+"verse": 37,
+"why": "The plea for the Spirit to flow like a river echoes Jesus' promise of living water flowing from within."
+},
+{
+"book": "ISA",
+"chapter": 45,
+"to": 23,
+"verse": 23,
+"why": "The image of every knee bowing and every tongue confessing originates in this prophecy."
+},
+{
+"book": "ACT",
+"chapter": 1,
+"to": 14,
+"verse": 13,
+"why": "The upper room reference recalls the place where believers gathered to wait for the Spirit."
+}
+]
 },
 "m:averlymorillo:tuyoeselreinoquienpodraversionacustica": {
 "a": "Averly Morillo",
@@ -140957,6 +142536,24 @@
 "tp": [],
 "v": []
 },
+"m:beam:undaarmor": {
+"a": "Beam",
+"d": "2026-12-22",
+"ids": [
+"DDafjqgnnqU",
+"Y95Jf1uaTuE"
+],
+"k": "beam",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1928067,
+"song": true,
+"src": "ai",
+"sum": "A street rap about wearing protection, hustling and violence, and carrying the pressures of the city, with no clear worship or biblical message.",
+"t": "BEAM - UNDA ARMOR (Official Music Video)",
+"tp": [],
+"v": []
+},
 "m:beanbag:ichallengedeverywantedmemberingta": {
 "a": "Beanbag",
 "d": "2026-12-21",
@@ -141619,6 +143216,114 @@
 "tp": [],
 "v": []
 },
+"m:beckahshae:awake": {
+"a": "Beckah Shae",
+"d": "2026-12-22",
+"ids": [
+"SPAWurVRBxE"
+],
+"k": "beckahshae",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2492024,
+"song": true,
+"src": "ai",
+"sum": "A call for the church to wake from spiritual sleep, be revived by God's breath, and stay ready for Christ's return at the trumpet.",
+"t": "Beckah Shae - Awake (Official Video)",
+"tp": [
+"The Return of Jesus",
+"Revival",
+"Holiness"
+],
+"v": [
+{
+"book": "1CO",
+"chapter": 15,
+"to": 52,
+"verse": 51,
+"why": "The trumpet sounding and being changed in the twinkling of an eye come from this passage."
+},
+{
+"book": "EZK",
+"chapter": 37,
+"to": 8,
+"verse": 1,
+"why": "The dry bones coming alive by the breath of God retell Ezekiel's vision."
+},
+{
+"book": "MAT",
+"chapter": 24,
+"to": 31,
+"verse": 31,
+"why": "The trumpet and the four winds gathering God's people echo this verse."
+},
+{
+"book": "REV",
+"chapter": 4,
+"to": 8,
+"verse": 8,
+"why": "The holy, holy declaration of the one who was, is, and is to come is drawn from this verse."
+},
+{
+"book": "EPH",
+"chapter": 5,
+"to": 14,
+"verse": 14,
+"why": "The call to awake and rise from sleep reflects this exhortation."
+}
+]
+},
+"m:beckahshae:heartbeat": {
+"a": "Beckah Shae",
+"d": "2026-12-22",
+"ids": [
+"j_l9YztCjNc"
+],
+"k": "beckahshae",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3801314,
+"song": true,
+"src": "ai",
+"sum": "A call for the church to wake up, unite across every tribe and nation, and pray for revival and Jesus' heartbeat in the face of injustice.",
+"t": "Beckah Shae - Heartbeat (Official Video)",
+"tp": [
+"Revival",
+"The Church & Unity",
+"Justice & the Poor",
+"The Blood of Jesus"
+],
+"v": [
+{
+"book": "REV",
+"chapter": 5,
+"to": 10,
+"verse": 9,
+"why": "Echoes Christ's blood ransoming people for God from every tribe, language, and nation."
+},
+{
+"book": "EZK",
+"chapter": 37,
+"to": 8,
+"verse": 1,
+"why": "The dry bones coming alive is the vision behind the resurrection and awakening imagery."
+},
+{
+"book": "EST",
+"chapter": 4,
+"to": 14,
+"verse": 14,
+"why": "The idea of being reserved for such a time draws on Mordecai's words to Esther."
+},
+{
+"book": "ISA",
+"chapter": 60,
+"to": 3,
+"verse": 1,
+"why": "The call to rise and shine reflects Isaiah's summons to arise as God's light comes."
+}
+]
+},
 "m:beckahshae:ifedsheeransperfectwereachristiansongbybeckahshae": {
 "a": "Beckah Shae",
 "d": "2026-12-22",
@@ -141648,6 +143353,122 @@
 "t": "If Ed Sheeran's \"Shape of You\" were a Christian song by Beckah Shae (LYRICS)",
 "tp": [],
 "v": []
+},
+"m:beckahshae:illbealright": {
+"a": "Beckah Shae",
+"d": "2026-12-22",
+"ids": [
+"utJg0l7Qn1o"
+],
+"k": "beckahshae",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1986149,
+"song": true,
+"src": "ai",
+"sum": "A declaration that whatever pressure, darkness or loss comes, the singer will be fine because they belong to God, who is stronger than anything and keeps his promises.",
+"t": "Beckah Shae - I'll Be Alright",
+"tp": [
+"Trust",
+"Hope",
+"Strength",
+"Faithfulness of God"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 90,
+"to": 4,
+"verse": 4,
+"why": "The opening line about a thousand years being like a day echoes this verse on God's view of time."
+},
+{
+"book": "PSA",
+"chapter": 121,
+"to": 4,
+"verse": 3,
+"why": "God's eyes never closing and never growing tired reflects the watchful keeper who does not slumber."
+},
+{
+"book": "MRK",
+"chapter": 8,
+"to": 36,
+"verse": 36,
+"why": "The wondering about gaining everything yet losing one's soul draws on this question from Jesus."
+},
+{
+"book": "1CO",
+"chapter": 15,
+"to": 57,
+"verse": 55,
+"why": "The line about love being stronger than death's sting alludes to victory over death's sting."
+},
+{
+"book": "1TI",
+"chapter": 6,
+"to": 12,
+"verse": 12,
+"why": "The promise to fight the good fight comes from Paul's charge to Timothy."
+}
+]
+},
+"m:beckahshae:life": {
+"a": "Beckah Shae",
+"d": "2026-12-22",
+"ids": [
+"0RETfAqNT0c"
+],
+"k": "beckahshae",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1548178,
+"song": true,
+"src": "ai",
+"sum": "An upbeat declaration of choosing to believe for a full, abundant life, giving generously, trusting God for more than we can imagine, and living in his peace.",
+"t": "Beckah Shae - LIFE",
+"tp": [
+"Joy",
+"Trust",
+"Peace",
+"Celebration"
+],
+"v": [
+{
+"book": "EPH",
+"chapter": 3,
+"to": 20,
+"verse": 20,
+"why": "The lines about God doing exceedingly and abundantly more than we ask or think echo this verse."
+},
+{
+"book": "1CO",
+"chapter": 2,
+"to": 9,
+"verse": 9,
+"why": "The lines about what no eye has seen or ear has heard quote this passage."
+},
+{
+"book": "LUK",
+"chapter": 6,
+"to": 38,
+"verse": 38,
+"why": "Giving and receiving back pressed down, shaken together and running over paraphrases this promise."
+},
+{
+"book": "PHP",
+"chapter": 4,
+"to": 7,
+"verse": 7,
+"why": "The peace that surpasses all human understanding comes from this verse."
+},
+{
+"book": "JHN",
+"chapter": 10,
+"to": 10,
+"verse": 10,
+"why": "Living the full and abundant life reflects Jesus' promise of life to the full."
+}
+]
 },
 "m:beckahshae:titaniumdavidguetta": {
 "a": "Beckah Shae",
@@ -142231,6 +144052,78 @@
 "why": "Breaking out of cages and living for truth draws on the freedom Christ gives."
 }
 ]
+},
+"m:beingasanocean:deargd": {
+"a": "Being as an Ocean",
+"d": "2026-12-22",
+"ids": [
+"Ng2JnoZ7jIo"
+],
+"k": "beingasanocean",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1335085,
+"song": true,
+"src": "ai",
+"sum": "A prayer-like letter to God from someone who finds hope, forgiveness and purpose in hardship, choosing to keep living and extending grace despite fear and mockery.",
+"t": "Being As An Ocean - \"Dear G-d\" (Official Music Video) (HD)",
+"tp": [
+"Hope",
+"Forgiveness",
+"Suffering & Trials",
+"Purpose & Calling"
+],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 28,
+"verse": 28,
+"why": "Those who wronged him are seen as shaping who God intended him to be, working for good."
+},
+{
+"book": "MAT",
+"chapter": 5,
+"to": 44,
+"verse": 44,
+"why": "He chooses to forgive those who wronged him and keeps loving despite mistreatment."
+},
+{
+"book": "JER",
+"chapter": 29,
+"to": 11,
+"verse": 11,
+"why": "Trust in a perfect plan and hope amid darkness echoes God's promised plans of hope."
+},
+{
+"book": "JHN",
+"chapter": 1,
+"to": 5,
+"verse": 5,
+"why": "Light remaining amid darkness reflects light shining in the darkness."
+}
+]
+},
+"m:beingasanocean:lexquisitedouleur": {
+"a": "Being as an Ocean",
+"d": "2026-12-22",
+"ids": [
+"3CkqhWIrMYM"
+],
+"k": "beingasanocean",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1851782,
+"song": true,
+"src": "ai",
+"sum": "A narrator keeps loving and fighting for a distant, silent loved one, longing for connection and believing hidden depths of hope lie within them both.",
+"t": "Being As An Ocean - \"L'exquisite Douleur\"",
+"tp": [
+"Perseverance",
+"Suffering & Trials",
+"Hope"
+],
+"v": []
 },
 "m:beingasanocean:thehardestpart": {
 "a": "Being as an Ocean",
@@ -192194,6 +194087,50 @@
 "tp": [],
 "v": []
 },
+"m:betweenthetrees:thewayshefeels": {
+"a": "Between the Trees",
+"d": "2026-12-22",
+"ids": [
+"751x-Iyargg"
+],
+"k": "betweenthetrees",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1522278,
+"song": true,
+"src": "ai",
+"sum": "A girl in pain turns to self-harm for relief, but Christ comforts her, and she finds true relief in Him and lays down the knife.",
+"t": "Between The Trees - The Way She Feels",
+"tp": [
+"Depression & Mental Health",
+"Comfort",
+"Healing",
+"Deliverance & Freedom"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 34,
+"to": 18,
+"verse": 18,
+"why": "The Lord draws near to the brokenhearted, like the Savior who leans down to comfort her."
+},
+{
+"book": "PSA",
+"chapter": 147,
+"to": 3,
+"verse": 3,
+"why": "God heals the brokenhearted and binds up their wounds, echoing the arms wrapped around her."
+},
+{
+"book": "ISA",
+"chapter": 53,
+"to": 5,
+"verse": 5,
+"why": "Christ's wounds bring healing, contrasting the pain she inflicts on herself with His suffering for her."
+}
+]
+},
 "m:beverlyheath:amazinggrace": {
 "a": "Beverly Heath",
 "d": "2026-12-21",
@@ -200698,7 +202635,7 @@
 "k": "bizzle",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 2081,
+"sc": 2122,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -226383,6 +228320,284 @@
 "tp": [],
 "v": []
 },
+"m:brittnicole:allthistime": {
+"a": "Britt Nicole",
+"d": "2026-12-22",
+"ids": [
+"HmTGLdSW5Sw"
+],
+"k": "brittnicole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 8843781,
+"song": true,
+"src": "ai",
+"sum": "A personal testimony of God's constant presence from childhood pain to today, seeing her, rescuing her, restoring her brokenness, and walking with her through everything.",
+"t": "Britt Nicole - All This Time (Lyrics)",
+"tp": [
+"Testimony",
+"Faithfulness of God",
+"Comfort",
+"Redemption"
+],
+"v": [
+{
+"book": "GEN",
+"chapter": 16,
+"to": 13,
+"verse": 13,
+"why": "The song calls God the one who sees, echoing Hagar's naming of God as the God who sees her."
+},
+{
+"book": "DEU",
+"chapter": 31,
+"to": 6,
+"verse": 6,
+"why": "The promise that God will never leave her matches the assurance that He goes with His people and never forsakes them."
+},
+{
+"book": "PSA",
+"chapter": 56,
+"to": 8,
+"verse": 8,
+"why": "God noticing her tears in her lonely bedroom reflects the psalm's picture of God keeping count of tears."
+},
+{
+"book": "JOL",
+"chapter": 2,
+"to": 25,
+"verse": 25,
+"why": "God restoring heartache, failure and broken dreams echoes His promise to restore what was lost."
+}
+]
+},
+"m:brittnicole:believe": {
+"a": "Britt Nicole",
+"d": "2026-12-22",
+"ids": [
+"LVFWGGpEehk"
+],
+"k": "brittnicole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3048348,
+"song": true,
+"src": "ai",
+"sum": "A weary person tired of pretending cries out for a Savior, then discovers God was already seeking them, and chooses to trust Him and believe in love again.",
+"t": "Britt Nicole - Believe",
+"tp": [
+"Salvation",
+"Doubt & Questions",
+"God's Love",
+"Trust"
+],
+"v": [
+{
+"book": "MRK",
+"chapter": 9,
+"to": 24,
+"verse": 24,
+"why": "The honest plea to help with unbelief matches the singer's cry to be helped to believe."
+},
+{
+"book": "LUK",
+"chapter": 19,
+"to": 10,
+"verse": 10,
+"why": "The idea of being found by God, who was looking for the lost, echoes Jesus seeking the lost."
+},
+{
+"book": "PSA",
+"chapter": 40,
+"to": 3,
+"verse": 1,
+"why": "Reaching up from a pit and being lifted by God parallels the plea for rescue and a new start."
+},
+{
+"book": "1JN",
+"chapter": 4,
+"to": 19,
+"verse": 19,
+"why": "Seeing God's love and responding with belief reflects loving because He first loved us."
+}
+]
+},
+"m:brittnicole:bethechange": {
+"a": "Britt Nicole",
+"d": "2026-12-22",
+"ids": [
+"wLikOq_ESr8"
+],
+"k": "brittnicole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2262704,
+"song": true,
+"src": "ai",
+"sum": "An upbeat call for people to stop waiting and act together, shining as hope and love in a hurting world and changing it starting today.",
+"t": "Britt Nicole - Be The Change",
+"tp": [
+"Purpose & Calling",
+"Evangelism & Mission",
+"Hope",
+"The Church & Unity"
+],
+"v": [
+{
+"book": "MAT",
+"chapter": 5,
+"to": 16,
+"verse": 14,
+"why": "The song urges believers to be light in the world rather than live in darkness, echoing the call to let their light shine."
+},
+{
+"book": "EPH",
+"chapter": 5,
+"to": 8,
+"verse": 8,
+"why": "The idea of having too much light to live in the dark reflects being children of light."
+}
+]
+},
+"m:brittnicole:gold": {
+"a": "Britt Nicole",
+"d": "2026-12-22",
+"ids": [
+"4u_TcXJIbcA",
+"p9PjrtcHJPo"
+],
+"k": "brittnicole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 32126085,
+"song": true,
+"src": "ai",
+"sum": "An encouraging anthem telling young people not to believe hurtful words, because they are valuable, loved and enough, and can hold their heads high.",
+"t": "Britt Nicole - Gold",
+"tp": [
+"Identity in Christ",
+"Comfort",
+"Celebration"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 139,
+"to": 14,
+"verse": 14,
+"why": "The song affirms each person's worth and beauty, echoing being wonderfully made by God."
+},
+{
+"book": "1PE",
+"chapter": 2,
+"to": 9,
+"verse": 9,
+"why": "Calling listeners a king or queen echoes God's people as a royal priesthood."
+},
+{
+"book": "PSA",
+"chapter": 8,
+"to": 5,
+"verse": 5,
+"why": "Wearing a crown reflects humanity being crowned with glory and honor by God."
+}
+]
+},
+"m:brittnicole:headphones": {
+"a": "Britt Nicole",
+"d": "2026-12-22",
+"ids": [
+"Lrg6Q7j7KjA"
+],
+"k": "brittnicole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 11172278,
+"song": true,
+"src": "ai",
+"sum": "An encouraging song telling lonely, discouraged people that they are unique and not alone, and that love reaches them through music, so they can keep their heads up.",
+"t": "Britt Nicole - Headphones (Official Music Video)",
+"tp": [
+"Comfort",
+"Identity in Christ",
+"Hope",
+"God's Love"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 139,
+"to": 16,
+"verse": 13,
+"why": "The line about there being only one you echoes being uniquely made by God."
+},
+{
+"book": "PSA",
+"chapter": 34,
+"to": 18,
+"verse": 17,
+"why": "Love meeting the lonely and brokenhearted in their pain reflects God being near to the brokenhearted."
+},
+{
+"book": "REV",
+"chapter": 21,
+"to": 4,
+"verse": 4,
+"why": "Love coming to dry up all tears recalls God wiping away every tear."
+}
+]
+},
+"m:brittnicole:heartofstone": {
+"a": "Britt Nicole",
+"d": "2026-12-22",
+"ids": [
+"QiYKibijJXk"
+],
+"k": "brittnicole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1849290,
+"song": true,
+"src": "ai",
+"sum": "A person who has walled off their heart out of past pain asks God to break through the hardness, set them free, and make their heart His home.",
+"t": "Britt Nicole - Heart Of Stone (Audio)",
+"tp": [
+"Deliverance & Freedom",
+"Surrender",
+"Redemption",
+"Healing"
+],
+"v": [
+{
+"book": "EZK",
+"chapter": 36,
+"to": 27,
+"verse": 26,
+"why": "God promises to remove the heart of stone and give a new heart, which is the core request of the song."
+},
+{
+"book": "PSA",
+"chapter": 51,
+"to": 12,
+"verse": 10,
+"why": "The plea for God to renew and restore the heart echoes this prayer of repentance."
+},
+{
+"book": "PSA",
+"chapter": 147,
+"to": 3,
+"verse": 3,
+"why": "God healing the brokenhearted fits the song's picture of a wounded heart being mended by Him."
+},
+{
+"book": "JHN",
+"chapter": 3,
+"to": 20,
+"verse": 19,
+"why": "Hiding from the light because of fear of exposure parallels people avoiding the light."
+}
+]
+},
 "m:brittnicole:iwannadancewithsomebodywhitneyhoustonxcallmemayberemixdarcystokesmusicdancemusic": {
 "a": "Britt Nicole",
 "d": "2026-12-21",
@@ -226398,6 +228613,81 @@
 "tp": [],
 "v": []
 },
+"m:brittnicole:pave": {
+"a": "Britt Nicole",
+"d": "2026-12-22",
+"ids": [
+"DU71JOa_810"
+],
+"k": "brittnicole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3268264,
+"song": true,
+"src": "ai",
+"sum": "A upbeat love song about going on adventures together, with the singer promising to clear the way and go anywhere with someone special.",
+"t": "Britt Nicole - Pave",
+"tp": [],
+"v": []
+},
+"m:brittnicole:readyornot": {
+"a": "Britt Nicole",
+"d": "2026-12-22",
+"ids": [
+"fccqaKTz3Ko"
+],
+"k": "brittnicole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 13503751,
+"song": true,
+"src": "ai",
+"sum": "A bold anthem about refusing to hide your faith, letting God's light and love shine openly, and taking that message to people everywhere.",
+"t": "Britt Nicole - Ready or Not [Lyrics] ft. Lecrae",
+"tp": [
+"Evangelism & Mission",
+"Identity in Christ",
+"Testimony",
+"God's Love"
+],
+"v": [
+{
+"book": "MAT",
+"chapter": 5,
+"to": 16,
+"verse": 14,
+"why": "The song is built on the call to let your light shine rather than hide it under a bowl."
+},
+{
+"book": "MRK",
+"chapter": 16,
+"to": 15,
+"verse": 15,
+"why": "Taking the message to the whole world, to young and old, echoes the command to go and proclaim the good news."
+},
+{
+"book": "ROM",
+"chapter": 1,
+"to": 16,
+"verse": 16,
+"why": "Refusing to hide or sell out reflects being unashamed of the gospel."
+},
+{
+"book": "1JN",
+"chapter": 3,
+"to": 18,
+"verse": 18,
+"why": "Describing love as a verb, not just a word, matches the call to love in action and truth."
+},
+{
+"book": "LUK",
+"chapter": 19,
+"to": 10,
+"verse": 10,
+"why": "Giving everything to see the lost found reflects Jesus' mission to seek and save the lost."
+}
+]
+},
 "m:brittnicole:shuffledancingtolovelikethatkaskadeanddanipoppitt": {
 "a": "Britt Nicole",
 "d": "2026-12-21",
@@ -226412,6 +228702,239 @@
 "t": "SHUFFLE DANCING TO ( LOVE LIKE THAT - KASKADE AND DANI POPPITT )",
 "tp": [],
 "v": []
+},
+"m:brittnicole:stand": {
+"a": "Britt Nicole",
+"d": "2026-12-22",
+"ids": [
+"XRAP_THjLDc"
+],
+"k": "brittnicole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3212076,
+"song": true,
+"src": "ai",
+"sum": "Facing fear and exhaustion, the singer chooses to keep standing firm because God is present and His promises hold when everything else gives way.",
+"t": "Britt Nicole - Stand (Official Lyric Video)",
+"tp": [
+"Perseverance",
+"Strength",
+"Trust",
+"Fear & Anxiety"
+],
+"v": [
+{
+"book": "EPH",
+"chapter": 6,
+"to": 14,
+"verse": 13,
+"why": "After doing all you can, the song's repeated resolve to stand echoes Paul's call to stand firm in the battle."
+},
+{
+"book": "MAT",
+"chapter": 7,
+"to": 27,
+"verse": 24,
+"why": "Standing on solid ground while sinking sand gives way recalls the house built on the rock versus the sand."
+},
+{
+"book": "PSA",
+"chapter": 18,
+"to": 2,
+"verse": 2,
+"why": "God is called a rock in the storm, a refuge and strength for the weary."
+},
+{
+"book": "ISA",
+"chapter": 41,
+"to": 10,
+"verse": 10,
+"why": "God's nearness (You are with me, I am not alone) answers fear and weakness."
+}
+]
+},
+"m:brittnicole:thelostgetfound": {
+"a": "Britt Nicole",
+"d": "2026-12-22",
+"ids": [
+"GO2prEoATH8"
+],
+"k": "brittnicole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 8857746,
+"song": true,
+"src": "ai",
+"sum": "An encouragement to let your faith shine and step out boldly, so that hurting and lost people can find a reason to believe through love.",
+"t": "Britt Nicole - The Lost Get Found",
+"tp": [
+"Evangelism & Mission",
+"Purpose & Calling",
+"Hope"
+],
+"v": [
+{
+"book": "MAT",
+"chapter": 5,
+"to": 16,
+"verse": 14,
+"why": "The call to keep your light burning and stand out so others see a reason to believe echoes Jesus' teaching about being light."
+},
+{
+"book": "LUK",
+"chapter": 19,
+"to": 10,
+"verse": 10,
+"why": "The idea that the lost get found reflects Jesus coming to seek and save the lost."
+}
+]
+},
+"m:brittnicole:thesunisrising": {
+"a": "Britt Nicole",
+"d": "2026-12-22",
+"ids": [
+"RNEXGR01OqI"
+],
+"k": "brittnicole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1838206,
+"song": true,
+"src": "ai",
+"sum": "An encouragement to people in pain and doubt that the darkness is temporary, that God is with them, and that hope and morning are coming.",
+"t": "Britt Nicole - The Sun Is Rising",
+"tp": [
+"Hope",
+"Suffering & Trials",
+"Perseverance",
+"Comfort"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 30,
+"to": 5,
+"verse": 5,
+"why": "Echoes the promise that weeping lasts only for the night while joy arrives with the morning."
+},
+{
+"book": "ISA",
+"chapter": 41,
+"to": 10,
+"verse": 10,
+"why": "The line about not being afraid because God is with you reflects this promise of God's presence."
+},
+{
+"book": "LAM",
+"chapter": 3,
+"to": 23,
+"verse": 22,
+"why": "New mercies each morning match the theme of a fresh dawn after a painful season."
+},
+{
+"book": "ROM",
+"chapter": 12,
+"to": 12,
+"verse": 12,
+"why": "Holding on in hope through hardship mirrors the call to be joyful in hope and patient in affliction."
+}
+]
+},
+"m:brittnicole:throughyoureyes": {
+"a": "Britt Nicole",
+"d": "2026-12-22",
+"ids": [
+"WJzaQP1GmEc",
+"lFCzotS62Dg"
+],
+"k": "brittnicole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 5002699,
+"song": true,
+"src": "ai",
+"sum": "God replaces the singer's self-criticism and false beliefs with truth, and His steady love helps her see her worth and live free.",
+"t": "Britt Nicole - Through Your Eyes (Lyric Video)",
+"tp": [
+"Identity in Christ",
+"God's Love",
+"Deliverance & Freedom",
+"Grace"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 139,
+"to": 16,
+"verse": 13,
+"why": "God sees and values the singer as wonderfully made, which shapes how she comes to see herself."
+},
+{
+"book": "ROM",
+"chapter": 5,
+"to": 8,
+"verse": 8,
+"why": "God's love reaches her even when she is falling apart, not because she is perfect."
+},
+{
+"book": "PSA",
+"chapter": 3,
+"to": 3,
+"verse": 3,
+"why": "God lifts her head after she had been keeping it down in shame."
+},
+{
+"book": "JHN",
+"chapter": 8,
+"to": 36,
+"verse": 32,
+"why": "Truth breaks apart the lies and brings real freedom from keeping score."
+}
+]
+},
+"m:brittnicole:workofart": {
+"a": "Britt Nicole",
+"d": "2026-12-22",
+"ids": [
+"ffJofnkLyyc"
+],
+"k": "brittnicole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1411378,
+"song": true,
+"src": "ai",
+"sum": "An encouragement to see yourself as a beautiful, God-made masterpiece, rejecting comparison and the lies of perfection, and embracing your worth with confidence.",
+"t": "Britt Nicole - Work Of Art (Lyric Video)",
+"tp": [
+"Identity in Christ",
+"Creation",
+"Purpose & Calling"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 139,
+"to": 14,
+"verse": 13,
+"why": "The song's message that you are beautifully created by God echoes being fearfully and wonderfully made."
+},
+{
+"book": "EPH",
+"chapter": 2,
+"to": 10,
+"verse": 10,
+"why": "The 'work of art' theme matches being God's handiwork created for a purpose."
+},
+{
+"book": "GEN",
+"chapter": 1,
+"to": 27,
+"verse": 27,
+"why": "Being made by the Creator reflects humanity made in God's image."
+}
+]
 },
 "m:brokenflesh:1555": {
 "a": "Broken Flesh",
@@ -231744,21 +234267,131 @@
 "X-7t824BkHQ"
 ],
 "k": "brysongray",
+"ly": 1,
+"m": "claude-sonnet-5-5",
 "sc": 1793212,
 "song": true,
-"src": "title",
-"sum": "",
+"src": "ai",
+"sum": "A rap warning that people who keep practicing sin are not children of God, urging righteous living, scriptural truth, and readiness for the world's hatred.",
 "t": "Bryson Gray - 1 John 3 [Video]",
-"tp": [],
+"tp": [
+"Sin & Temptation",
+"Holiness",
+"Repentance",
+"Identity in Christ"
+],
 "v": [
 {
 "book": "1JN",
 "chapter": 3,
-"to": 6,
-"verse": 1,
-"why": "Named in the song's title."
+"to": 11,
+"verse": 4,
+"why": "The song is built on this chapter's teaching that practicing sin marks children of the devil and practicing righteousness marks God's children."
+},
+{
+"book": "HEB",
+"chapter": 10,
+"to": 27,
+"verse": 26,
+"why": "Cited directly for the warning that no sacrifice remains for those who keep sinning willfully."
+},
+{
+"book": "ROM",
+"chapter": 6,
+"to": 11,
+"verse": 6,
+"why": "Referenced for the old self dying with Christ so believers live as new people."
+},
+{
+"book": "MAT",
+"chapter": 7,
+"to": 14,
+"verse": 13,
+"why": "The narrow path that the world dislikes echoes Jesus' teaching on the narrow way."
+},
+{
+"book": "JHN",
+"chapter": 15,
+"to": 19,
+"verse": 18,
+"why": "The line about the world hating believers reflects Jesus' warning that the world hates his followers."
 }
 ]
+},
+"m:brysongray:falseteachers": {
+"a": "Bryson Gray",
+"d": "2026-12-22",
+"ids": [
+"6TsNbdkpmuw"
+],
+"k": "brysongray",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1339535,
+"song": true,
+"src": "ai",
+"sum": "A confrontational rap warning against preachers and artists he calls false teachers, urging obedience, repentance, and faith shown by works, and stressing God's coming judgment.",
+"t": "BRYSON GRAY - FALSE TEACHERS (MUSIC VIDEO)",
+"tp": [
+"Repentance",
+"Sin & Temptation",
+"Holiness",
+"The Return of Jesus"
+],
+"v": [
+{
+"book": "JHN",
+"chapter": 3,
+"to": 36,
+"verse": 36,
+"why": "Cited directly for the claim that those who disobey the Son face God's wrath."
+},
+{
+"book": "REV",
+"chapter": 3,
+"to": 16,
+"verse": 15,
+"why": "Cited directly to warn that lukewarm faith is rejected by God."
+},
+{
+"book": "1CO",
+"chapter": 6,
+"to": 11,
+"verse": 9,
+"why": "Cited directly, stressing the warning not to be deceived about who inherits the kingdom."
+},
+{
+"book": "JAS",
+"chapter": 2,
+"to": 26,
+"verse": 26,
+"why": "Cited directly for the point that faith without works is dead."
+},
+{
+"book": "MAT",
+"chapter": 7,
+"to": 14,
+"verse": 13,
+"why": "The narrow road versus the broad way to destruction is echoed in the verses about the path."
+}
+]
+},
+"m:brysongray:guntotinpatriot": {
+"a": "Bryson Gray",
+"d": "2026-12-22",
+"ids": [
+"ZPhdpk5Rd6A"
+],
+"k": "brysongray",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3987592,
+"song": true,
+"src": "ai",
+"sum": "A political rap celebrating gun ownership, patriotism and Trump-era conservative politics, attacking Democrats and other opponents, with only passing references to God and the Bible.",
+"t": "BRYSON GRAY - GUN TOTIN' PATRIOT (FT. FORGIATO BLOW) (DIRECTED BY GHOST) (OFFICIAL MUSIC VIDEO)",
+"tp": [],
+"v": []
 },
 "m:brysongray:holysmoke212": {
 "a": "Bryson Gray",
@@ -231773,6 +234406,25 @@
 "sum": "",
 "t": "Bryson Gray x Tyson James - Holy Smoke [Music Video] 2/12",
 "tp": [],
+"v": []
+},
+"m:brysongray:magasteppin": {
+"a": "Bryson Gray",
+"d": "2026-12-22",
+"ids": [
+"oL4ooLyGess"
+],
+"k": "brysongray",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1272975,
+"song": true,
+"src": "ai",
+"sum": "A political rap supporting Trump and gun rights, mocking liberals, criticizing church closures, and declaring the rapper a confident winner who is free from critics.",
+"t": "Bryson Gray - MAGA Steppin' (Music Video)",
+"tp": [
+"Identity in Christ"
+],
 "v": []
 },
 "m:brysongray:ultramaga": {
@@ -235626,7 +238278,7 @@
 "k": "c4crotona",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1604,
+"sc": 1605,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -248488,6 +251140,57 @@
 "to": 8,
 "verse": 8,
 "why": "Scandalous love finding a sinner reflects God's love shown while we were still sinners."
+}
+]
+},
+"m:casaworship:eraeucasaworshipclipeoficialruslayradeividpaniago": {
+"a": "Casa Worship",
+"d": "2026-12-22",
+"ids": [
+"UsVFERf_5K0"
+],
+"k": "casaworship",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 53193488,
+"song": true,
+"src": "ai",
+"sum": "A confession that the singer was the guilty one bound by past mistakes, yet Christ was judged in their place, giving new life through scandalous love.",
+"t": "Era Eu - Casa Worship (Clipe Oficial) @Ruslayra @deividpaniago",
+"tp": [
+"The Cross",
+"Grace",
+"Salvation",
+"God's Love"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 53,
+"to": 6,
+"verse": 4,
+"why": "The song echoes the suffering servant bearing the guilt and punishment that belonged to others."
+},
+{
+"book": "ROM",
+"chapter": 5,
+"to": 8,
+"verse": 8,
+"why": "The scandalous love that found the sinner reflects Christ dying for us while we were still sinners."
+},
+{
+"book": "ROM",
+"chapter": 8,
+"to": 2,
+"verse": 1,
+"why": "Moving from condemnation to life mirrors the freedom from condemnation found in Christ."
+},
+{
+"book": "2CO",
+"chapter": 5,
+"to": 21,
+"verse": 21,
+"why": "Christ taking the sinner's place so they might be made right with God is the song's central exchange."
 }
 ]
 },
@@ -271828,6 +274531,43 @@
 "tp": [],
 "v": []
 },
+"m:ceelogreen:allineedislove": {
+"a": "CeeLo Green",
+"d": "2026-12-22",
+"ids": [
+"zEgcLrgxUOw"
+],
+"k": "ceelogreen",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 4076939,
+"song": true,
+"src": "ai",
+"sum": "A playful Christmas song where the singer says wealth and gifts mean nothing next to being reunited with the one he loves, and he asks Santa to bring her.",
+"t": "CeeLo Green Feat. The Muppets - All I Need Is Love [Official Music Video]",
+"tp": [
+"Christmas & the Birth of Jesus",
+"Celebration"
+],
+"v": []
+},
+"m:ceelogreen:anyway": {
+"a": "CeeLo Green",
+"d": "2026-12-22",
+"ids": [
+"9T5a3Zjasic"
+],
+"k": "ceelogreen",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2475689,
+"song": true,
+"src": "ai",
+"sum": "A secular love song where the singer admits his flaws and thanks his partner for loving him unconditionally anyway; it is not a worship song.",
+"t": "Cee Lo Green - Anyway (Official Video)",
+"tp": [],
+"v": []
+},
 "m:ceelogreen:ceeloclosetfreak": {
 "a": "CeeLo Green",
 "d": "2026-12-22",
@@ -271888,6 +274628,150 @@
 "tp": [],
 "v": []
 },
+"m:ceelogreen:crybaby": {
+"a": "CeeLo Green",
+"d": "2026-12-22",
+"ids": [
+"I34cljQQ7YA"
+],
+"k": "ceelogreen",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 9531625,
+"song": true,
+"src": "ai",
+"sum": "A secular breakup song in which the singer tells a crying partner he never meant to hurt her and accepts being cast as the bad guy.",
+"t": "Cee Lo Green - Cry Baby (Official Video)",
+"tp": [],
+"v": []
+},
+"m:ceelogreen:forgetyou": {
+"a": "CeeLo Green",
+"d": "2026-12-22",
+"ids": [
+"bKxodgpyGec"
+],
+"k": "ceelogreen",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 59461158,
+"song": true,
+"src": "ai",
+"sum": "A secular soul song about a man bitterly shrugging off an ex who left him for someone wealthier, mixing hurt and humor.",
+"t": "Cee Lo Green - Forget You",
+"tp": [],
+"v": []
+},
+"m:ceelogreen:fuckyou": {
+"a": "CeeLo Green",
+"d": "2026-12-22",
+"ids": [
+"CAV0XrbEwNc",
+"pc0mxOXbWIU"
+],
+"k": "ceelogreen",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 133658786,
+"song": true,
+"src": "ai",
+"sum": "A bitter breakup song where the narrator lashes out at an ex who left him for someone wealthier, while admitting he still hurts and loves her.",
+"t": "CeeLo Green - FUCK YOU (Official Video)",
+"tp": [],
+"v": []
+},
+"m:ceelogreen:itsok": {
+"a": "CeeLo Green",
+"d": "2026-12-22",
+"ids": [
+"IGe3GFWEO2I"
+],
+"k": "ceelogreen",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 8853931,
+"song": true,
+"src": "ai",
+"sum": "A man misses his ex-girlfriend, admits his mistakes, and tells her it's fine to admit she still loves him as he thinks of her constantly.",
+"t": "Cee Lo Green - It's Ok (Official Video)",
+"tp": [],
+"v": []
+},
+"m:ceelogreen:iwantyouholdontolove": {
+"a": "CeeLo Green",
+"d": "2026-12-22",
+"ids": [
+"2jcezrzcqns"
+],
+"k": "ceelogreen",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 9119298,
+"song": true,
+"src": "ai",
+"sum": "A romantic pop-soul song about longing for a woman and asking her to run away together and love him sincerely.",
+"t": "Cee Lo Green - I Want You (Hold On To Love) [Official Video]",
+"tp": [],
+"v": []
+},
+"m:ceelogreen:marydidyouknow": {
+"a": "CeeLo Green",
+"d": "2026-12-22",
+"ids": [
+"D1ptNwE7K8o"
+],
+"k": "ceelogreen",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 4303820,
+"song": true,
+"src": "ai",
+"sum": "Asks Mary whether she understood that her newborn son would walk on water, heal the sick, calm storms, save people, and be Lord and Lamb.",
+"t": "CeeLo Green - \"Mary Did You Know\" [Official Audio]",
+"tp": [
+"Christmas & the Birth of Jesus",
+"Salvation",
+"Healing",
+"Majesty & Holiness of God"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 1,
+"to": 35,
+"verse": 30,
+"why": "Mary is told she will bear a son who is the Son of God and a king."
+},
+{
+"book": "MAT",
+"chapter": 14,
+"to": 29,
+"verse": 22,
+"why": "Refers to Jesus walking on the water."
+},
+{
+"book": "MRK",
+"chapter": 4,
+"to": 41,
+"verse": 37,
+"why": "Refers to Jesus calming the storm."
+},
+{
+"book": "ISA",
+"chapter": 35,
+"to": 6,
+"verse": 5,
+"why": "The blind seeing, deaf hearing, lame leaping and mute speaking echo this prophecy."
+},
+{
+"book": "JHN",
+"chapter": 8,
+"to": 58,
+"verse": 58,
+"why": "The title of the Great I Am echoes Jesus' claim to the divine name."
+}
+]
+},
 "m:ceelogreen:musictomysoul": {
 "a": "CeeLo Green",
 "d": "2026-12-22",
@@ -271900,6 +274784,23 @@
 "src": "nolyrics",
 "sum": "",
 "t": "CeeLo Green - Music To My Soul [Official Video]",
+"tp": [],
+"v": []
+},
+"m:ceelogreen:onlyyou": {
+"a": "CeeLo Green",
+"d": "2026-12-22",
+"ids": [
+"LcNkHLAqQZk"
+],
+"k": "ceelogreen",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2616018,
+"song": true,
+"src": "ai",
+"sum": "A heartbroken narrator admits regret after a breakup and insists only the lover they lost can heal the pain and make them whole again.",
+"t": "CeeLo Green Featuring Lauriana Mae - Only You [Official Video]",
 "tp": [],
 "v": []
 },
@@ -271971,6 +274872,64 @@
 "tp": [],
 "v": []
 },
+"m:celines:diosdelacreacion": {
+"a": "Celinés",
+"d": "2026-12-22",
+"ids": [
+"poy2B9fMzdk"
+],
+"k": "celines",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2365144,
+"song": true,
+"src": "ai",
+"sum": "A Spanish worship song praising the holy, almighty Father as Creator, whose wonders all creation sings, with thanks for his great love and adoration.",
+"t": "Celinés feat. Eduard Muñoz - Dios de la Creación [Video Oficial]",
+"tp": [
+"Worship & Praise",
+"Creation",
+"Majesty & Holiness of God",
+"Thankfulness"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 19,
+"to": 4,
+"verse": 1,
+"why": "Creation declares God's wonders, echoed in the line about creation singing his marvels."
+},
+{
+"book": "PSA",
+"chapter": 148,
+"to": 8,
+"verse": 1,
+"why": "All creation is called to join in praising the Lord."
+},
+{
+"book": "REV",
+"chapter": 4,
+"to": 11,
+"verse": 11,
+"why": "God is worthy of honor and praise as the Creator of all things."
+},
+{
+"book": "PSA",
+"chapter": 95,
+"to": 7,
+"verse": 6,
+"why": "The call to bow down and worship before the Maker is mirrored in the lyrics."
+},
+{
+"book": "JER",
+"chapter": 31,
+"to": 3,
+"verse": 3,
+"why": "God's everlasting love for his people is echoed in the line about eternal love."
+}
+]
+},
 "m:celines:elefantesituquieresenvivodirectoalcora": {
 "a": "Celinés",
 "d": "2026-12-21",
@@ -272020,6 +274979,64 @@
 "tp": [],
 "v": []
 },
+"m:celines:gloriaaleluya": {
+"a": "Celinés",
+"d": "2026-12-22",
+"ids": [
+"8w37Jb1UMfc"
+],
+"k": "celines",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 13698871,
+"song": true,
+"src": "ai",
+"sum": "A Spanish worship song praising Jesus as holy, worthy King and Savior, with heaven and earth joining to give glory, thanks and hosannas.",
+"t": "Celinés - Gloria Aleluya [Video Oficial]",
+"tp": [
+"Worship & Praise",
+"Majesty & Holiness of God",
+"Thankfulness",
+"The Name of Jesus"
+],
+"v": [
+{
+"book": "REV",
+"chapter": 4,
+"to": 11,
+"verse": 8,
+"why": "Declares God holy and worthy to receive glory, honor and power, echoing the heavenly worship scene."
+},
+{
+"book": "ISA",
+"chapter": 6,
+"to": 3,
+"verse": 3,
+"why": "The threefold cry of holiness is taken from the seraphim's song."
+},
+{
+"book": "MAT",
+"chapter": 21,
+"to": 9,
+"verse": 9,
+"why": "The Hosanna in the highest to the name of the Lord echoes the crowd welcoming Jesus."
+},
+{
+"book": "PHP",
+"chapter": 2,
+"to": 11,
+"verse": 10,
+"why": "Every being bowing at the name of Jesus reflects the call for all to bow down."
+},
+{
+"book": "PSA",
+"chapter": 136,
+"to": 1,
+"verse": 1,
+"why": "Giving thanks because God is good and his love endures forever."
+}
+]
+},
 "m:celines:jarynotemientoenvivodirectoalcora": {
 "a": "Celinés",
 "d": "2026-12-21",
@@ -272052,6 +275069,65 @@
 "tp": [],
 "v": []
 },
+"m:celines:melevantare": {
+"a": "Celinés",
+"d": "2026-12-22",
+"ids": [
+"RFopU39VOhY",
+"oyA2uLVRp6w"
+],
+"k": "celines",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 6181845,
+"song": true,
+"src": "ai",
+"sum": "A declaration that through doubt, pain, sickness, fear and silence, the singer will rise again by Jesus' power and love, waiting on Him.",
+"t": "Celinés - Me Levantaré [Video Oficial]",
+"tp": [
+"Strength",
+"Perseverance",
+"Trust",
+"Suffering & Trials"
+],
+"v": [
+{
+"book": "PHP",
+"chapter": 4,
+"to": 13,
+"verse": 13,
+"why": "The line about doing all things through the power of His love echoes this promise of strength in Christ."
+},
+{
+"book": "PRO",
+"chapter": 24,
+"to": 16,
+"verse": 16,
+"why": "The repeated vow to rise again after falling reflects the righteous one who falls and gets up."
+},
+{
+"book": "ISA",
+"chapter": 40,
+"to": 31,
+"verse": 29,
+"why": "Waiting on the Lord and being renewed with His power matches the song's hope in weariness."
+},
+{
+"book": "MIC",
+"chapter": 7,
+"to": 8,
+"verse": 8,
+"why": "Rising after a fall, with the Lord as the source of strength, parallels the song's central promise."
+},
+{
+"book": "MAT",
+"chapter": 16,
+"to": 24,
+"verse": 24,
+"why": "Bearing the cross one must carry connects to the line about the weight of the cross."
+}
+]
+},
 "m:celines:msambarmastaqubadelfinadibdespiertas": {
 "a": "Celinés",
 "d": "2026-12-21",
@@ -272066,6 +275142,151 @@
 "t": "Ms Ambar, Masta Quba, Delfina Dib - Despiertas (Video Oficial)",
 "tp": [],
 "v": []
+},
+"m:celines:notemas": {
+"a": "Celinés",
+"d": "2026-12-22",
+"ids": [
+"XLM5-u37t7s"
+],
+"k": "celines",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1382093,
+"song": true,
+"src": "ai",
+"sum": "God speaks to his beloved child, promising to stay close, protect them through fire and flood, and reminding them they are redeemed and belong to him.",
+"t": "Celinés - No Temas [Lyric Video]",
+"tp": [
+"Fear & Anxiety",
+"God's Love",
+"Redemption",
+"Trust"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 43,
+"to": 5,
+"verse": 1,
+"why": "The song is built on God's promise to be with his redeemed people through fire and water because they are precious to him."
+},
+{
+"book": "ISA",
+"chapter": 41,
+"to": 13,
+"verse": 10,
+"why": "The call not to fear because God is present and holds his people matches this assurance."
+},
+{
+"book": "DEU",
+"chapter": 31,
+"to": 8,
+"verse": 6,
+"why": "God going before his people and never leaving them echoes this promise."
+}
+]
+},
+"m:celines:noterindas": {
+"a": "Celinés",
+"d": "2026-12-22",
+"ids": [
+"JtPTatoWZQw"
+],
+"k": "celines",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1411467,
+"song": true,
+"src": "ai",
+"sum": "An encouragement to weary, lonely people not to give up, trusting that Jesus brings light, carries their burdens, renews their strength and lifts them up.",
+"t": "Celinés - No Te Rindas [Lyric Video Oficial]",
+"tp": [
+"Perseverance",
+"Hope",
+"Strength",
+"Comfort"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 40,
+"to": 31,
+"verse": 29,
+"why": "Waiting on God to receive renewed strength when weary matches the song's promise of new strength."
+},
+{
+"book": "MAT",
+"chapter": 11,
+"to": 30,
+"verse": 28,
+"why": "Jesus relieves the burden of the tired, as the song promises to those who cannot go on."
+},
+{
+"book": "PSA",
+"chapter": 55,
+"to": 22,
+"verse": 22,
+"why": "Casting your burden on God who sustains you echoes the line about God easing the load."
+},
+{
+"book": "HEB",
+"chapter": 13,
+"to": 6,
+"verse": 5,
+"why": "God promises never to leave or forsake, reflected in the assurance that he will not abandon you."
+},
+{
+"book": "PSA",
+"chapter": 113,
+"to": 8,
+"verse": 7,
+"why": "God raising the needy from dust and ash heaps parallels the image of being lifted from dust."
+}
+]
+},
+"m:celines:pedacitodemialma": {
+"a": "Celinés",
+"d": "2026-12-22",
+"ids": [
+"rUenSdhXnZI"
+],
+"k": "celines",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 5214294,
+"song": true,
+"src": "ai",
+"sum": "A parent's love song to a child, celebrating the little one as an answered prayer and gift from heaven, and asking God to bless them every day.",
+"t": "Celinés - Pedacito de mi alma [Video Oficial]",
+"tp": [
+"Family & Marriage",
+"Thankfulness",
+"God's Love"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 127,
+"to": 5,
+"verse": 3,
+"why": "Calls the child a gift from heaven, echoing children as a heritage and reward from the Lord."
+},
+{
+"book": "1SA",
+"chapter": 1,
+"to": 28,
+"verse": 27,
+"why": "The child as an answered prayer parallels Hannah receiving Samuel after asking the Lord."
+},
+{
+"book": "NUM",
+"chapter": 6,
+"to": 26,
+"verse": 24,
+"why": "The prayer for God to bless the child each day reflects the priestly blessing."
+}
+]
 },
 "m:celines:tinoelpinguinosequeesperabaslalluviabrollonerpm": {
 "a": "Celinés",
@@ -427102,6 +430323,167 @@
 }
 ]
 },
+"m:doe:brighter": {
+"a": "DOE",
+"d": "2026-12-22",
+"ids": [
+"ykEUTNoFhaA"
+],
+"k": "doe",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1462858,
+"song": true,
+"src": "ai",
+"sum": "A joyful personal declaration of giving God your best through words and songs, letting your light shine brighter because it shines together with Him.",
+"t": "DOE - Brighter (Official Music Video)",
+"tp": [
+"Worship & Praise",
+"Identity in Christ",
+"Purpose & Calling",
+"Joy"
+],
+"v": [
+{
+"book": "MAT",
+"chapter": 5,
+"to": 16,
+"verse": 14,
+"why": "The repeated theme of letting your light shine before others echoes Jesus' call to be light of the world."
+},
+{
+"book": "COL",
+"chapter": 3,
+"to": 23,
+"verse": 23,
+"why": "Giving God the best of oneself reflects working wholeheartedly for the Lord."
+},
+{
+"book": "PSA",
+"chapter": 104,
+"to": 34,
+"verse": 33,
+"why": "Choosing to write and sing songs to God matches the psalmist's vow to sing praise."
+}
+]
+},
+"m:doe:sogood": {
+"a": "DOE",
+"d": "2026-12-22",
+"ids": [
+"kQAu6WB-INc"
+],
+"k": "doe",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1323640,
+"song": true,
+"src": "ai",
+"sum": "A joyful declaration that God is good at all times and in every circumstance, sustaining, providing, and surrounding the singer with His love, hope, and peace.",
+"t": "DOE - So Good (Official Music Video)",
+"tp": [
+"Worship & Praise",
+"Faithfulness of God",
+"God's Love",
+"Joy"
+],
+"v": [
+{
+"book": "ROM",
+"chapter": 5,
+"to": 5,
+"verse": 2,
+"why": "The line about hope giving joy in suffering echoes Paul's teaching on rejoicing in suffering because of hope."
+},
+{
+"book": "ROM",
+"chapter": 8,
+"to": 39,
+"verse": 38,
+"why": "The line about nothing separating the singer from God's love draws on Paul's assurance that nothing can separate us."
+},
+{
+"book": "PSA",
+"chapter": 46,
+"to": 1,
+"verse": 1,
+"why": "The ever-present help in time of need reflects God as a refuge and present help."
+},
+{
+"book": "GEN",
+"chapter": 1,
+"to": 3,
+"verse": 3,
+"why": "The reference to God saying let there be and light filling the world recalls the creation of light."
+},
+{
+"book": "ISA",
+"chapter": 26,
+"to": 3,
+"verse": 3,
+"why": "Being held together in perfect peace echoes the promise of perfect peace for those whose minds trust God."
+}
+]
+},
+"m:doe:whenipray": {
+"a": "DOE",
+"d": "2026-12-22",
+"ids": [
+"neoStpP-980",
+"yJ9wQNCmJRo"
+],
+"k": "doe",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 13503585,
+"song": true,
+"src": "ai",
+"sum": "Feeling overwhelmed and unsure which way to turn, the singer finds that prayer connects them to a God who is never too busy to listen.",
+"t": "DOE - When I Pray (Official Music Video)",
+"tp": [
+"Prayer",
+"Trust",
+"Comfort",
+"Fear & Anxiety"
+],
+"v": [
+{
+"book": "1PE",
+"chapter": 5,
+"to": 7,
+"verse": 7,
+"why": "Casting heavy burdens on God echoes the song's opening image of carrying too much weight."
+},
+{
+"book": "PSA",
+"chapter": 34,
+"to": 18,
+"verse": 15,
+"why": "God hears the cries of the humble and stays near the brokenhearted, as the bridge describes."
+},
+{
+"book": "ROM",
+"chapter": 8,
+"to": 27,
+"verse": 26,
+"why": "Not knowing what to say or how to pray eloquently matches the Spirit helping our weakness in prayer."
+},
+{
+"book": "PSA",
+"chapter": 55,
+"to": 22,
+"verse": 22,
+"why": "Handing burdens to the Lord who sustains matches the plea for relief from life's heaviness."
+},
+{
+"book": "2CH",
+"chapter": 7,
+"to": 14,
+"verse": 14,
+"why": "The humble praying and God responding resembles the line about God not turning away from the humble."
+}
+]
+},
 "m:dominicballi:againandagain": {
 "a": "Dominic Balli",
 "d": "2026-12-21",
@@ -481945,6 +485327,79 @@
 }
 ]
 },
+"m:ellafitzgerald:cheektocheek": {
+"a": "Ella Fitzgerald",
+"d": "2026-12-22",
+"ids": [
+"20iOlPwz0J0",
+"Xv-E--ExbXU"
+],
+"k": "ellafitzgerald",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 8188905,
+"song": true,
+"src": "ai",
+"sum": "A jazz standard about the giddy happiness of dancing close with a beloved, which feels like heaven and beats any outdoor adventure.",
+"t": "Ella Fitzgerald, Louis Armstrong - Cheek To Cheek (Official Video)",
+"tp": [],
+"v": []
+},
+"m:ellafitzgerald:dreamalittledreamofme": {
+"a": "Ella Fitzgerald",
+"d": "2026-12-22",
+"ids": [
+"OAVZuSoP8dk"
+],
+"k": "ellafitzgerald",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 7780343,
+"song": true,
+"src": "ai",
+"sum": "A tender secular love song in which a singer asks their beloved to think of them while sleeping, wishing sweet dreams through the night until dawn.",
+"t": "Ella Fitzgerald, Louis Armstrong - Dream A Little Dream Of Me (Audio)",
+"tp": [],
+"v": []
+},
+"m:ellafitzgerald:frostythesnowman": {
+"a": "Ella Fitzgerald",
+"d": "2026-12-22",
+"ids": [
+"Hmw4Fu4XupE"
+],
+"k": "ellafitzgerald",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 4284059,
+"song": true,
+"src": "ai",
+"sum": "A playful secular winter tale about a snowman who comes alive when children put a magic hat on him, then dashes through town before melting.",
+"t": "Ella Fitzgerald - Frosty The Snowman (Official Video)",
+"tp": [],
+"v": []
+},
+"m:ellafitzgerald:haveyourselfamerrylittlechristmascozyholidayfireplace": {
+"a": "Ella Fitzgerald",
+"d": "2026-12-22",
+"ids": [
+"KpFA_Nr-gl8"
+],
+"k": "ellafitzgerald",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1649298,
+"song": true,
+"src": "ai",
+"sum": "A gentle secular Christmas standard encouraging listeners to keep a light heart through hard times and hope for reunion with loved ones someday.",
+"t": "Ella Fitzgerald - Have Yourself A Merry Little Christmas (Cozy Holiday Fireplace)",
+"tp": [
+"Hope",
+"Comfort",
+"Celebration"
+],
+"v": []
+},
 "m:ellafitzgerald:louisarmstrongellafitzgeraldsummertime": {
 "a": "Ella Fitzgerald",
 "d": "2026-12-22",
@@ -481958,6 +485413,25 @@
 "sum": "",
 "t": "Louis Armstrong, Ella Fitzgerald - Summertime (Audio)",
 "tp": [],
+"v": []
+},
+"m:ellafitzgerald:sleighride": {
+"a": "Ella Fitzgerald",
+"d": "2026-12-22",
+"ids": [
+"NRSvczD9840"
+],
+"k": "ellafitzgerald",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 5363151,
+"song": true,
+"src": "ai",
+"sum": "A cheerful winter song about a cozy sleigh ride through the snow with a loved one, enjoying the season with friends and singing along.",
+"t": "Ella Fitzgerald - Sleigh Ride (Official Video)",
+"tp": [
+"Celebration"
+],
 "v": []
 },
 "m:ellelimebear:angels": {
@@ -623424,6 +626898,23 @@
 "tp": [],
 "v": []
 },
+"m:glennjones:weveonlyjustbeguntheromanceisnotover": {
+"a": "Glenn Jones",
+"d": "2026-12-22",
+"ids": [
+"NNwTW7OkOjI"
+],
+"k": "glennjones",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 49838331,
+"song": true,
+"src": "ai",
+"sum": "A romantic R&B song about a couple whose love is just getting started, with the singer promising devotion and affection to his partner.",
+"t": "Glenn Jones - We've Only Just Begun (The Romance Is Not Over) (Official Video)",
+"tp": [],
+"v": []
+},
 "m:glennpackiam:celebrationwhywerejoice": {
 "a": "Glenn Packiam",
 "d": "2026-12-21",
@@ -636811,7 +640302,7 @@
 "k": "goldcity",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1307,
+"sc": 1321,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -646333,7 +649824,7 @@
 "k": "group1crew",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1873,
+"sc": 1874,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -742801,6 +746292,23 @@
 "tp": [],
 "v": []
 },
+"m:icejjfish:mybaeprodstunnasezbeatz": {
+"a": "IceJJFish",
+"d": "2026-12-22",
+"ids": [
+"h1MPY2lzRR8"
+],
+"k": "icejjfish",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3575453,
+"song": true,
+"src": "ai",
+"sum": "A pop-rap love song in which the singer tells a girl he adores her and would be proud to call her his girlfriend.",
+"t": "IceJJFish - My Bae (Official Video) (Prod. StunnaSezBeatz)",
+"tp": [],
+"v": []
+},
 "m:icejjfish:onthefloorthatrawcompresents": {
 "a": "IceJJFish",
 "d": "2026-12-22",
@@ -779538,6 +783046,109 @@
 "tp": [],
 "v": []
 },
+"m:jamesfortune:alliwant": {
+"a": "James Fortune",
+"d": "2026-12-22",
+"ids": [
+"l3OjiBPgiY0"
+],
+"k": "jamesfortune",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1957587,
+"song": true,
+"src": "ai",
+"sum": "A worship song about feeling unworthy and unloved until Jesus, who understands our pain, heals brokenness and draws us to long for more of Him.",
+"t": "James Fortune - All I Want feat. Minon Sarten (Live from Rock City)",
+"tp": [
+"Healing",
+"Worship & Praise",
+"Grace",
+"God's Love"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 147,
+"to": 3,
+"verse": 3,
+"why": "Jesus healing the broken parts of the singer echoes God healing the brokenhearted and binding their wounds."
+},
+{
+"book": "HEB",
+"chapter": 4,
+"to": 16,
+"verse": 15,
+"why": "Jesus understanding the singer's tears reflects a Savior who sympathizes with our weaknesses and offers grace."
+},
+{
+"book": "EPH",
+"chapter": 2,
+"to": 9,
+"verse": 8,
+"why": "Being found by a grace that cannot be escaped reflects salvation by grace rather than worthiness."
+},
+{
+"book": "PSA",
+"chapter": 63,
+"to": 3,
+"verse": 1,
+"why": "The repeated longing for more of Jesus parallels the soul thirsting for God and valuing His love."
+}
+]
+},
+"m:jamesfortune:holdon": {
+"a": "James Fortune",
+"d": "2026-12-22",
+"ids": [
+"8iGqqnNYuhg",
+"qSUd_iypgXU"
+],
+"k": "jamesfortune",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3226001,
+"song": true,
+"src": "ai",
+"sum": "An encouragement to someone weary and hurting to keep going, trusting that God feels their pain, keeps his word, and will bring a breakthrough soon.",
+"t": "James Fortune & FIYA - Hold On (Official Music Video) ft. Monica, Fred Hammond",
+"tp": [
+"Perseverance",
+"Hope",
+"Faithfulness of God",
+"Comfort"
+],
+"v": [
+{
+"book": "GAL",
+"chapter": 6,
+"to": 9,
+"verse": 9,
+"why": "The call not to give up because the harvest is near matches the song's urging to hold on."
+},
+{
+"book": "HEB",
+"chapter": 10,
+"to": 23,
+"verse": 23,
+"why": "Holding firm to hope because God is faithful to his word echoes the song's plea."
+},
+{
+"book": "PSA",
+"chapter": 30,
+"to": 5,
+"verse": 5,
+"why": "Weeping that lasts for a night before joy comes parallels the promise of a coming breakthrough."
+},
+{
+"book": "HEB",
+"chapter": 4,
+"to": 15,
+"verse": 15,
+"why": "The idea that God feels our pain reflects Jesus sympathizing with our weaknesses."
+}
+]
+},
 "m:jamesfortune:iamlivefromrockcity": {
 "a": "James Fortune",
 "d": "2026-12-22",
@@ -779567,6 +783178,50 @@
 "t": "James Fortune - I Still Trust You (Live)",
 "tp": [],
 "v": []
+},
+"m:jamesfortune:letyourpowerfall": {
+"a": "James Fortune",
+"d": "2026-12-22",
+"ids": [
+"XgR4DhnvwFE"
+],
+"k": "jamesfortune",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 4329332,
+"song": true,
+"src": "ai",
+"sum": "A prayer asking God to send his power and fight for the singer, strengthening weak faith so he can celebrate and testify to God's repeated victories.",
+"t": "James Fortune - Let Your Power Fall feat. Zacardi Cortez  (Official Live Video)",
+"tp": [
+"Worship & Praise",
+"Spiritual Warfare",
+"Testimony",
+"Doubt & Questions"
+],
+"v": [
+{
+"book": "MRK",
+"chapter": 9,
+"to": 24,
+"verse": 24,
+"why": "The plea for help with unbelief echoes the father's cry to Jesus for his son."
+},
+{
+"book": "EXO",
+"chapter": 14,
+"to": 14,
+"verse": 14,
+"why": "Asking God to fight the battle reflects the promise that the Lord fights for his people."
+},
+{
+"book": "2CH",
+"chapter": 20,
+"to": 17,
+"verse": 15,
+"why": "Trusting God to win the battle recalls Jehoshaphat being told the fight belongs to God."
+}
+]
 },
 "m:jamesfortune:livethroughit": {
 "a": "James Fortune",
@@ -829233,6 +832888,236 @@
 "tp": [],
 "v": []
 },
+"m:jjheller:amotherlikeyou": {
+"a": "JJ Heller",
+"d": "2026-12-22",
+"ids": [
+"7_fqP-XJg2E"
+],
+"k": "jjheller",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2245554,
+"song": true,
+"src": "ai",
+"sum": "A daughter thanks her mother for years of tender care and encouragement, and hopes to love her own children the same way.",
+"t": "JJ Heller - A Mother Like You (Official Music Video)",
+"tp": [
+"Family & Marriage",
+"Thankfulness",
+"Testimony"
+],
+"v": [
+{
+"book": "PRO",
+"chapter": 31,
+"to": 28,
+"verse": 25,
+"why": "Honors a mother whose children rise up and call her blessed for her loving care."
+},
+{
+"book": "PRO",
+"chapter": 22,
+"to": 6,
+"verse": 6,
+"why": "Reflects hope of passing on a nurturing upbringing to her own children."
+}
+]
+},
+"m:jjheller:boatsong": {
+"a": "JJ Heller",
+"d": "2026-12-22",
+"ids": [
+"vTzBWdLJG98"
+],
+"k": "jjheller",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3159108,
+"song": true,
+"src": "ai",
+"sum": "A tender love song promising a loved one steady companionship, courage, and a home to return to, whatever life brings.",
+"t": "JJ Heller - Boat Song (Official Music Video)",
+"tp": [
+"Family & Marriage",
+"Comfort"
+],
+"v": [
+{
+"book": "SNG",
+"chapter": 2,
+"to": 16,
+"verse": 16,
+"why": "The song's declaration of belonging and giving one's heart echoes the mutual belonging of the beloved in this verse."
+},
+{
+"book": "RUT",
+"chapter": 1,
+"to": 17,
+"verse": 16,
+"why": "Promising to be wherever the loved one is mirrors Ruth's vow of steadfast companionship."
+}
+]
+},
+"m:jjheller:handtohold": {
+"a": "JJ Heller",
+"d": "2026-12-22",
+"ids": [
+"n88EHf_ocoQ"
+],
+"k": "jjheller",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3688204,
+"song": true,
+"src": "ai",
+"sum": "A parent's tender blessing over a child, wishing them wonder, warmth, guidance and peace, and promising to always be near.",
+"t": "JJ Heller - Hand To Hold (Official Music Video)",
+"tp": [
+"Family & Marriage",
+"Peace",
+"Comfort"
+],
+"v": [
+{
+"book": "NUM",
+"chapter": 6,
+"to": 26,
+"verse": 24,
+"why": "The bridge echoes the priestly blessing, asking the Lord to bless, keep, shine his face and give peace."
+}
+]
+},
+"m:jjheller:ifyoufallacousticperformance": {
+"a": "JJ Heller",
+"d": "2026-12-22",
+"ids": [
+"ztBPBsbkvFQ"
+],
+"k": "jjheller",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1658972,
+"song": true,
+"src": "ai",
+"sum": "A song about choosing to stay and love someone who is broken or struggling, sharing their pain and refusing to give up on them.",
+"t": "JJ Heller - If You Fall (Acoustic Performance)",
+"tp": [
+"Comfort",
+"Perseverance",
+"Family & Marriage"
+],
+"v": [
+{
+"book": "GAL",
+"chapter": 6,
+"to": 2,
+"verse": 2,
+"why": "Sharing another person's pain and falling alongside them echoes the call to carry each other's burdens."
+},
+{
+"book": "ROM",
+"chapter": 12,
+"to": 15,
+"verse": 15,
+"why": "Feeling the hurt of the one who suffers reflects weeping with those who weep."
+},
+{
+"book": "1CO",
+"chapter": 13,
+"to": 8,
+"verse": 4,
+"why": "Choosing love that endures and does not give up matches the description of patient, enduring love."
+}
+]
+},
+"m:jjheller:igettobetheone": {
+"a": "JJ Heller",
+"d": "2026-12-22",
+"ids": [
+"qJmBvNHYiIg"
+],
+"k": "jjheller",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2481808,
+"song": true,
+"src": "ai",
+"sum": "A parent's tender lullaby to a newborn, celebrating the privilege of loving, guiding and watching the child grow through every stage of life.",
+"t": "JJ Heller - I Get To Be The One (Official Music Video)",
+"tp": [
+"Family & Marriage",
+"Joy",
+"Thankfulness"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 127,
+"to": 5,
+"verse": 3,
+"why": "Children are described as a gift from the Lord, matching the parent's gratitude for the baby."
+},
+{
+"book": "PSA",
+"chapter": 139,
+"to": 16,
+"verse": 13,
+"why": "God knits each child together before birth, echoing the love for a baby not yet known."
+}
+]
+},
+"m:jjheller:whatlovereallymeans": {
+"a": "JJ Heller",
+"d": "2026-12-22",
+"ids": [
+"PgGUKWiw7Wk"
+],
+"k": "jjheller",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 8644498,
+"song": true,
+"src": "ai",
+"sum": "Three lonely people each long to be loved for who they are, and God answers by offering unconditional love to even the guilty and forgotten.",
+"t": "JJ Heller - What Love Really Means - Love Me (Official Music Video)",
+"tp": [
+"God's Love",
+"Grace",
+"Forgiveness",
+"Comfort"
+],
+"v": [
+{
+"book": "ROM",
+"chapter": 5,
+"to": 8,
+"verse": 8,
+"why": "God's love is given to people as they are, not because of what they have done."
+},
+{
+"book": "1JN",
+"chapter": 4,
+"to": 10,
+"verse": 9,
+"why": "The song's theme of learning what love really means echoes God defining love by his own initiative."
+},
+{
+"book": "PSA",
+"chapter": 34,
+"to": 18,
+"verse": 17,
+"why": "God hears the cry of the brokenhearted, like the child praying and the prisoner asking forgiveness."
+},
+{
+"book": "1JN",
+"chapter": 1,
+"to": 9,
+"verse": 9,
+"why": "The prisoner confesses and cries for forgiveness and receives God's loving answer."
+}
+]
+},
 "m:jjweeksband:aliveinme": {
 "a": "JJ Weeks Band",
 "d": "2026-12-21",
@@ -848119,6 +852004,64 @@
 "tp": [],
 "v": []
 },
+"m:jonathanogden:allmylove": {
+"a": "Jonathan Ogden",
+"d": "2026-12-22",
+"ids": [
+"qO89qRGqgHE"
+],
+"k": "jonathanogden",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1760554,
+"song": true,
+"src": "ai",
+"sum": "A worship song of total devotion, offering one's whole life and love to Father, Son and Spirit like the woman who anointed Jesus with perfume.",
+"t": "All My Love - Jonathan Ogden",
+"tp": [
+"Worship & Praise",
+"Surrender",
+"Holy Spirit",
+"God's Love"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 7,
+"to": 38,
+"verse": 36,
+"why": "The image of perfume poured on the Lord's feet retells the woman anointing Jesus."
+},
+{
+"book": "JHN",
+"chapter": 12,
+"to": 3,
+"verse": 1,
+"why": "Mary pouring costly perfume on Jesus' feet is the model of extravagant love."
+},
+{
+"book": "PSA",
+"chapter": 139,
+"to": 4,
+"verse": 1,
+"why": "The opening lines about being fully known by the Father echo this psalm."
+},
+{
+"book": "JHN",
+"chapter": 16,
+"to": 13,
+"verse": 13,
+"why": "Asking the Spirit to lead into truth draws on Jesus' promise of the Spirit of truth."
+},
+{
+"book": "ISA",
+"chapter": 43,
+"to": 7,
+"verse": 7,
+"why": "Being made to give God glory reflects this verse about creation for His glory."
+}
+]
+},
 "m:jonathanogden:firemost": {
 "a": "Jonathan Ogden",
 "d": "2026-12-21",
@@ -848135,6 +852078,64 @@
 "t": "Firemost ft. Jim Wuest, Jamie Newitt, and Shawn Qaissaunee  Live @ Play By Play, 6-3-2013",
 "tp": [],
 "v": []
+},
+"m:jonathanogden:friend": {
+"a": "Jonathan Ogden",
+"d": "2026-12-22",
+"ids": [
+"XIEStVUthvo"
+],
+"k": "jonathanogden",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1403592,
+"song": true,
+"src": "ai",
+"sum": "A worship song praising Jesus as a faithful, patient savior and friend whose relentless love covers sin and holds the singer securely to the end.",
+"t": "Friend - Jonathan Ogden",
+"tp": [
+"Faithfulness of God",
+"God's Love",
+"Grace",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "ROM",
+"chapter": 8,
+"to": 39,
+"verse": 38,
+"why": "Nothing can separate the singer from God's love, echoing Paul's assurance."
+},
+{
+"book": "ROM",
+"chapter": 2,
+"to": 4,
+"verse": 4,
+"why": "God's kindness leading the singer to repentance paraphrases this verse."
+},
+{
+"book": "PSA",
+"chapter": 32,
+"to": 2,
+"verse": 1,
+"why": "The repeated theme of sins being covered reflects the blessing of forgiven, covered sin."
+},
+{
+"book": "HEB",
+"chapter": 12,
+"to": 29,
+"verse": 29,
+"why": "God's love described as an all-consuming fire draws on this image."
+},
+{
+"book": "PSA",
+"chapter": 27,
+"to": 4,
+"verse": 4,
+"why": "The desire to know God and behold his beauty all one's days mirrors this verse."
+}
+]
 },
 "m:jonathanogden:peacefulpianoinstrumentalprayermusic": {
 "a": "Jonathan Ogden",
@@ -848173,19 +852174,54 @@
 "fLLGwt-wZbI"
 ],
 "k": "jonathanogden",
+"ly": 1,
+"m": "claude-sonnet-5-5",
 "sc": 1622459,
 "song": true,
-"src": "title",
-"sum": "",
+"src": "ai",
+"sum": "A setting of Psalm 27 about seeking God's presence above all else, finding shelter and courage in him, and trusting that goodness will come.",
 "t": "Psalm 27 - Jonathan Ogden (Official Lyric Video)",
-"tp": [],
+"tp": [
+"Trust",
+"Fear & Anxiety",
+"Worship & Praise",
+"Hope"
+],
 "v": [
 {
 "book": "PSA",
 "chapter": 27,
-"to": 6,
+"to": 8,
+"verse": 7,
+"why": "The opening lines cry out for God to hear and answer, and the heart responds to his call to seek him."
+},
+{
+"book": "PSA",
+"chapter": 27,
+"to": 4,
+"verse": 4,
+"why": "The chorus echoes the psalmist's single desire to be in God's presence."
+},
+{
+"book": "PSA",
+"chapter": 27,
+"to": 1,
 "verse": 1,
-"why": "Named in the song's title."
+"why": "God as light and salvation means there is nothing to fear."
+},
+{
+"book": "PSA",
+"chapter": 27,
+"to": 6,
+"verse": 5,
+"why": "God hides the singer in his shelter in trouble and lifts him high on a rock, over his enemies."
+},
+{
+"book": "PSA",
+"chapter": 27,
+"to": 14,
+"verse": 13,
+"why": "The singer believes he will see God's goodness in the land of the living, and the closing line urges waiting on the Lord."
 }
 ]
 },
@@ -848196,19 +852232,70 @@
 "EbFBhGQdorY"
 ],
 "k": "jonathanogden",
+"ly": 1,
+"m": "claude-sonnet-5-5",
 "sc": 2277756,
 "song": true,
-"src": "title",
-"sum": "",
+"src": "ai",
+"sum": "A song of confident trust that God protects and shelters believers, so they can rest in his presence without fearing danger or the wicked around them.",
 "t": "Psalm 91 - Jonathan Ogden",
-"tp": [],
+"tp": [
+"Trust",
+"Fear & Anxiety",
+"Faithfulness of God",
+"Peace"
+],
 "v": [
 {
 "book": "PSA",
 "chapter": 91,
-"to": 6,
+"to": 4,
 "verse": 1,
-"why": "Named in the song's title."
+"why": "Dwelling in God's shadow, resting under his wings, and finding his faithfulness as a shield shape the song."
+},
+{
+"book": "PSA",
+"chapter": 91,
+"to": 8,
+"verse": 5,
+"why": "Not fearing night or arrows, with thousands falling on either side and the wicked seen falling, is drawn from here."
+},
+{
+"book": "PSA",
+"chapter": 91,
+"to": 10,
+"verse": 9,
+"why": "Making the Lord a dwelling place inspires the repeated declaration of dwelling in God."
+}
+]
+},
+"m:jonathanogden:withyou": {
+"a": "Jonathan Ogden",
+"d": "2026-12-22",
+"ids": [
+"rdgMPa8C-dc"
+],
+"k": "jonathanogden",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2515393,
+"song": true,
+"src": "ai",
+"sum": "Marveling at the vastness of creation, the singer wonders why God cares about humanity and responds with a simple longing to be in God's presence.",
+"t": "With You - Jonathan Ogden",
+"tp": [
+"Worship & Praise",
+"Creation",
+"God's Love",
+"Prayer"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 8,
+"to": 4,
+"verse": 3,
+"why": "The opening lines directly paraphrase the psalmist considering the heavens and asking why God thinks of people."
 }
 ]
 },
@@ -857722,7 +861809,7 @@
 "k": "jonreddick",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1065,
+"sc": 992,
 "song": true,
 "src": "ai",
 "sum": "O come, O come, Emmanuel.",
@@ -867224,6 +871311,455 @@
 "t": "\"When Love Comes To Town\" (LIVE U2/BB King cover) - Josh Gilbert Band",
 "tp": [],
 "v": []
+},
+"m:joshgroban:99years": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"LRz5lCx9EmQ"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 10566752,
+"song": true,
+"src": "ai",
+"sum": "A couple imagines a lifetime together, choosing each other through worry, struggle and scars, and hoping to look back on 99 years of love.",
+"t": "Josh Groban and Jennifer Nettles - 99 Years [Official Live from Madison Square Garden]",
+"tp": [
+"Family & Marriage",
+"Hope"
+],
+"v": []
+},
+"m:joshgroban:alliaskofyou": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"Phzc_ZNBI68"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 23547236,
+"song": true,
+"src": "ai",
+"sum": "A romantic duet from The Phantom of the Opera in which two lovers promise comfort, protection, and lifelong devotion, asking only for love and faithfulness in return.",
+"t": "Josh Groban - All I Ask Of You (Official Live Video From Stages Live)",
+"tp": [],
+"v": []
+},
+"m:joshgroban:alliaskofyouduetwithkellyclarkson": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"PpA511j_-5I"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 6483851,
+"song": true,
+"src": "ai",
+"sum": "A romantic duet from The Phantom of the Opera in which two lovers promise comfort, protection and lifelong devotion, asking only to be loved in return.",
+"t": "Josh Groban - All I Ask of You (Duet with Kelly Clarkson) [AUDIO]",
+"tp": [],
+"v": []
+},
+"m:joshgroban:awake": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"XL71Za0Kpqg"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 10617676,
+"song": true,
+"src": "ai",
+"sum": "A tender farewell-style love song about cherishing a loved one in the present moment, wishing time would slow, and holding onto memories before change comes.",
+"t": "Josh Groban - Awake [Official Live]",
+"tp": [
+"Grief & Loss",
+"Comfort"
+],
+"v": []
+},
+"m:joshgroban:brave": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"McdMwOV0y6c"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 9754066,
+"song": true,
+"src": "ai",
+"sum": "An encouraging song urging listeners to face their fears and hardships with courage instead of running away, finding strength by standing firm and reaching out.",
+"t": "Josh Groban - Brave [Official Music Video]",
+"tp": [
+"Fear & Anxiety",
+"Strength",
+"Perseverance"
+],
+"v": []
+},
+"m:joshgroban:bringhimhome": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"fXnRf3TQcpk"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 15698135,
+"song": true,
+"src": "ai",
+"sum": "An older man prays for God to protect a frightened young man in danger and bring him safely home, offering his own life in exchange.",
+"t": "Josh Groban - Bring Him Home [Official Music Video]",
+"tp": [
+"Prayer",
+"Comfort",
+"Surrender",
+"Fear & Anxiety"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 121,
+"to": 8,
+"verse": 7,
+"why": "The plea for God to keep the young man safe and bring him home echoes the prayer for the Lord's protection."
+},
+{
+"book": "JHN",
+"chapter": 15,
+"to": 13,
+"verse": 13,
+"why": "The old man offers his own life so the boy may live, reflecting laying down one's life for another."
+},
+{
+"book": "JOB",
+"chapter": 1,
+"to": 21,
+"verse": 21,
+"why": "The line about God taking and giving reflects the Lord's sovereignty over life and death."
+}
+]
+},
+"m:joshgroban:joshgrobanduetwithhelenefischerillstandbyyou": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"uOre5B_KbJU"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 7307622,
+"song": true,
+"src": "ai",
+"sum": "A comforting promise to remain loyal beside someone who is hurting, ashamed, or lost, offering acceptance and presence through their darkest times.",
+"t": "Josh Groban (Duet with Helene Fischer) - I'll Stand By You (Official Music Video)",
+"tp": [
+"Comfort",
+"Hope"
+],
+"v": [
+{
+"book": "ECC",
+"chapter": 4,
+"to": 12,
+"verse": 9,
+"why": "Companionship in hardship, with one person lifting up another who is struggling, echoes the song's promise of standing alongside."
+},
+{
+"book": "GAL",
+"chapter": 6,
+"to": 2,
+"verse": 2,
+"why": "Carrying another person's burdens matches the song's offer to share someone's pain and darkest hour."
+}
+]
+},
+"m:joshgroban:oholynight": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"hJw-ey1DPRA"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 8216767,
+"song": true,
+"src": "ai",
+"sum": "A Christmas hymn celebrating the night Christ was born, bringing hope to a weary world, freeing the oppressed, and calling everyone to kneel and praise Him.",
+"t": "Josh Groban - O Holy Night [OFFICIAL AUDIO]",
+"tp": [
+"Christmas & the Birth of Jesus",
+"Worship & Praise",
+"Hope",
+"Deliverance & Freedom"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 2,
+"to": 14,
+"verse": 8,
+"why": "The song calls listeners to hear the angel voices that announced the Savior's birth."
+},
+{
+"book": "MAT",
+"chapter": 2,
+"to": 8,
+"verse": 1,
+"why": "The bright star and the call to fall on knees echo the wise men's worship of the newborn King."
+},
+{
+"book": "GAL",
+"chapter": 3,
+"to": 28,
+"verse": 28,
+"why": "The line about the slave being a brother reflects the equality of all people in Christ."
+},
+{
+"book": "PHP",
+"chapter": 2,
+"to": 11,
+"verse": 9,
+"why": "The closing praise declares Christ as Lord and honors His holy name."
+},
+{
+"book": "ISA",
+"chapter": 9,
+"to": 7,
+"verse": 2,
+"why": "The hope dawning on a weary world and the breaking of oppression echo the prophecy of light and a child born."
+}
+]
+},
+"m:joshgroban:overtherainbow": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"TAwIxRr5yBY"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 7578246,
+"song": true,
+"src": "ai",
+"sum": "A secular standard blending a longing for a peaceful land beyond life's troubles with gratitude for the beauty of the world around us.",
+"t": "Josh Groban - Over The Rainbow (Official Live Video From Stages Live)",
+"tp": [
+"Hope",
+"Creation"
+],
+"v": []
+},
+"m:joshgroban:perte": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"9aAUtMuVyDw"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 7196747,
+"song": true,
+"src": "ai",
+"sum": "A romantic ballad in Italian where the singer promises lifelong devotion to a beloved, vowing to follow them anywhere and give all his love.",
+"t": "Josh Groban - Per Te (Official Music Video) [HD Remaster]",
+"tp": [],
+"v": []
+},
+"m:joshgroban:river": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"-uoKsEqFppo"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 6180000,
+"song": true,
+"src": "ai",
+"sum": "A person weary, lonely and overwhelmed by the world goes to a river to find calm, shelter and the reassurance that hard times can make us stronger.",
+"t": "Josh Groban - River [Official Music Video]",
+"tp": [
+"Comfort",
+"Depression & Mental Health",
+"Peace",
+"Suffering & Trials"
+],
+"v": []
+},
+"m:joshgroban:towhereyouare": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"f322RjQIdsY"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 7792657,
+"song": true,
+"src": "ai",
+"sum": "A grieving singer longs for a lost loved one, sensing their presence, holding to faith in what is unseen, and trusting that love lives on beyond death.",
+"t": "Josh Groban - To Where You Are (Official 20th Anniversary Music Video)",
+"tp": [
+"Grief & Loss",
+"Comfort",
+"Heaven & Eternity",
+"Hope"
+],
+"v": [
+{
+"book": "HEB",
+"chapter": 11,
+"to": 1,
+"verse": 1,
+"why": "The song asks whether faith means believing in power that cannot be seen."
+},
+{
+"book": "1CO",
+"chapter": 13,
+"to": 8,
+"verse": 8,
+"why": "The belief that love will live on and never leave echoes the idea that love never fails."
+}
+]
+},
+"m:joshgroban:youareloveddontgiveup": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"EGLSk3AVcUU"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 17826442,
+"song": true,
+"src": "ai",
+"sum": "A comforting song urging weary people not to give up, promising to carry their burdens, hear them, and guide them because they are loved.",
+"t": "Josh Groban - You Are Loved (Don't Give Up) [Official Music Video]",
+"tp": [
+"Comfort",
+"Hope",
+"Depression & Mental Health"
+],
+"v": [
+{
+"book": "MAT",
+"chapter": 11,
+"to": 30,
+"verse": 28,
+"why": "Offers to lift a heavy burden from the weary, echoing Jesus' invitation to come and find rest."
+},
+{
+"book": "PSA",
+"chapter": 34,
+"to": 18,
+"verse": 17,
+"why": "God hears the cry of the hurting and stays close to the brokenhearted."
+},
+{
+"book": "JHN",
+"chapter": 8,
+"to": 12,
+"verse": 12,
+"why": "Promise to shine and guide through darkness echoes Jesus as the light of the world."
+}
+]
+},
+"m:joshgroban:youllneverwalkalone": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"G1WpGqEOCOg"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 7078767,
+"song": true,
+"src": "ai",
+"sum": "A narrator wanders at night and sees people who talk without really communicating and bow to a neon idol, while his warnings go unheard.",
+"t": "Josh Groban - You'll Never Walk Alone [AUDIO]",
+"tp": [
+"Sin & Temptation",
+"Evangelism & Mission"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 44,
+"to": 16,
+"verse": 9,
+"why": "The neon god people bow to echoes the prophets' warnings about idols made by human hands."
+},
+{
+"book": "ISA",
+"chapter": 6,
+"to": 10,
+"verse": 9,
+"why": "People hearing without listening reflects the prophetic charge of ears that do not understand."
+}
+]
+},
+"m:joshgroban:youraisemeup": {
+"a": "Josh Groban",
+"d": "2026-12-22",
+"ids": [
+"aJxrX42WcjQ"
+],
+"k": "joshgroban",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 210721247,
+"song": true,
+"src": "ai",
+"sum": "A weary person waits quietly in troubled times and finds strength as a loved presence lifts them beyond their own limits.",
+"t": "Josh Groban - You Raise Me Up (Official Music Video) [HD Remaster]",
+"tp": [
+"Strength",
+"Comfort",
+"Trust"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 46,
+"to": 10,
+"verse": 10,
+"why": "Waiting in silence for God's presence echoes the call to be still."
+},
+{
+"book": "MAT",
+"chapter": 14,
+"to": 31,
+"verse": 28,
+"why": "Walking on stormy seas recalls Peter stepping out onto the water toward Jesus."
+},
+{
+"book": "ISA",
+"chapter": 40,
+"to": 31,
+"verse": 29,
+"why": "Weary souls receiving renewed strength from God parallels being raised up."
+}
+]
 },
 "m:joshlecroy:busydoingnothing": {
 "a": "Josh Lecroy",
@@ -953970,7 +958506,7 @@
 "k": "kevindownswell",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1325,
+"sc": 1327,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -1002865,6 +1007401,76 @@
 }
 ]
 },
+"m:ledisi:addtome": {
+"a": "Ledisi",
+"d": "2026-12-22",
+"ids": [
+"kHUUeoRmjM8"
+],
+"k": "ledisi",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2937006,
+"song": true,
+"src": "ai",
+"sum": "A woman tells a potential partner that gifts and status mean little to her and asks what lasting, meaningful value he will bring to her life.",
+"t": "Ledisi - Add To Me",
+"tp": [
+"Family & Marriage"
+],
+"v": []
+},
+"m:ledisi:anythingforyou": {
+"a": "Ledisi",
+"d": "2026-12-22",
+"ids": [
+"XauB5LZaOpI",
+"lEPxofATtgA"
+],
+"k": "ledisi",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 20579911,
+"song": true,
+"src": "ai",
+"sum": "A devoted love song promising a partner total commitment, sacrifice, and a fresh start, grateful for the joy and peace the beloved brings.",
+"t": "Ledisi - Anything For You (Official Video)",
+"tp": [
+"Family & Marriage",
+"Thankfulness",
+"Joy"
+],
+"v": [
+{
+"book": "GEN",
+"chapter": 2,
+"to": 24,
+"verse": 24,
+"why": "The idea that two become one echoes the song's theme of unity in committed love."
+}
+]
+},
+"m:ledisi:bravo": {
+"a": "Ledisi",
+"d": "2026-12-22",
+"ids": [
+"FREXte0wwqM"
+],
+"k": "ledisi",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1639041,
+"song": true,
+"src": "ai",
+"sum": "An upbeat celebration of new beginnings and self-confidence, urging everyone to enjoy life, ignore critics, and applaud their own hard work.",
+"t": "Ledisi - Bravo",
+"tp": [
+"Celebration",
+"Joy",
+"Testimony"
+],
+"v": []
+},
 "m:ledisi:gointhruchanges": {
 "a": "Ledisi",
 "d": "2026-12-22",
@@ -1002880,6 +1007486,98 @@
 "tp": [],
 "v": []
 },
+"m:ledisi:high": {
+"a": "Ledisi",
+"d": "2026-12-22",
+"ids": [
+"MEiM2iokvFs",
+"qB61wwLOFPo"
+],
+"k": "ledisi",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 6679165,
+"song": true,
+"src": "ai",
+"sum": "A joyful R&B song about feeling lifted and whole through real love after heartbreak and hard times, wanting to stay soaring above the world's stress.",
+"t": "Ledisi - High",
+"tp": [
+"Joy",
+"Healing",
+"Celebration"
+],
+"v": []
+},
+"m:ledisi:higherthanthis": {
+"a": "Ledisi",
+"d": "2026-12-22",
+"ids": [
+"I4yva8U-78U"
+],
+"k": "ledisi",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2318499,
+"song": true,
+"src": "ai",
+"sum": "A soulful, uplifting song about finding a love beyond compare, shedding insecurity, and rising above negativity through a deep connection to the one who loves you.",
+"t": "Ledisi - Higher Than This",
+"tp": [
+"God's Love",
+"Identity in Christ",
+"Joy"
+],
+"v": [
+{
+"book": "1JN",
+"chapter": 4,
+"to": 19,
+"verse": 16,
+"why": "The song's theme of a love beyond compare that surrounds and fills the singer echoes God being love."
+},
+{
+"book": "PSA",
+"chapter": 139,
+"to": 16,
+"verse": 13,
+"why": "Being made from perfection and knowing who I am echoes being wonderfully made by God."
+}
+]
+},
+"m:ledisi:iblameyou": {
+"a": "Ledisi",
+"d": "2026-12-22",
+"ids": [
+"EMSW1Z2UFZQ"
+],
+"k": "ledisi",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 14281223,
+"song": true,
+"src": "ai",
+"sum": "A romantic love song about a woman glowing and smiling because of her partner, joyfully blaming him for the change people notice in her.",
+"t": "Ledisi - I Blame You (Official Video)",
+"tp": [],
+"v": []
+},
+"m:ledisi:inthemorning": {
+"a": "Ledisi",
+"d": "2026-12-22",
+"ids": [
+"Eas8g8MVXcE"
+],
+"k": "ledisi",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 4263292,
+"song": true,
+"src": "ai",
+"sum": "A woman pleads with an unreliable lover who stays out late, saying she cannot leave him and needs to know he will be there in the morning.",
+"t": "Ledisi - In The Morning",
+"tp": [],
+"v": []
+},
 "m:ledisi:inthemorningalright": {
 "a": "Ledisi",
 "d": "2026-12-22",
@@ -1002892,6 +1007590,76 @@
 "src": "nolyrics",
 "sum": "",
 "t": "Ledisi - In the Morning / Alright",
+"tp": [],
+"v": []
+},
+"m:ledisi:likethis": {
+"a": "Ledisi",
+"d": "2026-12-22",
+"ids": [
+"tzXK_qS_IDQ"
+],
+"k": "ledisi",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2633607,
+"song": true,
+"src": "ai",
+"sum": "A romantic R&B song about a couple stuck in constant arguments, with the singer pleading to love her partner peacefully instead of fighting.",
+"t": "Ledisi - Like This",
+"tp": [],
+"v": []
+},
+"m:ledisi:perfectstranger": {
+"a": "Ledisi",
+"d": "2026-12-22",
+"ids": [
+"SmpZvTBIyo8"
+],
+"k": "ledisi",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2274650,
+"song": true,
+"src": "ai",
+"sum": "A romantic R&B duet about a sudden, passionate attraction to a stranger on a moonlit night, with no spiritual or biblical content.",
+"t": "Ledisi - Perfect Stranger (Official Video) ft. Kenny Lattimore",
+"tp": [],
+"v": []
+},
+"m:ledisi:piecesofmeclosedcaptioned": {
+"a": "Ledisi",
+"d": "2026-12-22",
+"ids": [
+"McUj4t3TkPA"
+],
+"k": "ledisi",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 20906473,
+"song": true,
+"src": "ai",
+"sum": "A woman embraces all the sides of herself, including joy, pain, strength and love, and invites others to see her whole, complicated identity.",
+"t": "Ledisi - Pieces Of Me (Closed-Captioned)",
+"tp": [
+"Identity in Christ"
+],
+"v": []
+},
+"m:ledisi:sointoyou": {
+"a": "Ledisi",
+"d": "2026-12-22",
+"ids": [
+"kGI-4laiYb0"
+],
+"k": "ledisi",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3925753,
+"song": true,
+"src": "ai",
+"sum": "A romantic R&B song about intense physical attraction and deep infatuation with a lover, savoring a slow, intimate night together.",
+"t": "Ledisi - So Into You",
 "tp": [],
 "v": []
 },
@@ -1051605,7 +1056373,7 @@
 "k": "manafest",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 2141,
+"sc": 2148,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -1068708,6 +1073476,27 @@
 "tp": [],
 "v": []
 },
+"m:marcmartel:bohemianrhapsodyqueencover": {
+"a": "Marc Martel",
+"d": "2026-12-22",
+"ids": [
+"PyhIyPQ3dMU",
+"QkCxE2Lh458"
+],
+"k": "marcmartel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 61615404,
+"song": true,
+"src": "ai",
+"sum": "A man confesses to a killing, faces death and torment, and struggles for escape before ending in fatalistic resignation that nothing matters.",
+"t": "Marc Martel - Bohemian Rhapsody (Queen cover)",
+"tp": [
+"Sin & Temptation",
+"Doubt & Questions"
+],
+"v": []
+},
 "m:marcmartel:dontletthesungodownonmeeltonjohncover": {
 "a": "Marc Martel",
 "d": "2026-12-22",
@@ -1068720,6 +1073509,23 @@
 "src": "nolyrics",
 "sum": "",
 "t": "Marc Martel - Don't Let the Sun Go Down On Me (Elton John cover)",
+"tp": [],
+"v": []
+},
+"m:marcmartel:dontstopmenow": {
+"a": "Marc Martel",
+"d": "2026-12-22",
+"ids": [
+"B85IzWVXs-A"
+],
+"k": "marcmartel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 4774640,
+"song": true,
+"src": "ai",
+"sum": "A high-energy rock anthem about reveling in a thrilling, unstoppable good time, with no religious or biblical content.",
+"t": "Marc Martel - Don't Stop Me Now (Official Music Video)",
 "tp": [],
 "v": []
 },
@@ -1068738,6 +1073544,144 @@
 "tp": [],
 "v": []
 },
+"m:marcmartel:iwanttobreakfreequeencover": {
+"a": "Marc Martel",
+"d": "2026-12-22",
+"ids": [
+"UedkDQllhAo"
+],
+"k": "marcmartel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3234443,
+"song": true,
+"src": "ai",
+"sum": "A cover of a Queen pop-rock song about a person longing to escape a stifling relationship and be independent, while struggling with love and loneliness.",
+"t": "Marc Martel - I Want To Break Free (Queen cover)",
+"tp": [],
+"v": []
+},
+"m:marcmartel:iwillalwaysloveyoudollypartoncover": {
+"a": "Marc Martel",
+"d": "2026-12-22",
+"ids": [
+"HoGnfV9e8x0"
+],
+"k": "marcmartel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2037651,
+"song": true,
+"src": "ai",
+"sum": "A tender farewell to a loved one, wishing them happiness and promising lasting love despite parting ways; it is a secular love song, not a worship song.",
+"t": "Marc Martel - I Will Always Love You (Dolly Parton Cover)",
+"tp": [],
+"v": []
+},
+"m:marcmartel:killerqueenmarcmartelonetake": {
+"a": "Marc Martel",
+"d": "2026-12-22",
+"ids": [
+"VVeuYPLaDWI"
+],
+"k": "marcmartel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 9783464,
+"song": true,
+"src": "ai",
+"sum": "A playful cover of a rock song portraying a glamorous, witty, dangerously seductive high-society woman; it carries no spiritual or biblical theme.",
+"t": "Killer Queen - Marc Martel (one-take)",
+"tp": [],
+"v": []
+},
+"m:marcmartel:loveofmylifequeencover": {
+"a": "Marc Martel",
+"d": "2026-12-22",
+"ids": [
+"TE7buxmJPqk"
+],
+"k": "marcmartel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 25077004,
+"song": true,
+"src": "ai",
+"sum": "A cover of a romantic ballad in which the singer pleads with a lover who has left to return, promising lasting love.",
+"t": "Marc Martel - Love of My Life (Queen Cover)",
+"tp": [],
+"v": []
+},
+"m:marcmartel:somebodytolove": {
+"a": "Marc Martel",
+"d": "2026-12-22",
+"ids": [
+"L3eRHmFV8aM"
+],
+"k": "marcmartel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2241845,
+"song": true,
+"src": "ai",
+"sum": "A weary, struggling worker cries out to the Lord in his exhaustion and loneliness, longing for someone to love and for eventual freedom from his troubles.",
+"t": "Marc Martel - Somebody To Love - Featuring One Vision Of Queen (Queen cover)",
+"tp": [
+"Suffering & Trials",
+"Prayer",
+"Deliverance & Freedom"
+],
+"v": []
+},
+"m:marcmartel:underpressure": {
+"a": "Marc Martel",
+"d": "2026-12-22",
+"ids": [
+"V-_Y5sCaLpE"
+],
+"k": "marcmartel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 4567524,
+"song": true,
+"src": "ai",
+"sum": "A cover of a rock song about the strain of modern life, people left homeless and families broken, and a plea to give love one more chance.",
+"t": "Marc Martel - Under Pressure - Featuring One Vision Of Queen (Queen cover)",
+"tp": [
+"Justice & the Poor",
+"Suffering & Trials"
+],
+"v": [
+{
+"book": "1JN",
+"chapter": 3,
+"to": 18,
+"verse": 17,
+"why": "The call to care for people on the streets and act in love echoes this command to help those in need."
+}
+]
+},
+"m:marcmartel:wearethechampionsqueencover": {
+"a": "Marc Martel",
+"d": "2026-12-22",
+"ids": [
+"XWJloWmAqnE"
+],
+"k": "marcmartel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 11180464,
+"song": true,
+"src": "ai",
+"sum": "A triumphant anthem about enduring hardship and past mistakes, then claiming victory together with friends and vowing to keep fighting to the end.",
+"t": "Marc Martel - We Are The Champions (Queen cover)",
+"tp": [
+"Perseverance",
+"Celebration",
+"Strength"
+],
+"v": []
+},
 "m:marcmartel:whowantstoliveforeverqueencover": {
 "a": "Marc Martel",
 "d": "2026-12-22",
@@ -1068750,6 +1073694,23 @@
 "src": "nolyrics",
 "sum": "",
 "t": "Marc Martel - Who Wants To Live Forever (Queen Cover)",
+"tp": [],
+"v": []
+},
+"m:marcmartel:youtakemybreathawayqueencover": {
+"a": "Marc Martel",
+"d": "2026-12-22",
+"ids": [
+"PT9MrSnarFk"
+],
+"k": "marcmartel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2205601,
+"song": true,
+"src": "ai",
+"sum": "A romantic love song in which the singer is overwhelmed by a beloved, pleads for them to stay, and vows to follow them anywhere.",
+"t": "Marc Martel - You Take My Breath Away (Queen Cover)",
 "tp": [],
 "v": []
 },
@@ -1139117,6 +1144078,40 @@
 "tp": [],
 "v": []
 },
+"m:mbnel:amazing": {
+"a": "MBNel",
+"d": "2026-12-22",
+"ids": [
+"apvcwGj11ZE"
+],
+"k": "mbnel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2885771,
+"song": true,
+"src": "ai",
+"sum": "A secular street-rap track about rising from poverty to wealth, carrying a gun for protection, distrusting others, and boasting about success.",
+"t": "MBNel - Amazing (Official Video)",
+"tp": [],
+"v": []
+},
+"m:mbnel:ashtray": {
+"a": "MBNel",
+"d": "2026-12-22",
+"ids": [
+"zoG5Fj47N08"
+],
+"k": "mbnel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 7926870,
+"song": true,
+"src": "ai",
+"sum": "A secular Filipino hip-hop track boasting about money, guns, drugs, and sex, with threats toward rivals; it has no Christian or biblical content.",
+"t": "MBNel & O SIDE MAFIA - Ashtray (Official Video)",
+"tp": [],
+"v": []
+},
 "m:mbnel:bkandzmb3zinpuertoricosmostnotoriousprojectswithtravisscott": {
 "a": "MBNel",
 "d": "2026-12-21",
@@ -1139144,6 +1144139,23 @@
 "src": "nolyrics",
 "sum": "",
 "t": "MBNel - Confessions (Official Video)",
+"tp": [],
+"v": []
+},
+"m:mbnel:crazy": {
+"a": "MBNel",
+"d": "2026-12-22",
+"ids": [
+"bVo1aHp-kPg"
+],
+"k": "mbnel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2585786,
+"song": true,
+"src": "ai",
+"sum": "A secular drill-style rap about street life, money, violence and rising success, with no Christian or biblical content.",
+"t": "MBNel - Crazy (Official Video)",
 "tp": [],
 "v": []
 },
@@ -1139207,6 +1144219,93 @@
 "tp": [],
 "v": []
 },
+"m:mbnel:lostandfound": {
+"a": "MBNel",
+"d": "2026-12-22",
+"ids": [
+"PFK6kwQpzCg"
+],
+"k": "mbnel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2761991,
+"song": true,
+"src": "ai",
+"sum": "A secular R&B/rap song about a strained, guarded romance, with emotional distance, broken promises, and trust issues between two damaged people.",
+"t": "MBNel -  Lost and Found (Official Video)",
+"tp": [],
+"v": []
+},
+"m:mbnel:manifested": {
+"a": "MBNel",
+"d": "2026-12-22",
+"ids": [
+"G-34onYidoI"
+],
+"k": "mbnel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 5293003,
+"song": true,
+"src": "ai",
+"sum": "A gritty rap about rising out of street life and drugs, dealing with distrust and success, and longing to learn how to love again.",
+"t": "MBNel - Manifested (Official Video)",
+"tp": [
+"Testimony"
+],
+"v": []
+},
+"m:mbnel:opulent": {
+"a": "MBNel",
+"d": "2026-12-22",
+"ids": [
+"k-PVP6JAH5Y"
+],
+"k": "mbnel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 4379445,
+"song": true,
+"src": "ai",
+"sum": "A gangsta rap track about street life, money, guns and gang loyalty, with brief moments of doubt about violence and a plea for protection.",
+"t": "MBNel - Opulent (Official Video)",
+"tp": [],
+"v": []
+},
+"m:mbnel:shootingstars": {
+"a": "MBNel",
+"d": "2026-12-22",
+"ids": [
+"Rz4WbJoHpRA"
+],
+"k": "mbnel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2616542,
+"song": true,
+"src": "ai",
+"sum": "A secular rap track about wealth, drug use, street violence and romance, using space imagery to describe luxury and escape, with no real Christian or biblical content.",
+"t": "MBNel - Shooting Stars (Official Video)",
+"tp": [],
+"v": []
+},
+"m:mbnel:sincerely": {
+"a": "MBNel",
+"d": "2026-12-22",
+"ids": [
+"HKI0R0QcGQU"
+],
+"k": "mbnel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2753998,
+"song": true,
+"src": "ai",
+"sum": "A rapper recounts street violence, drug use, addiction and a rise from poverty to fame, addressing his mother about his dreams coming true.",
+"t": "MBNel - Sincerely (Official Video)",
+"tp": [],
+"v": []
+},
 "m:mbnel:southsidebasketballgamesnelvsbkandzvssnowwyteamsfreebkandz": {
 "a": "MBNel",
 "d": "2026-12-21",
@@ -1139220,6 +1144319,42 @@
 "sum": "",
 "t": "SOUTH SIDE BASKETBALL GAMES | NEL VS BKANDZ VS SNOWWY TEAMS | FREE BKANDZ",
 "tp": [],
+"v": []
+},
+"m:mbnel:thruthenightliveperformance": {
+"a": "MBNel",
+"d": "2026-12-22",
+"ids": [
+"R6oj1H6tsHQ"
+],
+"k": "mbnel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3634070,
+"song": true,
+"src": "ai",
+"sum": "A street rap about surviving violence and hardship, carrying guns, chasing money, loyalty to friends, and pushing through dark nights hoping for better days.",
+"t": "MBNel - \"Thru the Night\" (Live Performance) (Music Video) | Open Mic",
+"tp": [],
+"v": []
+},
+"m:mbnel:tradedonmeprodhozaybeatsmidnight7k": {
+"a": "MBNel",
+"d": "2026-12-22",
+"ids": [
+"6McSij19TDQ"
+],
+"k": "mbnel",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3961262,
+"song": true,
+"src": "ai",
+"sum": "A rap about distrust, loyalty to family over friends, street life, and struggling with inner demons while rising to fame and money.",
+"t": "MBNel - Traded on Me (Prod. Hozay Beats & Midnight7K) | Dir. SnipeFilms",
+"tp": [
+"Suffering & Trials"
+],
 "v": []
 },
 "m:mbnel:unthinkable": {
@@ -1216753,6 +1221888,132 @@
 "tp": [],
 "v": []
 },
+"m:nathanwagner:innocence": {
+"a": "Nathan Wagner",
+"d": "2026-12-22",
+"ids": [
+"ZBsqrLySseU"
+],
+"k": "nathanwagner",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2928960,
+"song": true,
+"src": "ai",
+"sum": "A longing to return to childhood innocence, asking to be cleansed and made whole from anger, shame and darkness, and hearing that past memories do not define your future.",
+"t": "Nathan Wagner - Innocence",
+"tp": [
+"Redemption",
+"Depression & Mental Health",
+"Forgiveness",
+"Identity in Christ"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 51,
+"to": 10,
+"verse": 7,
+"why": "The plea to be cleansed, made whole and renewed echoes David's prayer for a clean heart."
+},
+{
+"book": "GEN",
+"chapter": 3,
+"to": 10,
+"verse": 6,
+"why": "The lost innocence and the garden setting recall Adam and Eve's fall and shame in Eden."
+},
+{
+"book": "ISA",
+"chapter": 1,
+"to": 18,
+"verse": 18,
+"why": "The image of a garment losing its white and being cleansed matches the promise of sins made white as snow."
+},
+{
+"book": "2CO",
+"chapter": 5,
+"to": 17,
+"verse": 17,
+"why": "The message that the past is not your destiny reflects becoming a new creation in Christ."
+},
+{
+"book": "JHN",
+"chapter": 8,
+"to": 12,
+"verse": 12,
+"why": "The call to follow the light rather than darkness echoes Jesus as the light of the world."
+}
+]
+},
+"m:nathanwagner:lightthedarknessptvofv": {
+"a": "Nathan Wagner",
+"d": "2026-12-22",
+"ids": [
+"U4x3cPzOy9c"
+],
+"k": "nathanwagner",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1448819,
+"song": true,
+"src": "ai",
+"sum": "A song of rescue and encouragement urging someone trapped in darkness, addiction and despair to hold on, as God's light breaks in to heal and set them free.",
+"t": "Nathan Wagner - Light (The Darkness pt. V of V)",
+"tp": [
+"Deliverance & Freedom",
+"Hope",
+"Healing",
+"Testimony"
+],
+"v": [
+{
+"book": "GEN",
+"chapter": 1,
+"to": 3,
+"verse": 3,
+"why": "The repeated cry for light to appear echoes God's creative command at the beginning."
+},
+{
+"book": "JHN",
+"chapter": 1,
+"to": 5,
+"verse": 5,
+"why": "Light shining in darkness that cannot overcome it matches the song's central picture of dawn breaking."
+},
+{
+"book": "ISA",
+"chapter": 9,
+"to": 2,
+"verse": 2,
+"why": "People living in darkness seeing a great light parallels those enslaved and waiting for the light to break."
+},
+{
+"book": "PSA",
+"chapter": 107,
+"to": 16,
+"verse": 13,
+"why": "God rescuing the captives from darkness and breaking their chains parallels the rescue and broken chains in the song."
+}
+]
+},
+"m:nathanwagner:lonely": {
+"a": "Nathan Wagner",
+"d": "2026-12-22",
+"ids": [
+"5vzMmfQlBH4"
+],
+"k": "nathanwagner",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2097080,
+"song": true,
+"src": "ai",
+"sum": "A narrator craves physical closeness and accepts insincere affection from a lover, preferring false love and risky choices over facing loneliness.",
+"t": "Nathan Wagner - Lonely",
+"tp": [],
+"v": []
+},
 "m:nathanwagner:manofstone": {
 "a": "Nathan Wagner",
 "d": "2026-12-22",
@@ -1216768,6 +1222029,209 @@
 "tp": [],
 "v": []
 },
+"m:nathanwagner:paranoia": {
+"a": "Nathan Wagner",
+"d": "2026-12-22",
+"ids": [
+"TW1oDE5bNC0"
+],
+"k": "nathanwagner",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 8797912,
+"song": true,
+"src": "ai",
+"sum": "A first-person portrait of paranoia and panic, feeling trapped in fear and a deteriorating mind, ending in a plea to be saved and a defiant rejection of the intrusive thoughts.",
+"t": "Nathan Wagner - Paranoia",
+"tp": [
+"Fear & Anxiety",
+"Depression & Mental Health",
+"Deliverance & Freedom"
+],
+"v": []
+},
+"m:nathanwagner:sometimesheartsbreak": {
+"a": "Nathan Wagner",
+"d": "2026-12-22",
+"ids": [
+"xql5G7rcR50"
+],
+"k": "nathanwagner",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1740787,
+"song": true,
+"src": "ai",
+"sum": "A man grieves a lost romance, haunted by memories and sleepless nights, struggling to move on after the girl he loved left him.",
+"t": "Nathan Wagner - Sometimes Hearts Break",
+"tp": [
+"Grief & Loss",
+"Depression & Mental Health"
+],
+"v": []
+},
+"m:nathanwagner:theantivillain": {
+"a": "Nathan Wagner",
+"d": "2026-12-22",
+"ids": [
+"X-FK6N8fuHw"
+],
+"k": "nathanwagner",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1347530,
+"song": true,
+"src": "ai",
+"sum": "An encouragement to push past paralyzing fear, ignore the lies of the enemy, and step by faith into your God-given destiny and freedom.",
+"t": "Nathan Wagner - The Anti-Villain",
+"tp": [
+"Purpose & Calling",
+"Fear & Anxiety",
+"Strength",
+"Deliverance & Freedom"
+],
+"v": [
+{
+"book": "2TI",
+"chapter": 1,
+"to": 7,
+"verse": 7,
+"why": "The song urges courage over fear, echoing God giving power rather than a spirit of timidity."
+},
+{
+"book": "JOS",
+"chapter": 1,
+"to": 9,
+"verse": 9,
+"why": "The call to be brave and not afraid as you step forward matches this command to be strong and courageous."
+},
+{
+"book": "GEN",
+"chapter": 3,
+"to": 5,
+"verse": 1,
+"why": "The lying serpents who try to deceive chosen ones recall the serpent's deceit in the garden."
+},
+{
+"book": "EPH",
+"chapter": 5,
+"to": 14,
+"verse": 14,
+"why": "The call for the dead man to rise and come alive echoes this awakening passage."
+}
+]
+},
+"m:nathanwagner:thehero": {
+"a": "Nathan Wagner",
+"d": "2026-12-22",
+"ids": [
+"D7nRsMnBDX4"
+],
+"k": "nathanwagner",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2274098,
+"song": true,
+"src": "ai",
+"sum": "A narrator frozen by fear while a monster destroys the city finds courage, rallies the people, and learns that strength to fight comes from within and together.",
+"t": "Nathan Wagner - The Hero",
+"tp": [
+"Fear & Anxiety",
+"Strength",
+"Perseverance",
+"Purpose & Calling"
+],
+"v": []
+},
+"m:natkingcole:autumnleaves": {
+"a": "Nat King Cole",
+"d": "2026-12-22",
+"ids": [
+"684eg6S8dCw",
+"sOTrZBAldnA"
+],
+"k": "natkingcole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3207326,
+"song": true,
+"src": "ai",
+"sum": "A wistful love song about longing for a lost lover, whose absence feels sharpest as autumn arrives and the seasons turn toward winter.",
+"t": "Nat King Cole - Autumn Leaves",
+"tp": [],
+"v": []
+},
+"m:natkingcole:deckthehalls": {
+"a": "Nat King Cole",
+"d": "2026-12-22",
+"ids": [
+"kORRidv-p0Y"
+],
+"k": "natkingcole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 10983303,
+"song": true,
+"src": "ai",
+"sum": "A festive traditional Christmas carol about decorating, singing and making merry together during the Yuletide season, with no explicit reference to Jesus or Scripture.",
+"t": "Nat King Cole - Deck The Halls (Lyric Video)",
+"tp": [
+"Celebration",
+"Joy"
+],
+"v": []
+},
+"m:natkingcole:joytotheworld": {
+"a": "Nat King Cole",
+"d": "2026-12-22",
+"ids": [
+"jgAZVgfUxcg"
+],
+"k": "natkingcole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2632624,
+"song": true,
+"src": "ai",
+"sum": "A Christmas carol calling all the earth to rejoice because the Lord has come as King, ruling the nations with truth, grace and love.",
+"t": "Nat King Cole - Joy To The World (Lyric Video)",
+"tp": [
+"Christmas & the Birth of Jesus",
+"Joy",
+"Worship & Praise",
+"The Kingdom of God"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 98,
+"to": 9,
+"verse": 4,
+"why": "The carol is built on this psalm's call for earth, seas, hills and nations to sing before the coming Lord."
+},
+{
+"book": "LUK",
+"chapter": 2,
+"to": 14,
+"verse": 10,
+"why": "The angels' announcement of joy for all people at the Savior's birth underlies the song's theme of joy."
+},
+{
+"book": "PSA",
+"chapter": 96,
+"to": 13,
+"verse": 11,
+"why": "Heaven, earth, fields and nature rejoicing as the Lord comes to judge with righteousness and truth is echoed in the verses."
+},
+{
+"book": "GEN",
+"chapter": 3,
+"to": 18,
+"verse": 17,
+"why": "The line about the curse being removed alludes to this passage, though it is not in the lyrics given."
+}
+]
+},
 "m:natkingcole:kingofchristmas": {
 "a": "Nat King Cole",
 "d": "2026-12-22",
@@ -1216780,6 +1222244,257 @@
 "src": "nolyrics",
 "sum": "",
 "t": "Nat King Cole - \"King Of Christmas\"",
+"tp": [],
+"v": []
+},
+"m:natkingcole:love": {
+"a": "Nat King Cole",
+"d": "2026-12-22",
+"ids": [
+"f_HmF84G7ZY"
+],
+"k": "natkingcole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 23932078,
+"song": true,
+"src": "ai",
+"sum": "A playful secular jazz standard describing romantic love as pleasing, teasing, magical, tragic and joyful, depending on how one plays the game.",
+"t": "Nat King Cole - L-O-V-E (Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:natkingcole:ocomeallyefaithful": {
+"a": "Nat King Cole",
+"d": "2026-12-22",
+"ids": [
+"9UwpVfZ_LPY"
+],
+"k": "natkingcole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 5431520,
+"song": true,
+"src": "ai",
+"sum": "A Christmas carol inviting everyone to travel to Bethlehem, join the angels and shepherds, and worship the newborn Christ as God made flesh.",
+"t": "Nat King Cole - O Come All Ye Faithful (Official Music Video)",
+"tp": [
+"Christmas & the Birth of Jesus",
+"Worship & Praise",
+"Majesty & Holiness of God",
+"Joy"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 2,
+"to": 15,
+"verse": 8,
+"why": "The shepherds leave their flocks and hurry to the cradle, as the carol retells."
+},
+{
+"book": "LUK",
+"chapter": 2,
+"to": 14,
+"verse": 13,
+"why": "The call for angel choirs to sing glory to God in the highest echoes the heavenly host."
+},
+{
+"book": "JHN",
+"chapter": 1,
+"to": 8,
+"verse": 1,
+"why": "Calling Jesus the Word of the Father appearing in flesh draws on the incarnation passage."
+},
+{
+"book": "MAT",
+"chapter": 2,
+"to": 8,
+"verse": 1,
+"why": "Coming to Bethlehem to behold and worship the newborn King parallels the wise men's visit."
+},
+{
+"book": "PSA",
+"chapter": 95,
+"to": 6,
+"verse": 6,
+"why": "The invitation to come and worship echoes the psalm's call to bow down."
+}
+]
+},
+"m:natkingcole:oholynight": {
+"a": "Nat King Cole",
+"d": "2026-12-22",
+"ids": [
+"dLY_GU4UhrM"
+],
+"k": "natkingcole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3948130,
+"song": true,
+"src": "ai",
+"sum": "A Christmas carol celebrating the night Christ was born, when a sinful, weary world found hope and was invited to kneel and worship the Savior.",
+"t": "Nat King Cole - O Holy Night (Visualizer)",
+"tp": [
+"Christmas & the Birth of Jesus",
+"Worship & Praise",
+"Hope",
+"Salvation"
+],
+"v": [
+{
+"book": "LUK",
+"chapter": 2,
+"to": 14,
+"verse": 8,
+"why": "The angel voices and the Savior's birth night retell the angels' announcement to the shepherds."
+},
+{
+"book": "MAT",
+"chapter": 2,
+"to": 8,
+"verse": 1,
+"why": "The shining star and falling on knees in worship echo the wise men following the star and worshiping Jesus."
+},
+{
+"book": "ISA",
+"chapter": 9,
+"to": 7,
+"verse": 2,
+"why": "A weary world finding a new glorious morn reflects the light dawning on those in darkness through a child born."
+}
+]
+},
+"m:natkingcole:thechristmassong": {
+"a": "Nat King Cole",
+"d": "2026-12-22",
+"ids": [
+"A8eWaR8ONvw",
+"oGoFhyVtQfE"
+],
+"k": "natkingcole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 4661664,
+"song": true,
+"src": "ai",
+"sum": "A warm, nostalgic picture of a secular Christmas: cozy winter scenes, children awaiting Santa, and a simple holiday greeting offered to everyone.",
+"t": "Nat King Cole - \"The Christmas Song\" | The Nat King Cole Show",
+"tp": [
+"Celebration",
+"Christmas & the Birth of Jesus"
+],
+"v": []
+},
+"m:natkingcole:thechristmassongchestnutsroastingonanopenfire": {
+"a": "Nat King Cole",
+"d": "2026-12-22",
+"ids": [
+"__kQ1PCP6B0"
+],
+"k": "natkingcole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 6218900,
+"song": true,
+"src": "ai",
+"sum": "A cozy secular Christmas standard describing winter traditions, children's excitement about Santa, and warm holiday wishes to people of every age.",
+"t": "Nat King Cole - The Christmas Song (Chestnuts Roasting On An Open Fire)",
+"tp": [
+"Celebration"
+],
+"v": []
+},
+"m:natkingcole:thechristmassongchestnutsroastingonanopenfireduetwithjohnlegend": {
+"a": "Nat King Cole",
+"d": "2026-12-22",
+"ids": [
+"F1itSKJLWQY"
+],
+"k": "natkingcole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2522781,
+"song": true,
+"src": "ai",
+"sum": "A cozy secular holiday song celebrating winter traditions, children's excitement about Santa, and warm Christmas wishes to everyone.",
+"t": "Nat King Cole - The Christmas Song (Chestnuts Roasting On An Open Fire) (Duet with John Legend)",
+"tp": [
+"Celebration"
+],
+"v": []
+},
+"m:natkingcole:thechristmassongmerrychristmastoyou": {
+"a": "Nat King Cole",
+"d": "2026-12-22",
+"ids": [
+"e4IeOjpe2p8",
+"wKhRnZZ0cJI"
+],
+"k": "natkingcole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 35960223,
+"song": true,
+"src": "ai",
+"sum": "A cozy secular Christmas standard about winter traditions, children awaiting Santa, and warm holiday wishes for people of every age.",
+"t": "Nat King Cole - The Christmas Song (Merry Christmas To You)",
+"tp": [
+"Celebration",
+"Christmas & the Birth of Jesus"
+],
+"v": []
+},
+"m:natkingcole:theverythoughtofyou": {
+"a": "Nat King Cole",
+"d": "2026-12-22",
+"ids": [
+"2u29tTnIkRQ"
+],
+"k": "natkingcole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1931184,
+"song": true,
+"src": "ai",
+"sum": "A romantic standard about being so lost in thoughts of a beloved that daily tasks are forgotten and time drags until they are together.",
+"t": "Nat King Cole - The Very Thought Of You (Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:natkingcole:unforgettable": {
+"a": "Nat King Cole",
+"d": "2026-12-22",
+"ids": [
+"FjgcmsgLC7w",
+"UvTnTXKl69Q"
+],
+"k": "natkingcole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3208196,
+"song": true,
+"src": "ai",
+"sum": "A romantic pop standard in which the singer marvels that his unforgettable beloved feels the same way about him.",
+"t": "Nat King Cole - Unforgettable",
+"tp": [],
+"v": []
+},
+"m:natkingcole:whenifallinlove": {
+"a": "Nat King Cole",
+"d": "2026-12-22",
+"ids": [
+"RL3Wg1aXa-0"
+],
+"k": "natkingcole",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1796220,
+"song": true,
+"src": "ai",
+"sum": "A romantic standard about giving one's heart fully and lasting forever, only falling in love once the other person feels the same way.",
+"t": "Nat King Cole - When I Fall In Love (Visualizer)",
 "tp": [],
 "v": []
 },
@@ -1265733,6 +1271448,23 @@
 "tp": [],
 "v": []
 },
+"m:oletaadams:gethere": {
+"a": "Oleta Adams",
+"d": "2026-12-22",
+"ids": [
+"K2-yUQS70Kc"
+],
+"k": "oletaadams",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 9813731,
+"song": true,
+"src": "ai",
+"sum": "A love song in which the singer begs a faraway loved one to come to her by any means, however many obstacles lie between them.",
+"t": "Oleta Adams - Get Here",
+"tp": [],
+"v": []
+},
 "m:oliviercheuwa:allthegloryofficialmusicvideo": {
 "a": "Olivier Cheuwa",
 "d": "2026-12-21",
@@ -1302446,6 +1308178,204 @@
 "tp": [],
 "v": []
 },
+"m:pattilabelle:ifonlyyouknew": {
+"a": "Patti LaBelle",
+"d": "2026-12-22",
+"ids": [
+"QkZqRfk3ozE"
+],
+"k": "pattilabelle",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 17872894,
+"song": true,
+"src": "ai",
+"sum": "A romantic love song about someone too nervous to confess deep love and need for a person who has no idea how she feels.",
+"t": "Patti LaBelle - If Only You Knew (Audio)",
+"tp": [],
+"v": []
+},
+"m:pattilabelle:ifyouaskedmeto": {
+"a": "Patti LaBelle",
+"d": "2026-12-22",
+"ids": [
+"Da-RjeCObyA"
+],
+"k": "pattilabelle",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 17655896,
+"song": true,
+"src": "ai",
+"sum": "A secular love song about a guarded woman who has given up on romance but would open her heart and life to a loved one if asked.",
+"t": "Patti LaBelle - If You Asked Me To (Official Video)",
+"tp": [],
+"v": []
+},
+"m:pattilabelle:loveneedandwantyou": {
+"a": "Patti LaBelle",
+"d": "2026-12-22",
+"ids": [
+"2yUIdWKSHeg"
+],
+"k": "pattilabelle",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 5061774,
+"song": true,
+"src": "ai",
+"sum": "A soulful romantic love song in which the singer tells her partner she loves, needs and wants him and promises lasting devotion.",
+"t": "Patti LaBelle - Love, Need and Want You (Official Audio)",
+"tp": [],
+"v": []
+},
+"m:pattilabelle:newattitude": {
+"a": "Patti LaBelle",
+"d": "2026-12-22",
+"ids": [
+"QWfZ5SZZ4xE"
+],
+"k": "pattilabelle",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 10081652,
+"song": true,
+"src": "ai",
+"sum": "A upbeat pop-soul song about bouncing back from a low point and feeling confident, in control, and renewed with a fresh outlook and love.",
+"t": "Patti LaBelle - New Attitude (Official Music Video)",
+"tp": [],
+"v": []
+},
+"m:pattilabelle:ohpeople": {
+"a": "Patti LaBelle",
+"d": "2026-12-22",
+"ids": [
+"720nx5P19Pc"
+],
+"k": "pattilabelle",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2471520,
+"song": true,
+"src": "ai",
+"sum": "A call for people everywhere to live as one family, caring for the poor and homeless and building a world of dignity together.",
+"t": "Patti LaBelle - Oh, People (Official Music Video)",
+"tp": [
+"The Church & Unity",
+"Justice & the Poor"
+],
+"v": [
+{
+"book": "ECC",
+"chapter": 4,
+"to": 12,
+"verse": 9,
+"why": "The line about being weak apart and strong together echoes the strength of companions standing together."
+},
+{
+"book": "ACT",
+"chapter": 2,
+"to": 47,
+"verse": 44,
+"why": "Sharing life as one family so no one is in need mirrors the early believers holding things in common."
+},
+{
+"book": "1CO",
+"chapter": 12,
+"to": 19,
+"verse": 12,
+"why": "Being part of one another and needing each other reflects the image of many members in one body."
+}
+]
+},
+"m:pattilabelle:onmyown": {
+"a": "Patti LaBelle",
+"d": "2026-12-22",
+"ids": [
+"KsH63qJlIMM"
+],
+"k": "pattilabelle",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 141037256,
+"song": true,
+"src": "ai",
+"sum": "A secular breakup ballad about heartbreak after a failed relationship and finding the strength to stand alone again.",
+"t": "Patti LaBelle - On My Own ft. MICHAEL MCDONALD",
+"tp": [],
+"v": []
+},
+"m:pattilabelle:somebodylovesyoubabyyouknowwhoitis": {
+"a": "Patti LaBelle",
+"d": "2026-12-22",
+"ids": [
+"ormnL7n-bPg"
+],
+"k": "pattilabelle",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 25881904,
+"song": true,
+"src": "ai",
+"sum": "A romantic pop-soul song in which the singer tells her beloved that she is smitten, devoted, and ready to give him all her love.",
+"t": "Patti LaBelle - Somebody Loves You Baby (You Know Who It Is) (Official Music Video)",
+"tp": [],
+"v": []
+},
+"m:pattilabelle:somewhereovertherainbow": {
+"a": "Patti LaBelle",
+"d": "2026-12-22",
+"ids": [
+"JdJ29N-stQw"
+],
+"k": "pattilabelle",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3121394,
+"song": true,
+"src": "ai",
+"sum": "A yearning song about dreaming of a place beyond the rainbow where troubles disappear and the singer is free to fly like the bluebirds.",
+"t": "Patti LaBelle - Somewhere Over the Rainbow (Official Music Video)",
+"tp": [],
+"v": []
+},
+"m:pattilabelle:therightkindalover": {
+"a": "Patti LaBelle",
+"d": "2026-12-22",
+"ids": [
+"4ieT8oeFMZ8"
+],
+"k": "pattilabelle",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3589780,
+"song": true,
+"src": "ai",
+"sum": "A woman celebrates her devoted, strong yet tender partner as the ideal match, thanking God for sending him into her life.",
+"t": "Patti LaBelle - The Right Kinda Lover (Official Music Video)",
+"tp": [
+"Thankfulness",
+"Family & Marriage"
+],
+"v": []
+},
+"m:pattilabelle:whenyoutalkaboutlove": {
+"a": "Patti LaBelle",
+"d": "2026-12-22",
+"ids": [
+"fLXtlyfC2Co"
+],
+"k": "pattilabelle",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1457569,
+"song": true,
+"src": "ai",
+"sum": "A playful R&B song where the singer quizzes her partner about love and insists that he should be thinking of her and giving love back.",
+"t": "Patti LaBelle - When You Talk About Love",
+"tp": [],
+"v": []
+},
 "m:paulanthonyland:cashgrabfreestylechristianhiphopartiststreetgospelrappingchristianrap": {
 "a": "Paul Anthony Land",
 "d": "2026-12-21",
@@ -1311920,6 +1317850,64 @@
 "tp": [],
 "v": []
 },
+"m:pauloneto:paulonetoeaquilatuapresencasejaimpactado": {
+"a": "Paulo Neto",
+"d": "2026-12-22",
+"ids": [
+"DabNQrLroN4"
+],
+"k": "pauloneto",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 5412729,
+"song": true,
+"src": "ai",
+"sum": "A prayer of longing for God's presence in private devotion, asking Jesus to heal hidden wounds and valuing his presence above money, friends, or any earthly treasure.",
+"t": "Paulo Neto e Áquila - Tua Presença | Seja Impactado!",
+"tp": [
+"Worship & Praise",
+"Healing",
+"Prayer",
+"Surrender"
+],
+"v": [
+{
+"book": "MAT",
+"chapter": 6,
+"to": 6,
+"verse": 6,
+"why": "The opening call to enter the room, close the door and meet God in secret echoes this teaching on private prayer."
+},
+{
+"book": "PSA",
+"chapter": 147,
+"to": 3,
+"verse": 3,
+"why": "The song says God sees and knows how to heal every wound, matching the God who heals the brokenhearted."
+},
+{
+"book": "PSA",
+"chapter": 16,
+"to": 11,
+"verse": 11,
+"why": "Desiring God's presence above everything reflects the fullness of joy found in his presence."
+},
+{
+"book": "ACT",
+"chapter": 3,
+"to": 6,
+"verse": 6,
+"why": "Wanting neither silver nor gold but only God's care echoes Peter's words about having no silver or gold."
+},
+{
+"book": "PSA",
+"chapter": 51,
+"to": 11,
+"verse": 11,
+"why": "The fear of losing God's presence parallels the plea not to be cast away from his presence."
+}
+]
+},
 "m:pauloneto:paulonetoebrunakarlaejesusaovivo": {
 "a": "Paulo Neto",
 "d": "2026-12-21",
@@ -1313656,6 +1319644,50 @@
 "t": "Paulo Neto | Vai Passar (Cover Pastor Lucas)",
 "tp": [],
 "v": []
+},
+"m:pauloneto:vocenaovaipararpaulonetoeclaytonqueiroz": {
+"a": "Paulo Neto",
+"d": "2026-12-22",
+"ids": [
+"P50O53u5oMc"
+],
+"k": "pauloneto",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 6240806,
+"song": true,
+"src": "ai",
+"sum": "An encouragement to keep going through hard times, trusting that Jesus has commanded the storm to calm, will bring you to the other side, and will use your desert as a testimony.",
+"t": "Você Não Vai Parar | Paulo Neto e Clayton Queiroz",
+"tp": [
+"Perseverance",
+"Hope",
+"Testimony",
+"Faithfulness of God"
+],
+"v": [
+{
+"book": "MRK",
+"chapter": 4,
+"to": 41,
+"verse": 35,
+"why": "The song retells Jesus calming the storm and telling the disciples to cross to the other side."
+},
+{
+"book": "MAT",
+"chapter": 8,
+"to": 27,
+"verse": 23,
+"why": "Jesus commands the sea to be calm while his followers are in the boat."
+},
+{
+"book": "2CO",
+"chapter": 1,
+"to": 4,
+"verse": 3,
+"why": "Your hardship becomes a testimony that comforts and lifts up others."
+}
+]
 },
 "m:pauloneto:voltafilhomeuaovivo": {
 "a": "Paulo Neto",
@@ -1368541,7 +1374573,7 @@
 "k": "princesaj",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1931,
+"sc": 1938,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -1382381,6 +1388413,206 @@
 "src": "nolyrics",
 "sum": "",
 "t": "Rawy Torres | Yo Soy El Que Soy (EPK)",
+"tp": [],
+"v": []
+},
+"m:raycharles:americathebeautiful": {
+"a": "Ray Charles",
+"d": "2026-12-22",
+"ids": [
+"2FXN1Z6Q004",
+"9ZYH8v42a2w"
+],
+"k": "raycharles",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2116478,
+"song": true,
+"src": "ai",
+"sum": "A patriotic hymn praising America's natural beauty and heroes, asking God to bless the nation with grace, purify its success, and crown it with brotherhood.",
+"t": "Ray Charles - America The Beautiful (Official Audio)",
+"tp": [
+"Thankfulness",
+"Grace",
+"Creation",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 33,
+"to": 12,
+"verse": 12,
+"why": "The song celebrates a nation under God's blessing, echoing the idea of a people favored by the Lord."
+},
+{
+"book": "MIC",
+"chapter": 6,
+"to": 8,
+"verse": 8,
+"why": "The plea for mercy and nobility over selfish gain reflects the call to act justly and love mercy."
+},
+{
+"book": "PSA",
+"chapter": 133,
+"to": 1,
+"verse": 1,
+"why": "The theme of brotherhood reflects the goodness of people living together in unity."
+}
+]
+},
+"m:raycharles:asongforyou": {
+"a": "Ray Charles",
+"d": "2026-12-22",
+"ids": [
+"cJom4uqpg2Q"
+],
+"k": "raycharles",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1927453,
+"song": true,
+"src": "ai",
+"sum": "A tender secular love song in which the singer offers a heartfelt song to a loved one, asking forgiveness and promising lasting devotion.",
+"t": "Ray Charles - A Song For You (Official Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:raycharles:georgiaonmymind": {
+"a": "Ray Charles",
+"d": "2026-12-22",
+"ids": [
+"ggGzE5KfCio"
+],
+"k": "raycharles",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 19035302,
+"song": true,
+"src": "ai",
+"sum": "A secular love song of longing for the state of Georgia, whose memory brings sweet dreams and a wish to return home.",
+"t": "Ray Charles - Georgia On My Mind (Official Video)",
+"tp": [],
+"v": []
+},
+"m:raycharles:georgiaonmymindlive": {
+"a": "Ray Charles",
+"d": "2026-12-22",
+"ids": [
+"qIp9TwSEgFg"
+],
+"k": "raycharles",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 16064799,
+"song": true,
+"src": "ai",
+"sum": "A secular classic about longing for the state of Georgia, where a sweet old melody keeps bringing the singer's thoughts back home.",
+"t": "Ray Charles - Georgia On My Mind (Live)",
+"tp": [],
+"v": []
+},
+"m:raycharles:hittheroadjack": {
+"a": "Ray Charles",
+"d": "2026-12-22",
+"ids": [
+"uSiHqxgE2d0"
+],
+"k": "raycharles",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 109108406,
+"song": true,
+"src": "ai",
+"sum": "A man is thrown out by his angry partner who scorns his lack of money, and he reluctantly packs up to leave.",
+"t": "Ray Charles - Hit The Road Jack (Official Lyrics Video)",
+"tp": [],
+"v": []
+},
+"m:raycharles:icantstoplovingyou": {
+"a": "Ray Charles",
+"d": "2026-12-22",
+"ids": [
+"H61YWtExfS0"
+],
+"k": "raycharles",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 7768535,
+"song": true,
+"src": "ai",
+"sum": "A secular love ballad about a man who cannot move on from a lost relationship and lives in memories of happier days.",
+"t": "Ray Charles | I Can't Stop Loving You (Visualizer)",
+"tp": [],
+"v": []
+},
+"m:raycharles:icantstoplovingyouliveatmontreux1997": {
+"a": "Ray Charles",
+"d": "2026-12-22",
+"ids": [
+"HsP1vEfM9do"
+],
+"k": "raycharles",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3473045,
+"song": true,
+"src": "ai",
+"sum": "A secular love song about someone who cannot move on from a lost love and lives in memories of past happiness.",
+"t": "Ray Charles, The Raelettes - I Can't Stop Loving You (Live at Montreux 1997)",
+"tp": [
+"Grief & Loss"
+],
+"v": []
+},
+"m:raycharles:messaroundlive": {
+"a": "Ray Charles",
+"d": "2026-12-22",
+"ids": [
+"tk_xapZSO6g"
+],
+"k": "raycharles",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1855336,
+"song": true,
+"src": "ai",
+"sum": "A lively secular R&B dance number about a party with a jumping band, boogie-woogie, and everyone doing a dance called the mess around.",
+"t": "Ray Charles - Mess Around (Live)",
+"tp": [],
+"v": []
+},
+"m:raycharles:songforyouliveatmontreux1997": {
+"a": "Ray Charles",
+"d": "2026-12-22",
+"ids": [
+"CzAkTrDiXxg"
+],
+"k": "raycharles",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 12404634,
+"song": true,
+"src": "ai",
+"sum": "A secular love ballad in which a performer, alone with his beloved, apologizes for past hurts and offers a heartfelt song as his love.",
+"t": "Ray Charles - Song For You (Live at Montreux 1997)",
+"tp": [],
+"v": []
+},
+"m:raycharles:unchainmyheart": {
+"a": "Ray Charles",
+"d": "2026-12-22",
+"ids": [
+"PVA1SguDM-g"
+],
+"k": "raycharles",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2436283,
+"song": true,
+"src": "ai",
+"sum": "A man pleads with an uncaring lover to release him from her hold, since he feels trapped under her spell and ignored.",
+"t": "Ray Charles - Unchain My Heart (Official Lyric Video)",
 "tp": [],
 "v": []
 },
@@ -1442338,6 +1448570,64 @@
 "tp": [],
 "v": []
 },
+"m:robinmark:daysofelijah": {
+"a": "Robin Mark",
+"d": "2026-12-22",
+"ids": [
+"ca9LnzJnpjQ"
+],
+"k": "robinmark",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 40576496,
+"song": true,
+"src": "ai",
+"sum": "A declaration that God is moving in this generation like in the days of the prophets, with a harvest underway and Jesus returning in glory.",
+"t": "Robin Mark - Days of Elijah (Official Lyric Video)",
+"tp": [
+"The Return of Jesus",
+"Revival",
+"Evangelism & Mission",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 40,
+"to": 5,
+"verse": 3,
+"why": "The voice crying in the desert to prepare the way of the Lord is drawn from this passage."
+},
+{
+"book": "EZK",
+"chapter": 37,
+"to": 8,
+"verse": 1,
+"why": "The dry bones becoming flesh retells Ezekiel's vision of the valley of dry bones."
+},
+{
+"book": "REV",
+"chapter": 1,
+"to": 7,
+"verse": 7,
+"why": "The picture of Jesus coming on the clouds echoes this verse about His return."
+},
+{
+"book": "LEV",
+"chapter": 25,
+"to": 13,
+"verse": 8,
+"why": "The year of jubilee refers to the liberation year described here."
+},
+{
+"book": "JHN",
+"chapter": 4,
+"to": 38,
+"verse": 35,
+"why": "Fields white for harvest and laborers come from Jesus' teaching to His disciples."
+}
+]
+},
 "m:robinmark:palacequartettrobinmarklangersamstagchur": {
 "a": "Robin Mark",
 "d": "2026-12-21",
@@ -1443057,6 +1449347,49 @@
 "t": "Only One - Yellowcard - Final Fantasy",
 "tp": [],
 "v": []
+},
+"m:rocketsummer:doyoufeel": {
+"a": "The Rocket Summer",
+"d": "2026-12-22",
+"ids": [
+"mrP9SrMJ00c"
+],
+"k": "rocketsummer",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1354449,
+"song": true,
+"src": "ai",
+"sum": "A reflective song confronting apathy and self-absorption, asking whether we truly feel the world's suffering or let our own concerns and empty talk keep us from acting.",
+"t": "The Rocket Summer - Do You Feel",
+"tp": [
+"Justice & the Poor",
+"Repentance",
+"Evangelism & Mission"
+],
+"v": [
+{
+"book": "JAS",
+"chapter": 2,
+"to": 17,
+"verse": 15,
+"why": "Challenges words without action toward those in need, like the song's critique of lip service."
+},
+{
+"book": "1JN",
+"chapter": 3,
+"to": 18,
+"verse": 17,
+"why": "Asks how love remains in someone who ignores another's need, matching the song's question about feeling the world's pain."
+},
+{
+"book": "ROM",
+"chapter": 8,
+"to": 22,
+"verse": 22,
+"why": "Speaks of creation groaning, echoing the weight of the world singing in sorrow."
+}
+]
 },
 "m:rodericklevievans:firstclassdiscipleship1": {
 "a": "Roderick Levi Evans",
@@ -1472580,6 +1478913,168 @@
 "why": "The plea for God to see the heart and lead the way matches the closing request for guidance."
 }
 ]
+},
+"m:samcooke:achangeisgonnacome": {
+"a": "Sam Cooke",
+"d": "2026-12-22",
+"ids": [
+"wEBlaMOmKV4"
+],
+"k": "samcooke",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 99833267,
+"song": true,
+"src": "ai",
+"sum": "A weary singer reflects on a hard life marked by racial injustice and rejection, yet holds onto hope that a better day will eventually arrive.",
+"t": "Sam Cooke - A Change Is Gonna Come (Official Lyric Video)",
+"tp": [
+"Hope",
+"Suffering & Trials",
+"Justice & the Poor",
+"Perseverance"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 30,
+"to": 5,
+"verse": 5,
+"why": "Hardship lasts for a season and is followed by a coming morning of relief, much like the song's expectation of change."
+},
+{
+"book": "GAL",
+"chapter": 6,
+"to": 9,
+"verse": 9,
+"why": "The song's resolve to carry on through a long wait echoes the call not to grow weary while waiting for the right time."
+}
+]
+},
+"m:samcooke:anothersaturdaynight": {
+"a": "Sam Cooke",
+"d": "2026-12-22",
+"ids": [
+"0O8m0mMDpHw"
+],
+"k": "samcooke",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 10536895,
+"song": true,
+"src": "ai",
+"sum": "A lonely man with money in his pocket and no one to spend the weekend with laments being new in town and without a date.",
+"t": "Sam Cooke - Another Saturday Night (Official Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:samcooke:bringitonhometome": {
+"a": "Sam Cooke",
+"d": "2026-12-22",
+"ids": [
+"g3ncYwtsQWY"
+],
+"k": "samcooke",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 11368637,
+"song": true,
+"src": "ai",
+"sum": "A man pleads with his lover to return, admits he was wrong to laugh when she left, and offers devotion and forgiveness.",
+"t": "Sam Cooke - Bring It On Home to Me (Official Audio)",
+"tp": [],
+"v": []
+},
+"m:samcooke:goodtimes": {
+"a": "Sam Cooke",
+"d": "2026-12-22",
+"ids": [
+"TYoQWcb3SGg"
+],
+"k": "samcooke",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3468518,
+"song": true,
+"src": "ai",
+"sum": "A lively secular party song urging everyone to stay out all night, ignore the clock, and enjoy the moment together.",
+"t": "Sam Cooke - Good Times (Lyric Video)",
+"tp": [
+"Celebration"
+],
+"v": []
+},
+"m:samcooke:somebodyeasemytroublinmind": {
+"a": "Sam Cooke",
+"d": "2026-12-22",
+"ids": [
+"EYjQ40IiS-g"
+],
+"k": "samcooke",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2564531,
+"song": true,
+"src": "ai",
+"sum": "A weary singer longs for someone to listen, offer comfort, and calm his worried mind, hoping that sharing burdens will make troubles fly away.",
+"t": "Sam Cooke - (Somebody) Ease My Troublin' Mind (Official Lyric Video)",
+"tp": [
+"Comfort",
+"Fear & Anxiety",
+"Suffering & Trials"
+],
+"v": []
+},
+"m:samcooke:thatswhereitsat": {
+"a": "Sam Cooke",
+"d": "2026-12-22",
+"ids": [
+"z1q9OzZq4tM"
+],
+"k": "samcooke",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1910482,
+"song": true,
+"src": "ai",
+"sum": "A romantic soul song about the thrill of being close to someone you love in a quiet, dimly lit moment, wishing it would last.",
+"t": "Sam Cooke - That’s Where It’s At (Official Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:samcooke:whatawonderfulworld": {
+"a": "Sam Cooke",
+"d": "2026-12-22",
+"ids": [
+"R4GLAKEjU4w"
+],
+"k": "samcooke",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 44789647,
+"song": true,
+"src": "ai",
+"sum": "A humble romantic pop song where the singer admits he knows little about school subjects but is sure of his love and hopes it is returned.",
+"t": "Sam Cooke - What A Wonderful World (Official Lyric Video)",
+"tp": [],
+"v": []
+},
+"m:samcooke:yousendme": {
+"a": "Sam Cooke",
+"d": "2026-12-22",
+"ids": [
+"_y3VnMm53pc"
+],
+"k": "samcooke",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 4016096,
+"song": true,
+"src": "ai",
+"sum": "A secular love song in which the singer tells his sweetheart how she thrills him and that his feelings have lasted, so he wants to marry her.",
+"t": "Sam Cooke - Sam Cooke – You Send Me (Official Lyric Video)",
+"tp": [],
+"v": []
 },
 "m:sammieokposo:addicted": {
 "a": "Sammie Okposo",
@@ -1502218,7 +1508713,7 @@
 "k": "sethcondrey",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1541,
+"sc": 1353,
 "song": true,
 "src": "ai",
 "sum": "Silent night, holy night: Christ the Savior is born; shepherds quake at the sight.",
@@ -1519606,7 +1526101,7 @@
 "k": "shobaraka",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1883,
+"sc": 1886,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -1547982,6 +1554477,384 @@
 "to": 11,
 "verse": 7,
 "why": "It voices the psalm's warning not to harden hearts as at Meribah."
+}
+]
+},
+"m:sonsofsunday:exchange": {
+"a": "Sons of Sunday",
+"d": "2026-12-22",
+"ids": [
+"qJy9Skh9Qt0"
+],
+"k": "sonsofsunday",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3573444,
+"song": true,
+"src": "ai",
+"sum": "A celebration of the great exchange at the cross, where Jesus took our blame and shame and gave us riches, beauty and victory.",
+"t": "Exchange | Sons Of Sunday",
+"tp": [
+"The Cross",
+"Grace",
+"The Blood of Jesus",
+"Redemption"
+],
+"v": [
+{
+"book": "ISA",
+"chapter": 61,
+"to": 3,
+"verse": 3,
+"why": "Beauty in place of ashes is the source of the exchange imagery in the verses."
+},
+{
+"book": "2CO",
+"chapter": 5,
+"to": 21,
+"verse": 21,
+"why": "Jesus takes our sin and blame and gives us righteousness in return."
+},
+{
+"book": "2CO",
+"chapter": 8,
+"to": 9,
+"verse": 9,
+"why": "Christ became poor so that we might become rich, echoed in riches for rags."
+},
+{
+"book": "ISA",
+"chapter": 53,
+"to": 6,
+"verse": 4,
+"why": "The Savior bears our guilt and suffering in our place at the cross."
+},
+{
+"book": "HEB",
+"chapter": 12,
+"to": 2,
+"verse": 2,
+"why": "Jesus endured the cross and despised its shame, matching the shame lost to his love."
+}
+]
+},
+"m:sonsofsunday:goddid": {
+"a": "Sons of Sunday",
+"d": "2026-12-22",
+"ids": [
+"ZrhhYWU6BGE"
+],
+"k": "sonsofsunday",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 6093213,
+"song": true,
+"src": "ai",
+"sum": "A testimony anthem crediting God for rescuing, healing, and freeing His people, answering each question with thanks for what He has done.",
+"t": "GOD DID! | Sons Of Sunday",
+"tp": [
+"Testimony",
+"Thankfulness",
+"Deliverance & Freedom",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 40,
+"to": 3,
+"verse": 1,
+"why": "Being lifted out of the pit and given a new song matches the song's rescue testimony."
+},
+{
+"book": "ACT",
+"chapter": 16,
+"to": 26,
+"verse": 25,
+"why": "Prison doors opening by God's power echoes the question about who opened them."
+},
+{
+"book": "EXO",
+"chapter": 14,
+"to": 28,
+"verse": 21,
+"why": "The dried-up ocean floor recalls God parting the sea for Israel."
+},
+{
+"book": "PSA",
+"chapter": 103,
+"to": 4,
+"verse": 2,
+"why": "Praising God for forgiving, healing, and redeeming from the pit parallels the song's thanks."
+},
+{
+"book": "EPH",
+"chapter": 2,
+"to": 6,
+"verse": 4,
+"why": "Being raised from spiritual death by God's love fits the line about being raised."
+}
+]
+},
+"m:sonsofsunday:higherthani": {
+"a": "Sons of Sunday",
+"d": "2026-12-22",
+"ids": [
+"xPkg_vW4yE0"
+],
+"k": "sonsofsunday",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 1633772,
+"song": true,
+"src": "ai",
+"sum": "A plea for God to guide the overwhelmed, doubting and sinful believer to a refuge stronger and wiser than himself, the only one worth running to.",
+"t": "Higher Than I | Sons Of Sunday",
+"tp": [
+"Trust",
+"Doubt & Questions",
+"Strength",
+"Prayer"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 61,
+"to": 3,
+"verse": 2,
+"why": "The prayer to be led to a rock higher than the singer comes directly from this psalm of an overwhelmed heart."
+},
+{
+"book": "JHN",
+"chapter": 6,
+"to": 69,
+"verse": 68,
+"why": "The question of who else to run to echoes Peter's reply when asked if the disciples would leave."
+},
+{
+"book": "ISA",
+"chapter": 55,
+"to": 9,
+"verse": 8,
+"why": "God being wiser and higher than the singer reflects His thoughts and ways being higher than ours."
+}
+]
+},
+"m:sonsofsunday:holyghost": {
+"a": "Sons of Sunday",
+"d": "2026-12-22",
+"ids": [
+"KeZaADiRHVI"
+],
+"k": "sonsofsunday",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2159579,
+"song": true,
+"src": "ai",
+"sum": "A high-energy celebration of being filled with the Holy Spirit, tying Pentecost's Upper Room to Moses meeting God at the burning bush and confronting Pharaoh.",
+"t": "HOLYGHOST | Sons Of Sunday",
+"tp": [
+"Holy Spirit",
+"Celebration",
+"Revival",
+"Deliverance & Freedom"
+],
+"v": [
+{
+"book": "ACT",
+"chapter": 2,
+"to": 4,
+"verse": 1,
+"why": "The Upper Room scene where believers are filled with the Spirit and mistaken for being drunk on wine."
+},
+{
+"book": "EXO",
+"chapter": 3,
+"to": 6,
+"verse": 1,
+"why": "Retells God calling Moses from a bush that burned without being consumed, on holy ground."
+},
+{
+"book": "EXO",
+"chapter": 8,
+"to": 4,
+"verse": 1,
+"why": "References the plague of frogs and the demand for Pharaoh to let God's people go."
+},
+{
+"book": "ACT",
+"chapter": 2,
+"to": 15,
+"verse": 13,
+"why": "The crowd's accusation of new wine is answered, matching the line that it isn't wine."
+}
+]
+},
+"m:sonsofsunday:ilookedup": {
+"a": "Sons of Sunday",
+"d": "2026-12-22",
+"ids": [
+"spAibihiiLI"
+],
+"k": "sonsofsunday",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 4930619,
+"song": true,
+"src": "ai",
+"sum": "A personal testimony of hitting rock bottom in despair and addiction recovery, then looking up and finding God rescuing and lifting the singer out.",
+"t": "I Looked Up | Sons Of Sunday",
+"tp": [
+"Testimony",
+"Deliverance & Freedom",
+"Depression & Mental Health",
+"Faithfulness of God"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 40,
+"to": 3,
+"verse": 1,
+"why": "God hears the cry from the pit, lifts the singer out, and gives a new song, matching the rescue story."
+},
+{
+"book": "PSA",
+"chapter": 121,
+"to": 2,
+"verse": 1,
+"why": "Looking up for help from the Lord is the song's central image."
+},
+{
+"book": "PSA",
+"chapter": 34,
+"to": 18,
+"verse": 17,
+"why": "The Lord is near to the brokenhearted and rescues those who cry out to Him."
+},
+{
+"book": "MAT",
+"chapter": 4,
+"to": 2,
+"verse": 1,
+"why": "The forty days in the wilderness is referenced as a picture of the singer's own season of struggle."
+},
+{
+"book": "ROM",
+"chapter": 10,
+"to": 13,
+"verse": 13,
+"why": "Calling on the name of the Lord in desperation and being rescued echoes this promise."
+}
+]
+},
+"m:sonsofsunday:onemoreday": {
+"a": "Sons of Sunday",
+"d": "2026-12-22",
+"ids": [
+"x352fBdYGZk"
+],
+"k": "sonsofsunday",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 19421906,
+"song": true,
+"src": "ai",
+"sum": "A grateful testimony thanking Jesus for sustaining the singer through dark nights and attacks, giving another day to praise Him and testify of His grace.",
+"t": "One More Day | Sons Of Sunday",
+"tp": [
+"Thankfulness",
+"Grace",
+"Testimony",
+"Worship & Praise"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 118,
+"to": 24,
+"verse": 24,
+"why": "Gratitude and rejoicing for the day the Lord has given echoes this verse."
+},
+{
+"book": "EPH",
+"chapter": 2,
+"to": 9,
+"verse": 8,
+"why": "The singer, a sinner healed by grace, reflects salvation by grace."
+},
+{
+"book": "PSA",
+"chapter": 30,
+"to": 5,
+"verse": 5,
+"why": "Surviving a night of despair and seeing the morning matches weeping lasting for a night, joy at dawn."
+},
+{
+"book": "GEN",
+"chapter": 17,
+"to": 1,
+"verse": 1,
+"why": "The song calls God by the name El Shaddai, who was present in trouble."
+},
+{
+"book": "JHN",
+"chapter": 9,
+"to": 25,
+"verse": 25,
+"why": "The closing lines about once being blind but now seeing reflect this testimony."
+}
+]
+},
+"m:sonsofsunday:runninwithangels": {
+"a": "Sons of Sunday",
+"d": "2026-12-22",
+"ids": [
+"j9MwJYnq5oM"
+],
+"k": "sonsofsunday",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 2511739,
+"song": true,
+"src": "ai",
+"sum": "A confident anthem about trusting God's power to part seas, open prison doors and finish what He started, so believers can face enemies unafraid.",
+"t": "Runnin With Angels | Sons Of Sunday",
+"tp": [
+"Faithfulness of God",
+"Spiritual Warfare",
+"Trust",
+"Deliverance & Freedom"
+],
+"v": [
+{
+"book": "PHP",
+"chapter": 1,
+"to": 6,
+"verse": 6,
+"why": "The repeated line about God finishing what He started echoes Paul's confidence that God completes His work."
+},
+{
+"book": "EXO",
+"chapter": 14,
+"to": 28,
+"verse": 21,
+"why": "The line about God splitting the seas recalls the Red Sea crossing, with chariots pursuing Israel."
+},
+{
+"book": "ACT",
+"chapter": 16,
+"to": 26,
+"verse": 25,
+"why": "Prison becoming a place of freedom recalls Paul and Silas being released by God."
+},
+{
+"book": "PSA",
+"chapter": 91,
+"to": 13,
+"verse": 11,
+"why": "Angels accompanying believers while enemies are trampled underfoot parallels this promise of protection."
 }
 ]
 },
@@ -1622574,7 +1629447,7 @@
 "k": "takesurezamarncube",
 "ly": 0,
 "m": "claude-in-thread",
-"sc": 1951,
+"sc": 1953,
 "song": true,
 "src": "ai",
 "sum": "",
@@ -1633057,6 +1639930,50 @@
 "to": 39,
 "verse": 38,
 "why": "Assurance of unfailing, unconditional love matches Paul's promise that nothing separates us from God's love."
+}
+]
+},
+"m:tashacobbsleonard:imgettingready": {
+"a": "Tasha Cobbs Leonard",
+"d": "2026-12-22",
+"ids": [
+"t33El1ADYhw"
+],
+"k": "tashacobbsleonard",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 18319553,
+"song": true,
+"src": "ai",
+"sum": "A joyful declaration of expectancy that God is about to bring unseen blessings, victory over defeat, and overflow into the singer's life.",
+"t": "Tasha Cobbs Leonard - I'm Getting Ready ft. Nicki Minaj (Official Audio)",
+"tp": [
+"Celebration",
+"Hope",
+"Faithfulness of God",
+"Provision"
+],
+"v": [
+{
+"book": "1CO",
+"chapter": 2,
+"to": 9,
+"verse": 9,
+"why": "The opening lines echo the idea of blessings eyes haven't seen and ears haven't heard."
+},
+{
+"book": "ISA",
+"chapter": 43,
+"to": 19,
+"verse": 18,
+"why": "The line about God doing a new thing draws on this promise of a new work."
+},
+{
+"book": "EPH",
+"chapter": 3,
+"to": 20,
+"verse": 20,
+"why": "Asking God to blow the mind with more than imagined reflects God doing abundantly beyond what we ask."
 }
 ]
 },
@@ -1656294,7 +1663211,7 @@
 "v": []
 },
 "m:tgd:tgdikubabadachmarioczyjuzwieszmarydidyouknow": {
-"a": "TGD",
+"a": "TGD - Trzecia Godzina Dnia",
 "d": "2026-12-21",
 "ids": [
 "LFhTMa8dav4"
@@ -1656352,7 +1663269,7 @@
 ]
 },
 "m:tgd:tgdinatalianiemenniebyomiejscadziwnyjesttenswiat": {
-"a": "TGD",
+"a": "TGD - Trzecia Godzina Dnia",
 "d": "2026-12-21",
 "ids": [
 "VcxmAgnq2WQ"
@@ -1803888,6 +1810805,23 @@
 "tp": [],
 "v": []
 },
+"m:whosoeversouth:downinthewoods": {
+"a": "Whosoever South",
+"d": "2026-12-22",
+"ids": [
+"8qd70alKIsE"
+],
+"k": "whosoeversouth",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 3191085,
+"song": true,
+"src": "ai",
+"sum": "A lighthearted country party song about riding big-wheeled four-wheel-drive trucks through the woods, with dance-along calls to join the fun.",
+"t": "Whosoever South - Down In The Woods ( OFFICIAL MUSIC VIDEO )",
+"tp": [],
+"v": []
+},
 "m:whosoeversouth:tilthedayidie": {
 "a": "Whosoever South",
 "d": "2026-12-22",
@@ -1809091,6 +1816025,64 @@
 "t": "Worship House - Ndzi Tlakusela  (Live in Joburg) (OFFICIAL VIDEO)",
 "tp": [],
 "v": []
+},
+"m:worshiphouse:ngiyamaziujesu": {
+"a": "Worship House",
+"d": "2026-12-22",
+"ids": [
+"M2WR3caKawQ"
+],
+"k": "worshiphouse",
+"ly": 1,
+"m": "claude-sonnet-5-5",
+"sc": 5281627,
+"song": true,
+"src": "ai",
+"sum": "A Zulu declaration of knowing Jesus as Redeemer, celebrating joy in his presence, his name as a refuge, and his watchful, never-leaving care forever.",
+"t": "Worship House - Ngiyamazi u Jesu  (Official Video)",
+"tp": [
+"Faithfulness of God",
+"Trust",
+"Joy",
+"The Name of Jesus"
+],
+"v": [
+{
+"book": "PSA",
+"chapter": 121,
+"to": 4,
+"verse": 3,
+"why": "The line about him never sleeping or slumbering echoes the Lord who keeps watch over his people."
+},
+{
+"book": "PRO",
+"chapter": 18,
+"to": 10,
+"verse": 10,
+"why": "His name being a refuge reflects the name of the Lord as a strong tower."
+},
+{
+"book": "PSA",
+"chapter": 16,
+"to": 11,
+"verse": 11,
+"why": "Joy and wonder in his presence echo fullness of joy in God's presence."
+},
+{
+"book": "HEB",
+"chapter": 13,
+"to": 5,
+"verse": 5,
+"why": "The promise that he will not forsake us and stays with us forever matches this assurance."
+},
+{
+"book": "JOB",
+"chapter": 19,
+"to": 25,
+"verse": 25,
+"why": "Declaring I know my Redeemer parallels Job's confession of a living Redeemer."
+}
+]
 },
 "m:worshiphouse:sarafinafreedomiscoming": {
 "a": "Worship House",
