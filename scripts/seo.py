@@ -32,7 +32,7 @@ RESERVED = {"seo", "app", "p", "artists", "disco", "videos", "brand", "beta", "r
             "events", "news", "song", "songs", "artist", "album", "albums", "search", "about", "contact", "submit", "promote",
             "account", "torchbearer", "feed", "tip", "videos", "lyrics", "shorts", "producers", "rising", "new", "pulse",
             "buzz", "podcasts", "versus", "compare", "admin", "index", "sitemap", "robots", "llms", "favicon", "manifest",
-            "checkout", "campaign", "countries", "insight", "thanks", "symbols", "churchsongs", "topic", "home", "api", "cdn-cgi"}
+            "checkout", "campaign", "countries", "insight", "thanks", "symbols", "churchsongs", "topic", "home", "api", "cdn-cgi", "privacy", "terms"}
 VERSION_TAGS = ["live", "acoustic", "remix", "radio-edit", "extended", "reprise", "instrumental", "lyric", "visualizer",
                 "spanish", "espanol", "piano", "demo", "cover", "audio", "performance", "session", "medley", "karaoke"]
 
