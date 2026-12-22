@@ -1,10 +1,11 @@
 // Stripe over plain HTTPS, no package. Plans map to price ids kept in Cloudflare (STRIPE_PRICE_FAN_M and so on).
 import { hmac, same } from "./members.js";
+const VERSION = "2025-03-31.basil"; // the oldest version that knows managed_payments
 export const PLANS = { fan_m: 1, fan_y: 1, pro_m: 2, pro_y: 2, team_m: 3, team_y: 3 };
 export const priceOf = (env, plan) => PLANS[plan] ? env["STRIPE_PRICE_" + plan.toUpperCase()] || "" : "";
 export const planOf = (env, price) => Object.keys(PLANS).find(p => price && priceOf(env, p) === price) || "";
 export async function stripe(env, path, form) {
-  const r = await fetch("https://api.stripe.com/v1/" + path, { method: form ? "POST" : "GET", headers: { authorization: "Bearer " + env.STRIPE_SECRET_KEY, ...(form ? { "content-type": "application/x-www-form-urlencoded" } : {}) }, body: form ? new URLSearchParams(form).toString() : undefined });
+  const r = await fetch("https://api.stripe.com/v1/" + path, { method: form ? "POST" : "GET", headers: { authorization: "Bearer " + env.STRIPE_SECRET_KEY, "stripe-version": VERSION, ...(form ? { "content-type": "application/x-www-form-urlencoded" } : {}) }, body: form ? new URLSearchParams(form).toString() : undefined });
   const j = await r.json().catch(() => ({}));
   if (!r.ok) throw new Error("stripe " + r.status + " " + ((j.error || {}).code || ""));
   return j;

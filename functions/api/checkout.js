@@ -12,7 +12,7 @@ export async function onRequestPost({ request, env }) {
     const row = (await db(env, `memberships?user_id=eq.${u.id}&select=status,customer_id`))[0];
     if (row && row.customer_id && (plan === "manage" || alive(row.status))) return json({ url: (await stripe(env, "billing_portal/sessions", { customer: row.customer_id, return_url: HOME + "#pro" })).url });
     if (plan === "manage") return json({ error: "no membership" }, 404);
-    const s = await stripe(env, "checkout/sessions", { mode: "subscription", "line_items[0][price]": priceOf(env, plan), "line_items[0][quantity]": "1", client_reference_id: u.id, "metadata[uid]": u.id, "subscription_data[metadata][uid]": u.id, ...(row && row.customer_id ? { customer: row.customer_id } : u.email ? { customer_email: u.email } : {}), allow_promotion_codes: "true", success_url: HOME + "?member=1#perks", cancel_url: HOME + "#pro" });
+    const s = await stripe(env, "checkout/sessions", { mode: "subscription", "line_items[0][price]": priceOf(env, plan), "line_items[0][quantity]": "1", client_reference_id: u.id, "metadata[uid]": u.id, "subscription_data[metadata][uid]": u.id, ...(row && row.customer_id ? { customer: row.customer_id } : u.email ? { customer_email: u.email } : {}), allow_promotion_codes: "true", ...(env.STRIPE_MANAGED === "1" ? { "managed_payments[enabled]": "true" } : {}), success_url: HOME + "?member=1#perks", cancel_url: HOME + "#pro" });
     return json({ url: s.url });
   } catch (e) { console.log(e.message); return json({ error: "try again" }, 502); }
 }
