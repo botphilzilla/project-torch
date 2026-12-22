@@ -13,7 +13,7 @@ const same = (a, b) => { let d = a.length ^ b.length; for (let i = 0; i < a.leng
 const valid = async t => /^[0-9a-f]{64}$/.test(t) && same(hex(await crypto.subtle.digest("SHA-256", utf(t))), CHECK);
 const page = bad => new Response(`<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>TORCH V2 preview</title><style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0F172A;color:#F8FAFC;font:17px/1.5 system-ui,sans-serif}form{width:min(88vw,380px)}h1{font-size:30px;margin:0 0 6px}p{color:#C3CCDA;margin:0 0 20px}input,button{box-sizing:border-box;width:100%;height:50px;border-radius:10px;font:inherit;padding:0 14px}input{border:1px solid #475569;background:#0B1222;color:#fff;margin-bottom:12px}button{border:0;background:linear-gradient(90deg,#FF3366,#FF6600,#FFB800);color:#0F172A;font-weight:700;cursor:pointer}b{color:#FF8FA8}</style><form method="post" action="/__preview"><h1>TORCH V2 preview</h1><p>${bad ? "<b>That passphrase didn't match.</b> Check it and try again." : "Private preview. Enter the passphrase to look around."}</p><input name="p" type="password" autocomplete="current-password" aria-label="Passphrase" placeholder="Passphrase" autofocus required><button>Open the Preview</button></form></html>`, { status: 401, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
 
-export async function onRequest({ request, next }) {
+export async function onRequest({ request, next, data }) {
   const url = new URL(request.url);
   if (url.pathname === "/__preview" && request.method === "POST") {
     const f = await request.formData().catch(() => null), p = String((f && f.get("p")) || "").trim();
@@ -23,6 +23,7 @@ export async function onRequest({ request, next }) {
   }
   const m = (request.headers.get("cookie") || "").match(/(?:^|;\s*)torch_preview=([^;]+)/);
   if (!m || !await valid(m[1])) return page(false);
+  data.preview = true; // opens every tier's files (server/members.js gate); the live site never has this file
   const r = await next(), o = new Response(r.body, r);
   o.headers.set("x-robots-tag", "noindex");
   // shared caches must not keep a copy that skips the lock

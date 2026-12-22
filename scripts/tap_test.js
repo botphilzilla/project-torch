@@ -84,7 +84,7 @@ const floating = p => p.evaluate(() => [...document.querySelectorAll('body *')].
     await p.evaluate(() => { location.hash = '#archive' }); await p.waitForSelector('#adl .adc', { timeout: 6000 }).catch(() => {});
     { const count = () => p.evaluate(() => document.querySelectorAll('#adl .adc').length), was = await count(); if (await p.evaluate(() => !!document.querySelector('#adl [data-more]'))) await tap(p, '#adl [data-more]'); const now = await count(); check('Archive Drop: Show More adds pieces', was > 0 && (now > was || was < 24), was + ' to ' + now); }
     await tap(p, '#v2pvb [data-pm]'); check('tap the Preview pill opens the bar', await p.evaluate(() => document.querySelector('#v2pvb').dataset.min === '0'));
-    await tap(p, '#v2pvb [data-pf="1"]'); check('tap Torch Premium turns Pro on', await p.evaluate(() => V2.pro()));
+    for (const [i, n] of [[1, 'Torchbearer'], [3, 'Team'], [2, 'Pro']]) { await tap(p, `#v2pvb [data-pf="${i}"]`); check(`tap ${n} in the preview bar`, await p.evaluate(() => V2.tier()) === i) }
     /* the bar must keep the same buttons while its speed readings change (a swap mid-tap makes iPhones drop the tap) */
     check('Preview bar keeps its buttons while readings update', await p.evaluate(async () => { const x = document.querySelector('#v2pvb [data-pm]'); await new Promise(r => setTimeout(r, 3400)); return x.isConnected }));
     check('no script errors or missing files', !p.errors.length, p.errors.slice(0, 4).join(' | '));

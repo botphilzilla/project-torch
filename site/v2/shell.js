@@ -26,7 +26,7 @@ const V2 = window.V2 = {
   /* ---- Membership: 0 Free, 1 Torchbearer, 2 Pro, 3 Team. Preview hosts: a switch on this device. Live: what /api/entitle answered
      for the signed-in member (v2/members.js), 0 until then. The page only decides what to draw. The member files in d/m1 and d/m2 are
      guarded by Cloudflare itself (functions/d). NEED says which tier opens what; the words live in v2/gate.js. Paying never changes a rank. ---- */
-  SALE: false, // go-live switch, also set in the head of index.html: true shows prices and checkout on the live site (docs/memberships.md)
+  SALE: false, // the go-live switch: true shows prices, checkout and member sign-in on the live site (steps in docs/memberships.md)
   preview: /\.torchcharts\.pages\.dev$|^localhost$|^127\.|^\[::1\]/.test(location.hostname),
   TIERS: ['Free', 'Torchbearer', 'Pro', 'Team'],
   NEED: { radar: 1, countdown: 1, compare: 1, deep: 1, birthday: 1, first: 1, perks: 1, drop: 1, radar50: 2, countdown50: 2, compare4: 2, why: 2, insights: 2, workspace: 2, onesheet: 2, pew: 2, smap: 2, pro: 2, team: 3 },
@@ -87,7 +87,9 @@ const V2 = window.V2 = {
     if (h === 'degrees') return go('degrees'); return false },
   needs(v) { return V2.LISTS.includes(v) ? ['people', 'av'].filter(n => !TX.haveX(n)).map(n => TX.loadX(n)) : v === 'songs' || v === 'artists' ? (TX.haveC(TX.st.p, TX.st.r, TX.st.g) ? [] : [TX.loadC(TX.st.p, TX.st.r, TX.st.g)]) : [] },
   boot() { for (const v in V2.LAZY) V2.views[v] = () => lazyView(v); V2.views.songs = () => chart('songs'); V2.views.artists = () => chart('artists'); V2.views.notfound = notfound; V2.views.pulse = insights;
-    document.documentElement.style.setProperty('--topH', (($('.top') || {}).offsetHeight || 66) + 'px'); V2.topbar(); V2.dress(); if (!V2.preview && V2.SALE && localStorage.getItem('torch-member')) V2.load('members').then(m => m.check()).catch(() => {});
+    document.documentElement.style.setProperty('--topH', (($('.top') || {}).offsetHeight || 66) + 'px'); 
+    if (V2.SALE && !V2.preview) { document.documentElement.classList.add('sell'); const c = LS('torch-member', null); V2.ent = c && Date.now() - c.at < 432e5 ? c.t : 0; let on = !!c || /[?&]member=1/.test(location.search); try { on = on || Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)) } catch (_) {} if (on) setTimeout(() => V2.load('members').then(m => m.check()).catch(() => {}), 1500) }
+    V2.topbar(); V2.dress();
     if (V2.preview) { const go = () => V2.load('preview').then(m => m.start()).catch(() => {}); document.readyState === 'complete' ? go() : addEventListener('load', go) } },
   topbar() { const n = V2.watch().length; $$('.v2wn').forEach(b => { b.hidden = !n; b.textContent = n > 99 ? '99+' : n }); const g = $('#v2gopro'); if (g) g.textContent = V2.pro() ? V2.TIERS[V2.tier()] + ' is on' : V2.fan() ? 'Torchbearer' : 'Go Pro' },
 

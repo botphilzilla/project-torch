@@ -1,0 +1,18 @@
+// POST { plan: "pro_m" } with the signed-in person's token -> { url } of a Stripe Checkout page.
+// Someone who already has a membership gets the billing page instead, so nobody is charged twice.
+import { json, user, db } from "../../server/members.js";
+import { stripe, priceOf, PLANS, alive } from "../../server/stripe.js";
+const HOME = "https://torchcharts.com/";
+export async function onRequestPost({ request, env }) {
+  const plan = String((await request.json().catch(() => ({}))).plan || "");
+  if (plan !== "manage" && !Object.hasOwn(PLANS, plan)) return json({ error: "unknown plan" }, 400);
+  if (!env.STRIPE_SECRET_KEY || !env.SUPABASE_SECRET_KEY || (plan !== "manage" && !priceOf(env, plan))) return json({ error: "not set up" }, 501);
+  try {
+    const u = await user(env, request); if (!u) return json({ error: "sign in" }, 401);
+    const row = (await db(env, `memberships?user_id=eq.${u.id}&select=status,customer_id`))[0];
+    if (row && row.customer_id && (plan === "manage" || alive(row.status))) return json({ url: (await stripe(env, "billing_portal/sessions", { customer: row.customer_id, return_url: HOME + "#pro" })).url });
+    if (plan === "manage") return json({ error: "no membership" }, 404);
+    const s = await stripe(env, "checkout/sessions", { mode: "subscription", "line_items[0][price]": priceOf(env, plan), "line_items[0][quantity]": "1", client_reference_id: u.id, "metadata[uid]": u.id, "subscription_data[metadata][uid]": u.id, ...(row && row.customer_id ? { customer: row.customer_id } : u.email ? { customer_email: u.email } : {}), allow_promotion_codes: "true", success_url: HOME + "?member=1#perks", cancel_url: HOME + "#pro" });
+    return json({ url: s.url });
+  } catch (e) { console.log(e.message); return json({ error: "try again" }, 502); }
+}

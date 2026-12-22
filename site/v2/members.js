@@ -1,0 +1,18 @@
+/* The live side of memberships: who is signed in, what they pay for, checkout, saved one-sheets, team settings.
+   Loaded only when V2.SALE is on. The preview never calls any of this. */
+const CK = 'torch-member', { LS, save } = V2;
+const sess = async () => { const s = await (await TX.sbLoad()).auth.getSession(); return s.data && s.data.session };
+const api = async (path, body, method = 'POST') => { const s = await sess(); if (!s) return { status: 401 }; const r = await fetch('/api/' + path, { method, headers: { authorization: 'Bearer ' + s.access_token, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); return { status: r.status, ...(await r.json().catch(() => ({}))) } };
+const set = t => { const was = V2.ent || 0; V2.ent = t; save(CK, { t, at: Date.now() }); if (was !== t) { V2.topbar(); V2.dress(); TX.render() } };
+/* asks once an hour; right after checkout it waits for Stripe's message to arrive */
+async function check() { const c = LS(CK, null), bought = /[?&]member=1/.test(location.search); if (!bought && c && Date.now() - c.at < 36e5) return; for (let i = 0; i < (bought ? 8 : 1); i++) { const r = await api('entitle'); if (r.status === 401) return set(0); if (r.status === 200 && (r.tier || !bought)) { set(r.tier); if (bought) { history.replaceState(null, '', location.pathname + location.hash); V2.toast(`${V2.TIERS[r.tier]} is on. Thank you for carrying the torch.`) } return } if (i < 7 && bought) await new Promise(k => setTimeout(k, 2000)) } if (bought) V2.toast('Your payment went through. Your membership will show up within a few minutes.') }
+/* true = on the way to Stripe, 'signin' = needs an account first, false = not open */
+async function checkout(plan) { const r = await api('checkout', { plan }); if (r.status === 401) return 'signin'; if (r.url && /^https:\/\/(checkout|billing)\.stripe\.com\//.test(r.url)) { location.href = r.url; return true } return false }
+const mine = async (table, row) => { const s = await sess(); if (!s) return; const { error } = await (await TX.sbLoad()).from(table).upsert({ ...row, updated_at: new Date().toISOString() }); if (error) throw error };
+const look = async l => { const s = await sess(); return s && mine('member_looks', { user_id: s.user.id, theme: l.theme, frame: l.frame, founder: !!l.founder }) };
+async function team(t) { const s = await sess(); if (!s) return; const sb = await TX.sbLoad(), u = s.user.id; await mine('team_settings', { owner: u, brand: t.brand, digest: t.digest }); const { data } = await sb.from('team_seats').select('email').eq('owner', u), have = (data || []).map(x => x.email), add = t.seats.filter(m => !have.includes(m)), del = have.filter(m => !t.seats.includes(m)); if (del.length) await sb.from('team_seats').delete().eq('owner', u).in('email', del); if (add.length) await sb.from('team_seats').insert(add.map(email => ({ owner: u, email }))) }
+const sheets = async () => { const s = await sess(); if (!s) return []; const { data } = await (await TX.sbLoad()).from('onesheets').select('id,kind,key,title,views').order('created_at', { ascending: false }).limit(50); return data || [] };
+const saveSheet = async b => (await api('sheet', b)).id || null;
+/* shortlists and alert rules: one row per member, a team shares its owner's row (workspace_owner() in the database) */
+const ws = { async pull() { const s = await sess(); if (!s) return null; const { data } = await (await TX.sbLoad()).rpc('workspace_get'); return data || null }, async push(d) { const s = await sess(); if (s) await (await TX.sbLoad()).rpc('workspace_put', { d }) } };
+export default { check, checkout, look, team, sheets, saveSheet, ws };

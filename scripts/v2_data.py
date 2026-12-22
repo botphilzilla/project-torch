@@ -652,7 +652,7 @@ def make_birthdays(IDX, reach, asof, cap=5):
                 continue
             seen.add(r["id"])
             ty = {"album": 2, "ep": 1, "single": 0}[r["ty"]]
-            days[dt[5:]][dt[:4]].append([-ty, -reach.get(k, 0), [int(dt[:4]), r["id"], r["ti"][:80], k, IDX[k]["a"], ty, r.get("c") or ""]])
+            days[dt[5:]][dt[:4]].append([-ty, -reach.get(k, 0), [int(dt[:4]), r["id"], r["ti"][:80], k, IDX[k]["a"], ty, r.get("c") or "", int(math.log2(reach.get(k, 0) + 1))]])
     taste = defaultdict(dict)
     for md, ys in days.items():
         wr(f"m1/b/{md}.json", [x[2] for y in sorted(ys, reverse=True) for x in sorted(ys[y], key=lambda x: x[:2])[:cap]])

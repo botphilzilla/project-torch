@@ -1,0 +1,44 @@
+# Memberships: how to switch them on
+
+Everything below is built on `feat/tiers-and-onesheets` and switched off. The live site shows no prices until step 6.
+
+| Tier | Price | Stripe setting names |
+|---|---|---|
+| Torchbearer | $4.99 a month, $49 a year | `STRIPE_PRICE_FAN_M`, `STRIPE_PRICE_FAN_Y` |
+| Pro | $14.99 a month, $149 a year | `STRIPE_PRICE_PRO_M`, `STRIPE_PRICE_PRO_Y` |
+| Team (5 seats) | $49 a month, $490 a year | `STRIPE_PRICE_TEAM_M`, `STRIPE_PRICE_TEAM_Y` |
+
+## Steps
+
+1. **YouTube.** Get the quota application approved and a written OK for paid exports and one-sheets.
+2. **Stripe.** Make three products with the six prices above. Turn on the customer billing page.
+3. **Supabase.** Paste `supabase/memberships.sql` into the SQL editor and run it.
+4. **Cloudflare Pages > Settings > Variables, Production.** Add as secrets: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `MEMBER_COOKIE_SECRET` (any 40+ random characters) and the six price ids. `SUPABASE_SECRET_KEY` is already there. Redeploy.
+5. **Stripe webhook.** Address `https://torchcharts.com/api/stripe-webhook`, events `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`. If Cloudflare Access still guards the site, let `/api/stripe-webhook` and `/api/sheet/*` through it, or Stripe and the people you send one-sheets to get a login page.
+6. **Go live.** Set `SALE: true` in `site/v2/shell.js`. Test with Stripe test keys first.
+
+Also before charging: put Cloudflare Access on `*.torchcharts.pages.dev`, and make the GitHub repo private. The repo is public today, so the data the Pro files are built from can be downloaded there no matter what the site locks.
+
+## What guards the paid data
+
+The page only decides what to draw. The files themselves are guarded on Cloudflare:
+
+- `site/d/…` free cut, open to everyone.
+- `site/d/m1/…` Torchbearer: #101 to #250, Top 50 Radar and Countdown, Birthday Week. Guarded by `functions/d/m1`.
+- `site/d/m2/…` Pro and Team: full Radar, Countdown, Insights, Scripture Map, one-sheet details, full "why it moved". Guarded by `functions/d/m2`.
+
+`/api/entitle` checks the person's Supabase sign-in, looks up their tier and sets a signed 12-hour pass (`torch_m`). No pass, a changed pass or a missing secret all answer 402. Only the preview lock (`preview/_middleware.js`) opens every tier, and that file is never on the live site. A membership that ends stops opening files within 12 hours.
+
+## Email
+
+`server/email.js` has one function, `send(env, { to, subject, html, text, tags })`, with Resend and Brevo built in and `log` (sends nothing) as the default. Set `EMAIL_PROVIDER`, `EMAIL_API_KEY`, `EMAIL_FROM`. Workspace alerts use the same rules as the page (`server/alerts.js`) and go out from `scripts/alerts.mjs`; add it as a step after `scripts/v2_data.py` in `update.yml` once the keys are GitHub secrets. Try it with `--dry` first.
+
+## Still a placeholder
+
+- PDF digest: the setting is saved, no PDF is sent yet (note in `scripts/alerts.mjs`).
+- Archive Drop: the member code and the 24-hour-early collection need to exist in Shopify, then go into `DROP` in `site/v2/archive.js`.
+- One-sheet link opens are counted from the day the live `/api/sheet` links work. Preview links carry the text inside the link and count nothing.
+
+## Checks
+
+`node --test test/members.test.mjs` covers the gate, the pass, Stripe's signature, webhook order, checkout, alerts and mail.

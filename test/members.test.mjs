@@ -1,0 +1,68 @@
+// node --test test/  : the gate, the pass, Stripe's signature and webhook, alerts and mail. No network: fetch is faked.
+import test from "node:test"; import assert from "node:assert/strict";
+import { makePass, readPass, gate, hmac } from "../server/members.js";
+import { verify, toRow } from "../server/stripe.js";
+import { digest, mail } from "../server/alerts.js";
+import { send } from "../server/email.js";
+import { onRequestPost as hook } from "../functions/api/stripe-webhook.js";
+import { onRequestPost as checkout } from "../functions/api/checkout.js";
+import { onRequestPost as entitle } from "../functions/api/entitle.js";
+import { onRequestGet as m1 } from "../functions/d/m1/[[path]].js";
+import { onRequestGet as m2 } from "../functions/d/m2/[[path]].js";
+const S = "test-secret", req = (c, u = "https://torchcharts.com/d/m2/radar.json") => new Request(u, { headers: c ? { cookie: "torch_m=" + c } : {} });
+const next = async () => new Response("{}", { headers: { "cache-control": "public, max-age=9" } });
+const E = { SUPABASE_SECRET_KEY: "k", MEMBER_COOKIE_SECRET: S, STRIPE_SECRET_KEY: "sk", STRIPE_WEBHOOK_SECRET: "wh", STRIPE_PRICE_PRO_M: "price_pm", STRIPE_PRICE_TEAM_Y: "price_ty" };
+const real = globalThis.fetch, fake = f => { const log = []; globalThis.fetch = async (u, o = {}) => { log.push([String(u), o]); const r = f(String(u), o); return new Response(JSON.stringify(r === undefined ? null : r), { status: r && r.__s || 200 }); }; return log; };
+test.afterEach(() => { globalThis.fetch = real; });
+test("files are closed by default, and with a missing secret", async () => {
+  for (const f of [m1, m2]) { assert.equal((await f({ request: req(), env: E, next, data: {} })).status, 402); assert.equal((await f({ request: req("3.9999999999.u.x"), env: {}, next, data: {} })).status, 402); }
+});
+test("each tier opens its own files and not the next one's", async () => {
+  const p1 = await makePass(S, 1, "u"), p2 = await makePass(S, 2, "u");
+  assert.equal((await m1({ request: req(p1), env: E, next, data: {} })).status, 200);
+  assert.equal((await m2({ request: req(p1), env: E, next, data: {} })).status, 402);
+  const r = await m2({ request: req(p2), env: E, next, data: {} }); assert.equal(r.status, 200); assert.match(r.headers.get("cache-control"), /^private/);
+});
+test("a changed, foreign or expired pass is refused", async () => {
+  const p = await makePass(S, 1, "u"); assert.equal(await readPass(S, req(p.replace(/^1/, "3"))), 0); assert.equal(await readPass("other", req(p)), 0);
+  assert.equal(await readPass(S, req(await makePass(S, 3, "u", Date.now() - 13 * 36e5))), 0); assert.equal(await readPass(S, req("nonsense")), 0);
+});
+test("only the preview lock opens everything", async () => { assert.equal((await gate(2)({ request: req(), env: {}, next, data: { preview: true } })).status, 200); });
+test("entitle: tier in, signed pass out; not signed in = 401", async () => {
+  fake(u => u.includes("/auth/v1/user") ? { id: "u1", email: "A@b.co", email_confirmed_at: "x" } : 2);
+  const r = await entitle({ env: E, request: new Request("https://torchcharts.com/api/entitle", { method: "POST", headers: { authorization: "Bearer t" } }) });
+  assert.equal((await r.json()).tier, 2); const c = r.headers.get("set-cookie"); assert.match(c, /HttpOnly; Secure/); assert.equal(await readPass(S, req(c.match(/torch_m=([^;]+)/)[1])), 2);
+  assert.equal((await entitle({ env: E, request: new Request("https://torchcharts.com/api/entitle", { method: "POST" }) })).status, 401);
+});
+const sub = (o = {}) => ({ id: "sub_1", status: "active", customer: "cus_1", metadata: { uid: "u1" }, items: { data: [{ price: { id: "price_pm" }, current_period_end: 2e9 }] }, ...o });
+const call = async (ev, sig) => { const raw = JSON.stringify(ev), t = Math.floor(Date.now() / 1000); return hook({ env: E, request: new Request("https://torchcharts.com/api/stripe-webhook", { method: "POST", body: raw, headers: { "stripe-signature": sig || `t=${t},v1=${await hmac("wh", t + "." + raw)}` } }) }); };
+test("stripe signature: good, forged, old", async () => {
+  const t = Math.floor(Date.now() / 1000); assert.ok(await verify("wh", `t=${t},v1=${await hmac("wh", t + ".{}")}`, "{}"));
+  assert.equal(await verify("wh", `t=${t},v1=${"0".repeat(64)}`, "{}"), null); assert.equal(await verify("wh", `t=${t - 999},v1=${await hmac("wh", (t - 999) + ".{}")}`, "{}"), null);
+  assert.equal((await call({ type: "customer.subscription.updated", data: { object: { id: "sub_1" } } }, "t=1,v1=00")).status, 400);
+});
+test("webhook saves the plan it reads back from Stripe", async () => {
+  const log = fake((u, o) => u.includes("stripe.com") ? sub() : o.method === "POST" ? undefined : []);
+  assert.equal((await call({ type: "customer.subscription.created", data: { object: { id: "sub_1", status: "incomplete" } } })).status, 200);
+  const row = JSON.parse(log.find(l => l[1].method === "POST")[1].body); assert.equal(row.tier, 2); assert.equal(row.plan, "pro_m"); assert.equal(row.user_id, "u1"); assert.equal(row.current_period_end, "2033-05-18T03:33:20.000Z");
+});
+test("an old subscription ending never cancels the new one", async () => {
+  const log = fake((u, o) => u.includes("stripe.com") ? sub({ id: "sub_old", status: "canceled" }) : [{ subscription_id: "sub_new", status: "active" }]);
+  assert.match((await (await call({ type: "customer.subscription.deleted", data: { object: { id: "sub_old" } } })).json()).skipped, /older/); assert.ok(!log.some(l => l[1].method === "POST"));
+});
+test("an unknown price asks Stripe to retry instead of saving a wrong plan", async () => { fake(u => u.includes("stripe.com") ? sub({ items: { data: [{ price: { id: "price_x" } }] } }) : []); assert.equal((await call({ type: "customer.subscription.updated", data: { object: { id: "sub_1" } } })).status, 500); assert.equal(toRow(E, sub({ items: { data: [] } })).tier, 0); });
+const buy = plan => checkout({ env: E, request: new Request("https://torchcharts.com/api/checkout", { method: "POST", headers: { authorization: "Bearer t" }, body: JSON.stringify({ plan }) }) });
+test("checkout: right price for the right person; members go to billing; no setup = 501", async () => {
+  let log = fake(u => u.includes("/auth/") ? { id: "u1", email: "a@b.co", email_confirmed_at: "x" } : u.includes("stripe.com") ? { url: "https://checkout.stripe.com/x" } : []);
+  assert.equal((await (await buy("pro_m")).json()).url, "https://checkout.stripe.com/x"); const f = new URLSearchParams(log.find(l => l[0].includes("stripe.com"))[1].body); assert.equal(f.get("line_items[0][price]"), "price_pm"); assert.equal(f.get("subscription_data[metadata][uid]"), "u1");
+  log = fake(u => u.includes("/auth/") ? { id: "u1", email: "" } : u.includes("stripe.com") ? { url: "https://billing.stripe.com/x" } : [{ status: "active", customer_id: "cus_1" }]);
+  await buy("pro_m"); assert.ok(log.some(l => l[0].endsWith("billing_portal/sessions")));
+  assert.equal((await buy("fan_m")).status, 501); assert.equal((await buy("__proto__")).status, 400);
+});
+const rows = [["a", "Ann", "Latin", "", "", 90, 2.1, 0, [], 40], ["b", "Bo <b>", "Rap", "", "", 50, 1.2, 0, [], 0]], ws = { lists: [{ n: "Tour", l: [{ k: "b" }] }], rules: [{ sc: -1, g: "All", f: "m", v: 1.1 }, { sc: 0, g: "All", f: "dr", v: 100 }] };
+test("alerts mail new matches once, and names are escaped", () => { const d = digest(ws, rows); assert.equal(d.hits.length, 1); assert.equal(d.hits[0].rows.length, 2); assert.equal(digest(ws, rows, d.seen).hits.length, 0); const m = mail(d.hits, "2026-12-21"); assert.match(m.subject, /2 artists/); assert.ok(m.html.includes("Bo &lt;b&gt;") && !m.html.includes("Bo <b>")); });
+test("mail: each provider gets its own shape; log sends nothing; bad settings stop", async () => {
+  const log = fake(() => ({ id: "m1" })), m = { to: "a@b.co", subject: "Hi\nBcc: x", html: "x", text: "x", tags: ["k"] }, k = { EMAIL_API_KEY: "k", EMAIL_FROM: "TORCH <a@t.co>" };
+  await send({}, m); assert.equal(log.length, 0); await send({ ...k, EMAIL_PROVIDER: "resend" }, m); await send({ ...k, EMAIL_PROVIDER: "brevo" }, m); assert.equal(JSON.parse(log[0][1].body).subject, "Hi Bcc: x"); assert.equal(JSON.parse(log[1][1].body).sender.email, "a@t.co");
+  await assert.rejects(send({ EMAIL_PROVIDER: "resend" }, m)); await assert.rejects(send({}, { ...m, to: "a@b.co, c@d.co" }));
+});
