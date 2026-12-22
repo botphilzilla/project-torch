@@ -16,7 +16,7 @@ Everything below is built on `feat/tiers-and-onesheets` and switched off. The li
    - Stripe adds sales tax on top of the price unless "Include tax in prices" is on in its Tax settings.
    - Buyers see "Sold through Link" on receipts and `LINK.COM*` on statements. Stripe can refund within 60 days, and may do so if a support question goes unanswered for 48 hours, so keep the support email current.
    - Stripe reviews each account for eligibility, and only subscriptions bought after it is switched on are covered.
-3. **Supabase.** Paste `supabase/memberships.sql` into the SQL editor and run it.
+3. **Supabase.** Paste `supabase/memberships.sql` into the SQL editor and run it (only adds tables). On launch day also run `supabase/member_votes.sql`, which makes a member's vote count twice in community totals.
 4. **Cloudflare Pages > Settings > Variables, Production.** Add as secrets: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `MEMBER_COOKIE_SECRET` (any 40+ random characters) and the six price ids. `SUPABASE_SECRET_KEY` is already there. Redeploy.
 5. **Stripe webhook.** Address `https://torchcharts.com/api/stripe-webhook`, events `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `customer.subscription.paused`, `customer.subscription.resumed`, `invoice.paid`, `invoice.payment_failed`, `charge.refunded`, `charge.dispute.created`. If Cloudflare Access still guards the site, let `/api/stripe-webhook` and `/api/sheet/*` through it, or Stripe and the people you send one-sheets to get a login page.
 6. **Go live.** Set `SALE: true` in `site/v2/shell.js`. Test with Stripe test keys first.

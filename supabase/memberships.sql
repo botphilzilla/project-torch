@@ -1,7 +1,8 @@
 -- TORCH memberships: Torchbearer (1), Pro (2), Team (3).
--- Paste this whole file into Supabase > SQL Editor > New query, then press Run. Do this at launch, not before.
--- Safe to run again. It adds tables, and replaces one existing function: song_vote_counts (member votes count twice in the
--- community total). Chart ranks never read votes or memberships. To undo the vote change, run song_vote_counts from torchbearers.sql.
+-- Paste this whole file into Supabase > SQL Editor > New query, then press Run.
+-- It only adds: six new tables and their functions. No DROP, and nothing that already exists is changed. Safe to run again.
+-- The double vote for members is in member_votes.sql, for launch day, because it replaces a function the live site uses.
+begin;
 
 -- 1. Who pays for what. Only the Stripe webhook writes here (with the secret key); people can read their own row.
 create table if not exists public.memberships (
@@ -18,9 +19,10 @@ create table if not exists public.memberships (
 );
 create index if not exists memberships_customer on public.memberships (customer_id);
 alter table public.memberships enable row level security;
-drop policy if exists "memberships: read own" on public.memberships;
-create policy "memberships: read own" on public.memberships for select to authenticated using (user_id = auth.uid());
-revoke insert, update, delete on public.memberships from anon, authenticated;
+revoke all on public.memberships from anon, authenticated;
+do $$ begin if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'memberships' and policyname = 'memberships: read own') then
+  create policy "memberships: read own" on public.memberships for select to authenticated using (user_id = auth.uid());
+end if; end $$;
 grant select on public.memberships to authenticated;
 
 -- 2. Team: the owner plus up to 4 more people by email, and the team's branding.
@@ -74,15 +76,18 @@ begin
   if (select count(*) from team_seats where owner = new.owner) >= 4 then raise exception 'A Team has 5 seats'; end if;
   return new;
 end $$;
-drop trigger if exists team_seat_cap on public.team_seats;
-create trigger team_seat_cap before insert on public.team_seats for each row execute function public.team_seat_cap();
+create or replace trigger team_seat_cap before insert on public.team_seats for each row execute function public.team_seat_cap();
 
 alter table public.team_seats enable row level security;
+revoke all on public.team_seats from anon, authenticated;
 alter table public.team_settings enable row level security;
-drop policy if exists "seats: owner" on public.team_seats;
-create policy "seats: owner" on public.team_seats for all to authenticated using (owner = auth.uid()) with check (owner = auth.uid() and owns_team());
-drop policy if exists "team: owner" on public.team_settings;
-create policy "team: owner" on public.team_settings for all to authenticated using (owner = auth.uid()) with check (owner = auth.uid() and owns_team());
+revoke all on public.team_settings from anon, authenticated;
+do $$ begin if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'team_seats' and policyname = 'seats: owner') then
+  create policy "seats: owner" on public.team_seats for all to authenticated using (owner = auth.uid()) with check (owner = auth.uid() and owns_team());
+end if; end $$;
+do $$ begin if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'team_settings' and policyname = 'team: owner') then
+  create policy "team: owner" on public.team_settings for all to authenticated using (owner = auth.uid()) with check (owner = auth.uid() and owns_team());
+end if; end $$;
 grant select, insert, delete on public.team_seats to authenticated;
 grant select, insert, update, delete on public.team_settings to authenticated;
 
@@ -93,7 +98,8 @@ create table if not exists public.workspaces (
   seen       jsonb not null default '{}',
   updated_at timestamptz not null default now()
 );
-alter table public.workspaces enable row level security; -- no policies: only the two functions below and the server
+alter table public.workspaces enable row level security;
+revoke all on public.workspaces from anon, authenticated; -- no policies: only the two functions below and the server
 create or replace function public.workspace_owner() returns uuid
 language sql stable security definer set search_path = public as $$
   select case when paid_tier(auth.uid()) >= 2 then auth.uid() else (
@@ -127,9 +133,10 @@ create table if not exists public.onesheets (
 );
 create index if not exists onesheets_owner on public.onesheets (owner, created_at desc);
 alter table public.onesheets enable row level security;
-drop policy if exists "sheets: read own" on public.onesheets;
-create policy "sheets: read own" on public.onesheets for select to authenticated using (owner = auth.uid());
-revoke insert, update, delete on public.onesheets from anon, authenticated;
+revoke all on public.onesheets from anon, authenticated;
+do $$ begin if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'onesheets' and policyname = 'sheets: read own') then
+  create policy "sheets: read own" on public.onesheets for select to authenticated using (owner = auth.uid());
+end if; end $$;
 grant select on public.onesheets to authenticated;
 create or replace function public.sheet_open(sid text) returns table (kind text, key text, o jsonb, b jsonb)
 language sql volatile security definer set search_path = public as $$
@@ -149,21 +156,19 @@ create table if not exists public.member_looks (
   updated_at timestamptz not null default now()
 );
 alter table public.member_looks enable row level security;
-drop policy if exists "looks: public" on public.member_looks;
-create policy "looks: public" on public.member_looks for select to anon, authenticated using (true);
-drop policy if exists "looks: members add" on public.member_looks;
-create policy "looks: members add" on public.member_looks for insert to authenticated with check (user_id = auth.uid() and my_tier() >= 1);
-drop policy if exists "looks: members change" on public.member_looks;
-create policy "looks: members change" on public.member_looks for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid() and my_tier() >= 1);
+revoke all on public.member_looks from anon, authenticated;
+do $$ begin if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'member_looks' and policyname = 'looks: public') then
+  create policy "looks: public" on public.member_looks for select to anon, authenticated using (true);
+end if; end $$;
+do $$ begin if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'member_looks' and policyname = 'looks: members add') then
+  create policy "looks: members add" on public.member_looks for insert to authenticated with check (user_id = auth.uid() and my_tier() >= 1);
+end if; end $$;
+do $$ begin if not exists (select 1 from pg_policies where schemaname = 'public' and tablename = 'member_looks' and policyname = 'looks: members change') then
+  create policy "looks: members change" on public.member_looks for update to authenticated using (user_id = auth.uid()) with check (user_id = auth.uid() and my_tier() >= 1);
+end if; end $$;
 grant select on public.member_looks to anon, authenticated;
 grant insert, update on public.member_looks to authenticated;
 
--- 6. Community votes: a member's vote counts twice in the total on song pages. Never used for chart ranks.
-create or replace function public.song_vote_counts(ids text[])
-returns table (song_id text, up bigint, down bigint)
-language sql stable security definer set search_path = public as $$
-  select v.song_id, coalesce(sum(w.n) filter (where v.v = 1), 0)::bigint, coalesce(sum(w.n) filter (where v.v = -1), 0)::bigint
-  from song_votes v cross join lateral (select case when paid_tier(v.user_id) >= 1 then 2 else 1 end as n) w
-  where v.song_id = any(ids[1:200]) group by v.song_id
-$$;
-grant execute on function public.song_vote_counts(text[]) to anon, authenticated;
+-- The server (checkout, webhook, one-sheets) works with the secret key.
+grant select, insert, update, delete on public.memberships, public.team_seats, public.team_settings, public.workspaces, public.onesheets, public.member_looks to service_role;
+commit;
