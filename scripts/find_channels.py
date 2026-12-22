@@ -102,8 +102,16 @@ def apply():
         cols, rows = rd.fieldnames, list(rd)
     used = {r["channel_id"] for r in rows if r["channel_id"]} | blocked()
     n = 0
+    # Until Google raises the YouTube quota, each new channel costs ~3 units a day for good, so only data/channel_add_cap.json
+    # "cap" new channels go live in all ("added" counts them); verified ones past the cap wait (raise the cap after approval).
+    capf = ROOT / "data/channel_add_cap.json"
+    cap = json.loads(capf.read_text(encoding="utf-8")) if capf.exists() else {"cap": 10 ** 9, "added": 0}
+    waiting = 0
     for r in rows:
         x = found.get(r["key"])
+        if x and not r["channel_id"] and x["channel_id"] not in used and cap["added"] + n >= cap["cap"]:
+            waiting += 1
+            continue
         if x and not r["channel_id"] and x["channel_id"] not in used:
             r["channel_id"] = x["channel_id"]
             r["channel_url"] = "https://www.youtube.com/channel/" + x["channel_id"]
@@ -114,7 +122,9 @@ def apply():
             w = csv.DictWriter(f, fieldnames=cols)
             w.writeheader()
             w.writerows(rows)
-    print(f"channels: {n} artists got a YouTube channel")
+    cap["added"] += n
+    capf.write_text(json.dumps(cap), encoding="utf-8")
+    print(f"channels: {n} artists got a YouTube channel; {waiting} verified ones wait for more quota ({cap['added']} of {cap['cap']} added)")
 
 
 def main():
@@ -214,6 +224,9 @@ def gem_cid(r):
     u = (r.get("channel_url") or "").strip()
     key = os.environ.get("YOUTUBE_API_KEY", "")
     m = re.search(r"youtube\.com/(@[\w.\-]+|user/[\w.\-]+)", u)
+    bare = re.search(r"youtube\.com/(?:c/)?([\w.\-]+)/?$", u.split("?")[0]) if not m else None
+    if key and bare and bare.group(1).lower() not in ("channel", "watch", "results", "playlist"):
+        m = re.match(r"(.*)", "@" + bare.group(1))  # old custom URL (youtube.com/name): usually the same @handle now
     if key and m:  # channels.list forHandle / forUsername: 1 quota unit
         h = m.group(1)
         q = {"forHandle": h} if h.startswith("@") else {"forUsername": h.split("/", 1)[1]}
