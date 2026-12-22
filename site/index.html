@@ -2125,11 +2125,36 @@ function nlForm(){const f=document.getElementById('nlf');if(!f)return;f.onsubmit
 
 /* ---------- Public profiles, badges, reviews, My TORCH feed, alerts, news tips (Dec 19) ---------- */
 const TBF='user_id,name,real_name,avatar,bio,website,instagram,tiktok,x,youtube,created_at';
-function tbBadges(p,s){const b=[];s=s||{};if(p&&p.created_at&&p.created_at<'2027-04-01')b.push(['🔥','Founding member','Joined TORCH during the beta']);
-  if(+s.saved>=10)b.push(['♥','Collector','10+ saved songs']);if(+s.follows>=25)b.push(['🧭','Superfan','Follows 25+ artists, labels, producers or outlets']);
-  if(+s.reviews>=25)b.push(['🏅','Top Critic','25+ song reviews']);else if(+s.reviews>=5)b.push(['✍️','Critic','5+ song reviews']);
-  if(+s.votes>=50)b.push(['📣','Voice of the People','50+ song votes']);return b}
-const badgeRow=b=>b.length?`<div class="sgbd">${b.map(([e,n,t])=>`<span title="${esc(t)}">${e} ${esc(n)}</span>`).join('')}</div>`:'';
+/* Badges (Philip picked "Minted Relics", Dec 22): 39 badges, art + logic in badges/badges.js + .css, loaded only when a profile shows them. */
+function tbBadges(p,s){return {p:p||{},s:Object.assign({},s||{})}}
+let bdP=null;function bdLoad(){if(window.TorchBadges)return Promise.resolve();if(!bdP)bdP=new Promise((ok,no)=>{const v='?v='+(typeof UI!=='undefined'?UI:'1'),l=document.createElement('link');l.rel='stylesheet';l.href='badges/badges.css'+v;document.head.appendChild(l);const j=document.createElement('script');j.src='badges/badges.js'+v;j.onload=ok;j.onerror=()=>{bdP=null;no()};document.head.appendChild(j)});return bdP}
+const badgeRow=o=>{const id='tbbd'+Math.random().toString(36).slice(2,8);setTimeout(()=>bdFill(id,o),0);return `<div class="tbbd" id="${id}"></div>`};
+async function bdFill(id,o){const p=o.p,s=o.s,uid=p.user_id||p.uid,own=!!(TB&&uid&&TB.uid===uid);if(!uid)return;
+  const q=(u,d)=>sbRest(u).catch(()=>d);
+  const [st,ts,lc]=await Promise.all([s.votes==null?sbRest('rpc/tb_stats',{method:'POST',body:JSON.stringify({uid})}).then(r=>r[0]).catch(()=>({})):Promise.resolve(s),q('testimonies?user_id=eq.'+uid+'&select=id&limit=1000',[]),own?null:q('badge_counts?user_id=eq.'+uid+'&select=c',[])]);
+  Object.assign(s,st||{},{testimonies:ts.length});
+  if(ts.length){const H=await q('testimony_heart_counts?testimony_id=in.('+ts.map(t=>t.id).join(',')+')',[]);s.hearts=H.reduce((a,h)=>a+(+h.hearts||0),0)}
+  if(own&&SBC){try{const r=await SBC.from('game_scores').select('id',{count:'exact',head:true}).eq('user_id',uid);s.games=r.count||0}catch(_){}}
+  if(lc&&lc[0])s.local=lc[0].c;
+  try{await bdLoad()}catch(_){return}const el=document.getElementById(id);if(el)TorchBadges.mount(el,p,s,own);if(own)bdSync(1)}
+/* Badge counts kept on this device (localStorage torch-bd): pages, sections, songs, Bible chapters, visit days... Capped per day so refreshing can't farm levels. Synced to badge_counts (supabase/badges.sql) for signed-in members. */
+const BDC={page:300,artist:100,song:200,search:50,news:20,play:100,share:20,tix:20,events:20,live:10,pod:20,sermon:20,verse:100};
+function bdNow(){const f={};new Intl.DateTimeFormat('en-CA',{timeZone:'America/Chicago',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23',weekday:'short'}).formatToParts(new Date()).forEach(x=>f[x.type]=x.value);return {d:f.year+'-'+f.month+'-'+f.day,h:+f.hour,w:f.weekday}}
+let bdN=0;function bdBump(n,set){try{const L=JSON.parse(localStorage.getItem('torch-bd')||'{}'),t=bdNow();L.n=L.n||{};L.s=L.s||{};L.c=L.c&&L.c.d===t.d?L.c:{d:t.d};
+  (n||[]).forEach(k=>{if((L.c[k]||0)<(BDC[k]||999)){L.c[k]=(L.c[k]||0)+1;L.n[k]=(L.n[k]||0)+1}});
+  (set||[]).concat([['day',t.d]],t.h<4?[['owl',t.d]]:[],t.h>=5&&t.h<7?[['bird',t.d]]:[]).forEach(([k,v])=>{const a=L.s[k]=L.s[k]||[];if(v&&!a.includes(v)&&a.length<2000)a.push(v)});
+  localStorage.setItem('torch-bd',JSON.stringify(L));if(++bdN%25===0)bdSync()}catch(_){}}
+function bdSync(){try{if(!TB||!SBC)return;const c=JSON.parse(localStorage.getItem('torch-bd')||'{}');delete c.c;SBC.from('badge_counts').upsert({user_id:TB.uid,c,updated_at:new Date().toISOString()}).then(()=>{},()=>{})}catch(_){}}
+function bdRoute(){const h=decodeURIComponent(location.hash.slice(1)||'home'),t=bdNow(),sec=h.split('-')[0],n=['page'],set=[['sec',sec]],dn=Math.floor(Date.parse(t.d+'T12:00:00Z')/864e5);
+  if(sec==='artist')n.push('artist');if(sec==='song')n.push('song');if(sec==='search')n.push('search');if(h==='news')n.push('news');if(h==='events')n.push('events');if(h==='live')n.push('live');if(h==='podcasts')n.push('pod');if(h==='churches'||h==='churchsongs')n.push('sermon');
+  if(sec==='genre')set.push(['genre',h.slice(6)]);if(sec==='country')set.push(['country',h.slice(8)]);
+  if(h==='songs'){set.push(['week',String(Math.floor((dn-1)/7))]);if(t.w==='Thu'&&t.h===21)set.push(['cnight',t.d])}
+  if(h==='new'&&t.w==='Fri')set.push(['fri',t.d]);
+  if(sec==='bible'){const b=h.slice(6).split('-');if(b[1])set.push(['ch',b[0]+'-'+b[1]]);if(b[2])n.push('verse')}
+  bdBump(n,set)}
+addEventListener('hashchange',bdRoute);addEventListener('load',bdRoute);
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('.ytl button,#sgsh,.scbt,.nshr,a[href*="ticket"]');if(!t)return;bdBump([t.matches('.ytl button')?'play':t.matches('a')?'tix':'share'])},true);
+addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')bdSync()});
 const tbAv=(p,big)=>`<div class="art${big?' big':''} tbav" style="background:${col(p.name||'?')}" aria-hidden="true">${esc((p.name||'?')[0].toUpperCase())}${p.avatar?`<img src="${esc(p.avatar)}" alt="" onerror="this.remove()">`:''}</div>`;
 const tbLinks=p=>{const L=[['website','Website',''],['instagram','Instagram','https://www.instagram.com/'],['tiktok','TikTok','https://www.tiktok.com/@'],['x','X','https://x.com/'],['youtube','YouTube','https://www.youtube.com/']].filter(([k])=>p[k]);return L.length?`<div class="slinks">${L.map(([k,n,u])=>`<a href="${esc(u+(k==='youtube'&&!/^@/.test(p[k])?'@':'')+p[k])}" target="_blank" rel="noopener nofollow ugc">${n}</a>`).join('')}</div>`:''};
 const flames=(v,big)=>{const w=Math.max(0,Math.min(100,v/5*100));return `<span class="fl${big?' big':''}" title="${v.toFixed(1)} out of 5" aria-label="${v.toFixed(1)} out of 5 flames"><span class="flo">🔥🔥🔥🔥🔥</span><span class="fli" style="width:${w}%">🔥🔥🔥🔥🔥</span></span>`};
