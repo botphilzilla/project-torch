@@ -23,8 +23,6 @@ on:
 
 permissions:
   contents: write
-  pages: write
-  id-token: write
 
 concurrency:
   group: update
@@ -36,9 +34,6 @@ jobs:
     env:
       # Cloudflare Pages copy of the site (locked with Cloudflare Access). Turns on once both secrets are saved.
       CF_ON: ${{ secrets.CLOUDFLARE_API_TOKEN != '' }}
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -229,23 +224,10 @@ jobs:
           if [ -n "$ONESIGNAL_APP_ID" ]; then sed -i "s/const ONESIGNAL_APP_ID='';/const ONESIGNAL_APP_ID='${ONESIGNAL_APP_ID}';/" site/index.html; fi
       - name: SEO pages and sitemap (built for the deploy only, not saved to the repo)
         run: python scripts/seo.py || echo "seo pages failed"
-      # GitHub Pages hiccups (e.g. while the repo was private, Dec 21) must never block the Cloudflare deploy below
-      - uses: actions/configure-pages@v5
-        continue-on-error: true
-      - name: GitHub Pages copy is only a redirect to torchcharts.com (the real site is locked behind Cloudflare Access)
-        run: |
-          mkdir -p ghp
-          printf '%s' '<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>TORCH</title><meta http-equiv="refresh" content="0;url=https://torchcharts.com/"><link rel="canonical" href="https://torchcharts.com/"></head><body><script>location.replace("https://torchcharts.com/")</script><a href="https://torchcharts.com/">TORCH has moved to torchcharts.com</a></body></html>' > ghp/index.html
-          cp ghp/index.html ghp/404.html
-      - uses: actions/upload-pages-artifact@v3
-        continue-on-error: true
-        with:
-          path: ghp
-      - id: deploy
-        # github.io is only a redirect now; a GitHub Pages hiccup must not stop the real (Cloudflare) deploy
-        continue-on-error: true
-        uses: actions/deploy-pages@v4
+      # GitHub Pages deploys were removed Dec 22 (Philip got "Failed to deploy to github-pages" emails): torchcharts.com
+      # is served by Cloudflare Pages only. The old github.io address keeps its last deploy (a redirect to torchcharts.com).
       - name: Deploy to Cloudflare Pages (once CLOUDFLARE_API_TOKEN is saved)
+        id: cf
         if: env.CF_ON == 'true'
         continue-on-error: true
         uses: cloudflare/wrangler-action@v3
@@ -254,3 +236,14 @@ jobs:
           accountId: fb5856b6d3ca7ff1900f2a56e5758aab
           preCommands: wrangler pages project create torchcharts --production-branch=main || true
           command: pages deploy site --project-name=torchcharts --branch=main --commit-dirty=true
+      - name: Cloudflare deploy failed? Try again twice, then fail the run so GitHub emails about it
+        if: env.CF_ON == 'true' && steps.cf.outcome == 'failure'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: fb5856b6d3ca7ff1900f2a56e5758aab
+        run: |
+          for i in 1 2; do
+            sleep $((i*60))
+            npx -y wrangler@3 pages deploy site --project-name=torchcharts --branch=main --commit-dirty=true && exit 0
+          done
+          echo "::error::Cloudflare deploy failed 3 times; the next update will try again"; exit 1
