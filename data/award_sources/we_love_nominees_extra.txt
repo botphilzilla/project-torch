@@ -123,3 +123,11 @@ N Switch;
 #source=https://www.hallels.com/reporters/hallels-news/page95.htm
 @2019|Song of the Year
 N Switch;
+#source=http://www.weloveawards.com/weloveawards_winners.php
+@2015|Collaboration of the Year
+N Roy Tosh feat. Beckah Shea; Abba
+N Fireflight feat. Stephen Christian; Safety
+N Morgan Harper Nichols feat. Jamie-Grace; Storyteller
+N Rapture Ruckus feat. Jonathan Thulin; Volcano
+@2017|Collaboration of the Year
+N Hollyn (with Andy Mineo & Steven Malcolm); Party in the Hills
