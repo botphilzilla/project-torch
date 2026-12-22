@@ -25,7 +25,8 @@ const V2 = window.V2 = {
 
   /* ---- Pro. Preview only: a switch on this device. Before charging, this becomes a real sign-in check. ---- */
   preview: /\.torchcharts\.pages\.dev$|^localhost$|^127\.|^\[::1\]/.test(location.hostname),
-  pro: () => V2.preview && localStorage.getItem('torch-pro-preview') === '1',
+  BETA: true, // Philip, Dec 22 2026: everything on the live site is free for everyone during the beta. No locks, prices or membership wording there
+  pro: () => V2.preview ? localStorage.getItem('torch-pro-preview') === '1' : V2.BETA,
   sell: () => V2.preview, // memberships are not on sale yet: no prices, checkout or Pro buttons on the live site
   setPro(on) { try { localStorage.setItem('torch-pro-preview', on ? '1' : '0') } catch (_) {} ga('pro_preview', { on }); V2.topbar(); TX.render() },
   /* At most one Pro prompt per page: the first caller gets it, everyone else gets nothing. */
@@ -81,7 +82,7 @@ const V2 = window.V2 = {
   boot() { for (const v in V2.LAZY) V2.views[v] = () => lazyView(v); V2.views.songs = () => chart('songs'); V2.views.artists = () => chart('artists'); V2.views.notfound = notfound; V2.views.pulse = insights;
     document.documentElement.style.setProperty('--topH', (($('.top') || {}).offsetHeight || 66) + 'px'); V2.topbar();
     if (V2.preview) { const go = () => V2.load('preview').then(m => m.start()).catch(() => {}); document.readyState === 'complete' ? go() : addEventListener('load', go) } },
-  topbar() { const n = V2.watch().length; $$('.v2wn').forEach(b => { b.hidden = !n; b.textContent = n > 99 ? '99+' : n }); const g = $('#v2gopro'); if (g) g.textContent = V2.pro() ? 'Pro is on' : 'Go Pro' },
+  topbar() { const n = V2.watch().length; $$('.v2wn').forEach(b => { b.hidden = !n; b.textContent = n > 99 ? '99+' : n }); const g = $('#v2gopro'); if (g) g.hidden = !V2.sell(); if (g) g.textContent = V2.pro() ? 'Pro is on' : 'Go Pro' },
 
   /* ---- hooks the older pages call after they draw ---- */
   home: () => V2.load('home').then(m => m.render()).catch(() => {}),
@@ -150,11 +151,11 @@ function filters(kind) {
 
 /* ------------------------------------------------------------ Explore sheet (phones) ------------------------------------------------------------ */
 function explore() {
-  const G = [['Charts', [['songs', 'Hot 100', 'chart'], ['artists', 'Artists', 'mic'], ['rising', 'Rising', 'trend'], ['new', 'New', 'spark'], ['videos', 'Videos', 'play'], ['directory', 'Directory', 'dir'], ['buzz', 'Buzz', 'flame'], ['shorts', 'Shorts', 'phone'], ['countries', 'Countries', 'globe']]], ['Faith', [['bible', 'Bible', 'book'], ['scripture-map', 'Scripture Map', 'book'], ['churches', 'Churches', 'church'], ['churchsongs', 'Sung in Church', 'note'], ['pew', 'Pew to Playlist', 'trend'], ['hymns', 'Hymns', 'note']]], ['Media and more', [['news', 'News', 'news'], ['podcasts', 'Podcasts', 'mic'], ['creators', 'Creators', 'cam'], ['events', 'Events', 'ticket'], ['awards', 'Awards', 'medal'], ['labels', 'Labels', 'disc'], ['producers', 'Producers', 'sliders'], ['games', 'Games', 'game'], ['degrees', 'Six Degrees', 'vs']]], ['Pro Lab', [['insights', 'Insights', 'pulse'], ['compare', 'Compare', 'vs'], ['radar', 'Radar', 'radar'], ['countdown', 'Countdown', 'flame'], ['workspace', 'Workspace', 'folder'], ['pro', 'TORCH Pro', 'spark']]]];
+  const G = [['Charts', [['songs', 'Hot 100', 'chart'], ['artists', 'Artists', 'mic'], ['rising', 'Rising', 'trend'], ['new', 'New', 'spark'], ['videos', 'Videos', 'play'], ['directory', 'Directory', 'dir'], ['buzz', 'Buzz', 'flame'], ['shorts', 'Shorts', 'phone'], ['countries', 'Countries', 'globe']]], ['Faith', [['bible', 'Bible', 'book'], ['scripture-map', 'Scripture Map', 'book'], ['churches', 'Churches', 'church'], ['churchsongs', 'Sung in Church', 'note'], ['pew', 'Pew to Playlist', 'trend'], ['hymns', 'Hymns', 'note']]], ['Media and more', [['news', 'News', 'news'], ['podcasts', 'Podcasts', 'mic'], ['creators', 'Creators', 'cam'], ['events', 'Events', 'ticket'], ['awards', 'Awards', 'medal'], ['labels', 'Labels', 'disc'], ['producers', 'Producers', 'sliders'], ['games', 'Games', 'game'], ['degrees', 'Six Degrees', 'vs']]], ['Research tools', [['insights', 'Insights', 'pulse'], ['compare', 'Compare', 'vs'], ['radar', 'Radar', 'radar'], ['countdown', 'Countdown', 'flame'], ...(V2.sell() ? [['workspace', 'Workspace', 'folder'], ['pro', 'TORCH Pro', 'spark']] : [])]]];
   const a = TX.AD && TX.AD.items[Math.floor(Date.now() / 864e5) % TX.AD.items.length], n = V2.watch().length;
   const d = V2.dialog('sheet', `<div class="v2pad"><h2 class="v2h2" style="margin-bottom:16px">Explore everything</h2><a class="exlead" href="#magazine" data-track="explore_magazine_open"><span><span class="v2e"><b>TORCH Magazine</b></span><span class="v2h3" style="display:block;margin-top:6px">Stories the numbers tell</span></span><span aria-hidden="true">→</span></a>
   <div class="exg"><a href="#watchlist" data-track="explore_watchlist_open">${TX.sbIco('star')}Watchlist${n ? ' · ' + n : ''}</a><a href="#feed" data-track="explore_mytorch_open">${TX.sbIco('bell')}My TORCH</a><a href="#first" data-track="explore_first_open">${TX.sbIco('medal')}I Was Here First</a>${localStorage.getItem('torch-survey-done') ? '' : `<a href="beta/" data-track="explore_survey_open">${TX.sbIco('news')}Beta Survey</a>`}</div>
-  ${G.map(([t, l]) => `<h3 class="v2k0">${t}</h3><div class="exg${t === 'Pro Lab' ? ' pro' : ''}">${l.map(([h, n, i]) => `<a href="#${h}" data-track="explore_${h.replace(/\W/g, '')}_open">${TX.sbIco(i)}${n}</a>`).join('')}</div>`).join('')}
+  ${G.map(([t, l]) => `<h3 class="v2k0">${t}</h3><div class="exg${t === 'Research tools' && V2.sell() ? ' pro' : ''}">${l.map(([h, n, i]) => `<a href="#${h}" data-track="explore_${h.replace(/\W/g, '')}_open">${TX.sbIco(i)}${n}</a>`).join('')}</div>`).join('')}
   ${a ? `<h3 class="v2k0" style="margin-bottom:8px">The Archive Drop</h3><a class="exdrop" href="#archive" data-track="explore_archive_open"><img src="${TX.hxImg(a.img, 160)}" alt="" loading="lazy" width="72" height="72"><span style="min-width:0"><b>${e(a.t)}</b><br><small class="v2s">$${a.p} · Size ${e(a.sz || '')} · Feu de Dieu sponsors TORCH</small></span></a>` : ''}</div>`, 'Explore everything');
   $$('a', d).forEach(x => x.addEventListener('click', () => d.close()));
 }
