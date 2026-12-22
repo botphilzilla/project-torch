@@ -19,7 +19,7 @@ const V2 = window.V2 = {
   views: {}, ic, $, $$, LS, save, ga,
   /* page -> file. A file exports {render, needs?}. */
   LAZY: { compare: 'compare', radar: 'radar', workspace: 'workspace', pro: 'pro', magazine: 'magazine', story: 'magazine', archive: 'archive', watchlist: 'watchlist',
-    why: 'why', pew: 'pew', smap: 'smap', countdown: 'countdown', degrees: 'degrees', first: 'first', onesheet: 'onesheet' },
+    why: 'why', pew: 'pew', smap: 'smap', countdown: 'countdown', degrees: 'degrees', first: 'first', onesheet: 'onesheet', podcasts: 'podcasts' },
   LISTS: ['compare', 'workspace'], // these also need every artist's name (people.json)
   load(name) { return V2._m = V2._m || {}, V2._m[name] || (V2._m[name] = import('./' + name + '.js?v=' + window.V2V).catch(() => new Promise(k => setTimeout(k, 600)).then(() => import('./' + name + '.js?v=' + window.V2V + '&again=1'))).then(m => m.default).catch(x => { delete V2._m[name]; throw x })) },
 
@@ -73,9 +73,9 @@ const V2 = window.V2 = {
   /* ---- routing ---- */
   enter() { V2._pr = 0; V2.closeAll(); const t = $('#v2toast'); if (t) t.hidden = true },
   route(h) { const st = TX.st, go = (v, a = '') => { st.v = v; st.arg = a; return true };
-    if (['magazine', 'watchlist', 'archive', 'radar', 'workspace', 'pro', 'first', 'pew', 'why', 'countdown', 'notfound'].includes(h)) return go(h);
+    if (['magazine', 'watchlist', 'archive', 'radar', 'workspace', 'pro', 'first', 'pew', 'why', 'countdown', 'podcasts', 'notfound'].includes(h)) return go(h);
     if (h === 'insights') return go('pulse'); if (h === 'scripture-map') return go('smap');
-    for (const [p, v] of [['story-', 'story'], ['workspace-', 'workspace'], ['why-', 'why'], ['onesheet-', 'onesheet'], ['degrees-', 'degrees'], ['scripture-map-', 'smap']]) if (h.startsWith(p)) return go(v, decodeURIComponent(h.slice(p.length)));
+    for (const [p, v] of [['story-', 'story'], ['workspace-', 'workspace'], ['why-', 'why'], ['onesheet-', 'onesheet'], ['degrees-', 'degrees'], ['scripture-map-', 'smap'], ['podcasts-', 'podcasts']]) if (h.startsWith(p)) return go(v, decodeURIComponent(h.slice(p.length)));
     if (h === 'degrees') return go('degrees'); return false },
   needs(v) { return V2.LISTS.includes(v) ? ['people', 'av'].filter(n => !TX.haveX(n)).map(n => TX.loadX(n)) : v === 'songs' || v === 'artists' ? (TX.haveC(TX.st.p, TX.st.r, TX.st.g) ? [] : [TX.loadC(TX.st.p, TX.st.r, TX.st.g)]) : [] },
   boot() { for (const v in V2.LAZY) V2.views[v] = () => lazyView(v); V2.views.songs = () => chart('songs'); V2.views.artists = () => chart('artists'); V2.views.notfound = notfound; V2.views.pulse = insights;
