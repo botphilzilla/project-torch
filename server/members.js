@@ -1,5 +1,5 @@
 // Who is signed in, what they pay for, and the signed cookie that opens the member files.
-// Used by functions/d/m1, functions/d/m2 and functions/api/*. Settings are listed in docs/memberships.md.
+// Used by functions/_middleware.js and functions/api/*. Settings are listed in docs/memberships.md.
 // Without SUPABASE_SECRET_KEY and MEMBER_COOKIE_SECRET everything here says no: the live site stays on the free files.
 export const SB_URL = "https://mdulvyiuzsvqwkppacwy.supabase.co";
 export const COOKIE = "torch_m", HOURS = 12;
@@ -26,15 +26,22 @@ export async function readPass(secret, request, now = Date.now()) {
 }
 export const setPass = v => `${COOKIE}=${v}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${v ? HOURS * 3600 : 0}`;
 
-// The gate in front of d/m1 (Torchbearer and up) and d/m2 (Pro and Team). context.data.preview is set only by the preview
-// lock (preview/_middleware.js), which never ships with the live site, so the preview can show every tier.
-export const gate = need => async ({ request, env, next, data }) => {
-  if (!(data && data.preview) && await readPass(env.MEMBER_COOKIE_SECRET, request) < need) return json({ error: "membership", need }, 402);
+// The gate, run by functions/_middleware.js for every address. d/m1 = Torchbearer and up, d/m2 = Pro and Team.
+// Only the plain spelling of a member file's address can open it; %2F, //, .. and other spellings are refused.
+const PLAIN = /^\/d\/m([12])\/(?:[a-z0-9_-]+\/)*[a-z0-9_-]+\.json$/;
+export function isMember(pathname) {
+  let p = pathname; for (let i = 0; i < 5; i++) { let q; try { q = decodeURIComponent(p); } catch (e) { break; } if (q === p) break; p = q; }
+  return /(^|\/)d\/(.*\/)?m[12](\/|$)/i.test(p.replace(/\\/g, "/").replace(/\/{2,}/g, "/"));
+}
+export async function guard({ request, env, next }) {
+  const path = new URL(request.url).pathname; if (!isMember(path)) return next();
+  const need = +(path.match(PLAIN) || [])[1]; if (!need) return json({ error: "not found" }, 404);
+  if (await readPass(env.MEMBER_COOKIE_SECRET, request) < need) return json({ error: "membership", need }, 402);
   const r = await next(), o = new Response(r.body, r);
   o.headers.set("cache-control", "private, max-age=600"); // never in a shared cache
   o.headers.set("vary", "cookie");
   return o;
-};
+}
 
 const H = env => ({ apikey: env.SUPABASE_SECRET_KEY, "content-type": "application/json" });
 export async function db(env, path, o = {}) {

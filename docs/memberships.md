@@ -21,13 +21,13 @@ Also before charging: put Cloudflare Access on `*.torchcharts.pages.dev`, and ma
 
 ## What guards the paid data
 
-The page only decides what to draw. The files themselves are guarded on Cloudflare:
+The page only decides what to draw. The files themselves are guarded on Cloudflare by `functions/_middleware.js`:
 
 - `site/d/…` free cut, open to everyone.
-- `site/d/m1/…` Torchbearer: #101 to #250, Top 50 Radar and Countdown, Birthday Week. Guarded by `functions/d/m1`.
-- `site/d/m2/…` Pro and Team: full Radar, Countdown, Insights, Scripture Map, one-sheet details, full "why it moved". Guarded by `functions/d/m2`.
+- `site/d/m1/…` Torchbearer: #101 to #250, Top 50 Radar and Countdown, Birthday Week.
+- `site/d/m2/…` Pro and Team: full Radar, Countdown, Insights, Scripture Map, one-sheet details, full "why it moved".
 
-`/api/entitle` checks the person's Supabase sign-in, looks up their tier and sets a signed 12-hour pass (`torch_m`). No pass, a changed pass or a missing secret all answer 402. Only the preview lock (`preview/_middleware.js`) opens every tier, and that file is never on the live site. A membership that ends stops opening files within 12 hours.
+`/api/entitle` checks the person's Supabase sign-in, looks up their tier and sets a signed 12-hour pass (`torch_m`). No pass, a changed pass or a missing secret all answer 402. The preview swaps that file for its passphrase lock, so every tier can be tried there. A membership that ends stops opening files within 12 hours.
 
 ## Email
 

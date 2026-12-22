@@ -25,7 +25,7 @@ const V2 = window.V2 = {
 
   /* ---- Membership: 0 Free, 1 Torchbearer, 2 Pro, 3 Team. Preview hosts: a switch on this device. Live: what /api/entitle answered
      for the signed-in member (v2/members.js), 0 until then. The page only decides what to draw. The member files in d/m1 and d/m2 are
-     guarded by Cloudflare itself (functions/d). NEED says which tier opens what; the words live in v2/gate.js. Paying never changes a rank. ---- */
+     guarded by Cloudflare itself (functions/_middleware.js). NEED says which tier opens what; the words live in v2/gate.js. Paying never changes a rank. ---- */
   SALE: false, // the go-live switch: true shows prices, checkout and member sign-in on the live site (steps in docs/memberships.md)
   preview: /\.torchcharts\.pages\.dev$|^localhost$|^127\.|^\[::1\]/.test(location.hostname),
   TIERS: ['Free', 'Torchbearer', 'Pro', 'Team'],

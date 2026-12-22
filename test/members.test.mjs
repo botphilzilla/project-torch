@@ -1,14 +1,14 @@
 // node --test test/  : the gate, the pass, Stripe's signature and webhook, alerts and mail. No network: fetch is faked.
 import test from "node:test"; import assert from "node:assert/strict";
-import { makePass, readPass, gate, hmac } from "../server/members.js";
+import { makePass, readPass, hmac, isMember } from "../server/members.js";
 import { verify, toRow } from "../server/stripe.js";
 import { digest, mail } from "../server/alerts.js";
 import { send } from "../server/email.js";
 import { onRequestPost as hook } from "../functions/api/stripe-webhook.js";
 import { onRequestPost as checkout } from "../functions/api/checkout.js";
 import { onRequestPost as entitle } from "../functions/api/entitle.js";
-import { onRequestGet as m1 } from "../functions/d/m1/[[path]].js";
-import { onRequestGet as m2 } from "../functions/d/m2/[[path]].js";
+import { onRequest as gate } from "../functions/_middleware.js";
+const m2 = gate, m1 = c => gate({ ...c, request: new Request(c.request.url.replace("/m2/", "/m1/"), c.request) });
 const S = "test-secret", req = (c, u = "https://torchcharts.com/d/m2/radar.json") => new Request(u, { headers: c ? { cookie: "torch_m=" + c } : {} });
 const next = async () => new Response("{}", { headers: { "cache-control": "public, max-age=9" } });
 const E = { SUPABASE_SECRET_KEY: "k", MEMBER_COOKIE_SECRET: S, STRIPE_SECRET_KEY: "sk", STRIPE_WEBHOOK_SECRET: "wh", STRIPE_PRICE_PRO_M: "price_pm", STRIPE_PRICE_TEAM_Y: "price_ty" };
@@ -23,11 +23,16 @@ test("each tier opens its own files and not the next one's", async () => {
   assert.equal((await m2({ request: req(p1), env: E, next, data: {} })).status, 402);
   const r = await m2({ request: req(p2), env: E, next, data: {} }); assert.equal(r.status, 200); assert.match(r.headers.get("cache-control"), /^private/);
 });
+test("other spellings of a member file's address are refused", async () => {
+  for (const u of ["/d/m2%2Fradar.json", "/d%2Fm2/radar.json", "/d//m2/radar.json", "/d/%6d2/radar.json", "/d/m2%252Fradar.json", "/d/m1/..%2Fm2/radar.json", "//d/m2/radar.json", "/d%5Cm2/radar.json"]) assert.ok(isMember(u), u);
+  for (const u of ["/d/core.json", "/d/a/7f.json", "/artist/m2", "/d/c/day-w-all.json", "/magazine/x"]) assert.ok(!isMember(u), u);
+  const p = await makePass(S, 3, "u"); for (const u of ["/d/m2%2Fradar.json", "/d//m2/radar.json", "/d/m2//radar.json", "/d/m1/..%2Fm2/radar.json"]) assert.equal((await gate({ request: req(p, "https://torchcharts.com" + u), env: E, next })).status, 404, u);
+});
 test("a changed, foreign or expired pass is refused", async () => {
   const p = await makePass(S, 1, "u"); assert.equal(await readPass(S, req(p.replace(/^1/, "3"))), 0); assert.equal(await readPass("other", req(p)), 0);
   assert.equal(await readPass(S, req(await makePass(S, 3, "u", Date.now() - 13 * 36e5))), 0); assert.equal(await readPass(S, req("nonsense")), 0);
 });
-test("only the preview lock opens everything", async () => { assert.equal((await gate(2)({ request: req(), env: {}, next, data: { preview: true } })).status, 200); });
+test("everything else passes straight through", async () => { assert.equal((await gate({ request: req(null, "https://torchcharts.com/d/core.json"), env: {}, next })).headers.get("cache-control"), "public, max-age=9"); });
 test("entitle: tier in, signed pass out; not signed in = 401", async () => {
   fake(u => u.includes("/auth/v1/user") ? { id: "u1", email: "A@b.co", email_confirmed_at: "x" } : 2);
   const r = await entitle({ env: E, request: new Request("https://torchcharts.com/api/entitle", { method: "POST", headers: { authorization: "Bearer t" } }) });

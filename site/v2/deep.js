@@ -1,4 +1,4 @@
-/* Bubbling Under: #101 to #250 below a Hot 100 or Top Artists list, for Torchbearer and up (data: d/m1/x, see functions/d). */
+/* Bubbling Under: #101 to #250 below a Hot 100 or Top Artists list, for Torchbearer and up (data: d/m1/x, see functions/_middleware.js). */
 async function mount(el, { kind, key }) {
   if (!el) return; const [p, r, g] = key.split('|'), song = kind === 'songs';
   if (!V2.fan()) { if (V2.sell()) el.innerHTML = V2.prompt('deep', `<b>Bubbling Under: #101 to #250.</b> The ${song ? 'songs' : 'artists'} closest to breaking in. Torchbearer opens them.`); return }
