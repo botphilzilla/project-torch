@@ -1702,7 +1702,7 @@ function submit(){const nx=location.origin+location.pathname+'#thanks';view.inne
 <label>Your email (so we can reply)<input name="email" type="email" maxlength="200"></label>
 <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500"><input type="checkbox" name="priority_review" value="Yes, $10" style="margin-top:4px"><span><b>Priority Review, $10 (optional).</b> We look at your submission within 48 hours. Free submissions are reviewed within about a week. After you send this, we take you to a secure $10 checkout run by our partner store Feu de Dieu.</span></label>
 <button class="btn" type="submit">Send submission</button>
-</form><p class="note">To pay for a labeled spot, see <a href="#promote">Promote</a>. Questions? Email <a href="mailto:info@feudedieu.com">info@feudedieu.com</a>.</p>`;
+</form><p class="note">To pay for a labeled spot, see <a href="#promote">Promote</a>. Questions? Email <a href="mailto:info@torchcharts.com">info@torchcharts.com</a>.</p>`;
   const sf=document.getElementById('subf');sf.addEventListener('submit',()=>{if(sf.priority_review.checked)sf._next.value=coLink([VAR.priority],'Priority Review for '+sf.name.value)})}
 function about(){view.innerHTML=`<div class="vh"><div><h2>About TORCH</h2><p>Christian music and media, charted for the whole world.</p></div></div>
 <div class="pg abt">
@@ -2859,7 +2859,7 @@ document.addEventListener('submit',e=>{const f=e.target;if(e.defaultPrevented||!
   const kind=all._subject||'Torch form',next=all._next||'#thanks',btn=f.querySelector('[type=submit]'),bt=btn?btn.textContent:'';if(btn){btn.disabled=true;btn.textContent='Sending…'}
   const fs=fetch(f.action.replace('formsubmit.co/','formsubmit.co/ajax/'),{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.fromEntries(Object.entries(all).filter(([k])=>k!=='_next'&&k!=='_honey')))}).then(r=>r.json()).then(j=>{if(!j||j.success===false||j.success==='false')throw new Error('fs')});
   Promise.allSettled([sbSave(kind,data,data.email),fs]).then(rs=>{if(rs.some(r=>r.status==='fulfilled')){location.href=next;return}
-    if(btn){btn.disabled=false;btn.textContent=bt}let m=f.querySelector('.ferr');if(!m){m=document.createElement('p');m.className='note ferr';f.appendChild(m)}m.textContent='Sorry, that did not send. Please try again in a minute, or email info@feudedieu.com.'})});
+    if(btn){btn.disabled=false;btn.textContent=bt}let m=f.querySelector('.ferr');if(!m){m=document.createElement('p');m.className='note ferr';f.appendChild(m)}m.textContent='Sorry, that did not send. Please try again in a minute, or email info@torchcharts.com.'})});
 let SBC=null,SBP=null,VER=null;
 const sbRest=(p,o={})=>fetch(SB_URL+'/rest/v1/'+p,{...o,headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json',...(o.headers||{})}}).then(r=>r.ok?r.json():Promise.reject(r.status));
 function sbLoad(){if(SBC)return Promise.resolve(SBC);if(!SBP)SBP=new Promise((ok,no)=>{const s=document.createElement('script');s.src='vendor/supabase-2.120.1.js';s.onload=()=>{SBC=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true,persistSession:true}});ok(SBC)};s.onerror=()=>{SBP=null;no()};document.head.appendChild(s)});return SBP}
