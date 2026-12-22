@@ -31,7 +31,7 @@ class Client:
                     return json.load(r)
             except urllib.error.HTTPError as e:
                 body = e.read()[:300].lower()
-                if e.code == 403 and b"quota" in body:
+                if e.code in (403, 429) and b"quota" in body:
                     print(f"youtube api: daily quota used up ({path})")
                     self.dead = True
                     return None
