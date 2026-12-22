@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 TOP = 100
-DEEP = 250
+DEEP = 1000  # the TORCH 1000: how far down every chart is ranked (members see past #100)
 NON = re.compile(r"#shorts|#short\b|podcast|interview|live ?stream|livestream|vlog|reaction|episode|epis[oó]dio|\bep\.? ?\d|sermon|q ?& ?a|unboxing|behind the scenes|teaser|trailer|snippet|preview|announcement|giveaway|tutorial|breakdown|first time hearing|react|addresses|allegation|drama|explained|review|news|debate|pov:|#fanvideo|throwback|racing|stream|24/7|live show|🔴|my few cents|no ads|no ai|\(but |w/ |pr[eê]mio|award show|interview|entrevista|podcast|sermon|vlog|type beat|reaction", re.I)
 # DJ mixes, sets, hour-long playlists and full albums are not single songs, so they never chart (Philip, Dec 18).
 MIXES = re.compile(r"\bdj (?:mix|set)\b|\b(?:full|live|dj|festival|minute|min) set\b|\[full set\]|\bmix ?set\b|\bmegamix\b|\bminimix\b|\bcontinuous mix\b|\bnon-?stop\b|\bmix (?:vol|volume|#|no\.?|pt|part|series|20\d\d)\b|\b(?:\d+(?:\.\d+)?|one|two|three) ?hours?\b|(?<!:)\b(?:[2-9]\d|1\d\d) ?min(?:ute)?s?\b|\b(?:christian|gospel|worship|edm|praise|party|workout|gym|summer|best|club|dance|deep|progressive|melodic|tech|euphoric|playlist|beat)(?: \w+)? (?:house |edm |dance |club )?mix\b|\bmix\s*#?\d|\bfull album\b|\bcompilation\b|\bboiler room\b|\bradio show\b|\bguest mix\b|\bbeat tape\b", re.I)
@@ -375,24 +375,27 @@ def main():
                     days[t] = out
     day = cur["date"]
 
-    deep = {}  # positions 101-250 of every chart, kept apart so the pages everyone opens stay small (v2_data.py ships them)
+    deep = {}  # positions 101-1000 of every chart, kept apart so the pages everyone opens stay small (v2_data.py ships them)
 
     def chart(key, lst, idf, at=None):
         at = at or day
-        full = [dict(x) for x in lst[:DEEP]]
+        full = [dict(x) for i, x in enumerate(lst[:DEEP]) if i < TOP * 2 or x["sc"] > 0]  # no views gained = no deep position
         lst = full[:TOP * 2]
         h = hist.setdefault(key, {})
         h[at] = [idf(x) for x in lst[:TOP]]
         dates = sorted(x for x in h if x < at)
-        last = h[dates[-1]] if dates else []
+        pos = {}  # id -> its position on every saved date
+        for t in sorted(h):
+            for n, i_d in enumerate(h[t]):
+                pos.setdefault(i_d, {}).setdefault(t, n + 1)
         for x in full:
-            i_d = idf(x)
-            x["lw"] = last.index(i_d) + 1 if i_d in last else None
-            ranks = [h[t].index(i_d) + 1 for t in sorted(h) if i_d in h[t]]
+            p = pos.get(idf(x), {})
+            x["lw"] = p.get(dates[-1]) if dates else None
+            ranks = list(p.values())
             x["pk"] = min(ranks) if ranks else None
             x["wk"] = len(ranks)
         if len(full) > TOP:
-            deep[key] = [dict(x) for x in full[TOP:]]
+            deep[key] = [dict(x) for x in full[TOP:] if x["sc"] > 0]
         return lst
 
     data = {"asof": day, "mode": mode, "prev": prev["date"] if prev else None, "subs": SUBS, "genres": GENRES, "songs": {}, "artists": {}}

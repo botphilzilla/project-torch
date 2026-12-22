@@ -175,9 +175,9 @@ def main():
             wr(f"c/{p}-r-{slug(r)}.json", {"s": {"All": c["s"].pop("All", [])}, "a": {"All": c["a"].pop("All", [])}, "av": {x["k"]: AV[x["k"]] for x in P["rartists"].get(r, {}).get("All", []) if x["k"] in AV}})
             wr(f"c/{p}-x-{slug(r)}.json", c)
             rg.setdefault(p, {})[r] = [g for g in D["genres"] if gs.get(g) or P["rartists"].get(r, {}).get(g)]
-    make_deep(D, slim, AV)
     hp = "day" if "day" in pers and D["mode"] != "weekly" else "week"
     H = pers[hp]
+    ranks = make_deep(D, slim, AV, hp, H)
     lite = lambda l, n: [slim(x, "id" in x) for x in (l or [])[:n]]
     core = {k: D[k] for k in ("asof", "mode", "prev", "subs", "genres", "counts", "regions", "langs", "shorts_n", "alk")}
     core["v2"] = 1
@@ -317,7 +317,8 @@ def main():
                 s["dr"] = day_rank[s["id"]]
         w = why.get(k, [])
         p["why"], p["whyn"] = w[:1], len(w)  # the full timeline is a member file
-        extra = {**proof.get(k, {}), **({"why": w} if len(w) > 1 else {}), **({"vel": vel[k]} if k in info and k in vel else {})}
+        rk = {s["id"]: ranks[s["id"]] for s in p["songs"] if s["id"] in ranks}
+        extra = {**proof.get(k, {}), **({"rk": rk} if rk else {}), **({"why": w} if len(w) > 1 else {}), **({"vel": vel[k]} if k in info and k in vel else {})}
         if extra:
             pro[fnv(k) & 127][k] = extra
         # Optional: data/social_stats.json and data/airplay.json ({artistKey: {...}}). No file or no row = the page shows nothing.
@@ -337,7 +338,7 @@ def main():
     for n, o in sh.items():
         wr(f"a/{n:02x}.json", o)
     for n, o in pro.items():
-        wr(f"m2/a/{n:02x}.json", o)  # one-sheet stats and the Why It Moved timeline
+        wr(f"m2/a/{n:02x}.json", o)  # one-sheet stats, song ranks to #1000 and the Why It Moved timeline
 
     # What the home page shows from V2 (small)
     core["mini"] = {"radar": [[r[0], r[1], r[2], r[6], r[8]] for r in radar[:5]], "why": why.get(H["artists"]["All"][0]["k"], [])[:1] if H["artists"]["All"] else [],
@@ -614,13 +615,28 @@ def make_miles(IDX, okv, G):
     return out
 
 
-def make_deep(D, slim, AV):
-    """d/m1/x/: positions 101-250 (Bubbling Under), one file per chart, opened only from the bottom of a chart.
-    build.py leaves them in data/deep.json, keyed the way it keeps chart history: "day:songs:Gospel@Brazil"."""
+def make_deep(D, slim, AV, hp, H):
+    """The TORCH 1000: positions 101-1000 of every chart, opened only from the bottom of a chart.
+    d/m1/x/ has 101-250 (Torchbearer), d/m2/x/ has 251-1000 (Pro and Team, a file per place and genre because they are long).
+    build.py leaves them in data/deep.json, keyed the way it keeps chart history: "day:songs:Gospel@Brazil".
+    Answers {video id: [rank on the main chart or 0, rank in its genre or 0, that genre]} for the artist pages, from the period the site opens on."""
+    ranks = defaultdict(lambda: [0, 0, ""])
+
+    def note(g, rows, first):
+        for n, x in enumerate(rows, first):
+            for i in {x["id"], *x.get("ids", ())}:  # every upload of the song
+                if g == "All":
+                    ranks[i][0] = ranks[i][0] or n
+                elif g == x["g"]:
+                    ranks[i][1:] = [ranks[i][1] or n, g]
+
+    for g, l in H["songs"].items():
+        note(g, [x for x in l if x["sc"] > 0], 1)
     f = ROOT / "data/deep.json"
     if not f.exists():
-        return
-    world, place = defaultdict(lambda: {"s": [], "a": [], "av": {}}), defaultdict(dict)
+        return dict(ranks)
+    new = lambda: {"s": [], "a": [], "av": {}}
+    world, place, long = defaultdict(new), defaultdict(dict), defaultdict(new)
     for key, rows in json.loads(f.read_text(encoding="utf-8")).items():
         chart, _, r = key.partition("@")
         b = chart.split(":")
@@ -628,14 +644,23 @@ def make_deep(D, slim, AV):
         if b[0] not in ("songs", "artists") or len(b) != 2:
             continue
         kind, g = b[0][0], b[1]
-        o = place[per, r].setdefault(g, {"s": [], "a": [], "av": {}}) if r else world[per, g]
-        o[kind] = [slim(x, kind == "s") for x in rows]
-        if kind == "a":
-            o["av"] = {x["k"]: AV[x["k"]] for x in rows if x["k"] in AV}
+        if kind == "s" and per == hp and not r:
+            note(g, rows, 101)
+        o = place[per, r].setdefault(g, new()) if r else world[per, g]
+        cuts = [(o, rows[:150])]
+        if rows[150:]:
+            cuts.append((long[f"{per}-r-{slug(r)}--{slug(g)}" if r else f"{per}-w-{slug(g)}"], rows[150:]))
+        for o, l in cuts:
+            o[kind] = [slim(x, kind == "s") for x in l]
+            if kind == "a":
+                o["av"] = {x["k"]: AV[x["k"]] for x in l if x["k"] in AV}
     for (per, g), o in world.items():
         wr(f"m1/x/{per}-w-{slug(g)}.json", o)
     for (per, r), o in place.items():
         wr(f"m1/x/{per}-r-{slug(r)}.json", o)
+    for n, o in long.items():
+        wr(f"m2/x/{n}.json", o)
+    return dict(ranks)
 
 
 def make_birthdays(IDX, reach, asof, cap=5):

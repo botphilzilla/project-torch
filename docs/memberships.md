@@ -48,7 +48,7 @@ A full refund or a dispute closes access until the next paid period. It does not
 The page only decides what to draw. The files themselves are guarded on Cloudflare by `functions/_middleware.js`:
 
 - `site/d/…` free cut, open to everyone.
-- `site/d/m1/…` Torchbearer: #101 to #250, Top 50 Radar and Countdown, Birthday Week.
+- `site/d/m1/…` Torchbearer: #101 to #250 of the TORCH 1000, Top 50 Radar and Countdown, Birthday Week.
 - `site/d/m2/…` Pro and Team: full Radar, Countdown, Insights, Scripture Map, one-sheet details, full "why it moved".
 
 `/api/entitle` checks the person's Supabase sign-in, looks up their tier and sets a signed 12-hour pass (`torch_m`). No pass, a changed pass or a missing secret all answer 402. The preview swaps that file for its passphrase lock, so every tier can be tried there. A membership that ends stops opening files within 12 hours.
