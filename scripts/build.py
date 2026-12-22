@@ -675,7 +675,12 @@ def stamp_ui():
     base = _re.sub(r"const UI='[^']*'", "const UI='dev'", h, count=1)
     base = _re.sub(r"const VER='[^']*'", "const VER='dev'", base, count=1)
     base = _re.sub(r'<small id="bver">[^<]*</small>', '<small id="bver">Beta</small>', base, count=1)
-    v = hashlib.sha1(base.encode()).hexdigest()[:10]
+    base = _re.sub(r"window\.V2V='[^']*'", "window.V2V='dev'", base)
+    base = _re.sub(r'(v2/shell\.(?:css|js))\?v=[^"]*', r'\1?v=dev', base)
+    sha = hashlib.sha1(base.encode())
+    for x in sorted((ROOT / "site/v2").glob("*.*")):  # the V2 files count as page code too
+        sha.update(x.read_bytes())
+    v = sha.hexdigest()[:10]
     vp = ROOT / "data/version.json"
     ver = json.loads(vp.read_text(encoding="utf-8")) if vp.exists() else {"major": "0.6", "n": 0, "ui": ""}
     # The major number lives in data/version_major.txt, which jobs never write, so a job saving an old version.json
@@ -691,6 +696,7 @@ def stamp_ui():
     label = f"{ver['major']}.{ver['n']}"
     out = base.replace("const UI='dev'", f"const UI='{v}'", 1).replace("const VER='dev'", f"const VER='{label}'", 1)
     out = out.replace('<small id="bver">Beta</small>', f'<small id="bver">Beta {label}</small>', 1)
+    out = out.replace("window.V2V='dev'", f"window.V2V='{v}'").replace(".css?v=dev", f".css?v={v}").replace(".js?v=dev", f".js?v={v}")
     f.write_text(out, encoding="utf-8")
     (ROOT / "site/ui.txt").write_text(v, encoding="utf-8")
 

@@ -52,8 +52,10 @@ async function songPage(env, url, en, path) {
   return { title: `${nm} by ${p.a}: chart history and views`, desc, img: thumb(s.id), body: b, ld, route: `song-${en.k}.${en.id}`, type: "music.song" };
 }
 
+/* artists with no songs yet are packed 128 to a set in d/a/ (scripts/v2_data.py) */
+const packed = k => { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(k)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return (h & 127).toString(16).padStart(2, "0"); };
 async function artistPage(env, url, en, path) {
-  const p = await asset(env, url, `/artists/${en.k}.json`);
+  const p = await asset(env, url, `/artists/${en.k}.json`) || (await asset(env, url, `/d/a/${packed(en.k)}.json`) || {})[en.k];
   if (!p) return null;
   const ks = await asset(env, url, `/seo/k/${shard(en.k)}.json`) || {};
   const sp = (ks[en.k] || [path, {}])[1];
@@ -144,6 +146,7 @@ function fill(shell, pg, path) {
     .replace(/<meta property="og:description" content="[^"]*">/, `<meta property="og:description" content="${esc(pg.desc)}">`)
     .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${img}">`)
     .replace(/<meta property="og:type" content="[^"]*">/, `<meta property="og:type" content="${esc(pg.type || "website")}">`)
+    .replace(/<meta name="twitter:(title|description|image)" content="[^"]*">/g, "")
     .replace(/<\/head>/i, tail + "</head>");
   let rest = shell.slice(cut + 7);
   const tag = '<section id="view" aria-live="polite">', at = rest.indexOf(tag);

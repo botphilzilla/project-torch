@@ -262,6 +262,7 @@ def main():
 
     # ---- V2 pages --------------------------------------------------------------------------------------------
     radar, info = make_radar(D, IDX, AV, adays, okv, last, G, aw, arank, reach)
+    SOC, AIR = (json.loads(x.read_text(encoding="utf-8")) if x.exists() else {} for x in (SITE.parent / "data/social_stats.json", SITE.parent / "data/airplay.json"))
     why = make_why(D, IDX, okv, last, info, aw, asof, H)
     miles = make_miles(IDX, okv, G)
     wr("miles.json", {"asof": asof, "l": miles})
@@ -297,6 +298,11 @@ def main():
             if s["id"] in day_rank:
                 s["dr"] = day_rank[s["id"]]
         p["why"] = why.get(k, [])
+        # Optional: data/social_stats.json and data/airplay.json ({artistKey: {...}}). No file or no row = the page shows nothing.
+        for fld, src in (("socials", SOC), ("airplay", AIR)):
+            p.pop(fld, None)
+            if src.get(k):
+                p[fld] = src[k]
         p["near"] = near.get(k, [])[:4]
         p["simx"] = [[s, name(s), IDX.get(s, {}).get("g", ""), AV.get(s, "")] for s in p.get("sim", [])]
         p["cw"] = IDX.get(k, {}).get("cw", 0)

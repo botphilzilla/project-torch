@@ -24,7 +24,7 @@ const V2 = window.V2 = {
   load(name) { return V2._m = V2._m || {}, V2._m[name] || (V2._m[name] = import('./' + name + '.js?v=' + window.V2V).then(m => m.default).catch(x => { delete V2._m[name]; throw x })) },
 
   /* ---- Pro. Preview only: a switch on this device. Before charging, this becomes a real sign-in check. ---- */
-  preview: /(^|\.)pages\.dev$|^localhost$|^127\.|^\[::1\]/.test(location.hostname),
+  preview: /\.torchcharts\.pages\.dev$|^localhost$|^127\.|^\[::1\]/.test(location.hostname),
   pro: () => V2.preview && localStorage.getItem('torch-pro-preview') === '1',
   setPro(on) { try { localStorage.setItem('torch-pro-preview', on ? '1' : '0') } catch (_) {} ga('pro_preview', { on }); V2.topbar(); TX.render() },
   /* At most one Pro prompt per page: the first caller gets it, everyone else gets nothing. */
@@ -66,7 +66,7 @@ const V2 = window.V2 = {
   dialog(cls, html, label) { const o = $('#v2dlg'); if (o) o.close(); const d = document.createElement('dialog'); d.id = 'v2dlg'; d.className = 'v2d ' + cls; d.setAttribute('aria-label', label || ''); d.innerHTML = (cls === 'spot' ? '' : '<button class="x" type="button" aria-label="Close">✕</button>') + html; document.body.append(d);
     d.addEventListener('close', () => d.remove()); d.addEventListener('click', ev => { if (ev.target === d || ev.target.closest('.x')) d.close() }); d.showModal(); return d },
   closeAll() { const d = $('#v2dlg'); if (d) d.close() },
-  seo(o) { const s = (q, v) => { const m = $(q); if (m && v) m.setAttribute('content', v) }; if (o.t) { TX.T(o.t); s('meta[property="og:title"]', o.t + ' | TORCH') } if (o.d) { s('meta[name="description"]', o.d); s('meta[property="og:description"]', o.d) } if (o.img) s('meta[property="og:image"]', o.img);
+  seo(o) { const s = (q, v) => { const m = $(q); if (m && v) m.setAttribute('content', v) }; if (o.t) { TX.T(o.t); s('meta[property="og:title"]', o.t + ' | TORCH'); s('meta[name="twitter:title"]', o.t + ' | TORCH') } if (o.d) { s('meta[name="description"]', o.d); s('meta[property="og:description"]', o.d); s('meta[name="twitter:description"]', o.d) } if (o.img) { s('meta[property="og:image"]', o.img); s('meta[name="twitter:image"]', o.img) };
     let j = $('#v2ld'); if (o.ld) { if (!j) { j = document.createElement('script'); j.type = 'application/ld+json'; j.id = 'v2ld'; document.head.append(j) } j.textContent = JSON.stringify({ '@context': 'https://schema.org', ...o.ld }) } else if (j) j.remove() },
 
   /* ---- routing ---- */
@@ -152,7 +152,7 @@ function explore() {
   const G = [['Charts', [['songs', 'Hot 100', 'chart'], ['artists', 'Artists', 'mic'], ['rising', 'Rising', 'trend'], ['new', 'New', 'spark'], ['videos', 'Videos', 'play'], ['directory', 'Directory', 'dir'], ['buzz', 'Buzz', 'flame'], ['shorts', 'Shorts', 'phone'], ['countries', 'Countries', 'globe']]], ['Faith', [['bible', 'Bible', 'book'], ['scripture-map', 'Scripture Map', 'book'], ['churches', 'Churches', 'church'], ['churchsongs', 'Sung in Church', 'note'], ['pew', 'Pew to Playlist', 'trend'], ['hymns', 'Hymns', 'note']]], ['Media and more', [['news', 'News', 'news'], ['podcasts', 'Podcasts', 'mic'], ['creators', 'Creators', 'cam'], ['events', 'Events', 'ticket'], ['awards', 'Awards', 'medal'], ['labels', 'Labels', 'disc'], ['producers', 'Producers', 'sliders'], ['games', 'Games', 'game'], ['degrees', 'Six Degrees', 'vs']]], ['Pro Lab', [['insights', 'Insights', 'pulse'], ['compare', 'Compare', 'vs'], ['radar', 'Radar', 'radar'], ['countdown', 'Countdown', 'flame'], ['workspace', 'Workspace', 'folder'], ['pro', 'TORCH Pro', 'spark']]]];
   const a = TX.AD && TX.AD.items[Math.floor(Date.now() / 864e5) % TX.AD.items.length], n = V2.watch().length;
   const d = V2.dialog('sheet', `<div class="v2pad"><h2 class="v2h2" style="margin-bottom:16px">Explore everything</h2><a class="exlead" href="#magazine" data-track="explore_magazine_open"><span><span class="v2e"><b>TORCH Magazine</b></span><span class="v2h3" style="display:block;margin-top:6px">Stories the numbers tell</span></span><span aria-hidden="true">→</span></a>
-  <div class="exg"><a href="#watchlist" data-track="explore_watchlist_open">${TX.sbIco('star')}Watchlist${n ? ' · ' + n : ''}</a><a href="#feed" data-track="explore_mytorch_open">${TX.sbIco('bell')}My TORCH</a><a href="#first" data-track="explore_first_open">${TX.sbIco('medal')}I Was Here First</a></div>
+  <div class="exg"><a href="#watchlist" data-track="explore_watchlist_open">${TX.sbIco('star')}Watchlist${n ? ' · ' + n : ''}</a><a href="#feed" data-track="explore_mytorch_open">${TX.sbIco('bell')}My TORCH</a><a href="#first" data-track="explore_first_open">${TX.sbIco('medal')}I Was Here First</a>${localStorage.getItem('torch-survey-done') ? '' : `<a href="beta/" data-track="explore_survey_open">${TX.sbIco('news')}Beta Survey</a>`}</div>
   ${G.map(([t, l]) => `<h3 class="v2k0">${t}</h3><div class="exg${t === 'Pro Lab' ? ' pro' : ''}">${l.map(([h, n, i]) => `<a href="#${h}" data-track="explore_${h.replace(/\W/g, '')}_open">${TX.sbIco(i)}${n}</a>`).join('')}</div>`).join('')}
   ${a ? `<h3 class="v2k0" style="margin-bottom:8px">The Archive Drop</h3><a class="exdrop" href="#archive" data-track="explore_archive_open"><img src="${TX.hxImg(a.img, 160)}" alt="" loading="lazy" width="72" height="72"><span style="min-width:0"><b>${e(a.t)}</b><br><small class="v2s">$${a.p} · Size ${e(a.sz || '')} · Feu de Dieu sponsors TORCH</small></span></a>` : ''}</div>`, 'Explore everything');
   $$('a', d).forEach(x => x.addEventListener('click', () => d.close()));
@@ -180,7 +180,7 @@ V2._page = {
     v.insertAdjacentHTML('beforeend', V2.onward(V2.key(o)));
     V2.seo({ t: o.n + ' by ' + x.a, d: `${o.n} by ${x.a} on TORCH${x.dr ? ': #' + x.dr + ' on the Daily chart' : ''}. Watch, see where it charts and the verses behind it.`, img: `https://i.ytimg.com/vi/${x.id}/hqdefault.jpg`, ld: { '@type': 'MusicRecording', name: o.n, byArtist: { '@type': 'MusicGroup', name: x.a }, url: 'https://torchcharts.com/' + V2.href(o) } }) }
 };
-/* Slots for numbers that arrive after launch. scripts/v2_data.py copies data/socials.json and data/airplay.json into the
+/* Slots for numbers that arrive after launch. scripts/v2_data.py copies data/social_stats.json and data/airplay.json into the
    artist files; with no data the slots are not there at all. Compare reads the same two fields.
    socials: {asof, src, rows:[{n,h,u,f,g,e}]}  f followers, g growth % over 30 days, e engagement %
    airplay: {asof, src, spins, aud, rank, fmt, st:[station, ...], tr:[spins per week, ...]} */
@@ -189,7 +189,7 @@ const slots = V2.slots = p => { const s = p.socials, a = p.airplay, B = TX.hxBig
   if (a && (a.spins || a.rank)) h += `<div class="v2card"><p class="v2k0" style="margin:0 0 10px">Radio airplay</p><p style="margin:0 0 8px;display:flex;justify-content:space-between;align-items:center;gap:12px"><b class="v2n" style="font-size:24px">${a.rank ? '#' + a.rank : B(a.spins)}</b>${a.tr ? V2.spark(a.tr.map(v => v / Math.max(...a.tr, 1) * 99)) : ''}</p><p class="v2s" style="margin:0">${[a.rank && a.fmt ? e(a.fmt) + ' format' : '', a.spins ? B(a.spins) + ' spins this week' : '', a.aud ? B(a.aud) + ' listeners reached' : ''].filter(Boolean).join(' · ')}${(a.st || []).length ? '<br>Top stations: ' + a.st.slice(0, 4).map(e).join(', ') : ''}<br>${e(a.src || '')}${a.asof ? ', ' + e(TX.fmtD(a.asof)) : ''}</p></div>`;
   return h ? `<div class="v2grid" style="margin-top:12px" id="v2slots">${h}</div>` : '' };
 const big = V2.big = m => m >= 1e9 ? m / 1e9 + 'B' : m >= 1e6 ? m / 1e6 + 'M' : m / 1e3 + 'K';
-const eta = V2.eta = d => d < 1 / 24 ? 'under an hour' : d < 1 ? Math.max(1, Math.round(d * 24)) + ' hours' : d < 1.5 ? '1 day' : Math.round(d) + ' days';
+const eta = V2.eta = d => d < 1 / 24 ? 'under an hour' : d < 1 ? (Math.round(d * 24) || 1) + (Math.round(d * 24) > 1 ? ' hours' : ' hour') : d < 1.5 ? '1 day' : Math.round(d) + ' days';
 
 /* ------------------------------------------------------------ clicks and keys ------------------------------------------------------------ */
 document.addEventListener('click', ev => { const t = ev.target.closest ? ev.target : null; if (!t || !window.TX || !TX.D) return;
