@@ -1,0 +1,60 @@
+{
+ "asof": "2026-12-22",
+ "dead": [],
+ "quiet": [
+  {
+   "show": "cooper-stuff",
+   "last": "2026-10-22"
+  },
+  {
+   "show": "double-take-gold-city",
+   "last": "2026-10-15"
+  },
+  {
+   "show": "jess-ray-podcast",
+   "last": "2026-07-21"
+  },
+  {
+   "show": "just-solomon-and-ras",
+   "last": "2026-07-18"
+  }
+ ],
+ "mirrors": [
+  {
+   "show": "cooper-stuff",
+   "why": "same titles and lengths as its audio feed",
+   "marked": "youtube_native"
+  },
+  {
+   "show": "the-briefing",
+   "why": "same titles and lengths as its audio feed",
+   "marked": "youtube_native"
+  }
+ ],
+ "duplicates": [
+  {
+   "id": "520167",
+   "t": "The Bible Recap",
+   "au": "Tara-Leigh Cobble",
+   "why": "same feed as a curated show"
+  },
+  {
+   "id": "6809353",
+   "t": "Trackstarz",
+   "au": "Trackstarz",
+   "why": "same feed as a curated show"
+  }
+ ],
+ "artist_links_to_confirm": [
+  {
+   "show": "relevant",
+   "video": "DDnnVIviMdg",
+   "title": "Jamie MacDonald, Instagram’s Creed Problem and Pope Leo vs. AI — Ep. 1322",
+   "artist": [
+    "jamiemacdonald"
+   ],
+   "why": "name in the title"
+  }
+ ],
+ "raw_feeds": {}
+}

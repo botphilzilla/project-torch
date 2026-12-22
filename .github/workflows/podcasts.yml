@@ -1,9 +1,16 @@
 name: Podcast chart
 
-# Runs the Podcast Index chart on its own (it also runs in the nightly update). Use it to test the keys.
-# The push that saves the chart starts the normal deploy.
+# The Podcasts page data on its own (it also runs in the nightly update), plus a weekly look for new artist-hosted shows
+# (data/podcast_queue.json, checked by a person before anything goes live). Started by hand it runs on the chosen branch.
 on:
+  schedule:
+    - cron: "20 14 * * 1"    # Mondays 8:20 AM Central
   workflow_dispatch:
+    inputs:
+      discover:
+        description: "Also look for new shows (about 200 YouTube quota units)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -15,7 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -24,11 +31,28 @@ jobs:
           PODCASTINDEX_KEY: ${{ secrets.PODCASTINDEX_KEY }}
           PODCASTINDEX_SECRET: ${{ secrets.PODCASTINDEX_SECRET }}
         run: python scripts/podcasts.py
+      - name: Curated video shows, artist podcasts and audio feeds
+        env:
+          PODCASTINDEX_KEY: ${{ secrets.PODCASTINDEX_KEY }}
+          PODCASTINDEX_SECRET: ${{ secrets.PODCASTINDEX_SECRET }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python scripts/podcast_shows.py
+      - name: Look for new shows to check
+        if: github.event_name == 'schedule' || inputs.discover
+        env:
+          PODCASTINDEX_KEY: ${{ secrets.PODCASTINDEX_KEY }}
+          PODCASTINDEX_SECRET: ${{ secrets.PODCASTINDEX_SECRET }}
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          mkdir -p site/videos
+          (git fetch -q --depth=1 origin videos && git archive FETCH_HEAD | tar -x -C site/videos) || echo "no videos branch"
+          python scripts/podcast_discover.py || echo "podcast discovery failed"
       - name: Save
         run: |
           git config user.name "torch-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add site/podcasts.json data/podcast_history.json 2>/dev/null || true
+          git add site/podcasts.json site/pod data/podcast_history.json data/podcast_cache.json data/podcast_review.json
+          [ -e data/podcast_queue.json ] && git add data/podcast_queue.json
           git diff --cached --quiet && exit 0
           git commit -m "Podcast chart $(date -u +%F)"
           for i in 1 2 3 4; do git pull -q --rebase && git push -q && break; sleep 5; done
