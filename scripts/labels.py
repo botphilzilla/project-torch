@@ -279,6 +279,16 @@ def main():
         names[lk] = cur
         for lab in hist:
             names.setdefault(slug(lab), lab)
+    # Hand-listed former rosters (data/label_past.csv: key,label), e.g. Syntax Records' roster from its own site
+    # (Philip, Dec 22). These only add "past" members; an artist's current label still comes from their releases.
+    pp = ROOT / "data/label_past.csv"
+    if pp.exists():
+        for r in csv.DictReader(open(pp, encoding="utf-8")):
+            if r.get("key") in real and r.get("label", "").strip():
+                lk = slug(r["label"].strip())
+                if roster.get(lk, {}).get(r["key"]) != "now":
+                    roster[lk][r["key"]] = "past"
+                roster.setdefault("_names", {}).setdefault(lk, r["label"].strip())
     names = roster.pop("_names", {})
 
     labels = []
