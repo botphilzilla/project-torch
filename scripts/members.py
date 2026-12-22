@@ -39,7 +39,7 @@ NOT_NAMES = {"see below", "various", "none", "others", "see members", "see list"
 
 def fold(s):
     s = unicodedata.normalize("NFKD", re.sub(r"\s*\([^)]*\)", "", s or "")).casefold()
-    return re.sub(r"[^a-z0-9]", "", s)
+    return re.sub(r"[^a-z0-9]", "", s) or re.sub(r"[\W_]", "", s)  # names in Cyrillic, Japanese... keep their own letters
 
 
 def clean(s):
@@ -302,12 +302,14 @@ def main():
         if g in arts and g not in block and g not in raw:
             for x in m.get("m") or []:
                 add(g, x["n"], 1 if x.get("e") else 0, x.get("f", ""), x.get("t", ""))
+    # Groups known only from the hand list still get Discogs' members (unless the hand list says to ignore other sources).
+    known = {g for g, L in raw.items() if len(L) > len(hand.get(g, []))}
     if "--no-discogs" not in sys.argv:
         t0, today, n = time.time(), date.today(), 0
         ids = {}
         for k in arts:
             d = (mb.get(k) or {}).get("dc") or (wd.get(k) or {}).get("dc")
-            if d and str(d).isdigit() and k not in raw and k not in block and not (wd.get(k) or {}).get("h") and (mb.get(k) or {}).get("ty") != "Person":
+            if d and str(d).isdigit() and k not in known and k not in block and not (wd.get(k) or {}).get("h") and (mb.get(k) or {}).get("ty") != "Person":
                 ids[k] = str(d)
         for k, d in ids.items():
             if d not in dc or (today - date.fromisoformat(dc[d][0])).days >= 60:
