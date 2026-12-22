@@ -20,6 +20,11 @@ BIT = os.environ.get("BANDSINTOWN_APP_ID", "").strip()
 MAX_ARTISTS = 600
 
 
+def nsp(s):
+    s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
+    return re.sub(r"[^a-z0-9]+", " ", s).strip()
+
+
 def norm(s):
     s = unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "", s)
@@ -156,6 +161,32 @@ def main():
         print(f"Bandsintown: {found} shows for {min(len(ks), MAX_ARTISTS)} artists checked")
     else:
         print("No BANDSINTOWN_APP_ID yet; Bandsintown skipped")
+    # Package tours / festivals (Winter Jam etc., k == ""): an artist's own stop at one of them is folded into that
+    # listing (artist added to its lineup "ks", still shown on their profile) instead of a second card (Philip, Dec 21)
+    pkg = {}
+    for e in out:
+        if not e.get("k"):
+            nm = re.sub(r"\b(19|20)\d\d\b|\btour\b", " ", nsp(e["a"]))
+            nm = re.sub(r"\s+", " ", nm).strip()
+            if len(nm) >= 5:
+                pkg.setdefault(nm, []).append(e)
+    def pkg_of(e):
+        txt = " " + nsp(e.get("tour", "") + " " + e.get("v", "")) + " "
+        for nm, L in pkg.items():
+            if " " + nm + " " in txt:
+                same = [x for x in L if x["d"] == e["d"]] or L
+                return same[0]
+        return None
+    kept = []
+    for e in out:
+        if e.get("k"):
+            p = pkg_of(e)
+            if p is not None:
+                if e["k"] not in p.setdefault("ks", []):
+                    p["ks"].append(e["k"])
+                continue
+        kept.append(e)
+    out = kept
     uniq = {}
     for e in out:
         uniq.setdefault((norm(e["a"]), e["d"], norm(e["c"])), e)
