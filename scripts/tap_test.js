@@ -101,6 +101,11 @@ const floating = p => p.evaluate(() => [...document.querySelectorAll('body *')].
     for (const [i, n] of [[1, 'Torchbearer'], [3, 'Team'], [2, 'Pro']]) { await tap(p, `#v2pvb [data-pf="${i}"]`); check(`tap ${n} in the preview bar`, await p.evaluate(() => V2.tier()) === i) }
     /* the bar must keep the same buttons while its speed readings change (a swap mid-tap makes iPhones drop the tap) */
     check('Preview bar keeps its buttons while readings update', await p.evaluate(async () => { const x = document.querySelector('#v2pvb [data-pm]'); await new Promise(r => setTimeout(r, 3400)); return x.isConnected }));
+    /* Songwriter Studio, as Pro: a verse becomes a draft, the sample song gets its v1 to v2 scorecard, nothing scrolls sideways */
+    await p.evaluate(() => { document.querySelector('#v2pvb [data-pm]').click(); location.hash = '#studio' }); await p.waitForSelector('[data-dv]', { timeout: 8000 }).catch(() => {}); await tap(p, '[data-dv]'); await p.waitForSelector('.stly', { timeout: 6000 }).catch(() => {});
+    check('Studio: Start Draft fills in the verse', /\d:\d/.test(await p.inputValue('[name=target_scripture]')) && /never changes TORCH chart scores/.test(await p.innerText('.stpv')));
+    await tap(p, '[data-t=vault].cp2'); await p.waitForSelector('[data-sample]', { timeout: 6000 }).catch(() => {}); await tap(p, '[data-sample]'); await p.waitForSelector('[data-cm]', { timeout: 6000 }).catch(() => {}); await tap(p, '[data-cm]'); await p.waitForSelector('.stcm', { timeout: 6000 }).catch(() => {});
+    check('Studio: versions compare with a score change', await p.evaluate(() => /→ \d+[+−±]\d/.test(document.querySelector('.stsc').textContent) && document.documentElement.scrollWidth <= innerWidth));
     check('no script errors or missing files', !p.errors.length, p.errors.slice(0, 4).join(' | '));
   }, async () => {
     const once = rx => (u, seen) => rx.test(u) && !seen[rx] && (seen[rx] = 1);
