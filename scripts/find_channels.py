@@ -171,7 +171,9 @@ def main():
             return min(ys) if ys else "9999"
         except (OSError, ValueError):
             return "9999"
-    todo.sort(key=lambda a: (nrm(a["artist"]) not in fix, not (wd.get(a["key"]) or {}).get("wp"), first(a["key"]) >= "2010"))
+    sf = ROOT / "data/search_first.txt"  # artists the Bing search found nothing for: the daily API searches go to them first
+    first_keys = set(sf.read_text(encoding="utf-8").split()) if sf.exists() else set()
+    todo.sort(key=lambda a: (a["key"] not in first_keys, nrm(a["artist"]) not in fix, not (wd.get(a["key"]) or {}).get("wp"), first(a["key"]) >= "2010"))
     t0, tried, found = time.time(), 0, 0
     for a in todo:
         if tried >= BUDGET or time.time() - t0 > MAX_SECONDS:
