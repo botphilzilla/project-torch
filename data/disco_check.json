@@ -9,11 +9,6 @@
    "known_label_share": 1.0,
    "videos": 26
   },
-  "allthingsnew": {
-   "releases": 7,
-   "known_label_share": 1.0,
-   "videos": 55
-  },
   "antestor": {
    "releases": 6,
    "known_label_share": 0.67,
@@ -28,11 +23,6 @@
    "releases": 10,
    "known_label_share": 1.0,
    "videos": 38
-  },
-  "chandlermoore": {
-   "releases": 24,
-   "known_label_share": 0.67,
-   "videos": 10
   },
   "charliehall": {
    "releases": 18,
@@ -64,25 +54,10 @@
    "known_label_share": 0.67,
    "videos": 24
   },
-  "harmony": {
-   "releases": 6,
-   "known_label_share": 1.0,
-   "videos": 590
-  },
-  "immortalsouls": {
-   "releases": 6,
-   "known_label_share": 0.5,
-   "videos": 49
-  },
   "jamalroberts": {
    "releases": 10,
    "known_label_share": 0.6,
    "videos": 15
-  },
-  "jamily": {
-   "releases": 26,
-   "known_label_share": 0.42,
-   "videos": 263
   },
   "jennjohnson": {
    "releases": 15,
@@ -124,11 +99,6 @@
    "known_label_share": 0.83,
    "videos": 46
   },
-  "kingdomheirs": {
-   "releases": 42,
-   "known_label_share": 0.98,
-   "videos": 13
-  },
   "leviticus": {
    "releases": 21,
    "known_label_share": 0.38,
@@ -143,11 +113,6 @@
    "releases": 9,
    "known_label_share": 0.33,
    "videos": 114
-  },
-  "razzie": {
-   "releases": 33,
-   "known_label_share": 0.88,
-   "videos": 102
   },
   "singout": {
    "releases": 6,
@@ -169,11 +134,6 @@
    "known_label_share": 0.95,
    "videos": 10
   },
-  "theimpressions": {
-   "releases": 35,
-   "known_label_share": 0.54,
-   "videos": 29
-  },
   "thekingsmen": {
    "releases": 57,
    "known_label_share": 0.88,
@@ -183,17 +143,7 @@
    "releases": 8,
    "known_label_share": 0.88,
    "videos": 33
-  },
-  "themartins": {
-   "releases": 107,
-   "known_label_share": 0.95,
-   "videos": 11
-  },
-  "therogersfamily": {
-   "releases": 8,
-   "known_label_share": 0.75,
-   "videos": 74
   }
  },
- "checked": 1898
+ "checked": 1856
 }
