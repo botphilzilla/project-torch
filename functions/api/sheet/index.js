@@ -9,7 +9,7 @@ export async function onRequestPost({ request, env }) {
   if (keys.length > 5 || (kind === "onesheet" && keys.length > 1) || keys.some(k => !/^[^\s~,/]{1,80}$/.test(k))) return json({ error: "bad request" }, 400);
   try {
     const u = await user(env, request); if (!u) return json({ error: "sign in" }, 401);
-    const t = await tierOf(env, u); if (t < (kind === "tour" ? 3 : 2)) return json({ error: "membership" }, 402);
+    const t = await tierOf(env, u); if (t < (kind === "tour" ? 3 : 2)) return json({ error: "membership" }, 403);
     const o = Object.fromEntries(Object.entries(q.o || {}).slice(0, 12).map(([k, v]) => [cut(k, 12), Array.isArray(v) ? v.slice(0, 20).map(x => cut(x, 20)) : cut(v, 600)]));
     const brand = t > 2 && b ? { name: cut(b.name, 60), color: cut(b.color, 7), foot: cut(b.foot, 90), logo: /^data:image\/(png|webp|jpeg);base64,/.test(b.logo || "") ? cut(b.logo, 300000) : "", agent: { n: cut((b.agent || {}).n, 80), t: cut((b.agent || {}).t, 60), e: cut((b.agent || {}).e, 120), p: cut((b.agent || {}).p, 40) } } : null;
     const id = [...crypto.getRandomValues(new Uint8Array(12))].map(x => "abcdefghijkmnpqrstuvwxyz23456789"[x & 31]).join("");

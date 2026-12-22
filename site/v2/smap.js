@@ -19,7 +19,7 @@ async function render(view, arg) {
   <p class="v2s" style="margin-top:22px">Each song counts once, under the book it leans on most. ${J.tied}% of today's views go to songs TORCH has tied to Scripture. <a href="#bible" data-track="smap_reader_open">Open the Bible reader</a></p></div>` + V2.onward();
   await torchLabs.ready(); if (TX.st.v !== 'smap') return; const heatOn = torchLabs.isEnabled('scripture_heatmap');
   if (!pro && !torchLabs.gone('scripture_heatmap')) { const p = V2.prompt('smap', '<b>See which books each genre leans on.</b> Pro opens the Scripture-to-Song Heatmap and the passages gaining now.'); if (p) $('#smhp', view).innerHTML = '<div style="margin-top:28px">' + p + '</div>' }
-  if (pro && heatOn) TX.jget('d/m2/pairs.json').then(H => { const h = $('#smhp', view); if (h) h.innerHTML = heat(H) }).catch(() => {});
+  if (pro && heatOn) V2.paid('m2/pairs.json').then(H => { const h = $('#smhp', view); if (h) h.innerHTML = heat(H) }).catch(() => {});
   if (i >= 0) { const d = $('#bkd'); d.focus({ preventScroll: true }); if (innerWidth < 761) scrollTo({ top: d.getBoundingClientRect().top + scrollY - 90 }) }
   V2.seo({ t: i >= 0 ? `Songs from ${B[i][1]}: the Scripture Map` : 'The Scripture Map: which books of the Bible people are hearing', d: 'All 66 books of the Bible, lit by today\'s listening to songs tied to them.' })
 }

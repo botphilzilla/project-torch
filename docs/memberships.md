@@ -55,15 +55,25 @@ The page only decides what to draw. The files themselves are guarded on Cloudfla
 - `site/d/m1/…` Torchbearer: #101 to #250 of the TORCH 1000, Top 50 Radar and Countdown, Birthday Week.
 - `site/d/m2/…` Pro and Team: full Radar, Countdown, Insights, Scripture Map, one-sheet details, full "why it moved".
 
-`/api/entitle` checks the person's Supabase sign-in, looks up their tier and sets a signed 12-hour pass (`torch_m`). No pass, a changed pass or a missing secret all answer 402. The preview swaps that file for its passphrase lock, so every tier can be tried there. A membership that ends stops opening files within 12 hours.
+`/api/entitle` checks the person's Supabase sign-in, looks up their tier and sets a signed 2-hour pass (`torch_m`), renewed while the member is on the site. No pass, a changed pass or a missing secret answers 401, a pass for a lower plan 403. The preview swaps that file for its passphrase lock, so every tier can be tried there. A membership that ends stops opening files within 2 hours.
 
 ## Email
 
-`server/email.js` has one function, `send(env, { to, subject, html, text, tags })`, with Resend and Brevo built in and `log` (sends nothing) as the default. Set `EMAIL_PROVIDER`, `EMAIL_API_KEY`, `EMAIL_FROM`. Workspace alerts use the same rules as the page (`server/alerts.js`) and go out from `scripts/alerts.mjs`; add it as a step after `scripts/v2_data.py` in `update.yml` once the keys are GitHub secrets. Try it with `--dry` first.
+Three mails, all dark, all with "Manage emails" and a one-click unsubscribe (`server/mail.js`). See each at `/api/mail-preview?kind=alerts`, `briefing` or `pulse` on the preview.
+
+| Mail | Who | When |
+|---|---|---|
+| Alerts | Pro and Team members with a rule in the Workspace | after the nightly update, only if something matched |
+| Weekly Fan Briefing | Torchbearer and up who switched it on at `#perks` | Friday |
+| Weekly Industry Pulse Digest | Pro and Team who switched it on in Workspace > Alerts | Friday |
+
+`POST /api/cron/send-alerts` (header `x-cron-secret`) writes to 8 people per call and says if there are more. `scripts/alerts.mjs` calls it until everyone is done; `update.yml` runs that after each deploy once `CRON_SECRET` is saved. `mail_log` remembers who got what, so nobody gets the same mail twice; a refused mail is tried again up to 3 times. Look without sending: `CRON_SECRET=… node scripts/alerts.mjs --dry`.
+
+Resend's free plan sends 100 a day and 3,000 a month. Past about 100 mail-taking members, Fridays need the paid plan. Turn click tracking off in Resend so unsubscribe links stay as they are.
 
 ## Still a placeholder
 
-- PDF digest: the setting is saved, no PDF is sent yet (note in `scripts/alerts.mjs`).
+- PDF digest: the setting is saved, no PDF is sent yet.
 - Archive Drop: the member code and the 24-hour-early collection need to exist in Shopify, then go into `DROP` in `site/v2/archive.js`.
 - One-sheet link opens are counted from the day the live `/api/sheet` links work. Preview links carry the text inside the link and count nothing.
 
@@ -99,10 +109,44 @@ Members switch on unreleased features at `#labs`. SQL: `supabase/migrations/2026
 - **Features a plan sells keep their plan check.** `producer_leaderboards` and `scripture_heatmap` read files in `d/m2/`, which Cloudflare opens for Pro and Team only, whatever the flag says. Graduating them takes them out of Labs and gives nothing away.
 - Move a feature along at `#labs-admin` (people in `site_admins` only; the SQL file says how to add yourself) or with one `update` in the SQL editor.
 
-## Settings (Cloudflare Pages, never in the repo)
+## Settings (never in the repo)
 
-`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `SUPABASE_SECRET_KEY`, `MEMBER_COOKIE_SECRET`, and for mail `EMAIL_PROVIDER` (`resend`, `brevo` or `log`), `EMAIL_API_KEY`, `EMAIL_FROM`. The nightly alert job reads the same mail settings from GitHub secrets. While `EMAIL_PROVIDER` is empty or `log`, rules and the Weekly Fan Briefing choice are saved and nothing is sent.
+Cloudflare Pages > torchcharts > Settings > Variables and secrets. Set each for Preview with Stripe's test values and for Production with the live ones.
+
+| Name | What it is | Needed |
+|---|---|---|
+| `SUPABASE_SECRET_KEY` | Supabase server key | yes (saved in both) |
+| `MEMBER_COOKIE_SECRET` | 40+ random characters, signs the file pass and unsubscribe links | yes |
+| `STRIPE_SECRET_KEY` | Stripe key, test for Preview, live for Production | yes |
+| `STRIPE_WEBHOOK_SECRET` | signing secret of the webhook made for that address | yes |
+| `STRIPE_PRICE_FAN_M`, `_FAN_Y`, `_PRO_M`, `_PRO_Y`, `_TEAM_M`, `_TEAM_Y` | the six live price ids | Production |
+| `STRIPE_MANAGED` | `0` turns "Stripe handles tax" off | no |
+| `EMAIL_PROVIDER` | `resend` (`postmark` and `brevo` also work) | for mail |
+| `EMAIL_API_KEY` | the mail service's key, sending only | for mail |
+| `EMAIL_FROM` | `TORCH <alerts@mail.torchcharts.com>` | for mail |
+| `EMAIL_REPLY_TO` | where answers go, such as `info@torchcharts.com` | no |
+| `MAIL_ADDRESS` | postal address printed in the mails, required by US law for the weekly ones | weekly mails |
+| `CRON_SECRET` | 32+ random characters, the same value as a GitHub Actions secret | for mail |
+
+If Cloudflare Access is still on, `/api/webhooks/stripe` (or `/api/stripe-webhook`), `/api/cron/*`, `/api/unsubscribe`, `/brand/*`, `/p/*`, `/embed/*` and `/api/v1/*` need a bypass. Each checks its own signature, secret or key.
+
+SQL, in this order: `supabase/memberships.sql`, `2026_12_memberships_and_team_api.sql`, `2026_12_torch_labs.sql`, `2026_12_billing_and_email.sql`.
+
+## Test with Stripe test mode before going live
+
+1. On the preview, sign in to My TORCH and pick each plan, monthly and yearly. Pay with `4242 4242 4242 4242`, any future date, any CVC.
+2. In Supabase > `memberships`: the row shows the tier, `active` or `trialing`, and the period end.
+3. Pro on a new account starts with 7 free days. The same account gets no second trial.
+4. Switch Torchbearer to Pro on the billing page. The tier changes within seconds.
+5. Cancel on the billing page. The tier stays until the period ends.
+6. For Team: make a key and a live link, then cancel the subscription at once in Stripe's test dashboard. `team_api_keys.paused` and `team_one_sheets.paused` turn true, the API answers 402 and the link says "Live data paused". Buy Team again and both open.
+7. Card `4000 0000 0000 0341` saves fine and fails when charged: use it for a trial, then end the trial in the test dashboard.
+8. Stripe > Webhooks: every delivery shows 200. Resend one; nothing changes twice.
+9. Signed out, open `/d/m2/radar.json` on the live site: 401. As a Torchbearer: 403. As Pro: the file.
+10. Empty the test rows, save the live keys, set `SALE: true` in `site/v2/shell.js`, and buy one real Torchbearer month yourself.
+
+Google Analytics: every buy button sends `begin_checkout` with `plan`, `billing` and `value`. Mark it at Admin > Data display > Key events. Analytics is off on preview addresses, so the first ones show up after launch.
 
 ## Checks
 
-`node --test test/members.test.mjs test/team.test.mjs test/labs.test.mjs` covers the gate, the pass, Stripe's signature, webhook order, checkout, alerts and mail, and for Teams the API, live links, embeds, key limits and dated follows.
+`node --test test/members.test.mjs test/team.test.mjs test/labs.test.mjs test/mail.test.mjs` covers the gate, the pass, Stripe's signature, webhook order, checkout, alerts and mail, and for Teams the API, live links, embeds, key limits and dated follows.

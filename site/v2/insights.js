@@ -15,7 +15,7 @@ const CARDS = [
 /* ---- Breakout Early-Warning and the Territory & Genre Deep Dive (Pro) ---- */
 const GEN = [['', 'All'], ['Afrogospel', 'Afrogospel'], ['Latin', 'Latin'], ['CCM / Pop', 'CCM'], ['Hip-Hop', 'Hip-Hop'], ['Praise & Worship', 'Worship'], ['Rock & Metal', 'Rock/Metal'], ['Gospel', 'Gospel'], ['Christmas', 'Christmas']]; let F = { g: '', c: '' };
 async function dive(box, I) {
-  const [B, R] = await Promise.all([TX.jget('d/m2/breakout.json'), V2.cut('radar', 1)]).catch(() => [null, null]); if (!box.isConnected) return; if (!B) { box.innerHTML = V2.empty('The early-warning feed did not load', 'Try again in a moment.', ''); return }
+  const [B, R] = await Promise.all([V2.paid('m2/breakout.json'), V2.cut('radar', 1)]).catch(() => [null, null]); if (!box.isConnected) return; if (!B) { box.innerHTML = V2.empty('The early-warning feed did not load', 'Try again in a moment.', ''); return }
   const draw = () => {
     const ok = (g, c) => (F.g ? g === F.g : g !== 'Christmas') && (!F.c || c === F.c), l = B.l.filter(r => ok(r[4], r[5])).sort((x, y) => y[6] - x[6]), a = F.g === 'Christmas' ? [] : R.l.filter(r => (!F.g || r[2] === F.g) && (!F.c || r[3] === F.c)), n = {}; [...B.l.filter(r => F.g ? r[4] === F.g : r[4] !== 'Christmas').map(r => r[5]), ...R.l.filter(r => !F.g || r[2] === F.g).map(r => r[3])].forEach(c => { if (c) n[c] = (n[c] || 0) + 1 });
     const C = Object.entries(n).sort((x, y) => y[1] - x[1]).map(x => x[0]); if (F.c && !C.includes(F.c)) C.unshift(F.c); const G = I.genre.find(x => x[0] === F.g), fast = a.filter(r => r[6] >= 1.5).length;

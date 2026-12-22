@@ -1,7 +1,6 @@
 // Workspace alert rules, the same rules the Workspace page shows (site/v2/workspace.js run()).
 // rule = { sc: shortlist index or -1, g: genre or "All", f: "m" momentum | "dr" Daily rank | "sc" TORCH Score, v: number }
 // radar row = [key, name, genre, country, stage, score, momentum, ?, spark, daily rank]
-const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const val = (r, x) => r.f === "m" ? x[6] : r.f === "sc" ? x[5] : x[9];
 export function match(rule, ws, rows) {
   const list = rule.sc >= 0 ? (ws.lists || [])[rule.sc] : null; if (rule.sc >= 0 && !list) return [];
@@ -15,11 +14,11 @@ export function digest(ws, rows, seen = {}) {
   for (const r of ws.rules || []) { const id = JSON.stringify([r.sc, r.g, r.f, r.v]), m = match(r, ws, rows); now[id] = m.map(x => x[0]); const was = new Set(seen[id] || []), fresh = m.filter(x => !was.has(x[0])); if (fresh.length) out.push({ text: say(r, ws), rows: fresh.slice(0, 20), more: Math.max(0, fresh.length - 20), f: r.f, r }); }
   return { hits: out, seen: now };
 }
-export function mail(hits, asof) {
-  const show = (h, x) => h.f === "m" ? x[6].toFixed(2) + "×" : h.f === "sc" ? "Score " + x[5] : "#" + x[9], n = hits.reduce((a, h) => a + h.rows.length + h.more, 0);
-  return { subject: n === 1 ? `${hits[0].rows[0][1]} just matched your alert` : `${n} artists matched your alerts`, tags: ["workspace-alert"],
-    text: hits.map(h => h.text + "\n" + h.rows.map(x => `  ${x[1]}: ${show(h, x)}  https://torchcharts.com/#artist-${x[0]}`).join("\n") + (h.more ? `\n  and ${h.more} more` : "")).join("\n\n") + `\n\nTORCH numbers from ${asof}. Change your alerts: https://torchcharts.com/#workspace-alerts`,
-    html: `<div style="font:16px/1.5 system-ui,sans-serif;color:#0F172A;max-width:560px;margin:auto">${hits.map(h => `<h2 style="font-size:18px;margin:24px 0 8px">${esc(h.text)}</h2><table style="width:100%;border-collapse:collapse">${h.rows.map(x => `<tr><td style="padding:8px 0;border-top:1px solid #E2E8F0"><a style="color:#C2410C" href="https://torchcharts.com/#artist-${encodeURIComponent(x[0])}">${esc(x[1])}</a></td><td style="padding:8px 0;border-top:1px solid #E2E8F0;text-align:right">${esc(show(h, x))}</td></tr>`).join("")}</table>${h.more ? `<p>and ${h.more} more</p>` : ""}`).join("")}<p style="color:#64748B;font-size:14px;margin-top:28px">TORCH numbers from ${esc(asof)}. <a href="https://torchcharts.com/#workspace-alerts">Change your alerts</a></p></div>` };
+// One mail a day for everything that went off: rules on groups (hits) and rules on one artist, song or album (one).
+export function alertMail(hits, one = []) {
+  const show = (h, x) => h.f === "m" ? x[6].toFixed(2) + "×" : h.f === "sc" ? "Score " + x[5] : "#" + x[9], n = one.length + hits.reduce((a, h) => a + h.rows.length + h.more, 0), first = one[0] ? `${one[0].name}: ${one[0].say}` : `${hits[0].rows[0][1]} just matched your alert`;
+  return { subject: n === 1 ? first : one[0] ? `${one[0].name} and ${n - 1} more alert${n === 2 ? "" : "s"}` : `${n} artists matched your alerts`, title: n === 1 ? "Your alert went off" : `${n} alerts went off`, intro: "From last night's TORCH update.",
+    body: [...(one.length ? [{ h: "On your watchlist", rows: one.map(h => [h.name, h.say, "", h.href]) }] : []), ...hits.map(h => ({ h: h.text, note: h.more ? `Showing 20, and ${h.more} more matched.` : "", rows: [...h.rows].sort((a, b) => h.f === "dr" ? a[9] - b[9] : h.f === "m" ? b[6] - a[6] : b[5] - a[5]).map(x => [x[1], [x[2], x[3]].filter(Boolean).join(", "), show(h, x), "https://torchcharts.com/#artist-" + encodeURIComponent(x[0])]) }))] };
 }
 
 // ---- rules on one artist, song or album (table watchlist_alert_rules) ----
@@ -42,5 +41,3 @@ export function checkRules(rules, recs, now = new Date()) {
   }
   return { hits, values };
 }
-export const ruleMail = (hits, asof) => ({ subject: hits.length === 1 ? `${hits[0].name}: ${hits[0].say}` : `${hits.length} of your alerts went off`, tags: ["watch-rule"], text: hits.map(h => `${h.name}: ${h.say}\n  ${h.href}`).join("\n\n") + `\n\nTORCH numbers from ${asof}. Change your alerts: https://torchcharts.com/#workspace-alerts`,
-  html: `<div style="font:16px/1.5 system-ui,sans-serif;color:#0F172A;max-width:560px;margin:auto">${hits.map(h => `<p style="margin:0;padding:12px 0;border-top:1px solid #E2E8F0"><a style="color:#C2410C;font-weight:700" href="${esc(h.href)}">${esc(h.name)}</a><br>${esc(h.say)}</p>`).join("")}<p style="color:#64748B;font-size:14px;margin-top:28px">TORCH numbers from ${esc(asof)}. <a href="https://torchcharts.com/#workspace-alerts">Change your alerts</a></p></div>` });

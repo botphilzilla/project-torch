@@ -22,7 +22,12 @@ const teamApi = b => api('team', b, b ? 'POST' : 'GET');
 const follow = async ks => { const r = await api('follow', { artists: ks }); return r.follows || [] };
 /* founding number, streak and the weekly briefing choice */
 const card = async () => { const s = await sess(); if (!s) return null; const sb = await TX.sbLoad(), [b, p] = await Promise.all([sb.from('member_badges').select('founding_no,member_since,streak_start').maybeSingle(), sb.from('member_prefs').select('briefing').maybeSingle()]); return { ...(b.data || {}), briefing: !!(p.data && p.data.briefing) } };
-const briefing = async on => { const s = await sess(); if (s) return mine('member_prefs', { user_id: s.user.id, briefing: !!on }) };
+/* which mails: { briefing }, { digest } or { alerts }, each true or false */
+const mails = async o => { const s = await sess(); if (s) return mine('member_prefs', { user_id: s.user.id, ...o }) };
+const wants = async () => { const s = await sess(); if (!s) return null; const { data, error } = await (await TX.sbLoad()).from('member_prefs').select('alerts,digest').maybeSingle(); if (error) throw error; return { alerts: true, digest: false, ...(data || {}) } };
+const uid = async () => { const s = await sess(); return s && s.user.id };
+/* the file pass lasts 2 hours. A page left open longer asks for a new one here, once for everything that was refused together */
+let rn = null; const renew = () => rn = rn || api('entitle').then(r => { if (r.status === 200) set(r.tier); else if (r.status === 401) set(0); setTimeout(() => rn = null, 6e4); return r.status === 200 && r.tier > 0 });
 /* alert rules on one artist, song or album (table watchlist_alert_rules) */
 const rules = { async list() { const s = await sess(); if (!s) return []; const { data, error } = await (await TX.sbLoad()).from('watchlist_alert_rules').select('id,target_type,target_id,rule_type,threshold,active,last_sent_at').order('created_at', { ascending: false }); if (error) throw error; return data }, async add(r) { const { error } = await (await TX.sbLoad()).from('watchlist_alert_rules').insert({ target_type: r.target_type, target_id: r.target_id, rule_type: r.rule_type, threshold: r.threshold }); if (error) throw error }, async set(id, active) { const { error } = await (await TX.sbLoad()).from('watchlist_alert_rules').update({ active }).eq('id', id); if (error) throw error }, async del(id) { const { error } = await (await TX.sbLoad()).from('watchlist_alert_rules').delete().eq('id', id); if (error) throw error } };
-export default { teamApi, follow, card, briefing, rules, check, checkout, look, team, sheets, saveSheet, ws };
+export default { teamApi, follow, card, mails, wants, uid, renew, rules, check, checkout, look, team, sheets, saveSheet, ws };

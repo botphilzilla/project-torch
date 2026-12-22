@@ -6,7 +6,8 @@ import { onRequestGet as page } from "../functions/p/[[path]].js";
 import { onRequest as team } from "../functions/api/team.js";
 import { onRequestPost as follow } from "../functions/api/follow.js";
 import { sha, newKey, origin, slugOf } from "../server/team.js";
-import { ruleMail, checkRules } from "../server/alerts.js";
+import { layout } from "../server/mail.js";
+import { alertMail, checkRules } from "../server/alerts.js";
 const SITE = "https://torchcharts.com", T = "11111111-1111-1111-1111-111111111111", KEY = "torch_live_" + "a".repeat(40);
 const REC = { sm: ["Ann <b>One</b>", "", "Gospel", "Kenya", 12, 15, 9, 4, 2, 1], si: [80, 1.5, "Rising"], ts: [["vid00000001", "Ann One - Song", 40]], va: { 7: [2, 1.8] }, cv: { f: [1.2, null], s: {} }, cu: { n: 6, new: 2, st: "rising", of: 90, w: [["2026-12-21", 5, 78]] }, bp: [["vid00000001", "John 3:16"]], rk: { vid00000001: [40, 3, "Gospel"] } };
 const ASSETS = { fetch: async r => { const p = new URL(r.url).pathname; return p === "/d/asof.json" ? Response.json({ asof: "2026-12-21" }) : /^\/d\/m2\/a\//.test(p) ? Response.json({ annone: REC, bob: { ...REC, sm: ["Bob", ...REC.sm.slice(1)] } }) : new Response("", { status: 404 }); } };
@@ -66,7 +67,7 @@ test("keys: terms first, two at most, shown once, only the fingerprint saved, ow
   assert.match(j.key, /^torch_live_[A-Za-z0-9]{40}$/); assert.equal(sent.key_hash, await sha(j.key)); assert.ok(!JSON.stringify(sent).includes(j.key)); assert.equal(sent.key_prefix, j.key.slice(0, 15)); assert.ok(sent.terms_accepted_at); assert.deepEqual(sent.allowed_origins, ["https://agency.com"]);
   assert.ok(!log.find(l => l[0] === "team_api_keys" && !l[2].method && l[1].includes("key_hash")));
   assert.equal((await act({ do: "key.new", terms: true }, { "rpc/team_of": "22222222-2222-2222-2222-222222222222" })).status, 403);
-  assert.equal((await act({ do: "address", slug: "x-y-z" }, { "rpc/team_of": null })).status, 402); assert.notEqual(newKey(), newKey());
+  assert.equal((await act({ do: "address", slug: "x-y-z" }, { "rpc/team_of": null })).status, 403); assert.notEqual(newKey(), newKey());
 });
 test("websites and addresses are cleaned before they are saved", async () => {
   assert.equal(origin("Agency.com/roster?x=1"), "https://agency.com"); assert.equal(origin("http://agency.com"), ""); assert.equal(origin("javascript:alert(1)"), ""); assert.equal(origin("http://localhost:3000"), "http://localhost:3000"); assert.equal(slugOf("Café & Søns, Inc."), "cafe-s-ns-inc");
@@ -76,7 +77,7 @@ test("websites and addresses are cleaned before they are saved", async () => {
 test("follows: the date and rank come from TORCH, never from the page", async () => {
   fake(); await follow({ env: E, request: new Request(SITE + "/api/follow", { method: "POST", headers: { authorization: "Bearer t" }, body: JSON.stringify({ artists: ["annone", "nobody"], rank_at_follow: 1, followed_at: "2020-01-01" }) }) });
   const p = log.find(l => l[0] === "user_follows" && l[2].method === "POST"); assert.deepEqual(JSON.parse(p[2].body), [{ user_id: T, artist_slug: "annone", rank_at_follow: 12 }]); assert.match(p[2].headers.prefer, /ignore-duplicates/);
-  fake({ "rpc/member_tier": 0 }); assert.equal((await follow({ env: E, request: new Request(SITE + "/api/follow", { method: "POST", headers: { authorization: "Bearer t" }, body: '{"artists":["annone"]}' }) })).status, 402);
+  fake({ "rpc/member_tier": 0 }); assert.equal((await follow({ env: E, request: new Request(SITE + "/api/follow", { method: "POST", headers: { authorization: "Bearer t" }, body: '{"artists":["annone"]}' }) })).status, 403);
 });
 test("alert rules: first look only remembers, then a crossing, a jump and new churches each send once", () => {
   const rec = r => ({ annone: { ...REC, sm: [...REC.sm.slice(0, 4), r, ...REC.sm.slice(5)] } }), R = (rule_type, threshold, last_value, x = {}) => ({ id: "1", target_type: "artist", target_id: "annone", rule_type, threshold, last_value, last_sent_at: null, ...x }), run = (r, rank) => checkRules([r], rec(rank), new Date("2026-12-22"));
@@ -85,5 +86,5 @@ test("alert rules: first look only remembers, then a crossing, a jump and new ch
   assert.equal(run(R("jumps_spots", 10, 30), 19).hits.length, 1); assert.equal(run(R("jumps_spots", 10, 30), 25).hits.length, 0);
   assert.equal(run(R("new_church_adds", 2, 0), 5).hits.length, 1); assert.equal(run(R("new_church_adds", 2, 0, { last_sent_at: "2026-12-20" }), 5).hits.length, 0); assert.equal(run(R("new_church_adds", 5, 0), 5).hits.length, 0);
   const s = { ...R("enters_top_50", 50, 90), target_type: "song", target_id: "annone.vid00000001" }; assert.equal(run(s, 5).hits.length, 1);
-  const m = ruleMail(run(R("enters_top_50", 50, 61), 40).hits, "2026-12-21"); assert.match(m.subject, /Ann/); assert.ok(!m.html.includes("<b>One</b>"));
+  const m = layout("alerts", alertMail([], run(R("enters_top_50", 50, 61), 40).hits), "2026-12-21", "#", ""); assert.match(m.subject, /Ann/); assert.ok(!m.html.includes("<b>One</b>"));
 });

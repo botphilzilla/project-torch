@@ -10,7 +10,7 @@ const css = `<style>.bdf{display:flex;gap:10px;flex-wrap:wrap;align-items:end;ma
 async function results(box) {
   const { m, d } = Q, y = +Q.y || 0, day = p2(m) + '-' + p2(d); box.innerHTML = '<p class="v2s">Looking through the discographies…</p>';
   if (!V2.fan()) { const t = (await TX.jget(`d/b/${p2(m)}.json`).catch(() => ({})))[p2(d)]; box.innerHTML = t ? `<section class="v2card">${row(t, day, 1)}</section>` : V2.empty('Nothing on that exact day', 'No release we hold came out on that date. The days around it may have some.', ''); wire(box, t, day); box.insertAdjacentHTML('beforeend', V2.prompt('birthday', '<b>That is one release from your day.</b> Torchbearer opens the full week, for every year we hold, including the year you were born.')); return }
-  const W = week(m, d, y), F = await Promise.all(W.map(w => TX.jget('d/m1/b/' + w.md + '.json').catch(() => []))), by = {};
+  const W = week(m, d, y), F = await Promise.all(W.map(w => V2.paid('m1/b/' + w.md + '.json').catch(() => []))), by = {};
   F.forEach((l, i) => l.forEach(x => { /* a week that crosses New Year belongs to two calendar years */ const yr = y ? x[0] - (W[i].y - y) : x[0]; (by[yr] = by[yr] || []).push([x, W[i].md, Math.abs(W[i].i)]) }));
   const Y = Object.keys(by).map(Number).sort((a, b) => b - a), hit = y ? by[y] || [] : [], near = y && !hit.length && Y.length ? Y.reduce((a, b) => Math.abs(b - y) < Math.abs(a - y) ? b : a) : 0, order = l => [...l].sort((a, b) => (b[0][7] || 0) - (a[0][7] || 0) || b[0][5] - a[0][5] || a[2] - b[2]) /* bigger audience first, then albums */, pick = order(hit.length ? hit : near ? by[near] : by[Y[0]] || [])[0];
   const n = Object.values(by).reduce((a, l) => a + l.length, 0);
