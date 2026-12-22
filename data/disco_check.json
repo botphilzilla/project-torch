@@ -1,57 +1,8 @@
 {
  "t": "2026-12-22",
- "mixed": {
-  "jai": {
-   "kept": 16,
-   "dropped": 104,
-   "dropped_titles": [
-    "B2S",
-    "Bug patterns: Study for analogue modular synthesis",
-    "@thedoor",
-    "Analog Instinct",
-    "Architect",
-    "WIN TO WARN",
-    "Jammed to Jello",
-    "MALDITO SENTIMIENTO",
-    "DIL BESHARAM",
-    "Crickets in the basement",
-    "How To Fix a Broken Heart",
-    "feel my flow"
-   ]
-  },
-  "viktory": {
-   "kept": 4,
-   "dropped": 7,
-   "dropped_titles": [
-    "146 BPM",
-    "NOWY ŁAD",
-    "Where My Footsteps Learned to Stay",
-    "PRZEJMUJĘ",
-    "DIAMENT",
-    "Chanel",
-    "Река жизни"
-   ]
-  }
- },
- "off": {
-  "jeremiahbonds": {
-   "old": 398479,
-   "releases": 11,
-   "videos": 15
-  }
- },
- "repinned": {
-  "andyg": {
-   "old": 1958931,
-   "new": 1463614,
-   "matches": 3
-  },
-  "angel": {
-   "old": 80996,
-   "new": 13560025,
-   "matches": 5
-  }
- },
+ "mixed": {},
+ "off": {},
+ "repinned": {},
  "channel_review": {
   "antestor": {
    "releases": 6,
@@ -159,5 +110,5 @@
    "videos": 42
   }
  },
- "checked": 1912
+ "checked": 1908
 }
