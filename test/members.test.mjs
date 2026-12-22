@@ -74,7 +74,7 @@ test("mail: each provider gets its own shape; log sends nothing; bad settings st
 test("Managed Payments: asked for only when STRIPE_MANAGED is 1", async () => {
   for (const [v, want] of [["1", "true"], ["", null]]) {
     const log = fake(u => u.includes("/auth/") ? { id: "u1", email: "a@b.co", email_confirmed_at: "x" } : u.includes("stripe.com") ? { url: "https://checkout.stripe.com/x" } : []);
-    await checkout({ env: { ...E, STRIPE_MANAGED: v }, request: new Request("https://torchcharts.com/api/checkout", { method: "POST", headers: { authorization: "Bearer t" }, body: JSON.stringify({ plan: "fan_y" }) }) });
+    await checkout({ env: { ...E, STRIPE_MANAGED: v }, request: new Request("https://torchcharts.com/api/checkout", { method: "POST", headers: { authorization: "Bearer t" }, body: JSON.stringify({ plan: "pro_m" }) }) });
     const c = log.find(l => l[0].includes("stripe.com"))[1];
     assert.equal(new URLSearchParams(c.body).get("managed_payments[enabled]"), want); assert.equal(c.headers["stripe-version"], "2025-03-31.basil");
   }
