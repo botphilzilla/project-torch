@@ -20,12 +20,12 @@
 <meta name="claude:search" content="Beta website for Project Torch, a Christian music chart that ranks songs and artists across hip-hop, worship, CCM, gospel, rock and more by YouTube views. Visitors switch between song charts, top artists and new releases, and filter by genre and sub-genre. Bold flame-orange header over a clean chart list, like a Billboard chart page.">
 <link rel="preload" href="v2/fonts/bricolage-grotesque-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="v2/fonts/inter-tight-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="v2/shell.css?v=2d8cb905c8">
+<link rel="stylesheet" href="v2/shell.css?v=7d9aeee129">
 <script>/* V2: the first data file and the V2 shell start loading before the page is parsed. */
 window.GETR=(u,o,n=2)=>{const again=e=>n>0?new Promise(k=>setTimeout(k,(3-n)*500)).then(()=>GETR(u,o,n-1)):Promise.reject(e);return fetch(u,o).then(r=>r.status>=500?again(r.status):r,again)};/* a file that fails to arrive is asked for again, twice */
 window.SHAGAIN=n=>{if(n>2)return V2OK();setTimeout(()=>{const s=document.createElement('script');s.src='v2/'+'shell.js?v='+V2V+'&again='+n;s.onerror=()=>SHAGAIN(n+1);document.head.append(s)},n*500)};
-window.COREP=GETR('d/core.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});window.COREP.catch(()=>{});window.V2P=new Promise(ok=>{window.V2OK=ok});window.V2V='2d8cb905c8';</script>
-<script src="v2/shell.js?v=2d8cb905c8" defer onerror="SHAGAIN(1)"></script>
+window.COREP=GETR('d/core.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});window.COREP.catch(()=>{});window.V2P=new Promise(ok=>{window.V2OK=ok});window.V2V='7d9aeee129';</script>
+<script src="v2/shell.js?v=7d9aeee129" defer onerror="SHAGAIN(1)"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#15121a,#f3eff2);--mute:light-dark(#5d5866,#b3adb8);--line:light-dark(#e7e3ea,#2b2730);--card:light-dark(#f6f3f7,#1c1920);--flame:#ff4f17;--flame2:light-dark(#c2310a,#ff7a4d);--link:light-dark(#2340d8,#8fa4ff);--up:light-dark(#0a7d4f,#3ddc97);--down:light-dark(#c2310a,#ff8a7a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -770,7 +770,7 @@ h2 .rate{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;font-siz
 <path fill-rule="evenodd" d="M227 0H303A48 48 0 0 1 351 48V112A48 48 0 0 1 303 160H227A48 48 0 0 1 179 112V48A48 48 0 0 1 227 0ZM232 34A14 14 0 0 0 218 48V112A14 14 0 0 0 232 126H299A14 14 0 0 0 313 112V48A14 14 0 0 0 299 34Z"/>
 <path fill-rule="evenodd" d="M383 0H497A48 48 0 0 1 545 48V60A47 47 0 0 1 511 105L550 160H504L467 107H422V160H383ZM422 34V74H492A14 14 0 0 0 506 60V48A14 14 0 0 0 492 34Z"/>
 <path d="M621 0H726V34H625A14 14 0 0 0 611 48V112A14 14 0 0 0 625 126H726V160H621A48 48 0 0 1 573 112V48A48 48 0 0 1 621 0Z"/>
-<path d="M756 0H794V61H883V0H922V160H883V95H794V160H756Z"/></svg><small id="bver">Beta 0.7.13</small></a>
+<path d="M756 0H794V61H883V0H922V160H883V95H794V160H756Z"/></svg><small id="bver">Beta 0.7.14</small></a>
 <nav class="nav" aria-label="Main">
 <a href="#watchlist" data-v="watchlist" class="v2tb" aria-label="Watchlist" title="Watchlist" data-track="topbar_watchlist_open"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17.1 6.4 20.200l1.2-6.3L3 9.600l6.3-.8z"/></svg><b class="v2wn" hidden></b></a>
 <a href="#pro" data-v="pro" class="v2pro" id="v2gopro" hidden data-track="topbar_pro_open">Go Pro</a>
@@ -836,7 +836,7 @@ h2 .rate{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;font-siz
 <p class="ytsrc"><a class="ytlogo" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><img src="/img/yt/yt_logo_fullcolor_white_digital.png" alt="YouTube" width="134" height="45" loading="lazy"></a>Videos, view counts and channel data come from <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> through the YouTube API Services. By using TORCH you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>; see the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. TORCH charts and scores are calculated by TORCH from YouTube views, not published by YouTube.</p>
 </footer>
 
-<script>const VER='0.7.13';try{localStorage.setItem('torch-ver',VER)}catch(e){}const UI='2d8cb905c8';fetch('ui.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&UI!=='dev'&&v!==UI&&!sessionStorage.getItem('ui'+v)){try{sessionStorage.setItem('ui'+v,1)}catch(e){}location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
+<script>const VER='0.7.14';try{localStorage.setItem('torch-ver',VER)}catch(e){}const UI='7d9aeee129';fetch('ui.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&UI!=='dev'&&v!==UI&&!sessionStorage.getItem('ui'+v)){try{sessionStorage.setItem('ui'+v,1)}catch(e){}location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
 
 {
 const C=['#ff4f17','#2340d8','#7b2cbf','#0a7d4f','#c2185b','#00838f','#6d4c41','#455a64','#ef6c00','#5e35b1'];
