@@ -318,6 +318,9 @@ def main():
         w = why.get(k, [])
         p["why"], p["whyn"] = w[:1], len(w)  # the full timeline is a member file
         rk = {s["id"]: ranks[s["id"]] for s in p["songs"] if s["id"] in ranks}
+        at = {r[0] for r in rk.values() if r[0]}
+        if at and max(at) > 100:
+            p["n1k"] = len(at)  # how many of their songs rank, free to see; where they rank is in the member file
         extra = {**proof.get(k, {}), **({"rk": rk} if rk else {}), **({"why": w} if len(w) > 1 else {}), **({"vel": vel[k]} if k in info and k in vel else {})}
         if extra:
             pro[fnv(k) & 127][k] = extra
