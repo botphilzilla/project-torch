@@ -150,3 +150,22 @@ Google Analytics: every buy button sends `begin_checkout` with `plan`, `billing`
 ## Checks
 
 `node --test test/members.test.mjs test/team.test.mjs test/labs.test.mjs test/mail.test.mjs` covers the gate, the pass, Stripe's signature, webhook order, checkout, alerts and mail, and for Teams the API, live links, embeds, key limits and dated follows.
+
+## Songwriter Studio (Pro and Team)
+
+Page: `#studio` (torchcharts.com/studio sends there). Files: `site/v2/studio.js` (page), `site/v2/songcheck.js` (worn-out phrases, syllables, vocal range), `functions/api/studio/*` (endpoints), `server/studio.js` and `server/llm.js` (reviewer), `scripts/studio_data.py` (nightly passage list; tones and themes in `data/studio_tones.csv`).
+
+To switch it on:
+1. Run `supabase/migrations/2026_12_songwriter_studio.sql` in the Supabase SQL Editor, after `memberships.sql` and `2026_12_memberships_and_team_api.sql`. It only adds.
+2. In the Claude Console make a key with a monthly spend limit, and leave data sharing for model improvement off. The page tells members their lyrics are not used for training.
+3. In Cloudflare Pages > Settings > Variables and Secrets add the secret `LLM_API_KEY`. Optional: `LLM_MODEL` (default `claude-opus-5-6`), `LLM_PROVIDER` (default `anthropic`). Then redeploy. Without the key the reviewer says it is not switched on and counts nothing.
+
+Limits: Pro 25 reviews a month, Team 100 a month shared by all seats, reset on the 1st Central time. Change them in `studio_quota()` and in the words on the plans page together.
+
+Cost, estimated and not yet measured: about 2,500 tokens in and 2,500 out per review. With Opus 5.6 ($4 in, $20 out per million) that is about 6 cents, so $1.50 for a Pro member who uses all 25 and $6 for a Team that uses all 100. Sonnet 5.6 is about half.
+
+Privacy: a draft is readable by its writer only, or by their Team once the writer moves it to the Team folder. Reviews send the draft, its genre, tempo and passage to the AI, never who wrote it. Nothing about a draft is logged, put in an address or sent to Google Analytics, and no chart, score or Radar job reads these tables. The database owner can still see rows in the Supabase dashboard. Anthropic deletes API text within 30 days unless it is flagged for a safety check or the law requires keeping it: https://privacy.claude.com/en/articles/7996866-how-long-do-you-store-my-organization-s-data
+
+Weekly challenge: rows in `weekly_gap_challenges`, one per Monday. A week with no row uses a passage from the top of the list.
+
+"Churches are teaching" means a church named the passage in a video title or description. There are no sermon transcripts behind it. Co-writers are matched on genre because song credits hold no tempo.
