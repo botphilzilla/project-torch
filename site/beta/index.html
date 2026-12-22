@@ -458,6 +458,8 @@
   setTimeout(unhide, 3500);
   fetch("/cdn-cgi/access/get-identity",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null}).then(function(j){
     if(j&&j.email){ LOGIN=String(j.email).toLowerCase(); if(!data.email){ data.email=LOGIN; save(); var el=document.querySelector('[name="email"],#q_email,[data-q="email"] input'); if(el&&!el.value) el.value=LOGIN; } }
+    /* Philip (Dec 22): Google's API reviewers (Cloudflare Access login ending in @google.com) skip the NDA. Read from the Access identity, never from the form. */
+    if(/@google\.com$/.test(LOGIN)){ try{ localStorage.setItem("torch-nda",JSON.stringify({e:LOGIN,ok:LOGIN,g:1})); }catch(e){} location.replace("../"+(FROM_GATE?NEXT:"")); return; }
     if(!LOGIN || HAD_NDA) return unhide();
     /* Signed before on another device or browser? Then skip the NDA and go straight back into TORCH (supabase/beta_nda.sql). */
     return sbPost("/rest/v1/rpc/beta_nda_signed",{e:LOGIN}).then(function(r){return r.ok?r.json():false}).then(function(ok){
