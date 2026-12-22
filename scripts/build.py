@@ -572,9 +572,11 @@ def main():
         if a.get("hub"):
             continue
         allv, views, vhist, talks = {}, [], {}, {}
+        per = []  # (date, {video id: views}) for each snapshot that has this artist
         for s in snaps:
             vids = s["artists"].get(k) or []
             tot = 0
+            seen = {}
             for v in vids:
                 if not song_ok(v):
                     if not v["sh"] and not MIXES.search(v["t"]) and (TALK.search(v["t"]) or re.search(r"\?|\bw/ |\b(?:explains?|answers?|addresses|challenged|shares|says|asked|reacts?|vlog)\b", v["t"], re.I)) and not re.search(r"lyric|official (?:music )?video|\(audio\)|visuali[sz]er|acoustic|\(live", v["t"], re.I):
@@ -583,8 +585,18 @@ def main():
                 allv[v["id"]] = {"id": v["id"], "t": v["t"], "p": v["p"], "v": v["v"]}
                 vhist.setdefault(v["id"], []).append([s["date"], v["v"]])
                 tot += v["v"]
+                seen[v["id"]] = v["v"] or 0
             if vids:
-                views.append([s["date"], tot])
+                per.append((s["date"], seen))
+        # Same-video growth (Dec 22 hotfix): the newest point is the artist's real total; each earlier point is that
+        # total minus the views gained since, counting only videos seen on both dates. Before, totals jumped
+        # whenever TORCH found more of an artist's videos (Forrest Frank showed +121M since Dec 18; real ~1.3M).
+        if per:
+            tot = sum(per[-1][1].values())
+            views = [[per[-1][0], tot]]
+            for (d0, a0), (_, a1) in zip(reversed(per[:-1]), reversed(per[1:])):
+                tot -= sum(max(0, a1[i] - a0[i]) for i in a1.keys() & a0.keys())
+                views.insert(0, [d0, tot])
         for x in LYK.get(k, []):  # lyric videos from the full video list get a song page too
             if x["id"] not in allv:
                 allv[x["id"]] = {"id": x["id"], "t": x["t"], "p": x["p"], "v": x["v"]}
