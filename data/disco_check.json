@@ -1,33 +1,67 @@
 {
  "t": "2026-12-22",
- "mixed": {},
- "off": {},
- "repinned": {},
- "channel_review": {
-  "allanhall": {
-   "releases": 5,
-   "known_label_share": 1.0,
-   "videos": 26
+ "mixed": {
+  "jai": {
+   "kept": 16,
+   "dropped": 104,
+   "dropped_titles": [
+    "B2S",
+    "Bug patterns: Study for analogue modular synthesis",
+    "@thedoor",
+    "Analog Instinct",
+    "Architect",
+    "WIN TO WARN",
+    "Jammed to Jello",
+    "MALDITO SENTIMIENTO",
+    "DIL BESHARAM",
+    "Crickets in the basement",
+    "How To Fix a Broken Heart",
+    "feel my flow"
+   ]
   },
+  "viktory": {
+   "kept": 4,
+   "dropped": 7,
+   "dropped_titles": [
+    "146 BPM",
+    "NOWY ŁAD",
+    "Where My Footsteps Learned to Stay",
+    "PRZEJMUJĘ",
+    "DIAMENT",
+    "Chanel",
+    "Река жизни"
+   ]
+  }
+ },
+ "off": {
+  "jeremiahbonds": {
+   "old": 398479,
+   "releases": 11,
+   "videos": 15
+  }
+ },
+ "repinned": {
+  "andyg": {
+   "old": 1958931,
+   "new": 1463614,
+   "matches": 3
+  },
+  "angel": {
+   "old": 80996,
+   "new": 13560025,
+   "matches": 5
+  }
+ },
+ "channel_review": {
   "antestor": {
    "releases": 6,
    "known_label_share": 0.67,
    "videos": 19
   },
-  "bobbyjones": {
-   "releases": 17,
-   "known_label_share": 0.41,
-   "videos": 37
-  },
   "brucecarroll": {
    "releases": 10,
    "known_label_share": 1.0,
    "videos": 38
-  },
-  "charliehall": {
-   "releases": 18,
-   "known_label_share": 0.67,
-   "videos": 26
   },
   "christianpaul": {
    "releases": 17,
@@ -38,11 +72,6 @@
    "releases": 6,
    "known_label_share": 0.5,
    "videos": 30
-  },
-  "donfrancisco": {
-   "releases": 20,
-   "known_label_share": 0.35,
-   "videos": 43
   },
   "dustinsmith": {
    "releases": 9,
@@ -78,16 +107,6 @@
    "releases": 18,
    "known_label_share": 0.78,
    "videos": 38
-  },
-  "jonathanogden": {
-   "releases": 36,
-   "known_label_share": 0.89,
-   "videos": 13
-  },
-  "jonathanpierce": {
-   "releases": 8,
-   "known_label_share": 0.75,
-   "videos": 21
   },
   "joshmorales": {
    "releases": 28,
@@ -138,12 +157,7 @@
    "releases": 57,
    "known_label_share": 0.88,
    "videos": 42
-  },
-  "thelewisfamily": {
-   "releases": 8,
-   "known_label_share": 0.88,
-   "videos": 33
   }
  },
- "checked": 1856
+ "checked": 1912
 }
