@@ -2000,11 +2000,18 @@ function tbNav(){const a=document.getElementById('tbnav');if(!a)return;if(!a.dat
   const close=()=>{m.hidden=true;b.setAttribute('aria-expanded','false')};
   b.onclick=e=>{e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))};
   m.querySelectorAll('a').forEach(x=>x.addEventListener('click',close));
-  m.querySelector('[data-out]').onclick=e=>{e.preventDefault();close();TB=null;FOL=null;SBC.auth.signOut().then(()=>{tbNav();render()})};
+  m.querySelector('[data-out]').onclick=e=>{e.preventDefault();close();TB=null;FOL=null;(()=>{try{localStorage.setItem('torch-bl-off','1')}catch(_){}return SBC})().auth.signOut().then(()=>{tbNav();render()})};
   document.addEventListener('click',e=>{if(!a.contains(e.target))close()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
   bell()}
 if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)))setTimeout(()=>tbMe(),800);
+/* Beta testers get My TORCH with no second sign-up (Philip, Dec 22). Their Cloudflare beta login is checked by
+   functions/api/beta-login.js, which hands back a one-time Supabase token for the same email. Skipped once they
+   sign out on purpose, or when that endpoint isn't set up (then the normal sign-in stays). */
+setTimeout(()=>{let off=0;try{off=localStorage.getItem('torch-bl-off')||sessionStorage.getItem('torch-bl');sessionStorage.setItem('torch-bl','1')}catch(_){}
+  if(off||Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))||location.hostname==='localhost')return;
+  fetch('/api/beta-login',{method:'POST',credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.token_hash)return;
+    return sbLoad().then(sb=>sb.auth.verifyOtp({token_hash:j.token_hash,type:'magiclink'})).then(({error})=>{if(error)return;TB=null;tbMe().then(()=>{if(TBV()||st.v==='account')render()})})}).catch(()=>{})},1200);
 function tbNeed(msg){const n=document.getElementById('tbneed');if(n)n.remove();const d=document.createElement('div');d.id='tbneed';d.className='tbneed';d.setAttribute('role','dialog');d.innerHTML=`<p>${esc(msg)}</p><a class="btn p" href="#torchbearer">Join My TORCH (free)</a><button class="btn g" type="button">Not now</button>`;document.body.appendChild(d);d.querySelector('button').onclick=()=>d.remove();d.querySelector('a').onclick=()=>d.remove()}
 const FKL={artist:'Follow',song:'Save',label:'Follow',producer:'Follow',outlet:'Follow'};
 const fbtn=(kind,key)=>`<button type="button" class="btn g fbtn" data-fk="${kind}" data-fkey="${esc(key)}">♡ ${FKL[kind]}</button>`;
@@ -2104,7 +2111,7 @@ function torchbearer(){view.innerHTML='<p class="empty">Loading…</p>';
       <label>Last.fm username (optional: shows what you're listening to on your profile. Using Spotify? Turn on "Connect to Last.fm" in Spotify settings.)<input name="lf" maxlength="15" pattern="[A-Za-z][A-Za-z0-9_\-]{1,14}" autocomplete="off"></label>
       <label class="tbnl"><input type="checkbox" name="al" ${me.alerts!==false?'checked':''}> Email me alerts when artists I follow drop a new song, chart, or announce a show</label>
       <button class="btn p">Save profile</button><p class="note" id="tbnm"></p></form></div>`;prefsFill(document.getElementById('tbprefs'));lfGet(me.user_id||me.uid).then(v=>{const i=document.querySelector('#tbn [name=lf]');if(i&&v)i.value=v});
-      document.getElementById('tbout').onclick=e=>{e.preventDefault();TB=null;FOL=null;SBC.auth.signOut().then(()=>{tbNav();render()})};
+      document.getElementById('tbout').onclick=e=>{e.preventDefault();TB=null;FOL=null;(()=>{try{localStorage.setItem('torch-bl-off','1')}catch(_){}return SBC})().auth.signOut().then(()=>{tbNav();render()})};
       const nb=document.getElementById('tbnl');if(nb)nb.onchange=()=>SBC.from('newsletter').update({subscribed:nb.checked,updated_at:new Date().toISOString()}).eq('user_id',me.uid).then(({error})=>{document.getElementById('tbnlm').textContent=error?'That did not save: '+error.message:nb.checked?'You are on the list.':'You are unsubscribed.'});
       document.getElementById('tbn').onsubmit=async e=>{e.preventDefault();const f=e.target,m=document.getElementById('tbnm');m.textContent='Saving…';
         const h=v=>{v=f[v].value.trim().replace(/^@/,'');return v||null};const o={name:f.n.value.trim(),real_name:f.rn.value.trim()||null,bio:f.bio.value.trim()||null,website:f.website.value.trim()||null,instagram:h('instagram'),tiktok:h('tiktok'),x:h('x'),youtube:f.youtube.value.trim()||null,alerts:f.al.checked};
@@ -2375,7 +2382,7 @@ function account(){const k=st.ack||'',A=k&&D.index.find(x=>x.k===k),an=A?A.a:k;
       else if(!can)body=`<p class="note">Your claim for ${esc(an)} is ${c.status==='pending'?'waiting for review. We will email you once it is checked.':'not approved. Use the contact page if you think this is a mistake.'}</p>`;
       else body=`<h3 class="sh">Edit ${esc(an)}</h3><form class="sform" id="edf"><label>Bio<textarea name="bio" maxlength="2000" rows="6"></textarea></label><label>Website (https://…)<input name="website" type="url" maxlength="300" pattern="https://.*"></label><label>Instagram handle<input name="instagram" maxlength="60" pattern="[A-Za-z0-9._]+"></label><label>TikTok handle<input name="tiktok" maxlength="60" pattern="[A-Za-z0-9._]+"></label><label>X handle<input name="x" maxlength="30" pattern="[A-Za-z0-9_]+"></label><label>Facebook page name<input name="facebook" maxlength="80" pattern="[A-Za-z0-9.\\-]+"></label><label>Booking contact<input name="booking" maxlength="200"></label><button class="btn">Save profile</button><p class="note" id="edm"></p></form>`;
       view.innerHTML=`${A?`<a class="back" href="#artist-${esc(k)}">← ${esc(an)}</a>`:''}<div class="vh"><div><h2>Your Torch account</h2><p>Signed in as ${esc(em)}. <a class="lk" href="#" id="sbout">Sign out</a></p></div></div>${mine?`<h3 class="sh">Your profiles</h3><ol class="list">${mine}</ol>`:''}${lcList(lc,nm)}${body}`;
-      document.getElementById('sbout').onclick=e=>{e.preventDefault();MYE=null;SBC.auth.signOut().then(()=>render())};
+      document.getElementById('sbout').onclick=e=>{e.preventDefault();MYE=null;(()=>{try{localStorage.setItem('torch-bl-off','1')}catch(_){}return SBC})().auth.signOut().then(()=>render())};
       const cf=document.getElementById('clf');if(cf)cf.onsubmit=e=>{e.preventDefault();const f=e.target,m=document.getElementById('clm');m.textContent='Sending…';
         const v=n=>f[n].value.trim(),row={artist_key:k,email:em,name:v('n'),role:f.r.value,proof:v('p'),phone:v('ph'),address:v('ad'),social:v('so'),company:v('co')||null};
         SBC.from('claims').insert(row).then(({error})=>error&&/column|schema/i.test(error.message)?SBC.from('claims').insert({artist_key:k,email:em,name:row.name,role:row.role,proof:(row.proof+'\nPhone: '+row.phone+'\nAddress: '+row.address+'\nSocial: '+row.social+(row.company?'\nCompany: '+row.company:'')).slice(0,1000)}):{error}).then(({error})=>{if(error){m.textContent='That did not work: '+error.message;return}
