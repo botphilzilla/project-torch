@@ -1,0 +1,241 @@
+{
+ "asof": "2026-12-22",
+ "dead": [
+  {
+   "show": "the-briefing",
+   "what": "audio feed answers 502",
+   "url": "https://albertmohler.com/category/the-briefing/feed/?utm_medium=referral&utm_source=itunes&utm_campaign=the_briefing"
+  }
+ ],
+ "quiet": [
+  {
+   "show": "cooper-stuff",
+   "last": "2026-10-22"
+  },
+  {
+   "show": "double-take-gold-city",
+   "last": "2026-10-15"
+  },
+  {
+   "show": "jess-ray-podcast",
+   "last": "2026-07-21"
+  },
+  {
+   "show": "just-solomon-and-ras",
+   "last": "2026-07-18"
+  }
+ ],
+ "mirrors": [
+  {
+   "show": "cooper-stuff",
+   "why": "same titles and lengths as its audio feed",
+   "marked": "youtube_native"
+  }
+ ],
+ "duplicates": [
+  {
+   "id": "520167",
+   "t": "The Bible Recap",
+   "au": "Tara-Leigh Cobble",
+   "why": "same feed as a curated show"
+  },
+  {
+   "id": "6809353",
+   "t": "Trackstarz",
+   "au": "Trackstarz",
+   "why": "same feed as a curated show"
+  }
+ ],
+ "artist_links_to_confirm": [
+  {
+   "show": "carey-nieuwhof",
+   "video": "GuALN7mmLDs",
+   "title": "Are We Failing the Next Generation? AI, Mental Health, and College with Jonathan Eckert",
+   "artist": [
+    "thenext"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "carey-nieuwhof",
+   "video": "OZT8SeAFcgo",
+   "title": "Philip Anthony Mitchell: Why I Almost Quit Ministry",
+   "artist": [
+    "philipanthony"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "with-the-perrys",
+   "video": "iqekalq3n6k",
+   "title": "Gangs, Sinless Perfection, and Throwing Hands: Storytime with The Perrys",
+   "artist": [
+    "theperrys"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "cooper-stuff",
+   "video": "jxftUAYlHx8",
+   "title": "Cooper Stuff Ep. 221 - Michael Tait, Christian Music, and The Gospel That Doesn't Look The Other Way",
+   "artist": [
+    "michaeltait"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "cooper-stuff",
+   "video": "nwcEPrd_imA",
+   "title": "Cooper Stuff Ep. 216 - Walking In Unity In The Kingdom",
+   "artist": [
+    "thekingdom"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "double-take-gold-city",
+   "video": "kO8f2yqla9s",
+   "title": "When I Get Carried Away | Ep. 54: Double Take - The Podcast, presented by Gold City",
+   "artist": [
+    "carriedaway"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "dadville",
+   "video": "lzrjGmRRsng",
+   "title": "Matt Maher: Tacos, Topo Chicos, and \"The Talk\"",
+   "artist": [
+    "mattmaher"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "whoa-thats-good",
+   "video": "u5HhA0f6Ypc",
+   "title": "Finding Peace In the Unknown | Sadie Robertson Huff | Rachael Lampa",
+   "artist": [
+    "rachaellampa"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "relevant",
+   "video": "8NSZ9UBpmqw",
+   "title": "Jackie Hill Perry on Faith and Deconstruction, Plus the Week’s Culture News — Ep. 1329",
+   "artist": [
+    "jackiehillperry"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "relevant",
+   "video": "88obrTzvtK8",
+   "title": "Joel Smallbone",
+   "artist": [
+    "joelsmallbone"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "relevant",
+   "video": "bkEQ4C0VVos",
+   "title": "for KING + COUNTRY’s Joel Smallbone on ‘Drummer Boy,’ Plus Dr. Derwin Gray on Healing — Ep. 1325",
+   "artist": [
+    "joelsmallbone"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "relevant",
+   "video": "tFkDH5aQYgs",
+   "title": "Franni Cash",
+   "artist": [
+    "frannicash"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "relevant",
+   "video": "vnD8S9_U4pM",
+   "title": "Franni Cash, Plus the Carl Lentz Backlash and an All Hip-Hop One Has to Go — Ep. 1324",
+   "artist": [
+    "frannicash"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "relevant",
+   "video": "DDnnVIviMdg",
+   "title": "Jamie MacDonald, Instagram’s Creed Problem and Pope Leo vs. AI — Ep. 1322",
+   "artist": [
+    "jamiemacdonald"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "relevant",
+   "video": "L4dKFE4gcu0",
+   "title": "Orlando Magic's Jonathan Isaac on Faith Under the Spotlight, the NBA Season and UNITUS — Ep. 1320",
+   "artist": [
+    "jonathanisaac"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "relevant",
+   "video": "pYfoTxW_mZA",
+   "title": "Cory Asbury on His Return to Worship Music, Plus Zelda's Secret Christian Past — Ep. 1317",
+   "artist": [
+    "coryasbury"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "relevant",
+   "video": "PqTP6N-1NvM",
+   "title": "SEU Worship, Anna Faris on Her Son's Faith and Ella Langley Can't Stop Talking About God — Ep. 1316",
+   "artist": [
+    "seuworship"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "ruslan-kd",
+   "video": "aFY9xVwoSm8",
+   "title": "Philip Anthony Mitchell Dropped As Speaker (He Responds)",
+   "artist": [
+    "philipanthony"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "ruslan-kd",
+   "video": "4nZCcRcKpmY",
+   "title": "The Forrest Frank Drama Is Getting WAY Out Of Hand...",
+   "artist": [
+    "forrestfrank"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "ruslan-kd",
+   "video": "yKd7i6aFZmE",
+   "title": "The Philip Anthony Mitchell Situation Is Crazy...",
+   "artist": [
+    "philipanthony"
+   ],
+   "why": "name in the title"
+  },
+  {
+   "show": "thebookkeeper247",
+   "video": "i6-iJs6cptA",
+   "title": "Why I Shared My Pain to Help the Next Generation | Bruce Funderburk | 6",
+   "artist": [
+    "thenext"
+   ],
+   "why": "name in the title"
+  }
+ ],
+ "raw_feeds": {}
+}
