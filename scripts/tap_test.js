@@ -95,7 +95,9 @@ const floating = p => p.evaluate(() => [...document.querySelectorAll('body *')].
       check('Podcasts: closing stops the video', await p.evaluate(() => !document.querySelector('iframe')));
       await tap(p, '[data-f="artist"]'); check('Podcasts: Artist Podcasts filter', await p.evaluate(() => document.querySelector('[data-f="artist"]').getAttribute('aria-pressed') === 'true' && [...document.querySelectorAll('.pce')].every(x => x.querySelector('.pca a') || /JoshMonday/.test(x.textContent))));
       await tap(p, '#pca [data-aud]'); await p.waitForSelector('.podp [data-ai]', { timeout: 4000 }).catch(() => {}); await still(); q = await seen('[data-ai]'); check('Podcasts: tap an audio show opens its episodes', q.ok, JSON.stringify(q));
-      await tap(p, '.podp [data-ai]'); check('Podcasts: tap an episode shows the audio player', await p.evaluate(() => { const a = document.querySelector('.podp audio'); return !a.hidden && /^https:/.test(a.src) })); await close('Audio show');
+      check('Podcasts: the newest episode is ready when the window opens', await p.evaluate(() => /^https:/.test(document.querySelector('.podp audio').src) && !!document.querySelector('.podp li:first-child [data-ai][aria-current=true]')));
+      /* outside hosts are blocked in this test, so the player must say so instead of sitting at 0:00 */
+      await tap(p, '.podp li:nth-child(2) [data-ai]'); await p.waitForTimeout(400); check('Podcasts: tap an episode picks it, and a file that fails says so', await p.evaluate(() => !!document.querySelector('.podp li:nth-child(2) [aria-current=true]') && document.querySelector('.podp audio').offsetHeight === 0 && !!document.querySelector('#podnow a[href^="https:"]'))); await close('Audio show');
       await tap(p, '[data-f="all"]'); await tap(p, '.pce .pca a'); s = await st(); check('Podcasts: tap an artist opens the profile', s.v === 'artist', s.h); }
     await tap(p, '#v2pvb [data-pm]'); check('tap the Preview pill opens the bar', await p.evaluate(() => document.querySelector('#v2pvb').dataset.min === '0'));
     await tap(p, '#v2pvb [data-pf="1"]'); check('tap Torch Premium turns Pro on', await p.evaluate(() => V2.pro()));
