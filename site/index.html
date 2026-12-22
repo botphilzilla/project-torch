@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="v2/shell.css?v=dev">
 <script>/* V2: the first data file and the V2 shell start loading before the page is parsed. */
 window.GETR=(u,o,n=2)=>{const again=e=>n>0?new Promise(k=>setTimeout(k,(3-n)*500)).then(()=>GETR(u,o,n-1)):Promise.reject(e);return fetch(u,o).then(r=>r.status>=500?again(r.status):r,again)};/* a file that fails to arrive is asked for again, twice */
-window.SHAGAIN=n=>{if(n>2)return V2OK();setTimeout(()=>{const s=document.createElement('script');s.src='v2/shell.js?v='+V2V+'&again='+n;s.onerror=()=>SHAGAIN(n+1);document.head.append(s)},n*500)};
+window.SHAGAIN=n=>{if(n>2)return V2OK();setTimeout(()=>{const s=document.createElement('script');s.src='v2/'+'shell.js?v='+V2V+'&again='+n;s.onerror=()=>SHAGAIN(n+1);document.head.append(s)},n*500)};
 window.COREP=GETR('d/core.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});window.COREP.catch(()=>{});window.V2P=new Promise(ok=>{window.V2OK=ok});window.V2V='dev';</script>
 <script src="v2/shell.js?v=dev" defer onerror="SHAGAIN(1)"></script>
 <style>

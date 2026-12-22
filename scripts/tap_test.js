@@ -11,7 +11,7 @@ async function open(browser, cookie, { hash = '', block } = {}) {
   if (cookie) await c.addCookies([{ name: 'torch_preview', value: cookie, url: URL0 }]);
   const p = await c.newPage(), seen = {}; p.errors = [];
   await c.route('**/*', x => { const u = x.request().url(); if (!u.startsWith(URL0)) return x.abort(); if (block && block(u, seen)) return x.fulfill({ status: 503, body: 'error 1102' }); return x.continue(); });
-  p.on('pageerror', e => p.errors.push(e.message));
+  p.on('pageerror', e => { p.errors.push(e.message); console.log('      script error: ' + e.message) });
   p.on('response', r => { if (r.url().startsWith(URL0) && r.status() >= 400 && !block) p.errors.push(r.status() + ' ' + r.url()); });
   await p.goto(URL0 + '/' + hash);
   return p;
