@@ -300,6 +300,11 @@ def gem_check(r, a, used):
     own = {core({"a": name, "t": t}) for t in feed_titles(cid)}
     own.discard("")
     if not by:
+        # Philip (Dec 22, "Yes, if Wikidata lists it"): a channel that Wikidata lists for this artist's own entry (P2397)
+        # goes live without the Deezer song match, as long as it really has public videos. Marked dz="wikidata" in the
+        # verified list so Philip can review or remove these later.
+        if own and "wikidata p2397" in (r.get("note") or "").lower():
+            return cid, "", "wikidata"
         return cid, "artist not found on Deezer, check by hand", None
     if not own and cid in NO_ANSWER:
         return cid, "NO_ANSWER", None
@@ -319,7 +324,7 @@ def pin_disco(k, dzid):
     """Philip (Dec 21): make sure the artist's songs and albums are the same artist as the verified channel.
     If the discography came from another Deezer artist with the same name, pin the matching one in
     data/disco_fix.csv (discography.py then fetches it again)."""
-    if not dzid:
+    if not dzid or dzid == "wikidata":
         return
     rows = list(csv.DictReader(open(DFIX, encoding="utf-8"))) if DFIX.exists() else []
     if any(r["key"] == k for r in rows):
