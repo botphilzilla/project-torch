@@ -141,6 +141,20 @@ def main():
             if n >= 2 or (n == 1 and k not in empty):
                 continue  # asked by the API already; an empty answer gets one more try
             todo.append(r)
+    # Philip (Dec 22): best-known and older artists first. Known = has a Wikipedia page, then more albums on Deezer;
+    # older = active before 2010 (active_from, or the first release in the discography).
+    def first_year(k):
+        try:
+            al = json.loads((ROOT / f"site/disco/{k}.json").read_text(encoding="utf-8")).get("al", [])
+            ys = [x["d"][:4] for x in al if x.get("d")]
+            return (min(ys) if ys else "9999"), len(al)
+        except (OSError, ValueError):
+            return "9999", 0
+    def rank(r):
+        y, n = first_year(r["key"])
+        y = min(y, (r.get("active_from") or "9999")[:4])
+        return (not r.get("wikipedia"), y >= "2010", -n)
+    todo.sort(key=rank)
     print(f"gemini channels: {len(todo)} artists to ask")
     if not todo:
         return
