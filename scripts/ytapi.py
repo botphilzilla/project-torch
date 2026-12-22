@@ -35,6 +35,8 @@ class Client:
                     self.dead = True
                     return None
                 if e.code in (400, 403, 404):
+                    if path == "search" or e.code != 404:
+                        print(f"youtube api {path}: HTTP {e.code} {body[:200]!r}")
                     return {}
                 time.sleep(2 * (n + 1))
             except Exception:  # noqa: BLE001
