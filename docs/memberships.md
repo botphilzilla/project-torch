@@ -59,6 +59,8 @@ The page only decides what to draw. The files themselves are guarded on Cloudfla
 
 ## Email
 
+Pictures: artist photos (YouTube, Deezer), whole YouTube thumbnails and Deezer covers load from their public addresses; the logo travels inside each mail (`server/logo.js`), so nothing on the site has to be opened up. Every name and number is text, so the mails also read with pictures off.
+
 Three mails, all dark, all with "Manage emails" and a one-click unsubscribe (`server/mail.js`). See each at `/api/mail-preview?kind=alerts`, `briefing` or `pulse` on the preview.
 
 | Mail | Who | When |
