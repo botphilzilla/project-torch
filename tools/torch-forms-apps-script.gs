@@ -4,7 +4,7 @@
  * posts here. Each one is added as a row in this Google Sheet and emailed to TO.
  * Supabase "submissions" still keeps a backup copy of everything.
  */
-var TO = 'info@feudedieu.com';   // where form emails go (change any time, then Deploy > Manage deployments > Edit > New version)
+var TO = 'info@torchcharts.com';   // where form emails go (change any time, then Deploy > Manage deployments > Edit > New version)
 
 function doPost(e) {
   var out = {success: false};
