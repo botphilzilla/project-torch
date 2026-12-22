@@ -14,6 +14,11 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Nightly break (Philip, Dec 22): no checks from midnight until the start hour, California time (follows daylight
+# saving). SUNDAY_START is its own setting so Sunday mornings can start earlier.
+QUIET_TZ = "America/Los_Angeles"
+WEEKDAY_START = 7  # 7 AM Pacific, Monday to Saturday
+SUNDAY_START = 7  # 7 AM Pacific on Sundays
 KEY = os.environ.get("YOUTUBE_API_KEY", "").strip()
 API = "https://www.googleapis.com/youtube/v3/"
 US = set()  # churches in the United States, for the America totals
@@ -68,6 +73,16 @@ def main():
         print("church live: no YOUTUBE_API_KEY, skipped")
         return
     load = lambda n, e: json.loads((d / n).read_text(encoding="utf-8")) if (d / n).exists() else e  # noqa: E731
+    from zoneinfo import ZoneInfo
+    pt = datetime.now(ZoneInfo(QUIET_TZ))
+    if pt.hour < (SUNDAY_START if pt.weekday() == 6 else WEEKDAY_START):
+        # Taking a break: clear every LIVE badge so none stays stuck overnight, and spend no YouTube quota.
+        old = load("live.json", {})
+        if old.get("live") or "quiet" not in old:
+            stamp = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+            (d / "live.json").write_text(json.dumps({"asof": stamp, "quiet": True, "live": {}, "soon": old.get("soon", {}), "tot": {"us": 0, "us_n": 0, "all": 0, "all_n": 0}}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"church live: nightly break ({pt:%a %H:%M} Pacific), LIVE badges cleared, no checks")
+        return
     state, hist = load("state.json", {}), load("history.json", {})
     now = datetime.now(timezone.utc)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")

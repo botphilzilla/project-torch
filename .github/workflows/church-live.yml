@@ -1,7 +1,7 @@
 name: Church LIVE badges
 # Every 15 minutes around service times (UTC): Saturday evening UTC = Sunday morning in Asia and Australia,
 # all of Sunday, Monday early UTC = Sunday evening in the Americas, Wednesday night in the Americas.
-# Hourly the rest of the week. Results go to the "live" branch, which the site reads directly
+# Hourly the rest of the week. Nightly break midnight-7 AM Pacific (scripts/church_live.py WEEKDAY_START / SUNDAY_START). Results go to the "live" branch, which the site reads directly
 # (https://raw.githubusercontent.com/botphilzilla/project-torch/live/live.json), so main and the site deploy are untouched.
 on:
   schedule:
