@@ -7,10 +7,12 @@ const PLAN = { fan: [1, 'Torchbearer', '4.99', '49'], pro: [2, 'Pro', '14.99', '
 /* what, Free, Torchbearer, Pro, Team */
 const GRID = [['Every chart, profile, church, event and the Bible', 1, 1, 1, 1], ['Hot 100, with Bubbling Under #101 to #250', '#1 to #100', 1, 1, 1], ['Radar', 'Top 10', 'Top 50', 'Everyone', 'Everyone'], ['Milestone countdowns', '12', '50', 'All', 'All'], ['Compare', '2', '4', '10', '10'], ['Birthday Week', '1 release', 'Full week', 'Full week', 'Full week'], ['Themes, badge frames, founding badge', 0, 1, 1, 1], ['Community vote', '1×', '2×', '2×', '2×'], ['No sponsor spots', 0, 1, 1, 1], ['Archive Drop a day early, with a member price', 0, 1, 1, 1], ['Insights, Why It Moved, Scripture Map', 'Preview', 'Preview', 'Full', 'Full'], ['Workspace: shortlists, alerts, exports', 0, 0, 1, 1], ['Living One-Sheets', 'TORCH mark', 'TORCH mark', 'Clean, editable', 'Your branding'], ['Tour Package One-Sheets', 0, 0, 0, 1], ['Seats', '1', '1', '1', '5']];
 let yr = false;
+/* the preview opens Stripe's test checkout only for someone signed in to My TORCH there */
+const signed = () => { try { return Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)) } catch (_) { return false } };
 async function buy(k) {
   const id = k + (yr ? '_y' : '_m'), n = PLAN[k][0];
   if (BILLING[id]) return void (location.href = BILLING[id]);
-  if (!V2.preview) { const m = await V2.load('members'), r = await m.checkout(id); if (r === true) return; if (r === 'signin') { V2.toast('Sign in first, then pick your plan.'); location.hash = 'torchbearer'; return } }
+  if (!V2.preview || signed()) { const m = await V2.load('members'), r = await m.checkout(id); if (r === true) return; if (r === 'signin' && !V2.preview) { V2.toast('Sign in first, then pick your plan.'); location.hash = 'torchbearer'; return } }
   const d = V2.dialog('modal', `<div class="v2pad"><h2 class="v2h2">Checkout isn't open yet</h2><p class="v2p" style="margin:12px 0 18px">Nothing is charged today.${V2.preview ? ` You can use everything in ${PLAN[k][1]} in this preview.` : ''}</p>${V2.preview ? `<button class="v2btn ${n > 1 ? 'gold' : 'p'}" type="button" data-un>Try ${PLAN[k][1]}</button>` : ''}</div>`, 'Checkout');
   const x = $('[data-un]', d); if (x) x.onclick = () => { V2.closeAll(); V2.setTier(n); V2.toast(`${PLAN[k][1]} is on in this preview.`) }
 }

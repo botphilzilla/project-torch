@@ -1,9 +1,9 @@
 /* The live side of memberships: who is signed in, what they pay for, checkout, saved one-sheets, team settings.
-   Loaded only when V2.SALE is on. The preview never calls any of this. */
+   Loaded when V2.SALE is on. The preview uses only checkout and check, for test payments (docs/memberships.md). */
 const CK = 'torch-member', { LS, save } = V2;
 const sess = async () => { const s = await (await TX.sbLoad()).auth.getSession(); return s.data && s.data.session };
 const api = async (path, body, method = 'POST') => { const s = await sess(); if (!s) return { status: 401 }; const r = await fetch('/api/' + path, { method, headers: { authorization: 'Bearer ' + s.access_token, 'content-type': 'application/json' }, body: body ? JSON.stringify(body) : undefined }); return { status: r.status, ...(await r.json().catch(() => ({}))) } };
-const set = t => { const was = V2.ent || 0; V2.ent = t; save(CK, { t, at: Date.now() }); if (was !== t) { V2.topbar(); V2.dress(); TX.render() } };
+const set = t => { if (V2.preview) return V2.setTier(t); const was = V2.ent || 0; V2.ent = t; save(CK, { t, at: Date.now() }); if (was !== t) { V2.topbar(); V2.dress(); TX.render() } };
 /* asks once an hour; right after checkout it waits for Stripe's message to arrive */
 async function check() { const c = LS(CK, null), bought = /[?&]member=1/.test(location.search); if (!bought && c && Date.now() - c.at < 36e5) return; for (let i = 0; i < (bought ? 8 : 1); i++) { const r = await api('entitle'); if (r.status === 401) return set(0); if (r.status === 200 && (r.tier || !bought)) { set(r.tier); if (bought) { history.replaceState(null, '', location.pathname + location.hash); V2.toast(`${V2.TIERS[r.tier]} is on. Thank you for carrying the torch.`) } return } if (i < 7 && bought) await new Promise(k => setTimeout(k, 2000)) } if (bought) V2.toast('Your payment went through. Your membership will show up within a few minutes.') }
 /* true = on the way to Stripe, 'signin' = needs an account first, false = not open */

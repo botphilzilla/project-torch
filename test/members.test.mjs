@@ -76,6 +76,23 @@ test("Managed Payments: asked for only when STRIPE_MANAGED is 1", async () => {
     const log = fake(u => u.includes("/auth/") ? { id: "u1", email: "a@b.co", email_confirmed_at: "x" } : u.includes("stripe.com") ? { url: "https://checkout.stripe.com/x" } : []);
     await checkout({ env: { ...E, STRIPE_MANAGED: v }, request: new Request("https://torchcharts.com/api/checkout", { method: "POST", headers: { authorization: "Bearer t" }, body: JSON.stringify({ plan: "pro_m" }) }) });
     const c = log.find(l => l[0].includes("stripe.com"))[1];
-    assert.equal(new URLSearchParams(c.body).get("managed_payments[enabled]"), want); assert.equal(c.headers["stripe-version"], "2025-03-31.basil");
+    assert.equal(new URLSearchParams(c.body).get("managed_payments[enabled]"), want); assert.match(c.headers["stripe-version"], /^2026-/);
   }
+});
+const PERIOD = "2033-05-18T03:33:20.000Z", paid = old => fake((u, o) => u.includes("invoice_payments") ? { data: [{ invoice: "in_1" }] } : u.includes("/invoices/") ? { parent: { subscription_details: { subscription: "sub_1" } } } : u.includes("/charges/") ? { payment_intent: "pi_1" } : u.includes("stripe.com") ? sub() : o.method === "POST" ? undefined : old ? [old] : []);
+const saved = log => { const l = log.find(l => l[1].method === "POST" && l[0].includes("memberships")); return l && JSON.parse(l[1].body).status; };
+test("a full refund or a dispute stops access; a part refund does not", async () => {
+  const mine = { subscription_id: "sub_1", status: "active", current_period_end: PERIOD };
+  let log = paid(mine); await call({ type: "charge.refunded", data: { object: { id: "ch_1", refunded: true, payment_intent: "pi_1" } } }); assert.equal(saved(log), "refunded");
+  log = paid(mine); await call({ type: "charge.dispute.created", data: { object: { id: "dp_1", charge: "ch_1", payment_intent: null } } }); assert.equal(saved(log), "disputed");
+  log = paid(mine); await call({ type: "charge.refunded", data: { object: { id: "ch_1", refunded: false, payment_intent: "pi_1" } } }); assert.equal(log.length, 0);
+  log = paid({ ...mine, subscription_id: "sub_new" }); await call({ type: "charge.refunded", data: { object: { id: "ch_1", refunded: true, payment_intent: "pi_1" } } }); assert.equal(saved(log), undefined);
+});
+test("a refunded period stays closed on later messages and opens again when the next one is paid", async () => {
+  let log = paid({ subscription_id: "sub_1", status: "refunded", current_period_end: PERIOD.replace(".000Z", "+00:00") }); await call({ type: "customer.subscription.updated", data: { object: { id: "sub_1" } } }); assert.equal(saved(log), "refunded");
+  log = paid({ subscription_id: "sub_1", status: "refunded", current_period_end: "2033-04-18T03:33:20+00:00" }); await call({ type: "invoice.paid", data: { object: { id: "in_2", parent: { subscription_details: { subscription: "sub_1" } } } } }); assert.equal(saved(log), "active");
+});
+test("someone refunded but still subscribed is sent to billing, never charged twice", async () => {
+  const log = fake(u => u.includes("/auth/") ? { id: "u1", email: "" } : u.includes("stripe.com") ? { url: "https://billing.stripe.com/x" } : [{ status: "refunded", customer_id: "cus_1" }]);
+  await buy("pro_m"); assert.ok(log.some(l => l[0].endsWith("billing_portal/sessions"))); assert.ok(!log.some(l => l[0].endsWith("checkout/sessions")));
 });

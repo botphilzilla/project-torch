@@ -1,6 +1,6 @@
 // Stripe over plain HTTPS, no package. Plans map to price ids kept in Cloudflare (STRIPE_PRICE_FAN_M and so on).
 import { hmac, same } from "./members.js";
-const VERSION = "2025-03-31.basil"; // the oldest version that knows managed_payments
+const VERSION = "2026-12-16.endive"; // sent with every call, so a change in the Stripe account can't change what comes back
 export const PLANS = { fan_m: 1, fan_y: 1, pro_m: 2, pro_y: 2, team_m: 3, team_y: 3 };
 export const priceOf = (env, plan) => PLANS[plan] ? env["STRIPE_PRICE_" + plan.toUpperCase()] || "" : "";
 export const planOf = (env, price) => Object.keys(PLANS).find(p => price && priceOf(env, p) === price) || "";
@@ -22,4 +22,14 @@ export function toRow(env, sub) {
   const it = ((sub.items || {}).data || [])[0] || {}, plan = planOf(env, (it.price || {}).id), end = sub.current_period_end || it.current_period_end;
   return { user_id: (sub.metadata || {}).uid || null, tier: PLANS[plan] || 0, plan, status: sub.status, customer_id: typeof sub.customer === "string" ? sub.customer : (sub.customer || {}).id, subscription_id: sub.id, current_period_end: end ? new Date(end * 1000).toISOString() : null, cancel_at_period_end: !!sub.cancel_at_period_end, updated_at: new Date().toISOString() };
 }
+// Which subscription a payment belongs to: payment -> invoice -> subscription. Null for a payment that is not a membership.
+export async function subOfPayment(env, o) {
+  const pi = o.payment_intent || (o.charge ? (await stripe(env, "charges/" + encodeURIComponent(o.charge))).payment_intent : null); if (!pi) return null;
+  const l = await stripe(env, "invoice_payments?" + new URLSearchParams({ "payment[type]": "payment_intent", "payment[payment_intent]": pi, status: "paid", limit: "1" }));
+  const inv = ((l.data || [])[0] || {}).invoice; if (!inv) return null;
+  return subOfInvoice(await stripe(env, "invoices/" + encodeURIComponent(inv)));
+}
+export const subOfInvoice = i => ((i.parent || {}).subscription_details || {}).subscription || null;
+// Access stops for the period that was refunded or disputed. The subscription itself is left as it is in Stripe.
+export const stopped = s => ["refunded", "disputed"].includes(s);
 export const alive = s => ["active", "trialing", "past_due"].includes(s);

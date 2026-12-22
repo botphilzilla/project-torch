@@ -18,10 +18,31 @@ Everything below is built on `feat/tiers-and-onesheets` and switched off. The li
    - Stripe reviews each account for eligibility, and only subscriptions bought after it is switched on are covered.
 3. **Supabase.** Paste `supabase/memberships.sql` into the SQL editor and run it.
 4. **Cloudflare Pages > Settings > Variables, Production.** Add as secrets: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `MEMBER_COOKIE_SECRET` (any 40+ random characters) and the six price ids. `SUPABASE_SECRET_KEY` is already there. Redeploy.
-5. **Stripe webhook.** Address `https://torchcharts.com/api/stripe-webhook`, events `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`. If Cloudflare Access still guards the site, let `/api/stripe-webhook` and `/api/sheet/*` through it, or Stripe and the people you send one-sheets to get a login page.
+5. **Stripe webhook.** Address `https://torchcharts.com/api/stripe-webhook`, events `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `customer.subscription.paused`, `customer.subscription.resumed`, `invoice.paid`, `invoice.payment_failed`, `charge.refunded`, `charge.dispute.created`. If Cloudflare Access still guards the site, let `/api/stripe-webhook` and `/api/sheet/*` through it, or Stripe and the people you send one-sheets to get a login page.
 6. **Go live.** Set `SALE: true` in `site/v2/shell.js`. Test with Stripe test keys first.
 
 Also before charging: put Cloudflare Access on `*.torchcharts.pages.dev`, and make the GitHub repo private. The repo is public today, so the data the Pro files are built from can be downloaded there no matter what the site locks.
+
+## Try it first with test payments
+
+Everything here uses a Stripe sandbox and the preview, so no real card is charged.
+
+1. In Stripe, open a sandbox. Make three products (Torchbearer, Pro, Team), each with a monthly and a yearly price.
+2. In the sandbox, turn on the customer portal. Allow people to cancel and to switch between the six prices.
+3. In the sandbox, add a webhook to `https://v2-preview.torchcharts.pages.dev/api/stripe-webhook` with the events from step 5 above.
+4. In Supabase, run `supabase/memberships.sql`, and add `https://v2-preview.torchcharts.pages.dev/**` under Authentication > URL Configuration > Redirect URLs.
+5. In Cloudflare Pages > torchcharts > Settings > Variables, choose **Preview** (not Production) and add as secrets: `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, the six price ids, `MEMBER_COOKIE_SECRET` and `SUPABASE_SECRET_KEY`. Then rebuild the preview.
+6. On the preview, sign in to My TORCH, open `#pro`, pick a plan and pay with card 4242 4242 4242 4242, any later date, any code.
+
+Test memberships land in the same database as real ones. Before going live, empty the `memberships` table.
+
+## The live Stripe key
+
+Make a secret key with only these permissions: Checkout Sessions write, Customer portal write, Subscriptions read, Invoices read, Charges read, PaymentIntents read. Test the same set in the sandbox first. Never put a key in the repo or in chat.
+
+## Refunds and disputes
+
+A full refund or a dispute closes access until the next paid period. It does not cancel the subscription, so cancel it in Stripe too if the person is leaving. A part refund changes nothing.
 
 ## What guards the paid data
 
