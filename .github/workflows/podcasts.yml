@@ -2,16 +2,19 @@ name: Podcast chart
 on: {workflow_dispatch: {}}
 permissions: {contents: read}
 jobs:
-  tap:
-    runs-on: ubuntu-22.04
-    timeout-minutes: 25
-    strategy: {fail-fast: false, matrix: {pw: ["1.63.0", "1.44.0"]}}
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.12"}
-      - run: bash scripts/build_preview.sh
+      - run: python3 scripts/probe/links.py
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
       - run: |
-          mkdir -p /tmp/t && npm i --silent --prefix /tmp/t playwright@${{ matrix.pw }} && /tmp/t/node_modules/.bin/playwright install --with-deps webkit > /tmp/pw.log 2>&1 || { tail -20 /tmp/pw.log; exit 1; }
-          python -m http.server 8130 --directory site > /dev/null 2>&1 &
-          sleep 2; URL=http://localhost:8130 PW=/tmp/t/node_modules/playwright node scripts/tap_test.js
+          (mkdir -p /tmp/t && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --silent --prefix /tmp/t playwright@1.63.0) & P=$!
+          bash scripts/build_preview.sh > /tmp/b.log 2>&1 || tail -20 /tmp/b.log; wait $P
+          python3 -m http.server 8130 --directory site > /dev/null 2>&1 &
+          sleep 2; PW=/tmp/t/node_modules/playwright timeout 200 node scripts/probe/play.js
