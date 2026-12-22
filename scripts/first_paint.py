@@ -108,9 +108,9 @@ def hot100(core):
             f'<li class="cr{" t3" if x["r"] <= 3 else ""}"><div class="no"><b>{x["r"]}</b>{d}</div>{thumb(x)}'
             f'<div class="t"><a href="{link(x)}">{name(x)}</a><p><a href="#artist-{quote(x["k"], safe="")}">{esc(x["a"])}</a>'
             f' · {esc(x.get("s") or x["g"])}</p></div><div class="sp"></div>'
-            f'<div class="v"><b>+{fmt(x["w"])}</b><small>today</small></div><div class="ac"><span class="ib"></span></div></li>')
+            f'<div class="v"><b>+{fmt(x["w"])}</b><small>today</small></div><div class="ac"><span class="ib"></span><span class="ib pk0"></span></div></li>')
     pills = "".join(f'<span class="cp2">{esc(t)}</span>' for t in ["Songs ⇄", "Daily"] + [g for g in core["genres"] if g != "All"][:7])
-    return ('<div class="v2 cpage v2sk" style="padding-top:14px"><div class="chead"><div><h1 class="v2h">Daily Hot 100</h1>'
+    return ('<div class="v2 cpage v2sk"><div class="chead"><div><h1 class="v2h">Daily Hot 100</h1>'
             '<p class="v2s" style="margin:9px 0 0">Ranked by YouTube views gained since yesterday.</p></div></div>'
             f'<div class="cbar" aria-hidden="true"><span class="cp2">Filters</span><div class="scr">{pills}</div></div>'
             f'<div class="cspot">{spots}</div><ol class="clist">{"".join(li)}</ol></div>')
