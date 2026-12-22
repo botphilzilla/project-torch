@@ -230,7 +230,7 @@ def main():
             empties = 0
         for r in rel:
             links(r, (old or {}).get("al", []))
-        pc = artist_pic(dzid)
+        pc = "" if old and old.get("pc") == "" else artist_pic(dzid)  # "pc": "" = Deezer photo is someone else's (set by hand, e.g. jahaziel)
         (OUT / f"{k}.json").write_text(json.dumps({"k": k, "dz": dzid, "t": today.isoformat(), **({"pc": pc} if pc is not None else {}), "al": rel, **({"keep": KEEPRX[k]} if k in KEEPRX else {})}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
         done += 1
     # Artist photos for files made before photos were saved (Philip, Dec 21: every artist needs a picture).
