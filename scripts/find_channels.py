@@ -284,6 +284,11 @@ def gem_check(r, a, used):
         return cid, "channel already used by another artist (or blocked)", None
     name = a["artist"]
     hits = [h for h in ((dz("/search/artist?" + urllib.parse.urlencode({"q": name, "limit": 10})) or {}).get("data") or []) if nrm(h.get("name")) == nrm(name)]
+    alias = re.search(r"under the name (.+?)\s*$", r.get("note") or "")  # found-04: the channel (and often Deezer) uses another name
+    if not hits and alias:
+        al = alias.group(1).strip()
+        hits = [h for h in ((dz("/search/artist?" + urllib.parse.urlencode({"q": al, "limit": 10})) or {}).get("data") or []) if nrm(h.get("name")) == nrm(al)]
+        name = al
     by = {}
     for h in hits[:3]:
         t = {core({"a": name, "t": x.get("title", "")}) for x in (dz(f"/artist/{h['id']}/top?limit=50") or {}).get("data") or []}
