@@ -46,6 +46,9 @@ jobs:
         run: python scripts/disco_check.py || echo "disco check failed"
       - name: Right artist? Check no-channel discographies against MusicBrainz (via Wikidata)
         run: python scripts/disco_verify.py || echo "disco verify failed"
+      - name: Compilations that feature TORCH artists (Various Artists albums from Christian labels, e.g. King Kulture)
+        if: always()
+        run: python scripts/compilations.py || echo "compilations failed"
       - name: Features (songs each artist appears on)
         if: always()
         run: python scripts/appears.py || echo "appears failed"
@@ -54,7 +57,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          { [ -f data/disco_verify.json ] || echo '{}' > data/disco_verify.json; } && { [ -f data/disco_check.json ] || echo '{}' > data/disco_check.json; } && { [ -f data/disco_keep_auto.json ] || echo '{}' > data/disco_keep_auto.json; } && git add site/disco site/disco_index.json data/disco_dz.json site/appears.json data/artist_channels.csv data/disco_fix.csv data/disco_verify.json data/disco_keep.csv data/disco_keep_auto.json data/disco_check.json
+          { [ -f data/disco_verify.json ] || echo '{}' > data/disco_verify.json; } && { [ -f data/disco_check.json ] || echo '{}' > data/disco_check.json; } && { [ -f data/disco_keep_auto.json ] || echo '{}' > data/disco_keep_auto.json; } && git add site/disco site/disco_index.json data/disco_dz.json site/appears.json site/compilations.json data/compilations_cache.json data/artist_channels.csv data/disco_fix.csv data/disco_verify.json data/disco_keep.csv data/disco_keep_auto.json data/disco_check.json
           git diff --cached --quiet && exit 0
           echo "MORE=1" >> "$GITHUB_ENV"
           git commit -m "Discography backfill $(date -u +%F' '%H:%M)"

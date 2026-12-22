@@ -1,0 +1,33 @@
+# Labels whose "Various Artists" compilations TORCH reads (Philip, Dec 22: e.g. King Kulture albums).
+# Only compilations credited to Various Artists are used, and only tracks by TORCH artists show.
+# One label per line. To add a single compilation by hand, put its Deezer album id in data/compilations.csv.
+King Kulture
+Kingdom Kulture
+Holy Culture
+Reach Records
+Lamp Mode Recordings
+Humble Beast
+Cross Movement Records
+Syntax Records
+Uprok Records
+Gotee Records
+Tooth & Nail Records
+Solid State Records
+BEC Recordings
+Essential Records
+Sparrow Records
+Word Entertainment
+Provident Label Group
+Capitol Christian Music Group
+EMI CMG
+Integrity Music
+Maranatha! Music
+Verity
+Tyscot Records
+Motown Gospel
+RCA Inspiration
+Dream Records
+Fervent Records
+Spring Hill Music Group
+Forefront Records
+Inpop Records
