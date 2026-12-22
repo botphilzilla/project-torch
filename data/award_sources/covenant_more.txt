@@ -1,0 +1,505 @@
+#show=GMA Canada Covenant Award
+# Every other category on the pages behind the Dec 21 research, read straight from each page (Dec 22). Radio, film, book and podcast categories left out.
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Album of the Year
+N Live; Devotion
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Musical Collaboration of the Year
+W Brooke Nicholls; Still
+W Brant Pethick; Hope (feat. Chelsea Amber)
+N Tehillah Worship & Marika Siewert; Let The World Sing
+N Kimberly Ade; Jesus
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Producer of the Year
+W Steve Lensink
+N Steve Wingfield
+N Murray Pulver
+N Odum Abekah
+W Eli Bennett
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Canadian Christian Song of the Year
+N Jaylene Johnson; Brant Pethick
+N Abide In Me; Andrew Marcus
+N Here Comes The Kingdom; Jake Fretz
+N Good to Me (feat. Ricardo Hatfield; Elenee
+N Not Powerless (Pray); Darren Hamilton
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Video of the Year
+N Brave Girl; Rhonda Louise
+N Thank God I'm Alive; Manic Drive
+W In Memoriam; Steve Bell
+N Stay With Us; Jennifer Lewin
+N Not Powerless (Pray); Waterloo Region Mass Choir
+W Online or Concert; Live Music Artist of the Year
+W Steve Bell
+W Jordan St. Cyr
+N Chelsea Amber
+W Manic Drive
+W Rosemary Siemens
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Adult Contemporary Artist of the Year
+N Rachelle Luk
+N Marika Siewert
+W Jordan St. Cyr
+W Carolyn Arends
+N Stephanie Reddicopp
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Children's Artist of the Year
+N Elevate Kids Choir
+N Sandy Baldwin
+W Q-Town
+N KiDs Worship
+N Norine Gallimore
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Country Artist of the Year
+N The Fehr Family Band
+W Jeff Catto
+N Martine Kelsey
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Folk Artist of the Year
+N Rob Berg
+W Steve Bell
+W Carolyn Arends
+N The Fehr Family Band
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Gospel Artist of the Year
+N Powerhouse Fellowship Soul Choir featuring Shawn Cotterell
+N Yemisi Ogunjimi
+W Jennifer LEWIN
+N Kevin Adams & Voices of Praise
+N Folarin and Keziah
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Instrumental Artist of the Year
+N Jonathan Wong
+W SaxAndViolin (Eli Bennett & Rosemary Siemens)
+N Steve Wingfield
+N Sean Spicer
+N Johnny Summers
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Jazz or Blues Artist of the Year
+N Yeshua Cornejo
+N Nancy Bodsworth
+W Earl MacDonald
+N Johnny Summers
+N Katrina Van Humbeck
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Pop Artist of the Year
+N Brant Pethick
+W Jordan St. Cyr
+W Manic Drive
+W The Color
+N DJC2
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Rap Artist of the Year
+W One8tea
+N DJC2
+N Messanjah
+N Jordan Barr
+N Jachin Israelson
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Rock Artist of the Year
+N All Above Me
+W Manic Drive
+N The 8th Line
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|The Trinity Western University Worship Artist of the Year
+W Jennifer LEWIN
+W Brooke Nicholls
+W Movement Worship
+N Jon Buller
+N Mike Janzen
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Adult Contemporary Song of the Year
+N Rachelle Luk; O My Soul
+W Carolyn Arends; To Cry for You
+N Jordan St. Cyr; Weary Traveler
+N Andrew Marcus; Abide In Me
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Country Song of the Year
+N D. Bruce Moore; Walk on the Water
+N Martine Kelsey; Always
+W Jeff Catto; Dangerous With Your Love
+N Nancy Bodsworth; The Greatest Gift
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Folk Song of the Year
+N Rachelle Luk; Lifespan
+N Mike Janzen; Remembers Me
+W Carolyn Arends; Without Music
+N Terry Posthumus; Follow You
+N Rosemary Siemens; I'll Always Be With You
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Gospel Song of the Year
+N Rachelle Luk; True On The Outside
+W Kevin Anthony Fowler and Kevin Winebarger; FREE
+N Claire Odogbo; For your Glory
+N Yemisi Ogunjimi; Only You
+N Suanesha Laing; I'm Not Alone
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Pop Song of the Year
+N Jordan Janzen; Call Of The Wild
+N Elenee Young; Good to Me
+W Jordan St. Cyr; Fires
+N Brant Pethick; Hope
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Rap Song of the Year
+N Kevin Manness; Still Standing Here
+N Reconciliation - Jordan Barr, Robert; Fresh IE
+N The Wind and the Waves - Robert; Fresh IE
+W Teah Bailey; I Guess It's Complicated
+N You Are - Robert; Fresh IE
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Rock Song of the Year
+N Russ Smith; Light It Up
+W Guiller Contreras; The Show Must Go
+N Terry Posthumus; He Is Our God
+N Michael Boucher; Wouldn't Let Me Go
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|Seasonal Song of the Year
+N Jake Fretz; Emmanuel God With Us
+W Brian Doerksen; Just Before The Silent Night
+N Allen Froese; Our Saviour Has Come
+N Marika Siewert; Christmas Is Here
+N Terry Posthumus; Saviour Of The World
+#source=http://www.gmacanada.ca/42nd-covenant-award-recipients
+@2022|The Trinity Western University Worship Song of the Year
+N Rachelle Luk; Even Now
+N Mike Janzen; Abounding in Love
+N Jon Slater; Here And Now
+N Andrew Marcus; Take All Of Me
+W Brooke Nicholls; Still
+N Jake Fretz; Here Comes the Kingdom
+W THANK YOU TO OUR GMA CANADA PARTNERS FOR THE 42nd COVENANT AWARDS
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Adult Contemporary Artist of the Year
+N Bev Foster
+W Jordan St.Cyr
+N Barbara Joy
+N Katie Williams
+W Artist(e) francophone de l'annee
+N Timothee Beaulieu
+N CC Harvey
+W LaChapelle Musique
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Childrens Artist of the Year
+N FAC Music / Elevate Kids Choir
+N Q-Town
+W The Springmans
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Country Artist of the Year
+W Stirling John
+N Jeff Catto
+N Yvonne St.Germaine
+N Kevin Pauls
+N Bob Hawkins
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Gospel Artist of the Year
+N Claire Odogbo
+N Michael Manhertz
+N Daniel Ojo
+W K-Anthony
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Indigenous Artist of the Year
+N Yvonne St.Germaine
+W Stirling John
+N Katie Williams
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Instrumental Artist of the Year
+N Norine Gallimore
+N Jonathan Wong
+W Drew Brown / Hymns For The Architect
+N SaxandViolin (Rosemary Siemens and Eli Bennett)
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Pop Artist of the Year
+N Ruthie Larbi
+N CC Harvey
+N Elenee
+W The Color
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Rap Artist of the Year
+W One8tea
+W DJC2
+W Fresh IE
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Rock Artist of the Year
+W Amy Savin
+N Corey Lueck
+W Elias Dummer
+N The 8th Line
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|The Jireh Realty Group Worship Artist of the Year
+W Jason Silver
+N Jennifer Lewin
+N C3 Toronto Worship
+W Jake Fretz
+N Tehillah Worship
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Canadian Christian Song of the Year
+N Song writer(s) Carine Bado; Second Chances
+N Song writer(s) Alysha Kyle; Look To Me
+N Song writer(s) Jason Silver; All Of You (Phil. 2:17-18)
+N Song writer(s) Joshua Leventhal; The Gallows
+N Song writer(s) Stephanie Israelson; Rise Up Canada
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Group of the Year
+N The Chef D Live Music Artist of the Year; Online or In-person
+N Elio Alcindor
+N Jordan St.Cyr
+N Kevin Pauls
+N Rosemary Siemens
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Musical Collaboration of the Year
+N Brian Doerksen and Marika Siewert; Every Dream (God Who Sees)
+N Elio Alcindor and Jennifer Lewin; Praise The Lord
+N Matt LeFait and Chelsea Amber; You Are Peace
+W Jake Fretz and Cynthia Lok; My Home
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Producer of the Year
+N Philip Janz (Hope Seeds by Bev Foster)
+W Robert; Fresh IE
+N Eli Bennett (various projects with Rosemary Siemens)
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Video of the Year
+N Produced by Daniel Ojo; Trust in the Lord (Daniel Ojo)
+N produced by Beacon Hill Productions; Say Amen (One8Tea)
+N Produced by Kim Capiral- Narra Studios; Egypt (Elenee)
+W Produced by Matt Lorenz Productions; First Love (Katie Williams)
+N Produced by Connor Gatten; Daystar (Kevin Pauls)
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Visual Designer of the Year
+N Xavier Fernandes; Perfect Simplicity (Bob Hawkins)
+N Roberta Landreth; Seasons (Barbara Joy)
+W Robert; Fresh IE
+N Katrina Robert; See the Lamb/Be Filled (Sanctus Church Worship)
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Adult Contemporary Song of the Year
+N Song writer(s) Claire Odogbo; New
+N Song writer(s) Bev Foster; Promise of Hope
+N Song writer(s) Jason Silver; Same Love (Phil 2:1-4)
+N Song writer(s) Elenee Young; Consistently
+W Song writer(s) Cynthia Lok; My Home
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Country Song of the Year
+N Song writer(s) Timothée Beaulieu; Le Torrent
+W Song writer(s) Ruth Manning; Almost Home
+N Song writer(s) Trevor Toews; Tailgatin Jesus
+N Song writer(s) Barbara Joy Ft. Sharalee Smith; The Garden
+N Song writer(s) Robert " Fresh IE ' Wilson; Surround Me
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Folk Song of the Year
+N Song writer(s) Bev Foster; Stand With You (feat. Carolyn Arends)
+W Song writer(s) Mike Janzen; The Great Congregation
+N Song writer(s) Joseph Tennant; For Solace
+N Song writer(s) Barbara Joy/ Allison Lynn; My Freedom
+N Song writer(s) Kearstin Pfeifer; Blundstones
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Gospel Song of the Year
+N Song writer(s) Jennifer Lewin; Recover (radio remix)
+N Live; Fresh Anointing
+W Song writer(s) Carine Bado; Found & Crowned
+N Song writer(s) Daniel Ojo; I Will Bless Your Name
+N Song writer(s) Kevin Anthony Fowler & Kevin Winebarger; I Saved it All
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Pop Song of the Year
+N Song writer(s) Elenee Young; Egypt
+N Song writer(s) Damara Melissa; Don't Give Up Now
+N Song writer(s) Jason Silver; Stars (Phil 2:12-16)
+W Song writer(s) Jordan St. Cyr; Rescue
+N Song writer(s) Tuzee; Change is on the Way
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Rap Song of the Year
+N Song writer(s) Teah Bailey & Robert Wilson & Jeff Somers; Say Amen
+W Song writer(s) Tha Gate Keepa; Death To Life
+N Come Holy Spirit Feat Armani Yae - Song writer(s) Robert; Fresh IE
+N Hallelujah Feat Fresh Ie - Song writer(s) Robert; Fresh IE
+N The Ghost - Song writer(s) Robert; Fresh IE
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Rock Song of the Year
+W Song writer(s) Amy Savin; Like Cargo
+N Song writer(s) Corey Lueck; Silver and Gold
+N Song writer(s) Terry Posthumus; You Are Mine (Don't Be Afraid)
+N Song writer(s) Matt Bennett; Start Me Up Again
+N Song writer(s) G.I.Holm; What If It's True
+#source=https://www.chvnradio.com/articles/manitobans-win-big-at-43rd-annual-gma-covenant-awards
+@2023|Seasonal Song of the Year
+N Song writer(s) David Bracken; Taken
+N God is Able - Song writer(s) Robert; Fresh IE
+N Song writer(s) Olivia Whitaker; He Has Made a Way
+W Song writer(s) Jordan St. Cyr; The Wait Is Over
+N Song writer(s) James R. Murray; Away in a Manger (Sweet Jesus)
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Children’s Song of the Year
+N Dan Macaulay; As For Me And My House
+N Rick Colhoun & Russ Smith; Let Your Light
+N Steve Wingfield; My Little One
+N Perry Springman; Happy Beach
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Children’s Album of the Year
+N Perry Springman; Happy Beach
+N Q-Town; Just Getting Started
+N Village On The Rise; Knowing God
+N Laura Woodley Osman; Story Of All Stories
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Country Song of the Year
+N Doug & Marnie Phair; Eternity
+N Dwayne Ferris; Jesus Is My Rock
+N Marquelle Piers; Shout To Heaven
+N Duncan A Hemmerling/Jardeth Hemmerling; What’s In Store
+N Andy Taylor; What’s Life All About
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Folk Song of the Year
+N Jaylene Johnson; Fallin
+N Rachelle Luk; How To Live
+N Ali Matthews; In The Stillness
+N Ursula Pidgeon; Journey
+N Amy Dagenais; Keeping With You
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Folk Album of the Year
+N Minstrel Martin; Bow & Rudder
+N Cindy Morgan; Bows & Arrows
+N Jaylene Johnson; Potter & Clay
+N Stel; Think Aloud
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Gospel Song of the Year
+N Jennifer Budd; Church
+N Sam Martey; Come And See A Man
+N Warren Dean Flandez; Joy! (Feat. Top Line Vocal Collective)
+N Isaac Wilson; Minister Ike
+N Josue Nsiamfumu; Scapegoat
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Gospel Album of the Year
+N Sam Martey; Come And See A Man
+N Cheryl James & Voices Of Worship; Conquerors
+N David  Seida; Everything
+N Ayo Oni; No One Else
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Inspirational Song of the Year
+N Nicole Crisp; All I Need To Know
+N Jody Cross; Grace To You And Peace
+N Jaylene Johnson; Lord Of All
+N West Of Here; On My Knees
+N Camille Parkman; The Least Of These
+N Jon Bauer And Rusty Varenkamp; Where The Sidewalk Ends
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Inspirational Album of the Year
+N Songs Of Worship And Faith; So Shall We Love
+N The Shiyr Poets; Songs For The Journey Volume Two
+N Laura Woodley Osman; Story Of All Stories
+N Sandy Baldwin; Your Perfect Love
+N Cathy A J Hardy; And I Heard The Sound Of Laughter
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Instrumental Song of the Year
+N Melissa Dittrich David; Anna’s Song
+N Ron Fischer; Doxology Healing Song
+N Sean Spicer & Treneta Bowden; Rise Again
+N Gerry Manus; The Potters Clay And The Trials Of Job
+N Sean Spicer; The Promise Part 1
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Instrumental Album of the Year
+N Ron Fischer; All I Want To Do
+N Melissa Dittrich David; Beginnings
+N Pierre Goulart; Jubilee Sounds
+N Jonathan Urie; Lifelines Of Grace
+N Steve Wingfield; Unchanging Grace
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Jazz/Blues Song of the Year
+N Andy Taylor; Long Lonely Road
+N Steve Wingfield; The Covenant
+N Mark Hildebrand; Waiting For The Resurrection
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Pop Song of the Year
+N Andrew Marcus; Constant (Feat. Leeland)
+N Jordan St.Cyr; I Look To Jesus
+N Jon Bauer And Rusty Varenkamp; Say Something
+N Love & The Outcome; The God I Know
+N Jordan Janzen; What I Would Say To You
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Praise & Worship Song of the Year
+N Ayo Oni; Blessed Redeemer
+N Andrew Marcus; Glory To His Name
+N David Leonard; God Who Moves The Mountains
+N Mitchell Borrows Ryan Mcallister; Love Always
+N Brian Doerksen; Scars On His Hands
+N Greg Sykes; We Stand As One
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Praise & Worship Album of the Year
+N Bryan & Katie Torwalt; Champion
+N Hopefulson; Steady
+N Jon Bauer; The Light In Us
+N Vol Ii; The Union
+N The City Harmonic; We Are
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Rap Song of the Year
+N Ezekiel Mcmurtry; 10,000 Angels (Feat. Fresh Ie)
+N Charles Plett (Solitude); Come Alive
+N Landry Kapongo; Living Sacrifice (Fire)
+N Tha Gate Keepa; The Life You Lead
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Rap Album of the Year
+N Jon Corbin; A New Direction
+N Malichi Male; Kam-City
+N Ezekiel Mcmurtry; Mission Accepted
+N One8tea; Reverence
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Rock Song of the Year
+N Mike R Schuster & Fanny J Crosby; Able
+N Mark Steinbrenner; Alive In Us
+N West Of Here; Kingdoms
+N Marcel Preston; Satellite
+N Luke Langman; Unsearchable
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Seasonal Song of the Year
+N Tamara Boyes And Jared Salte; Christ Is Christmas
+N Ali Matthews; Emmanuel
+N Luke Langman; Silent Night
+N Mark Steinbrenner; Star Above
+N Melody Duncan; This Christmas
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Seasonal Album of the Year
+N Tamara Boyes; Christmas Snow
+N The Quintons; Christmas Time
+N Club Church; Club Church Christmas Vol. 1
+N North Langley Community Church/ Cory Alstad; Making Spirits Bright
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Southern Gospel / Country  Album of the Year
+N Three And Company; All About Hymn
+N Torchmen Quartet; Emmanuel God With Us
+N Adel Gutierrez; He Lives
+N Canada’s Double Portion; Looks Like Love
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Urban Song of the Year
+N Melody Duncan; I Love You
+N Derin Bello And Andrew Horrocks; Go Loud
+N Warren Dean Flandez; Never Dim My Light
+W CD/DVD ARTWORK DESIGN
+N Jermaine Wall; A New Direction By Jon Corbin
+N Dave Fretz; Love Like You Do By David Wilkinson
+N Roberta Renee Hansen; Potter & Clay By Jaylene Johnson
+N Christcity; Send Me By Christcity Break The Globe
+N Faye Hall/Roberta Hansen; Songs & Sonnets By Malcolm Guite
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Video of the Year
+N Chelsea Amber; Someone’s Precious Girl
+N Kevin Pauls; The Spirit Of Christmas With Kevin Pauls & Friends
+N The Color; What I Would Say To You
+N Andrew Marcus; You Are With Me
+N All Flaws In Progress; She Sings
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Collaboration of the Year
+N The Arctic; Diversity
+N Andrew Marcus; Good To Me
+N Rachelle Luk & Drew Brown; How To Live
+N Mike R Schuster & Jennifer Jade Kerr; Nobody Loves Me Like You
+N Ali Matthews & Tim Neufeld; Story
+N Q-Town featuring Carolyn Arends; We Are Not Alone
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Producer of the Year
+N Andrew Horrocks
+N Fraser Campbell
+N Drew Brown
+N Jonathan Kerr
+N Roy Salmond
+#source=https://gospelmusic.org/news/news-gma-canada-the-world-vision-artist-collective-are-pleased-to-present-the-nominations-for-the-38th-annual-covenant-awards
+@2016|Song of the Year
+N David Leonard; God Who Moves The Mountains
+N Steve Augustine; Running With Giants
+N Andrew Marcus; You Are With Me

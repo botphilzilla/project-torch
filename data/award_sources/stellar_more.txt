@@ -1,0 +1,1116 @@
+#show=Stellar Award
+# Every other category on the pages behind the Dec 21 research, read straight from each page (Dec 22). Radio, film, book and podcast categories left out.
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Song of the Year
+N Impossible ft. James Fortune; Pastor Mike Jr.
+N Kingdom (feat. Naomi Raine & Chandler Moore); Kirk Franklin
+N Jay & Jacob Poole; Tribl Records / Fo Yo Soul Recordings / RCA Inspiration
+N New; Tye Tribbett
+N Positive; Erica Campbell
+N When I Pray; Dominique Jones & Dewitt Jones
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Albertina Walker Female Artist of the Year
+N Maranda Curtis; Die To Live
+N Tamela Mann; Overcomer Deluxe
+N Tasha Cobbs Leonard; Hymns
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Duo/Chorus Group of the Year
+N The Group Fire; Heal the Land
+N Tim Bowman Jr. & Faith City Music; Welcome to Faith City
+N Travis Greene & Forward City; Tent Revival
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|New Artist of the Year
+N Courtney Franklin; Heal Us
+N Pastor Nell; It's My Time
+N The Hawkins Boys; Vanquish
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Album of the Year
+N All Things New; Tye Tribbett
+N Imprint; Zacardi Cortez
+N Kingdom Book One; Maverick City Music x Kirk Franklin
+N Overcomer Deluxe; Tamela Mann
+N Winning; Pastor Mike Jr.
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Choir of the Year
+N Bishop S.Y. Younger feat. Sounds of the Ramp; Rampology Vol. 1
+N Demetrius West & Jesus Promoters; Old Fellowship Hour
+N Vincent Bohanan & SOV; A Choir Christmas
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Producer of the Year
+N James Fortune & David Outing; My Life
+N Rodney Andre Turner; Jr. & Michael McClure Jr.
+N Tony Brown; Jonathan Jay
+N Travis Greene; Matthew Edwards
+N Tye Tribbett; All Things New
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Contemporary Duo/Chorus Group of the Year
+N Tennessee State University Marching Band; Kierra Sheard Kelly
+N The Group Fire; Heal the Land
+N Travis Greene & Forward City; Tent Revival
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Contemporary Male Artist of the Year
+N Brian Courtney Wilson; Transitions
+N James Fortune; My Life
+N Tye Tribbett; All Things New
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Traditional Male Artist of the Year
+N Bishop S.Y. Younger; Rampology Vol. 1
+N Brent Jones; Nothing Else Matters (INSTEAD OF COMPLAINING
+N JJ Hairston; Believe Again
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Contemporary Female Artist of the Year
+N CeCe Winans; Believe For it
+N Maranda Curtis; Die to Live
+N Tamela Mann; Overcomer Deluxe
+N Tasha Cobbs Leonard; Hymns
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Contemporary Album of the Year
+N All Things New; Tye Tribbett
+N Kingdom Book One; Maverick City Music x Kirk Franklin
+N Overcomer Deluxe; Tamela Mann
+N Winning; Pastor Mike Jr.
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Traditional Album of the Year
+N Believe Again; JJ Hairston
+N Imprint; Zacardi Cortez
+N Nothing Else Matters (INSTEAD OF COMPLAINING; PRAISE HIM)
+N Rampology Vol. 1 (Live); Bishop S.Y. Younger feat. Sounds of the Ramp
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Urban/Inspirational Single or Performance of the Year
+N Bless Me; Maverick City Music x Kirk Franklin
+N Get Up; Tye Tribbett
+N Impossible ft. James Fortune; Pastor Mike Jr.
+N The Better Benediction ft. Zacardi Cortez; Gene Moore
+N When I Pray; DOE
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Music Video of the Year
+N Goodness of God; C'mon Creative
+N Jesus (feat. Le'Andria Johnson); Joshua Freeman and Tim Bowman Jr.
+N Mr. McClure; Michael McClure
+N Positive; James Earl
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Special Event Album of the Year
+N Christmas at Our House; Teddy & Tina Campbell
+N Kingdom Business: Season 1 Soundtrack; Kingdom Business Cast
+N T.D. Jakes Presents; Finally Loosed
+N The Urban Hymnal; Tennessee State University Marching Band
+N The Baptist & Dubba-AA; Tennessee State University
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Rap/Hip Hop Gospel Album of the Year
+N As I Am; 1K Phew
+N Church Clothes 4; Lecrae
+N He’s Been Good; Miz Tiffany
+N Us Against the World; God Over Money
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Youth Project of the Year
+N Alana Inez; Minor in a Major World
+N Alphonso (A.J.) Evans Jr.; Not 2 Young
+N AMG Kidz; Sunday School
+N Walt Whitman & The Soul Children of Chicago; Still Standing
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Quartet of the Year
+N Keith; Wonderboy
+N The Christian Brothers; He ReWrote My Story
+N The Hawkins Boys; Vanquish
+N The Williams Singers; Quartagious (Deluxe Edition)
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Recorded Music Packaging of the Year
+N All Things New; Mike McKesey & Trent Nicholson
+N Clarity; Tyler Simien
+N Overcomer Deluxe; Keston McKinnon
+N Worship & Justice; Tim Parker
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Praise and Worship Album of the Year
+N Die To Live; Maranda Curtis
+N Hymns; Tasha Cobbs Leonard
+N Morning Songs; Dulaneyland Music
+N The Invitation; Isabel Davis
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Praise and Worship Song of the Year
+N I Still Have You; Smokie Norful
+N I Will Rejoice; Isabel Davis
+N The Moment; Tasha Cobbs Leonard
+N You've Been Good To Me; Zacardi Cortez
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Rap/Hip Hop Song of the Year
+N Any Attack; Lecrae + 1K Phew
+N Blak Sheep; Pastor Mike Jr.
+N He’s Been Good; Miz Tiffany
+N Jireh (My Provider) ft. Lecrae + HappiMusic; Limoblaze
+N New; Tye Tribbett
+N GOSPEL RADIO OF THE YEAR NOMINEES
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|James Cleveland Lifetime Achievement Award
+N Rev. Milton Biggham
+#source=https://www.hfpmusiccity.com/post/the-2023-stellar-gospel-music-awards-highlights-full-winner-s-list
+@2023|Thomas a. Dorsey most notable achievement award
+N Dr. Bobby Jones
+#source=https://www.godkulture.global/2023-stellar-awards-nominees-announced/
+@2023|Song of the Year
+N Impossible; Pastor Mike Jr.
+#source=https://www.godkulture.global/2023-stellar-awards-nominees-announced/
+@2023|Special Event Album of the Year
+N Bishop T.D. Jakes; Nominee for Special Event Album of the Year
+#source=https://www.godkulture.global/2023-stellar-awards-nominees-announced/
+@2023|Rap/Hip Hop Song of the Year
+N Major Market f the Year
+N WPZE Praise 102.5; Atlanta
+N WPZS 100.9; Charlotte
+N WGRB 1390AM; Chicago
+N WMBM AM 1490; Miami-Ft. Lauderdale
+#source=https://www.gmusicplus.com/36th-stellar-gospel-music-awards-2021-nominees-revealed/
+@2021|Song of the Year
+N All in His Plan; PJ Morton Ft. Le’Andria Johnson & Mary Mary
+N Man of Your Word; Jonathan Jay
+N Movin’ On; Jonathan McReynolds & Mali Music
+N Nobody Like Jesus; James Fortune ft. Lisa Knowles Smith
+N Something Has to Break (Live); Kierra Sheard ft. Tasha Cobbs Leonard
+#source=https://www.gmusicplus.com/36th-stellar-gospel-music-awards-2021-nominees-revealed/
+@2021|New Artist of the Year
+N Jonathan Traylor; The Unknown
+N Juan & Lisa Winans; It Belongs to Me
+N Melvin Crispell III; I’ve Got A Testimony
+N Rich Tolbert Jr.; Never Be Defeated
+#source=https://www.gmusicplus.com/36th-stellar-gospel-music-awards-2021-nominees-revealed/
+@2021|Album of the Year
+N Big: Freedom Sessions; Pastor Mike Jr.
+N Changing Your Story; Jekalyn Carr
+N Kierra; Kierra Sheard
+N Maverick City Music Vol 3 Part 1; Maverick City Music
+N People; Jonathan McReynolds
+#source=https://www.gmusicplus.com/36th-stellar-gospel-music-awards-2021-nominees-revealed/
+@2021|Choir of the Year
+N Chicago Mass Choir; My Soul Says Yes
+N Jonathan Nelson; The Reunion
+N Rev. Luther Barnes & The Restoration Worship Center Choir; Look to the Hills
+N Ricky Dillard; Choirmaster
+#source=https://www.gmusicplus.com/36th-stellar-gospel-music-awards-2021-nominees-revealed/
+@2021|Rap/Hip Hop Gospel Album of the Year
+N Big: Freedom Sessions; Pastor Mike Jr.
+N DayBreak; Flame
+N His Glory Alone; KB
+N The Book of Mali; Mali Music
+N Tags
+N Stellar Gospel Music Awards
+N Facebook
+N X
+N Pinterest
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Song of the Year
+N David Bloom; Cortez Vaughn
+N Travis Greene; You Waited
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Duo/Chorus Group of the Year
+N Deitrick Haddon & Hill City Worship Camp; Deitrick Haddon & Hill City Worship Camp
+N James Fortune & FIYA; Dear Future Me
+N The Williams Brothers; Timeless
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|New Artist of the Year
+N Dr. F. James Clark Presents the NextGeneration Choir; Sure. Focused. Centered
+N Gene Moore; The Future
+N Koryn Hawthorne; Koryn Hawthorne EP
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Album of the Year
+N A Long Way from Sunday; Anthony Brown & group therAPy
+N You Deserve It; JJ Hairston & Youthful Praise
+N Heart. Passion. Pursuit; Tasha Cobbs Leonard
+N Crossover Live in Music City; Travis Greene
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Choir of the Year
+N Ricky Dillard & New G; 10
+N The Miami Mass Choir; The Miami Mass Choir Live: At The Adrienne Arsht Center
+N Vincent Bohanan & The Sound of Victory Fellowship Choir; We Win
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Producer of the Year
+N Deitrick Haddon; Marcus Hodge & Gina Miller
+N Kenneth Leonard & Natasha Leonard; Heart. Passion. Pursuit (Tasha Cobbs Leonard)
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Contemporary Duo/Chorus Group of the Year
+N Deitrick Haddon & Hill City Worship Camp; Deitrick Haddon & Hill City Worship Camp
+N James Fortune & FIYA; Dear Future Me
+N The Showers; The Journey
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Traditional Duo/Chorus Group of the Year
+N Gods Posse; The Kind of God We Serve
+N The Williams Brothers; Timeless
+N The Williams Singers; In Real Time
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Contemporary Male Artist of the Year
+N Anthony Brown; A Long Way from Sunday
+N Deitrick Haddon; Deitrick Haddon & Hill City Worship Camp
+N JJ Hairston; You Deserve It
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Traditional Male Artist of the Year
+N Bishop Paul S. Morton; Legacy Live In New Orleans
+N Rance Allen; Live from San Francisco
+N Ricky Dillard; 10
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Contemporary Female Artist of the Year
+N Isabel Davis; The Call
+N Koryn Hawthorne; Koryn Hawthorne EP
+N Lucinda Moore; Walking In My Favor
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Traditional Female Artist of the Year
+N Anita Wilson; Sunday Song
+N Le’Andria Johnson; Bigger Than Me
+N Tina Campbell; It’s Still Personal
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Contemporary Album of the Year
+N A Long Way from Sunday; Anthony Brown & group therAPy
+N Deitrick Haddon & Hill City Worship Camp; Deitrick Haddon & Hill City Worship Camp
+N Heart. Passion. Pursuit; Tasha Cobbs Leonard
+N Crossover Live in Music City; Travis Greene
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Traditional Album of the Year
+N I Got Out; Bryan Popin
+N Let Them Fall in Love; CeCe Winans
+N Close; Marvin Sapp
+N 10; Ricky Dillard & New G
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Urban/Inspirational Single or Performance of the Year
+N Trust in You; Anthony Brown & group therAPy
+N You Deserve It; JJ Hairston & Youthful Praise
+N I’m Getting Ready; Tasha Cobbs Leonard ft. Nicki Minaj
+N You Waited; Travis Greene
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Music Video of the Year
+N Byron Purnell; You
+N Terrance Crawley; I’ve Seen Him Work
+N Terrance Crowley and Ted Winn; Grateful
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Traditional Choir of the Year
+N Bishop Paul S. Morton; Legacy Live in New Orleans
+N Charles Butler & Trinity; The Blood Experience
+N Ricky Dillard & New G; 10
+N Vincent Bohanan & The Sound of Victory Fellowship Choir; We Win
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Contemporary Choir of the Year
+N Dr. F. James Clark Presents the NextGeneration Choir; Sure. Focused. Centered
+N GEI; Bishop J. Drew Sheard Presents: GEI LIVE
+N The Miami Mass Choir; The Miami Mass Choir Live: At The Adrienne Arsht Center
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Instrumental Album of the Year
+N Ben Tankard; CanTANKerous
+N Daniel Weatherspoon; The Langley Park Project
+N Tim Bowman; Into the Blue
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Special Event Album of the Year
+N A Kenny Lattimore Christmas; Kenny Lattimore
+N Greenleaf Soundtrack Season 2; Various Artists
+N Legacy Live in New Orleans; Bishop Paul S. Morton
+N Live from San Francisco; The Rance Allen Group
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Rap/Hip Hop Gospel Album of the Year
+N Crowns & Crosses; Bizzle
+N Greatness; Canton Jones
+N Reflection; Derek Minor
+N The Waiting Room; Trip Lee
+N 2017; 2018
+N 33rd Annual Stellar Gospel Music Award Nominees
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Youth Project of the Year
+N Kelontae Gavin; Higher
+N Pure N Heart; Change the World
+N The Children Speak; Gibbs Ave
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Quartet of the Year
+N Men of Gods Heart; Men of Gods Heart
+N The Group Fire; Join the Praise Party
+N The Williams Singers; In Real Time
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Recorded Music Packaging of the Year
+N Tim Parker; Close (Marvin Sapp)
+#source=https://www.gmusicplus.com/33rd-annual-stellar-awards-2018-full-list-nominees/
+@2018|Praise and Worship Album of the Year
+N Crossover Live in Music City; Travis Greene
+N Heart. Passion. Pursuit; Tasha Cobbs Leonard
+N Sounds of Revival II: Deeper; William McDowell
+N You Deserve It; JJ Hairston & Youthful Praise
+N GOSPEL RADIO OF THE YEAR NOMINEES
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Artist of the Year
+N Music Group/ Sony
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Song of the Year
+N Charles Jenkins; Awesome
+N Tina Campbell; Erica Campbell & Warryn Campbell
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Group/Duo of the Year
+N Donald Lawrence & Company; YRM (Your Righteous Mind)
+N Music Group/ Sony
+N Forever Jones; Musical Revival
+N James Fortune & FIYA; Identity
+W Mary Mary; Go Get It
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|New Artist of the Year
+N Charles Jenkins & Fellowship Chicago; The Best Of Both Worlds
+N Cheneta Jones; Transformed
+N Isaac Carree; Uncommon Me
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Choir of the Year
+N James Hall Worship & Praise; Trip Down Memory Lane
+N Jj Hairston & Youthful Praise; After This
+N Richard Smallwood With Vision; Promises
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Producer of the Year
+N Donald Lawrence; YRM (Your Righteous Mind)
+N Fred Hammond; God
+N Isaac Carree; Eric Dawkins
+N Agency/Door 6 Entertainment
+N Warryn Campbell; Go Get It
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Contemporary Group/Duo of the Year
+N Donald Lawrence & Company; YRM (Your Righteous Mind)
+N Music Group/ Sony
+N Forever Jones; Musical Revival
+N James Fortune & FIYA; Identity
+W Mary Mary; Go Get It
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Traditional Group/Duo of the Year
+N Angela Spivey & Greater Blessings Praise Team; He Keeps His Promise
+N Luther Barnes & The Sunset Jubilaires; Another Level
+W The Williams Brothers; Live At The Hard Rock
+N Tim Rogers & The Fellas; Real
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Contemporary Male of the Year
+W Fred Hammond; God
+W Isaac Carree; Uncommon Me
+N Smokie Norful; Once In A Lifetime
+N Zacardi Cortez; Zacardi Cortez: The Introduction
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Traditional Male of the Year
+N Andrae Crouch; The Journey
+W Jason Nelson; Shifting The Atmosphere
+W Marvin Sapp; IWin
+N William McDowell; Arise
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Contemporary Female of the Year
+N Anita Wilson; Worship Soul
+N Dorinda Clark Cole; I Survived
+W Kierra Sheard; Free
+W Le’Andria Johnson; The Awakening Of Le’Andria Johnson
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Traditional Female of the Year
+N Angela Spivey; He Keeps His Promise
+N Norwood; God’s Been Just That Good
+N Murdock; Live: The Journey
+W Vanessa Bell Armstrong; Timeless
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Contemporary Album of the Year
+N Donald Lawrence & Company; YRM (Your Righteous Mind)
+N Dorinda Clark Cole; I Survived
+N Fred Hammond; God
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Traditional Album of the Year
+N Andrae Crouch; The Journey
+N Byron Cage; Memoirs Of A Worshipper
+N Charles Jenkins & Fellowship Chicago; The Best Of Both Worlds
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Urban/Inspirational Single or Performance of the Year
+N Anita Wilson; Speechless -Worship Soul
+N Fred Hammond; I Feel Good
+N Isaac Carree; In The Middle
+N Music Video of the Year; Short Format
+N Darren Grant; Go Get It
+N Daven Baptiste; In The Middle
+N Jamaal Banks; Lead Us To Truth
+N Steve Huffman; I’m At Peace
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Traditional Choir of the Year
+N Bill Winston & LivingWord, Bill Winston Presents LivingWord; Released
+N James Hall Worship & Praise; Trip Down Memory Lane
+N Richard Smallwood With Vision; Promises
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Special Event Album of the Year
+N Deitrick Haddon; Anthology: The Writer & His Music
+N James Fortune & FIYA; The James Fortune & FIYA
+N Smokie Norful; Once In A Lifetime
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Rap/Hip Hop Gospel Album of the Year
+N Flame; The 6th
+N Json; Growing Pains
+N Trip Lee; The Good Life
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Childrens Project of the Year
+W Anointed By God; Anointed By God
+N Kingdom Kids Worldwide; Kingdom Kids Worldwide
+N Nyasia; Take Off
+N Pure-N-Heart Kids; Pure-N-Heart Kids: Live Praise And Worship Experience
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Quartet of the Year
+N Luther Barnes & The Sunset Jubilaires; Another Level
+N The Clark Brothers; It’s In Your Hands
+N Tim Rogers & The Fellas; Real
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Recorded Music Packaging of the Year
+N Charles Jenkins; The Best Of Both Worlds
+N Daniel Joel Ortiz; The Journey
+N Denise Trotman; God
+N Fusako Chubachi; Go Get It
+#source=https://rootmagazineonline.com/featured-content/28th-annual-stellar-award-winners/
+@2013|Praise and Worship Album of the Year
+N Anita Wilson; Worship Soul
+N Byron Cage; Memoirs Of A Worshipper
+N William McDowell; Arise
+N 28th Annual Stellar Award  s
+N Charles Jenkins
+N Marvin Sapp
+N Root Magazine
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Song of the Year
+N Big; Michael McClure
+N Deliver Me (This Is My Exodus); Donald Lawrence
+N Love Theory; Kirk Franklin
+N This Is A Move (Live); Tasha Cobbs Leonard
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Duo/Chorus Group of the Year
+N Fresh Start Worship; Have it All
+N Kurt Carr & The Kurt Carr Singers; Bless Somebody Else
+N The Group Fire; Again
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|New Artist of the Year
+N Fresh Start Worship; Have it All
+N Jerard & Jovaun; What A Beautiful Name
+N Kim Person; The Journey
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Album of the Year
+N Goshen; Donald Lawrence presents the Tri-City Singers
+N Miracle Worker; JJ Hairston
+N Long Live Love; Kirk Franklin
+N Heart. Passion. Pursuit. (Live at Passion City Church); Tasha Cobbs Leonard
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Choir of the Year
+N Bishop Paul S. Morton & The Full Gospel Ministry of Worship; A Month of Sundays
+N JJ Hairston; Miracle Worker
+N John P. Kee; I Made It Out
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Producer of the Year
+N Donald Lawrence; Phil Thornton
+N John P. Kee; I Made It Out
+N Kirk Franklin; Ronald Hill & Phil Thornton
+N Tasha Cobbs Leonard; Kenneth Leonard
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Contemporary Duo/Chorus Group of the Year
+N Fresh Start Worship; Have it All
+N Jerard & Jovaun; What A Beautiful Name
+N The Group Fire; Again
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Traditional Duo/Chorus Group of the Year
+N D. Morton and Gifted; Declaration
+N Renee Spearman ft. Hezekiah Walker & Dr. Holly Carter; I Love Him
+N The True Believers; Back to The Roots
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Contemporary Male Artist of the Year
+N Donald Lawrence; Goshen
+N Todd Dulaney; To Africa With Love
+N William Murphy; Settle Here
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Traditional Male Artist of the Year
+N Bishop Paul S. Morton; A Month of Sundays
+N Earl Bynum; This Song is For You
+N Kurt Carr; Bless Somebody Else
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Contemporary Female Artist of the Year
+N Casey J; The Gathering
+N Kierra Sheard; Don’t Judge Me
+N Kim Person; The Journey
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Traditional Female Artist of the Year
+N Christina Bell; For Your Glory
+N Jekalyn Carr; I See Miracles
+N Maranda Curtis; I’m All In
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Contemporary Album of the Year
+N Goshen; Donald Lawrence presents the Tri-City Singers
+N Miracle Worker; JJ Hairston
+N Long Live Love; Kirk Franklin
+N Heart. Passion. Pursuit. (Live at Passion City Church); Tasha Cobbs Leonard
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Traditional Album of the Year
+N A Month of Sundays; Bishop Paul S. Morton & The Full Gospel Ministry of WorshipTehillah/Integrity Music/Tyscot
+N I Made It Out; John P. Kee
+N Bless Somebody Else; Kurt Carr
+N The Tommies Reunion; The Tommies Reunion
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Urban/Inspirational Single or Performance of the Year
+N Blessings on Blessings; Anthony Brown & group therAPy
+N Deliver Me (This Is My Exodus); Donald Lawrence presents the Tri-City Singers
+N Love Theory; Kirk Franklin
+N Big; Pastor Mike Jr.
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Music Video of the Year
+N Big; Johny Zotic
+N I See Miracles; Kauwaune Burton
+N Love Theory; Matt DeLisi
+N Miracle Worker feat. Rich Tolbert Jr.; Gary Saunders
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Traditional Choir of the Year
+N Bishop Paul S. Morton & The Full Gospel Ministry of Worship; A Month of Sundays
+N Dr. Alyn E. Waller Presents Zak Williams and 1/Akord; The Next Chapter
+N The Tommies Reunion; The Tommies Reunion
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Contemporary Choir of the Year
+N JJ Hairston; Miracle Worker
+N Joshua’s Troop; Another Chance
+N Vincent Bohanan & The Sound of Victory Fellowship Choir; Road to 5
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Instrumental Album of the Year
+N My Inspiration Vol. 2; Marcus Anderson
+N Music Book Volume III; Magnificent
+N Rise!; Ben Tankard
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Special Event Album of the Year
+N A Month of Sundays; Bishop Paul S. Morton & The Full Gospel Ministry of Worship
+N A Motown Gospel Christmas; Various Artists
+N Greenleaf: Season 3 (Music from The Original TV Series); Various Artists
+N Maranda Presents A Holy Christmas; Maranda Curtis
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Rap/Hip Hop Gospel Album of the Year
+N Ghost; Canton Jones
+N Live Free; Pastor Mike Jr.
+N Love Letter One; Reggie Rocc
+N Nothings Too Hard; Lawrence Hancock
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Youth Project of the Year
+N Dy’Jah; Save Me
+N Jada Redmond; My Season
+N New York Fellowship Children’s Choir; God is the Greatest
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Quartet of the Year
+N D. Morton and Gifted; Declaration
+N Pastor Rodney Mills and The Virginia Aires; Drugs (Are a Trick of The Enemy)
+N The William Singers; Giants
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Recorded Music Packaging of the Year
+N Bless Somebody Else; Derek Blanks
+N Maranda Presents A Holy Christmas; Tyair Long
+N Miracle Worker; Lerico Britton
+N To Africa With Love; Jaiyde Simone
+#source=https://mygospelhighway11.com/stellar-gospel-music-awards-2020-nominees-announced/
+@2020|Praise and Worship Album of the Year
+N A Month of Sundays; Bishop Paul S. Morton & The Full Gospel Ministry of Worship
+N Miracle Worker; JJ Hairston
+N Heart. Passion. Pursuit. (Live at Passion City Church); Tasha Cobbs Leonard
+N Settle Here; William Murphy
+N GOSPEL RADIO OF THE YEAR NOMINEES
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Group/Duo of the Year
+N ANTHONY BROWN & GROUP THERAPY; ANTHONY BROWN & GROUP THERAPY
+N FRED HAMMOND UNITED TENORS; UNITED TENORS HAMMOND HOLLISTER ROBERSON WILSON
+N ISRAEL AND NEW BREED; JESUS AT THE CENTER
+N JOHN P. KEE AND NEW LIFE; LIFE & FAVOR
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|New Artist of the Year
+N ALEXIS SPIGHT; L.O.L. (LIVING OUT LOUD)
+N ANTHONY BROWN & GROUP THERAPY; ANTHONY BROWN & GROUP THERAPY
+N JEKALYN CARR; GREATER IS COMING
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Album of the Year
+N ANTHONY BROWN & GROUP THERAPY; ANTHONY BROWN & GROUP THERAPY
+N TASHA COBBS; GRACE
+N TYE TRIBBETT; GREATER THAN
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Choir of the Year
+N EARL BYNUM & THE MOUNT UNITY CHOIR; BISHOP K.W. BROWN PRESENTS EARL BYNUM & THE MOUNT UNITY CHOIR
+N SHEKINAH GLORY MINISTRY; SURRENDER
+N THE FULL GOSPEL BAPTIST CHURCH FELLOWSHIP MINISTRY OF WORSHIP; ONE SOUND
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Producer of the Year
+N JUSTIN SAVAGE; ANTHONY BROWN & GROUP THERAPY
+N FRED HAMMOND & DEREK; DC
+N MYRON BUTLER & KIRK FRANKLIN; BEST DAYS
+N TYE TRIBBETT & BRANDON JONES; GREATER THAN
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Contemporary Group/Duo of the Year
+N ANTHONY BROWN & GROUP THERAPY; ANTHONY BROWN & GROUP THERAPY
+N FRED HAMMOND UNITED TENORS; UNITED TENORS HAMMOND HOLLISTER ROBERSON WILSON
+N ISRAEL AND NEW BREED; JESUS AT THE CENTER
+N VINCENT THARPE & KENOSIS; LIVE IN MEMPHIS
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Traditional Group/Duo of the Year
+N JOHN P. KEE AND NEW LIFE; LIFE & FAVOR
+N KURT CARR & THE KURT CARR SINGERS; BLESS THIS HOUSE
+N THE GOSPEL LEGENDS; PIECES OF LIFE
+N THE RANCE ALLEN GROUP; AMAZING GRACE
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Contemporary Male Artist of the Year
+N FRED HAMMOND; UNITED TENORS HAMMOND HOLLISTER ROBERSON WILSON
+N TYE TRIBBETT; GREATER THAN
+N VASHAWN MITCHELL; CREATED4THIS
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Traditional Male Artist of the Year
+N BISHOP PAUL S. MORTON; BEST DAYS YET
+N RANCE ALLEN; AMAZING GRACE
+N WILLIAM MURPHY; GOD CHASER
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Contemporary Female Artist of the Year
+N ALEXIS SPIGHT; L.O.L. (LIVING OUT LOUD)
+N LE’ANDRIA JOHNSON; THE EXPERIENCE
+N VICKI YOHE; FREE WORSHIPPER
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Traditional Female Artist of the Year
+N JEKALYN CARR; GREATER IS COMING
+N SHIRLEY CAESAR; GOOD GOD
+N TWINKIE CLARK; TWINKIE CLARK LIVE & UNPLUGGED
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Contemporary Album of the Year
+N ANTHONY BROWN & GROUP THERAPY; ANTHONY BROWN & GROUP THERAPY
+N FRED HAMMOND UNITED TENORS; UNITED TENORS HAMMOND HOLLISTER ROBERSON WILSON
+N TYE TRIBBETT; GREATER THAN
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Traditional Album of the Year
+N BISHOP PAUL S. MORTON; BEST DAYS YET
+N HEZEKIAH WALKER; AZUSA: THE NEXT GENERATION
+N JOHN P. KEE; LIFE & FAVOR
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Urban/Inspirational Single or Performance of the Year
+N ANTHONY BROWN & GROUP THERAPY; TESTIMONY
+N FRED HAMMOND UNITED TENORS; HERE IN OUR PRAISE
+N TYE TRIBBETT; IF HE DID IT BEFORE…SAME GOD
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Music Video of the Year
+N PAJAM; GOD’S GOT IT
+N BOBBY YAN; TURNING AROUND FOR ME
+N RUSSELL HALL; JESUS AT THE CENTER
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Traditional Choir of the Year
+N JOHN P. KEE; LIFE & FAVOR
+N SHEKINAH GLORY MINISTRY; SURRENDER
+N THE FULL GOSPEL BAPTIST CHURCH FELLOWSHIP MINISTRY OF WORSHIP; ONE SOUND
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Contemporary Choir of the Year
+N DEXTER WALKER & ZION MOVEMENT; GREATER THAN BEFORE
+N HART RAMSEY & THE NCC FAMILY CHOIR; NEXT NOW!
+N LARRY CALLAHAN & SELECTED OF GOD; THE EVOLUTION II
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Special Event Album of the Year
+N THE RANCE ALLEN GROUP; AMAZING GRACE
+N TWINKIE CLARK; TWINKIE CLARK LIVE & UNPLUGGED
+N VARIOUS ARTISTS; WOW GOSPEL 2013
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Rap/Hip Hop Gospel Album of the Year
+N BIZZLE; THE GOOD FIGHT
+N DEREK MINOR; MINORVILLE
+N THI’SL; FREE FROM THE TRAP
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Childrens Project of the Year
+N JEKALYN CARR; GREATER IS COMING
+N KSE SUNSHINE BAND; KSE SUNSHINE BAND
+N NYASIA; SHOOTING STAR EP
+N PURE-N-HEART; ALPHAEUS ANDERSON PRESENTS THE BEST OF PURE-N-HEART KIDS & TEENS 10 YEARS & INTRODUCING PURE-N-HEART MOVEMENT
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Fan Favorite Quartet of the Year
+N DOC MCKENZIE & THE HI-LITES; BLESSED
+N THE MIGHTY GOSPEL WARRIORS; A WARRIORS JOURNEY CONTINUE
+N THE GOSPEL LEGENDS; PIECES OF LIFE
+N THE MIGHTY CLOUDS OF JOY; ALL THAT I AM
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Recorded Music Packaging of the Year
+N MELANIE SCOTT Q CREATIVE DESIGNS; ANTHONY BROWN & GROUP THERAPY
+N KELVIN CHAPPELL & BENITA BELLAMY; BISHOP K.W. BROWN PRESENTS EARL BYNUM & THE MOUNT UNITY CHOIR
+N BJ SHORES; GREATER THAN
+#source=https://gospelflava.com/v2/stellar-awards-nominees-announced/
+@2014|Praise and Worship Album of the Year
+N ISRAEL AND NEW BREED; JESUS AT THE CENTER
+N TASHA COBBS; GRACE
+N TYE TRIBBETT; GREATER THAN
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Group/Duo of the Year
+N Myron Butler & Levi
+N Livre’
+N Virtue
+N Bryan Andrew Wilson ft. Roderick & Grace
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|New Artist of the Year
+N Bri Babineaux
+N Enon Tabernacle
+N Livre’
+N Deborah Joy Winans
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Album of the Year
+N A Worshipper’s Heart by Todd Dulaney
+N Losing My Religion by Kirk Franklin
+N The Hill by Travis Greene
+N One Way by Tamela Mann
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Choir of the Year
+N Charles Butler & Trinity
+N Chicago Mass Choir
+N Enon Tabernacle
+N Hezekiah Walker (Azusa; The Next Generation)
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Producer of the Year
+N Kirk Franklin; Ron Hill
+N Geo Bivins; Travis Greene & Victor Navejar (The Hill)
+N Myron Butler; Tamela Mann
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Contemporary Group/Duo of the Year
+N Myron Butler & Levi
+N GI
+N Livre’
+N Virtue
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Contemporary Male Artist of the Year
+N Charles Jenkins
+N Jonathan McReynolds
+N Hezekiah Walker
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Traditional Male Artist of the Year
+N Luther Barnes
+N Fred Hammond
+N Bryan Andrew Wilson
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Contemporary Female Artist of the Year
+N Bri Babineaux
+N Latice Crawford
+N Janice Gaines
+N Tiff Joy
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Traditional Female Artist of the Year
+N Lemmie Battles
+N Shirley Caesar
+N Jekalyn Carr
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Contemporary Album of the Year
+N A Worshipper’s Heart by Todd Dulaney
+N Losing My Religion by Kirk Franklin
+N The Hill by Travis Greene
+N Masterpiece by Deitrick Haddon
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Traditional Album of the Year
+N Fill This House by Shirley Caesar
+N We Give You Praise by Chicago Mass Choir
+N Worship Journal Live by Fred Hammond
+N One Way by Tamela Mann
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Urban/Inspirational Single/Performance of the Year
+N Todd Dulaney; The Anthem
+N JJ Hairston & Youthful Praise; You Deserve It
+N Tamela Mann; God Provides
+N Hazekiah Walker; Better
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Music Video of the Year
+N Wanna Be Happy; Kirk Franklin (Rock Jacobs)
+N Travis Greene (Will Thomas of Space Cherry Films; Intentional
+N Jonathan McReynolds (Derek Blanks); The Way That You Love Me
+N Hezekiah Walker (Mark Clement); Better
+#source=https://godoctoratego.newswire.com/news/the-2017-stellar-awards-announces-the-list-of-nominees
+@2017|Hip-Hop Album of the Year
+N Surrender by Bizzle
+N It’s Complicated by Da’Truth
+N The Glory Album by Christon Gray
+N I Am Justice by Canton Jones
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Song of the Year
+N Deliver Me (This Is My Exodus) Donald Lawrence & William Stokes; Marshon Lewis
+N This Is A Move; (Live) Tasha Cobbs Leonard & Tony Brown
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Duo/Chorus of the Year
+W The Walls Group
+N Fresh Start Worship
+N The Group Fire
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Album of the Year
+N Heart. Passion. Pursuit.; Tasha Cobbs Leonard
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Producer of the Year
+N Long Live Love Kirk Franklin; Ronald Hill & Phil Thornton
+N Goshen; Donald Lawrence
+N I Made It Out; John P Kee
+N Settle Here; Tasha Cobbs Leonard
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Contemporary Duo/Chorus of the Year
+W Kurt Carr & The Kurt Carr Singers
+N D. Morton and Gifted
+N Renee Spearman ft. Hezekiah Walker & Dr. Holly Carter
+N The True Believers
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Traditional Male Artist of the Year
+N Christina Bell
+N Jekalyn Carr
+N Maranda Curtis
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Contemporary Female Artist of the Year
+N Le'Andria Johnson
+N Koryn Hawthorne
+N Benita Jones
+N Tori Kelly
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Traditional Female Artist of the Year
+N Tammi Haddon
+N Shana Wilson-Williams
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Traditional Duo/Chorus of the Year
+W Keith Wonderboy Johnson
+N Gospel Legends
+N Jarrell Smalls & Company
+N Nu Tradition
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Quartet of the Year
+N Keith Wonderboy Johnson
+N Gospel Legends
+N Jarrell Smalls & Company
+N The Wardlaw Brothers
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Urban/Inspirational single performance of the Year
+W Deliver Me; This Is My Exodus Donald Lawrence presents the Tri-City Singers
+N Blessings on Blessings; Anthony Brown & group therAPy
+N Love Theory; Kirk Franklin
+N Big; Pastor Mike Jr.
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Music Video of the Year
+N I See Miracles - Kauwaune Burton; For My Good
+N Miracle Worker; featuring Rich Tolbert Jr.
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Special Event Album of the Year
+N Nothings Too Hard; Lawrence Hancock
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Youth Project of the Year
+N Gospel Kids Gospel Kids Present... Christian Soldiers
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|Praise and Worship Album of the Year
+N Heart. Passion. Pursuit.; (Live at Passion City Church) Tasha Cobbs Leonard
+N Radio  s
+#source=https://en.everybodywiki.com/35th_Annual_Stellar_Gospel_Music_Awards
+@2020|35th	Jake (from State Farm)	Song of the Year	Deliver Me (This Is
+N My Exodus); Donald Lawrence
+N 35th	Novi Brown (from Tyler Perry's
+N Sistas)
+N Albertina Walker Female Vocalist of the Year	Le'Andria Johnson
+N Goshen; RCA Inspiration
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Song of the Year
+N Anthony Brown; Worth
+N Charles Jenkins; #War
+N Will Reagan; Fill Me Up
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Albertina Walker Female Artist of the Year
+N Erica Campbell; Help 2.0
+N Tina Campbell; It’s Personal
+N Dorinda Clark Cole; Living It
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Group/Duo of the Year
+N The Rance Allen Group; Celebrate
+N 3 Winans Brothers; Foreign Land
+N Anthony Brown & Group Therapy; Everyday Jesus
+N Israel & New Breed; Covered Alive In Asia
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|New Artist of the Year
+N Geoffrey Golden; Kingdom…Live!
+N Gerald & Tammi Haddon; #Us
+N Pastor Marlon Lock; Good Seed Project
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Choir of the Year
+N Full Gospel Baptist Church Fellowship Super Mass Choir; The Kingdom Sound
+N J.J. Hairston & Youthful Praise; I See Victory
+N Richard Smallwood With Vision; Anthology Live
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Producer of the Year
+N Charles Jenkins & Rodney East; Any Given Sunday (Charles Jenkins & Fellowship Chicago)
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Contemporary Group/Duo of the Year
+N 3 Winans Brothers; Foreign Land
+N Anthony Brown & Group Therapy; Everyday Jesus
+N Gerald & Tammi Haddon; #Us
+N Israel & New Breed; Covered Alive In Asia
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Traditional Group/Duo of the Year
+N The Rance Allen Group; Celebrate
+N Larry D. Reid; One Musick
+N The Showers; The Showers
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Contemporary Male Artist of the Year
+N Travis Greene; Intentional (Single)
+N Fred Hammond; I Will Trust
+N Jonathan McReynolds; Life Music: Stage Two
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Traditional Male Artist of the Year
+N John P. Kee; Level Next
+N William McDowell; Send The Rain (Single)
+N Richard Smallwood; Anthology Live
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Contemporary Female Artist of the Year
+N Erica Campbell; Help 2.0
+N Casey J.; The Truth
+N Karen Clark Sheard; Destined To Win
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Traditional Female Artist of the Year
+N Jekalyn Carr; It’s Gonna Happen
+N Dorinda Clark Cole; Living It
+N Dorothy Norwood; An Incredible Journey
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Contemporary Album of the Year
+N Erica Campbell; Help 2.0
+N Tasha Cobbs; One Place Live
+N Alexis Spight; Dear Diary
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Traditional Album of the Year
+N Jekalyn Carr; It’s Gonna Happen
+N Charles Jenkins & Fellowship Chicago; Any Given Sunday
+N Pastor Marlon Lock; Good Seed Project
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Urban/Inspirational Single or Performance of the Year
+N Erica Campbell; I Luh God
+N Casey J.; Fill Me Up
+N Jonathan McReynolds; Gotta Have You
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Music Video of the Year
+N Derek Blanks; Gotta Have You
+N Adrean Mangiardi; A Lil’ Louder (Clap Your Hands)
+N Dale; Rage
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Traditional Choir of the Year
+N Full Gospel Baptist Church Fellowship Super Mass Choir; The Kingdom Sound
+N Lonnie Hunter Featuring Structure; #Getitdone
+N Richard Smallwood With Vision; Anthology Live
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Contemporary Choir of the Year
+N Dr. F. James Clark & The Shalom Church (City Of Peace) Mass Choir; Simply Amazing
+N Kenny Lewis & One Voice; The Way Of Escape
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Instrumental Album of the Year
+N Craig Crawford Players; I Love You
+N Mel Holder; Back 2 Basics: Music Book Vol. II
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Special Event Album of the Year
+N Israel & New Breed; Covered Alive In Asia
+N Richard Smallwood With Vision; Anthology Live
+N The Legends Of Quartet; An Evening With The Legends Of Quartet
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Rap/Hip Hop Gospel Album of the Year
+N Dee-1; 3’s Up
+N Flame; Forward
+N Trip Lee; Rise
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Youth Project of the Year
+N Pure-N-Heart; Revolution: Saving Our Youth
+N Jada Redmond; Brother
+N Robyn; He’s B4 Me
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Quartet of the Year
+N The Highway QC’s Featuring Spencer Taylor; The Godfather
+N The Hi-Lite Juniors; A New Beginning
+N The New Christianaires; Remember Me
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Recorded Music Packaging of the Year
+N Derek Blanks; Worth Fighting For (Brian Courtney Wilson)
+N Annette Reischl; Unstoppable (Vashawn Mitchell)
+#source=https://detroitgospel.com/2015-2016-nominees/
+@2016|Praise and Worship Album of the Year
+N Israel & New Breed; Covered Alive In Asia
+N Jason Nelson; Jesus Revealed
+N Richard Smallwood With Vision; Anthology Live
+N Gospel Radio Of The Year Nominees
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Song of the Year
+N MICHAEL MCDOWELL & JAMES JOHNSON; YOU ALONE
+N W. CAMPBELL; L. MOORE
+N TIFFANY JOY MCGHEE; AMAZING
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Group/Duo of the Year
+N DONALD LAWRENCE; BEST FOR LAST
+N JAMES FORTUNE & FIYA; LIVE THROUGH IT
+N THE WALLS GROUP; FAST FORWARD
+N THE WILLIAMS BROTHERS; SONGS OF WORSHIP
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|New Artist of the Year
+N RUTH LA’ONTRA; SO GOOD
+N TEMPLE OF DELIVERANCE WOMEN’S CHOIR; IN THE SANCTUARY
+N UNCLE REECE; BOLD
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Choir of the Year
+N ARKANSAS GOSPEL MASS CHOIR; YOU ALONE
+N DEITRICK HADDON’S LXW; DEITRICK HADDON’S LXW
+N THE MISSISSIPPI MASS CHOIR; DECLARATION OF DEPENDENCE
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Producer of the Year
+N RICKY DILLARD; WILL BOGLE & RICK ROBINSON
+N KIRK FRANKLIN; HERE RIGHT NOW (TASHA PAGE-LOCKHART)
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Contemporary Group/Duo of the Year
+N DONALD LAWRENCE; BEST FOR LAST
+N JAMES FORTUNE & FIYA; LIVE THROUGH IT
+N THE WALLS GROUP; FAST FORWARD
+N ZIE’L; PRONOUNCED ZY-EL
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Traditional Group/Duo of the Year
+N LISA KNOWLES & THE BROWN SINGERS; THE EVOLUTION CONTINUES
+N THE CANTON SPIRITUALS; KEEP KNOCKING
+N THE WILLIAMS BROTHERS; SONGS OF WORSHIP
+N TIM WOODSON & THE HEIRS OF HARMONY; MILLIONAIRE
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Contemporary Male Artist of the Year
+N DONALD LAWRENCE; BEST FOR LAST
+N DEITRICK HADDON; DEITRICK HADDON’S LXW
+N MALI MUSIC; MALI IS…
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Traditional Male Artist of the Year
+N EARNEST PUGH; THE W.I.N. (WORSHIP IN NASSAU) EXPERIENCE
+N RICKY DILLARD; AMAZING
+N WILLIAM MCDOWELL; WITHHOLDING NOTHING
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Contemporary Female Artist of the Year
+N ANITA WILSON; VINTAGE WORSHIP
+N KIERRA SHEARD; GRACELAND
+N TASHA PAGE-LOCKHART; HERE RIGHT NOW
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Traditional Female Artist of the Year
+N LISA KNOWLES; THE EVOLUTION CONTINUES
+N RUTH LA’ONTRA; SO GOOD
+N SHERI JONES-MOFFETT; POWER & AUTHORITY: LIVE IN MEMPHIS
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Contemporary Album of the Year
+N DEITRICK HADDON’S LXW; DEITRICK HADDON’S LXW
+N SMOKIE NORFUL; FOREVER YOURS
+N THE WALLS GROUP; FAST FORWARD
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Traditional Album of the Year
+N ARKANSAS GOSPEL MASS CHOIR; YOU ALONE
+N DONNIE MCCLURKIN; DUETS
+N WILLIAM MCDOWELL; WITHHOLDING NOTHING
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Urban/Inspirational Single or Performance of the Year
+N DEITRICK HADDON’S LXW; GREAT GOD
+N JAMES FORTUNE & FIYA; LIVE THROUGH IT
+N MICHELLE WILLIAMS; SAY YES FT. BEYONCE & KELLY ROWLAND
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Music Video of the Year
+N FLORIAN SCHNEIDER; GREAT GOD
+N BILLIE WOODRUFF; HELP FT. LECRAE
+N MR. BOOMTOWN; LOVE ON THE RADIO
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Traditional Choir of the Year
+N ARKANSAS GOSPEL MASS CHOIR; YOU ALONE
+N BISHOP LARRY D. TROTTER & SHS COMBINED CHOIR; PRAISE REVISITED
+N THE MISSISSIPPI MASS CHOIR; DECLARATION OF DEPENDENCE
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Contemporary Choir of the Year
+N CHARLES BUTLER & TRINITY; BETTER
+N LAMAR CAMPBELL & SPIRIT OF PRAISE; OPEN THE SKY
+N DARNELL DAVIS AND THE REMNANT; MOVING FORWARD
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Special Event Album of the Year
+N DONNIE MCLURKIN; DUETS
+N VARIOUS ARTISTS; WOW GOSPEL 2014
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Rap/Hip Hop Gospel Album of the Year
+N ANDY MINEO; NEVERLAND
+N DA’ T.R.U.T.H.; HEARTBEAT
+N UNCLE REECE; BOLD
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Youth Project of the Year
+N NYASIA; SHOOTING STAR
+N STL3; ALL THINGS NEW
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Quartet of the Year
+N THE CANTON SPIRITUALS; KEEP KNOCKING
+N THE WILLIAMS BROTHERS; SONGS OF WORSHIP
+N TIM WOODSON & THE HEIRS OF HARMONY; MILLIONAIRE
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Recorded Music Packaging of the Year
+N JEFF GILLIGAN; FAST FORWARD (THE WALLS GROUP)
+#source=https://detroitgospel.com/2014-2015-30th-annual-stellar-gospel-music-award-nominees-and-winners/
+@2015|Praise and Worship Album of the Year
+N ARKANSAS GOSPEL MASS CHOIR; YOU ALONE
+N EARNEST PUGH; JUST WORSHIP (EP)
+N MICAH STAMPLEY; LOVE NEVER FAILS

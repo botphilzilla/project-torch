@@ -1,0 +1,208 @@
+#show=K-LOVE Fan Award
+# Every other category on the pages behind the Dec 21 research, read straight from each page (Dec 22). Radio, film, book and podcast categories left out.
+#source=http://www.themcollective.com/klovefanawards
+@2018|Breakout Single
+N Jasmine Murray; Fearless
+N Micah Tyler; Different
+N Tauren Wells; Hills & Valleys
+N We Are Messengers; Point To You
+N Phil Wickham; Your Love Awakens Me
+#source=http://www.themcollective.com/klovefanawards
+@2018|Worship Song of the Year
+N Big Daddy Weave; Jesus I Believe
+N Crowder; All My Hope (feat. Tauren Wells)
+N Elevation Worship; O Come To The Altar
+N Hillsong UNITED; So Will I (100 Billion X)
+N Hillsong Worship; What A Beautiful Name
+#source=http://www.themcollective.com/klovefanawards
+@2018|Song of the Year
+N Book Impact Recipient
+N Dimas Salaberrios; Street God
+#source=https://www.thechristianbeat.org/nominees-revealed-for-2017-k-love-fan-awards/
+@2017|Worship Song of the Year
+N Crowder; My Victory
+N Jesus Culture; Fierce
+N Natalie Grant; King of the World
+N One Sonic Society; Great Are You Lord
+N Phil Wickham; Your Love Awakens Me
+#source=https://www.thechristianbeat.org/2023-k-love-fan-awards-winners-list/
+@2023|Song of the Year
+N Perfectly Loved” Rachael Lampa f/Tobymac
+#source=https://www.thechristianbeat.org/2023-k-love-fan-awards-winners-list/
+@2023|Breakout Single
+N Cody Carnes; Ain’t Nobody
+N Blessing Offor; Brighter Days
+N Consumed By Fire; First Things First
+N David Leonard; Good Lord
+N Jason Crabb; Good Morning Mercy
+N Rachael Lampa f/Tobymac; Perfectly Loved
+N Ben Fuller; Who I Am
+#source=https://www.thechristianbeat.org/2023-k-love-fan-awards-winners-list/
+@2023|Worship Song of the Year
+N Chris Tomlin; Always
+N Phil Wickham; Hymn of Heaven
+N Jon Reddick; I Believe It
+N Maverick City Music; Jireh
+N Elevation Worship; Same God
+N Matt Maher; The Lord’s Prayer
+#source=https://www.thechristianbeat.org/2022-k-love-fan-awards-winners-list/
+@2022|Breakout Single
+N Dante Bowe; Joyful
+N Jon Reddick; God Turn It Around
+N Jordan St. Cyr; - Weary Traveler
+N Katy Nichole; In Jesus Name (God of Possible)
+N Tasha Layton; Look What You’ve Done
+#source=https://www.thechristianbeat.org/2022-k-love-fan-awards-winners-list/
+@2022|Worship Song of the Year
+N Brandon Lake & Jenn Johnson; Too Good To Not Believe
+N Chris Tomlin feat. Thomas Rhett & Florida Georgia Line; Thank You Lord
+N Elevation Worship; RATTLE!
+N Maverick City Music; Promises
+N Phil Wickham; House Of The Lord
+#source=https://www.thechristianbeat.org/12th-k-love-fan-awards-winners/
+@2025|Song of the Year
+N Brandon Lake (feat. Jelly Roll); Hard Fought Hallelujah
+#source=https://www.thechristianbeat.org/12th-k-love-fan-awards-winners/
+@2025|Worship Song of the Year
+N ELEVATION RHYTHM; Goodbye Yesterday
+N Elevation Worship; God Is Not Against Me
+N Cody Carnes; Take You at Your Word
+N Patrick Mayberry; Lead On Good Shepherd
+N JWLKRS Worship; In the Name of Jesus
+N Phil Wickham; The Jesus Way
+#source=https://www.thechristianbeat.org/12th-k-love-fan-awards-winners/
+@2025|Breakout Single
+N Jamie MacDonald; Desperate
+N Megan Woods; The Truth
+N Bodie; Whisper and the Wind
+N Samantha Ebert; Flowers
+#source=https://www.thechristianbeat.org/11th-annual-k-love-fan-awards-winners-list/
+@2024|Worship Song of the Year
+N Maverick City  Music; Fear is Not My Future
+N Cody Carnes; Firm Foundation
+N Chris Tomlin; Holy Forever
+N Phil Wickham; I Believe
+N Housefires f/JWLKRS & Ryan Ellis; I Thank God
+N Elevation Worship; Praise
+#source=https://www.thechristianbeat.org/11th-annual-k-love-fan-awards-winners-list/
+@2024|Breakout Single
+N Terrian; Big God
+N Stephen McWhirter; Come Jesus Come
+N Forrest Frank; Good Day
+N Caleb & John; Hallelujah Feeling
+N Josiah Queen; The Prodigal
+#source=https://gospelmusic.org/news/news-the-2016-k-love-fan-awards-nominees-officially-announced-for-june-5-awards-show
+@2016|Best Live Show
+N Crowder
+N NEEDTOBREATHE
+N Newsboys
+N Rend Collective
+N TobyMac
+#source=https://gospelmusic.org/news/news-the-2016-k-love-fan-awards-nominees-officially-announced-for-june-5-awards-show
+@2016|Worship Song of the Year
+N Crowder; Lift Your Head Weary Sinner (Chains)
+N Hillsong UNITED; Touch The Sky
+N Jeremy Camp; Same Power
+N Kari Jobe; Forever
+N Passion; Even So Come
+#source=https://gospelmusic.org/news/news-the-2016-k-love-fan-awards-nominees-officially-announced-for-june-5-awards-show
+@2016|Song of the Year
+N TobyMac; Feel It
+#source=https://gospelmusic.org/news/news-the-2016-k-love-fan-awards-nominees-officially-announced-for-june-5-awards-show
+@2016|Breakout Single
+N Finding Favour; Cast My Cares
+N Jordan Feliz; The River
+N Stars Go Dim; You Are Loved
+N Unspoken; Call It Grace
+#source=https://gospelmusic.org/news/news-the-2016-k-love-fan-awards-nominees-officially-announced-for-june-5-awards-show
+@2016|Best Lyric
+N Big Daddy Weave; My Story
+N Danny Gokey; Tell Your Heart To Beat Again
+N Matt Maher; Deliverer
+N Plumb; Exhale
+#source=https://freeccm.com/2013/05/02/nominees-and-performers-revealed-for-the-k-love-fan-voted-awards/
+@2013|Song of the Year
+N Building 429; Where I Belong
+N Matt Redman; 10,000 Reasons
+N Newsboys; God’s Not Dead (Like a Lion)
+#source=https://freeccm.com/2013/05/02/nominees-and-performers-revealed-for-the-k-love-fan-voted-awards/
+@2013|Male Artist of the Year
+N Jeremy Camp
+N Matthew West
+N TobyMac
+#source=https://freeccm.com/2013/05/02/nominees-and-performers-revealed-for-the-k-love-fan-voted-awards/
+@2013|Female Artist of the Year
+N Francesca Battistelli
+N Laura Story
+N Mandisa
+N Natalie Grant
+#source=https://freeccm.com/2013/05/02/nominees-and-performers-revealed-for-the-k-love-fan-voted-awards/
+@2013|Group/Duo of the Year
+N Newsboys
+N MercyMe
+N Tenth Avenue North
+N Third Day
+#source=https://freeccm.com/2013/05/02/nominees-and-performers-revealed-for-the-k-love-fan-voted-awards/
+@2013|Breakthrough Artist of the Year
+N Building 429
+N Laura Story
+N Sidewalk Prophets
+N Plumb
+#source=https://en.everybodywiki.com/2021_K-Love_Fan_Awards
+@2021|Breakout Single
+N Andrew Ripp; Jericho
+N Evvie McKinney; Look No Further
+N Maverick City Music; Man of Your Word
+N (featuring Bear Rinehart of Needtobreathe) — We the Kingdom; Child of Love
+#source=https://en.everybodywiki.com/2021_K-Love_Fan_Awards
+@2021|Worship Song of the Year
+N (featuring Lady A) — Chris Tomlin; Who You Are To Me
+N Cory Asbury; The Father's House
+N Maverick City Music; Man of Your Word
+N Phil Wickham; Battle Belongs
+N (featuring Jenn Johnson) — Tauren Wells; Famous For (I Believe)
+#source=https://en.everybodywiki.com/2021_K-Love_Fan_Awards
+@2021|Song of the Year
+N (featuring Cody Carnes) — Kari Jobe; The Blessing
+N Zach Williams and Dolly Parton; There Was Jesus
+#source=https://en.everybodywiki.com/2019_K-Love_Fan_Awards
+@2019|Breakout Single
+N Cochren & Co.; Church (Take Me Back)
+N I Am They; Scars
+N Josh Baldwin; Stand in Your Love
+N Pat Barrett; Build My Life
+#source=https://en.everybodywiki.com/2019_K-Love_Fan_Awards
+@2019|Worship Song of the Year
+N Chris Tomlin; Is He Worthy
+N Elevation Worship; Do It Again
+N Hillsong Worship; Who You Say I Am
+N Josh Baldwin; Stand in Your Love
+N Newsboys; Greatness of Our God
+#source=https://en.everybodywiki.com/2015_K-Love_Fan_Awards
+@2015|Best Live Show
+N Needtobreathe
+N Newsboys
+N Tenth Avenue North
+N Third Day
+N TobyMac
+#source=https://en.everybodywiki.com/2015_K-Love_Fan_Awards
+@2015|Worship Song of the Year
+N Big Daddy Weave; Overwhelmed
+N Chris Tomlin; Jesus Loves Me
+N Crowder; Come As You Are
+N Hillsong Worship; No Other Name
+N Matt Maher; Because He Lives
+#source=https://en.everybodywiki.com/2014_K-Love_Fan_Awards
+@2014|Worship Song of the Year
+N Chris Tomlin; God's Great Dance Floor
+N Crowder; I Am
+N Matt Redman; Your Grace Finds Me
+N Michael W. Smith; You Won't Let Go
+N One Sonic Society; Never Once
+#source=https://en.everybodywiki.com/2014_K-Love_Fan_Awards
+@2014|Best Live Show
+N For King & Country
+N Needtobreathe
+N Newsboys
+N Rend Collective
+N Switchfoot
