@@ -22,16 +22,16 @@ export async function onRequestPost({ request, env }) {
     if (kind === "alerts" && !dry && b.first) await rpc(env, "team_pause_all", {});
     const who = await rpc(env, "mail_queue", { k: kind, st: stamp, lim: LOT, dry }) || [], out = { sent: 0, quiet: 0, failed: 0, more: !dry && who.length === LOT, ...(dry ? { subjects: [] } : {}) };
     if (!who.length) return json(out);
-    let S, all = null;
-    if (kind === "alerts") S = { radar: await get("/d/m2/radar.json") };
-    if (kind === "briefing") S = { radar: await get("/d/m1/radar.json"), days: (await get("/onthisday.json").catch(() => ({}))).days };
-    if (kind === "pulse") { const [radar, breakout, pairs, miles] = await Promise.all(["radar", "breakout", "pairs", "miles"].map(f => get(`/d/m2/${f}.json`))); all = pulse({ radar, breakout, pairs, miles }); }
+    const faces = await get("/d/av.json").catch(() => ({})); let S, all = null;
+    if (kind === "alerts") S = { radar: await get("/d/m2/radar.json"), faces };
+    if (kind === "briefing") S = { radar: await get("/d/m1/radar.json"), days: (await get("/onthisday.json").catch(() => ({}))).days, faces };
+    if (kind === "pulse") { const [radar, breakout, pairs, miles] = await Promise.all(["radar", "breakout", "pairs", "miles"].map(f => get(`/d/m2/${f}.json`))); all = pulse({ radar, breakout, pairs, miles, faces }); }
     for (const w of who) {
       let m = all, vals = {}, went = [], seen = null;
       try {
         if (kind === "alerts") {
           const R = w.data.rules || [], ws = w.data.ws, recs = Object.fromEntries((await records(env, request.url, [...new Set(R.map(ruleKey))])).map(r => [r.k, r])), one = checkRules(R, recs), d = ws ? digest(ws.data, S.radar.l, (ws.seen || {}).r) : { hits: [], seen: null };
-          vals = one.values; went = one.hits.map(h => h.id); seen = ws ? { asof, r: d.seen } : null; m = d.hits.length || one.hits.length ? alertMail(d.hits, one.hits) : null;
+          vals = one.values; went = one.hits.map(h => h.id); seen = ws ? { asof, r: d.seen } : null; m = d.hits.length || one.hits.length ? alertMail(d.hits, one.hits, S.faces) : null;
         }
         if (kind === "briefing") m = briefing({ recs: await records(env, request.url, w.data.follows || []), ...S });
         if (dry) { if (m) out.subjects.push(m.subject); else out.quiet++; continue; }

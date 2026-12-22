@@ -1,3 +1,4 @@
+import { face, thumb } from "./mail.js";
 // Workspace alert rules, the same rules the Workspace page shows (site/v2/workspace.js run()).
 // rule = { sc: shortlist index or -1, g: genre or "All", f: "m" momentum | "dr" Daily rank | "sc" TORCH Score, v: number }
 // radar row = [key, name, genre, country, stage, score, momentum, ?, spark, daily rank]
@@ -15,10 +16,12 @@ export function digest(ws, rows, seen = {}) {
   return { hits: out, seen: now };
 }
 // One mail a day for everything that went off: rules on groups (hits) and rules on one artist, song or album (one).
-export function alertMail(hits, one = []) {
+export function alertMail(hits, one = [], faces = {}) {
   const show = (h, x) => h.f === "m" ? x[6].toFixed(2) + "×" : h.f === "sc" ? "Score " + x[5] : "#" + x[9], n = one.length + hits.reduce((a, h) => a + h.rows.length + h.more, 0), first = one[0] ? `${one[0].name}: ${one[0].say}` : `${hits[0].rows[0][1]} just matched your alert`;
-  return { subject: n === 1 ? first : one[0] ? `${one[0].name} and ${n - 1} more alert${n === 2 ? "" : "s"}` : `${n} artists matched your alerts`, title: n === 1 ? "Your alert went off" : `${n} alerts went off`, intro: "From last night's TORCH update.",
-    body: [...(one.length ? [{ h: "On your watchlist", rows: one.map(h => [h.name, h.say, "", h.href]) }] : []), ...hits.map(h => ({ h: h.text, note: h.more ? `Showing 20, and ${h.more} more matched.` : "", rows: [...h.rows].sort((a, b) => h.f === "dr" ? a[9] - b[9] : h.f === "m" ? b[6] - a[6] : b[5] - a[5]).map(x => [x[1], [x[2], x[3]].filter(Boolean).join(", "), show(h, x), "https://torchcharts.com/#artist-" + encodeURIComponent(x[0])]) }))] };
+  const parts = [...(one.length ? [{ h: "On your watchlist", rows: one.map(h => [h.name, h.say, "", h.href, h.pic]) }] : []), ...hits.map(h => ({ h: h.text, note: h.more ? `Showing 20, and ${h.more} more matched.` : "", rows: [...h.rows].sort((a, b) => h.f === "dr" ? a[9] - b[9] : h.f === "m" ? b[6] - a[6] : b[5] - a[5]).map(x => [x[1], [x[2], x[3]].filter(Boolean).join(", "), show(h, x), "https://torchcharts.com/#artist-" + encodeURIComponent(x[0]), face(faces[x[0]], x[1])]) }))];
+  // the first alert is the big one, the rest follow
+  const lead = { k: parts[0].h, row: parts[0].rows[0] }, body = parts.map((p, i) => i ? p : { ...p, h: "Also: " + p.h[0].toLowerCase() + p.h.slice(1), rows: p.rows.slice(1) }).filter(p => p.rows.length);
+  return { lead, subject: n === 1 ? first : one[0] ? `${one[0].name} and ${n - 1} more alert${n === 2 ? "" : "s"}` : `${n} artists matched your alerts`, title: n === 1 ? "Your alert went off" : `${n} alerts went off`, intro: "From last night's TORCH update.", body };
 }
 
 // ---- rules on one artist, song or album (table watchlist_alert_rules) ----
@@ -37,7 +40,7 @@ export function checkRules(rules, recs, now = new Date()) {
     const x = recs[ruleKey(r)]; if (!x || !x.sm) continue; const v = look(r, x), rank = v.rank || 1001, was = r.last_value; let say = "";
     if (r.rule_type === "new_church_adds") { values[r.id] = v.add; if (v.add >= r.threshold && !(r.last_sent_at && now - new Date(r.last_sent_at) < 7 * 864e5)) say = `${v.add} new churches sang ${r.target_type === "artist" ? "their songs" : "it"} this week`; }
     else { values[r.id] = rank; if (was != null && r.rule_type === "enters_top_50" && rank <= r.threshold && was > r.threshold) say = `now #${rank}, inside the Top ${r.threshold}`; if (was != null && r.rule_type === "jumps_spots" && was <= 1000 && was - rank >= r.threshold) say = `up ${was - rank} spots to #${rank}`; }
-    if (say) hits.push({ id: r.id, name: v.name, href: "https://torchcharts.com/" + v.href.split("-").map((p, i) => i ? encodeURIComponent(p) : p).join("-"), say });
+    if (say) hits.push({ id: r.id, name: v.name, pic: (r.target_type === "song" && thumb(r.target_id.slice(r.target_id.lastIndexOf(".") + 1))) || face(x.sm[1], x.sm[0]), href: "https://torchcharts.com/" + v.href.split("-").map((p, i) => i ? encodeURIComponent(p) : p).join("-"), say });
   }
   return { hits, values };
 }

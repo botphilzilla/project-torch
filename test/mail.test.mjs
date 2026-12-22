@@ -58,3 +58,10 @@ test("test mails: preview only, signed in only, and only to the person who asked
   world([], undefined, { user: { id: A, email: "a@x.co", email_confirmed_at: "2026" } }); assert.equal((await go(SITE, T)).status, 404); assert.equal((await go(P)).status, 401); assert.equal(of("mail").length, 0);
   assert.equal((await go(P, T)).status, 200); const c = calls.find(c => c[0] === "mail"); assert.deepEqual(c[1].to, ["a@x.co"]); assert.match(c[1].subject, /^\[Test\]/); assert.match(c[2].headers["idempotency-key"], /^test-pulse-/);
 });
+test("pictures: public addresses, whole YouTube thumbnails, the logo inside the mail, nothing lost without them", async () => {
+  const vid = "abcdefghijk", files = { ...FILES, "/d/av.json": { bo: "dz:9", ann: "yt\"x" }, "/d/m2/breakout.json": { l: [[vid, "bo", "Bo - Song", "Bo", "Gospel", "US", 3.1, 140, [], "", 0]] } }, e = { ...env, ASSETS: { fetch: async r => { const j = files[new URL(r.url).pathname]; return new Response(JSON.stringify(j || null), { status: j ? 200 : 404 }); } } };
+  world([{ uid: A, email: "a@x.co", tier: 2, data: {} }]); await run({ kind: "pulse" }, undefined, e); const m = of("mail")[0], src = [...m.html.matchAll(/<img src="([^"]*)"/g)].map(x => x[1]);
+  assert.equal(src[0], "cid:torch"); assert.equal(m.attachments[0].content_id, "torch"); assert.ok(m.attachments[0].content.length > 500); assert.ok(src.includes(`https://i.ytimg.com/vi/${vid}/mqdefault.jpg`)); assert.ok(src.some(s => s.includes("&quot;")));
+  for (const s of src.slice(1)) assert.match(s, /^https:\/\/(i\.ytimg\.com|yt3\.googleusercontent\.com|e-cdns-images\.dzcdn\.net)\//);
+  assert.ok(!/ytimg[^>]*border-radius/.test(m.html)); assert.match(m.text, /Leading Radar\n- Ann <b>: 2\.50×/);
+});
