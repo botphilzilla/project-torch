@@ -27,7 +27,7 @@ BASE = "https://torchcharts.com/"
 INDEX = False
 OUT = SITE / "seo"
 # Top-level names used by files, folders or other page types: an artist with one of these names gets "-music"
-RESERVED = {"seo", "app", "p", "artists", "disco", "videos", "brand", "beta", "request", "shop", "games", "design", "embed",
+RESERVED = {"seo", "studio", "app", "p", "artists", "disco", "videos", "brand", "beta", "request", "shop", "games", "design", "embed",
             "bible", "newsletter", "vendor", "awlogos", "xr", "charts", "hymns", "labels", "media", "creators", "churches",
             "events", "news", "song", "songs", "artist", "album", "albums", "search", "about", "contact", "submit", "promote",
             "account", "torchbearer", "feed", "tip", "videos", "lyrics", "shorts", "producers", "rising", "new", "pulse",

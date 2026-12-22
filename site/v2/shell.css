@@ -120,3 +120,4 @@ body.v2pv{padding-bottom:58px}
 html:not(.sell) a[href="#pro"],html:not(.sell) a[href="#workspace"]{display:none!important}
 .lbp{float:right;display:inline-flex;align-items:center;margin:0 0 8px 12px;border:1px solid rgba(255,102,0,.55);border-radius:99px;background:rgba(255,102,0,.1);position:relative;z-index:2}
 .lbp button{border:0;background:none;color:var(--f3);font:700 11.5px/1 var(--body);letter-spacing:.04em;cursor:pointer;min-height:36px;padding:0 4px 0 13px}.lbp button+button{color:var(--tx3);padding:0 13px 0 7px;font-size:12px}.lbp button:hover{color:var(--tx1)}
+html:not(.sell) .side a[data-v=studio]{display:none} /* no Studio in the menu until memberships are on sale */

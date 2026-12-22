@@ -234,6 +234,7 @@ jobs:
       - name: Small per-page data files, then the first songs placed in the page (deploy only, not saved to the repo)
         run: |
           python scripts/v2_data.py
+          python scripts/studio_data.py || echo "studio data skipped"
           python scripts/first_paint.py || echo "first paint skipped"
           python scripts/shard.py --deploy  # fewer files: warns at 18,000, stops at Cloudflare's 20,000
       # GitHub Pages deploys were removed Dec 22 (Philip got "Failed to deploy to github-pages" emails): torchcharts.com

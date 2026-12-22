@@ -117,7 +117,7 @@ export function findCliches(text) {
     for (const c of CLICHES) for (const m of line.matchAll(c.rx)) hits.push({ a: m.index, z: m.index + m[0].length, phrase: m[0], c });
     hits.sort((x, y) => (y.z - y.a) - (x.z - x.a));
     const keep = []; for (const h of hits) if (!keep.some(k => h.a < k.z && k.a < h.z)) keep.push(h);
-    for (const h of keep.sort((x, y) => x.a - y.a)) { const n = used[h.c.name] = (used[h.c.name] ?? -1) + 1, alt = h.c.alt[n % h.c.alt.length]; out.push({ phrase: h.phrase, line_number: l.n, suggestion: alt }) }
+    for (const h of keep.sort((x, y) => x.a - y.a)) { const n = used[h.c.name] = (used[h.c.name] ?? -1) + 1, s = count(h.phrase), alt = [...h.c.alt].sort((x, y) => Math.abs(count(x) - s) - Math.abs(count(y) - s))[n % h.c.alt.length]; out.push({ phrase: h.phrase, line_number: l.n, suggestion: alt }) }
   }
   return out
 }
@@ -163,6 +163,17 @@ export function range(low, high) {
   return { ok: false, title: d < 0 ? 'Top notes are high for a room' : 'Low notes are low for a room', text: `Move the key ${d < 0 ? 'down' : 'up'} ${semis(Math.abs(d))} and it runs ${put(d)}, which most people can sing.`, shift: d }
 }
 
+/* ---- "Luke 2:36-38", "Ps 23", "1 cor 13:4": a passage the writer typed, or null ---- */
+export const BOOKS = 'Genesis|Exodus|Leviticus|Numbers|Deuteronomy|Joshua|Judges|Ruth|1 Samuel|2 Samuel|1 Kings|2 Kings|1 Chronicles|2 Chronicles|Ezra|Nehemiah|Esther|Job|Psalms|Proverbs|Ecclesiastes|Song of Solomon|Isaiah|Jeremiah|Lamentations|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Matthew|Mark|Luke|John|Acts|Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude|Revelation'.split('|');
+export function passage(ref) {
+  const m = String(ref || '').trim().toLowerCase().replace(/[–—]/g, '-').replace(/^(i{1,3}|1st|2nd|3rd|first|second|third) /, (_, a) => ({ i: 1, ii: 2, iii: 3, '1st': 1, '2nd': 2, '3rd': 3, first: 1, second: 2, third: 3 })[a] + ' ').match(/^((?:[1-3] ?)?[a-z][a-z .]*?)\.? ?(\d{1,3})(?:[:.](\d{1,3})(?: ?- ?(\d{1,3}))?)?$/);
+  if (!m) return null; const k = m[1].replace(/[ .]/g, ''), N = BOOKS.map(b => b.toLowerCase().replace(/ /g, '')), A = { mt: 39, mk: 40, lk: 41, jn: 42, phil: 49, phm: 56, jas: 58, songofsongs: 21, sos: 21, jdg: 6, gn: 0, ex: 1, dt: 4, ezk: 25, dn: 26 };
+  const b = k in A ? A[k] : N.indexOf(k) >= 0 ? N.indexOf(k) : k.replace(/^\d/, '').length > 1 ? N.findIndex(n => n.startsWith(k)) : -1; if (b < 0) return null;
+  const c = +m[2], v = +m[3] || 0, w = Math.max(v, +m[4] || v); return { b, c, v, w, ref: `${BOOKS[b] === 'Psalms' ? 'Psalm' : BOOKS[b]} ${c}${v ? ':' + v + (w > v ? '-' + w : '') : ''}` }
+}
+/* its words, from that book's file in site/bible/ (chapters of verses) */
+export function verses(book, p, max = 1500) { const ch = p && book && book[p.c - 1]; if (!ch || p.v > ch.length) return ''; const t = (p.v ? ch.slice(p.v - 1, p.w) : ch).join(' ').replace(/\s+/g, ' ').trim(); return t.length > max ? t.slice(0, max).replace(/\s\S*$/, '') + ' …' : t }
+
 /* Scores from the rules above alone. The preview shows these, marked as samples, because it does not call the AI. */
 export function ruleScores(d, passage = '') {
   const S = sections(d.lyrics), L = S.flatMap(s => s.lines), n = Math.max(1, L.length), cap = x => Math.max(5, Math.min(95, Math.round(x)));
@@ -172,4 +183,4 @@ export function ruleScores(d, passage = '') {
   const P = stem(passage), Y = stem(d.lyrics || ''), hit = [...P].filter(w => Y.has(w)).length;
   return { score_hook: cap(42 + 8 * Math.min(3, rep) + (inTitle ? 14 : 0) + 16 * short), score_originality: cap(88 - 150 * cl / Math.max(8, n)), score_singability: cap(90 - 110 * sn / Math.max(6, n)), score_scripture: P.size ? cap(35 + 60 * Math.min(1, hit / Math.min(6, P.size))) : null }
 }
-export default { CLICHES, syllables, count, sections, findCliches, singability, midi, note, clean, range, ruleScores, ROOM };
+export default { BOOKS, passage, verses, CLICHES, syllables, count, sections, findCliches, singability, midi, note, clean, range, ruleScores, ROOM };

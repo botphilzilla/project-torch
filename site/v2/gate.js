@@ -24,6 +24,7 @@ const W = {
   procards: ['See how it is really moving', 'Pro opens velocity and retention, producer and writer credits, and church rotation with Scripture on every artist, song and album.'],
   credits: ['See who is behind the songs', 'Pro opens the quarterly Producer and Writer Leaderboard, and every credit graph.'],
   rules: ['Hear about it first', 'Pro watches an artist, song or album for you: entering the Top 50, a 10-spot jump, or new churches singing it.'],
+  studio: ['Write what nobody has written yet', 'Pro opens the Songwriter Studio: Bible passages churches are teaching that few songs use, a private Draft Vault, and 25 song reviews a month.'],
   api: ['Put your roster to work', 'Team adds live one-sheet links, a private read-only API and white-label embeds for up to 3 websites.'],
   pro: ['Know before the chart does', 'Pro opens the full Radar, every Insight, the Workspace and clean one-sheets.']
 };
