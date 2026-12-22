@@ -28,6 +28,22 @@ jobs:
         run: |
           rm -rf site/videos/.git
           n=$(find site -type f | wc -l); echo "$n files"; [ "$n" -lt 20000 ]
+      - name: iPhone tap test in WebKit, behind a copy of the lock with a throwaway passphrase (nothing deploys if a tap does nothing)
+        run: |
+          export PASS=$(openssl rand -hex 16)
+          python3 - <<'PY'
+          import hashlib, os, re
+          s = open("preview/_middleware.js").read()
+          salt = os.urandom(16)
+          proof = hashlib.pbkdf2_hmac("sha256", os.environ["PASS"].encode(), salt, 10000, 32).hex()
+          s = re.sub(r'SALT = "\w+", CHECK = "\w+"', f'SALT = "{salt.hex()}", CHECK = "{hashlib.sha256(proof.encode()).hexdigest()}"', s, count=1)
+          open("functions/_middleware.js", "w").write(s)
+          PY
+          mkdir -p /tmp/t && npm i --silent --prefix /tmp/t playwright@1.63.0 wrangler@4 && /tmp/t/node_modules/.bin/playwright install --with-deps webkit > /tmp/pw.log 2>&1 || { tail -20 /tmp/pw.log; exit 1; }
+          /tmp/t/node_modules/.bin/wrangler pages dev site --port 8130 --ip 127.0.0.1 --compatibility-date=2026-01-01 > /tmp/wr.log 2>&1 &
+          for i in $(seq 40); do curl -s -o /dev/null http://localhost:8130/ && break; sleep 1; done
+          URL=http://localhost:8130 PW=/tmp/t/node_modules/playwright node scripts/tap_test.js || { tail -20 /tmp/wr.log; exit 1; }
+          kill %1; rm -f functions/_middleware.js
       - name: Lock the preview with a passphrase
         run: cp preview/_middleware.js functions/_middleware.js
       - name: Deploy to the preview address
