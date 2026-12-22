@@ -154,6 +154,37 @@ def remap_hubs(artists, snaps):
     return out
 
 
+def song_rules(snaps):
+    """Crossover artists (Philip, Dec 22): data/song_move.csv (from,title regex,to) first moves matching uploads to
+    another artist (Jesus Is Born songs on KanyeWestVEVO -> Sunday Service Choir); data/song_keep.csv (key,titles)
+    then keeps only the listed songs for that artist (Jesus Is King only, Oak Ridge Boys gospel only, ...).
+    Past snapshots too, so their other songs never chart."""
+    mp, kp = ROOT / "data/song_move.csv", ROOT / "data/song_keep.csv"
+    moves = [(r["from"], re.compile(r["title"], re.I), r["to"]) for r in csv.DictReader(mp.open(encoding="utf-8"))] if mp.exists() else []
+    keep = {}
+    for r in csv.DictReader(kp.open(encoding="utf-8")) if kp.exists() else []:
+        keep[r["key"]] = {nrm(t) for t in r["titles"].split("|") if nrm(t)}
+
+    def ok(k, v):
+        names = keep[k]
+        t = TAGS.sub("", v["t"])
+        parts = [nrm(re.split(r"\s+(?:ft\.?|feat\.?|featuring|with)\s+|\(", p_, flags=re.I)[0]) for p_ in SEP.split(t)]
+        return any(p_ in names for p_ in parts if p_)
+
+    for s_ in snaps:
+        a = s_["artists"]
+        for fr, rx, to in moves:
+            if fr in a:
+                mv = [v for v in a[fr] if rx.search(v["t"])]
+                if mv:
+                    a[fr] = [v for v in a[fr] if not rx.search(v["t"])]
+                    a.setdefault(to, []).extend(mv)
+        for k in keep:
+            if k in a:
+                a[k] = [v for v in a[k] if ok(k, v)]
+    return snaps
+
+
 def core(x):
     """The song's own title, without the artist name, featured artists or tags like (Official Video),
     so the same song uploaded on different channels can be counted as one."""
@@ -227,6 +258,7 @@ def main():
     for s_ in snaps:
         s_["artists"] = {k: [x for x in v if x.get("id") not in VSKIP] for k, v in s_["artists"].items() if k in artists}
     snaps = remap_hubs(artists, snaps)
+    snaps = song_rules(snaps)
     latest = snaps[-1]
     # The weekly chart closes on Fridays: it compares the latest Friday snapshot with the one a week before.
     fridays = [s for s in snaps if d(s["date"]).weekday() == 4]
@@ -506,6 +538,9 @@ def main():
     dfp = ROOT / "data/death_fix.txt"
     DEATH_FIX = {l.split("#")[0].strip() for l in dfp.read_text(encoding="utf-8").splitlines() if l.split("#")[0].strip()} if dfp.exists() else set()
 
+    abp = ROOT / "data/artist_about.csv"
+    ABOUT = {r["key"]: r["about"] for r in csv.DictReader(abp.open(encoding="utf-8"))} if abp.exists() else {}
+
     def facts_of(k):
         f, m, out = WDF.get(k) or {}, MBF.get(k) or {}, {}
         person = bool(f.get("h")) or m.get("ty") == "Person"
@@ -630,6 +665,8 @@ def main():
         bio = facts_of(k)
         if bio:
             page["bio"] = bio
+        if ABOUT.get(k):
+            page["about"] = ABOUT[k]  # data/artist_about.csv: a short note (crossover artists: why only some songs are listed)
         if MEM.get(k):
             page["mem"] = [{kk: vv for kk, vv in m.items() if kk != "k" or vv in artists} for m in MEM[k]]
         if GRP.get(k):
