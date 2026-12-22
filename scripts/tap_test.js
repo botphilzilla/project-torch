@@ -19,8 +19,10 @@ async function open(browser, cookie, { hash = '', block } = {}) {
 const ready = p => p.waitForFunction(() => window.TX && TX.D && !document.querySelector('#view .v2sk'), null, { timeout: 15000 });
 /* a real touch in the middle of the element, wherever it is on screen */
 async function tap(p, sel) {
-  const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded(); await p.waitForTimeout(80);
-  const b = await l.boundingBox(); await p.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); await p.waitForTimeout(350);
+  const l = p.locator(sel).first(); await l.scrollIntoViewIfNeeded();
+  /* a sheet may still be sliding in: wait until the target holds still, as a person would */
+  let b = await l.boundingBox(), was = ''; for (let i = 0; i < 25; i++) { await p.waitForTimeout(80); b = await l.boundingBox(); const at = JSON.stringify(b); if (b && at === was) break; was = at; }
+  await p.touchscreen.tap(b.x + b.width / 2, b.y + b.height / 2); await p.waitForTimeout(350);
 }
 /* what a finger would hit on every visible link and button; anything else on top is a problem */
 const covered = p => p.evaluate(async () => {
@@ -63,7 +65,7 @@ const floating = p => p.evaluate(() => [...document.querySelectorAll('body *')].
     await tap(p, '#hxtop .hx-t5 li a'); s = await st(); check('tap a Home song opens it', s.v === 'song' && /^#song-/.test(s.h), s.h);
     for (const [t, v] of [['home', 'home'], ['songs', 'songs'], ['feed', 'feed']]) { await tap(p, `.tabs a[data-t="${t}"]`); s = await st(); check('tap tab ' + t, s.v === v, s.h) }
     await tap(p, '.tabs a[data-t="songs"]');
-    const close = async n => { await tap(p, '#v2dlg .x'); const o = await p.evaluate(() => [!!document.querySelector('dialog'), document.elementFromPoint(180, 420).closest('#view,main') !== null]); check(n + ' closes and leaves nothing behind', !o[0] && o[1]) };
+    const close = async n => { await tap(p, '#v2dlg .x'); await p.waitForFunction(() => !document.querySelector('dialog'), null, { timeout: 2000 }).catch(() => {}); const o = await p.evaluate(() => [!!document.querySelector('dialog'), document.elementFromPoint(180, 420).closest('#view,main') !== null]); check(n + ' closes and leaves nothing behind', !o[0] && o[1], o.join()) };
     await tap(p, '#tsearch'); s = await st(); check('tap Search tab opens search', /spot/.test(s.d)); await p.keyboard.press('Escape'); await p.waitForTimeout(200);
     if (await p.evaluate(() => !!document.querySelector('#v2dlg'))) await p.evaluate(() => document.querySelector('#v2dlg').close());
     await tap(p, '#tmore'); s = await st(); check('tap Explore opens the sheet', /sheet/.test(s.d)); await close('Explore');
