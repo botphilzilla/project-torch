@@ -2289,7 +2289,9 @@ function loadBookV(v,b){v=v==='kjv'?'':v;const k=(v||'kjv')+':'+b;if(!BBK[k])BBK
 const tslug=t=>String(t).toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 // Index: verse "b.c.v" -> [song ids]; chapter "b.c" -> count; book -> count; topic -> [song ids]
 let SCV={},SCC={},SCB={},SCT={},SCALL=[],SSV={},SSC={},SSB={},SSALL=[];
-const bmode=()=>localStorage.getItem('torch-bmode')==='sermons'?'sermons':'music';
+// Bible in sermons is parked for a future update (Philip, Dec 21): set BIBLE_SERMONS=true to bring back the Music / Sermons switch.
+const BIBLE_SERMONS=false;
+const bmode=()=>BIBLE_SERMONS&&localStorage.getItem('torch-bmode')==='sermons'?'sermons':'music';
 function scrIndex(){SCV={};SCC={};SCB={};SCT={};SCALL=[];for(const [id,r] of Object.entries(SCR.songs)){if(typeof r!=='object')continue;SCALL.push(id);
   (r.tp||[]).forEach(t=>(SCT[t]=SCT[t]||[]).push(id));const bs=new Set();
   (r.v||[]).forEach(([b,c,v,to])=>{for(let n=v;n<=to;n++){const k=b+'.'+c+'.'+n;(SCV[k]=SCV[k]||[]);if(!SCV[k].includes(id))SCV[k].push(id)}const ck=b+'.'+c;SCC[ck]=(SCC[ck]||0)+1;bs.add(b)});bs.forEach(b=>SCB[b]=(SCB[b]||0)+1)}
@@ -2300,7 +2302,7 @@ const hms=t=>{const h=Math.floor(t/3600),m=Math.floor(t/60)%60,x=t%60;return (h?
 // ctx [b,c]: start the video where this chapter is read, when the church marked it
 function sermonList(ids,lim,ctx){const S=SCR.sermons||{};const L=[...new Set(ids)].filter(id=>S[id]).sort((a,b)=>String(S[b].p||'').localeCompare(String(S[a].p||'')));
   return `<ol class="list" style="list-style:none">${L.slice(0,lim||200).map(id=>{const x=S[id];const rr=(x.r||[]).find(r=>r[4]&&(!ctx||r[0]===ctx[0]&&r[1]===ctx[1]))||(x.r||[]).find(r=>r[4]);const at=rr?rr[4]:0;return `<li class="row"><div class="rk" style="font-size:13px">✝</div><div class="art thumb" style="background:${col(x.n||x.k)}">${esc((x.n||x.k||'?')[0])}<img src="https://i.ytimg.com/vi/${esc(id)}/mqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></div><div><a class="ti" href="${yt(id)+(at?'&t='+at+'s':'')}" target="_blank" rel="noopener">${esc(x.t)}</a><div class="by"><a href="#outlet-${esc(x.k)}">${esc(x.n||x.k)}</a>${x.p?' · '+esc(fmtD(x.p)):''} · ${(x.r||[]).map(([b,c,v,to])=>esc(vref(b,c,v,to))).join(', ')}${at?` · <b style="color:#FFB800">▶ starts at ${hms(at)}</b>`:''}</div></div>${x.v?`<div class="nums"><b>${fmt(x.v)}</b>views</div>`:''}</li>`}).join('')}</ol>`}
-const bmodeBar=()=>`<div class="pills bmode" role="group" aria-label="Show songs or sermons"><button class="pill" data-bm="music" aria-pressed="${bmode()==='music'}">♪ Music</button><button class="pill" data-bm="sermons" aria-pressed="${bmode()==='sermons'}">✝ Sermons</button></div>`;
+const bmodeBar=()=>!BIBLE_SERMONS?'':`<div class="pills bmode" role="group" aria-label="Show songs or sermons"><button class="pill" data-bm="music" aria-pressed="${bmode()==='music'}">♪ Music</button><button class="pill" data-bm="sermons" aria-pressed="${bmode()==='sermons'}">✝ Sermons</button></div>`;
 function bmodeHook(){view.querySelectorAll('[data-bm]').forEach(x=>x.onclick=()=>{localStorage.setItem('torch-bmode',x.dataset.bm);bible()})}
 const scRow=id=>{const r=SCR.songs[id];return typeof r==='string'?SCR.songs[r]:r};
 const scSong=id=>{const x=songById(id);const r=scRow(id)||{};return x?{...x}:{id,k:r.k,a:r.a,t:r.t,v:null}};
