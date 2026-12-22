@@ -5,6 +5,7 @@
    Counts: on-device tracker in index.html (localStorage torch-bd) + Supabase stats (follows, saves,
    ratings, votes, testimonies, hearts, games). Counts sync to table badge_counts once supabase/badges.sql is run. */
 (function(){
+/* Art pass after the V2 launch (Philip, Dec 22, 2026): redraw the Pillar of Fire frame (level 5) for every badge. Until then this art stays live. */
 const TIERS=[
  {lv:'Ember',metal:'Forged copper on basalt',sw:'#C77B4A',hair:'rgba(227,140,90,.5)'},
  {lv:'Flame',metal:'Gunmetal, ruby enamel, rose gold',sw:'#D9506E',hair:'rgba(232,160,168,.5)'},

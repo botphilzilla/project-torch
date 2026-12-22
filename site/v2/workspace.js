@@ -9,6 +9,7 @@ const say = (r, d) => `${r.sc >= 0 && d.lists[r.sc] ? 'Anyone on “' + d.lists[
 const down = (name, type, txt) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([txt], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4e3) };
 const csv = rows => { if (!rows.length) return ''; const h = Object.keys(rows[0]), q = v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v) && isNaN(v)) v = "'" + v; return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v }; return '\ufeff' + [h, ...rows.map(r => h.map(k => r[k]))].map(r => r.map(q).join(',')).join('\r\n') };
 async function render(view, arg) {
+  if (!V2.sell()) return (await V2.load('pro')).render(view);
   R = R || await TX.jget('d/radar.json'); const pro = V2.pro(), t = TABS.some(x => x[0] === arg) ? arg : 'lists', d = data(), again = () => { V2._pr = 0; const y = scrollY; render(view, t).then(() => scrollTo(0, y)) }; if (!d.lists[d.cur]) d.cur = 0;
   const gate = f => (...a) => V2.pro() ? f(...a) : V2.lock('workspace'); const L = d.lists[d.cur], demo = !pro && !L.l.length ? R.l.slice(0, 3).map(r => ({ t: 'a', k: r[0], n: r[1], g: r[2] })) : null, show = demo || L.l;
   const picker = `<select class="csel" id="wl" aria-label="Shortlist">${d.lists.map((x, i) => `<option value="${i}"${i === d.cur ? ' selected' : ''}>${e(x.n)} (${x.l.length})</option>`).join('')}</select>`; let h = '';

@@ -187,8 +187,16 @@ def main():
                            ("radar", "radar", "Radar: Christian artists breaking out now"), ("compare", "compare", "Compare Christian artists and songs"),
                            ("countdown", "countdown", "Countdown to a Million: songs about to hit a milestone"), ("scripture-map", "scripture-map", "The Scripture Map: which books of the Bible people are hearing"),
                            ("pew", "pew", "Pew to Playlist: songs churches sing and songs people play"), ("degrees", "degrees", "Six Degrees of TORCH: connect any two Christian artists"),
-                           ("magazine", "magazine", "TORCH Magazine: stories from the charts"), ("pro", "pro", "TORCH Pro"), ("about", "about", "About TORCH")]:
+                           ("magazine", "magazine", "TORCH Magazine: stories from the charts"), ("about", "about", "About TORCH")]:
         add(path, {"t": "v", "h": h, "n": title}, 0.7)
+
+    # --- Magazine stories (site/v2/stories.js), public ones only
+    src = (SITE / "v2/stories.js").read_text(encoding="utf-8") if (SITE / "v2/stories.js").exists() else ""
+    q = r"'((?:[^'\\]|\\.)*)'"
+    for m in re.finditer(rf"\{{ id: {q}, status: 'live', hero_image: {q},.*?date: {q}.*? t: {q}, dek: {q}", src):
+        sid, img, day, t, dek = (re.sub(r"\\(.)", r"\1", x) for x in m.groups())
+        img = "img/mag/" + (img or f"{sid}-card.png")
+        add(f"magazine/{sid}", {"t": "m", "h": f"story-{sid}", "d": {"t": t, "k": dek, "p": day, "im": img if (SITE / img).exists() else ""}}, 0.8)
 
     # --- Write shards
     rs, ks = defaultdict(dict), defaultdict(dict)

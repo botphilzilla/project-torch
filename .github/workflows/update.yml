@@ -228,7 +228,7 @@ jobs:
         run: |
           python scripts/v2_data.py
           python scripts/first_paint.py || echo "first paint skipped"
-          n=$(find site -type f | wc -l); echo "$n files (Cloudflare Pages allows 20,000)"
+          python scripts/shard.py --deploy  # fewer files: warns at 18,000, stops at Cloudflare's 20,000
       # GitHub Pages deploys were removed Dec 22 (Philip got "Failed to deploy to github-pages" emails): torchcharts.com
       # is served by Cloudflare Pages only. The old github.io address keeps its last deploy (a redirect to torchcharts.com).
       - name: Deploy to Cloudflare Pages (once CLOUDFLARE_API_TOKEN is saved)

@@ -23,11 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Build the site from saved data
-        run: bash scripts/build_preview.sh
-      - name: Too many files for Cloudflare Pages? (limit 20,000)
-        run: |
-          rm -rf site/videos/.git
-          n=$(find site -type f | wc -l); echo "$n files"; [ "$n" -lt 20000 ]
+        run: bash scripts/build_preview.sh --deploy
       - name: iPhone tap test in WebKit, behind a copy of the lock with a throwaway passphrase (nothing deploys if a tap does nothing)
         run: |
           export PASS=$(openssl rand -hex 16)

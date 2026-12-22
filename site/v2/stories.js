@@ -1,8 +1,13 @@
-/* The three draft stories. Figures are TORCH's, measured Dec 20 to 21, 2026 (site/d/insights.json, smap.json, miles.json that night).
-   status:'draft' keeps the banner on; Philip approves each one before it goes public (set status:'live'). */
+/* TORCH Magazine stories. Figures are TORCH's own; these three were measured Dec 20 to 21, 2026 (site/d/insights.json, smap.json,
+   miles.json that night) and approved by Philip on Dec 22, 2026.
+   status       'live' = public, 'draft' = only on the preview site. A new story starts as a draft; Philip approves each one.
+   hero_image   a photo in site/img/mag/, 16:9, WebP, about 1600x900 and under 250 KB, e.g. 'psalms.webp'. Empty = the navy and flame
+                card drawn from the story's own numbers. Add hero_alt (what the photo shows) and hero_credit with it.
+                TORCH's own or licensed photos only: never a YouTube thumbnail with anything added to it.
+   After adding a story: node scripts/mag_cards.js, which draws the share picture for stories without a photo. */
 const A = (k, n) => ({ live: k, n });
 const list = [
-  { id: 'global-shift', status: 'draft', cat: 'The numbers', date: '2026-12-21', min: 3, t: 'Two in five daily views now belong to Latin and Afrogospel', dek: 'The center of Christian music on YouTube is not where the industry looks for it.', hero: ['38.8%', 'of daily Christian music views go to Latin and Afrogospel artists'],
+  { id: 'global-shift', status: 'live', hero_image: '', cat: 'The numbers', date: '2026-12-21', min: 3, t: 'Two in five daily views now belong to Latin and Afrogospel', dek: 'The center of Christian music on YouTube is not where the industry looks for it.', hero: ['38.8%', 'of daily Christian music views go to Latin and Afrogospel artists'],
     body: [
       { p: 'Ask someone in the business to name the sound of Christian music and you will probably hear about Nashville. Look at what people pressed play on over one December day and you get a different answer.' },
       { p: 'Between December 20 and 21, TORCH measured about 47.7 million new views across the Christian songs and artist videos it tracks. Latin artists took 24.1% of them. Afrogospel took 14.7%. Together that is 38.8%, close to two in every five plays, and more than CCM and gospel combined.' },
@@ -16,7 +21,7 @@ const list = [
       { h: 'What this does not say' },
       { p: 'This is a snapshot, not a trend line. TORCH began daily tracking on December 17, so we can tell you how big these scenes are today and not yet how fast they grew to get here. It also counts where artists are from. YouTube does not tell us where the viewers are.' },
       { p: 'Even so, one day this lopsided is worth a second look from anyone booking a festival, building a playlist or signing an artist for next year.' }], note: 'Method: views gained on the same videos between two daily readings. Shares cover every tracked artist video. Genres and home countries are TORCH tags.' },
-  { id: 'psalms', status: 'draft', cat: 'Scripture', date: '2026-12-21', min: 3, t: 'The Psalms are still the songbook', dek: 'One book of the Bible accounts for a quarter of all Scripture-tied listening on TORCH.', hero: ['6.6M', 'daily views on songs that draw on the Psalms'],
+  { id: 'psalms', status: 'live', hero_image: '', cat: 'Scripture', date: '2026-12-21', min: 3, t: 'The Psalms are still the songbook', dek: 'One book of the Bible accounts for a quarter of all Scripture-tied listening on TORCH.', hero: ['6.6M', 'daily views on songs that draw on the Psalms'],
     body: [
       { p: 'Three thousand years ago the Psalms were written to be sung. On December 21 they still were, about 6.6 million times in a day.' },
       { p: 'TORCH matches songs to the passages they draw on. About 60% of the day’s views went to songs with a clear Scripture tie. A quarter of those, 25.3%, trace back to the Psalms. No other book comes close: John is second with 7.3%, then Revelation at 7.2% and Luke at 6.9%.' },
@@ -27,7 +32,7 @@ const list = [
       { p: 'The biggest of them that day was “Praise” by Elevation Worship. Isaias Saad’s Portuguese “Bondade de Deus” came next, which is a reminder that the songbook travels.' }, { cards: [A('elevationworship', 'Elevation Worship'), A('isaiassaad', 'Isaias Saad'), A('philwickham', 'Phil Wickham')] },
       { h: 'The quiet books' },
       { p: 'Seven books had no song leading with them that day: Ezra, Obadiah, Nahum, 2 Thessalonians, Philemon, and 2 and 3 John. If you write songs, that is an open invitation.' }, { link: ['#scripture-map', 'See all 66 books on The Scripture Map'] }], note: 'Method: each song counts once, under the main passage it draws on, so the books add up to the whole. Matches are made by TORCH and checked over time. Song lyrics are never shown.' },
-  { id: 'milestones', status: 'draft', cat: 'Milestones', date: '2026-12-21', min: 2, t: '45 songs, one week, and a lot of round numbers', dek: 'From a Congolese worship anthem nearing 50 million to a wave of first-time 100Ks.', hero: ['45', 'songs on pace to pass a YouTube milestone by December 28'],
+  { id: 'milestones', status: 'live', hero_image: '', cat: 'Milestones', date: '2026-12-21', min: 2, t: '45 songs, one week, and a lot of round numbers', dek: 'From a Congolese worship anthem nearing 50 million to a wave of first-time 100Ks.', hero: ['45', 'songs on pace to pass a YouTube milestone by December 28'],
     body: [
       { p: 'Round numbers are a little silly and everybody loves them. At the pace TORCH measured on December 21, 45 Christian songs will cross one before December 28.' },
       { p: 'The biggest is Dena Mwana’s “Saint Esprit.” The Congolese singer’s song is 99.85% of the way to 50 million views, about three days out.' }, { cards: [A('denamwana', 'Dena Mwana'), A('spiritofpraise', 'Spirit of Praise'), A('marvinsapp', 'Marvin Sapp')] },

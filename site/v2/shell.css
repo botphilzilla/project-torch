@@ -114,3 +114,5 @@ body.v2pv{padding-bottom:58px}
 .pkt{padding:14px 16px}.pkt .v2k0{margin:0 0 8px}.pkl{margin-top:12px}.pkw{margin:14px 0 0}
 @media(max-width:700px){.v2d.peek{height:fit-content;max-height:calc(100dvh - 8px)}.peek .pkv:not(:has(iframe)){height:clamp(112px,22dvh,190px);aspect-ratio:auto;display:grid;justify-content:center}.peek .pkv:not(:has(iframe)) .ytl{height:100%;width:auto;aspect-ratio:16/9}.peek .ytl button svg{width:52px;height:37px}
 .pks .v2pad{padding:13px 18px 11px}.peek .v2h2{font-size:23px}.peek .pkm{margin:11px 0;gap:7px}.peek .pkm div{padding:6px 10px}.peek .pkm b{font-size:17px}.peek .pkm small{font-size:11.5px;line-height:1.25;display:block}.pkt{padding:9px 12px}.pkt .v2k0{margin:0 0 4px}.pkt .spk{height:34px}.pkl{margin-top:4px}.pkl li{padding:6px 0;font-size:14px}.pkl li:nth-child(n+3){display:none}.pkw{margin:8px 0 0;line-height:1.4}.peek .pka{padding:9px 18px 10px;gap:8px}}
+/* memberships are not on sale yet: these only show on the preview site (html.sell, set in the head of index.html) */
+html:not(.sell) a[href="#pro"],html:not(.sell) a[href="#workspace"]{display:none!important}

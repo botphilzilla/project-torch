@@ -124,6 +124,12 @@ function dataPage(en, path) {
       ld: { "@context": "https://schema.org", "@type": d.sec === "churches" ? "Church" : "Organization", name: d.n, url: BASE + path, description: d.bio || "",
         ...(same.length ? { sameAs: same } : {}), ...(d.addr ? { address: d.addr } : {}) }, route: en.h, type: "profile" };
   }
+  if (en.t === "m") {
+    const img = BASE + (d.im || "brand/og-image.png");
+    return { title: d.t, desc: d.k, img, body: `<article class="seo"><h1>${esc(d.t)}</h1><p>${esc(d.k)}</p></article>`,
+      ld: { "@context": "https://schema.org", "@type": "Article", headline: d.t, description: d.k, image: img, url: BASE + path, datePublished: d.p,
+        author: { "@type": "Organization", name: "TORCH" }, publisher: { "@type": "Organization", name: "TORCH", logo: BASE + "brand/icon-512.png" } }, route: en.h, type: "article" };
+  }
   if (en.t === "v") {
     return { title: en.n, desc: `${en.n} on TORCH, the Christian music and media charts, updated every night.`, body: `<article class="seo"><h1>${esc(en.n)}</h1></article>`,
       ld: { "@context": "https://schema.org", "@type": "WebPage", name: en.n, url: BASE + path }, route: en.h, type: "website" };

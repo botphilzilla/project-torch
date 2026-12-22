@@ -3,6 +3,7 @@ const { $, $$ } = V2; const e = s => TX.esc(s);
 /* Go-live: put the Stripe or Lemon Squeezy checkout links here. Empty = the button explains that checkout is not open. */
 const BILLING = { pro_m: '', pro_y: '', team_m: '', team_y: '' }; let yr = false;
 async function render(view) {
+  if (!V2.sell()) { view.innerHTML = '<div class="v2">' + V2.empty('Memberships open soon', 'The charts, the Bible, churches, events and the Magazine are free, and they stay free.', '<a class="v2btn p" href="#songs">Open the Hot 100</a>') + '</div>' + V2.onward(); V2.seo({ t: 'TORCH memberships open soon', d: 'The TORCH charts are free.' }); return }
   const [R, I, M] = await Promise.all(['radar', 'insights', 'miles'].map(f => TX.jget('d/' + f + '.json'))), pro = V2.pro(), a = V2.day().a.filter(x => x.sp && x.sp.length > 1).slice(0, 2);
   const row = r => `<li style="display:grid;grid-template-columns:minmax(0,1fr) 74px 52px;gap:10px;align-items:center"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e(r[1])}</span>${V2.spark(r[8], 74, 24)}<span class="dl g" style="text-align:right">${r[6].toFixed(1)}×</span></li>`;
   const tier = (n, p, per, d, l, b, hi) => `<section class="v2card ptr${hi ? ' hi' : ''}"><h3 class="v2h3">${n}</h3><p class="v2h pr">${p}<small>${per}</small></p><p class="v2s" style="min-height:44px">${d}</p><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul>${b}</section>`, price = (m, y) => yr ? ['$' + y, ' a year'] : ['$' + m, ' a month'], P = price('14.99', '149'), T = price('49', '490');
