@@ -87,6 +87,18 @@
  ],
  "duplicates": [
   {
+   "id": "406234",
+   "t": "The Carey Nieuwhof Leadership Podcast: Lead Like Never Before",
+   "au": "Carey Nieuwhof",
+   "why": "same feed as a curated show"
+  },
+  {
+   "id": "2463234",
+   "t": "The Carey Nieuwhof Leadership Podcast",
+   "au": "Art of Leadership Network",
+   "why": "same title as carey-nieuwhof"
+  },
+  {
    "id": "1365610",
    "t": "The Bible in a Year (with Fr. Mike Schmitz)",
    "au": "Ascension",
@@ -110,24 +122,5 @@
    "why": "name in the title"
   }
  ],
- "raw_feeds": {
-  "179": {
-   "t": "Wisdom-Trek ©",
-   "status": 0,
-   "days": 1,
-   "last": "2026-12-22"
-  },
-  "4653261": {
-   "t": "Matutina",
-   "status": 0,
-   "days": 1,
-   "last": "2026-12-22"
-  },
-  "6959408": {
-   "t": "Traditional Catholic Daily Devotional",
-   "status": 0,
-   "days": 1,
-   "last": "2026-12-22"
-  }
- }
+ "raw_feeds": {}
 }
