@@ -6,10 +6,10 @@ import { KEY, records } from "../../server/signals.js";
 const q = encodeURIComponent, UUID = /^[0-9a-f-]{36}$/, min = { prefer: "return=minimal" };
 async function who(env, request) { const u = await user(env, request); if (!u) return [null, null]; return [u, await rpc(env, "team_of", { uid: u.id, mail: u.email })]; }
 async function show(env, u, t) {
-  const [p, b, w, sheets, keys, use] = await Promise.all([db(env, `team_profiles?team_id=eq.${t}&select=slug,allowed_origins`), db(env, `team_settings?owner=eq.${t}&select=brand`), db(env, `workspaces?owner=eq.${t}&select=lists:data->lists`),
-    db(env, `team_one_sheets?team_id=eq.${t}&select=id,slug,artist_slugs,is_active,opens,updated_at&order=created_at.desc&limit=100`), db(env, `team_api_keys?team_id=eq.${t}&select=id,label,key_prefix,rate_limit_per_min,last_used_at,is_active,created_at&order=created_at.desc&limit=20`), rpc(env, "team_usage", { t })]);
+  const [p, b, w, sheets, keys, use, seats] = await Promise.all([db(env, `team_profiles?team_id=eq.${t}&select=slug,allowed_origins`), db(env, `team_settings?owner=eq.${t}&select=brand,digest`), db(env, `workspaces?owner=eq.${t}&select=lists:data->lists`),
+    db(env, `team_one_sheets?team_id=eq.${t}&select=id,slug,artist_slugs,is_active,opens,updated_at&order=created_at.desc&limit=100`), db(env, `team_api_keys?team_id=eq.${t}&select=id,label,key_prefix,rate_limit_per_min,last_used_at,is_active,created_at&order=created_at.desc&limit=20`), rpc(env, "team_usage", { t }), u.id === t ? db(env, `team_seats?owner=eq.${t}&select=email&order=created_at`) : []]);
   const U = Object.fromEntries((use || []).map(x => [x.key_id, x]));
-  return { owner: u.id === t, terms: TERMS, slug: (p[0] || {}).slug || "", suggest: slugOf(((b[0] || {}).brand || {}).name) || "team-" + t.slice(0, 6), origins: (p[0] || {}).allowed_origins || [], artists: artistsOf((w[0] || {}).lists), sheets, keys: keys.map(k => ({ ...k, day: +(U[k.id] || {}).day || 0, over: +(U[k.id] || {}).over || 0 })) };
+  return { owner: u.id === t, team: { brand: (b[0] || {}).brand || {}, digest: (b[0] || {}).digest || "off", seats: (seats || []).map(s => s.email) }, terms: TERMS, slug: (p[0] || {}).slug || "", suggest: slugOf(((b[0] || {}).brand || {}).name) || "team-" + t.slice(0, 6), origins: (p[0] || {}).allowed_origins || [], artists: artistsOf((w[0] || {}).lists), sheets, keys: keys.map(k => ({ ...k, day: +(U[k.id] || {}).day || 0, over: +(U[k.id] || {}).over || 0 })) };
 }
 export async function onRequest({ request, env }) {
   if (!env.SUPABASE_SECRET_KEY) return json({ error: "not set up" }, 501);

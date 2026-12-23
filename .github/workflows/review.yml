@@ -1,0 +1,58 @@
+name: YouTube reviewer build
+# The paid features, open for one login only: youtube-review at review.torchcharts.com (docs/review.md on review/youtube).
+# Builds the frozen branch review/youtube with today's data and puts it on the Pages branch "review", never on main, so
+# torchcharts.com is not touched. To stop it, disable this workflow or delete the branch.
+on:
+  push:
+    branches: [review/youtube]
+  schedule:
+    - cron: "30 12 * * *"  # after the nightly update
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: youtube-review
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      URL: https://review.torchcharts.pages.dev
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: review/youtube
+      - name: Today's data from main (data only, never code)
+        run: |
+          git fetch -q --depth=1 origin main:refs/remotes/origin/main
+          git ls-tree -r --name-only origin/main -- data site | grep -E '^data/|^site/.*\.json$' > /tmp/data.txt
+          [ "$(wc -l < /tmp/data.txt)" -gt 100 ] || { echo "::error::no data on main"; exit 1; }
+          git checkout -q origin/main --pathspec-from-file=/tmp/data.txt
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Membership and lock checks
+        run: node --test test/*.test.mjs
+      - name: Build the site from saved data
+        run: bash scripts/build_preview.sh --deploy
+      - name: Lock the build (it only opens for requests signed by the password page)
+        run: cp preview/_review.js functions/_middleware.js
+      - name: Deploy to the Pages branch "review"
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: fb5856b6d3ca7ff1900f2a56e5758aab
+          command: pages deploy site --project-name=torchcharts --branch=review --commit-dirty=true
+      - name: Check that nothing opens without the signature
+        run: |
+          sleep 15; bad=0
+          for p in / /d/core.json /v2/shell.js /artists/skillet.json /d/m1/radar.json /d/m2/radar.json /d/m2%2Fradar.json /api/beta-login /api/entitle /p/sample-booking/phil-wickham; do
+            c=$(curl -s -o /dev/null -w '%{http_code}' -H "x-torch-review: 1.a" "$URL$p"); echo "$c $p"
+            case "$c" in 401|302|403) ;; *) bad=1 ;; esac
+          done
+          c=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL/api/beta-login"); echo "$c POST /api/beta-login"; [ "$c" = 401 ] || bad=1
+          [ $bad = 0 ] || { echo "::error::The reviewers' build is reachable without the password"; exit 1; }

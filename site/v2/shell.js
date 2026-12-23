@@ -30,16 +30,19 @@ const V2 = window.V2 = {
   TEAM_API: false, // Team API and white-label embeds, on hold: YouTube's rules don't allow an API built on their data (Philip, Dec 22 2026). To bring them back, set this and TEAM.api in server/team.js to true. Live one-sheet links stay on
   STUDIO: false, // Songwriter Studio, parked for a future update (Philip, Dec 22 2026). true brings back all of it: page, menu, plans wording and, through scripts/studio_data.py, the endpoints
   preview: /\.torchcharts\.pages\.dev$|^localhost$|^127\.|^\[::1\]/.test(location.hostname),
+  REVIEW: location.hostname === 'review.torchcharts.com', // the YouTube reviewers' address (docs/review.md): one sample account on the Team plan, everything open, nothing for sale
+  get live() { return !V2.preview && (V2.SALE || V2.REVIEW) }, // memberships come from the signed-in account, not from this device
+  get origin() { return V2.preview || V2.REVIEW ? location.origin : 'https://torchcharts.com' }, // where shared links point
   TIERS: ['Free', 'Torchbearer', 'Pro', 'Team'],
   NEED: { radar: 1, countdown: 1, compare: 1, deep: 1, deep1000: 2, birthday: 1, labs: 1, first: 1, perks: 1, drop: 1, radar50: 2, countdown50: 2, compare4: 2, why: 2, insights: 2, workspace: 2, onesheet: 2, pew: 2, smap: 2, procards: 2, credits: 2, rules: 2, studio: 2, pro: 2, team: 3, api: 3 },
   TRIAL: 7, // free days of Pro for a first membership; functions/api/checkout.js is what grants them
-  sell: () => V2.preview || V2.SALE,
+  sell: () => V2.preview || V2.live,
   tier: () => { if (!V2.preview) return V2.ent || 0; const v = localStorage.getItem('torch-tier'); return v == null ? localStorage.getItem('torch-pro-preview') === '1' ? 2 : 0 : Math.max(0, Math.min(3, +v || 0)) },
   fan: () => V2.tier() >= 1, pro: () => V2.tier() >= 2, team: () => V2.tier() >= 3,
   adfree: () => V2.fan(), // sponsor modules and promoted spots step aside for members
   /* a data file in the cut this member may have: d/ free, d/m1/ Torchbearer, d/m2/ Pro and Team. A refusal falls back to the free cut. */
   cut(n, fan) { const t = V2.tier(), d = t >= 2 ? 'm2/' : t === 1 && fan ? 'm1/' : ''; return (d ? V2.paid(d + n + '.json') : TX.jget('d/' + n + '.json')).catch(x => { if (d) return TX.jget('d/' + n + '.json'); throw x }) },
-  paid: f => TX.jget('d/' + f).catch(async x => { if (V2.preview || !V2.SALE || !V2.tier() || !await V2.load('members').then(m => m.renew())) throw x; return TX.jget('d/' + f) }),
+  paid: f => TX.jget('d/' + f).catch(async x => { if (!V2.live || !V2.tier() || !await V2.load('members').then(m => m.renew())) throw x; return TX.jget('d/' + f) }),
   extra: k => V2.paid('m2/a/' + TX.hex2(TX.fnv(k) & 127) + '.json').then(j => j[k] || {}).catch(() => ({})),
   setTier(n) { try { localStorage.setItem('torch-tier', n) } catch (_) {} torchLabs.reset(); ga('tier_preview', { tier: V2.TIERS[n] }); V2.topbar(); V2.dress(); TX.render() },
   /* profile theme and badge frames for members: v2/perks.js, only fetched for them */
@@ -55,7 +58,7 @@ const V2 = window.V2 = {
   star(o) { const on = V2.watched(o); return `<button class="ib st" type="button" aria-pressed="${on}" aria-label="${on ? 'Remove from' : 'Add to'} watchlist: ${e(o.n)}" title="Watchlist" data-star="${e(JSON.stringify(o))}" data-track="${e(TX.st.v)}_watchlist_toggle">${ic.star}</button>` },
   watch: () => LS('torch-watch', []),
   watched(o) { const k = V2.key(o); return V2.watch().some(x => V2.key(x) === k) },
-  toggle(o) { if (!V2.preview && V2.SALE && V2.fan() && o.t !== 's' && !V2.watched(o)) V2.load('members').then(m => m.follow([o.k])).catch(() => {}); let L = V2.watch(); const k = V2.key(o), on = !L.some(x => V2.key(x) === k); L = on ? [{ ...o, d: new Date().toISOString().slice(0, 10), at: Date.now() }, ...L].slice(0, 300) : L.filter(x => V2.key(x) !== k); save('torch-watch', L); V2.topbar();
+  toggle(o) { if (V2.live && V2.fan() && o.t !== 's' && !V2.watched(o)) V2.load('members').then(m => m.follow([o.k])).catch(() => {}); let L = V2.watch(); const k = V2.key(o), on = !L.some(x => V2.key(x) === k); L = on ? [{ ...o, d: new Date().toISOString().slice(0, 10), at: Date.now() }, ...L].slice(0, 300) : L.filter(x => V2.key(x) !== k); save('torch-watch', L); V2.topbar();
     $$('[data-star]').forEach(b => { const y = JSON.parse(b.dataset.star); if (V2.key(y) === k) b.setAttribute('aria-pressed', on) });
     V2.toast(on ? `${e(o.n)} is on your watchlist${o.r ? `, saved at #${o.r}` : ''}. <a href="#watchlist">Open</a>` : `${e(o.n)} removed.`); return on },
   seen(o) { save('torch-recent', [o, ...LS('torch-recent', []).filter(x => V2.key(x) !== V2.key(o))].slice(0, 24)) },
@@ -92,7 +95,8 @@ const V2 = window.V2 = {
   needs(v) { return V2.LISTS.includes(v) ? ['people', 'av'].filter(n => !TX.haveX(n)).map(n => TX.loadX(n)) : v === 'songs' || v === 'artists' ? (TX.haveC(TX.st.p, TX.st.r, TX.st.g) ? [] : [TX.loadC(TX.st.p, TX.st.r, TX.st.g)]) : [] },
   boot() { if (V2.STUDIO) document.documentElement.classList.add('studio'); else delete V2.LAZY.studio; for (const v in V2.LAZY) V2.views[v] = () => lazyView(v); V2.views.songs = () => chart('songs'); V2.views.artists = () => chart('artists'); V2.views.notfound = notfound; V2.views.pulse = insights;
     document.documentElement.style.setProperty('--topH', (($('.top') || {}).offsetHeight || 66) + 'px'); 
-    if (V2.SALE && !V2.preview) { document.documentElement.classList.add('sell'); const c = LS('torch-member', null); V2.ent = c && Date.now() - c.at < 432e5 ? c.t : 0; let on = !!c || /[?&]member=[12]/.test(location.search); try { on = on || Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)) } catch (_) {} if (on) setTimeout(() => V2.load('members').then(m => m.check()).catch(() => {}), 1500) }
+    if (V2.REVIEW) { document.documentElement.classList.add('sell'); V2.ent = 3; V2.load('review').then(m => m.start()).catch(() => {}) }
+    else if (V2.live) { document.documentElement.classList.add('sell'); const c = LS('torch-member', null); V2.ent = c && Date.now() - c.at < 432e5 ? c.t : 0; let on = !!c || /[?&]member=[12]/.test(location.search); try { on = on || Object.keys(localStorage).some(k => /^sb-.*-auth-token$/.test(k)) } catch (_) {} if (on) setTimeout(() => V2.load('members').then(m => m.check()).catch(() => {}), 1500) }
     V2.topbar(); V2.dress();
     if (V2.preview) { const go = () => V2.load('preview').then(m => { m.start(); if (/[?&]member=[12]/.test(location.search)) V2.load('members').then(x => x.check()).catch(() => {}) }).catch(() => {}); document.readyState === 'complete' ? go() : addEventListener('load', go) } },
   topbar() { const n = V2.watch().length; $$('.v2wn').forEach(b => { b.hidden = !n; b.textContent = n > 99 ? '99+' : n }); const g = $('#v2gopro'); if (g) g.hidden = !V2.sell(); if (g) g.textContent = V2.pro() ? V2.TIERS[V2.tier()] + ' is on' : V2.fan() ? 'Torchbearer' : 'Go Pro' },

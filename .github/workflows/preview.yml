@@ -26,7 +26,7 @@ jobs:
         with:
           node-version: "22"
       - name: Membership checks (gate, Stripe webhook, alerts, mail)
-        run: node --test test/members.test.mjs test/team.test.mjs test/labs.test.mjs test/mail.test.mjs test/studio.test.mjs
+        run: node --test test/members.test.mjs test/team.test.mjs test/labs.test.mjs test/mail.test.mjs test/studio.test.mjs test/review.test.mjs
       - name: Build the site from saved data
         run: bash scripts/build_preview.sh --deploy
       - name: iPhone tap test in WebKit, behind a copy of the lock with a throwaway passphrase (nothing deploys if a tap does nothing)

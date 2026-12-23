@@ -1,12 +1,14 @@
 /* Alert rules on one artist, song or album: "enters the Top 50", "jumps 10 spots", "5 new churches". Saved in watchlist_alert_rules
    (Supabase) once memberships are live, on this device in the preview. scripts/alerts.mjs reads them after the nightly build. */
-const { $, $$, LS, save } = V2; const e = s => TX.esc(s), K = 'torch-rules', NM = 'torch-rule-names', live = () => !V2.preview && V2.SALE && V2.pro();
+const { $, $$, LS, save } = V2; const e = s => TX.esc(s), K = 'torch-rules', NM = 'torch-rule-names', live = () => V2.live && V2.pro();
 const KIND = [['enters_top_50', 'enters the Top 50', 50], ['jumps_spots', 'jumps 10 or more spots in a day', 10], ['new_church_adds', 'is sung by 5 or more new churches in a week', 5]];
 const words = r => r.rule_type === 'enters_top_50' ? `enters the Top ${r.threshold}` : r.rule_type === 'jumps_spots' ? `jumps ${r.threshold}+ spots in a day` : `is sung by ${r.threshold}+ new churches in a week`;
 const id = o => o.t === 'a' ? ['artist', o.k] : o.t === 's' ? ['song', o.k + '.' + o.id] : ['album', o.id + '-' + o.k];
 const link = r => r.target_type === 'artist' ? '#artist-' + encodeURIComponent(r.target_id) : r.target_type === 'song' ? '#song-' + r.target_id : '#album-' + r.target_id;
 async function box(el, d) {
   if (!el) return; const pro = V2.pro(), M = live() ? await V2.load('members') : null, get = async () => M ? M.rules.list() : LS(K, []), names = LS(NM, {}); let L = pro ? await get().catch(() => null) : [], pickd = null;
+  /* on a new device only the account knows the rules, so names are read from the artist files */
+  await Promise.all((L || []).filter(r => !names[r.target_id]).slice(0, 40).map(async r => { const t = r.target_id, al = r.target_type === 'album', i = al ? t.indexOf('-') : t.lastIndexOf('.'), k = r.target_type === 'artist' ? t : al ? t.slice(i + 1) : t.slice(0, i), p = await TX.artFile(k).catch(() => null); if (!p) return; const s = r.target_type === 'song' && (p.songs || []).find(x => x.id === t.slice(i + 1)); names[t] = s ? TX.songName({ ...s, a: p.a }) : al ? 'An album by ' + p.a : p.a })); save(NM, names);
   const W = [...V2.watch(), ...d.lists.flatMap(l => l.l)].filter((o, i, a) => a.findIndex(x => V2.key(x) === V2.key(o)) === i).slice(0, 60);
   const draw = () => {
     if (!el.isConnected) return; const show = pro ? L || [] : [{ target_type: 'artist', target_id: 'philwickham', rule_type: 'enters_top_50', threshold: 50, active: true, s: 1 }], nm = r => names[r.target_id] || (r.s ? 'Phil Wickham' : r.target_id);

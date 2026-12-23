@@ -147,7 +147,7 @@ SQL, in this order: `supabase/memberships.sql`, `2026_12_memberships_and_team_ap
 7. Card `4000 0000 0000 0341` saves fine and fails when charged: use it for a trial, then end the trial in the test dashboard.
 8. Stripe > Webhooks: every delivery shows 200. Resend one; nothing changes twice.
 9. Signed out, open `/d/m2/radar.json` on the live site: 401. As a Torchbearer: 403. As Pro: the file.
-10. Switch the preview's Stripe test webhook off (it writes to the same database as the live site). Empty the test rows in `memberships` and `member_badges` so founding numbers start at #001, save the live keys, set `SALE: true` in `site/v2/shell.js`, and buy one real Torchbearer month yourself.
+10. Switch the preview's Stripe test webhook off (it writes to the same database as the live site). Empty the test rows in `memberships` and `member_badges` (and take out the YouTube reviewer's sample account, `docs/review.md`) so founding numbers start at #001, save the live keys, set `SALE: true` in `site/v2/shell.js`, and buy one real Torchbearer month yourself.
 
 Google Analytics: every buy button sends `begin_checkout` with `plan`, `billing` and `value`. Mark it at Admin > Data display > Key events. Analytics is off on preview addresses, so the first ones show up after launch.
 

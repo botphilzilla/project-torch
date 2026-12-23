@@ -9,6 +9,7 @@
 //   CF_ACCESS_AUD        optional: the Access application's AUD tag, so only this app's logins count
 // Without the first two it answers 501 and the site keeps the normal email sign-in.
 
+import { isReview, reviewer } from "../../server/review.js";
 const SB_URL = "https://mdulvyiuzsvqwkppacwy.supabase.co";
 const b64u = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(s.length / 4) * 4, "=")), c => c.charCodeAt(0));
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
@@ -33,6 +34,8 @@ async function verify(jwt, team, aud) {
 }
 
 export async function onRequestPost({ request, env }) {
+  // review.torchcharts.com: past the password page, every reviewer gets the one sample account (server/review.js)
+  if (await isReview(env, request)) { try { return json(await reviewer(env)); } catch (e) { console.log("reviewer:", e.message); return json({ error: "try again" }, 502); } }
   const SK = env.SUPABASE_SECRET_KEY, team = String(env.CF_ACCESS_TEAM || "").replace(/^https?:\/\//, "").replace(/\/.*$/, "");
   if (!SK || !team) return json({ error: "not set up" }, 501);
   let email = null;

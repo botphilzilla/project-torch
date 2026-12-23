@@ -2,7 +2,7 @@
 <html lang="en">
 <head><script>/* Promote + Priority Review are off for now (Philip, Dec 22). Set PROMO_ON=true to bring them back. */var PROMO_ON=false;</script>
 <script>/* Form emails (Philip, Dec 19): FormSubmit never activated. Every form call to formsubmit.co now goes to TORCH's Google Apps Script (emails Philip from Gmail + logs a Google Sheet; script in project files forms/torch-forms-apps-script.gs). Empty URL = no emails; Supabase "submissions" still keeps everything. */(function(){var GAS_URL="https://script.google.com/macros/s/AKfycbxH0q399Ja4yLsC04nld1-C07beisGi-yetXva_f4sJ5fejCsa_hAW-TNSU5UeDrSD-Pw/exec";var f=window.fetch;window.fetch=function(u,o){if(!/formsubmit\.co/.test(String(u&&u.url||u)))return f.apply(this,arguments);if(!GAS_URL)return Promise.reject(new Error("form email off"));return f(GAS_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:(o&&o.body)||"{}",redirect:"follow"})}})();</script><script>/* Private beta gate: testers sign the NDA at beta/ first. Soft gate: the data files stay public URLs. */
-(function(){var GATE=!(/\.torchcharts\.pages\.dev$|^localhost$/.test(location.hostname));if(!GATE){window['ga-disable-G-HRQDL5RCYD']=true;document.documentElement.classList.add('sell')}try{if(GATE&&!localStorage.getItem('torch-nda'))location.replace('beta/?next='+encodeURIComponent(location.hash))}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-HRQDL5RCYD"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-HRQDL5RCYD",{send_page_view:false});</script>
+(function(){var GATE=!(/\.torchcharts\.pages\.dev$|^localhost$|^review\.torchcharts\.com$/.test(location.hostname));if(!GATE){window['ga-disable-G-HRQDL5RCYD']=true;document.documentElement.classList.add('sell')}try{if(GATE&&!localStorage.getItem('torch-nda'))location.replace('beta/?next='+encodeURIComponent(location.hash))}catch(e){}})();</script><script async src="https://www.googletagmanager.com/gtag/js?id=G-HRQDL5RCYD"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-HRQDL5RCYD",{send_page_view:false});</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F172A">
@@ -2494,10 +2494,13 @@ if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)))setTimeout(()
 /* Beta testers get My TORCH with no second sign-up (Philip, Dec 22). Their Cloudflare beta login is checked by
    functions/api/beta-login.js, which hands back a one-time Supabase token for the same email. Skipped once they
    sign out on purpose, or when that endpoint isn't set up (then the normal sign-in stays). */
-setTimeout(()=>{let off=0;try{off=localStorage.getItem('torch-bl-off')||sessionStorage.getItem('torch-bl');sessionStorage.setItem('torch-bl','1')}catch(_){}
+/* review.torchcharts.com: past the password page everyone gets the one sample account, again on each visit if it signed out.
+   Account pages wait for this promise. */
+const tbSwap=j=>!j||!j.token_hash?0:sbLoad().then(sb=>sb.auth.verifyOtp({token_hash:j.token_hash,type:'magiclink'})).then(({error})=>{if(error)return;TB=null;return tbMe().then(()=>{if(TBV()||st.v==='account')render()})});
+const RVW=location.hostname==='review.torchcharts.com';if(RVW)window.torchSignIn=new Promise(r=>setTimeout(r,300)).then(sbLoad).then(sb=>sb.auth.getUser()).then(u=>u.data&&u.data.user?0:fetch('/api/beta-login',{method:'POST',credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(tbSwap)).catch(()=>{});
+setTimeout(()=>{if(RVW)return;let off=0;try{off=localStorage.getItem('torch-bl-off')||sessionStorage.getItem('torch-bl');sessionStorage.setItem('torch-bl','1')}catch(_){}
   if(off||Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))||location.hostname==='localhost')return;
-  fetch('/api/beta-login',{method:'POST',credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(j=>{if(!j||!j.token_hash)return;
-    return sbLoad().then(sb=>sb.auth.verifyOtp({token_hash:j.token_hash,type:'magiclink'})).then(({error})=>{if(error)return;TB=null;tbMe().then(()=>{if(TBV()||st.v==='account')render()})})}).catch(()=>{})},1200);
+  fetch('/api/beta-login',{method:'POST',credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(tbSwap).catch(()=>{})},1200);
 function tbNeed(msg){const n=document.getElementById('tbneed');if(n)n.remove();const d=document.createElement('div');d.id='tbneed';d.className='tbneed';d.setAttribute('role','dialog');d.innerHTML=`<p>${esc(msg)}</p><a class="btn p" href="#torchbearer">Join My TORCH (free)</a><button class="btn g" type="button">Not now</button>`;document.body.appendChild(d);d.querySelector('button').onclick=()=>d.remove();d.querySelector('a').onclick=()=>d.remove()}
 const FKL={artist:'Follow',song:'Save',label:'Follow',producer:'Follow',outlet:'Follow'};
 const fbtn=(kind,key)=>`<button type="button" class="btn g fbtn" data-fk="${kind}" data-fkey="${esc(key)}">♡ ${FKL[kind]}</button>`;
