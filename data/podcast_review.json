@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-22",
+ "asof": "2026-12-23",
  "dead": [
   {
    "show": "cooper-stuff",
@@ -87,18 +87,6 @@
  ],
  "duplicates": [
   {
-   "id": "406234",
-   "t": "The Carey Nieuwhof Leadership Podcast: Lead Like Never Before",
-   "au": "Carey Nieuwhof",
-   "why": "same feed as a curated show"
-  },
-  {
-   "id": "2463234",
-   "t": "The Carey Nieuwhof Leadership Podcast",
-   "au": "Art of Leadership Network",
-   "why": "same title as carey-nieuwhof"
-  },
-  {
    "id": "1365610",
    "t": "The Bible in a Year (with Fr. Mike Schmitz)",
    "au": "Ascension",
@@ -109,15 +97,39 @@
    "t": "The Bible Recap",
    "au": "Tara-Leigh Cobble",
    "why": "same feed as a curated show"
+  },
+  {
+   "id": "545010",
+   "t": "Ruslan KD Podcast",
+   "au": "Ruslan KD",
+   "why": "same feed as a curated show"
+  },
+  {
+   "id": "420579",
+   "t": "Unbelievable?",
+   "au": "Premier Unbelievable?",
+   "why": "same feed as a curated show"
+  },
+  {
+   "id": "745325",
+   "t": "The RELEVANT Podcast",
+   "au": "RELEVANT Magazine",
+   "why": "same feed as a curated show"
+  },
+  {
+   "id": "6620461",
+   "t": "The Sean McDowell Show",
+   "au": "The Sean McDowell Show",
+   "why": "same feed as a curated show"
   }
  ],
  "artist_links_to_confirm": [
   {
    "show": "relevant",
-   "video": "DDnnVIviMdg",
-   "title": "Jamie MacDonald, Instagram’s Creed Problem and Pope Leo vs. AI — Ep. 1322",
+   "video": "P-MOqSHXpO4",
+   "title": "Jackie Hill Perry",
    "artist": [
-    "jamiemacdonald"
+    "jackiehillperry"
    ],
    "why": "name in the title"
   }
