@@ -18,7 +18,7 @@ export const BRAND = { name: "Sample Booking Co.", logo: "", color: "#0F766E", f
 export function sample(uid, now = Date.now()) {
   const day = n => new Date(now - n * 864e5).toISOString(), sheet = (slug, ks) => ({ team_id: uid, slug, artist_slugs: ks, brand_color: BRAND.color, footer_text: BRAND.foot, agent_contact: BRAND.agent });
   return [
-    ["torchbearers", "user_id", { user_id: uid, name: "TORCH Sample", bio: "Sample account for app reviewers." }],
+    // the profile name and follows are added by the page (rvName in site/index.html): the server key has no access to those tables
     ["workspaces", "owner", { owner: uid, data: { cur: 0, lists: [{ n: "Spring tour ideas", l: ART.slice(0, 4) }, { n: "Radio picks", l: ART.slice(2) }], rules: [{ sc: 0, g: "All", f: "dr", v: 50 }, { sc: -1, g: "Hip-Hop", f: "m", v: 1.5 }] } }],
     ["team_settings", "owner", { owner: uid, brand: BRAND, digest: "off" }],
     ["team_profiles", "team_id", { team_id: uid, slug: "sample-booking" }],
@@ -26,7 +26,6 @@ export function sample(uid, now = Date.now()) {
     ["team_seats", "owner,email", { owner: uid, email: BRAND.agent.e }],
     ["watchlist_alert_rules", "user_id,target_type,target_id,rule_type", [["philwickham", "enters_top_50", 50], ["skillet", "jumps_spots", 10], ["elevationworship", "new_church_adds", 5]].map(([target_id, rule_type, threshold]) => ({ user_id: uid, target_type: "artist", target_id, rule_type, threshold }))],
     ["user_follows", "user_id,artist_slug", [["skillet", 214, 41], ["forrestfrank", 163, 33], ["philwickham", 128, 26], ["annewilson", 305, 12]].map(([artist_slug, rank_at_follow, n]) => ({ user_id: uid, artist_slug, rank_at_follow, followed_at: day(n) }))],
-    ["follows", "user_id,kind,key", ART.slice(0, 5).map(a => ({ user_id: uid, kind: "artist", key: a.k }))],
     ["member_looks", "user_id", { user_id: uid, theme: "ember", frame: "copper", founder: true }],
     ["member_prefs", "user_id", { user_id: uid, alerts: false }]
   ];

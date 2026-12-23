@@ -2497,7 +2497,10 @@ if(Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k)))setTimeout(()
 /* review.torchcharts.com: past the password page everyone gets the one sample account, again on each visit if it signed out.
    Account pages wait for this promise. */
 const tbSwap=j=>!j||!j.token_hash?0:sbLoad().then(sb=>sb.auth.verifyOtp({token_hash:j.token_hash,type:'magiclink'})).then(({error})=>{if(error)return;TB=null;return tbMe().then(()=>{if(TBV()||st.v==='account')render()})});
-const RVW=location.hostname==='review.torchcharts.com';if(RVW)window.torchSignIn=new Promise(r=>setTimeout(r,300)).then(sbLoad).then(sb=>sb.auth.getUser()).then(u=>u.data&&u.data.user?0:fetch('/api/beta-login',{method:'POST',credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(tbSwap)).catch(()=>{});
+/* The reviewer's profile name and follows. Only the signed-in account may write these two tables (supabase/grants.sql), so the page adds them, once. */
+async function rvName(){const me=await tbMe();if(!me||me.name)return;const {error}=await SBC.from('torchbearers').insert({user_id:me.uid,name:'TORCH Sample',bio:'Sample account for app reviewers.'});if(error)return;
+  await SBC.from('follows').upsert(['philwickham','elevationworship','forrestfrank','skillet','lecrae'].map(key=>({user_id:me.uid,kind:'artist',key})),{ignoreDuplicates:true});TB=null;await tbMe();if(TBV()||st.v==='feed')render()}
+const RVW=location.hostname==='review.torchcharts.com';if(RVW)window.torchSignIn=new Promise(r=>setTimeout(r,300)).then(sbLoad).then(sb=>sb.auth.getUser()).then(u=>u.data&&u.data.user?0:fetch('/api/beta-login',{method:'POST',credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(tbSwap)).then(rvName).catch(()=>{});
 setTimeout(()=>{if(RVW)return;let off=0;try{off=localStorage.getItem('torch-bl-off')||sessionStorage.getItem('torch-bl');sessionStorage.setItem('torch-bl','1')}catch(_){}
   if(off||Object.keys(localStorage).some(k=>/^sb-.*-auth-token$/.test(k))||location.hostname==='localhost')return;
   fetch('/api/beta-login',{method:'POST',credentials:'same-origin'}).then(r=>r.ok?r.json():null).then(tbSwap).catch(()=>{})},1200);
