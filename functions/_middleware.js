@@ -9,7 +9,8 @@
 //
 // What reviewers see (Philip, Dec 23 2026: "make sure youtube-review has access to the highest tier"): past the password, each
 // request goes on to a separate build with the paid features open, on the Pages branch "review" (docs/review.md on the
-// memberships branch). It only opens for requests signed here. If that build is missing, the normal site answers.
+// memberships branch). It only opens for requests signed here. The two sites are never mixed: when that build is
+// slow to answer, the reviewer sees a short "one moment" page that tries again by itself.
 
 const HOST = "review.torchcharts.com";
 const COOKIE = "torch_review";
@@ -53,14 +54,24 @@ button{margin-top:18px;width:100%;padding:12px;border:0;border-radius:9px;backgr
 <button type="submit">Sign in</button>${msg ? `<div class="e">${msg}</div>` : ""}</form></body></html>`,
   { status: msg ? 401 : 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
 
-// The request as sent on to the reviewers' build, or null when that build doesn't answer.
+// The request as sent on to the reviewers' build. A new deploy can miss for a moment, so it tries three times.
 async function build({ request, env }) {
-  if (!env.SUPABASE_SECRET_KEY) return null;
   const url = new URL(request.url), now = Date.now(), headers = new Headers(request.headers), read = /^(GET|HEAD)$/.test(request.method);
   headers.delete("cookie"); // the password ticket stays here
   headers.set(SIGNED, now + "." + (await sign(env.SUPABASE_SECRET_KEY, "torch-review:" + now)));
-  const r = await fetch(BUILD + url.pathname + url.search, { method: request.method, headers, body: read ? undefined : await request.arrayBuffer(), redirect: "manual" }).catch(() => null);
-  if (!r || !r.headers.get(SIGNED)) return read ? null : new Response('{"error":"try again"}', { status: 502, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  const body = read ? undefined : await request.arrayBuffer();
+  let r = null;
+  for (let n = 0; n < 3; n++) {
+    if (n) await new Promise(k => setTimeout(k, 400 * n));
+    r = await fetch(BUILD + url.pathname + url.search, { method: request.method, headers, body, redirect: "manual" }).catch(() => null);
+    if (r && r.headers.get(SIGNED)) break;
+    r = null; // the build never saw it (no mark on the answer), so sending it again is safe
+  }
+  if (!r) {
+    const html = (request.headers.get("accept") || "").includes("text/html");
+    return new Response(html ? '<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta http-equiv="refresh" content="6"><title>TORCH</title><body style="font:16px system-ui;background:#0F172A;color:#F8FAFC;display:grid;place-items:center;min-height:90vh"><p>One moment. TORCH is updating and this page will open by itself.</p>' : '{"error":"try again"}',
+      { status: 503, headers: { "content-type": html ? "text/html; charset=utf-8" : "application/json", "cache-control": "no-store", "retry-after": "6" } });
+  }
   const out = new Response(r.body, r), to = out.headers.get("location");
   if (to && to.startsWith(BUILD)) out.headers.set("location", to.slice(BUILD.length) || "/");
   return out;
@@ -89,7 +100,7 @@ export async function onRequest(ctx) {
     return new Response(null, { status: 303, headers: { location: "/", "set-cookie": `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
   }
   if (!(await valid(secret, request.headers.get("cookie")))) return page();
-  const r = (await build(ctx)) || (await next());
+  const r = await build(ctx);
   const out = new Response(r.body, r);
   out.headers.set("x-robots-tag", "noindex, nofollow");
   return out;

@@ -49,10 +49,12 @@ jobs:
           command: pages deploy site --project-name=torchcharts --branch=review --commit-dirty=true
       - name: Check that nothing opens without the signature
         run: |
-          sleep 15; bad=0
-          for p in / /d/core.json /v2/shell.js /artists/skillet.json /d/m1/radar.json /d/m2/radar.json /d/m2%2Fradar.json /api/beta-login /api/entitle /p/sample-booking/phil-wickham; do
-            c=$(curl -s -o /dev/null -w '%{http_code}' -H "x-torch-review: 1.a" "$URL$p"); echo "$c $p"
-            case "$c" in 401|302|403) ;; *) bad=1 ;; esac
+          for t in 1 2 3 4; do  # a new deploy answers 404 in places for a minute; only 401 counts as locked
+            sleep 30; bad=0
+            for p in / /d/core.json /v2/shell.js /artists/skillet.json /d/m1/radar.json /d/m2/radar.json /d/m2%2Fradar.json /api/beta-login /api/entitle /p/sample-booking/phil-wickham; do
+              c=$(curl -s -o /dev/null -w '%{http_code}' -H "x-torch-review: 1.a" "$URL$p"); echo "$c $p"; [ "$c" = 401 ] || bad=1
+            done
+            c=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL/api/beta-login"); echo "$c POST /api/beta-login"; [ "$c" = 401 ] || bad=1
+            [ $bad = 0 ] && exit 0
           done
-          c=$(curl -s -o /dev/null -w '%{http_code}' -X POST "$URL/api/beta-login"); echo "$c POST /api/beta-login"; [ "$c" = 401 ] || bad=1
-          [ $bad = 0 ] || { echo "::error::The reviewers' build is reachable without the password"; exit 1; }
+          echo "::error::The reviewers' build does not answer 401 everywhere without the password"; exit 1
