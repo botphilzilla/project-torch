@@ -1,22 +1,24 @@
 name: V2 preview
-# Private preview of the V2 redesign. Runs only on redesign/v2-preview and deploys to a Cloudflare Pages *preview*
+# Private previews: redesign/v2-preview -> v2-preview.torchcharts.pages.dev, feat/free-music-apis -> free-music-apis.torchcharts.pages.dev.
+# Same passphrase lock on both. Deploys to a Cloudflare Pages *preview*
 # branch, never to main, so torchcharts.com is not touched.
 on:
   push:
-    branches: [redesign/v2-preview]
+    branches: [redesign/v2-preview, feat/free-music-apis]
   workflow_dispatch:
 permissions:
   contents: read
 concurrency:
-  group: v2-preview
+  group: preview-${{ github.ref_name }}
   cancel-in-progress: true
 jobs:
   preview:
-    if: github.ref == 'refs/heads/redesign/v2-preview'
+    if: github.ref == 'refs/heads/redesign/v2-preview' || github.ref == 'refs/heads/feat/free-music-apis'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:
-      URL: https://v2-preview.torchcharts.pages.dev
+      ALIAS: ${{ github.ref_name == 'feat/free-music-apis' && 'free-music-apis' || 'v2-preview' }}
+      URL: https://${{ github.ref_name == 'feat/free-music-apis' && 'free-music-apis' || 'v2-preview' }}.torchcharts.pages.dev
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -47,7 +49,7 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: fb5856b6d3ca7ff1900f2a56e5758aab
-          command: pages deploy site --project-name=torchcharts --branch=v2-preview --commit-dirty=true
+          command: pages deploy site --project-name=torchcharts --branch=${{ env.ALIAS }} --commit-dirty=true
       - name: Check that nothing opens without the passphrase
         run: |
           sleep 15; bad=0

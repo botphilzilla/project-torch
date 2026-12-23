@@ -88,6 +88,7 @@ const V2 = window.V2 = {
   home: () => V2.load('home').then(m => m.render()).catch(() => {}),
   artist: p => { V2.seen({ t: 'a', k: p.k, n: p.a, g: p.g }); V2._page.artist(p) },
   song: (p, x, where) => { V2.seen({ t: 's', k: x.k, id: x.id, n: TX.songName(x), a: x.a, g: x.g }); V2._page.song(p, x, where) },
+  facts: (f, ...a) => V2.load('musicdata').then(m => m[f](...a)).catch(() => {}), /* bios, samples, credits, extra Bible versions */
   explore, search: q => V2.load('search').then(m => m.open(q)), peek: o => V2.load('peek').then(m => m.open(o)), card: (o, k) => V2.load('card').then(m => m.open(o, k))
 };
 

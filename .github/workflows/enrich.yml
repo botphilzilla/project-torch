@@ -19,7 +19,7 @@ concurrency:
 jobs:
   enrich:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 110
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,6 +33,10 @@ jobs:
         env:
           MB_SECONDS: "1500"
         run: python scripts/musicbrainz.py || echo "musicbrainz failed"
+      - name: Producers and songwriters per song (MusicBrainz, by ISRC or the artist's MusicBrainz id)
+        env:
+          CREDITS_SECONDS: "1200"
+        run: python scripts/song_credits.py || echo "song credits failed"
       - name: Group members (Wikipedia, Wikidata, MusicBrainz, Discogs; hand list data/group_members.csv)
         env:
           MEMBERS_SECONDS: "600"
@@ -51,7 +55,7 @@ jobs:
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add data/wikidata.json data/mb.json data/discogs.json data/members.json site/xr 2>/dev/null || true
+          git add data/wikidata.json data/mb.json data/discogs.json data/members.json data/song_credits.json site/xr 2>/dev/null || true
           git diff --cached --quiet && exit 0
           git commit -m "Artist facts and older releases $(date -u +%F' '%H:%M) [skip ci]"
           git pull --rebase --autostash -X theirs origin main

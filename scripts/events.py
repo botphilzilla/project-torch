@@ -3,14 +3,14 @@
 Two sources:
 - data/events.csv: shows submitted through the site's "Submit a show" form, added by hand once
   Philip approves them (approved=yes).
-- Ticketmaster's Discovery API, for artists on this week's charts, once the free key is saved as
-  the GitHub secret TICKETMASTER_API_KEY. Without the key this part is skipped.
+- Ticketmaster's Discovery API, for every artist (charting ones first, each at most once a day), once the free key is
+  saved as the GitHub secret TICKETMASTER_API_KEY. Without the key this part is skipped.
 - data/tour_events.json: shows from artists' own websites and promoters (scripts/tour_pages.py).
 - Bandsintown's Events API, for the same artists, once Bandsintown approves an app ID and it is
   saved as the GitHub secret BANDSINTOWN_APP_ID. Without it this part is skipped.
 The same show from two sources (same artist, date and city) is listed once.
 """
-import csv, json, os, re, time, unicodedata, urllib.parse, urllib.request
+import csv, json, os, re, time, unicodedata, urllib.error, urllib.parse, urllib.request
 from datetime import date
 from pathlib import Path
 
@@ -48,22 +48,88 @@ def bit(artist):
     return []
 
 
-def tm(artist):
-    q = urllib.parse.urlencode({"apikey": KEY, "keyword": artist, "classificationName": "music", "size": 50, "sort": "date,asc"})
-    for wait in (0, 2, 6):
-        if wait:
-            time.sleep(wait)
+TM_FILE = ROOT / "data/tm_events.json"
+TM_DAY = int(os.environ.get("TM_MAX_CALLS", "4000"))  # calls a day; Ticketmaster allows 5,000, the rest is spare
+TM_SECONDS = int(os.environ.get("TM_SECONDS", "420"))
+TM_LAST = [0.0]
+
+
+class TmStop(Exception):
+    """No more Ticketmaster calls this run: the key was refused, the day's quota is used up, or it is not answering."""
+
+
+def tm_get(path, cache, **q):
+    """One Ticketmaster call: at most 4 a second (5 allowed), counted against the day's quota, with growing waits on 429 and 5xx."""
+    for wait in (0, 2, 6, 15):
+        if cache["calls"] >= TM_DAY:
+            raise TmStop(f"daily limit of {TM_DAY} calls reached")
+        time.sleep(max(wait, 0.25 - (time.time() - TM_LAST[0]), 0))
+        TM_LAST[0] = time.time()
+        cache["calls"] += 1
         try:
-            j = json.loads(urllib.request.urlopen("https://app.ticketmaster.com/discovery/v2/events.json?" + q, timeout=20).read())
-            time.sleep(0.25)
-            return (j.get("_embedded") or {}).get("events") or []
+            u = "https://app.ticketmaster.com/discovery/v2/" + path + ".json?" + urllib.parse.urlencode({"apikey": KEY, **q})
+            return json.loads(urllib.request.urlopen(u, timeout=20).read()).get("_embedded") or {}
         except urllib.error.HTTPError as e:
-            if e.code == 429:
-                continue
-            return []
-        except Exception:
+            if e.code in (401, 403):
+                raise TmStop("the key was refused (HTTP %d)" % e.code)
+            if e.code != 429 and e.code < 500:
+                return {}
+        except (OSError, ValueError):
             continue
-    return []
+    raise TmStop("not answering")
+
+
+def tm_shows(k, a, cache, today):
+    """An artist's upcoming shows. The exact-name match gives Ticketmaster's own artist id, which is used from then on."""
+    aid = (cache["a"].get(k) or {}).get("id")
+    q = {"attractionId": aid} if aid else {"keyword": a, "classificationName": "music"}
+    out = []
+    for ev in tm_get("events", cache, size=50, sort="date,asc", **q).get("events") or []:
+        emb = ev.get("_embedded") or {}
+        me = next((x for x in emb.get("attractions") or [] if (x.get("id") == aid if aid else norm(x.get("name")) == norm(a))), None)
+        st = (ev.get("dates") or {}).get("start") or {}
+        if not me or not st.get("localDate") or st["localDate"] < today or ((ev.get("dates") or {}).get("status") or {}).get("code") == "cancelled":
+            continue
+        aid = aid or me.get("id")
+        v = (emb.get("venues") or [{}])[0]
+        imgs = sorted((i for i in ev.get("images") or [] if i.get("ratio") == "16_9"), key=lambda i: abs((i.get("width") or 0) - 640))
+        out.append({"k": k, "a": a, "tour": ev.get("name", "")[:120], "d": st["localDate"], "tm": (st.get("localTime") or "")[:5],
+                    "v": v.get("name", ""), "c": (v.get("city") or {}).get("name", ""), "r": (v.get("state") or {}).get("stateCode", ""),
+                    "cn": (v.get("country") or {}).get("name", ""), "u": ev.get("url", ""), "im": imgs[0]["url"] if imgs else "", "src": "ticketmaster"})
+    return aid, out
+
+
+def ticketmaster(ks, names, today):
+    """Shows for every artist, each asked about at most once a day (data/tm_events.json), so the many deploys in a day don't
+    spend the quota again. Artists on the charts come first, then whoever was checked longest ago."""
+    try:
+        cache = json.loads(TM_FILE.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        cache = {}
+    if cache.get("day") != today:
+        cache.update(day=today, calls=0)
+    cache.setdefault("a", {})
+    cache["a"] = {k: v for k, v in cache["a"].items() if k in names}
+    chart = {k: i for i, k in enumerate(ks)}
+    due = [k for k in names if (cache["a"].get(k) or {}).get("t") != today]
+    due.sort(key=lambda k: (k not in chart, chart.get(k, 0), (cache["a"].get(k) or {}).get("t", "")))
+    t0, n = time.time(), 0
+    for k in due:
+        if time.time() - t0 > TM_SECONDS:
+            break
+        try:
+            aid, ev = tm_shows(k, names[k], cache, today)
+        except TmStop as e:
+            print("Ticketmaster stopped for now:", e)
+            break
+        cache["a"][k] = {"t": today, **({"id": aid} if aid else {}), **({"ev": ev} if ev else {})}
+        n += 1
+    TM_FILE.write_text(json.dumps(cache, ensure_ascii=False, separators=(",", ":"), sort_keys=True), encoding="utf-8")
+    # Shows not confirmed for 3 days are not shown: they may have been called off
+    old = date.fromordinal(date.today().toordinal() - 3).isoformat()
+    out = [e for v in cache["a"].values() if v["t"] >= old for e in v.get("ev") or [] if e["d"] >= today]
+    print(f"Ticketmaster: {n} artists checked now, {cache['calls']} calls today, {len(out)} shows")
+    return out
 
 
 def og_image(url):
@@ -119,25 +185,7 @@ def main():
             if e["k"] not in seen:
                 seen.add(e["k"]); ks.append(e["k"])
     if KEY:
-        found = 0
-        for k in ks[:MAX_ARTISTS]:
-            a = names.get(k)
-            if not a:
-                continue
-            for ev in tm(a):
-                emb = ev.get("_embedded") or {}
-                if not any(norm(x.get("name")) == norm(a) for x in emb.get("attractions") or []):
-                    continue
-                st = (ev.get("dates") or {}).get("start") or {}
-                if not st.get("localDate") or st["localDate"] < today:
-                    continue
-                v = (emb.get("venues") or [{}])[0]
-                imgs = sorted((i for i in ev.get("images") or [] if i.get("ratio") == "16_9"), key=lambda i: abs((i.get("width") or 0) - 640))
-                out.append({"k": k, "a": a, "tour": ev.get("name", "")[:120], "d": st["localDate"], "tm": (st.get("localTime") or "")[:5],
-                            "v": v.get("name", ""), "c": (v.get("city") or {}).get("name", ""), "r": (v.get("state") or {}).get("stateCode", ""),
-                            "cn": (v.get("country") or {}).get("name", ""), "u": ev.get("url", ""), "im": imgs[0]["url"] if imgs else "", "src": "ticketmaster"})
-                found += 1
-        print(f"Ticketmaster: {found} shows for {min(len(ks), MAX_ARTISTS)} artists checked")
+        out += ticketmaster(ks, names, today)
     else:
         print("No TICKETMASTER_API_KEY yet; Ticketmaster skipped")
     if BIT:

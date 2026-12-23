@@ -193,6 +193,14 @@ jobs:
       - name: Artist facts + Buzz chart (Wikidata weekly, English Wikipedia pageviews daily; both CC0)
         if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
         run: python scripts/wiki.py || echo "wiki failed"
+      - name: Artist bios from Wikipedia (each re-read monthly, CC BY-SA text shown with credit)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
+        run: python scripts/wiki_bio.py || echo "wikipedia bios failed"
+      - name: Deezer track matches (ISRC, tempo, which songs have a sample)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
+        env:
+          DEEZER_SECONDS: "600"
+        run: python scripts/deezer_tracks.py || echo "deezer tracks failed"
       - name: On this day (artist birthdays with their socials, release anniversaries) for the News page
         run: python scripts/onthisday.py || echo "on this day failed"
       - name: Christian podcast chart (Podcast Index, once PODCASTINDEX_KEY and PODCASTINDEX_SECRET are saved)
@@ -229,6 +237,13 @@ jobs:
             git pull --rebase --autostash -X theirs origin main && git push && break
             [ $i = 5 ] && exit 1; sleep $((i*7))
           done
+      - name: Copy the free music data to Supabase (once SUPABASE_SECRET_KEY is saved and the migration has been run)
+        if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && !inputs.media_only)
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+        run: python scripts/supabase_sync.py
       - name: Never deploy half-merged files (rebuild anything the pull left with conflict markers)
         run: |
           if grep -rlI --include=*.json --include=*.html '^<<<<<<< ' site >/dev/null; then
@@ -247,6 +262,7 @@ jobs:
         run: |
           cp data/made_for_kids.json site/mfk.json  # Made for Kids videos: the site never embeds these
           python scripts/v2_data.py
+          python scripts/music_pack.py || echo "music data skipped"
           python scripts/first_paint.py || echo "first paint skipped"
           python scripts/shard.py --deploy  # fewer files: warns at 18,000, stops at Cloudflare's 20,000
       # GitHub Pages deploys were removed Dec 22 (Philip got "Failed to deploy to github-pages" emails): torchcharts.com

@@ -7,5 +7,5 @@ mkdir -p site/videos
 git fetch -q --depth=1 origin videos && git archive FETCH_HEAD | tar -x -C site/videos || echo "no video lists, continuing"
 $PY scripts/build.py && $PY scripts/build_media.py
 for s in similar embed appears new_releases records totals home_digest seo; do $PY "scripts/$s.py" || echo "$s failed"; done
-cp data/made_for_kids.json site/mfk.json; $PY scripts/v2_data.py && $PY scripts/first_paint.py
+cp data/made_for_kids.json site/mfk.json; $PY scripts/v2_data.py && $PY scripts/music_pack.py && $PY scripts/first_paint.py
 $PY scripts/shard.py "$@"

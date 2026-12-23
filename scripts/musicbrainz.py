@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data/mb.json"
-UA = "TORCHCharts/1.0 ( https://torchcharts.com )"  # MusicBrainz asks for app/version ( contact )
+UA = "TORCH/2.0 (info@torchcharts.com)"  # MusicBrainz asks for app/version (contact)
 SECONDS = int(os.environ.get("MB_SECONDS", "1200"))
 LAST = [0.0]
 
@@ -43,8 +43,11 @@ def get(path, **q):
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return None
-            print(f"  HTTP {e.code} for {u[:90]}: {e.read()[:160]!r}")
-            time.sleep(30 * (a + 1) if e.code == 503 else 5 * (a + 1))  # 503 = MusicBrainz busy / rate limit
+            if e.code != 503 or a == 5:
+                print(f"  HTTP {e.code} for {u[:90]}: {e.read()[:160]!r}")
+            # 503 = MusicBrainz busy / rate limit. Double the wait each time (2, 4, 8, 16, 32 s): the shared limit clears in
+            # seconds, and the old 30-180 s waits used up a whole run on about 7 artists (Dec 22).
+            time.sleep(max(2 ** (a + 1), int(e.headers.get("Retry-After") or 0)) if e.code == 503 else 5 * (a + 1))
         except Exception as e:  # noqa: BLE001
             print(f"  {type(e).__name__} {e} for {u[:90]}")
             time.sleep(5 * (a + 1))
