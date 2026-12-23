@@ -12,7 +12,7 @@ again after 30 days). `python scripts/find_channels.py --apply` copies found cha
 (only for artists still without one); the nightly update runs that before the snapshot.
 Fix by hand: set kind to "-" and channel_id empty to block a wrong match, or put the right channel id in.
 """
-import csv, json, os, re, sys, time, urllib.parse, urllib.request
+import csv, json, os, re, sys, threading, time, urllib.parse, urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -43,13 +43,29 @@ def nrm(s):
     return re.sub(r"[^a-z0-9]", "", s)
 
 
+DZ_LOCK, DZ_LAST, DZ_FAIL = threading.Lock(), [0.0], [0]
+
+
 def dz(path):
-    try:
-        j = json.loads(urllib.request.urlopen(urllib.request.Request("https://api.deezer.com" + path, headers={"User-Agent": "TorchCharts/1.0"}), timeout=25).read())
-    except Exception:
-        return None
-    time.sleep(0.15)
-    return j
+    """Deezer answer, at most ~8 calls a second across all threads (Deezer allows 50 per 5 s and answers
+    {"error": {"code": 4}} when that's passed). Retries on that and on network errors; None if it never answers."""
+    for n in range(5):
+        with DZ_LOCK:
+            w = DZ_LAST[0] + 0.13 - time.time()
+            if w > 0:
+                time.sleep(w)
+            DZ_LAST[0] = time.time()
+        try:
+            j = json.loads(urllib.request.urlopen(urllib.request.Request("https://api.deezer.com" + path, headers={"User-Agent": "TorchCharts/1.0"}), timeout=25).read())
+        except Exception:
+            time.sleep(2 + 3 * n)
+            continue
+        if isinstance(j, dict) and j.get("error"):
+            time.sleep(3 + 3 * n)
+            continue
+        return j
+    DZ_FAIL[0] += 1
+    return None
 
 
 def feed_titles(cid):
@@ -99,6 +115,7 @@ def api_titles(cid):
             return [i["snippet"]["title"] for i in r["items"]]
     if it and not n:
         API_USED.add(cid)  # the channel exists and really has 0 videos
+        print(f"channel check: {cid} videoCount 0, uploads {up}, hidden {(it.get('statistics') or {}).get('hiddenSubscriberCount')}, playlist answer {sorted(r)[:4]}")
     elif n:
         NO_ANSWER.add(cid)  # has videos the API won't list: leave for a later check, don't reject
         print(f"channel check: {cid} has {n} videos but no readable uploads list")
@@ -285,7 +302,9 @@ def gem_check(r, a, used):
     if cid in used:
         return cid, "channel already used by another artist (or blocked)", None
     name = a["artist"]
-    hits = [h for h in ((dz("/search/artist?" + urllib.parse.urlencode({"q": name, "limit": 10})) or {}).get("data") or []) if nrm(h.get("name")) == nrm(name)]
+    sr = dz("/search/artist?" + urllib.parse.urlencode({"q": name, "limit": 10}))
+    hits_unanswered = sr is None
+    hits = [h for h in ((sr or {}).get("data") or []) if nrm(h.get("name")) == nrm(name)]
     alias = re.search(r"under the name (.+?)\s*$", r.get("note") or "")  # found-04: the channel (and often Deezer) uses another name
     if not hits and alias:
         al = alias.group(1).strip()
@@ -299,6 +318,8 @@ def gem_check(r, a, used):
             by[h["id"]] = t
     own = {core({"a": name, "t": t}) for t in feed_titles(cid)}
     own.discard("")
+    if not by and hits_unanswered:
+        return cid, "NO_ANSWER", None
     if not by:
         # Philip (Dec 22, "Yes, if Wikidata lists it"): a channel that Wikidata lists for this artist's own entry (P2397)
         # goes live without the Deezer song match, as long as it really has public videos. Marked dz="wikidata" in the
@@ -450,7 +471,7 @@ def gemini():
             save_all()
             print(f"  {i + len(chunk)}/{len(todo)} checked, {nok} verified so far")
     save_all()
-    print(f"gemini channels: {nok} verified, {nbad} sent to review, {len(todo) - nok - nbad} left for the next run ({len(NO_ANSWER)} unanswered by the API); {len(ok)} verified in all")
+    print(f"gemini channels: {nok} verified, {nbad} sent to review, {len(todo) - nok - nbad} left for the next run ({len(NO_ANSWER)} unanswered by the API, {DZ_FAIL[0]} Deezer calls unanswered); {len(ok)} verified in all")
 
 
 if __name__ == "__main__":
