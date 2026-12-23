@@ -59,6 +59,9 @@
 "4714811-records-dk": {
 "t": "2026-12-21"
 },
+"4takeover": {
+"t": "2026-12-23"
+},
 "5ive": {
 "t": "2026-12-21"
 },
@@ -486,6 +489,10 @@
 "mb": "489c787f-04fb-4d2e-82da-ed511232dcab",
 "t": "2026-12-22"
 },
+"bridge-music": {
+"mb": "8cfae142-021d-4f7e-a594-c352b0de439e",
+"t": "2026-12-23"
+},
 "bright-idea": {
 "dc": "690813",
 "t": "2026-12-21"
@@ -501,6 +508,9 @@
 },
 "brotality-records": {
 "t": "2026-12-21"
+},
+"bryan-s-songs-ce-music": {
+"t": "2026-12-23"
 },
 "building-429-exclusively": {
 "t": "2026-12-21"
@@ -597,8 +607,14 @@
 "christian-mydia": {
 "t": "2026-12-21"
 },
+"circa-1993": {
+"t": "2026-12-23"
+},
 "cityalight-exclusively": {
 "t": "2026-12-21"
+},
+"classic-fox-records": {
+"t": "2026-12-23"
 },
 "classic-reality": {
 "dc": "3701581",
@@ -622,6 +638,11 @@
 },
 "coast2coast-universal": {
 "t": "2026-12-21"
+},
+"codimuc": {
+"dc": "567857",
+"mb": "10fce9a5-289b-4d9b-a5ff-92a182f213c5",
+"t": "2026-12-23"
 },
 "coffey-global": {
 "mb": "75b97c2e-836c-444c-ac85-4f50e16ca456",
@@ -737,6 +758,9 @@
 },
 "dajourneyproduction": {
 "t": "2026-12-21"
+},
+"dantux-records": {
+"t": "2026-12-23"
 },
 "dapomiro-productions": {
 "dc": "858378",
@@ -2015,6 +2039,9 @@
 "mixed-bag-entertainment": {
 "t": "2026-12-21"
 },
+"mixed-bag-music-group": {
+"t": "2026-12-23"
+},
 "mjc-music": {
 "t": "2026-12-21"
 },
@@ -2155,6 +2182,9 @@
 "t": "2026-12-21",
 "ws": "https://nainmusic.com"
 },
+"nalah-music-group": {
+"t": "2026-12-23"
+},
 "nano-records": {
 "dc": "14537",
 "lc": [
@@ -2283,6 +2313,9 @@
 "offtherecords": {
 "dc": "223068",
 "t": "2026-12-21"
+},
+"oliver-shaw-music": {
+"t": "2026-12-23"
 },
 "one-vision": {
 "t": "2026-12-21"
@@ -3482,6 +3515,22 @@
 "universal-music-pty": {
 "dc": "537039",
 "t": "2026-12-21"
+},
+"vagrant-records": {
+"dc": "33933",
+"lc": [
+"https://commons.wikimedia.org/wiki/Special:FilePath/Vagrant_Logo.svg?width=240"
+],
+"mb": "56c4226d-8962-4807-9ffa-dd6a10358fbb",
+"so": {
+"fb": "vagrantrecords",
+"ig": "vagrantrecords",
+"sc": "vagrantrecords",
+"x": "VagrantRecords",
+"yt": "channel/UCiXPEsIX75txS6Hzrlf5nBQ"
+},
+"t": "2026-12-23",
+"ws": "http://www.vagrant.com/"
 },
 "vastago-producciones": {
 "dc": "1086583",
