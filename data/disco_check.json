@@ -1,6 +1,43 @@
 {
  "t": "2026-12-23",
- "mixed": {},
+ "mixed": {
+  "chandler": {
+   "kept": 36,
+   "dropped": 84,
+   "dropped_titles": [
+    "Hindi na babalik",
+    "Catharsis",
+    "22 Years",
+    "Totoo ang Pag-ibig",
+    "West Coast Cowboy (Vol 2)",
+    "High Note",
+    "I'M TRYING",
+    "Texas",
+    "Joker-esque",
+    "Living Free (feat. Oracle)",
+    "Lighthouse",
+    "Crowns"
+   ]
+  },
+  "chasen": {
+   "kept": 6,
+   "dropped": 37,
+   "dropped_titles": [
+    "Let Me Breathe",
+    "Keep It Blazin",
+    "MLB",
+    "As a Child",
+    "Lovers or Friends",
+    "Love Me",
+    "Personal",
+    "Against The World",
+    "Too New York",
+    "Brotherly Love (feat. AceOnMarz)",
+    "Echoes",
+    "555"
+   ]
+  }
+ },
  "off": {},
  "repinned": {},
  "channel_review": {
@@ -110,5 +147,5 @@
    "videos": 42
   }
  },
- "checked": 1928
+ "checked": 1946
 }
