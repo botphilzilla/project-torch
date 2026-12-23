@@ -434,6 +434,13 @@ def gemini():
     for src, k, r, a in todo:
         groups.setdefault((src, k), (src, k, [], a))[2].append(r)
     todo = list(groups.values())
+    import ytpause
+    if ytpause.RSS:
+        # Dec 23 finding: "Artist - Topic" channels show 0 videos through the Data API and their album playlists come
+        # back empty, so they can't be checked (or charted) without the paused RSS reads. Only own channels are
+        # checked for now; Topic rows wait (not rejected) until YouTube reads resume.
+        todo = [(src, k, [r for r in rows if (r.get("kind") or "").lower() != "topic"], a) for src, k, rows, a in todo]
+        todo = [x for x in todo if x[2]]
     todo.sort(key=lambda x: not x[0].startswith("found-"))  # the channel-search batches first, then old re-checks
     import ytpause
     if ytpause.RSS:  # each check now costs YouTube API units instead of free RSS reads: at most 150 checks a day
