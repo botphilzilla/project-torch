@@ -11,6 +11,13 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 const fmt = n => { n = +n || 0; for (const [d, s] of [[1e9, "B"], [1e6, "M"], [1e3, "K"]]) if (n >= d) return (n / d).toFixed(1).replace(/\.0$/, "") + s; return String(Math.round(n)); };
 const shard = s => { let h = 0x811c9dc5; for (const b of new TextEncoder().encode(s)) { h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return (h & 0xff).toString(16).padStart(2, "0"); };
 const songName = (t, a) => { const c = String(t).replace(/\s*[\(\[][^\)\]]*(official|video|lyric|audio|visuali|ao vivo|live|clipe)[^\)\]]*[\)\]]/ig, "").split(/\s+[-–|]\s+/); return (c.length > 1 && c[0].toLowerCase().includes(String(a).toLowerCase().slice(0, 4)) ? c.slice(1).join(" - ") : c[0]).trim() || t; };
+/* Search results show about 60 letters of a title and 155 of a description */
+const clip = (t, n) => { t = String(t || "").replace(/\s+/g, " ").trim(); if (t.length <= n) return t; const c = t.slice(0, n - 1); return c.slice(0, Math.max(c.lastIndexOf(" "), n - 30)).replace(/[\s,.;:·-]+$/, "") + "…"; };
+const fit = (...opts) => opts.find(t => t.length <= 60) || clip(opts[opts.length - 1], 60);
+const many = (n, one) => `${n} ${one}${n === 1 ? "" : "s"}`;
+/* The same safety headers as site/_headers, which Cloudflare applies to files only, not to these pages */
+const SAFE = { "x-content-type-options": "nosniff", "referrer-policy": "strict-origin-when-cross-origin", "x-frame-options": "SAMEORIGIN", "strict-transport-security": "max-age=31536000",
+  "permissions-policy": "camera=(), microphone=(), geolocation=(), payment=()", "content-security-policy": "frame-ancestors 'self'; object-src 'none'; base-uri 'self'" };
 const yt = id => "https://www.youtube.com/watch?v=" + id;
 const thumb = id => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
 const avatar = im => !im ? BASE + "brand/og-image.png" : String(im).startsWith("dz:") ? `https://e-cdns-images.dzcdn.net/images/artist/${im.slice(3)}/500x500-000000-80-0-0.jpg` : `https://yt3.googleusercontent.com/${im}=s400-c-k-c0x00ffffff-no-rj`;
@@ -49,7 +56,7 @@ async function songPage(env, url, en, path) {
       byArtist: { "@type": "MusicGroup", name: p.a, url: BASE + ap }, sameAs: [yt(s.id)],
       interactionStatistic: { "@type": "InteractionCounter", interactionType: "https://schema.org/WatchAction", userInteractionCount: s.v || 0 } },
     crumbs([["TORCH", ""], [p.a, ap], [nm, path]])] };
-  return { title: `${nm} by ${p.a}: chart history and views`, desc, img: thumb(s.id), body: b, ld, route: `song-${en.k}.${en.id}`, type: "music.song" };
+  return { title: fit(`${nm} by ${p.a}: chart history and views`, `${nm} by ${p.a}`), desc, img: thumb(s.id), body: b, ld, route: `song-${en.k}.${en.id}`, type: "music.song" };
 }
 
 /* artists with no songs yet are packed 128 to a set in d/a/ (scripts/v2_data.py) */
@@ -109,7 +116,7 @@ function dataPage(en, path) {
         lyrics: { "@type": "CreativeWork", text: (d.x || []).map(x => x[1]).join("\n\n") } }, route: en.h, type: "article" };
   }
   if (en.t === "l") {
-    return { title: `${d.n}: artists and chart insights`, desc: `${d.n} on TORCH: its ${d.arts.length} artists, their songs on the Christian music charts and label insights.`,
+    return { title: `${d.n}: artists and chart insights`, desc: `${d.n} on TORCH: its ${many(d.arts.length, "artist")}, their songs on the Christian music charts and label insights.`,
       body: `<article class="seo"><h1>${esc(d.n)}</h1><p>Record label${d.pa ? " · part of " + esc(d.pa) : ""}</p><h2>Artists</h2><ul>${d.arts.map(([n, p]) => `<li>${p ? `<a href="/${esc(p)}">${esc(n)}</a>` : esc(n)}</li>`).join("")}</ul></article>`,
       ld: { "@context": "https://schema.org", "@type": "Organization", name: d.n, url: BASE + path, ...(d.pa ? { parentOrganization: { "@type": "Organization", name: d.pa } } : {}) }, route: en.h, type: "website" };
   }
@@ -120,7 +127,7 @@ function dataPage(en, path) {
     if (d.pastor) b += `<p>Senior pastor: ${esc(d.pastor)}</p>`;
     b += `</article>`;
     const same = [d.web && "https://" + String(d.web).replace(/^https?:\/\//, ""), d.yt && "https://www.youtube.com/" + d.yt].filter(Boolean);
-    return { title: `${d.n}: ${kind.toLowerCase()} on TORCH`, desc: (d.bio || `${d.n}, ${kind.toLowerCase()} on TORCH.`).slice(0, 158), body: b, img: d.im ? avatar(d.im) : null,
+    return { title: fit(`${d.n}: ${kind}`, d.n), desc: (d.bio || `${d.n}, ${kind} on TORCH.`), body: b, img: d.im ? avatar(d.im) : null,
       ld: { "@context": "https://schema.org", "@type": d.sec === "churches" ? "Church" : "Organization", name: d.n, url: BASE + path, description: d.bio || "",
         ...(same.length ? { sameAs: same } : {}), ...(d.addr ? { address: d.addr } : {}) }, route: en.h, type: "profile" };
   }
@@ -140,9 +147,10 @@ function dataPage(en, path) {
 function fill(shell, pg, path) {
   const canon = BASE + path;
   const title = esc(pg.title) + " | TORCH";
+  pg = { ...pg, desc: clip(pg.desc, 158) };
   const img = esc(pg.img || BASE + "brand/og-image.png");
   const head = `<base href="/"><script>window.TORCH_ROUTE=${JSON.stringify(pg.route)};window.TORCH_PATH=${JSON.stringify("/" + path)};</script>`;
-  const tail = `<link rel="canonical" href="${esc(canon)}"><meta property="og:url" content="${esc(canon)}"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${esc(pg.desc)}"><meta name="twitter:image" content="${img}">` +
+  const tail = pg.gone ? `<meta name="robots" content="noindex">` : `<link rel="canonical" href="${esc(canon)}"><meta property="og:url" content="${esc(canon)}"><meta name="twitter:title" content="${title}"><meta name="twitter:description" content="${esc(pg.desc)}"><meta name="twitter:image" content="${img}">` +
     `<script type="application/ld+json">${JSON.stringify(pg.ld).replace(/</g, "\\u003c")}</script>`;
   const cut = shell.indexOf("</head>");  // only the small head is searched; the big app script is left alone
   let h = shell.slice(0, cut + 7).replace(/<head>/i, "<head>" + head)
@@ -153,18 +161,28 @@ function fill(shell, pg, path) {
     .replace(/<meta property="og:image" content="[^"]*">/, `<meta property="og:image" content="${img}">`)
     .replace(/<meta property="og:type" content="[^"]*">/, `<meta property="og:type" content="${esc(pg.type || "website")}">`)
     .replace(/<meta name="twitter:(title|description|image)" content="[^"]*">/g, "")
+    .replace(/<meta property="og:url" content="[^"]*">/g, "").replace(/<link rel="canonical" href="[^"]*">/g, "")
     .replace(/<\/head>/i, tail + "</head>");
   let rest = shell.slice(cut + 7);
-  const tag = '<section id="view" aria-live="polite">', at = rest.indexOf(tag);
+  const tag = '<section id="view">', at = rest.indexOf(tag);
   if (at >= 0) rest = rest.slice(0, at + tag.length) + pg.body + rest.slice(at + tag.length);
   return h + rest;
+}
+
+async function gone(env, url, path) {
+  const shell = await asset(env, url, "/", "text");
+  const pg = { title: "Page not found", desc: "This page is not on TORCH.", body: "", ld: {}, route: "notfound", gone: true };
+  // the address goes into a script as is, so "<" is written as \u003c
+  return new Response(shell ? fill(shell, pg, path).replace(/window\.TORCH_PATH="(?:[^"\\]|\\.)*"/, () => "window.TORCH_PATH=location.pathname") : "Page not found",
+    { status: 404, headers: { ...SAFE, "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
 }
 
 export async function onRequest(ctx) {
   const { request, env, next } = ctx;
   if (request.method !== "GET" && request.method !== "HEAD") return next();
   const url = new URL(request.url);
-  let path = decodeURIComponent(url.pathname).replace(/^\/+|\/+$/g, "");
+  let path;
+  try { path = decodeURIComponent(url.pathname).replace(/^\/+|\/+$/g, ""); } catch (e) { return gone(env, url, "not-found"); } // a broken % in the address
   if (!path || /\.[a-z0-9]{1,6}$/i.test(path.split("/").pop())) {
     // Old /p/artist/<key>.html pages -> the artist's clean address
     const m = path.match(/^p\/artist\/([a-z0-9-]+)\.html$/);
@@ -175,10 +193,15 @@ export async function onRequest(ctx) {
     if (path.startsWith("p/")) return Response.redirect(BASE, 301);
     return next();
   }
+  if (path.startsWith("cdn-cgi/")) return next(); // Cloudflare's own addresses
   const low = path.toLowerCase();
   const rs = await asset(env, url, `/seo/r/${shard(low)}.json`);
   const en = rs && rs[low];
-  if (!en) return next();
+  if (!en) {
+    // A folder like /privacy/ answers itself. Anything else doesn't exist: the TORCH "Page not found" page, with a real 404
+    const r = await next();
+    return r.status === 404 ? gone(env, url, path) : r;
+  }
   // One address per page: lower case, no trailing slash
   if (low !== path || url.pathname.endsWith("/")) return Response.redirect(BASE + low + url.search, 301);
   let pg = null;
@@ -189,5 +212,5 @@ export async function onRequest(ctx) {
   if (!pg) return next();
   const shell = await asset(env, url, "/", "text");
   if (!shell) return next();
-  return new Response(fill(shell, pg, path), { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
+  return new Response(fill(shell, pg, path), { headers: { ...SAFE, "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=300" } });
 }

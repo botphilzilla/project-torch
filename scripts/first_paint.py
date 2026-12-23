@@ -133,7 +133,7 @@ def main():
     page = f.read_text(encoding="utf-8")
     page = put(page, "top5", '<section class="hx-top5" id="hxtop" aria-label="The Top 5 right now">', "</section>", top5(core, home))
     page = re.sub(r"<!--fp:hot-->.*?<!--/fp:hot-->", "", page, flags=re.S)
-    mark = '<section id="view" aria-live="polite">'
+    mark = '<section id="view">'
     i = page.index("</section>", page.index(mark)) + len("</section>")
     # A <template> costs nothing until it's used, so every other page keeps its normal loading shape.
     hot = (f'<!--fp:hot--><template id="fphot">{hot100(core)}</template><script>if(/^#songs$/.test(location.hash))'

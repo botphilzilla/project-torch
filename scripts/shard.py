@@ -3,6 +3,9 @@
   site/disco/<key>.json (about 4,900 files) -> site/d/dk/<0-511>.json   {key: discography}
   site/xr/<key>.json    (about 1,400 files) -> site/d/xk/<0-127>.json   {key: extra releases}
 
+  site/awards.json (one big file)       -> site/d/aw/<0-63>.json    {key: that artist's awards}
+  site/appears.json (one big file)      -> site/d/ap/<0-63>.json    {key: {key: features, other artist: songs they are on by key}}
+
 The page asks for the pack first (loadDisco and loadXR in site/index.html) and falls back to the single file, so a local copy
 works either way. The single files are the source kept in the repo, so they are only taken out of site/ with --deploy, which
 the workflows pass after everything is saved. Run it last: other scripts read the single files.
@@ -40,8 +43,37 @@ def pack(src, out, n):
     print(f"{src}: {len(files)} files -> {n} packs")
 
 
+def split(rows, out, n):
+    packs = defaultdict(dict)
+    for k, v in rows.items():
+        packs[fnv(k) % n][k] = v
+    (SITE / out).mkdir(parents=True, exist_ok=True)
+    for i in range(n):
+        (SITE / out / f"{i}.json").write_text(json.dumps(packs.get(i, {}), ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    print(f"{out}: {len(rows)} artists in {n} packs")
+
+
+def load(name):
+    f = SITE / name
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else None
+
+
+aw, ap = load("awards.json"), load("appears.json")
+if aw:  # an artist page needs only its own awards (the whole file is about 370 KB zipped)
+    split(aw.get("a") or {}, "d/aw", 64)
+if ap:  # both directions: songs the artist is on, and guests on the artist's songs
+    both = defaultdict(dict)
+    for k, rows in ap.items():
+        for x in rows or []:
+            if x.get("o") and x["o"] != k:
+                both[x["o"]].setdefault(k, []).append(x)
+    for k, rows in ap.items():
+        both[k][k] = rows
+    split(both, "d/ap", 64)
 pack("disco", "d/dk", 512)
 pack("xr", "d/xk", 128)
+if not (SITE / "apple.json").exists():  # no Apple Music key yet: an empty list, so the page does not ask for a missing file
+    (SITE / "apple.json").write_text("{}", encoding="utf-8")
 count = sum(1 for f in SITE.rglob("*") if f.is_file() and ".git" not in f.parts)
 print(f"{count:,} files to deploy (Cloudflare Pages allows {LIMIT:,})")
 if count >= LIMIT:

@@ -12,8 +12,9 @@ Written for the deploy only (not saved to the repo):
   site/seo/c/<chart>.json  chart pages
   site/sitemap.xml (+ sitemap-N.xml), robots.txt, llms.txt
 
-While TORCH is in beta, INDEX = False: index.html keeps noindex, so every page does too, and Cloudflare Access still
-locks the site. At launch set INDEX = True here and remove the robots noindex tag in site/index.html.
+While TORCH is in beta, data/launch.json says {"public": false}: index.html keeps noindex, so every page does too, and
+Cloudflare Access still locks the site. At launch set it to true: go_public() below then takes noindex and the NDA step out
+of the deployed copy (never out of the repo). All launch steps: docs/launch.md
 """
 import json, re, shutil, unicodedata
 from urllib.parse import quote
@@ -24,7 +25,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 BASE = "https://torchcharts.com/"
-INDEX = False
+# The one launch switch: data/launch.json {"public": true}. It opens the site to search engines and drops the NDA step.
+_L = ROOT / "data/launch.json"
+INDEX = _L.exists() and json.loads(_L.read_text(encoding="utf-8")).get("public") is True
 OUT = SITE / "seo"
 # Top-level names used by files, folders or other page types: an artist with one of these names gets "-music"
 RESERVED = {"seo", "app", "p", "artists", "disco", "videos", "brand", "beta", "request", "shop", "games", "design", "embed",
@@ -67,7 +70,24 @@ def load(p, e=None):
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else e
 
 
+def go_public():
+    """Launch: the deployed copy loses noindex, the NDA step and the tester log. Stops the deploy if a tag isn't found."""
+    tag = '<meta name="robots" content="noindex">'
+    for name in ("index.html", "privacy/index.html", "terms/index.html"):
+        f = SITE / name
+        h = f.read_text(encoding="utf-8")
+        h = h.replace(tag, "", 1)
+        if name == "index.html":
+            if "var TORCH_PUBLIC=" not in h:
+                raise SystemExit("::error::launch switch: TORCH_PUBLIC is missing from site/index.html")
+            h = h.replace("var TORCH_PUBLIC=false;", "var TORCH_PUBLIC=true;", 1)
+        f.write_text(h, encoding="utf-8")
+    print("launch switch: ON, the site is open to search engines")
+
+
 def main():
+    if INDEX:
+        go_public()
     if OUT.exists():
         shutil.rmtree(OUT)
     old = SITE / "p"
@@ -212,7 +232,7 @@ def main():
     # --- Sitemaps (50,000 addresses each), robots.txt, llms.txt
     for f in SITE.glob("sitemap*.xml"):
         f.unlink()
-    allu = [("", 1.0)] + sorted(urls, key=lambda u: -u[1])
+    allu = [("", 1.0), ("privacy/", 0.2), ("terms/", 0.2)] + sorted(urls, key=lambda u: -u[1])
     parts = [allu[i:i + 45000] for i in range(0, len(allu), 45000)]
     for n, part in enumerate(parts, 1):
         body = "".join(f"<url><loc>{BASE}{p}</loc><lastmod>{today}</lastmod><priority>{pr:.1f}</priority></url>\n" for p, pr in part)
@@ -220,6 +240,8 @@ def main():
     (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                                       + "".join(f"<sitemap><loc>{BASE}sitemap-{n}.xml</loc><lastmod>{today}</lastmod></sitemap>\n" for n in range(1, len(parts) + 1))
                                       + "</sitemapindex>\n", encoding="utf-8")
+    for p in ("privacy/", "terms/"):
+        assert (SITE / p / "index.html").exists(), p
     if INDEX:
         robots = f"User-agent: *\nAllow: /\nDisallow: /seo/\nDisallow: /beta/\nDisallow: /request/\nDisallow: /spotify-auth/\n\nSitemap: {BASE}sitemap.xml\n"
     else:
