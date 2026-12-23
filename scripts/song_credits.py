@@ -78,6 +78,9 @@ def main():
         return (today - date.fromisoformat(c["t"])).days >= (RETRY if c.get("none") else REFRESH)
 
     todo = [s for s in songs if due(s) and (mbid(s["k"]) or (dzr.get(s["id"]) or {}).get("i"))]
+    # Songs Genius already credits in full wait until the rest are done (the sort keeps chart order otherwise)
+    full = {k.split(":")[0] + ":" + (c.get("m") or {}).get("id", "") for k, c in load("data/credits.json", {}).items() if c.get("p") and c.get("w")}
+    todo.sort(key=lambda s: f"{s['k']}:{s['id']}" in full)
     t0, n, hit, fails = time.time(), 0, 0, 0
     for s in todo:
         if time.time() - t0 > SECONDS:
@@ -94,7 +97,7 @@ def main():
         fails, n = 0, n + 1
         hit += bool(c)
         cache[s["id"]] = {"t": today.isoformat(), **(c or {"none": 1, **({"i": isrc} if isrc else {})})}
-        if n % 50 == 0:
+        if n % 20 == 0:
             save(OUT, cache)
     live = {s["id"] for s in songs}
     cache = {k: v for k, v in cache.items() if k in live}

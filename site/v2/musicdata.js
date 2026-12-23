@@ -4,7 +4,7 @@ const e = s => TX.esc(s), C = {};
 const pack = k => { const n = TX.fnv(k) % 128; return (C[n] = C[n] || TX.jget('d/md/' + n + '.json').catch(() => null)).then(j => (j && j[k]) || {}) };
 const css = () => { if (document.getElementById('mdcss')) return; const s = document.createElement('style'); s.id = 'mdcss'; s.textContent = `
 #abiow{max-width:760px;margin:14px 0 20px}#abiow p{margin:0;color:var(--tx2);font-size:15.5px;line-height:1.6;overflow-wrap:anywhere}#abiow .src{margin-top:8px;color:var(--tx3);font-size:12.5px;line-height:1.45}#abiow .src a{color:inherit}
-#abiow .cut{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}#abiow button{all:unset;cursor:pointer;color:var(--f3);font-weight:700;font-size:14px;padding:9px 0}#abiow button:focus-visible{outline:2px solid var(--f3);outline-offset:2px}
+#abiow .cut{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}#abiow button{all:unset;cursor:pointer;color:var(--f3);font-weight:700;font-size:14px;padding:9px 0}#abiow button[hidden]{display:none}#abiow button:focus-visible{outline:2px solid var(--f3);outline-offset:2px}
 #vprof:has(.vbio)~#abiow{display:none}
 .mdpv{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}.mdpv li{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;min-height:64px;padding:8px 12px 8px 8px;border:1px solid var(--hair);border-radius:14px;background:var(--bg2)}
 .mdpv a{display:block;color:var(--tx1);font:700 14.5px/1.3 var(--body);text-decoration:none;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mdpv a:hover{text-decoration:underline}.mdpv small{display:block;margin-top:2px;color:var(--tx3);font-size:12.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -38,9 +38,9 @@ const DZ = '30-second samples from <a href="https://www.deezer.com" target="_bla
 async function artist(p) {
   const M = await pack(p.k), here = () => TX.st.v === 'artist' && TX.st.ak === p.k; if (!here()) return; css();
   const w = document.getElementById('abiow'), s = document.getElementById('asamp'), c = document.getElementById('acred'), S = M.s || {}, nm = x => TX.songName({ ...x, a: p.a });
-  if (w && M.bio) { const b = M.bio; w.innerHTML = `<p class="cut">${e(b.x)}</p><button type="button" hidden>Read more</button><p class="src">From <a href="${e(b.u)}" target="_blank" rel="noopener">${e(b.n)} on Wikipedia</a>, shortened, under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>.</p>`;
+  if (w && M.bio) { const b = M.bio; w.innerHTML = `<p class="cut">${e(b.x)}</p><button type="button" hidden>Read more</button><p class="src">Excerpt from <a href="${e(b.u)}" target="_blank" rel="noopener">${e(b.n)} on Wikipedia</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></p>`;
     const t = w.querySelector('.cut'), m = w.querySelector('button'); m.hidden = t.scrollHeight <= t.clientHeight + 2; m.onclick = () => { t.classList.remove('cut'); m.remove() } }
-  if (s) { const seen = new Set(), L = (p.songs || []).filter(x => (S[x.id] || {}).z).sort((a, b) => (b.v || 0) - (a.v || 0)).filter(x => !seen.has(S[x.id].z) && seen.add(S[x.id].z)).slice(0, 6);
+  if (s) { const seen = new Set(), L = (p.songs || []).filter(x => (S[x.id] || {}).z).sort((a, b) => (b.v || 0) - (a.v || 0)).filter(x => { const n = TX.fold(nm(x)).replace(/[^a-z0-9]/g, ''), z = S[x.id].z, dup = seen.has(z) || seen.has(n); seen.add(z); seen.add(n); return !dup }).slice(0, 6);
     if (L.length) { s.innerHTML = `<h3 class="sh">Hear a sample</h3><ul class="mdpv">${L.map(x => `<li>${btn(S[x.id].z, nm(x))}<div><a href="#song-${e(p.k)}.${e(x.id)}">${e(nm(x))}</a><small data-say>${[TX.fmt(x.v) + ' views', S[x.id].b && S[x.id].b + ' BPM'].filter(Boolean).join(' · ')}</small></div></li>`).join('')}</ul><p class="note">${DZ}</p>`; wire(s) } }
   if (c) { /* one count per song and name, from Genius (already on the page) and MusicBrainz */
     const P = {}, W = {}, add = (o, n, k, t) => { const f = TX.fold(n).replace(/[^a-z0-9]/g, '') || n, r = o[f] = o[f] || { n, k: '', s: new Set() }; r.k = r.k || k; r.s.add(t) }; let any = 0, mb = 0;
@@ -50,7 +50,8 @@ async function artist(p) {
     if (h) c.innerHTML = `<h3 class="sh">Behind the songs</h3><div class="mdc">${h}</div><p class="note">From the ${any} song${any > 1 ? 's' : ''} with public credits so far. Sources: Genius${mb ? ' and <a href="https://musicbrainz.org" target="_blank" rel="noopener">MusicBrainz</a>' : ''}.</p>` }
 }
 
-/* ---- song page: a sample by the Listen links, then credits Genius did not have, label, tempo and codes ---- */
+/* ---- song page: a sample by the Listen links, then credits Genius did not have, label, tempo and codes.
+   MusicBrainz's date (field d) is for one recording, often a later one than the song's real debut, so it is not shown. ---- */
 async function song(k, id, name) {
   const x = ((await pack(k)).s || {})[id]; if (!x || TX.st.v !== 'song' || !document.getElementById('mdsong')) return; css();
   const s = document.getElementById('mdsong'), f = document.getElementById('mdfacts');
@@ -58,7 +59,7 @@ async function song(k, id, name) {
   const cr = document.getElementById('sgcr'), has = t => cr && [...cr.querySelectorAll('b')].some(b => b.textContent === t), L = [];
   if (x.p && !has('Produced by')) L.push(`<div><b>Produced by</b> ${x.p.map(([q, n]) => q ? `<a href="#producer-${e(q)}">${e(n)}</a>` : e(n)).join(', ')}</div>`);
   if (x.w && !has('Written by')) L.push(`<div><b>Written by</b> ${x.w.map(e).join(', ')}</div>`);
-  const F = [x.l && ['Label', e(x.l)], x.d && ['First released', e(x.d.length === 10 ? TX.fmtD(x.d) : x.d)], x.b && ['Tempo', x.b + ' BPM'], x.i && ['ISRC', e(x.i)]].filter(Boolean);
+  const F = [x.l && ['Label', e(x.l)], x.b && ['Tempo', x.b + ' BPM'], x.i && ['ISRC', e(x.i)]].filter(Boolean);
   if (F.length) L.push(`<div class="mdf">${F.map(([a, b]) => `<span>${a} <b>${b}</b></span>`).join('')}</div>`);
   if (L.length && f) f.innerHTML = `${has('Produced by') || has('Written by') ? '' : '<h3 class="sh">Credits</h3>'}<div class="sgcr" style="margin-top:8px">${L.join('')}</div><p class="note">${[x.m && `<a href="https://musicbrainz.org/recording/${e(x.m)}" target="_blank" rel="noopener">MusicBrainz</a>`, (x.z || x.b || x.l) && 'Deezer'].filter(Boolean).join(' and ')} data.</p>`;
 }
