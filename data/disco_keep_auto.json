@@ -118,6 +118,25 @@
 ],
 "t": "2026-12-21"
 },
+"chandler": {
+"labels": [
+"Aura Music Distribution",
+"Bloody Skylight Records",
+"Duetti",
+"On The Radar Records",
+"chandler"
+],
+"t": "2026-12-23"
+},
+"chasen": {
+"labels": [
+"4TAKEOVER",
+"Chasen",
+"Ino/Columbia",
+"Orchard Hill Collective"
+],
+"t": "2026-12-23"
+},
 "christafari": {
 "labels": [
 "Gotee Records",
@@ -440,6 +459,17 @@
 "isaac m."
 ],
 "t": "2026-12-21"
+},
+"jai": {
+"labels": [
+"3658036 Records DK",
+"Paradise Music Ltd",
+"Rinchin",
+"Story Records",
+"The Crack Team (Distro)",
+"网易云音乐"
+],
+"t": "2026-12-22"
 },
 "jasonalvarez": {
 "labels": [
@@ -778,6 +808,14 @@
 ],
 "t": "2026-12-21"
 },
+"viktory": {
+"labels": [
+"Viktorious Music Group, L.L.C",
+"Viktorious Music Group, LLC",
+"Viktorious Music Group, LLC."
+],
+"t": "2026-12-22"
+},
 "warlord": {
 "labels": [
 "Bravewords Records",
@@ -826,5 +864,16 @@
 "ZAYVAN"
 ],
 "t": "2026-12-21"
+},
+"zeke": {
+"labels": [
+"Bennifer Records",
+"Epitaph",
+"Indiefy",
+"Nectar",
+"RYLTY",
+"Relapse Records"
+],
+"t": "2026-12-23"
 }
 }

@@ -57,6 +57,14 @@ def main():
                 want.append((k, v))
                 have.add(v["id"])
     want.sort(key=lambda x: -(x[1].get("v") or 0))
+    if snap.get("views_pending"):
+        # API snapshot (RSS paused): "fetch.py --views" fills today's views after allvideos.py has refreshed them,
+        # so no quota is spent here; songs YouTube no longer returns are dropped there.
+        for k, v in want:
+            snap["artists"][k].append({"id": v["id"], "t": v.get("t", ""), "p": v.get("p", ""), "v": v.get("v") or 0, "sh": False, "cat": 1})
+        path.write_text(json.dumps(snap, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"catalog: {len(want)} older songs added to {path.name} (views filled in later, 0 quota units)")
+        return
     want = want[:BUDGET * 50]
     chunks = [want[i:i + 50] for i in range(0, len(want), 50)]
     with ThreadPoolExecutor(8) as ex:

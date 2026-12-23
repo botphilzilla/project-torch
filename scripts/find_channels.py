@@ -12,7 +12,7 @@ again after 30 days). `python scripts/find_channels.py --apply` copies found cha
 (only for artists still without one); the nightly update runs that before the snapshot.
 Fix by hand: set kind to "-" and channel_id empty to block a wrong match, or put the right channel id in.
 """
-import csv, json, os, re, sys, time, urllib.parse, urllib.request
+import csv, json, os, re, sys, threading, time, urllib.parse, urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -43,39 +43,94 @@ def nrm(s):
     return re.sub(r"[^a-z0-9]", "", s)
 
 
+DZ_LOCK, DZ_LAST, DZ_FAIL = threading.Lock(), [0.0], [0]
+
+
 def dz(path):
-    try:
-        j = json.loads(urllib.request.urlopen(urllib.request.Request("https://api.deezer.com" + path, headers={"User-Agent": "TorchCharts/1.0"}), timeout=25).read())
-    except Exception:
-        return None
-    time.sleep(0.15)
-    return j
+    """Deezer answer, at most ~8 calls a second across all threads (Deezer allows 50 per 5 s and answers
+    {"error": {"code": 4}} when that's passed). Retries on that and on network errors; None if it never answers."""
+    for n in range(5):
+        with DZ_LOCK:
+            w = DZ_LAST[0] + 0.13 - time.time()
+            if w > 0:
+                time.sleep(w)
+            DZ_LAST[0] = time.time()
+        try:
+            j = json.loads(urllib.request.urlopen(urllib.request.Request("https://api.deezer.com" + path, headers={"User-Agent": "TorchCharts/1.0"}), timeout=25).read())
+        except Exception:
+            time.sleep(2 + 3 * n)
+            continue
+        if isinstance(j, dict) and j.get("error"):
+            time.sleep(3 + 3 * n)
+            continue
+        return j
+    DZ_FAIL[0] += 1
+    return None
 
 
 def feed_titles(cid):
     out = []
-    for q in (f"playlist_id=UULF{cid[2:]}", f"playlist_id=UULP{cid[2:]}", f"channel_id={cid}"):
+    import ytpause
+    for q in () if ytpause.RSS else (f"playlist_id=UULF{cid[2:]}", f"playlist_id=UULP{cid[2:]}", f"channel_id={cid}"):  # RSS paused: API only
         x = get("https://www.youtube.com/feeds/videos.xml?" + q)
         if x:
             out += [re.sub(r"&amp;", "&", t) for t in re.findall(r"<entry>.*?<title>([^<]*)</title>", x, re.S)]
         if len(out) >= 30:
             break
-    key = os.environ.get("YOUTUBE_API_KEY", "")
-    if not out and key and re.fullmatch(r"UC[\w-]{22}", cid or ""):
-        # YouTube's RSS feeds often answer nothing to GitHub's servers: ask the API (playlistItems, 1 quota unit)
-        x = get("https://www.googleapis.com/youtube/v3/playlistItems?" + urllib.parse.urlencode(
-            {"part": "snippet", "playlistId": "UU" + cid[2:], "maxResults": 50, "key": key}))
-        try:
-            j = json.loads(x or "{}")
-            out = [i["snippet"]["title"] for i in (j.get("items") or [])]
-            if "items" in j:  # a real answer (not a quota error): an empty channel really is empty
-                API_USED.add(cid)
-        except (ValueError, KeyError):
-            out = []
+    if not out and re.fullmatch(r"UC[\w-]{22}", cid or ""):
+        out = api_titles(cid)
     return out
 
 
-API_USED = set()
+API_USED = set()   # channels the API really answered for (an empty answer there means no public videos)
+NO_ANSWER = set()  # channels the API didn't answer (quota, errors): not rejected, checked again next run
+YT = None
+
+
+def api_titles(cid):
+    """Song titles from the channel's uploads, through the Data API (1-2 units). Topic channels sometimes have no
+    UU playlist through the API, so channels.list (videoCount + the real uploads playlist) is asked next."""
+    global YT
+    import ytapi
+    if YT is None:
+        YT = ytapi.Client(int(os.environ.get("CHANNELS_API_BUDGET", "1200")))
+    r = YT.call("playlistItems", part="snippet", playlistId="UU" + cid[2:], maxResults=50)
+    if r is None:
+        NO_ANSWER.add(cid)
+        return []
+    if r.get("items"):
+        API_USED.add(cid)
+        return [i["snippet"]["title"] for i in r["items"]]
+    c = YT.call("channels", part="statistics,contentDetails", id=cid)
+    if c is None:
+        NO_ANSWER.add(cid)
+        return []
+    it = (c.get("items") or [{}])[0]
+    up = ((it.get("contentDetails") or {}).get("relatedPlaylists") or {}).get("uploads")
+    n = int((it.get("statistics") or {}).get("videoCount") or 0)
+    if up and n and up != "UU" + cid[2:]:
+        r = YT.call("playlistItems", part="snippet", playlistId=up, maxResults=50)
+        if r and r.get("items"):
+            API_USED.add(cid)
+            return [i["snippet"]["title"] for i in r["items"]]
+    if it and not n:
+        # "Artist - Topic" channels show 0 videos through the API: their songs sit in album playlists
+        # (playlists.list + playlistItems, 1 unit each)
+        pl = YT.call("playlists", part="id", channelId=cid, maxResults=10)
+        if pl is None:
+            NO_ANSWER.add(cid)
+            return []
+        out = []
+        for p in (pl.get("items") or [])[:3]:
+            x = YT.call("playlistItems", part="snippet", playlistId=p["id"], maxResults=50)
+            out += [i["snippet"]["title"] for i in ((x or {}).get("items") or [])]
+        API_USED.add(cid)
+        print(f"channel check: {cid} shows 0 videos; {len(pl.get('items') or [])} playlists, {len(out)} songs in them")
+        return out
+    elif n:
+        NO_ANSWER.add(cid)  # has videos the API won't list: leave for a later check, don't reject
+        print(f"channel check: {cid} has {n} videos but no readable uploads list")
+    return []
 
 
 def load():
@@ -101,8 +156,16 @@ def apply():
         cols, rows = rd.fieldnames, list(rd)
     used = {r["channel_id"] for r in rows if r["channel_id"]} | blocked()
     n = 0
+    # Until Google raises the YouTube quota, each new channel costs ~3 units a day for good, so only data/channel_add_cap.json
+    # "cap" new channels go live in all ("added" counts them); verified ones past the cap wait (raise the cap after approval).
+    capf = ROOT / "data/channel_add_cap.json"
+    cap = json.loads(capf.read_text(encoding="utf-8")) if capf.exists() else {"cap": 10 ** 9, "added": 0}
+    waiting = 0
     for r in rows:
         x = found.get(r["key"])
+        if x and not r["channel_id"] and x["channel_id"] not in used and cap["added"] + n >= cap["cap"]:
+            waiting += 1
+            continue
         if x and not r["channel_id"] and x["channel_id"] not in used:
             r["channel_id"] = x["channel_id"]
             r["channel_url"] = "https://www.youtube.com/channel/" + x["channel_id"]
@@ -113,7 +176,9 @@ def apply():
             w = csv.DictWriter(f, fieldnames=cols)
             w.writeheader()
             w.writerows(rows)
-    print(f"channels: {n} artists got a YouTube channel")
+    cap["added"] += n
+    capf.write_text(json.dumps(cap), encoding="utf-8")
+    print(f"channels: {n} artists got a YouTube channel; {waiting} verified ones wait for more quota ({cap['added']} of {cap['cap']} added)")
 
 
 def main():
@@ -126,7 +191,17 @@ def main():
     todo = [a for a in arts if a["key"] not in old or (old[a["key"]].get("kind") == "-" and old[a["key"]].get("checked", "") < cutoff)]
     # Artists whose wrong channel was just cleared (named in channel_block.txt) are searched first.
     fix = {nrm(l.split("#", 1)[1]) for l in BLOCK.read_text(encoding="utf-8").splitlines() if "#" in l and not l.startswith("#")} if BLOCK.exists() else set()
-    todo.sort(key=lambda a: nrm(a["artist"]) not in fix)
+    # Philip (Dec 22): best-known (a Wikipedia page) and older (first release before 2010) artists first.
+    wd = (json.loads((ROOT / "data/wikidata.json").read_text(encoding="utf-8")).get("f", {}) if (ROOT / "data/wikidata.json").exists() else {})
+    def first(k):
+        try:
+            ys = [x["d"][:4] for x in json.loads((ROOT / f"site/disco/{k}.json").read_text(encoding="utf-8")).get("al", []) if x.get("d")]
+            return min(ys) if ys else "9999"
+        except (OSError, ValueError):
+            return "9999"
+    sf = ROOT / "data/search_first.txt"  # artists the Bing search found nothing for: the daily API searches go to them first
+    first_keys = set(sf.read_text(encoding="utf-8").split()) if sf.exists() else set()
+    todo.sort(key=lambda a: (a["key"] not in first_keys, nrm(a["artist"]) not in fix, not (wd.get(a["key"]) or {}).get("wp"), first(a["key"]) >= "2010"))
     t0, tried, found = time.time(), 0, 0
     for a in todo:
         if tried >= BUDGET or time.time() - t0 > MAX_SECONDS:
@@ -205,6 +280,9 @@ def gem_cid(r):
     u = (r.get("channel_url") or "").strip()
     key = os.environ.get("YOUTUBE_API_KEY", "")
     m = re.search(r"youtube\.com/(@[\w.\-]+|user/[\w.\-]+)", u)
+    bare = re.search(r"youtube\.com/(?:c/)?([\w.\-]+)/?$", u.split("?")[0]) if not m else None
+    if key and bare and bare.group(1).lower() not in ("channel", "watch", "results", "playlist"):
+        m = re.match(r"(.*)", "@" + bare.group(1))  # old custom URL (youtube.com/name): usually the same @handle now
     if key and m:  # channels.list forHandle / forUsername: 1 quota unit
         h = m.group(1)
         q = {"forHandle": h} if h.startswith("@") else {"forUsername": h.split("/", 1)[1]}
@@ -215,7 +293,8 @@ def gem_cid(r):
             items = []
         if items:
             return items[0]["id"]
-    if re.search(r"youtube\.com/(@|c/|user/)", u):
+    import ytpause
+    if not ytpause.PAGES and re.search(r"youtube\.com/(@|c/|user/)", u):  # channel pages paused: API lookup above only
         x = get(u.split("?")[0])
         m = re.search(r'"(?:channelId|externalId)":"(UC[\w-]{22})"', x or "")
         if m:
@@ -234,7 +313,14 @@ def gem_check(r, a, used):
     if cid in used:
         return cid, "channel already used by another artist (or blocked)", None
     name = a["artist"]
-    hits = [h for h in ((dz("/search/artist?" + urllib.parse.urlencode({"q": name, "limit": 10})) or {}).get("data") or []) if nrm(h.get("name")) == nrm(name)]
+    sr = dz("/search/artist?" + urllib.parse.urlencode({"q": name, "limit": 10}))
+    hits_unanswered = sr is None
+    hits = [h for h in ((sr or {}).get("data") or []) if nrm(h.get("name")) == nrm(name)]
+    alias = re.search(r"under the name (.+?)\s*$", r.get("note") or "")  # found-04: the channel (and often Deezer) uses another name
+    if not hits and alias:
+        al = alias.group(1).strip()
+        hits = [h for h in ((dz("/search/artist?" + urllib.parse.urlencode({"q": al, "limit": 10})) or {}).get("data") or []) if nrm(h.get("name")) == nrm(al)]
+        name = al
     by = {}
     for h in hits[:3]:
         t = {core({"a": name, "t": x.get("title", "")}) for x in (dz(f"/artist/{h['id']}/top?limit=50") or {}).get("data") or []}
@@ -243,8 +329,17 @@ def gem_check(r, a, used):
             by[h["id"]] = t
     own = {core({"a": name, "t": t}) for t in feed_titles(cid)}
     own.discard("")
+    if not by and hits_unanswered:
+        return cid, "NO_ANSWER", None
     if not by:
+        # Philip (Dec 22, "Yes, if Wikidata lists it"): a channel that Wikidata lists for this artist's own entry (P2397)
+        # goes live without the Deezer song match, as long as it really has public videos. Marked dz="wikidata" in the
+        # verified list so Philip can review or remove these later.
+        if own and "wikidata p2397" in (r.get("note") or "").lower():
+            return cid, "", "wikidata"
         return cid, "artist not found on Deezer, check by hand", None
+    if not own and cid in NO_ANSWER:
+        return cid, "NO_ANSWER", None
     if not own:
         return cid, "channel has no public videos" + (" (API)" if cid in API_USED else ""), None
     # The Deezer artist whose songs match the channel is the right one (same-name artists are common, like Bodie)
@@ -257,11 +352,31 @@ def gem_check(r, a, used):
 DFIX = ROOT / "data/disco_fix.csv"
 
 
+def gem_group(rows, a, used):
+    """Check every candidate row of one artist. One verified channel: take it. Several: the own channel wins
+    (Philip: own first, Topic only if none); two different matching channels of the same kind = pick by hand.
+    Returns (row, (channel_id, reason, deezer id))."""
+    res = [(r, gem_check(r, a, used)) for r in rows]
+    if len(res) == 1:
+        return res[0]
+    good = [x for x in res if not x[1][1] and x[1][0] not in used]
+    if not good:
+        if any(x[1][1] == "NO_ANSWER" for x in res):
+            return rows[0], ("", "NO_ANSWER", None)
+        return res[0][0], (res[0][1][0], res[0][1][1] + f" ({len(rows)} candidates)", None)
+    if len({x[1][0] for x in good}) == 1:
+        return good[0]
+    own = [x for x in good if (x[0].get("kind") or "").lower() == "own"]
+    if len(own) == 1:
+        return own[0]
+    return good[0][0], (good[0][1][0], f"{len(good)} different channels match the artist's songs, pick by hand", None)
+
+
 def pin_disco(k, dzid):
     """Philip (Dec 21): make sure the artist's songs and albums are the same artist as the verified channel.
     If the discography came from another Deezer artist with the same name, pin the matching one in
     data/disco_fix.csv (discography.py then fetches it again)."""
-    if not dzid:
+    if not dzid or dzid == "wikidata":
         return
     rows = list(csv.DictReader(open(DFIX, encoding="utf-8"))) if DFIX.exists() else []
     if any(r["key"] == k for r in rows):
@@ -308,11 +423,36 @@ def gemini():
             if not a or a["channel_id"] or k in ok or (old.get(k) or {}).get("kind") in ("own", "topic"):
                 continue
             if k in review and review[k].get("src") == f.name and review[k].get("reason") != "channel has no public videos":
-                continue  # (that reason came from empty RSS answers, so it is checked again through the API once)
+                continue  # checked already; "no public videos" without "(API)" came from failed reads, so it's checked once more
             if not (r.get("channel_url") or r.get("channel_id") or "").strip():
                 review[k] = {"key": k, "artist": a["artist"], "channel_id": "", "channel_url": "", "gemini_note": r.get("note", ""), "reason": "Gemini found no channel", "src": f.name}
                 continue
             todo.append((f.name, k, r, a))
+    # Several rows for one artist in one file (same-name ties, or a possible own channel next to the Topic one) are
+    # checked together: one artist = one item.
+    groups = {}
+    for src, k, r, a in todo:
+        groups.setdefault((src, k), (src, k, [], a))[2].append(r)
+    todo = list(groups.values())
+    import ytpause
+    if ytpause.RSS:
+        # Dec 23 finding: "Artist - Topic" channels show 0 videos through the Data API and their album playlists come
+        # back empty, so they can't be checked (or charted) without the paused RSS reads. Only own channels are
+        # checked for now; Topic rows wait (not rejected) until YouTube reads resume.
+        todo = [(src, k, [r for r in rows if (r.get("kind") or "").lower() != "topic"], a) for src, k, rows, a in todo]
+        todo = [x for x in todo if x[2]]
+    todo.sort(key=lambda x: not x[0].startswith("found-"))  # the channel-search batches first, then old re-checks
+    import ytpause
+    if ytpause.RSS:  # each check now costs YouTube API units instead of free RSS reads: at most 150 checks a day
+        dp = ROOT / "data/find_channels_day.json"
+        try:
+            day = json.loads(dp.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            day = {}
+        today = date.today().isoformat()
+        n = min(int(os.environ.get("FIND_GEMINI_MAX", "30")), max(0, int(os.environ.get("FIND_DAY_MAX", "150")) - day.get(today, 0)))
+        todo = todo[:n]
+        dp.write_text(json.dumps({today: day.get(today, 0) + len(todo)}), encoding="utf-8")
     t0, nok, nbad = time.time(), 0, 0
 
     def save_all():
@@ -330,7 +470,11 @@ def gemini():
             if time.time() - t0 > MAX_SECONDS:
                 break
             chunk = todo[i:i + 40]
-            for (src, k, r, a), (cid, why, dzid) in zip(chunk, ex.map(lambda x: gem_check(x[2], x[3], used), chunk)):
+            for (src, k, _rows, a), (r, (cid, why, dzid)) in zip(chunk, ex.map(lambda x: gem_group(x[2], x[3], used), chunk)):
+                if k in ok:
+                    continue  # verified from another file in this run
+                if why == "NO_ANSWER":
+                    continue  # the API didn't answer: checked again next run
                 if not why and cid in used:
                     why = "channel already used by another artist (or blocked)"
                 if why:
@@ -345,7 +489,7 @@ def gemini():
             save_all()
             print(f"  {i + len(chunk)}/{len(todo)} checked, {nok} verified so far")
     save_all()
-    print(f"gemini channels: {nok} verified, {nbad} sent to review, {len(todo) - nok - nbad} left for the next run; {len(ok)} verified in all")
+    print(f"gemini channels: {nok} verified, {nbad} sent to review, {len(todo) - nok - nbad} left for the next run ({len(NO_ANSWER)} unanswered by the API, {DZ_FAIL[0]} Deezer calls unanswered); {len(ok)} verified in all")
 
 
 if __name__ == "__main__":

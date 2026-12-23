@@ -28,6 +28,9 @@ def key(t):
 
 
 def main():
+    import ytpause
+    if ytpause.GEMINI_VIDEO:
+        return ytpause.note("Gemini setlist model test")
     extra = [v for v in sys.argv[1:] if len(v) == 11]
     for v in extra:
         TESTS.setdefault(v, (v, []))

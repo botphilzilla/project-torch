@@ -6,6 +6,8 @@ must share a real word with the church's name, else it's dropped. Good finds go 
   data/gemini_extra_streams.csv  (gemini_setlists.py then reads the service for its song list)
 Log: data/gemini_church_find.json. Uses the shared Gemini spend log and cap (data/gemini_spend.json).
 """
+import sys as _s, os as _o
+_s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__)))
 import csv, io, json, os, re, urllib.parse, urllib.request
 from pathlib import Path
 
@@ -71,6 +73,9 @@ def words(s):
 
 
 def main():
+    import ytpause
+    if ytpause.GEMINI_VIDEO:
+        return ytpause.note("Gemini church video finder")
     if not GKEY:
         print("church find: no GEMINI_API_KEY, skipping")
         return

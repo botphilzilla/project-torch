@@ -20,12 +20,12 @@
 <meta name="claude:search" content="Beta website for Project Torch, a Christian music chart that ranks songs and artists across hip-hop, worship, CCM, gospel, rock and more by YouTube views. Visitors switch between song charts, top artists and new releases, and filter by genre and sub-genre. Bold flame-orange header over a clean chart list, like a Billboard chart page.">
 <link rel="preload" href="v2/fonts/bricolage-grotesque-500-800-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="v2/fonts/inter-tight-400-700-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="v2/shell.css?v=728b93361a">
+<link rel="stylesheet" href="v2/shell.css?v=4135980573">
 <script>/* V2: the first data file and the V2 shell start loading before the page is parsed. */
 window.GETR=(u,o,n=2)=>{const again=e=>n>0?new Promise(k=>setTimeout(k,(3-n)*500)).then(()=>GETR(u,o,n-1)):Promise.reject(e);return fetch(u,o).then(r=>r.status>=500?again(r.status):r,again)};/* a file that fails to arrive is asked for again, twice */
 window.SHAGAIN=n=>{if(n>2)return V2OK();setTimeout(()=>{const s=document.createElement('script');s.src='v2/'+'shell.js?v='+V2V+'&again='+n;s.onerror=()=>SHAGAIN(n+1);document.head.append(s)},n*500)};
-window.COREP=GETR('d/core.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});window.COREP.catch(()=>{});window.V2P=new Promise(ok=>{window.V2OK=ok});window.V2V='728b93361a';</script>
-<script src="v2/shell.js?v=728b93361a" defer onerror="SHAGAIN(1)"></script>
+window.COREP=GETR('d/core.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()});window.COREP.catch(()=>{});window.V2P=new Promise(ok=>{window.V2OK=ok});window.V2V='4135980573';</script>
+<script src="v2/shell.js?v=4135980573" defer onerror="SHAGAIN(1)"></script>
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121014);--ink:light-dark(#15121a,#f3eff2);--mute:light-dark(#5d5866,#b3adb8);--line:light-dark(#e7e3ea,#2b2730);--card:light-dark(#f6f3f7,#1c1920);--flame:#ff4f17;--flame2:light-dark(#c2310a,#ff7a4d);--link:light-dark(#2340d8,#8fa4ff);--up:light-dark(#0a7d4f,#3ddc97);--down:light-dark(#c2310a,#ff8a7a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -92,7 +92,7 @@ svg circle:has(title){cursor:pointer;transition:r .12s}svg circle.gon{r:6;stroke
 .dirc b{font-size:15px;line-height:1.2;overflow-wrap:anywhere}.dirc small{font-size:12.5px;opacity:.7;line-height:1.3}
 .dirmore{display:block;margin:20px auto 0}
 @media(max-width:600px){.dirgrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.dira{width:72px;height:72px}.dirc{padding:12px 4px}.dirc b{font-size:13px}.dirc small{font-size:11.5px}#dirq{min-width:0;flex:1 1 100%}.dirg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
+.ytlogo{display:inline-block;vertical-align:middle;margin:4px 8px 4px 0;line-height:0}.ytlogo img{display:block;height:45px;width:auto}@media(max-width:600px){.ytlogo{display:block;margin:4px 0}}.fr{position:relative}.ytl .ytkid,.fr .ytkid{position:absolute;inset:0}.ytkid{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;height:100%;min-height:120px;padding:16px;text-align:center;color:var(--ink);text-decoration:none;background:rgba(0,0,0,.55)}</style>
 <style>
 .top{background:var(--flame);color:#1a0800}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;flex-wrap:wrap}
@@ -770,7 +770,7 @@ h2 .rate{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;font-siz
 <path fill-rule="evenodd" d="M227 0H303A48 48 0 0 1 351 48V112A48 48 0 0 1 303 160H227A48 48 0 0 1 179 112V48A48 48 0 0 1 227 0ZM232 34A14 14 0 0 0 218 48V112A14 14 0 0 0 232 126H299A14 14 0 0 0 313 112V48A14 14 0 0 0 299 34Z"/>
 <path fill-rule="evenodd" d="M383 0H497A48 48 0 0 1 545 48V60A47 47 0 0 1 511 105L550 160H504L467 107H422V160H383ZM422 34V74H492A14 14 0 0 0 506 60V48A14 14 0 0 0 492 34Z"/>
 <path d="M621 0H726V34H625A14 14 0 0 0 611 48V112A14 14 0 0 0 625 126H726V160H621A48 48 0 0 1 573 112V48A48 48 0 0 1 621 0Z"/>
-<path d="M756 0H794V61H883V0H922V160H883V95H794V160H756Z"/></svg><small id="bver">Beta 0.7.11</small></a>
+<path d="M756 0H794V61H883V0H922V160H883V95H794V160H756Z"/></svg><small id="bver">Beta 0.7.15</small></a>
 <nav class="nav" aria-label="Main">
 <a href="#watchlist" data-v="watchlist" class="v2tb" aria-label="Watchlist" title="Watchlist" data-track="topbar_watchlist_open"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l2.7 5.8 6.3.8-4.6 4.3 1.2 6.3L12 17.1 6.4 20.200l1.2-6.3L3 9.600l6.3-.8z"/></svg><b class="v2wn" hidden></b></a>
 <a href="#pro" data-v="pro" class="v2pro" id="v2gopro" hidden data-track="topbar_pro_open">Go Pro</a>
@@ -833,10 +833,10 @@ h2 .rate{display:inline-flex;gap:10px;align-items:center;flex-wrap:wrap;font-siz
 <p class="fol" id="pushp" hidden><button type="button" class="btn g" onclick="pushAsk(this)">🔔 Get alerts</button> <span class="note">Browser alerts when the new chart drops on Thursday night and when an artist you follow posts a new song.</span></p>
 <p class="fol"><b>Follow TORCH</b> <a class="igl" href="https://www.instagram.com/torchcharts/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg> @torchcharts on Instagram</a></p>
 <p class="fl"><a href="#about">About us</a> · <a href="#magazine">TORCH Magazine</a> · <a href="#insights">Insights</a> · <a href="#buzz">Buzz chart</a> · <a href="#podcasts">Podcasts</a> · <a href="#compare">Compare</a> · <a href="#games">Games</a> · <a href="#contact">Contact</a> · <a href="#submit">Submit your music</a> · <a href="#news">News</a> · <a href="#torchbearer">My TORCH</a> · <a href="#tip">Send a news tip</a> · <a href="#account">Artist sign in</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></p>
-<p class="ytsrc">Videos, view counts and channel data come from <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> through the YouTube API Services. By using TORCH you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>; see the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. TORCH charts and scores are calculated by TORCH from YouTube views, not published by YouTube.</p>
+<p class="ytsrc"><a class="ytlogo" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube"><img src="/img/yt/yt_logo_fullcolor_white_digital.png" alt="YouTube" width="134" height="45" loading="lazy"></a>Videos, view counts and channel data come from <a href="https://www.youtube.com/" target="_blank" rel="noopener">YouTube</a> through the YouTube API Services. By using TORCH you agree to the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">YouTube Terms of Service</a>; see the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>. TORCH charts and scores are calculated by TORCH from YouTube views, not published by YouTube.</p>
 </footer>
 
-<script>const VER='0.7.11';try{localStorage.setItem('torch-ver',VER)}catch(e){}const UI='728b93361a';fetch('ui.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&UI!=='dev'&&v!==UI&&!sessionStorage.getItem('ui'+v)){try{sessionStorage.setItem('ui'+v,1)}catch(e){}location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
+<script>const VER='0.7.15';try{localStorage.setItem('torch-ver',VER)}catch(e){}const UI='4135980573';fetch('ui.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();if(v&&UI!=='dev'&&v!==UI&&!sessionStorage.getItem('ui'+v)){try{sessionStorage.setItem('ui'+v,1)}catch(e){}location.replace(location.pathname+'?v='+v+location.hash)}}).catch(()=>{});
 
 {
 const C=['#ff4f17','#2340d8','#7b2cbf','#0a7d4f','#c2185b','#00838f','#6d4c41','#455a64','#ef6c00','#5e35b1'];
@@ -868,8 +868,12 @@ const meta=x=>GW()?(x.lw?(st.p==='day'?'Yest. ':st.p==='month'?'LM ':'LW ')+x.lw
 const yt=id=>'https://www.youtube.com/watch?v='+encodeURIComponent(id);
 const SPG=x=>x.k?'#song-'+encodeURIComponent(x.k)+'.'+encodeURIComponent(x.id):yt(x.id);
 /* Click-to-play video: a thumbnail until tapped, then the YouTube player (nothing loads from YouTube before the tap). */
-const ytLite=(id,t)=>`<div class="ytl" data-yt="${esc(id)}"><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" onerror="this.remove()"><button type="button" aria-label="Play ${esc(t||'video')}"><svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z" fill="#ff3366"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></button></div>`;
-document.addEventListener('click',e=>{const b=e.target.closest('.ytl button');if(!b)return;const w=b.parentElement,id=w.dataset.yt;/* youtube.com (not -nocookie) after the tap: it uses the viewer's own YouTube sign-in, so YouTube's "confirm you're not a bot" check shows far less (Philip, Dec 21) */
+const ytLite=(id,t)=>(mfkLoad(),0)||`<div class="ytl" data-yt="${esc(id)}"><img src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" alt="" onerror="this.remove()"><button type="button" aria-label="Play ${esc(t||'video')}"><svg viewBox="0 0 68 48" aria-hidden="true"><path d="M66.5 7.7a8.5 8.5 0 0 0-6-6C55.3.3 34 .3 34 .3s-21.3 0-26.5 1.4a8.5 8.5 0 0 0-6 6C.1 12.9.1 24 .1 24s0 11.1 1.4 16.3a8.5 8.5 0 0 0 6 6C12.7 47.7 34 47.7 34 47.7s21.3 0 26.5-1.4a8.5 8.5 0 0 0 6-6C67.9 35.1 67.9 24 67.9 24s0-11.1-1.4-16.3z" fill="#ff3366"/><path d="M45 24 27 14v20z" fill="#fff"/></svg></button></div>`;
+/* Made for Kids (YouTube API policy III.E.4.j): videos YouTube marks madeForKids are never embedded; they open on YouTube.
+   /mfk.json = {video id: date} from the nightly videos.list status check. If the list can't load, nothing is embedded. */
+let MFKP=null;window.mfkLoad=()=>MFKP||(MFKP=fetch('/mfk.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null));
+document.addEventListener('click',async e=>{const b=e.target.closest('.ytl button');if(!b)return;const w=b.parentElement,id=w.dataset.yt;
+  const mk=await mfkLoad();if(!mk||mk[id]){w.innerHTML=`<a class="ytkid" href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener">${mk?'This video is made for kids, so it plays on YouTube.':'Watch this video on YouTube.'} <b>Open YouTube ↗</b></a>`;return}/* youtube.com (not -nocookie) after the tap: it uses the viewer's own YouTube sign-in, so YouTube's "confirm you're not a bot" check shows far less (Philip, Dec 21) */
   w.innerHTML=`<iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
   if(!w.nextElementSibling||!w.nextElementSibling.classList.contains('ytw'))w.insertAdjacentHTML('afterend',`<p class="note ytw">Video not playing? <a class="lk" href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener">Watch it on YouTube</a></p>`);try{gtag('event','video_play',{video_id:id})}catch(_){}});
 

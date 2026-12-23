@@ -9,6 +9,9 @@ import csv, html, io, json, os, re, time, urllib.parse, urllib.request, zipfile
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import ytapi, ytpause  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36", "Accept-Language": "en-US,en"}
@@ -64,8 +67,36 @@ def links_from_site(site):
     return out
 
 
-def youtube(ref):
+_PREV, _YT, _SEC = {}, None, {}
+
+
+def youtube_api(ref, key):
+    """youtube.com pages and RSS paused (data/youtube_pause.json): the channel id from the last snapshot or
+    channels.list, and its newest 15 long-form uploads from playlistItems (creators daily, others once a week;
+    in between the last list is kept). Titles, dates and views are filled in for every outlet at once in main()."""
+    import hashlib
+    old = (_PREV.get(key) or {}).get("yt") or {}
+    cid = old.get("id") or (re.search(r"(UC[\w-]{22})", ref) or [None, None])[1]
+    if not cid:
+        got = ytapi.channel_lookup(_YT, ref)
+        cid = got[0] if got else None
+    if not cid:
+        return None
+    rec = {k: v for k, v in old.items() if k in ("subs", "im", "views", "nv")}
+    rec["id"] = cid
+    rec["tt"] = ((_PREV.get(key) or {}).get("links") or {}).get("tiktok")  # was read from the channel page
+    due = _SEC.get(key) == "creators" or not old.get("vids") or int(hashlib.md5(key.encode()).hexdigest(), 16) % 7 == date.today().toordinal() % 7
+    ids = _YT.uploads(cid, "UULF") if due else None
+    if due and ids == []:
+        ids = _YT.uploads(cid, "UU")
+    rec["vids"] = [{"id": i} for i in ids] if ids is not None else [{"id": v["id"]} for v in old.get("vids", []) if v.get("id")]
+    return rec
+
+
+def youtube(ref, key=None):
     """Channel id, subscribers, photo and the last 15 long-form uploads with their views."""
+    if ytpause.PAGES or ytpause.RSS:
+        return youtube_api(ref, key) if ytapi.KEY else None
     url = "https://www.youtube.com/" + (ref if not ref.startswith("UC") else "channel/" + ref)
     h = get(url)
     if not h:
@@ -140,7 +171,7 @@ def one(o):
     if logo:
         rec["logo"] = logo
     if links.get("youtube"):
-        y = youtube(links["youtube"])
+        y = youtube(links["youtube"], o["key"])
         if y:
             tt = y.pop("tt", None)
             rec["yt"] = y
@@ -200,13 +231,22 @@ def api_fix(rows, out):
             m = re.search(r"yt3\.(?:googleusercontent|ggpht)\.com/([^=]+)", th)
             if m:
                 y["im"] = m.group(1)
-    check = {}
+    cp = ROOT / "data/channel_check.json"
+    try:
+        check = json.loads(cp.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        check = {}
+    low = set()
     for o in rows:
         y = out.get(o["key"], {}).get("yt") or {}
         if o.get("section") in ("creators", "churches") and y and (y.get("subs") or 0) < 5000:
+            low.add(o["key"])
+            if (check.get(o["key"]) or {}).get("now") == y.get("id"):
+                continue  # already searched for this channel: search.list costs 100 units, so only once per channel
             r = api("search", part="snippet", type="channel", q=o["name"], maxResults=3) or {}
             check[o["key"]] = {"now": y.get("id"), "subs": y.get("subs"),
                                "search": [{"id": i["id"]["channelId"], "title": i["snippet"]["title"]} for i in r.get("items", [])]}
+    check = {k: v for k, v in check.items() if k in low}
     (ROOT / "data/channel_check.json").write_text(json.dumps(check, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"api: exact counts for {len(ids)} channels, {len(check)} creators to check")
 
@@ -220,6 +260,12 @@ def main():
     rows = list(csv.DictReader(open(ROOT / "data/outlets.csv", encoding="utf-8")))
     rows = [r for r in rows if r["key"] not in _skipped() and r.get("youtube", "") not in _skipped()]
     ranks = tranco()
+    global _YT
+    _YT = ytapi.Client(int(os.environ.get("OUTLETS_BUDGET", "400")))
+    _SEC.update({r["key"]: r.get("section") or "media" for r in rows})
+    old = [f for f in sorted((ROOT / "data/outlet_snapshots").glob("*.json")) if f.stem < date.today().isoformat()]
+    if old:
+        _PREV.update(json.loads(old[-1].read_text(encoding="utf-8")).get("outlets", {}))
     out = {}
     with ThreadPoolExecutor(6) as ex:
         for k, rec in ex.map(one, rows):
@@ -228,6 +274,24 @@ def main():
         if o["website"] and ranks:
             d = domain(o["website"])
             out[o["key"]]["tranco"] = ranks.get(d) or ranks.get("www." + d)
+    if ytpause.PAGES or ytpause.RSS:  # titles, dates and today's views for every listed upload, 50 a unit
+        ids = [v["id"] for r in out.values() for v in (r.get("yt") or {}).get("vids", [])]
+        info, _ = _YT.videos(ids, part="snippet,statistics,status")
+        ytapi.note_kids(info.values())
+        pv = {v["id"]: v for r in _PREV.values() for v in ((r.get("yt") or {}).get("vids") or []) if v.get("id")}
+        for r in out.values():
+            y = r.get("yt")
+            if not y:
+                continue
+            keep = []
+            for v in y.get("vids", []):
+                i = info.get(v["id"])
+                if i:
+                    keep.append({"id": v["id"], "t": i["snippet"]["title"][:110], "p": i["snippet"]["publishedAt"][:10], "v": int(i.get("statistics", {}).get("viewCount", 0) or 0)})
+                elif v["id"] in pv:
+                    keep.append(pv[v["id"]])
+            y["vids"] = keep
+        print(f"outlets (API, pages and RSS paused): {len(ids)} uploads, {_YT.used} quota units before the channel counts")
     api_fix(rows, out)
     p = ROOT / "data/outlet_snapshots"
     p.mkdir(exist_ok=True)

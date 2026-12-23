@@ -33,13 +33,15 @@ jobs:
       - name: Check suggested channels
         env:
           CHANNELS_SECONDS: "2700"
+          FIND_DAY_MAX: "400"  # channel checks a day (1-2 API units each; Philip wants found channels live before the YouTube application)
+          FIND_GEMINI_MAX: "100"
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
         run: python scripts/find_channels.py --gemini
       - name: Save (the 9 PM snapshot applies them)
         run: |
           git config user.name "torch-bot"
           git config user.email "torch-bot@users.noreply.github.com"
-          git add data/gemini_channels_ok.csv data/gemini_channels_review.csv data/disco_fix.csv
+          git add data/gemini_channels_ok.csv data/gemini_channels_review.csv data/disco_fix.csv data/find_channels_day.json
           git diff --cached --quiet && exit 0
           git commit -m "Gemini channel check $(date -u +%F' '%H:%M)"
           for i in 1 2 3 4; do git pull --rebase --autostash -X theirs origin main && git push && break; sleep 10; done

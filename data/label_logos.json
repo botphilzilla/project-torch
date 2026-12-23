@@ -245,6 +245,9 @@
 "4714811-records-dk": {
 "t": "2026-12-19"
 },
+"4takeover": {
+"t": "2026-12-23"
+},
 "5-cent-studios": {
 "t": "2026-12-19"
 },
@@ -923,6 +926,9 @@
 "bricksvale-records": {
 "t": "2026-12-19"
 },
+"bridge-music": {
+"t": "2026-12-23"
+},
 "bright-idea": {
 "lo": "",
 "q": "Q3644686",
@@ -940,6 +946,9 @@
 },
 "bruton": {
 "t": "2026-12-21"
+},
+"bryan-s-songs-ce-music": {
+"t": "2026-12-23"
 },
 "building-429-exclusively": {
 "t": "2026-12-19"
@@ -1094,6 +1103,9 @@
 "christian-mydia-publishing": {
 "t": "2026-12-19"
 },
+"circa-1993": {
+"t": "2026-12-23"
+},
 "circuit-rider-music": {
 "t": "2026-12-21"
 },
@@ -1135,6 +1147,12 @@
 },
 "cocktail-15": {
 "t": "2026-12-19"
+},
+"codimuc": {
+"lo": "",
+"q": "Q111284099",
+"t": "2026-12-23",
+"ws": ""
 },
 "codiscos": {
 "lo": "",
@@ -1300,6 +1318,9 @@
 },
 "daniel-york": {
 "t": "2026-12-19"
+},
+"dantux-records": {
+"t": "2026-12-23"
 },
 "danx440entertainment": {
 "t": "2026-12-19"
@@ -3185,6 +3206,9 @@
 "mixed-bag-entertainment": {
 "t": "2026-12-19"
 },
+"mixed-bag-music-group": {
+"t": "2026-12-23"
+},
 "mixed-marshall-arts-music": {
 "t": "2026-12-19"
 },
@@ -3331,6 +3355,9 @@
 "q": "Q116780564",
 "t": "2026-12-19",
 "ws": "https://nainmusic.com"
+},
+"nalah-music-group": {
+"t": "2026-12-23"
 },
 "nano-records": {
 "t": "2026-12-19"
@@ -3526,6 +3553,9 @@
 },
 "okposo": {
 "t": "2026-12-19"
+},
+"oliver-shaw-music": {
+"t": "2026-12-23"
 },
 "omr-music-oy": {
 "t": "2026-12-19"
@@ -5128,6 +5158,12 @@
 },
 "upperground-music-international": {
 "t": "2026-12-19"
+},
+"vagrant-records": {
+"lo": "https://commons.wikimedia.org/wiki/Special:FilePath/Vagrant_Logo.svg?width=240",
+"q": "Q669127",
+"t": "2026-12-23",
+"ws": "http://www.vagrant.com/"
 },
 "valentia": {
 "t": "2026-12-19"

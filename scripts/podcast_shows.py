@@ -103,6 +103,8 @@ def facts(ids, today):
         if r is None:
             break
         asked.update(ids[n:n + 50])
+        import ytapi
+        ytapi.note_kids(r.get("items", []))  # Made for Kids videos are never embedded on TORCH
         for v in r.get("items", []):
             sn, st = v["snippet"], v.get("status", {})
             got[v["id"]] = {"t": sn["title"], "p": sn["publishedAt"][:10], "d": secs(v["contentDetails"].get("duration")), "c": today,

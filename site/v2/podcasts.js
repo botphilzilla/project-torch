@@ -34,10 +34,12 @@ const card = (x, lead) => { const s = S.shows[x[1]]; return `<article class="pce
 const srail = (title, l, round, note) => l.length ? `<section class="v2sec"><div class="v2sh"><h2 class="v2h2">${title}</h2></div>${note ? `<p class="v2s" style="margin:-6px 0 14px">${note}</p>` : ''}<div class="pcs${round ? ' art1' : ''}">${l.map(s => `<button type="button" data-${s.eps ? 'aud' : 'show'}="${e(s.k)}">${pic(s.im, s.t)}<b>${e(s.t)}</b><small>${e(s.h)}</small></button>`).join('')}</div></section>` : '';
 
 /* ---- player: one sheet for a video, a show's list, or an audio feed ---- */
-const frame = id => `<div class="fr"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+let MK = null; /* Made for Kids list (index.html mfkLoad): those videos, or all if the list didn't load, open on YouTube instead */
+const frame = id => (!MK || MK[id]) ? `<div class="fr"><a class="ytkid" href="https://www.youtube.com/watch?v=${encodeURIComponent(id)}" target="_blank" rel="noopener">${MK ? 'This video is made for kids, so it plays on YouTube.' : 'Watch this episode on YouTube.'} <b>Open YouTube ↗</b></a></div>` : `<div class="fr"><iframe src="https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0&playsinline=1&origin=${encodeURIComponent(location.origin)}" title="YouTube video player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
 const bar = t => `<div class="bar"><span>${e(t)}</span></div>`; /* keeps the close button off the video */
 const hd = (s, x) => `<div class="hd"><img src="${e(s.im)}" alt="" referrerpolicy="no-referrer"><div><h2 class="v2h3" style="font-size:23px">${e(s.t)}</h2><p class="v2s" style="margin:4px 0 0">${e(s.h)}${x || ''}</p></div></div>`;
 async function video(k, id) {
+  if (id && !MK && window.mfkLoad) MK = await window.mfkLoad();
   const i = S.shows.findIndex(s => s.k === k), s = S.shows[i]; if (!s) return;
   const d = V2.dialog('sheet podp', '<div id="pod"></div>', s.t), draw = now => { if (!d.open) return; const l = [...S.eps, ...(M || [])].filter(x => x[1] === i), x = l.find(x => x[0] === now), box = $('#pod', d);
     const list = `<ol class="pol" aria-label="Episodes">${l.map(y => `<li><button type="button" data-go="${e(y[0])}" aria-current="${y[0] === now}"><b>${e(y[2])}</b><small>${[when(y[3]), ln(y[4])].filter(Boolean).join(' · ')}</small></button></li>`).join('')}</ol>`;

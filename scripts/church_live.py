@@ -52,6 +52,13 @@ def churches():
 
 def newest(cid):
     """The channel's newest video ids (RSS first, then the uploads playlist)."""
+    import ytpause
+    if ytpause.RSS:  # RSS paused (data/youtube_pause.json): uploads playlist only, 1 quota unit
+        try:
+            j = get(API + "playlistItems?" + urllib.parse.urlencode({"part": "contentDetails", "playlistId": "UU" + cid[2:], "maxResults": 8, "key": KEY}))
+            return [i["contentDetails"]["videoId"] for i in j.get("items", [])]
+        except Exception:  # noqa: BLE001
+            return None
     try:
         x = get("https://www.youtube.com/feeds/videos.xml?channel_id=" + cid, raw=True)
         ids = re.findall(r"<yt:videoId>([\w-]{11})</yt:videoId>", x)
@@ -74,7 +81,7 @@ def main():
         return
     load = lambda n, e: json.loads((d / n).read_text(encoding="utf-8")) if (d / n).exists() else e  # noqa: E731
     from zoneinfo import ZoneInfo
-    pt = datetime.now(ZoneInfo(QUIET_TZ))
+    pt = datetime.now(ZoneInfo(QUIET_TZ))  # noqa: F841 (also used for due times below)
     if pt.hour < (SUNDAY_START if pt.weekday() == 6 else WEEKDAY_START):
         # Taking a break: clear every LIVE badge so none stays stuck overnight, and spend no YouTube quota.
         old = load("live.json", {})
@@ -87,8 +94,44 @@ def main():
     now = datetime.now(timezone.utc)
     stamp = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     ch = churches()
+    import ytpause
+    chk = load("check.json", {})
+    if ytpause.RSS:
+        # Without RSS every look at a church's uploads costs a quota unit, so a church is looked at only when due:
+        # around the times it has streamed before (from history.json, same weekday, from 40 minutes before to an
+        # hour after, every half hour), and otherwise once a day (every 6 hours on Sundays for churches with no
+        # history yet). Streams already found (live or scheduled) are still checked every run through videos.list,
+        # so a LIVE badge is never left on after a stream ends.
+        slots = {}
+        for h in hist.values():
+            try:
+                t = datetime.fromisoformat(h["s"].replace("Z", "+00:00")).astimezone(ZoneInfo(QUIET_TZ))
+            except (KeyError, ValueError):
+                continue
+            if h.get("last") and h.get("s") and h["last"] > h["s"] and (datetime.fromisoformat(h["last"].replace("Z", "+00:00")) - datetime.fromisoformat(h["s"].replace("Z", "+00:00"))) > timedelta(hours=10):
+                continue
+            slots.setdefault(h["k"], set()).add((t.weekday(), t.hour * 60 + t.minute))
+        nm = pt.hour * 60 + pt.minute
+        def since(k):
+            try:
+                return (now - datetime.fromisoformat(chk[k].replace("Z", "+00:00"))).total_seconds() / 60
+            except (KeyError, ValueError):
+                return 10 ** 9
+        def due(k):
+            near = any(wd == pt.weekday() and -40 <= nm - m <= 60 for wd, m in slots.get(k, ()))
+            if near:
+                return since(k) >= 25
+            if k not in slots and pt.weekday() == 6:
+                return since(k) >= 360
+            return since(k) >= 24 * 60
+        ch = {k: c for k, c in ch.items() if due(k)}
     with ThreadPoolExecutor(12) as ex:
         found = dict(zip(ch, ex.map(newest, ch.values())))
+    for k, ids in found.items():
+        if ids is not None:
+            chk[k] = stamp
+    found = {k: ids or [] for k, ids in found.items()}
+    (d / "check.json").write_text(json.dumps(chk, sort_keys=True, indent=0), encoding="utf-8")
     todo = []
     for k, ids in found.items():
         for v in ids:
@@ -193,7 +236,7 @@ def main():
     tot["days"] = days
     (d / "totals.json").write_text(json.dumps(tot, separators=(",", ":")), encoding="utf-8")
     (d / "live.json").write_text(json.dumps({"asof": stamp, "live": live, "soon": soon, "tot": {"us": us, "us_n": sum(1 for k in live if k in US), "all": al, "all_n": len(live)}}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"church live: {len(ch)} churches, {len(todo)} videos checked, {len(live)} live now, {len(soon)} starting within 24h")
+    print(f"church live: {len(ch)} churches looked at, {len(todo)} videos checked, {len(live)} live now, {len(soon)} starting within 24h")
 
 
 if __name__ == "__main__":

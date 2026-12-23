@@ -19,7 +19,40 @@ rows += [{"channel_id": o["youtube"]} for o in csv.DictReader(open("data/outlets
 todo = list(dict.fromkeys(r["channel_id"] for r in rows if r["channel_id"] not in cache or cache[r["channel_id"]].get("v", 1) < VER or (today - date.fromisoformat(cache[r["channel_id"]].get("d", "2000-01-01"))).days > 60))[:3000]
 
 
+import sys  # noqa: E402
+sys.path.insert(0, os.path.dirname(__file__))
+import ytpause  # noqa: E402
+DESC = {}
+if ytpause.PAGES:  # About pages paused: the channel description from channels.list (50 channels a unit)
+    import ytapi
+    _C = ytapi.Client(100)
+    for n in range(0, len(todo), 50):
+        r = _C.call("channels", part="snippet", id=",".join(todo[n:n + 50]), maxResults=50)
+        if r is None:
+            break
+        DESC.update({it["id"]: it["snippet"].get("description", "") for it in r.get("items", [])})
+    todo = [c for c in todo if c in DESC]
+    print(f"socials (API): {len(todo)} channel descriptions, {_C.used} units")
+
+
 def one(cid):
+    if ytpause.PAGES:
+        h = DESC.get(cid)
+        if h is None:
+            return cid, None
+        out = {"d": today.isoformat(), "v": VER, "api": 1}
+        for u in re.findall(r"https?://[^\s\"'<>)]+", h):
+            m = re.match(r"https?://(?:www\.|m\.)?([\w.]+\.com)/@?([\w.\-]+)", u)
+            if m and m.group(1) in SITES and m.group(2).lower() not in SKIP:
+                out.setdefault(SITES[m.group(1)], m.group(2))
+            elif LINKHUB.search(u):
+                out.setdefault("lt", u.split("?")[0])
+            elif "web" not in out and not re.search(r"youtube|youtu\.be|google|spotify|apple|instagram|tiktok|twitter|x\.com|facebook|patreon|linktr\.ee", u):
+                out["web"] = u.split("?")[0]
+        m = re.search(r"tiktok\.com/@([\w.]+)", h)
+        if m and "tt" not in out:
+            out["tt"] = m.group(1).rstrip(".")
+        return cid, out
     for a in range(2):
         try:
             h = urllib.request.urlopen(urllib.request.Request(f"https://www.youtube.com/channel/{cid}/about", headers=UA), timeout=25).read().decode("utf-8", "ignore")
@@ -85,7 +118,7 @@ def enrich(cid):
 with ThreadPoolExecutor(8) as ex:
     for i, (cid, v) in enumerate(ex.map(one, todo)):
         if v is not None:
-            cache[cid] = v
+            cache[cid] = {**cache.get(cid, {}), **v} if v.get("api") else v  # API reads only add links
         if i % 300 == 299:
             json.dump(cache, open(P, "w"))
 # Second pass: website and link-in-bio pages for profiles still missing TikTok (each read once).
