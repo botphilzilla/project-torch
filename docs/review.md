@@ -10,7 +10,7 @@ torchcharts.com stays free for everyone, shows no prices and sells nothing.
 2. After the right password, each request goes on to a separate build, `review.torchcharts.pages.dev`, signed for five minutes with the server key both sides already have (`server/review.js`).
 3. That build answers 401 to anything unsigned (`preview/_review.js`). Checkout, Stripe and the mail job answer 404 there.
 4. The page signs in to a sample account by itself: `youtube-review@torchcharts.com`, no mailbox, Team plan. First sign-in adds the sample lists, rules, branding, links and dates. What a reviewer changes stays.
-5. If the build is missing, the normal free site answers behind the same password.
+5. If the build is missing, reviewers see a short "one moment" page that tries again. It never falls back to the public site.
 
 The build comes from the branch `review/youtube`, a frozen copy. `.github/workflows/review.yml` rebuilds it daily with main's data.
 To change what reviewers see, fast-forward `review/youtube` and push it.
@@ -24,4 +24,4 @@ To change what reviewers see, fast-forward `review/youtube` and push it.
 ## Before memberships go on sale
 
 The account has a `memberships` row with `plan = 'review'` and `status = 'trialing'`. It has no Stripe id, holds no founding number and can never be charged. Leave it out of counts, or remove it as above.
-If Access is put on `*.torchcharts.pages.dev`, leave out `review.torchcharts.pages.dev`, or reviewers fall back to the free site.
+If Access is put on `*.torchcharts.pages.dev`, leave out `review.torchcharts.pages.dev`, or reviewers can't get in.

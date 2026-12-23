@@ -116,8 +116,8 @@ body.v2pv{padding-bottom:58px}
    child inside a content-sized sheet no height at all, so the page went dark and the sheet stayed below the screen. */
 @media(max-width:700px){.v2d.peek[open]{display:block;top:auto;height:auto;max-height:calc(100vh - 90px);max-height:calc(100dvh - 8px);overflow:auto}.peek #pk{display:block}.pks{overflow:visible}.peek .pka{position:sticky;bottom:0;z-index:2}.v2d.peek .x{display:block;position:sticky;top:10px;right:auto;margin:10px 10px -54px auto}.peek .pkv:not(:has(iframe)){height:clamp(112px,22dvh,190px);aspect-ratio:auto;display:grid;justify-content:center}.peek .pkv:not(:has(iframe)) .ytl{height:100%;width:auto;aspect-ratio:16/9}.peek .ytl button svg{width:52px;height:37px}
 .pks .v2pad{padding:13px 18px 11px}.peek .v2h2{font-size:23px}.peek .pkm{margin:11px 0;gap:7px}.peek .pkm div{padding:6px 10px}.peek .pkm b{font-size:17px}.peek .pkm small{font-size:11.5px;line-height:1.25;display:block}.pkt{padding:9px 12px}.pkt .v2k0{margin:0 0 4px}.pkt .spk{height:34px}.pkl{margin-top:4px}.pkl li{padding:6px 0;font-size:14px}.pkl li:nth-child(n+3){display:none}.pkw{margin:8px 0 0;line-height:1.4}.peek .pka{padding:9px 18px 10px;gap:8px}}
-/* memberships are not on sale yet: these only show on the preview site (html.sell, set in the head of index.html) */
-html:not(.sell) a[href="#pro"],html:not(.sell) a[href="#workspace"]{display:none!important}
+/* the Workspace is not open yet: it only shows on the preview site (html.sell, set in the head of index.html) */
+html:not(.sell) a[href="#workspace"]{display:none!important}
 .lbp{float:right;display:inline-flex;align-items:center;margin:0 0 8px 12px;border:1px solid rgba(255,102,0,.55);border-radius:99px;background:rgba(255,102,0,.1);position:relative;z-index:2}
 .lbp button{border:0;background:none;color:var(--f3);font:700 11.5px/1 var(--body);letter-spacing:.04em;cursor:pointer;min-height:36px;padding:0 4px 0 13px}.lbp button+button{color:var(--tx3);padding:0 13px 0 7px;font-size:12px}.lbp button:hover{color:var(--tx1)}
 html:not(.sell.studio) .side a[data-v=studio]{display:none} /* only while V2.STUDIO is on and memberships are on sale */
