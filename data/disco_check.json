@@ -1,13 +1,7 @@
 {
  "t": "2026-12-23",
  "mixed": {},
- "off": {
-  "johnsoto": {
-   "old": 13653961,
-   "releases": 9,
-   "videos": 655
-  }
- },
+ "off": {},
  "repinned": {},
  "channel_review": {
   "antestor": {
@@ -116,5 +110,5 @@
    "videos": 42
   }
  },
- "checked": 1927
+ "checked": 1926
 }
