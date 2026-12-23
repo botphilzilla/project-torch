@@ -181,6 +181,7 @@ export async function onRequest(ctx) {
   const { request, env, next } = ctx;
   if (request.method !== "GET" && request.method !== "HEAD") return next();
   const url = new URL(request.url);
+  if (url.hostname === "www.torchcharts.com") return Response.redirect(BASE + url.pathname.slice(1) + url.search, 301); // one address for the whole site
   let path;
   try { path = decodeURIComponent(url.pathname).replace(/^\/+|\/+$/g, ""); } catch (e) { return gone(env, url, "not-found"); } // a broken % in the address
   if (!path || /\.[a-z0-9]{1,6}$/i.test(path.split("/").pop())) {

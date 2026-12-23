@@ -6,7 +6,7 @@ Everything below is prepared and off. Do it in this order.
 2. **Flip the switch:** set `data/launch.json` to `{"public": true}` on main. The deploy then takes `noindex` and the NDA
    step out of the live copy, writes an open `robots.txt`, and stops logging testers. Setting it back to `false` undoes it.
 3. **Check that deploy worked** (still behind Cloudflare Access): `/robots.txt` says `Allow: /`, and the page source has no `noindex`.
-4. **Open the door:** Cloudflare Zero Trust > Access controls > Applications: remove the application on torchcharts.com.
+4. **Open the door:** Cloudflare Zero Trust > Access controls > Applications: remove the applications on torchcharts.com and www.torchcharts.com.
    Keep Access on `*.torchcharts.pages.dev`, so the previews and the pages.dev copy stay private.
    Remove the "Emails ending in @google.com" rule once YouTube has approved the application.
 5. **Database:** run `supabase/launch_hardening.sql` in the Supabase SQL editor (limits form spam, turns off the beta-only functions).
