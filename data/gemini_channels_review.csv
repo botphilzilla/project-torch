@@ -5,6 +5,7 @@ key,artist,channel_id,channel_url,gemini_note,reason,src
 1girlnation,1 Girl Nation,UCgoG6BVEsV-0NEJ8k_HRloA,https://www.youtube.com/user/1GirlNation,MusicBrainz artist link,channel already used by another artist (or blocked),found-00-musicbrainz.csv
 2ministers,2Ministers,,,api:,Gemini found no channel,gemini-api-06.csv
 2ndchapterofacts,2nd Chapter of Acts,UCjyKjjouDFkcaZicJJJ9Pew,https://www.youtube.com/channel/UCjyKjjouDFkcaZicJJJ9Pew,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+2ndmile,2nd Mile,UCg7HFbX1K1q2CEcIz1gf3hg,https://www.youtube.com/channel/UCg7HFbX1K1q2CEcIz1gf3hg,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 2tm23,"2Tm2,3",,https://www.youtube.com/@2TM23-Topic,api: Polish Christian metal band; auto-generated topic channel,no channel id,gemini-api-02.csv
 38thparallel,38th Parallel,,,api: No official channel found; Topic channel exists,Gemini found no channel,gemini-api-03.csv
 39stripes,39 Stripes,UCso-bS8Cvf78BwEOhlfoWqQ,https://www.youtube.com/@39stripes,api: Official band channel of 39 Stripes featuring their official music video for Beyond Broken.,"artist not found on Deezer, check by hand",gemini-api-05.csv
@@ -16,6 +17,7 @@ key,artist,channel_id,channel_url,gemini_note,reason,src
 7horns7eyes,7 Horns 7 Eyes,UCAJyROYZs6gPgTNOfbIFRKQ,https://www.youtube.com/@7horns7eyesOfficial,api: Official band channel posting studio updates and Vindicator,no song titles match the artist's Deezer songs,gemini-api-02.csv
 a4,A4,,,api: Music released under A4 - Topic but exact channel link unconfirmed,Gemini found no channel,gemini-api-01.csv
 aaronandamandacrabb,Aaron & Amanda Crabb,UCqm6LZS0RbO3umQNX4309aA,https://www.youtube.com/channel/UCqm6LZS0RbO3umQNX4309aA,"Aaron & Amanda Crabb - Topic channel with Restore, Mercy and Love With No End","artist not found on Deezer, check by hand",gemini-results-01.csv
+aaronjeoffrey,Aaron Jeoffrey,UCAKPrF55uq38IH8dMlFRiOw,https://www.youtube.com/channel/UCAKPrF55uq38IH8dMlFRiOw,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 aaronsprinkle,Aaron Sprinkle,UCtZWA4SAnqCtk89FBYkkG8A,https://www.youtube.com/@AaronSprinkleMusic,api: Official channel linking to website,no song titles match the artist's Deezer songs,gemini-api-02.csv
 abandcalleddavid,A Band Called David,,,api: No standalone official or topic channel found; backing band for 2nd Chapter of Acts,Gemini found no channel,gemini-api-04.csv
 abatedmassofflesh,Abated Mass of Flesh,UCEg8EOsZeJ8Kcm-6q7GvvNg,https://www.youtube.com/@abatedmassofflesh,"api: Official channel posting EP streams, music videos, and updates",no song titles match the artist's Deezer songs,gemini-api-02.csv
@@ -23,10 +25,12 @@ abel,Abel,UC0yE2jOT1mCg-tBxHSXrDig,https://www.youtube.com/@abeltheband,"api: Of
 abidemiayodejiogunmolu,Abidemi Ayodeji Ogunmolu,UCAIM3y9fRUWYmbVvtgPORYw,https://www.youtube.com/@BidemiOlaoba,api: Official YouTube channel for Bidemi Olaoba (Abidemi Ayodeji Ogunmolu),"artist not found on Deezer, check by hand",gemini-api-01.csv
 abiodunkoya,Abiodun Koya,UCD-D1c5a9fM_G7CS6twYltQ,https://www.youtube.com/@YorubaSirenSings,api: Official YouTube channel @YorubaSirenSings verified via bio and social links,"artist not found on Deezer, check by hand",gemini-api-01.csv
 abovethegoldenstate,Above the Golden State,UCLs9dsFunO-gF7bNS5AcR5Q,https://www.youtube.com/channel/UCLs9dsFunO-gF7bNS5AcR5Q,YouTube Music/Topic channel matching Portland band Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-02.csv
+acappella,Acappella,UCiJRhJPod7Calj9MVsAW_Nw,https://www.youtube.com/channel/UCiJRhJPod7Calj9MVsAW_Nw,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+acrossthesky,Across the Sky,UCxplfk2bnrLSqBlBIVmWUtA,https://www.youtube.com/channel/UCxplfk2bnrLSqBlBIVmWUtA,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 acts29,Acts29,,,api:,Gemini found no channel,gemini-api-06.csv
 ad,AD,,,band split up in 1988; no verified official or dedicated Topic channel found,Gemini found no channel,gemini-results-01.csv
 adamagain,Adam Again,,,api: Topic channel exists for US alt rock band led by Gene Eugene,Gemini found no channel,gemini-api-04.csv
-adamajanlo,Adama Janlo,UCRwclDxz03ou39m7RW1iI7w,https://www.youtube.com/channel/UCRwclDxz03ou39m7RW1iI7w,Wikidata P2397,channel has no public videos (API),found-01.csv
+adamajanlo,Adama Janlo,,,api: Releases distributed to Adama Janlo - Topic channel; no official channel found,Gemini found no channel,gemini-api-01.csv
 adilsonsilva,Adilson Silva,,,api: no answer,Gemini found no channel,gemini-api-01.csv
 adorotedevote,Adoro te devote,,,api: not an artist,Gemini found no channel,gemini-api-01.csv
 adreamtoolate,A Dream Too Late,UC0GGGgVgXlfsXxeYl4hkLAA,https://www.youtube.com/@ADreamTooLateVEVO,api: official VEVO channel for band music video,"artist not found on Deezer, check by hand",gemini-api-02.csv
@@ -34,9 +38,11 @@ adriennecamp,Adrienne Camp,UCZ6TjcJ65ufsXZOn7QOGg2g,https://www.youtube.com/chan
 afteredmund,After Edmund,UCp0FSaJsokyAVKYHve09b2Q,https://www.youtube.com/@afteredmund,api: Official band channel,no song titles match the artist's Deezer songs,gemini-api-03.csv
 afterthechase,After the Chase,,https://www.youtube.com/@AftertheChase-Topic,api: Topic channel with songs from Make Me New and You Are My Child,no channel id,gemini-api-03.csv
 afterthefire,After the Fire,,,api: Auto-generated topic channel After The Fire - Topic exists for the UK band,Gemini found no channel,gemini-api-05.csv
+agboolashadare,Agboola Shadare,UCPXKcWl_crYQbuMhZYuwD2w,https://www.youtube.com/channel/UCPXKcWl_crYQbuMhZYuwD2w,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 aggelos,Aggelos,UCNd4et72ZJ8_VsJzQQKC_aw,https://www.youtube.com/@AGGELOSOficial,api: official channel for Colombian metal band,"artist not found on Deezer, check by hand",gemini-api-05.csv
 agonyscene,The Agony Scene,,,api: topic channel exists but no official channel,Gemini found no channel,gemini-api-02.csv
 ajgil,AJ Gil,UClbyGZPq_0sjIAWvuEMB6aQ,https://www.youtube.com/@ajgilmusic,api: Official YouTube channel linked on Wikipedia,"artist not found on Deezer, check by hand",gemini-api-02.csv
+akubai,AkuBai,UC18piT4XPj7TMGGd2ROQWeQ,https://www.youtube.com/channel/UC18piT4XPj7TMGGd2ROQWeQ,Wikidata P2397,"artist not found on Deezer, check by hand",found-01.csv
 albertinawalker,Albertina Walker,UCcEKO6xp9Fend2H8GIIskIQ,https://www.youtube.com/channel/UCcEKO6xp9Fend2H8GIIskIQ,YouTube Music/Topic channel with Remember Me and classic releases,channel has no public videos,gemini-results-01.csv
 albertnabonibo,Albert Nabonibo,,,api: no official or topic channel found,Gemini found no channel,gemini-api-06.csv
 albertozamarbide,Alberto Zamarbide,UCIr_dR9kngOO83Iiu5U0v1A,https://www.youtube.com/channel/UCIr_dR9kngOO83Iiu5U0v1A,Alberto Zamarbide - Topic channel matching V8 and Logos bio,"artist not found on Deezer, check by hand",gemini-results-02.csv
@@ -46,16 +52,20 @@ alexbradford,Alex Bradford,UCaC2srChb7XQs5w_mCjHnlA,https://www.youtube.com/chan
 alexfaith,Alex Faith,UCDYXH2YtZfwwfPQVoAQfbxQ,https://www.youtube.com/channel/UCDYXH2YtZfwwfPQVoAQfbxQ,api: Auto-generated YouTube Music topic channel.,channel has no public videos,gemini-api-05.csv
 alfredkarnes,Alfred Karnes,,,api: auto-generated topic channel (Alfred Karnes - Topic); vintage 1920s Bristol Sessions artist,Gemini found no channel,gemini-api-03.csv
 alisa,Alisa,UCWAIiVNJo3BBv-7c3tCqPkw,https://www.youtube.com/channel/UCWAIiVNJo3BBv-7c3tCqPkw,Wikidata P2397,no song titles match the artist's Deezer songs,found-01.csv
+allenandallen,Allen & Allen,UCdvMuXwDWynsranJR_SUKXQ,https://www.youtube.com/channel/UCdvMuXwDWynsranJR_SUKXQ,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 allies,Allies,,,1980s Christian rock band; no verified dedicated channel URL found,Gemini found no channel,gemini-results-01.csv
 allsavedfreakband,All Saved Freak Band,,https://www.youtube.com/@AllSavedFreakBand-Topic,api: Auto-generated YouTube Music Topic channel for the Jesus music band,no channel id,gemini-api-05.csv
+allthingsnew,All Things New,UCm_wiNL8DxU8yNUo5uKvV6Q,https://www.youtube.com/channel/UCm_wiNL8DxU8yNUo5uKvV6Q,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+alltogetherseparate,All Together Separate,UCjuL3oTNF18hweDUnaDNiLA,https://www.youtube.com/channel/UCjuL3oTNF18hweDUnaDNiLA,Wikidata P2397,channel has no public videos (API),found-01.csv
 almightydefenders,Almighty Defenders,UC8XwYaa1PSOYojkcnNsbGGg,https://www.youtube.com/channel/UC8XwYaa1PSOYojkcnNsbGGg,YouTube Music/Topic channel (The Almighty Defenders) matching Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-02.csv
 aloveforenemies,Alove for Enemies,,https://www.youtube.com/@AloveForEnemies-Topic,api: YouTube Music auto-generated topic channel,no channel id,gemini-api-02.csv
 altars,Altars,,,api: No official channel found; music videos hosted by Facedown Records,Gemini found no channel,gemini-api-03.csv
 alteraenigma,Altera Enigma,,,api:,Gemini found no channel,gemini-api-02.csv
-alvindarling,Alvin Darling,UCP6rOMz0l8rOFGfGhnQgtag,https://www.youtube.com/channel/UCP6rOMz0l8rOFGfGhnQgtag,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+alvindarling,Alvin Darling,,,api: no answer,Gemini found no channel,gemini-api-01.csv
 amakaokwuoha,Amaka Okwuoha,UCdUq-eOdfW-5djK9L6xiDcw,https://www.youtube.com/@OfficialChiomaJesus,"api: Official YouTube channel for Amaka Okwuoha, known professionally as Chioma Jesus",channel already used by another artist (or blocked),gemini-api-01.csv
 ambassadorsofshalom,Ambassadors of Shalom,,,api: No official channel or verified topic channel URL found,Gemini found no channel,gemini-api-06.csv
 ananbrega,Ana Nóbrega,,,api: no answer,Gemini found no channel,gemini-api-01.csv
+anapaulavalado,Ana Paula Valadão,UCO9PXVMLTyyiEMsgffk30qA,https://www.youtube.com/channel/UCO9PXVMLTyyiEMsgffk30qA,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 anchorandbraille,Anchor & Braille,UCmotocouco4AD1dVwiAqrtg,https://www.youtube.com/channel/UCmotocouco4AD1dVwiAqrtg,MusicBrainz artist link,no song titles match the artist's Deezer songs,found-00-musicbrainz.csv
 andracrouch,Andraé Crouch,UCo17mpr94YzaKonyNcqlYTQ,https://www.youtube.com/channel/UCo17mpr94YzaKonyNcqlYTQ,YouTube Music/Topic channel for Andraé Crouch,channel has no public videos,gemini-results-01.csv
 andrewcarlton,Andrew Carlton,,,api: no official or topic channel URL found,Gemini found no channel,gemini-api-06.csv
@@ -65,10 +75,14 @@ andrewtompkins,Andrew Tompkins,,,Paramaecium member; no solo artist channel foun
 andrusblackwoodandcompany,"Andrus, Blackwood and Company",UCqz2ebxkOQgF3fm66S2Unug,https://www.youtube.com/channel/UCqz2ebxkOQgF3fm66S2Unug,"api: Auto-generated YouTube Music topic channel for Andrus, Blackwood & Co.","artist not found on Deezer, check by hand",gemini-api-01.csv
 andrvalado,André Valadão,UCNNy0H6nBf9MNu889VvsCUw,https://www.youtube.com/@AndreValadao,official channel labeled Canal oficial YOUTUBE ANDRE VALADAO,no song titles match the artist's Deezer songs,gemini-results-01.csv
 andygriffith,Andy Griffith,UCfxX4nd41kWcOEqW6BBsrRA,https://www.youtube.com/channel/UCfxX4nd41kWcOEqW6BBsrRA,YouTube Music/Topic channel matching Wikipedia bio and gospel hymn albums,channel has no public videos,gemini-results-02.csv
+angelaspivey,Angela Spivey,UCKv0pOxxnybDSiZ4I3JQbow,https://www.youtube.com/channel/UCKv0pOxxnybDSiZ4I3JQbow,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 angelica,Angelica,UCRRxau3doZocsPWNEz2aKeA,https://www.youtube.com/channel/UCRRxau3doZocsPWNEz2aKeA,api: Official channel of band founder and guitarist Dennis Cameron,no song titles match the artist's Deezer songs,gemini-api-05.csv
+angllachristie,Angélla Christie,UCCzO4aOo1r8qLAAdGuDz5yQ,https://www.youtube.com/channel/UCCzO4aOo1r8qLAAdGuDz5yQ,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 anitabryant,Anita Bryant,UCXgmEc0IdZxU0u_s6XzgZVw,https://www.youtube.com/channel/UCXgmEc0IdZxU0u_s6XzgZVw,YouTube Music/Topic channel matching Wikipedia bio,channel has no public videos,gemini-results-01.csv
 annalenalfgren,Anna-Lena Löfgren,UCg-dJNrl2VMsqDCYDgyFUog,https://www.youtube.com/channel/UCg-dJNrl2VMsqDCYDgyFUog,YouTube Music/Topic channel matching Swedish singer Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-02.csv
 anndowning,Ann Downing,UCLg9K8Ls_iHHXBbyTanQuMg,https://www.youtube.com/@anndowningministries3918,api: Official Ann Downing Ministries channel,no song titles match the artist's Deezer songs,gemini-api-03.csv
+annieherring,Annie Herring,UC9LRR8-gMRly_Me8YrLDPSg,https://www.youtube.com/channel/UC9LRR8-gMRly_Me8YrLDPSg,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+annmccrary,Ann McCrary,UCt_om1V1qtDlxfHqlPda1IQ,https://www.youtube.com/channel/UCt_om1V1qtDlxfHqlPda1IQ,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 anointed,Anointed,,,YouTube Music page uses unverified handle; no clean official or Topic URL confirmed,Gemini found no channel,gemini-results-02.csv
 anthonyburger,Anthony Burger,UCLYAjiLN9nxtcV_XNo1wRlA,https://www.youtube.com/channel/UCLYAjiLN9nxtcV_XNo1wRlA,Wikidata P2397,channel has no public videos (API),found-01.csv
 anthonyheilbut,Anthony Heilbut,,,api: not an artist,Gemini found no channel,gemini-api-01.csv
@@ -76,7 +90,7 @@ antonioneal,Antonio Neal,UCCOUo_dPdyGdjf5w1eirS3g,https://www.youtube.com/@thean
 anyday,Anyday,,,api: No official or topic channel found for this Canadian rock band,Gemini found no channel,gemini-api-01.csv
 applejaxx,Applejaxx,UCvzvV3dzkX-66bJb8cztAYw,https://www.youtube.com/@applejaxx,api: Official YouTube channel for Christian hip-hop artist Applejaxx,"artist not found on Deezer, check by hand",gemini-api-05.csv
 aragamuffinband,A Ragamuffin Band,UChIniKkBgZO_uJgXY3LdBsw,https://www.youtube.com/channel/UChIniKkBgZO_uJgXY3LdBsw,YouTube Music/Topic channel (The Ragamuffin Band) matching Rich Mullins Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-02.csv
-archersrise,Archers Rise,UCBBQt5w7Eewf3LQHOgyrXRQ,https://www.youtube.com/channel/UCBBQt5w7Eewf3LQHOgyrXRQ,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+archersrise,Archers Rise,UCIz75zyG5oq_So5i3iGhStw,https://www.youtube.com/@BecomingAnArcher,MusicBrainz artist link,no song titles match the artist's Deezer songs,found-00-musicbrainz.csv
 arkofthecovenant,Ark of the Covenant,,https://www.youtube.com/@ArkOfTheCovenant-Topic,api: Auto-generated YouTube Music topic channel for the Christian metal band,no channel id,gemini-api-01.csv
 armageddonholocaust,Armageddon Holocaust,,,api: No official or topic channel found,Gemini found no channel,gemini-api-06.csv
 armageddonusa,Armageddon USA,,https://www.youtube.com/@ArmageddonUSA-Topic,api: Auto-generated topic channel featuring songs from The Money Mask,no channel id,gemini-api-02.csv
@@ -84,6 +98,7 @@ armia,Armia,UC3oabXTDcmnTOSzNPjBfI7w,https://www.youtube.com/channel/UC3oabXTDcm
 arnoldbrud,Arnold Børud,UC2AZ0GV8AE68hhiF3vDHeAA,https://www.youtube.com/channel/UC2AZ0GV8AE68hhiF3vDHeAA,YouTube Music/Topic channel with Norwegian gospel catalog,"artist not found on Deezer, check by hand",gemini-results-02.csv
 ascendingking,Ascending King,,,api:,Gemini found no channel,gemini-api-03.csv
 ashenmortality,Ashen Mortality,,,api:,Gemini found no channel,gemini-api-04.csv
+ashmonthill,Ashmont Hill,UCy33wnmV0CT3sDFPUTNppfw,https://www.youtube.com/channel/UCy33wnmV0CT3sDFPUTNppfw,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 astheysleep,As They Sleep,UCyhBwgkK6gr7SaXG-OlX0uw,https://www.youtube.com/@AsTheySleepOfficial,api: Official YouTube channel (@AsTheySleepOfficial),no song titles match the artist's Deezer songs,gemini-api-02.csv
 athousandtimesrepent,A Thousand Times Repent,,,api: No official channel found; topic channel exists,Gemini found no channel,gemini-api-03.csv
 atomicopera,Atomic Opera,UC3fobASnzPI3pjgfxpBAT0Q,https://www.youtube.com/channel/UC3fobASnzPI3pjgfxpBAT0Q,api: Auto-generated YouTube Music topic channel,channel has no public videos,gemini-api-05.csv
@@ -95,6 +110,7 @@ autumnnelonstreetman,Autumn Nelon Streetman,,,api: Member of The Nelons; auto-ge
 ballydowse,Ballydowse,UC0Cgu7Hl0dfpz2sPPYHMqTw,https://www.youtube.com/channel/UC0Cgu7Hl0dfpz2sPPYHMqTw,api: auto-generated topic channel,channel has no public videos,gemini-api-02.csv
 barnabas,Barnabas,,,1980s Christian rock band; no verified official or Topic channel found,Gemini found no channel,gemini-results-02.csv
 barrattband,Barratt Band,,,api: no official or topic channel URL found with confidence,Gemini found no channel,gemini-api-04.csv
+bartmillard,Bart Millard,UCxR6mMvyY9bxaOW7upr33MA,https://www.youtube.com/channel/UCxR6mMvyY9bxaOW7upr33MA,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 bashnthecode,Bash-n-the-Code,,,api: Auto-generated YouTube Music topic channel exists,Gemini found no channel,gemini-api-05.csv
 bbjay,BB Jay,,https://www.youtube.com/@BBJay-Topic,api: Auto-generated YouTube Music topic channel for Christian rapper BB Jay,no channel id,gemini-api-05.csv
 beauwilliams,Beau Williams,UCqdFsIkKIm38jG4qA2pvG6Q,https://www.youtube.com/channel/UCqdFsIkKIm38jG4qA2pvG6Q,YouTube Music/Topic channel matching Texas gospel singer Wikipedia bio,channel has no public videos,gemini-results-02.csv
@@ -111,9 +127,10 @@ bennyhester,Benny Hester,UC2bWczFOqeITJ60Omnteaig,https://www.youtube.com/channe
 bernicejohnsonreagon,Bernice Johnson Reagon,UCQ0F57bISz8g6KFR-JVEo8g,https://www.youtube.com/channel/UCQ0F57bISz8g6KFR-JVEo8g,YouTube Music/Topic channel matching Wikipedia bio,channel has no public videos,gemini-results-01.csv
 berniceofei,Bernice Ofei,UCUr_hAEQB6JfnjyKnFy_kgQ,https://www.youtube.com/@BerniceOffei,api: official channel,"artist not found on Deezer, check by hand",gemini-api-01.csv
 bernieherms,Bernie Herms,UCQ01fOelz2rTmZrFKnWXoIA,https://www.youtube.com/channel/UCQ01fOelz2rTmZrFKnWXoIA,YouTube Music/Topic channel matching Canadian composer Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-01.csv
+bethcroft,Beth Croft,UC_p8WW8PWI_Wo6_yv0-9aVA,https://www.youtube.com/channel/UC_p8WW8PWI_Wo6_yv0-9aVA,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 betrayingthemartyrs,Betraying the Martyrs,UCh1EDMjGjl91-R9L1Y6ydKQ,https://www.youtube.com/channel/UCh1EDMjGjl91-R9L1Y6ydKQ,Wikidata P2397,no song titles match the artist's Deezer songs,found-01.csv
 bettyjeanrobinson,Betty Jean Robinson,UCTqgZmnMGkS35NhhOnQ5lgg,https://www.youtube.com/channel/UCTqgZmnMGkS35NhhOnQ5lgg,YouTube Music/Topic channel with gospel albums,channel has no public videos,gemini-results-02.csv
-betweenthieves,Between Thieves,UCDV6WofDJ9cgwCwJZyVEG7A,https://www.youtube.com/channel/UCDV6WofDJ9cgwCwJZyVEG7A,Wikidata P2397,channel has no public videos (API),found-01.csv
+betweenthieves,Between Thieves,,,"api: Topic channel exists for band releases, no official channel found",Gemini found no channel,gemini-api-03.csv
 beverlycrawford,Beverly Crawford,UChCC-rtSlE_UD_O4cOUtvQQ,https://www.youtube.com/channel/UChCC-rtSlE_UD_O4cOUtvQQ,"Bing result: exact name, Christian music description",no song titles match the artist's Deezer songs,found-02.csv
 bigdismal,Big Dismal,UCMa75SnkPDAmDZHy2sPvOpA,https://www.youtube.com/@BigDismalOfficial,api: official band YouTube channel,no song titles match the artist's Deezer songs,gemini-api-03.csv
 bigtentrevival,Big Tent Revival,UCKDdAry67QoZSia-y83qdRQ,https://www.youtube.com/channel/UCKDdAry67QoZSia-y83qdRQ,YouTube Music/Topic channel matching Memphis Christian rock band Wikipedia bio,channel has no public videos,gemini-results-02.csv
@@ -133,6 +150,8 @@ blueridgequartet,Blue Ridge Quartet,,,api: Topic channel exists but exact channe
 bobayala,Bob Ayala,,,api: No official channel found,Gemini found no channel,gemini-api-03.csv
 bobbennett,Bob Bennett,UC2gHGE1J2Ta2ZGkiqYKXS7A,https://www.youtube.com/channel/UC2gHGE1J2Ta2ZGkiqYKXS7A,YouTube Music/Topic channel matching Downey CA Christian singer Wikipedia bio,channel has no public videos,gemini-results-02.csv
 bobfitts,Bob Fitts,UCP-ZmEaTxGL1pmRYWBIYmqg,https://www.youtube.com/@bobfittsofficialsite6943,api: Official YouTube channel of worship leader Bob Fitts,channel has no public videos,gemini-api-06.csv
+bobhartman,Bob Hartman,UCPWtI7lyssppeGFZGC086Xw,https://www.youtube.com/channel/UCPWtI7lyssppeGFZGC086Xw,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
+bolaare,Bola Are,UCbKZOVesypjDYQHDShPB_Cg,https://www.youtube.com/channel/UCbKZOVesypjDYQHDShPB_Cg,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 bonvoyage,Bon Voyage,,,api: No official channel; topic channel shared with other artists,Gemini found no channel,gemini-api-03.csv
 boogiemonsters,Boogiemonsters,,,api: no answer,Gemini found no channel,gemini-api-04.csv
 bosh,Bosh,UC00v0R8rzvg5whalrRxm8BQ,https://www.youtube.com/@boshmusictube,api: Official band YouTube channel (@boshmusictube),no song titles match the artist's Deezer songs,gemini-api-03.csv
@@ -150,14 +169,16 @@ brookebarrettsmith,Brooke Barrettsmith,UCigWhGa6Vw5XI9SQhzevcsA,https://www.yout
 brookefraser,Brooke Fraser,UCM2sx1DwkLr10687ncxOhNg,https://www.youtube.com/@brooke.ligertwood,official channel under current name Brooke Ligertwood matching Instagram,no song titles match the artist's Deezer songs,gemini-results-01.csv
 brucefitzhugh,Bruce Fitzhugh,,,Living Sacrifice frontman; no solo artist channel found,Gemini found no channel,gemini-results-02.csv
 bryanandrewwilson,Bryan Andrew Wilson,UCQ4NiYV0jT4TodT-1ouGKbg,https://www.youtube.com/@TheBryanAndrewWilson,api: Official YouTube channel linking to bryanwilson.com,no song titles match the artist's Deezer songs,gemini-api-01.csv
+bryanduncan,Bryan Duncan,UCld2Y73qMtOqQJyrodbinsg,https://www.youtube.com/channel/UCld2Y73qMtOqQJyrodbinsg,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 bryangray,Bryan Gray,,,"api: Musician and producer (The Blamed, Chatterbox) with no solo artist channel",Gemini found no channel,gemini-api-03.csv
 bryanntrejo,Bryann Trejo,UCGlLO_L4uMYJS3tZ1HIXUGg,https://www.youtube.com/channel/UCGlLO_L4uMYJS3tZ1HIXUGg,Wikidata P2397,channel has no public videos (API),found-01.csv
 brynngersmehl,Brynn Gersmehl,,,former Rachel Rachel member; no verified music channel found,Gemini found no channel,gemini-results-02.csv
 bu,B-U,,,api: no official channel found,Gemini found no channel,gemini-api-01.csv
+buddygreene,Buddy Greene,UCJJ2HtQzPYcbFAD7nouyRUg,https://www.youtube.com/user/buddygreenevideos,MusicBrainz artist link,no song titles match the artist's Deezer songs,found-00-musicbrainz.csv
 bukaspaladmusicministry,Bukas Palad Music Ministry,UCCOuNKKSgOTV8yMuAgQwhJg,https://www.youtube.com/@BukasPaladMusic,api: Official YouTube channel for Bukas Palad Music Ministry,no song titles match the artist's Deezer songs,gemini-api-05.csv
 bumpsinf,Bumps Inf,UCX6JejmPxOBfz9ypkqhnZTw,https://www.youtube.com/@BumpsINFofficial,api: Official channel for God Over Money artist,no song titles match the artist's Deezer songs,gemini-api-05.csv
 burnitdown,Burn It Down,UCTB3CZpHVFiAGap37jfhU-A,https://www.youtube.com/@RyanJDowney_,api: official channel of vocalist Ryan J. Downey,no song titles match the artist's Deezer songs,gemini-api-05.csv
-bythetree,By the Tree,UCH0fb9QlsM59DaWtA_Rmm1g,https://www.youtube.com/channel/UCH0fb9QlsM59DaWtA_Rmm1g,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+bythetree,By the Tree,UCfY4rIFPIJL7Xzkee3qhP1A,https://www.youtube.com/channel/UCfY4rIFPIJL7Xzkee3qhP1A,MusicBrainz artist link,no song titles match the artist's Deezer songs,found-00-musicbrainz.csv
 cadet,Cadet,,https://www.youtube.com/@Cadet-Topic,api: Auto-generated YouTube Music topic channel for BEC Recordings band Cadet,no channel id,gemini-api-02.csv
 calledtoarms,Called to Arms,,,api: Topic channel exists but channel ID not verified,Gemini found no channel,gemini-api-02.csv
 callisto,Callisto,UCwnhCawL9A32E92S-NYU3mQ,https://www.youtube.com/channel/UCwnhCawL9A32E92S-NYU3mQ,Wikidata P2397,no song titles match the artist's Deezer songs,found-01.csv
@@ -165,11 +186,13 @@ calltopreserve,Call to Preserve,,https://www.youtube.com/@CallToPreserve-Topic,a
 calvinhunt,Calvin Hunt,,,api: auto-generated YouTube topic channel exists,Gemini found no channel,gemini-api-01.csv
 candle,Candle,,,Agapeland / Music Machine group; no verified artist channel found,Gemini found no channel,gemini-results-02.csv
 candlefuse,Candlefuse,UCON6JjAyi-4fXqiFIpAcaVw,https://www.youtube.com/channel/UCON6JjAyi-4fXqiFIpAcaVw,api: Auto-generated YouTube Music topic channel for Candlefuse,"artist not found on Deezer, check by hand",gemini-api-02.csv
+carlaguevaralaforteza,Carla Guevara Laforteza,UC6ubbQYrjo_nSwnigEZ4G8g,https://www.youtube.com/channel/UC6ubbQYrjo_nSwnigEZ4G8g,Wikidata P2397,"artist not found on Deezer, check by hand",found-01.csv
+carlamartinez,Carla Martinez,UCBku1cJR6VuhfBckT-vHXYg,https://www.youtube.com/channel/UCBku1cJR6VuhfBckT-vHXYg,Wikidata P2397,channel has no public videos (API),found-01.csv
 carlinhosflix,Carlinhos Félix,UCG_vezIix7RL6mnlGSgCqPA,https://www.youtube.com/@CarlinhosFelixOficial,api: official channel for Brazilian Christian rock artist Carlinhos Félix,"artist not found on Deezer, check by hand",gemini-api-01.csv
 carltonpearson,Carlton Pearson,UCwF3Xw-ytRdmEzmDCY8kokw,https://www.youtube.com/channel/UCwF3Xw-ytRdmEzmDCY8kokw,YouTube Music/Topic channel for Carlton D Pearson with Live At Azusa gospel releases,channel has no public videos,gemini-results-02.csv
 carriedaway,Carried Away,UCCaQurEDNNLuai1Pykhh-Og,https://www.youtube.com/channel/UCCaQurEDNNLuai1Pykhh-Og,api: YouTube Music topic channel for Canadian CCM band,channel has no public videos,gemini-api-01.csv
 catellington,Cat Ellington,UCYWBNbj4oIMcwgzDm-hDX4g,https://www.youtube.com/@CatEllington,api: Official channel linked to her website catellington.com,"artist not found on Deezer, check by hand",gemini-api-01.csv
-cedricford,Cedric Ford,UCMKpUPO_pbOfO-0TWQJXMjw,https://www.youtube.com/channel/UCMKpUPO_pbOfO-0TWQJXMjw,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+cedricford,Cedric Ford,,,api: Topic channel exists but exact URL not confirmed,Gemini found no channel,gemini-api-01.csv
 ceremonya,Ceremonya,UCJa07lVuUpMZShTKRKY5m3g,https://www.youtube.com/@missaoceremonya,api: Official YouTube channel of Brazilian Christian rock band,"artist not found on Deezer, check by hand",gemini-api-01.csv
 chadjones,Chad Jones,,,api: Topic channel exists but exact URL not confirmed,Gemini found no channel,gemini-api-01.csv
 chalice,Chalice,,,api: Auto-generated topic channel for Australian doom metal band; no official channel found,Gemini found no channel,gemini-api-05.csv
@@ -182,18 +205,21 @@ chatterbox,Chatterbox,,,api:,Gemini found no channel,gemini-api-02.csv
 chidinmaekile,Chidinma Ekile,UCqKLLizvLLomNBwB9fRzqJQ,https://www.youtube.com/@chidinmaekile5167,api: Official channel for Nigerian gospel artist Chidinma Ekile,"artist not found on Deezer, check by hand",gemini-api-01.csv
 chigoziewisdom,Chigozie Wisdom,UCveFgeKc59GMBkprcY6rHpA,https://www.youtube.com/@chigoziewisdomA,api: Official YouTube channel,"artist not found on Deezer, check by hand",gemini-api-01.csv
 childrenofwrath,Children of Wrath,,,api: No official channel found and Topic channel URL unconfirmed,Gemini found no channel,gemini-api-03.csv
+chinyereudoma,Chinyere Udoma,UCNqVZ3MNg-bKDxTY6C1Nwww,https://www.youtube.com/channel/UCNqVZ3MNg-bKDxTY6C1Nwww,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 chornykofe,Chorny Kofe,UCj6gWuqwQcL6wsAyQy_vYrA,https://www.youtube.com/channel/UCj6gWuqwQcL6wsAyQy_vYrA,YouTube Music/Topic channel for Chjornyy kofe (Russian rock band),"artist not found on Deezer, check by hand",gemini-results-02.csv
-chrischristian,Chris Christian,UChuhAn6QolJMeKebCaiEvGg,https://www.youtube.com/channel/UChuhAn6QolJMeKebCaiEvGg,MusicBrainz artist link,channel has no public videos (API),found-00-musicbrainz.csv
+chrischristian,Chris Christian,,,api: Auto-generated topic channel for CCM singer/producer; no official channel,Gemini found no channel,gemini-api-05.csv
 chriscobbins,Chris Cobbins,UCxg1m_CjFhSTuy517_IlldQ,https://www.youtube.com/@chrisleecobbins,api: Artist personal YouTube channel linking to official website.,no song titles match the artist's Deezer songs,gemini-api-05.csv
 chriseaton,Chris Eaton,UC_JorKdx-Lkclft279gWW6g,https://www.youtube.com/channel/UC_JorKdx-Lkclft279gWW6g,YouTube Music/Topic channel matching British CCM singer-songwriter Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-02.csv
 chrismason,Chris Mason,UCBaMTTHxwS95ib14-IEy4Qg,https://www.youtube.com/@chrismason819,api: Official YouTube channel of singer-songwriter Chris Mason,no song titles match the artist's Deezer songs,gemini-api-02.csv
 christageddon,Christageddon,,,unblack metal project; no verified official or Topic channel found,Gemini found no channel,gemini-results-02.csv
 christaylor,Chris Taylor,,https://www.youtube.com/@christaylormusic,api: Official channel of Christian rock musician Chris Taylor,no channel id,gemini-api-01.csv
+christianliljegren,Christian Liljegren,UCw3JzBuIS7sKczWIJngI83g,https://www.youtube.com/channel/UCw3JzBuIS7sKczWIJngI83g,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 christiantroubadours,Christian Troubadours,UCnv9CEjuIC-uFb1A9T_4gyQ,https://www.youtube.com/channel/UCnv9CEjuIC-uFb1A9T_4gyQ,api: Auto-generated YouTube Music topic channel,"artist not found on Deezer, check by hand",gemini-api-03.csv
 christinewyrtzen,Christine Wyrtzen,UCcHnN2_c58s4yo7PmM2OmfA,https://www.youtube.com/@cwyrtzen,api: Official YouTube channel with bio and music releases,"artist not found on Deezer, check by hand",gemini-api-05.csv
 christlagintodesbanden,Christ lag in Todes Banden,,,api:,Gemini found no channel,gemini-api-01.csv
 christopherjpriest,Christopher J. Priest,,,api: not an artist,Gemini found no channel,gemini-api-06.csv
 christssake,Christ's Sake,,,api: No official channel or verified topic channel URL found,Gemini found no channel,gemini-api-06.csv
+chriswillis,Chris Willis,UCpY5b_BDM2VtV3C4nRBHRKg,https://www.youtube.com/channel/UCpY5b_BDM2VtV3C4nRBHRKg,Wikidata P2397,channel has no public videos (API),found-01.csv
 cindylecoeurolomide,Cindy Le Coeur Olomide,UCEa7u3BYGgqMTat5vEjYRPQ,https://www.youtube.com/@CindyLeCoeurOfficielle,api: Official channel for Congolese artist Cindy Le Coeur,"artist not found on Deezer, check by hand",gemini-api-01.csv
 circleslide,Circleslide,UC1FwqBVpC-SWeUjLAemzgDQ,https://www.youtube.com/@circleslidemusic,api: Official channel with band live performances and music videos,no song titles match the artist's Deezer songs,gemini-api-03.csv
 clearconvictions,Clear Convictions,UClKN1moTEd1W0tBmLKPtmXw,https://www.youtube.com/@ClearConvictions_HC,api: Official YouTube channel for Christian hardcore band Clear Convictions,no song titles match the artist's Deezer songs,gemini-api-02.csv
@@ -222,34 +248,42 @@ crusaders,The Crusaders,,,api:,Gemini found no channel,gemini-api-04.csv
 cruzcordero,Cruz Cordero,,,api: no official channel found for Cross Movement member,Gemini found no channel,gemini-api-06.csv
 cryinginthechapel,Crying in the Chapel,,,api:,Gemini found no channel,gemini-api-01.csv
 crystalaikin,Crystal Aikin,UCsnGVYodCUh6DYuI8EgSJAQ,https://www.youtube.com/@Crystalaikin2008,official artist channel on YouTube Music matching Sunday Best winner bio,"artist not found on Deezer, check by hand",gemini-results-02.csv
+cyndeepeters,Cyndee Peters,UCKfYpse0f8yt90aatm2vcsg,https://www.youtube.com/channel/UCKfYpse0f8yt90aatm2vcsg,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+cynthiaclawson,Cynthia Clawson,UC59NmEwEgVbTjYheM5utW3Q,https://www.youtube.com/channel/UC59NmEwEgVbTjYheM5utW3Q,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 dakona,Dakona,,https://www.youtube.com/@Dakona-Topic,api: auto-generated topic channel for Canadian rock band Dakona,no channel id,gemini-api-02.csv
 damonelliott,Damon Elliott,UCqcbiyopwLevbxMkcZt6b1g,https://www.youtube.com/channel/UCqcbiyopwLevbxMkcZt6b1g,YouTube Music/Topic channel matching Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-02.csv
+danielband,Daniel Band,UCM89XLt8ZP6tbXb-SNJif1Q,https://www.youtube.com/channel/UCM89XLt8ZP6tbXb-SNJif1Q,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 danielweydant,Daniel Weydant,,,api:,Gemini found no channel,gemini-api-01.csv
 danielwilliams,Daniel Williams,,,former The Devil Wears Prada drummer; no solo artist channel found,Gemini found no channel,gemini-results-01.csv
 danniebellehall,Danniebelle Hall,,,api: Auto-generated topic channel for late gospel singer; no official channel,Gemini found no channel,gemini-api-05.csv
 dannyrodriguez,Danny Rodriguez,,,api: Auto-generated topic channel D-Boy - Topic exists for Christian rap pioneer Danny D-Boy Rodriguez,Gemini found no channel,gemini-api-05.csv
 danpeek,Dan Peek,,,api: Auto-generated topic channel for late America co-founder and CCM pioneer,Gemini found no channel,gemini-api-05.csv
 danyew,Danyew,,https://www.youtube.com/@Danyew-Topic,api: Auto-generated topic channel for CCM artist Phil Danyew,no channel id,gemini-api-01.csv
-dariusbrooks,Darius Brooks,UCi7Sy9Gwn5X3h5ZBWus7kmw,https://www.youtube.com/channel/UCi7Sy9Gwn5X3h5ZBWus7kmw,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+dariusbrooks,Darius Brooks,,,api: No official artist channel found,Gemini found no channel,gemini-api-01.csv
 darknessdivided,Darkness Divided,UCcrXgW47yZcAoOoPZxI-B6w,https://www.youtube.com/@darknessdivided5443,api: Official band channel posting 2012 EP tracks,no song titles match the artist's Deezer songs,gemini-api-05.csv
-darrelpetties,Darrel Petties,UCpA8eyURyh1TJ85qW11kR7g,https://www.youtube.com/channel/UCpA8eyURyh1TJ85qW11kR7g,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+darlenemccoy,Darlene McCoy,UCUXsSANlCxIJPmvbHoooA3Q,https://www.youtube.com/channel/UCUXsSANlCxIJPmvbHoooA3Q,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+darrelpetties,Darrel Petties,,,api: No official channel found,Gemini found no channel,gemini-api-01.csv
 darylcoley,Daryl Coley,UCUeuG2KcNGrVDrLSjHOFobQ,https://www.youtube.com/channel/UCUeuG2KcNGrVDrLSjHOFobQ,Reverend Daryl Coley - Topic channel,channel has no public videos,gemini-results-02.csv
 davehensman,Dave Hensman,,,api: No official or topic channel found on YouTube,Gemini found no channel,gemini-api-01.csv
+daveythamilton,Davey T Hamilton,UCGyFEX3uv7aM5I8tTsozoDA,https://www.youtube.com/channel/UCGyFEX3uv7aM5I8tTsozoDA,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 davidbazan,David Bazan,UC2CtCxCQ-09jDC0EjDRWmDQ,https://www.youtube.com/@bazanofficial,api: Official channel (@bazanofficial) for David Bazan and Pedro the Lion,no song titles match the artist's Deezer songs,gemini-api-02.csv
 davideugeneedwards,David Eugene Edwards,,,api: No personal official channel; videos released via Sargent House label; topic channel exists,Gemini found no channel,gemini-api-06.csv
 dawkinsanddawkins,Dawkins & Dawkins,UCNTCzftUR8JPvoKPmKZ4V9g,https://www.youtube.com/@OfficialDNDmusic,official artist channel on YouTube Music matching Wikipedia bio and 2024-2025 releases,no song titles match the artist's Deezer songs,gemini-results-02.csv
 daxreynosa,Dax Reynosa,,,api: no answer,Gemini found no channel,gemini-api-04.csv
 dayofvengeance,Day of Vengeance,,,api: No official or topic channel found,Gemini found no channel,gemini-api-06.csv
+deadartistsyndrome,Dead Artist Syndrome,UC_iB7NmNyqNpj_BXXz1OFtA,https://www.youtube.com/channel/UC_iB7NmNyqNpj_BXXz1OFtA,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 dearephesus,Dear Ephesus,,https://www.youtube.com/@DearEphesus-Topic,api: YouTube auto-generated topic channel,no channel id,gemini-api-03.csv
 deasvail,Deas Vail,,,api:,Gemini found no channel,gemini-api-05.csv
+deathrequisite,Death Requisite,UCkp6hTOses7KmNZ7s252orA,https://www.youtube.com/channel/UCkp6hTOses7KmNZ7s252orA,MusicBrainz artist link,"artist not found on Deezer, check by hand",found-00-musicbrainz.csv
 debbyboone,Debby Boone,UC-0wP-dxyJmufzrlNoS2Hog,https://www.youtube.com/channel/UC-0wP-dxyJmufzrlNoS2Hog,YouTube Music/Topic channel matching Wikipedia bio and gospel catalog,channel has no public videos,gemini-results-01.csv
 debtor,Debtor,,https://www.youtube.com/@Debtor-Topic,api: Auto-generated topic channel for Philadelphia Christian metal/hardcore band Debtor,no channel id,gemini-api-01.csv
-decemberadio,DecembeRadio,UCjhb8_aHnFNSALpR5PGY7yQ,https://www.youtube.com/channel/UCjhb8_aHnFNSALpR5PGY7yQ,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+decemberadio,DecembeRadio,,,disbanded; Topic/VEVO tracks exist but no verified channel URL confirmed,Gemini found no channel,gemini-results-02.csv
 deezle,Deezle,,https://www.youtube.com/@Deezle-Topic,api: Auto-generated topic channel for New Orleans producer/artist Deezle,no channel id,gemini-api-01.csv
 defshepard,Def Shepard,,,api:,Gemini found no channel,gemini-api-06.csv
 degarmoandkey,DeGarmo and Key,,,api: No official channel found; Topic channel exists,Gemini found no channel,gemini-api-03.csv
 deiserosa,Deise Rosa,,,api: No official or topic channel found for Brazilian Christian singer Deise Rosa,Gemini found no channel,gemini-api-01.csv
 dekumzy,Dekumzy,UCnMVlOmVehLdMqO6vvpv0tg,https://www.youtube.com/@Dekumzyentertainment,api: Official channel of Dekumzy Entertainment posting his music releases and productions,no song titles match the artist's Deezer songs,gemini-api-01.csv
+deleonrichards,DeLeon Richards,UCcPAKDCtLxHYLE8zEgh6ikg,https://www.youtube.com/channel/UCcPAKDCtLxHYLE8zEgh6ikg,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 delinomaral,Delino Marçal,UCbVwJCxsVbmaP1PFmbGQDeQ,https://www.youtube.com/@DelinoMarcaloficial,official artist channel on YouTube Music with Deus é Deus and 2026 releases,channel already used by another artist (or blocked),gemini-results-02.csv
 deluxtonerockets,The Deluxtone Rockets,,,api:,Gemini found no channel,gemini-api-02.csv
 demoniciduth,Demoniciduth,UCrzW56HMvTeSxxlr6mGmSNw,https://www.youtube.com/@Demoniciduth,api: Official channel posts music videos and updates,no song titles match the artist's Deezer songs,gemini-api-02.csv
@@ -257,9 +291,11 @@ dennisagajanian,Dennis Agajanian,UC96U6F3-pY-uwtO5w3Dw7Gg,https://www.youtube.co
 dennycorrell,Denny Correll,,,api: no answer,Gemini found no channel,gemini-api-06.csv
 denverandthemilehighorchestra,Denver and the Mile High Orchestra,UC_ACTvQLhJxIi276NYk7Qqw,https://www.youtube.com/@DenverBierman33,"api: Official channel run by founder and lead singer Denver Bierman, links to denvermho.com",no song titles match the artist's Deezer songs,gemini-api-02.csv
 denyseplummer,Denyse Plummer,UCBqH-IkpRcMAVQmXp1hXq7Q,https://www.youtube.com/channel/UCBqH-IkpRcMAVQmXp1hXq7Q,YouTube Music/Topic channel matching Trinidadian singer Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-02.csv
+derrickvincent,Derrick Vincent,UCPcmBvzbRGTRII1xikBvDIw,https://www.youtube.com/channel/UCPcmBvzbRGTRII1xikBvDIw,Wikidata P2397,"artist not found on Deezer, check by hand",found-01.csv
 detritus,Detritus,,,"api: Topic channel exists for UK thrash band, exact URL not visible",Gemini found no channel,gemini-api-04.csv
 deusinvictus,Deus Invictus,,,api: no official channel found; topic channel exists for album Staged in Awaiting,Gemini found no channel,gemini-api-06.csv
 deusmeus,Deus Meus,,,Topic tracks exist but no verified Polish band channel URL confirmed,Gemini found no channel,gemini-results-02.csv
+dianahopeson,Diana Hopeson,UCmsUCU69c-QoQ4DjCSqyqcw,https://www.youtube.com/channel/UCmsUCU69c-QoQ4DjCSqyqcw,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 diehappy,Die Happy,,https://www.youtube.com/@DieHappy-Topic,api: Auto-generated topic channel for US Christian metal band with self-titled album and Volume II,no channel id,gemini-api-02.csv
 dighayzoose,DigHayZoose,,,api: No official or topic channel found with verified URL,Gemini found no channel,gemini-api-02.csv
 dimestoreprophets,Dime Store Prophets,,,api:,Gemini found no channel,gemini-api-03.csv
@@ -272,17 +308,22 @@ djdust,DJ Dust,,,api: no answer,Gemini found no channel,gemini-api-06.csv
 djofficial,DJ Official,,,api: No official channel for late CHH producer Nelson Chu; name shared with other DJs,Gemini found no channel,gemini-api-04.csv
 dmaub,D-Maub,,,api: No personal official channel found; music posted on One Route label channel and topic channel,Gemini found no channel,gemini-api-06.csv
 dnaff,D-Naff,UCrWPrv_n9DkbSDKc7WggUEQ,https://www.youtube.com/@dnaffentertainment3963,api: official channel for D-Naff Entertainment,"artist not found on Deezer, check by hand",gemini-api-01.csv
+docmckenzie,Doc McKenzie,UCJisqicSsS-GgMX5XZH0glg,https://www.youtube.com/channel/UCJisqicSsS-GgMX5XZH0glg,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+dominionelevationband,Dominion Elevation Band,UC-99QqRsNRUhzey560cc-MA,https://www.youtube.com/channel/UC-99QqRsNRUhzey560cc-MA,Wikidata P2397,"artist not found on Deezer, check by hand",found-01.csv
 donaldbergagrd,Donald Bergagård,UC49c8mGeCcRwWLoybu6fQeg,https://www.youtube.com/channel/UC49c8mGeCcRwWLoybu6fQeg,Donald Bergagård - Topic channel matching Swedish singer/evangelist bio,"artist not found on Deezer, check by hand",gemini-results-02.csv
+donmoen,Don Moen,UCowyDfj7tGobLNe4ZTHrdfg,https://www.youtube.com/channel/UCowyDfj7tGobLNe4ZTHrdfg,Wikidata P2397,channel has no public videos (API),found-01.csv
 doomsdayhymn,Doomsday Hymn,UCo-7plaeMBx3QuPzVZtraTQ,https://www.youtube.com/@DoomsdayHymn,api: official YouTube channel linked on band website,"artist not found on Deezer, check by hand",gemini-api-05.csv
 dorindaclarkcole,Dorinda Clark-Cole,UCWwbNjRggQYjz7VSptaF4Ig,https://www.youtube.com/channel/UCWwbNjRggQYjz7VSptaF4Ig,YouTube Music/Topic channel matching Clark Sisters / solo bio,channel has no public videos,gemini-results-02.csv
 dorisakers,Doris Akers,UC6e4W_9wtSK5MRHAG3zAhIQ,https://www.youtube.com/channel/UC6e4W_9wtSK5MRHAG3zAhIQ,YouTube Music/Topic channel matching Wikipedia bio,channel has no public videos,gemini-results-02.csv
 dorothylovecoates,Dorothy Love Coates,UCiqFvK-aFvfyZgYq72KaJ_g,https://www.youtube.com/channel/UCiqFvK-aFvfyZgYq72KaJ_g,YouTube Music/Topic channel matching Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-02.csv
+dorothynorwood,Dorothy Norwood,UCp4QCNdDXYn_X0ahm3vRXUA,https://www.youtube.com/channel/UCp4QCNdDXYn_X0ahm3vRXUA,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 douglasmiller,Douglas Miller,,https://www.youtube.com/@DouglasMiller-Topic,api: Auto-generated YouTube Music topic channel for Douglas Miller,no channel id,gemini-api-02.csv
 dougoldham,Doug Oldham,,,api: Auto-generated topic channel exists for Brentwood releases,Gemini found no channel,gemini-api-03.csv
 dougwilliams,Doug Williams,,https://www.youtube.com/@DougWilliams-Topic,api: Auto-generated YouTube Music topic channel for gospel artist Doug Williams,no channel id,gemini-api-01.csv
 dovebrothers,Dove Brothers,UCjMHBljezvxrNEC8ZLxHp3g,https://www.youtube.com/@McCrayDoveTheDoveBrothers,api: Official channel (@McCrayDoveTheDoveBrothers) of McCray Dove & The Dove Brothers,no song titles match the artist's Deezer songs,gemini-api-05.csv
 doylelawson,Doyle Lawson,UC-Z8Q6OdOhPwmdaitL4pe8A,https://www.youtube.com/@doylelawsonquicksilver,api: Official channel for Doyle Lawson & Quicksilver linked on website,channel already used by another artist (or blocked),gemini-api-03.csv
 drentch,Drentch,,,api:,Gemini found no channel,gemini-api-01.csv
+duaneallen,Duane Allen,UC5to2nFRH-retRM_HiBL79w,https://www.youtube.com/channel/UC5to2nFRH-retRM_HiBL79w,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 dwaynetryumf,Dwayne Tryumf,UCDNkuqLHB60FkBRWyIDkxPw,https://www.youtube.com/channel/UCDNkuqLHB60FkBRWyIDkxPw,"Bing result: exact name, Christian music description",no song titles match the artist's Deezer songs,found-02.csv
 dynamictwins,Dynamic Twins,,,api: No official channel; @DynamicTwinsOfficial belongs to a different Nigerian gospel duo,Gemini found no channel,gemini-api-04.csv
 dynasty,Dynasty,,,api: No official channel found; music videos hosted by Facedown Records,Gemini found no channel,gemini-api-03.csv
@@ -293,6 +334,7 @@ echoingangels,Echoing Angels,UCt7I3aed7GxZEio9dAbz7VA,https://www.youtube.com/ch
 edcash,Ed Cash,UCPdPnUAKA5k2jsxK9DYdGjA,https://www.youtube.com/channel/UCPdPnUAKA5k2jsxK9DYdGjA,YouTube Music/Topic channel matching Christian producer Wikipedia bio,channel has no public videos,gemini-results-02.csv
 ede,Ede,UCUoLW2XVKHbz6hUDC7RYinA,https://www.youtube.com/channel/UCUoLW2XVKHbz6hUDC7RYinA,Wikidata P2397,no song titles match the artist's Deezer songs,found-01.csv
 edensbridge,Eden's Bridge,,,api: no answer,Gemini found no channel,gemini-api-04.csv
+edindahl,Edin-Ådahl,UCamA9Fb7Gr9Q-zna54du4kA,https://www.youtube.com/channel/UCamA9Fb7Gr9Q-zna54du4kA,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 edwilson,Ed Wilson,UCIPw-FT9EQC-7nZnnq9AaFw,https://www.youtube.com/channel/UCIPw-FT9EQC-7nZnnq9AaFw,YouTube Music/Topic channel matching Brazilian gospel singer Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-02.csv
 edwinhawkins,Edwin Hawkins,UCZT3AW5fL4mY-JWYfYYxWEA,https://www.youtube.com/@EdwinHawkins,official artist channel featuring Edwin Hawkins catalog,no song titles match the artist's Deezer songs,gemini-results-01.csv
 einfesteburgistunsergott,Ein' feste Burg ist unser Gott,,,api:,Gemini found no channel,gemini-api-01.csv
@@ -309,11 +351,11 @@ eterna,Eterna,,https://www.youtube.com/@Eterna-Topic,api: Auto-generated topic c
 eternalfatherstrongtosave,"Eternal Father, Strong to Save",,,api:,Gemini found no channel,gemini-api-01.csv
 eugenesmith,Eugene Smith,,,api: no official or topic channel found for gospel singer,Gemini found no channel,gemini-api-01.csv
 evelynharris,Evelyn Harris,,,former Sweet Honey in the Rock vocalist; no verified solo channel found,Gemini found no channel,gemini-results-02.csv
-evelynturrentineagee,Evelyn Turrentine-Agee,,,api:,Gemini found no channel,gemini-api-01.csv
-everman,Everman,,,api: Auto-generated topic channel exists for the BEC Recordings rock band,Gemini found no channel,gemini-api-01.csv
-everstaysred,Ever Stays Red,,,disbanded Mesa band; Topic tracks exist but no verified channel URL confirmed,Gemini found no channel,gemini-results-02.csv
+evelynturrentineagee,Evelyn Turrentine-Agee,UC7R3RhqkybBAmctiK2F-Asg,https://www.youtube.com/channel/UC7R3RhqkybBAmctiK2F-Asg,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+everman,Everman,UCh8Y_JtkVyTA3xTmpWkq8Mw,https://www.youtube.com/channel/UCh8Y_JtkVyTA3xTmpWkq8Mw,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
+everstaysred,Ever Stays Red,UCVMFEJMgUTWRpGU45S6gmdQ,https://www.youtube.com/channel/UCVMFEJMgUTWRpGU45S6gmdQ,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 everydaylife,Every Day Life,,https://www.youtube.com/@EveryDayLife-Topic,api: Topic channel with songs from American Standard and Moment of Clarity,no channel id,gemini-api-03.csv
-everydayprocess,Everyday Process,,,api: Auto-generated topic channel exists for the Christian hip-hop group,Gemini found no channel,gemini-api-01.csv
+everydayprocess,Everyday Process,UCOOj3XqSGqpAXa1Plh_42pg,https://www.youtube.com/channel/UCOOj3XqSGqpAXa1Plh_42pg,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 everydaysunday,Everyday Sunday,UC7NOhzkram5aeszWBF1eduQ,https://www.youtube.com/@everydaysundayOH,official channel matching Trey Pearson / Columbus OH band bio,no song titles match the artist's Deezer songs,gemini-results-02.csv
 everythinginslowmotion,Everything in Slow Motion,,,Shane Ochsner project; no verified artist channel URL confirmed,Gemini found no channel,gemini-results-02.csv
 evie,Evie,UC04D66XzOd0Y4h1fUQhK82Q,https://www.youtube.com/channel/UC04D66XzOd0Y4h1fUQhK82Q,YouTube Music/Topic channel matching Evie Tornquist Wikipedia bio,channel has no public videos,gemini-results-01.csv
@@ -327,6 +369,7 @@ fatfamily,Fat Family,UC_HUbvbeomeSi8EQ1rTnyiw,https://www.youtube.com/@fatfamily
 fcbarnes,F.C. Barnes,,,api: Auto-generated topic channel Rev. F. C. Barnes & Company - Topic exists,Gemini found no channel,gemini-api-01.csv
 fearnot,Fear Not,,https://www.youtube.com/@FearNot-Topic,api: YouTube Music topic channel for hard rock band Fear Not,no channel id,gemini-api-06.csv
 feasteternal,Feast Eternal,,,api: Topic channel exists but channel ID not verified,Gemini found no channel,gemini-api-02.csv
+ffh,FFH,UCVEepWn-UbzBjHUwiax02pQ,https://www.youtube.com/channel/UCVEepWn-UbzBjHUwiax02pQ,Wikidata P2397,channel has no public videos (API),found-01.csv
 fightinginstinct,Fighting Instinct,,https://www.youtube.com/@FightingInstinct-Topic,api: Auto-generated YouTube Music topic channel for Fighting Instinct,no channel id,gemini-api-02.csv
 fightingjacks,Fighting Jacks,,,api: No official channel found; videos posted on label channel,Gemini found no channel,gemini-api-03.csv
 findingfavour,Finding Favour,UCS8OephpVq5DSlPLrJiIEsQ,https://www.youtube.com/channel/UCS8OephpVq5DSlPLrJiIEsQ,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
@@ -347,10 +390,11 @@ foldzandura,Fold Zandura,,https://www.youtube.com/@FoldZandura-Topic,api: YouTub
 fono,Fono,,https://www.youtube.com/@Fono-Topic,api: auto-generated topic channel for UK rock band Fono,no channel id,gemini-api-02.csv
 foreknown,Foreknown,,,api: Auto-generated topic channel Foreknown - Topic exists for the Christian rapper,Gemini found no channel,gemini-api-05.csv
 foreverchanged,Forever Changed,,,Topic tracks exist but no verified artist channel URL confirmed,Gemini found no channel,gemini-results-02.csv
-forevermore,Forevermore,UC3tfmn2V7VpyXQQ3Scpdojg,https://www.youtube.com/channel/UC3tfmn2V7VpyXQQ3Scpdojg,MusicBrainz artist link,channel has no public videos (API),found-00-musicbrainz.csv
+forevermore,Forevermore,,,api: No official channel; YouTube Music topic channel exists,Gemini found no channel,gemini-api-02.csv
 forfeittheeuntrue,Forfeit Thee Untrue,UC9dvDHAa_67_tGzzL13ze_A,https://www.youtube.com/user/stevenpalmer100,api: official YouTube channel linked in band releases,no song titles match the artist's Deezer songs,gemini-api-05.csv
 franklindelanowilliams,Franklin Delano Williams,UCXoxH5h2cKCIv0ihT9SbZ_w,https://www.youtube.com/channel/UCXoxH5h2cKCIv0ihT9SbZ_w,YouTube Music/Topic channel with Jackson Southernaires / Mississippi Mass Choir catalog; some mixed releases,"artist not found on Deezer, check by hand",gemini-results-02.csv
 freddiebruno,Freddie Bruno,,,api: No official channel found; topic channel exists without verified URL,Gemini found no channel,gemini-api-03.csv
+freddiecolloca,Freddie Colloca,UCSVP0FMIlFHkvjuoSlTOIuQ,https://www.youtube.com/channel/UCSVP0FMIlFHkvjuoSlTOIuQ,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 fredhammond,Fred Hammond,UCel_9MOfv7wFlAZBxh3IjHg,https://www.youtube.com/channel/UCel_9MOfv7wFlAZBxh3IjHg,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 freedomofsoul,Freedom of Soul,,,api: No official channel for 1990s Christian hip-hop group; topic channel exists,Gemini found no channel,gemini-api-06.csv
 frodus,Frodus,UC2mhrIeZP4rDx8hgVL7LP8w,https://www.youtube.com/channel/UC2mhrIeZP4rDx8hgVL7LP8w,Wikidata P2397,no song titles match the artist's Deezer songs,found-01.csv
@@ -361,6 +405,7 @@ futrel,Futrel,,,api: No official or topic channel found,Gemini found no channel,
 futureshock,Future Shock,,,api:,Gemini found no channel,gemini-api-06.csv
 g12worship,G12 Worship,UCbzXBTMvUYoo12mjpkP2cYw,https://www.youtube.com/@g12worship,api: official YouTube channel for the band,"artist not found on Deezer, check by hand",gemini-api-02.csv
 galacticcowboys,Galactic Cowboys,UCiwDzvBddvIY12q2EL-QBiQ,https://www.youtube.com/@galacticcowboys6267,api: Official channel linked on website galacticcowboys.com with band updates and videos.,no song titles match the artist's Deezer songs,gemini-api-05.csv
+garthsmith,Garth Smith,UCC7GhBkdPP5gr2c0bf03SVQ,https://www.youtube.com/channel/UCC7GhBkdPP5gr2c0bf03SVQ,MusicBrainz artist link,"artist not found on Deezer, check by hand",found-00-musicbrainz.csv
 garymcspadden,Gary McSpadden,UCf4hp9e9frEGNH33GRqsMRQ,https://www.youtube.com/@MrGaryMcSpadden,api: Official channel linking to garymcspadden.com,"artist not found on Deezer, check by hand",gemini-api-03.csv
 georgehuff,George Huff,UC7SExog4GeqNN_mlI3tZ23w,https://www.youtube.com/channel/UC7SExog4GeqNN_mlI3tZ23w,YouTube Music/Topic channel matching American Idol / gospel singer Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-02.csv
 georgeyounce,George Younce,,,api: No official channel; YouTube Topic channel exists,Gemini found no channel,gemini-api-06.csv
@@ -369,12 +414,14 @@ gibraan,Gibraan,,,"api: Auto-generated YouTube Topic channel exists for Gibraan 
 gideon,Gideon,UCdd_H-ySkUmSqgwa2wWdYEQ,https://www.youtube.com/@GIDEONAL,api: Official band channel @GIDEONAL linked on website,no song titles match the artist's Deezer songs,gemini-api-02.csv
 gilsoncampos,Gilson Campos,UCNQ64OdqWeoUrCv7jvmLIIw,https://www.youtube.com/@cantorgilsonoficial,api: Official channel for Brazilian gospel singer Gilson Campos,"artist not found on Deezer, check by hand",gemini-api-01.csv
 glad,Glad,,,api: No official channel found,Gemini found no channel,gemini-api-03.csv
+gloriagaither,Gloria Gaither,UCDNiAh7ofSjY_FHihTpvA2w,https://www.youtube.com/channel/UCDNiAh7ofSjY_FHihTpvA2w,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 glowinmoses,Glowin' Moses,,,api:,Gemini found no channel,gemini-api-03.csv
 gnashingofteeth,Gnashing of Teeth,,,api: Auto-generated topic channel exists but no official channel found,Gemini found no channel,gemini-api-02.csv
 goldengatequartet,Golden Gate Quartet,UC5Hd-sTYR_J8c1-zzCjBxFw,https://www.youtube.com/channel/UC5Hd-sTYR_J8c1-zzCjBxFw,YouTube Music/Topic channel matching Wikipedia bio,channel has no public videos,gemini-results-01.csv
 gospelharmonyboys,The Gospel Harmony Boys,,,api:,Gemini found no channel,gemini-api-03.csv
 gospelmusicworkshopofamerica,Gospel Music Workshop of America,UCZEoPPhNg7rc-pAaRq3Pf8Q,https://www.youtube.com/channel/UCZEoPPhNg7rc-pAaRq3Pf8Q,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 goteebrothers,The Gotee Brothers,,https://www.youtube.com/@TheGoteeBrothers-Topic,api: Auto-generated Topic channel for The Gotee Brothers.,no channel id,gemini-api-02.csv
+gracetown,Gracetown,UCNoB738fXzgfYUndN0H45YQ,https://www.youtube.com/user/gracetownchannel,MusicBrainz artist link,"artist not found on Deezer, check by hand",found-00-musicbrainz.csv
 graveforsaken,Grave Forsaken,UCCIM04fkfZ_Rjfg2_DdNXag,https://www.youtube.com/@graveforsaken,api: Official YouTube channel for Grave Forsaken,"artist not found on Deezer, check by hand",gemini-api-02.csv
 greenes,The Greenes,,,api: Auto-generated YouTube Music topic channel exists (The Greenes - Topic),Gemini found no channel,gemini-api-04.csv
 greenolivetree,Green Olive Tree,,https://www.youtube.com/@greenolivetree-topic,api: Topic channel for Syntax Records rock band (album: Things I Tried To Be),no channel id,gemini-api-06.csv
@@ -399,7 +446,7 @@ hazakim,Hazakim,UC7i4-Utxtx-B4uIHs889WHA,https://www.youtube.com/@Hazakim,api: O
 hb,HB,UCR9HQCrTEy7Vw2y6ct8sEiQ,https://www.youtube.com/channel/UCR9HQCrTEy7Vw2y6ct8sEiQ,YouTube Music/Topic channel with Frozen Inside and The Jesus Metal Explosion,channel has no public videos,gemini-results-02.csv
 headnoise,Headnoise,,,api: Topic channel exists for Christian hardcore band; exact URL unavailable,Gemini found no channel,gemini-api-03.csv
 heartslikelions,Hearts Like Lions,,,api: No official channel found; videos posted on Tooth & Nail channel,Gemini found no channel,gemini-api-03.csv
-heathmcnease,Heath McNease,,,official HeathMcNease and Topic videos exist but channel URL not verified; Pen Pals is separate duo,Gemini found no channel,gemini-results-02.csv
+heathmcnease,Heath McNease,UCQqyHm7fQCqJ3gKGrlfkvvA,https://www.youtube.com/channel/UCQqyHm7fQCqJ3gKGrlfkvvA,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 heavensforce,Heaven's Force,,,api: Topic channel exists on YouTube Music but exact URL could not be verified,Gemini found no channel,gemini-api-02.csv
 heislegend,He Is Legend,UCLKiGLeA5H3afK-5ycnpZfQ,https://www.youtube.com/channel/UCLKiGLeA5H3afK-5ycnpZfQ,api: YouTube Music auto-generated topic channel for He Is Legend (NC rock band),channel has no public videos,gemini-api-02.csv
 helenstjohn,Helen St. John,,https://www.youtube.com/@helenstjohn-topic,api: Auto-generated YouTube Music topic channel for Flashdance pianist Helen St. John,no channel id,gemini-api-02.csv
@@ -407,33 +454,37 @@ henriemutuku,Henrie Mutuku,UC9EgN5TgjE6cmWpBwtkj74w,https://www.youtube.com/@hen
 henryslaughter,Henry Slaughter,,,api: No official channel; YouTube Topic channel exists,Gemini found no channel,gemini-api-06.csv
 hereicomefalling,Here I Come Falling,,https://www.youtube.com/@hereicomefalling-topic,api: Auto-generated YouTube Music topic channel,no channel id,gemini-api-02.csv
 hetouchedme,He Touched Me,,,api: not an artist,Gemini found no channel,gemini-api-01.csv
+hibeekay,Hibeekay,UCBQ0D2JQCO4G-vevbpHEIMw,https://www.youtube.com/@Hibeekay-bj3et,Wikidata P11245,"artist not found on Deezer, check by hand",found-01.csv
 hipposofdoom,Hippos of Doom,,,api: No official or topic channel found,Gemini found no channel,gemini-api-03.csv
 hiseyeisonthesparrow,His Eye Is on the Sparrow,,,api: not an artist,Gemini found no channel,gemini-api-01.csv
 hokuspick,Hokus Pick,UCasN4DzzOEmKKq3nMc6HPzQ,https://www.youtube.com/channel/UCasN4DzzOEmKKq3nMc6HPzQ,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 homelandharmonyquartet,Homeland Harmony Quartet,,,api: YouTube Music topic channel exists,Gemini found no channel,gemini-api-04.csv
 honey,Honey,,,api: no answer,Gemini found no channel,gemini-api-04.csv
 hopesfall,Hopesfall,,,api: No official channel found,Gemini found no channel,gemini-api-02.csv
-horde,Horde,UCI-0_rwKTS0ZJiZN5_3M7xQ,https://www.youtube.com/channel/UCI-0_rwKTS0ZJiZN5_3M7xQ,MusicBrainz artist link,channel has no public videos (API),found-00-musicbrainz.csv
+horde,Horde,,,api: Auto-generated Topic channel for Australian unblack metal band,Gemini found no channel,gemini-api-02.csv
 hortor,Hortor,,,api: No verified official channel or accessible topic channel link,Gemini found no channel,gemini-api-05.csv
 howigotover,How I Got Over,,,api: not an artist,Gemini found no channel,gemini-api-01.csv
 huntergkthompson,Hunter G. K. Thompson,UCD8bg4DRXBVf9z-NDKgUg5A,https://www.youtube.com/channel/UCD8bg4DRXBVf9z-NDKgUg5A,YouTube Music/Topic channel with Bethel Music songs,channel has no public videos,gemini-results-01.csv
 huntingtons,The Huntingtons,UC_2Ae0iX90ipN5T3KiY2VQA,https://www.youtube.com/@huntingtons297,api: Official band YouTube channel,"artist not found on Deezer, check by hand",gemini-api-02.csv
-hyperstaticunion,Hyper Static Union,,,no verified official or Topic channel found,Gemini found no channel,gemini-results-03.csv
+hyperstaticunion,Hyper Static Union,UC6ghuBc8K67lCmFm4q1igbQ,https://www.youtube.com/channel/UC6ghuBc8K67lCmFm4q1igbQ,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+iancallanan,Ian Callanan,UCl_SJVPiLGi_hOeu_QLbvRQ,https://www.youtube.com/channel/UCl_SJVPiLGi_hOeu_QLbvRQ,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 idlecure,Idle Cure,UCpqoGPhCysS_pu_ackiU4Dg,https://www.youtube.com/channel/UCpqoGPhCysS_pu_ackiU4Dg,Idle Cure - Topic channel (62 videos) matching 1980s Christian rock band bio,channel has no public videos,gemini-results-03.csv
 illharmonics,Ill Harmonics,,,api:,Gemini found no channel,gemini-api-03.csv
 indwelling,Indwelling,,,api: No official channel found,Gemini found no channel,gemini-api-03.csv
 inevitableend,Inevitable End,UCZn61FF9G5p0I04SEXH8AOw,https://www.youtube.com/channel/UCZn61FF9G5p0I04SEXH8AOw,api: Auto-generated YouTube Music topic channel for Inevitable End,"artist not found on Deezer, check by hand",gemini-api-05.csv
 inezandrews,Inez Andrews,UCY_Mu6irZvvErqCjuOzfUfQ,https://www.youtube.com/channel/UCY_Mu6irZvvErqCjuOzfUfQ,"Inez Andrews - Topic channel matching Wikipedia bio and Lord, Don't Move The Mountain",channel has no public videos,gemini-results-03.csv
-inhabited,Inhabited,,,Texas Christian rock band; no verified official or matching Topic channel found,Gemini found no channel,gemini-results-03.csv
+inhabited,Inhabited,UCmK19YJC3l_bOv0TSglp67w,https://www.youtube.com/channel/UCmK19YJC3l_bOv0TSglp67w,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 inkedinblood,Inked in Blood,,,api: No official channel found; music videos hosted by Facedown Records,Gemini found no channel,gemini-api-03.csv
 iratucker,Ira Tucker,,,Dixie Hummingbirds lead singer; no verified solo artist channel found,Gemini found no channel,gemini-results-03.csv
 irenebridger,Irene Bridger,,,api: no channel found,Gemini found no channel,gemini-api-01.csv
 ithebreather,"I, the Breather",UCwpDjK3oGTs6smWcKL0UadA,https://www.youtube.com/@ithebreather,api: Official YouTube channel @ithebreather,no song titles match the artist's Deezer songs,gemini-api-02.csv
 itiswellwithmysoul,It Is Well with My Soul,,,api: not an artist,Gemini found no channel,gemini-api-01.csv
 ivoryline,Ivoryline,UCUuQ3gKcbIwORm__BU-_Y_w,https://www.youtube.com/@Ivoryline,api: Official band YouTube channel (@Ivoryline),no song titles match the artist's Deezer songs,gemini-api-03.csv
+jaakkolytty,Jaakko Löytty,UCmihYOH7CznYpqJ10zSRcIQ,https://www.youtube.com/channel/UCmihYOH7CznYpqJ10zSRcIQ,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 jackieverdell,Jackie Verdell,,,Topic tracks exist but no verified channel URL confirmed,Gemini found no channel,gemini-results-03.csv
 jacksonsouthernaires,Jackson Southernaires,UClogy2Ngwe4sXJq3_BcILNw,https://www.youtube.com/channel/UClogy2Ngwe4sXJq3_BcILNw,YouTube Music/Topic channel (The Jackson Southernaires) matching Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-03.csv
 jackycullumchisholm,Jacky Cullum Chisholm,UChQOfAtWSIWgHs0aG9Fursg,https://www.youtube.com/@theofficialjackyclark-chisholm,api: official channel for Jacky Clark Chisholm,"artist not found on Deezer, check by hand",gemini-api-01.csv
+jakehamilton,Jake Hamilton,UCLPkKgWInNbebmpljXdepPg,https://www.youtube.com/channel/UCLPkKgWInNbebmpljXdepPg,"Bing result: exact name, Christian music description",no song titles match the artist's Deezer songs,found-02.csv
 jakehamiltonandthesound,Jake Hamilton & the Sound,UClaxpTxOHU7OeZxhgyMGhkQ,https://www.youtube.com/channel/UClaxpTxOHU7OeZxhgyMGhkQ,YouTube Music/Topic channel matching Rancho Cucamonga band Wikipedia bio,channel has no public videos,gemini-results-03.csv
 jakehess,Jake Hess,UC16J7cv6DazRZdIqMNyYqCA,https://www.youtube.com/channel/UC16J7cv6DazRZdIqMNyYqCA,api: Auto-generated YouTube Music topic channel,channel has no public videos,gemini-api-03.csv
 jamescleveland,James Cleveland,UCoMWG1tb4v79OWp2xJB8s9g,https://www.youtube.com/channel/UCoMWG1tb4v79OWp2xJB8s9g,YouTube Music/Topic channel (Rev. James Cleveland) with full gospel catalog,channel has no public videos,gemini-results-03.csv
@@ -446,12 +497,14 @@ jannepersson,Janne Persson,UCT9DzZy1JHVI0mhBl-oDwWw,https://www.youtube.com/chan
 japhialife,Japhia Life,UCMZB8LtVVNXGPYeTN102jBw,https://www.youtube.com/@JaphiaLife1,api: Official channel posting music videos and original content.,no song titles match the artist's Deezer songs,gemini-api-05.csv
 jasonanddemarco,Jason and deMarco,,,Topic tracks exist but no verified main artist channel URL confirmed,Gemini found no channel,gemini-results-03.csv
 jasonandthegmen,Jason and the G-Men,,,api:,Gemini found no channel,gemini-api-03.csv
+jasonchampion,Jason Champion,UCj1H-pmmpXZE38KHPwwCukg,https://www.youtube.com/channel/UCj1H-pmmpXZE38KHPwwCukg,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 jasontruby,Jason Truby,UCnB-x1Xf5tkx6DfzayFVgcg,https://www.youtube.com/channel/UCnB-x1Xf5tkx6DfzayFVgcg,YouTube Music/Topic channel matching Living Sacrifice / solo guitarist Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-03.csv
 jawbone,Jawbone,,,api: Name shared with multiple artists; no verified official channel,Gemini found no channel,gemini-api-06.csv
 jaymesreunion,Jaymes Reunion,,,api: Topic channel exists for the artist,Gemini found no channel,gemini-api-02.csv
 jcandtheboyz,JC & the Boyz,,,api: no official channel found for 1990 Christian rap group,Gemini found no channel,gemini-api-06.csv
 jeffbanks,Jeff Banks,,,api: No official channel found,Gemini found no channel,gemini-api-01.csv
 jefffenholt,Jeff Fenholt,,,no verified official or Topic channel found,Gemini found no channel,gemini-results-03.csv
+jeffthemotivatorandlnoda,Jeff the Motivator & Lnoda,UCUPYcXXcnr4W_J3s4W1gPig,https://www.youtube.com/@jeffthemotivatorlnoda,Wikidata P11245,"artist not found on Deezer, check by hand",found-01.csv
 jekob,Je'kob,UCG1no7KKN-2qAe7w_j4Q0dg,https://www.youtube.com/@iamjekob,api: Official channel of Christian Hip-Hop artist Je'kob (jekob.com).,no song titles match the artist's Deezer songs,gemini-api-05.csv
 jeremylile,Jeremy Lile,,,api: no solo channel found; bass singer for Brian Free & Assurance,Gemini found no channel,gemini-api-04.csv
 jeromefontamillas,Jerome Fontamillas,,,Switchfoot member; no solo artist channel found,Gemini found no channel,gemini-results-01.csv
@@ -462,9 +515,11 @@ jessiedaniels,Jessie Daniels,,,api: no official channel found,Gemini found no ch
 jesusgoinamakeupmydyinbed,Jesus Goin' A-makeup My Dyin' Bed,,,api: not an artist,Gemini found no channel,gemini-api-01.csv
 jesuswept,Jesus Wept,,,api: No official channel found; multiple artists share this name,Gemini found no channel,gemini-api-03.csv
 jevettasteele,Jevetta Steele,UCbXkPb4BqUgywJpxFuk1_jw,https://www.youtube.com/channel/UCbXkPb4BqUgywJpxFuk1_jw,YouTube Music/Topic channel with Calling You and solo catalog,channel has no public videos,gemini-results-03.csv
+jillphillips,Jill Phillips,UCaWngnEAxuYtyVUbQbCJkUg,https://www.youtube.com/channel/UCaWngnEAxuYtyVUbQbCJkUg,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 jimmyhicks,Jimmy Hicks,,,api: No official channel found,Gemini found no channel,gemini-api-01.csv
 jjpolachek,JJ Polachek,,,7 Horns 7 Eyes vocalist; no solo artist channel found,Gemini found no channel,gemini-results-03.csv
 joeandeddie,Joe and Eddie,,,no verified official or Topic channel found,Gemini found no channel,gemini-results-03.csv
+joebeecham,Joe Beecham,UCExFAtcQu61JlAQGl1_icZw,https://www.youtube.com/channel/UCExFAtcQu61JlAQGl1_icZw,"Bing result: exact name, Christian music description",no song titles match the artist's Deezer songs,found-02.csv
 joebonsall,Joe Bonsall,UCyW44FXuoFg2rN3-A_HGoaQ,https://www.youtube.com/channel/UCyW44FXuoFg2rN3-A_HGoaQ,YouTube Music/Topic channel matching Oak Ridge Boys bio; mixed with Cajun Joe Bonsall,"artist not found on Deezer, check by hand",gemini-results-03.csv
 joemusten,Joe Musten,,,The Almost / Beloved drummer; no solo artist channel found,Gemini found no channel,gemini-results-03.csv
 joeniemand,Joe Niemand,UClud6wxSEFHmW1xE8DwVtFQ,https://www.youtube.com/user/JoeNiemandVideos,api: Official YouTube channel JoeNiemandVideos,"artist not found on Deezer, check by hand",gemini-api-01.csv
@@ -484,10 +539,15 @@ joytotheworld,Joy to the World,,,api: not an artist,Gemini found no channel,gemi
 jr,J.R.,UCSTd8gaRJJLe7AaVDZRh2WA,https://www.youtube.com/@courtneyorlandotv,official channel under current name Courtney Orlando matching Instagram,no song titles match the artist's Deezer songs,gemini-results-01.csv
 json,Json,UC68V4TL3M6Z1f_PHGFu2kMA,https://www.youtube.com/@json4942,YouTube Music channel matching Wikipedia bio and Lamp Mode tracks; some mixed releases,channel has no public videos,gemini-results-01.csv
 juanitabynum,Juanita Bynum,UCfyMTDEBZphV_tLu2r3Ga4Q,https://www.youtube.com/@iamdrjuanitabynum,official channel matching Instagram @iamdrjuanitabynum and juanitabynum.com,channel has no public videos,gemini-results-01.csv
+juanmanuelsols,Juan Manuel Solís,UCO5WvyWwvD2DcUZ9YD5Uuvg,https://www.youtube.com/channel/UCO5WvyWwvD2DcUZ9YD5Uuvg,Wikidata P2397,"artist not found on Deezer, check by hand",found-01.csv
 judgementxday,Judgement X Day,UCqQ2oc1r_xU_cgpKyRdRuMA,https://www.youtube.com/@judgementxday6240,api: Official channel featuring music videos and links to Bandcamp and Facebook,"artist not found on Deezer, check by hand",gemini-api-02.csv
+judithchristiemcallister,Judith Christie McAllister,UCELoWWDBgFERp1YrebCBNBQ,https://www.youtube.com/channel/UCELoWWDBgFERp1YrebCBNBQ,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+judyjacobs,Judy Jacobs,UCpNQWQo1tr19wIrs6ru2n-Q,https://www.youtube.com/channel/UCpNQWQo1tr19wIrs6ru2n-Q,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 juhatapio,Juha Tapio,UC5QF_j1hks-JV4WciRocikA,https://www.youtube.com/channel/UC5QF_j1hks-JV4WciRocikA,YouTube Music/Topic channel matching Wikipedia bio and Finnish releases,channel has no public videos,gemini-results-01.csv
+juliandrive,Julian Drive,UC_FFXJGIdrIPOm5OGcxJSwQ,https://www.youtube.com/channel/UC_FFXJGIdrIPOm5OGcxJSwQ,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 juliannazobrist,Julianna Zobrist,UC2hypTtgHlOSOZ1-F8QZ9mw,https://www.youtube.com/channel/UC2hypTtgHlOSOZ1-F8QZ9mw,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 julianoson,Juliano Son,UCSxkdvFSaxvaRn4CJprs1Qg,https://www.youtube.com/channel/UCSxkdvFSaxvaRn4CJprs1Qg,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+jump5,Jump5,UCjAX40k-FXncx5s6zcF4z8A,https://www.youtube.com/channel/UCjAX40k-FXncx5s6zcF4z8A,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 jumpshipquick,Jump Ship Quick,,,api: no official or topic channel found,Gemini found no channel,gemini-api-01.csv
 justifide,Justifide,,https://www.youtube.com/@Justifide-Topic,api: Auto-generated topic channel with albums Life Outside the Toybox and The Beauty of the Unknown,no channel id,gemini-api-02.csv
 justinmcroberts,Justin McRoberts,UCJlBMsfsQ3fBItnQ9eUMfKw,https://www.youtube.com/@justinmcroberts,api: Official YouTube channel of artist posting music and podcast,no song titles match the artist's Deezer songs,gemini-api-02.csv
@@ -500,14 +560,19 @@ keithpringle,Keith Pringle,,,api: no official channel found,Gemini found no chan
 keithwonderboyjohnson,"Keith ""Wonderboy"" Johnson",UCRVDhEquKB1BoWU6-hRURDw,https://www.youtube.com/channel/UCRVDhEquKB1BoWU6-hRURDw,YouTube Music/Topic channel matching Wikipedia bio and full quartet catalog,channel has no public videos,gemini-results-03.csv
 kekal,Kekal,UCrerKfgCGlt0ke0dr4mw8XA,https://www.youtube.com/@KEKALofficial,api: Official YouTube channel @KEKALofficial,no song titles match the artist's Deezer songs,gemini-api-05.csv
 kelliwilliams,Kelli Williams,,,1990s-2000s gospel artist; no verified official or Topic channel found,Gemini found no channel,gemini-results-03.csv
+kellycoberly,Kelly Coberly,UCtWs6f1ZUgNNc0JA2K4E9OQ,https://www.youtube.com/@kellycoberlymusic2304,Wikidata P11245,"artist not found on Deezer, check by hand",found-01.csv
 kellylynn,Kelly-Lynn,,,api: no official channel found,Gemini found no channel,gemini-api-01.csv
 kellynelonclark,Kelly Nelon Clark,,,api: No official or topic channel found under this name,Gemini found no channel,gemini-api-03.csv
+kellywillard,Kelly Willard,UCFR-VU0Qn6rGXfrD3FbtM4A,https://www.youtube.com/channel/UCFR-VU0Qn6rGXfrD3FbtM4A,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 kempercrabb,Kemper Crabb,UCnshBcjIP91ItvrUFwVr3Uw,https://www.youtube.com/@kempercrabb1708,api: Official channel of Kemper Crabb featuring his music videos,no song titles match the artist's Deezer songs,gemini-api-05.csv
 kenmedema,Ken Medema,UCY_CpEd4eoNInKbL6RMi_dw,https://www.youtube.com/@KenMedemaMusic,api: official YouTube channel linked on website,"artist not found on Deezer, check by hand",gemini-api-05.csv
+kennybishop,Kenny Bishop,UCVmpxCJ3fLYgYXw0UTZRveQ,https://www.youtube.com/channel/UCVmpxCJ3fLYgYXw0UTZRveQ,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 kennymarks,Kenny Marks,UCBPcm6U6F8lNz5DhCUrNlMw,https://www.youtube.com/channel/UCBPcm6U6F8lNz5DhCUrNlMw,YouTube Music/Topic channel with Another Friday Night and Make It Right,channel has no public videos,gemini-results-03.csv
+kentamplin,Ken Tamplin,UCREyPc5Fx0nktVOYsLK9Eog,https://www.youtube.com/channel/UCREyPc5Fx0nktVOYsLK9Eog,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 kenthenry,Kent Henry,UCjWgRiWTydnG5-dzrzGwL2w,https://www.youtube.com/channel/UCjWgRiWTydnG5-dzrzGwL2w,api: Official channel of Kent Henry Ministries linked on kenthenrymin.com,channel has no public videos,gemini-api-06.csv
 kerrylivgren,Kerry Livgren,,,api: Topic channel exists (Kerry Livgren - Topic) but no official channel,Gemini found no channel,gemini-api-05.csv
 kevinlevar,Kevin LeVar,UCbbaQNsQcLYCSynivsUgDQA,https://www.youtube.com/@Kevinlevarchannel,api: Official channel posting his music videos and releases,"artist not found on Deezer, check by hand",gemini-api-01.csv
+kimstratton,Kim Stratton,UCh8geV8GIc_wKebyBX7A20A,https://www.youtube.com/channel/UCh8geV8GIc_wKebyBX7A20A,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 kimwalkersmith,Kim Walker-Smith,UCyDlnY3QZoH8ZvEmWC6rwgg,https://www.youtube.com/channel/UCyDlnY3QZoH8ZvEmWC6rwgg,Wikidata P2397,channel has no public videos (API),found-01.csv
 kindekrist,Kindekrist,,,api: Auto-generated topic channel exists but exact URL not verified,Gemini found no channel,gemini-api-02.csv
 kingjames,King James,,,api: no official channel found; topic channel exists for US metal band,Gemini found no channel,gemini-api-06.csv
@@ -517,6 +582,7 @@ kingstonfalls,Kingston Falls,UCAPWGiP22X0yT_psJikaaaQ,https://www.youtube.com/ch
 kingsx,King's X,UCKPi0krtGBOdUP9iSIyaB4A,https://www.youtube.com/channel/UCKPi0krtGBOdUP9iSIyaB4A,MusicBrainz artist link,no song titles match the artist's Deezer songs,found-00-musicbrainz.csv
 klaudtindianfamily,Klaudt Indian Family,,,api: No official or topic channel found,Gemini found no channel,gemini-api-04.csv
 knowdaverbs,Knowdaverbs,,,api: No official solo channel found; auto-generated topic channel exists on YouTube Music,Gemini found no channel,gemini-api-05.csv
+knowhopecollective,Know Hope Collective,UCPCZhNG5uPKACLlTF9LfZ7g,https://www.youtube.com/channel/UCPCZhNG5uPKACLlTF9LfZ7g,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 kohllapse,Kohllapse,,,api: no official channel found; topic channel exists for Australian doom metal band,Gemini found no channel,gemini-api-06.csv
 kommherrsegneuns,"Komm, Herr, segne uns",,,api:,Gemini found no channel,gemini-api-01.csv
 kosmosexpress,Kosmos Express,,,api: No official channel or dedicated topic channel found,Gemini found no channel,gemini-api-03.csv
@@ -529,6 +595,7 @@ labreeskahemphill,LaBreeska Hemphill,,,api: Releases found on joint topic channe
 lancegarvin,Lance Garvin,,,Living Sacrifice drummer; no solo artist channel found,Gemini found no channel,gemini-results-03.csv
 lassiefoundation,The Lassie Foundation,UClmoGznWtjMg4kcjjXcJi6g,https://www.youtube.com/@thelassiefoundation1099,api: Official channel of indie rock band The Lassie Foundation,channel has no public videos,gemini-api-06.csv
 lasttuesday,Last Tuesday,,,api: Topic channel exists for Christian pop-punk band; exact URL unavailable,Gemini found no channel,gemini-api-03.csv
+laurahackettpark,Laura Hackett Park,UC2UqpfXZ4gUiCJLVgtdTAxw,https://www.youtube.com/channel/UC2UqpfXZ4gUiCJLVgtdTAxw,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 laurastoryelvington,Laura Story Elvington,UC7Vqrgxc_EDth0iEiODwyyQ,https://www.youtube.com/@LauraStoryMusic,official channel linked to laurastorymusic.com,channel already used by another artist (or blocked),gemini-results-03.csv
 lauraweberwhite,Laura Weber White,UCfgOQtcPVgwSphSdOOiPCmQ,https://www.youtube.com/@LauraWeberWhite,official channel linked to lauraweberwhite.com,"artist not found on Deezer, check by hand",gemini-results-01.csv
 lazarus,Lazarus,UCF65UaRThrBRIl0J0B5ljUg,https://www.youtube.com/channel/UCF65UaRThrBRIl0J0B5ljUg,api: Topic channel for 1970s Jesus music band Lazarus (A Fool's Paradise),channel has no public videos,gemini-api-05.csv
@@ -550,14 +617,21 @@ liquid,Liquid,,,api: no official channel found with confidence,Gemini found no c
 lisawhelchel,Lisa Whelchel,,,actress who released one 1984 CCM album; no verified music channel found,Gemini found no channel,gemini-results-03.csv
 listening,The Listening,,,api: topic channel exists but exact URL not found with confidence,Gemini found no channel,gemini-api-04.csv
 livingfire,Living Fire,UCH4zgTM8HWsYSoqUyMYL2IA,https://www.youtube.com/@livingfireband,api: official channel for Brazilian Christian hardcore band,"artist not found on Deezer, check by hand",gemini-api-01.csv
+livresparaadorar,Livres para Adorar,UCyVOqV2i6pYRSKGwDmlTCdA,https://www.youtube.com/channel/UCyVOqV2i6pYRSKGwDmlTCdA,MusicBrainz artist link,"artist not found on Deezer, check by hand",found-00-musicbrainz.csv
 lojique,Lojique,,,"api: Auto-generated YouTube Topic channel exists for Lojique (Syntax Records), but exact channel ID could not be verified.",Gemini found no channel,gemini-api-06.csv
 lormbongo,L'Or Mbongo,UCeTPEv-q8xw2zPvqS3Ng6mA,https://www.youtube.com/@LOrMbongoOfficiel,api: Official channel of Congolese gospel artist L'Or Mbongo,no song titles match the artist's Deezer songs,gemini-api-01.csv
+lostocean,Lost Ocean,UC9mjcwICbuWy5yi9YUns_9A,https://www.youtube.com/channel/UC9mjcwICbuWy5yi9YUns_9A,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-02.csv
 louieweaver,Louie Weaver,,,former Petra drummer; no solo artist channel found,Gemini found no channel,gemini-results-03.csv
 louwillshildreth,Lou Wills Hildreth,,,api: No official channel or solo topic channel found,Gemini found no channel,gemini-api-04.csv
+lovecoma,Love Coma,UCnOG0kjjNRHXSAlCo4gGQfA,https://www.youtube.com/channel/UCnOG0kjjNRHXSAlCo4gGQfA,Wikidata P2397,"artist not found on Deezer, check by hand",found-01.csv
 lovesong,Love Song,UCchVt3a5NPdSS1ixOb0lTQQ,https://www.youtube.com/@LoveSongBand,api: Official band channel linked on official website,no song titles match the artist's Deezer songs,gemini-api-03.csv
 lovewar,Lovewar,,,api: No verified official channel found,Gemini found no channel,gemini-api-02.csv
+lowellpye,Lowell Pye,UCEVrizAHZ7W-o3Qs-RqtyDg,https://www.youtube.com/channel/UCEVrizAHZ7W-o3Qs-RqtyDg,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 lpg,LPG,,,api: No official channel; topic name shared with Korean pop group LPG,Gemini found no channel,gemini-api-04.csv
+lualone,Lu Alone,UC2782Ai9K-YUysZziuJcSzg,https://www.youtube.com/@lualoneoficial,"Bing result: exact name, Christian music description",no song titles match the artist's Deezer songs,found-02.csv
+lucerinblue,Lucerin Blue,UCTQX_3Kpw_0GuEQSOmQRV3g,https://www.youtube.com/channel/UCTQX_3Kpw_0GuEQSOmQRV3g,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 lukegeraty,Luke Geraty,UCR34-7f334P7ADOQGW8ez5Q,https://www.youtube.com/channel/UCR34-7f334P7ADOQGW8ez5Q,api: Auto-generated YouTube Topic channel for Luke Geraty.,"artist not found on Deezer, check by hand",gemini-api-06.csv
+lukehellebronth,Luke Hellebronth,UCJGum_jDFvoarcCOX9mvS1Q,https://www.youtube.com/channel/UCJGum_jDFvoarcCOX9mvS1Q,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 luluroman,Lulu Roman,,,api: No official channel; YouTube Topic channel exists,Gemini found no channel,gemini-api-06.csv
 luminate,Luminate,UCqUhC6HCP2IXEMXOzWVepKg,https://www.youtube.com/channel/UCqUhC6HCP2IXEMXOzWVepKg,YouTube Music/Topic channel with Welcome To Daylight and Come Home; mixed with ambient artist,channel has no public videos,gemini-results-03.csv
 lunahalo,Luna Halo,,,api: Topic channel exists (Luna Halo - Topic) containing Shimmer and self-titled albums,Gemini found no channel,gemini-api-05.csv
@@ -622,7 +696,7 @@ michaelgungor,Michael Gungor,UCl9ue8IWDmTCDGediYncodw,https://www.youtube.com/@g
 michaelomartian,Michael Omartian,UCFpEbOkAfbj3XpC2DsNlgvw,https://www.youtube.com/channel/UCFpEbOkAfbj3XpC2DsNlgvw,YouTube Music/Topic channel matching Wikipedia bio,channel has no public videos,gemini-results-01.csv
 michaelpeace,Michael Peace,UC7yUkquILjiDMxUs4IRH2Qw,https://www.youtube.com/channel/UC7yUkquILjiDMxUs4IRH2Qw,api: YouTube Music auto-generated Topic channel,"artist not found on Deezer, check by hand",gemini-api-05.csv
 michaeltait,Michael Tait,UCd0LgI0ai9JyTMCqSH7AwGQ,https://www.youtube.com/channel/UCd0LgI0ai9JyTMCqSH7AwGQ,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
-michelepillar,Michele Pillar,UC1qvg0vaCPQJyJUAbv41X9Q,https://www.youtube.com/channel/UC1qvg0vaCPQJyJUAbv41X9Q,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+michelepillar,Michele Pillar,UCgIZ1EHbNmax2Zn_-VActUg,https://www.youtube.com/user/MPillarMinistries,MusicBrainz artist link,no song titles match the artist's Deezer songs,found-00-musicbrainz.csv
 michelletumes,Michelle Tumes,UCOD1vOAx7iSCkvabp8yEKNg,https://www.youtube.com/channel/UCOD1vOAx7iSCkvabp8yEKNg,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 midnightorchestra,Midnight Orchestra,,,"api: Auto-generated YouTube Topic channel exists for Midnight Orchestra (Syntax Records), but exact channel ID could not be verified.",Gemini found no channel,gemini-api-06.csv
 mightycloudsofjoy,Mighty Clouds of Joy,UCktmjIs7CMaAmGVA4tSxvoQ,https://www.youtube.com/channel/UCktmjIs7CMaAmGVA4tSxvoQ,"Bing result: exact name, Christian music description",no song titles match the artist's Deezer songs,found-02.csv
@@ -635,11 +709,12 @@ miseration,Miseration,,,api: no official channel found; topic channel exists for
 mistyedwards,Misty Edwards,UC-e9EL2V39RiS98kqzx0WzA,https://www.youtube.com/@mistyedwardsTV,official artist channel on YouTube Music with Relentless and Onething Live,no song titles match the artist's Deezer songs,gemini-results-01.csv
 mondaymorning,Monday Morning,,,"api: Topic channel is contaminated with unrelated AI releases, no official channel found",Gemini found no channel,gemini-api-03.csv
 monicalisastevenson,Monica Lisa Stevenson,UC4PKvIBgbUoANdralZxDZqA,https://www.youtube.com/channel/UC4PKvIBgbUoANdralZxDZqA,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+monotheist,Monotheist,UCyW4zJ4UhqmfdENGwtH5ehQ,https://www.youtube.com/channel/UCyW4zJ4UhqmfdENGwtH5ehQ,MusicBrainz artist link,channel has no public videos (API),found-00-musicbrainz.csv
 morellasforest,Morella's Forest,UC0xAenzhNVQKlTb8IqBRkvA,https://www.youtube.com/channel/UC0xAenzhNVQKlTb8IqBRkvA,api: auto-generated topic channel for Tooth & Nail releases,channel has no public videos,gemini-api-02.csv
 morgancryar,Morgan Cryar,,,api: No official channel found; topic channel exists without verified URL,Gemini found no channel,gemini-api-05.csv
 morganharpernichols,Morgan Harper Nichols,UCjWBBMiaitye4hRuUM-SAyw,https://www.youtube.com/@MorganHarperNichols,official channel (45K subscribers) for artist and musician Morgan Harper Nichols,no song titles match the artist's Deezer songs,gemini-results-03.csv
 morgarten,Morgarten,UCTa-6xZCNeNZpQPGRFXwjRQ,https://www.youtube.com/@MorgartenBand,api: Official channel linked on website morgarten.net and releases,no song titles match the artist's Deezer songs,gemini-api-03.csv
-mortal,Mortal,UC34hQp8NdtusY_00OnxMm7A,https://www.youtube.com/channel/UC34hQp8NdtusY_00OnxMm7A,MusicBrainz artist link,channel has no public videos (API),found-00-musicbrainz.csv
+mortal,Mortal,,,api: YouTube Music topic channel exists for US Christian industrial band,Gemini found no channel,gemini-api-04.csv
 mosestysonjr,"Moses Tyson, Jr.",UCqm42IL4lh-5iedtJA9FnIA,https://www.youtube.com/channel/UCqm42IL4lh-5iedtJA9FnIA,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 mosielister,Mosie Lister,,,gospel songwriter; no verified solo artist channel found,Gemini found no channel,gemini-results-03.csv
 mouthofthesouth,Mouth of the South,UC33ZS-5jTGGr-rhEnriaP3w,https://www.youtube.com/channel/UC33ZS-5jTGGr-rhEnriaP3w,Rival Choir - Topic channel; band renamed from Mouth of the South,"artist not found on Deezer, check by hand",gemini-results-01.csv
@@ -648,6 +723,7 @@ mrjmedeiros,Mr. J. Medeiros,UCKQCaDW4LqL3l1ai8yisvUw,https://www.youtube.com/@mr
 mu5tard,Mu5tard,,,api:,Gemini found no channel,gemini-api-03.csv
 mukala,Mukala,,,1990s Christian rock band; no verified official or Topic channel found,Gemini found no channel,gemini-results-03.csv
 mumsdollar,Mumsdollar,,,"api: Topic channel exists (Mumsdollar - Topic) containing albums Eastern Time, A Beautiful Life, Ruins",Gemini found no channel,gemini-api-05.csv
+myamiina,myAmiina,UC6KdrN8-tIEK83NhMPTM6vg,https://www.youtube.com/channel/UC6KdrN8-tIEK83NhMPTM6vg,Wikidata P2397,"artist not found on Deezer, check by hand",found-01.csv
 myhearttofear,My Heart to Fear,UCMUVnybqxF_WPoPUD9kc9Hg,https://www.youtube.com/@MyHeartToFearVEVO,api: Official VEVO channel @MyHeartToFearVEVO for Solid State releases,no song titles match the artist's Deezer songs,gemini-api-02.csv
 mylonlefevre,Mylon LeFevre,UCxZSF7TJYIq9eJT4hnYqO4w,https://www.youtube.com/channel/UCxZSF7TJYIq9eJT4hnYqO4w,YouTube Music/Topic channel matching Mylon and Broken Heart Wikipedia bio,channel has no public videos,gemini-results-03.csv
 myransomedsoul,My Ransomed Soul,,,api:,Gemini found no channel,gemini-api-06.csv
@@ -678,12 +754,14 @@ olandadraper,O'Landa Draper,,https://www.youtube.com/@OLandaDraper-Topic,api: Au
 oldtimers,The Old-Timers,,https://www.youtube.com/@theold-timers-topic,api: Auto-generated YouTube Music topic channel,no channel id,gemini-api-02.csv
 olebrud,Ole Børud,UCrOVb0xyplVw0MeEpcJSrQg,https://www.youtube.com/@oleborud,official Ole Børud Music channel with live performances and singles,no song titles match the artist's Deezer songs,gemini-results-03.csv
 omajesticwinter,"O, Majestic Winter",UCdvMANKz9bIv80Vjia-KfNg,https://www.youtube.com/channel/UCdvMANKz9bIv80Vjia-KfNg,api: Topic channel featuring albums An Autumn Moon and Defiling the Serpent's Temple,"artist not found on Deezer, check by hand",gemini-api-02.csv
+oncedead,Once Dead,,,api:,Gemini found no channel,gemini-api-01.csv
 onebadpig,One Bad Pig,UCp4_mb9YkAchH8TT_RpOA5Q,https://www.youtube.com/channel/UCp4_mb9YkAchH8TT_RpOA5Q,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 oneweekofdays,One Week of Days,,,api:,Gemini found no channel,gemini-api-01.csv
 onlylove,Only Love,,,api:,Gemini found no channel,gemini-api-01.csv
 onlywon,Only Won,UCG77INmPCoNzfP-9fPs6Ygg,https://www.youtube.com/@Onlywon,"api: Official channel of hip-hop artist Only Won, linked to his website onlywon.com.","artist not found on Deezer, check by hand",gemini-api-01.csv
 onwardtoolympas,Onward to Olympas,,,api: No official channel; topic channel exists on YouTube Music,Gemini found no channel,gemini-api-06.csv
 opeyemidaniel,Opeyemi Daniel,UCs4LM-V4esnO1vjsgcLUiDg,https://www.youtube.com/@dinaglyphs,YouTube Music official artist channel matching Instagram @dinaglyphs and 2026 releases,channel already used by another artist (or blocked),gemini-results-04.csv
+orkestrasuoralhetys,Orkestra Suora Lähetys,UC42xsUoy8btz2F-xoFsMO0A,https://www.youtube.com/user/suoralahetys,MusicBrainz artist link,"artist not found on Deezer, check by hand",found-00-musicbrainz.csv
 oscarhayes,Oscar Hayes,,,api:,Gemini found no channel,gemini-api-01.csv
 oslogospelchoir,Oslo Gospel Choir,UCISHRHZ6EPP9Eq7hGNBi3tA,https://www.youtube.com/channel/UCISHRHZ6EPP9Eq7hGNBi3tA,"Bing result: exact name, Christian music description",no song titles match the artist's Deezer songs,found-02.csv
 othello,Othello,,,api:,Gemini found no channel,gemini-api-06.csv
@@ -738,6 +816,7 @@ quickflight,Quickflight,,,api: No official or topic channel found,Gemini found n
 raftofdeadmonkeys,Raft of Dead Monkeys,,,api: No official or topic channel found,Gemini found no channel,gemini-api-03.csv
 rambos,The Rambos,,,api: Auto-generated topic channel exists for Benson and Riversong releases,Gemini found no channel,gemini-api-03.csv
 randystonehill,Randy Stonehill,UCTP6B2NjqH0uUcKp5BwbwCw,https://www.youtube.com/channel/UCTP6B2NjqH0uUcKp5BwbwCw,YouTube Music/Topic channel with Together Live! catalog; main handle @dblock410kp appears compromised,channel has no public videos,gemini-results-04.csv
+randythomas,Randy Thomas,,,Sweet Comfort Band and Allies member; no verified solo artist channel found,Gemini found no channel,gemini-results-04.csv
 randytorres,Randy Torres,,,Project 86 guitarist; no verified solo artist channel found,Gemini found no channel,gemini-results-04.csv
 rapture,Rapture,,,api: Common name shared with secular bands; no confident official or topic channel found,Gemini found no channel,gemini-api-02.csv
 rayrepp,Ray Repp,,https://www.youtube.com/@RayRepp-Topic,api: YouTube Music auto-generated topic channel,no channel id,gemini-api-05.csv
@@ -748,6 +827,7 @@ redcloud,Red Cloud,UC5eMzrfLQtf7OsH-88wSx6Q,https://www.youtube.com/@RedCloudRap
 remembrance,Remembrance,UCRLfmrRTnE-oqG4PF1KWYoA,https://www.youtube.com/channel/UCRLfmrRTnE-oqG4PF1KWYoA,YouTube Music/Topic channel with Silencing The Moments (2008),channel has no public videos,gemini-results-04.csv
 removetheveil,Remove the Veil,,,api: No official channel found; topic channel exists,Gemini found no channel,gemini-api-03.csv
 rendcollectiveexperiment,Rend Collective Experiment,UCxktJLxhBR3hv_PPEYCxVyw,https://www.youtube.com/@RendCollective,official channel under current name Rend Collective matching Wikipedia and Instagram,"artist not found on Deezer, check by hand",gemini-results-01.csv
+renstarboy,Renstar Boy,UCyZ9A3vK_w3tREK7W5VzS5A,https://www.youtube.com/channel/UCyZ9A3vK_w3tREK7W5VzS5A,Wikidata P2397,"artist not found on Deezer, check by hand",found-01.csv
 reubenmorgan,Reuben Morgan,UCgzO9WRNUJXJCWNsJkUaF3A,https://www.youtube.com/channel/UCgzO9WRNUJXJCWNsJkUaF3A,YouTube Music/Topic channel matching Australian worship songwriter Wikipedia bio,channel has no public videos,gemini-results-04.csv
 revive,Revive,UCPShApdjNsWkfN44lvB4l8w,https://www.youtube.com/channel/UCPShApdjNsWkfN44lvB4l8w,YouTube Music/Topic channel with Blink and Something Glorious,channel has no public videos,gemini-results-04.csv
 revulsed,Revulsed,UCpb5J2JYXNtabkee2ciWs5w,https://www.youtube.com/channel/UCpb5J2JYXNtabkee2ciWs5w,"api: Official channel linked in interviews, posts official music videos","artist not found on Deezer, check by hand",gemini-api-03.csv
@@ -755,12 +835,14 @@ rezawrecktion,Rezawrecktion,,,api:,Gemini found no channel,gemini-api-04.csv
 rhodascott,Rhoda Scott,UC48yZ_T2k64SVp4GJkO3Yuw,https://www.youtube.com/channel/UC48yZ_T2k64SVp4GJkO3Yuw,YouTube Music/Topic channel with organ gospel and jazz albums,channel has no public videos,gemini-results-01.csv
 rhubarb,Rhubarb,UCArsnGy7fgnid1wlK6e6kew,https://www.youtube.com/@rhubarbmusic6240,api: Official channel linked on band website rhubarbmusic.com,"artist not found on Deezer, check by hand",gemini-api-05.csv
 rickaltizer,Rick Altizer,UCn_Ql9dmi6-YlfNQAMsWkZw,https://www.youtube.com/@RickAltizerPodcast,"official artist channel with full Rick Altizer Releases tab (Blue Plate Special, Neon Fixation, Archives)","artist not found on Deezer, check by hand",gemini-results-04.csv
+rickcua,Rick Cua,,,Topic tracks exist under Rick Cua - Topic but channel URL not verified,Gemini found no channel,gemini-results-04.csv
 rickeygrundy,Rickey Grundy,UCuO75WLBXESixLMsdOuTMrQ,https://www.youtube.com/channel/UCuO75WLBXESixLMsdOuTMrQ,YouTube Music/Topic channel matching Wikipedia bio and Chorale catalog,"artist not found on Deezer, check by hand",gemini-results-04.csv
 rivalchoir,Rival Choir,,,api: No official channel found,Gemini found no channel,gemini-api-03.csv
 rizen,Rizen,,https://www.youtube.com/@RiZen-Topic,api: Auto-generated YouTube topic channel for gospel group RiZen.,no channel id,gemini-api-01.csv
 rjhelton,R. J. Helton,UC6Agtw3oz48kcP7NrxqF6Dw,https://www.youtube.com/channel/UC6Agtw3oz48kcP7NrxqF6Dw,YouTube Music/Topic channel (RJ Helton) with Missing Me and Even If,"artist not found on Deezer, check by hand",gemini-results-04.csv
 rmg,RMG,,,api: Releases under Reflection Music Group label; no dedicated artist channel,Gemini found no channel,gemini-api-03.csv
 robertsweet,Robert Sweet,,,Stryper drummer; no solo artist channel found,Gemini found no channel,gemini-results-01.csv
+robgalea,Rob Galea,UCKBL7GTDGu8se5Wml5n85WA,https://www.youtube.com/user/thatsworship,MusicBrainz artist link,"artist not found on Deezer, check by hand",found-00-musicbrainz.csv
 robinmark,Robin Mark,UC4KDlFA65Q1BRcoWBSvXWCw,https://www.youtube.com/channel/UC4KDlFA65Q1BRcoWBSvXWCw,Robin Mark - Topic channel matching Wikipedia bio and Integrity Music catalog,channel has no public videos,gemini-results-01.csv
 robinsonmonteiro,Robinson Monteiro,UC-nsmRkxecbdg4Qn_G6pzYA,https://www.youtube.com/channel/UC-nsmRkxecbdg4Qn_G6pzYA,Robinson Monteiro Official channel (@robinsonmonteiroofficial2204); YouTube Music @cryptochampions3212 appears hijacked,no song titles match the artist's Deezer songs,gemini-results-04.csv
 robrock,Rob Rock,UCdHvbSmkIU54MD0aPT78pWw,https://www.youtube.com/@robrockmusic,api: Official channel linking to robrock.com with music videos and live performances,no song titles match the artist's Deezer songs,gemini-api-02.csv
@@ -789,6 +871,7 @@ sarahreeves,Sarah Reeves,UCGxcgfDw8p2FZ6PFsaQHFhw,https://www.youtube.com/@Sarah
 scarlet,Scarlet,,,api:,Gemini found no channel,gemini-api-06.csv
 schaliach,Schaliach,,,api: No official or topic channel found for 90s Norwegian doom band,Gemini found no channel,gemini-api-04.csv
 scottblackwell,Scott Blackwell,,,api: YouTube Music topic channel exists for Christian dance music producer,Gemini found no channel,gemini-api-04.csv
+scourgedflesh,Scourged Flesh,,,Australian Christian metal band; no verified official or Topic channel found,Gemini found no channel,gemini-results-04.csv
 secretandwhisper,Secret and Whisper,UC-HrRTW-E_P1WBXGYP3qMQQ,https://www.youtube.com/@secretandwhisperband,api: Official band channel with tour vlogs and videos,"artist not found on Deezer, check by hand",gemini-api-02.csv
 separatist,Separatist,,,api:,Gemini found no channel,gemini-api-04.csv
 serianna,Serianna,,https://www.youtube.com/@Serianna-Topic,api: Auto-generated YouTube Music topic channel for the metalcore band,no channel id,gemini-api-05.csv
@@ -796,7 +879,7 @@ servant,Servant,,,1970s-80s Christian rock band; no verified official or Topic c
 sethmosley,Seth Mosley,,,producer and former Me in Motion frontman; no verified solo artist channel found,Gemini found no channel,gemini-results-04.csv
 settlethesky,Settle the Sky,UCP5SH52suvYH8HIsB97XLng,https://www.youtube.com/channel/UCP5SH52suvYH8HIsB97XLng,api: Official channel posting music videos like Year of Ruin and Herlov,no song titles match the artist's Deezer songs,gemini-api-03.csv
 sevendayjesus,Seven Day Jesus,UCfxMbgc6sywyChVGROa0LRQ,https://www.youtube.com/channel/UCfxMbgc6sywyChVGROa0LRQ,"Bing result: exact name, Christian music description",channel has no public videos,found-02.csv
-sevenplaces,Seven Places,UCNI0fKh9JBSXDfnK5BCxowA,https://www.youtube.com/channel/UCNI0fKh9JBSXDfnK5BCxowA,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+sevenplaces,Seven Places,,,Topic tracks exist under Seven Places - Topic but main channel URL not verified,Gemini found no channel,gemini-results-04.csv
 seventhavenue,Seventh Avenue,,https://www.youtube.com/@SeventhAvenue-Topic,api: YouTube Music Topic channel for German power metal band,no channel id,gemini-api-03.csv
 seventhstar,Seventh Star,,https://www.youtube.com/@SeventhStar-Topic,api: US Christian hardcore band; auto-generated topic channel,no channel id,gemini-api-02.csv
 sevin,Sevin,UC1Do81JVwPaxfWhu68IbDtg,https://www.youtube.com/@HOGMOBSEVIN,official channel labeled The Official YOUTUBE channel of SEVIN & HOG MOB MINISTRIES,no song titles match the artist's Deezer songs,gemini-results-04.csv
@@ -810,6 +893,7 @@ shariaddison,Shari Addison,UC9EkCAldiCoKIH2QZrAT7fg,https://www.youtube.com/chan
 shawnmclemore,Shawn McLemore,UCwfXK7gnJybm6YRxBfOWD9A,https://www.youtube.com/channel/UCwfXK7gnJybm6YRxBfOWD9A,YouTube Music/Topic channel matching Verity Records gospel bio,channel has no public videos,gemini-results-04.csv
 sheanorman,Shea Norman,UCQfjE08Z4DGXSfv4kiDpIYw,https://www.youtube.com/channel/UCQfjE08Z4DGXSfv4kiDpIYw,YouTube Music/Topic channel matching Verity Records Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-04.csv
 sheilawalsh,Sheila Walsh,UCsG8HdHPDts1YyBUcAh2PLw,https://www.youtube.com/channel/UCsG8HdHPDts1YyBUcAh2PLw,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+shermanandrus,Sherman Andrus,,,Topic tracks exist under Sherman Andrus - Topic but channel URL not verified,Gemini found no channel,gemini-results-04.csv
 shirleycaesar,Shirley Caesar,UC0YUoq45OzyJy7Xq5wWUftg,https://www.youtube.com/channel/UC0YUoq45OzyJy7Xq5wWUftg,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 shout,Shout,,,api: Auto-generated YouTube Music topic channel,Gemini found no channel,gemini-api-02.csv
 sierra,Sierra,,https://www.youtube.com/@sierra-topic,api: Auto-generated YouTube Music topic channel for 90s CCM trio,no channel id,gemini-api-02.csv
@@ -822,6 +906,7 @@ singingchristians,Singing Christians,,https://www.youtube.com/@SingingChristians
 sistersofglory,Sisters of Glory,UC3hkPq6RqAVtRItK2IIF_pw,https://www.youtube.com/channel/UC3hkPq6RqAVtRItK2IIF_pw,The Sisters Of Glory - Topic channel matching Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-04.csv
 sivion,Sivion,UC_ltyxp-8ob6awtO3Zq5FAQ,https://www.youtube.com/channel/UC_ltyxp-8ob6awtO3Zq5FAQ,api: YouTube Music topic channel linked in interviews,"artist not found on Deezer, check by hand",gemini-api-05.csv
 sixfeetdeep,Six Feet Deep,,,api: No official or topic channel found (topic channel is merged with another artist),Gemini found no channel,gemini-api-03.csv
+sizwezakho,Sizwe Zakho,UC5h5IB6q7qLri6tuQVTcUYg,https://www.youtube.com/channel/UC5h5IB6q7qLri6tuQVTcUYg,Wikidata P2397,"artist not found on Deezer, check by hand",found-01.csv
 skaldinveum,Skald in Veum,,https://www.youtube.com/@SkaldInVeum-Topic,api: Auto-generated YouTube Music topic channel for the Swedish unblack metal band,no channel id,gemini-api-02.csv
 skiesrevolt,The Skies Revolt,UCNSXiQzWCvdq2qJ6Ts8K1LQ,https://www.youtube.com/@theskiesrevolt,api: Official YouTube channel for the band The Skies Revolt,"artist not found on Deezer, check by hand",gemini-api-02.csv
 skrip,Skrip,UCnsXDfDA4NraJSZMEQj9ycw,https://www.youtube.com/@AdrielCruznow,api: Official channel of Adriel Cruz (formerly known as Skrip) featuring Skrip music videos and vlogs.,no song titles match the artist's Deezer songs,gemini-api-05.csv
@@ -860,6 +945,7 @@ stevearcher,Steve Archer,UC6Dpu_QS1meY-pHDU1AMpnA,https://www.youtube.com/channe
 stevecamp,Steve Camp,UCPO3YDbTBgXp1eIF9lxTozA,https://www.youtube.com/channel/UCPO3YDbTBgXp1eIF9lxTozA,"YouTube Music/Topic channel with Doing My Best, Justice and 2024 album",channel has no public videos,gemini-results-04.csv
 stevegreen,Steve Green,UC3JfdRrCihvFHCbVKpOEQMA,https://www.youtube.com/@stevegreenministries,"Bing result: exact name, Christian music description",no song titles match the artist's Deezer songs,found-02.csv
 stevehare,Steve Hare,,,Delaware pastor and Dream Records artist; no verified official or Topic channel found,Gemini found no channel,gemini-results-04.csv
+steverowe,Steve Rowe,,,Mortification frontman; YouTube Music channel UCS26G3UHjZz_yZlOAXFA40w belongs to a different blues artist,Gemini found no channel,gemini-results-04.csv
 stillbreathing,Still Breathing,UCcm0vXwWcYs8C1o1An26nXw,https://www.youtube.com/channel/UCcm0vXwWcYs8C1o1An26nXw,YouTube Music/Topic channel with September album (Solid State Records),"artist not found on Deezer, check by hand",gemini-results-04.csv
 strangecelebrity,Strange Celebrity,,,api: Topic channel exists but exact channel URL is unconfirmed,Gemini found no channel,gemini-api-03.csv
 strangeoccurrence,Strange Occurrence,,,api: No official or topic channel found,Gemini found no channel,gemini-api-06.csv
@@ -869,7 +955,7 @@ strongarm,Strongarm,UC223kFjHt-PjgKvy7bDimMw,https://www.youtube.com/channel/UC2
 stryken,Stryken,,,1980s Christian metal band; no verified official or Topic channel found,Gemini found no channel,gemini-results-04.csv
 stuarthamblen,Stuart Hamblen,,,api: YouTube Music topic channel exists,Gemini found no channel,gemini-api-04.csv
 subseven,Subseven,UCuy5nqCHcKJxvUe7XMTCJcw,https://www.youtube.com/@subsevenmusic,api: Official band channel featuring music videos for Emotion and Hold On,no song titles match the artist's Deezer songs,gemini-api-02.csv
-suedodge,Sue Dodge,UC29ZEs_wY4WVYOHrAFNFRZA,https://www.youtube.com/channel/UC29ZEs_wY4WVYOHrAFNFRZA,Wikidata P2397,channel has no public videos (API),found-01.csv
+suedodge,Sue Dodge,,,api: YouTube Music topic channel exists,Gemini found no channel,gemini-api-04.csv
 sullivan,Sullivan,UCuDXON9Je7nqDLWaxlKde6A,https://www.youtube.com/@sullivancares,api: official channel linked from website sullivancares.com,no song titles match the artist's Deezer songs,gemini-api-02.csv
 sumerlin,Sumerlin,UCB-CcrB9l3xWmgZEDOzwaqw,https://www.youtube.com/@Sumerlinband,api: Official band channel posting music videos like We Stand and The Fallback,no song titles match the artist's Deezer songs,gemini-api-02.csv
 sundayservicechoir,Sunday Service Choir,UC4ETEdJ7Nb1ytTUow5lv28Q,https://www.youtube.com/channel/UC4ETEdJ7Nb1ytTUow5lv28Q,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
@@ -889,7 +975,7 @@ tension,Tension,,,api:,Gemini found no channel,gemini-api-03.csv
 terryclark,Terry Clark,UCCyfLvOUxL7bDTfqAeKNQ_w,https://www.youtube.com/@CPeople1,api: Official ministry channel for Terry Clark and Catalyst People,no song titles match the artist's Deezer songs,gemini-api-02.csv
 terryjones,Terry Jones,UCYsFAcTWrF4e8aQR0UtXkbg,https://www.youtube.com/@terrylangjones519,personal channel for Terry Lang Jones of Point of Grace,"artist not found on Deezer, check by hand",gemini-results-01.csv
 testify,Testify,,,api: No official channel found,Gemini found no channel,gemini-api-02.csv
-theascendicate,The Ascendicate,UC8am16-FReB5qK-YjZ-HoHA,https://www.youtube.com/channel/UC8am16-FReB5qK-YjZ-HoHA,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+theascendicate,The Ascendicate,,,Solid State Records band; no verified official or Topic channel found,Gemini found no channel,gemini-results-04.csv
 thecantonspirituals,The Canton Spirituals,UCl9Hqbx-DasyIO2y1V9gkVA,https://www.youtube.com/channel/UCl9Hqbx-DasyIO2y1V9gkVA,YouTube Music/Topic channel matching Wikipedia bio and major live albums,channel has no public videos,gemini-results-04.csv
 thecharioteers,The Charioteers,UCtgRjjnnpgw96FED_bwwyXw,https://www.youtube.com/channel/UCtgRjjnnpgw96FED_bwwyXw,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 thechuckwagongang,The Chuck Wagon Gang,UC_cAlHHuwA-Px6q8Zxx-4gw,https://www.youtube.com/channel/UC_cAlHHuwA-Px6q8Zxx-4gw,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
@@ -897,11 +983,13 @@ thecrossmovement,The Cross Movement,UCMmg5TErii5WIpAs1sTwGVw,https://www.youtube
 thedixiehummingbirds,The Dixie Hummingbirds,UCToL_WVTuPGbIgX9Rw9YVUA,https://www.youtube.com/channel/UCToL_WVTuPGbIgX9Rw9YVUA,"Bing result: exact name, Christian music description",no song titles match the artist's Deezer songs,found-02.csv
 theelms,The Elms,UCK82yrcWH5Vd-SM2rpGnRmw,https://www.youtube.com/@TheElmsOFFICIAL,official band channel with Back To Indiana and concert film,no song titles match the artist's Deezer songs,gemini-results-04.csv
 thegreatcommission,The Great Commission,UCNqVGJCnVw1v6R156K8TnSg,https://www.youtube.com/@TheGreatCommission-en,"Bing result: exact name, Christian music description",no song titles match the artist's Deezer songs,found-02.csv
+thehebrews,The Hebrews,UCqCaxwjYLEw0P13JAa2Dw_A,https://www.youtube.com/channel/UCqCaxwjYLEw0P13JAa2Dw_A,Wikidata P2397,"artist not found on Deezer, check by hand",found-01.csv
 theimperials,The Imperials,UC6YBkps2D4ubD9LE-o82VOQ,https://www.youtube.com/channel/UC6YBkps2D4ubD9LE-o82VOQ,YouTube Music/Topic channel matching Wikipedia bio,channel has no public videos,gemini-results-01.csv
 thejordanaires,The Jordanaires,UCI_e1PF2qXQ4QP80id-zc8A,https://www.youtube.com/channel/UCI_e1PF2qXQ4QP80id-zc8A,Wikidata P2397,channel has no public videos (API),found-01.csv
 thejubalaires,The Jubalaires,UCc20TezX_4RSfcSfdNvHArw,https://www.youtube.com/channel/UCc20TezX_4RSfcSfdNvHArw,YouTube Music/Topic channel matching 1935-1962 gospel group Wikipedia bio,channel has no public videos,gemini-results-04.csv
 themcclures,The McClures,UCSSEWo79WycuM_TAVwJcDpQ,https://www.youtube.com/channel/UCSSEWo79WycuM_TAVwJcDpQ,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 themccrarys,The McCrarys,UC3SpB7jznccW_oIEulBKjIQ,https://www.youtube.com/channel/UC3SpB7jznccW_oIEulBKjIQ,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
+theoldfriendsquartet,The Old Friends Quartet,UC5XZj1CUV1Z6YYHKmxzt-WQ,https://www.youtube.com/channel/UC5XZj1CUV1Z6YYHKmxzt-WQ,Wikidata P2397,"artist not found on Deezer, check by hand",found-01.csv
 theoverseer,The Overseer,UCli9IfOrnlAndnNUQnx5hvQ,https://www.youtube.com/channel/UCli9IfOrnlAndnNUQnx5hvQ,"YouTube Music/Topic channel with We Search, We Dig (Solid State Records)","artist not found on Deezer, check by hand",gemini-results-04.csv
 thesentimentalists,The Sentimentalists,,,1930s-40s vocal group; no verified official or Topic channel found,Gemini found no channel,gemini-results-04.csv
 thesingingnun,The Singing Nun,UCfE7pXl-FbJDBZSrJ3ZzMCQ,https://www.youtube.com/channel/UCfE7pXl-FbJDBZSrJ3ZzMCQ,YouTube Music/Topic channel for The Singing Nun (Soeur Sourire),channel has no public videos,gemini-results-01.csv
@@ -912,6 +1000,7 @@ thewedding,The Wedding,UC75SlHltwYgXONSI6lqC92g,https://www.youtube.com/@thewedd
 thewrldfmstonywilliams,The Wrldfms Tony Williams,UCOR-mWheff_QacwO4EZr5nA,https://www.youtube.com/@TWFTonyWilliams,official channel posting official music videos for A Fish Without A Bicycle and The Mandate,no song titles match the artist's Deezer songs,gemini-results-04.csv
 thievesandliars,Thieves & Liars,,,api: No official channel found; inactive Facedown Records band,Gemini found no channel,gemini-api-03.csv
 thinice,Thin Ice,,,api: no answer,Gemini found no channel,gemini-api-06.csv
+thisortheapocalypse,This or the Apocalypse,UC3Ou8uH1nYKGxVp19_5ikPg,https://www.youtube.com/channel/UC3Ou8uH1nYKGxVp19_5ikPg,MusicBrainz artist link,channel has no public videos (API),found-00-musicbrainz.csv
 thisprovidence,This Providence,UCaIR9IXlVQ-0fUYXFHlvEMg,https://www.youtube.com/channel/UCaIR9IXlVQ-0fUYXFHlvEMg,YouTube Music/Topic channel matching Seattle band Wikipedia bio,channel has no public videos,gemini-results-04.csv
 thomasadorsey,Thomas A. Dorsey,,,api:,Gemini found no channel,gemini-api-03.csv
 thomaswhitfield,Thomas Whitfield,UCMmUJUUnEwveHrAgGGXOlEA,https://www.youtube.com/channel/UCMmUJUUnEwveHrAgGGXOlEA,YouTube Music/Topic channel (Thomas Whitfield & The Whitfield Company) matching Wikipedia bio,"artist not found on Deezer, check by hand",gemini-results-04.csv
@@ -962,6 +1051,7 @@ vestalgoodman,Vestal Goodman,,,api: YouTube Music topic channel exists,Gemini fo
 vialsofwrath,Vials of Wrath,,https://www.youtube.com/@VialsofWrath-Topic,api: Auto-generated YouTube Music topic channel for the US unblack metal project,no channel id,gemini-api-02.csv
 vickiewinans,Vickie Winans,UCUdSvVARtZjMfwUPE6JggGg,https://www.youtube.com/channel/UCUdSvVARtZjMfwUPE6JggGg,Vickie Winans - Topic channel matching Wikipedia bio,channel has no public videos,gemini-results-01.csv
 vickiyohe,Vicki Yohe,UCPOLZS7GNorqJ0tnYH1sw_g,https://www.youtube.com/channel/UCPOLZS7GNorqJ0tnYH1sw_g,high,channel has no public videos,gemini-results-05.csv
+victorprimeofficial,Victor Prime Official,UC_CsliIml5L2ExYFMLB9X8w,https://www.youtube.com/@victorprime_official,Wikidata P11245,"artist not found on Deezer, check by hand",found-01.csv
 vigilantesoflove,Vigilantes of Love,UCMcc6D3Dp2w58pqEGn6pN0Q,https://www.youtube.com/@billmalloneemusic,api: Official channel of frontman Bill Mallonee linked from website,no song titles match the artist's Deezer songs,gemini-api-05.csv
 viktorklimenko,Viktor Klimenko,UCTl5SXfymB6mPNdLLr2Hn0g,https://www.youtube.com/channel/UCTl5SXfymB6mPNdLLr2Hn0g,high,"artist not found on Deezer, check by hand",gemini-results-05.csv
 violetburning,The Violet Burning,UCzImsj_wWzXWsQ0385U6SsA,https://www.youtube.com/@TheVioletBurning,api: Official band YouTube channel linked to website,no song titles match the artist's Deezer songs,gemini-api-03.csv
@@ -1005,6 +1095,7 @@ youngjoshua,Young Joshua,,,api:,Gemini found no channel,gemini-api-06.csv
 yourchancetodie,Your Chance to Die,UC7II0Oi-m5OUGW1cuvsBOhg,https://www.youtube.com/@yourchancetodie,api: Official channel posting music videos like Skinwalker and Renenet,"artist not found on Deezer, check by hand",gemini-api-03.csv
 youthfulpraise,Youthful Praise,UCRQwvDcE9QrG5uaZBiNDCEg,https://www.youtube.com/@JJHairston,api: Official YouTube channel for JJ Hairston & Youthful Praise,channel already used by another artist (or blocked),gemini-api-01.csv
 ysayemariabarnwell,Ysaye Maria Barnwell,,,no verified official or Topic channel found,Gemini found no channel,gemini-results-02.csv
+zamigangte,Zami Gangte,UC7ogjfRbpcZqGLek1tOHx6w,https://www.youtube.com/channel/UC7ogjfRbpcZqGLek1tOHx6w,Wikidata P2397,"artist not found on Deezer, check by hand",found-01.csv
 zaneone,Zane One,UCZGcG26LFp1KXJQ0RfOwNwg,https://www.youtube.com/@ZaneOnederful,api: Official channel (@ZaneOnederful) featuring her music videos and linked in video descriptions.,"artist not found on Deezer, check by hand",gemini-api-03.csv
 zeteoci,Žeteoci,,,api: No official channel; TS Žeteoci is a different tambura group,Gemini found no channel,gemini-api-03.csv
 zoegirl,ZOEgirl,UC5_fDIHq_SqlBLUbrd6gp4A,https://www.youtube.com/@ZoegirlMusicOfficial,api: Official channel with recent music videos and releases,no song titles match the artist's Deezer songs,gemini-api-02.csv
