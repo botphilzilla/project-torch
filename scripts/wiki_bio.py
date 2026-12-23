@@ -83,7 +83,7 @@ def main():
             pp, text = j.get("pageprops") or {}, trim((j.get("extract") or "").split("\n\n")[0].replace("\n", " "))
             if len(text) < 160:  # a one-line opening: take the next paragraphs along
                 text = trim(j.get("extract"))
-            ok = pp.get("wikibase_item") == want[k].get("q") and "disambiguation" not in pp and len(text) >= 60
+            ok = pp.get("wikibase_item") == want[k].get("q") and "disambiguation" not in pp and len(text) >= 60 and not text.startswith(('"', "\u201c"))  # an opening in quotes is a song or hymn
             cache[k] = {"t": today.isoformat(), **({"x": text, "u": j["fullurl"], "n": j["title"], "r": str(j.get("lastrevid") or "")} if ok else {"none": 1})}
             n += 1
         save(OUT, cache)
