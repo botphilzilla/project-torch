@@ -6,10 +6,15 @@
 // The password is never in this public repo: Philip saves it in Cloudflare Pages > torchcharts > Settings >
 // Variables and secrets as REVIEW_PASS (type Secret). Turn the review login off by deleting REVIEW_PASS (the address
 // then answers "closed") or by removing the review.torchcharts.com custom domain. Remove this file after approval.
+//
+// What reviewers see (Philip, Dec 23 2026: "make sure youtube-review has access to the highest tier"): past the password, each
+// request goes on to a separate build with the paid features open, on the Pages branch "review" (docs/review.md on the
+// memberships branch). It only opens for requests signed here. If that build is missing, the normal site answers.
 
 const HOST = "review.torchcharts.com";
 const COOKIE = "torch_review";
 const DAYS = 30;
+const BUILD = "https://review.torchcharts.pages.dev", SIGNED = "x-torch-review";
 
 async function sign(secret, text) {
   const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(secret), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
@@ -48,6 +53,19 @@ button{margin-top:18px;width:100%;padding:12px;border:0;border-radius:9px;backgr
 <button type="submit">Sign in</button>${msg ? `<div class="e">${msg}</div>` : ""}</form></body></html>`,
   { status: msg ? 401 : 200, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
 
+// The request as sent on to the reviewers' build, or null when that build doesn't answer.
+async function build({ request, env }) {
+  if (!env.SUPABASE_SECRET_KEY) return null;
+  const url = new URL(request.url), now = Date.now(), headers = new Headers(request.headers), read = /^(GET|HEAD)$/.test(request.method);
+  headers.delete("cookie"); // the password ticket stays here
+  headers.set(SIGNED, now + "." + (await sign(env.SUPABASE_SECRET_KEY, "torch-review:" + now)));
+  const r = await fetch(BUILD + url.pathname + url.search, { method: request.method, headers, body: read ? undefined : await request.arrayBuffer(), redirect: "manual" }).catch(() => null);
+  if (!r || !r.headers.get(SIGNED)) return read ? null : new Response('{"error":"try again"}', { status: 502, headers: { "content-type": "application/json", "cache-control": "no-store" } });
+  const out = new Response(r.body, r), to = out.headers.get("location");
+  if (to && to.startsWith(BUILD)) out.headers.set("location", to.slice(BUILD.length) || "/");
+  return out;
+}
+
 export async function onRequest(ctx) {
   const { request, env, next } = ctx;
   const url = new URL(request.url);
@@ -71,7 +89,7 @@ export async function onRequest(ctx) {
     return new Response(null, { status: 303, headers: { location: "/", "set-cookie": `${COOKIE}=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax` } });
   }
   if (!(await valid(secret, request.headers.get("cookie")))) return page();
-  const r = await next();
+  const r = (await build(ctx)) || (await next());
   const out = new Response(r.body, r);
   out.headers.set("x-robots-tag", "noindex, nofollow");
   return out;
