@@ -6,7 +6,7 @@
                               while, so the page asks Deezer for a fresh one when someone taps Play (site/v2/musicdata.js) and
                               this file only feeds the Supabase copy (scripts/supabase_sync.py).
 
-A match needs the artist's own Deezer id (from the discography, site/disco/<key>.json), the same title and the same kind of
+A match needs the artist's own Deezer id and tracklists (from the discography, site/disco/<key>.json), the same title and the same kind of
 recording (song_pool.same). Deezer allows 50 calls per 5 seconds; discography.dz keeps to 8 a second and waits when told to.
 Audio is never downloaded or stored: Deezer forbids that.
 """
@@ -16,6 +16,7 @@ import time
 import urllib.parse
 from datetime import date
 
+from build import SEP, nrm
 from discography import dz
 from song_pool import load, pool, same, save
 
@@ -29,47 +30,91 @@ def expires(url):
     return int(m.group(1)) if m else None
 
 
-def find(song, artist_id):
-    """The full Deezer track, None when Deezer has no sure match, or "down" when Deezer did not answer."""
-    from build import SEP  # the readable title: the longest part that is not the artist's name
-    words = re.sub(r"[\(\[][^\)\]]*[\)\]]", " ", song["t"])
-    parts = [p.strip() for p in SEP.split(words) if p and p.strip() and p.strip().lower() != song["a"].lower()]
-    for title in dict.fromkeys(parts[:2]):
-        q = 'artist:"%s" track:"%s"' % (song["a"].replace('"', ""), re.split(r"\s+(?:ft\.?|feat\.?)\s+", title, flags=re.I)[0].replace('"', ""))
-        r = dz("/search/track?" + urllib.parse.urlencode({"q": q, "limit": 15}))
-        if r is None:
-            return "down"
-        hits = [x for x in r.get("data") or [] if (x.get("artist") or {}).get("id") == artist_id and same(song, x.get("title"), (x.get("album") or {}).get("title") if "live" in (x.get("title") or "").lower() else "")]
+class NoAnswer(Exception):
+    """Deezer refused, was too busy, or sent an error. Never the same thing as "Deezer has no such song"."""
+
+
+def ask(path):
+    for wait in (3, 10, None):
+        r = dz(path)  # None or {} on any error (discography.get has already waited and tried again)
+        if r and not r.get("error"):
+            return r
+        if wait:
+            time.sleep(wait)
+    raise NoAnswer(path)
+
+
+def fit(song, title):
+    """How well the words in a title's (brackets) agree with the song's own title: picks "O Holy Night (Adoration)" over
+    "O Holy Night" for the Adoration video, and the plain version for everything else."""
+    own = nrm(song["t"])
+    words = [nrm(w) for b in re.findall(r"[\(\[]([^\)\]]*)[\)\]]", title or "") if not re.match(r"\s*(feat|ft|with)\b", b, re.I) for w in b.split()]
+    return sum(1 if w in own else -1 for w in words if w)
+
+
+def albums(song, disco):
+    """The artist's own releases that hold this song, best first: [album id]."""
+    c = [(-fit(song, t[0]), al.get("d") or "9999", al["id"]) for al in disco.get("al") or [] for t in al.get("tr") or [] if same(song, t[0])]
+    return list(dict.fromkeys(i for _, _, i in sorted(c)))
+
+
+def find(song, disco, tracks):
+    """The full Deezer track, or None when Deezer has no sure match.
+    TORCH already has every artist's tracklists from Deezer, so those come first; search is for what they do not list."""
+    artist_id, hits = disco["dz"], []
+
+    def own(xs):
+        return [x for x in xs or [] if (x.get("artist") or {}).get("id") == artist_id and same(song, x.get("title"))]
+
+    for al in albums(song, disco)[:2]:
+        if al not in tracks:
+            tracks[al] = ask(f"/album/{al}/tracks?limit=200").get("data") or []
+        hits = own(tracks[al])
         if hits:
-            best = max(hits, key=lambda x: (bool(x.get("preview")), x.get("rank") or 0))
-            full = dz(f"/track/{best['id']}")
-            return "down" if full is None else full or None
-    return None
+            break
+    if not hits:
+        words = re.sub(r"[\(\[][^\)\]]*[\)\]]", " ", song["t"])  # the readable title: the longest part that is not the artist's name
+        parts = [p.strip() for p in SEP.split(words) if p and p.strip() and p.strip().lower() != song["a"].lower()]
+        for title in dict.fromkeys(parts[:2]):
+            q = 'artist:"%s" track:"%s"' % (song["a"].replace('"', ""), re.split(r"\s+(?:ft\.?|feat\.?)\s+", title, flags=re.I)[0].replace('"', ""))
+            hits = own(ask("/search/track?" + urllib.parse.urlencode({"q": q, "limit": 15})).get("data"))
+            if hits:
+                break
+    if not hits:
+        return None
+    best = max(hits, key=lambda x: (fit(song, x.get("title")), bool(x.get("preview")), x.get("rank") or 0))
+    return ask(f"/track/{best['id']}")
 
 
 def main():
     cache, prev, today = load(OUT, {}), {}, date.today()
     songs = pool()
-    ids = {}
+    disco, tracks = {}, {}
 
-    def artist_id(k):
-        if k not in ids:
-            ids[k] = load(f"site/disco/{k}.json", {}).get("dz")
-        return ids[k]
+    def lists(k):
+        if k not in disco:
+            disco[k] = load(f"site/disco/{k}.json", {})
+        return disco[k]
 
     def due(s):
         c = cache.get(s["id"])
         return not c or (today - date.fromisoformat(c["t"])).days >= (RETRY if c.get("none") else REFRESH)
 
-    todo = [s for s in songs if artist_id(s["k"]) and due(s)]
-    t0, n, hit = time.time(), 0, 0
+    todo = [s for s in songs if lists(s["k"]).get("dz") and due(s)]
+    todo.sort(key=lambda s: not albums(s, lists(s["k"])))  # songs on a known tracklist first; the sort keeps the order otherwise
+    t0, n, hit, quiet = time.time(), 0, 0, 0
     for s in todo:
         if time.time() - t0 > SECONDS:
             break
-        x = find(s, artist_id(s["k"]))
-        if x == "down":
-            print("  Deezer did not answer; stopping for now")
-            break
+        try:
+            x, quiet = find(s, lists(s["k"]), tracks), 0
+        except NoAnswer as e:  # not saved, so the next run asks again
+            quiet += 1
+            print(f"  no answer from Deezer: {e}")
+            if quiet == 5:
+                print("  stopping for now")
+                break
+            continue
         n += 1
         if not x:
             cache[s["id"]] = {"t": today.isoformat(), "none": 1}
