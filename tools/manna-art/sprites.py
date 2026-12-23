@@ -29,6 +29,17 @@ elif which in('items','ui'):
     seq('rockb',lambda t:rock(7),14,lambda a:(.4*math.sin(a),a,.2),112,1)
     seq('jar',lambda t:jar(),8,lambda a:(.18,.12*math.sin(a),.5*math.cos(a)),160,.95)
     seq('heart',lambda t:heart(t<.5),2,lambda a:(0,0,.12),96,1.1); seq('star',lambda t:star(True),1,lambda a:(0,0,.12),200,.98); seq('staroff',lambda t:star(False),1,lambda a:(0,0,.12),200,.98)
+elif which=='baskets':
+    ocam(0,.22,200,150)
+    for st in(1,2,3):
+        for i in range(5): b=basket(i,None,st); render(f'out/f/bk{st}_{i:02d}.png',200,150); clear(b)
+elif which=='lamb':
+    ocam(0,.62,144,144,144/1.75)
+    for i in range(14):
+        R=lamb('run' if i<8 else 'idle',i/8 if i<8 else (i-8)/6); R.rotation_euler=(0,0,.95 if i<8 else .45); render(f'out/f/lamb_{i:02d}.png',144,144); clear(R)
+elif which=='medals':
+    ocam(0,.08,176,176,176/2.3)
+    for i,k in enumerate(('bronze','silver','gold')): R=medal(k); R.rotation_euler=(0,0,.12); render(f'out/f/medal_{i:02d}.png',176,176); clear(R)
 elif which=='cloud':
     m=mat('c','#ffffff',.9,sss=.6)
     for i,(sd,w) in enumerate(((1,1.5),(4,1.15),(9,1.7))):

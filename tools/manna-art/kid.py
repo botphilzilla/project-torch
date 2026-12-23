@@ -1,6 +1,7 @@
 from lib import *
 V={'eli':dict(skin='#b9774a',hair='#2a1610',robe='#f3e2bf',st1='#1f8f9b',st2='#e2552f',sash='#d8432f',band='#1f8f9b'),
    'tirzah':dict(skin='#a96a42',hair='#23120e',robe='#c8385a',st1='#ffc24a',st2='#ffe6b0',sash='#ffb52e',band='#ffd9a0')}
+V['eli2']=dict(V['eli'],robe='#fffaf0',st1='#ffb726',st2='#6a3fa0',sash='#6a3fa0',band='#ffb726'); V['tirzah2']=dict(V['tirzah'],robe='#fffaf0',st1='#ffb726',st2='#1f8f9b',sash='#1f8f9b',band='#fff0cf')
 def mats(v):
     c=V[v]; M={}
     M['skin']=mat('skin',c['skin'],.5,sss=.25); M['hair']=mat('hair',c['hair'],.42,bump=.3,bscale=14)
@@ -69,7 +70,7 @@ def kid(v,M,mode='idle',t=0,yaw=0):
         tube([(-w*.75,fy(w*.75,mz)-.008,mz-.008),(0,fy(0,mz)-.014,mz-.012),(w*.75,fy(w*.75,mz)-.008,mz-.008)],.014,M['white'],H)
     # hair
     rnd=random.Random(5)
-    if v=='eli':
+    if v.startswith('eli'):
         cap=ball((0,.045,.05),(.52,.475,.47),M['hair'],H,seg=48,rings=30)
         me=cap.data; import bmesh; bm=bmesh.new(); bm.from_mesh(me); bmesh.ops.delete(bm,geom=[p for p in bm.verts if p.co.y<-.35 and p.co.z<.5 or p.co.z<-.45 or (p.co.y<.1 and p.co.z<-.1)],context='VERTS'); bm.to_mesh(me); bm.free()
         for i in range(95):
@@ -90,7 +91,7 @@ def kid(v,M,mode='idle',t=0,yaw=0):
         u=Vector((1,0,0)); w=nn.cross(u); c0=nn*dd; q=math.sqrt(1-dd*dd)
         tube([(0+(c0+u*math.cos(b)*q+w*math.sin(b)*q).x*.57,.05+(c0+u*math.cos(b)*q+w*math.sin(b)*q).y*.52,.02+(c0+u*math.cos(b)*q+w*math.sin(b)*q).z*.515) for b in [2*math.pi*i/32 for i in range(32)]],.036,M['sash'],H,cyc=True)
         vk=ball((sway*.6,.36+abs(sway)*.5,-.5),(.4,.15,.46),M['band'],H,rot=(.18+abs(sway)*1.5,0,0)); mod(vk,'SMOOTH',factor=.5)
-    if v=='eli':
+    if v.startswith('eli'):
         p=[(math.cos(b)*.545,math.sin(b)*.5+.03,.285-.07*math.sin(b)) for b in [2*math.pi*i/24 for i in range(24)]]; tube(p,.04,M['band'],H,cyc=True)
         tube([(.45,.32,.2),(.55+sway,.45,.1),(.56+sway*2,.5,-.08)],[.04,.05,.03],M['band'],H)
     # arms up to the basket
@@ -103,8 +104,10 @@ def kid(v,M,mode='idle',t=0,yaw=0):
         o=tube([sh,sh.lerp(el,.45),el*.97+sh*.03],[.13,.13,.15],M['slv'],B); tube([(el*.93+sh*.07),(el*.99+sh*.01)],.157,M['trim'],B); ball(sh+Vector((-s*.03,0,-.01)),(.15,.15,.16),M['slv'],B)
         ball(hd+Vector((-s*.0,-.02,.05)),(.095,.1,.105),M['skin'],B); ball(hd+Vector((-s*.075,-.05,.05)),(.04,.045,.05),M['skin'],B)
     zz=(math.cos(lean)*top+bob); return R,zz
-def basket(fill,par=None):
-    R=empty(par); W1=mat('w1','#e0a04e',.6,bump=.2,bscale=40,col2='#b8702a',nscale=9); W2=mat('w2','#8a4a1b',.7); rim=mat('rim','#f0b964',.5,col2='#c47d33',nscale=12); BR=mat('br','#fff3d6',.5,sss=.4,col2='#f7d79a',nscale=6)
+BK={0:('#e0a04e','#b8702a','#8a4a1b','#f0b964','#c47d33'),1:('#22a6ad','#14808e','#0d5560','#ffe2a6','#f0b964'),2:('#8a4fd0','#6330a8','#3d1a70','#ffc23d','#e8921c'),3:('#ffc531','#f39a14','#a85a08','#fff0b0','#ffc531')}
+def basket(fill,par=None,style=0):
+    q1,q2,q3,q4,q5=BK[style]; g=style==3
+    R=empty(par); W1=mat('w1',q1,.25 if g else .6,bump=.2,bscale=40,col2=q2,nscale=9,metal=.35 if g else 0,coat=.7 if g else 0); W2=mat('w2',q3,.7); rim=mat('rim',q4,.25 if g else .5,col2=q5,nscale=12,coat=.6 if g else 0); BR=mat('br','#fff3d6',.5,sss=.4,col2='#f7d79a',nscale=6)
     n=26; rows=9
     rad=lambda k:.43+.2*k**.8
     lathe([(.4,0),(.43,.02)]+[(rad(k/8)-.03,.44*k/8) for k in range(9)],W2,R)

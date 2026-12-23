@@ -1488,7 +1488,7 @@ function gArtist(){const P=gPool().filter(x=>x.a&&!/various/i.test(x.a));if(P.le
     if(top.length<5){b.disabled=false;b.textContent='Start';view.insertAdjacentHTML('beforeend','<p class="note">Couldn&#39;t load song samples right now. Try again in a moment.</p>');return}
     gQuiz('artist',mk(top),'🎤 Guess the Artist',gArtist)}}
 /* Manna Catch: the game itself is in games/manna/manna.js and loads only on this page. Scores, the Top 10 and medals stay here. */
-let MNL=null;const MNV='1';
+let MNL=null;const MNV='2';
 function mnLoad(){return MNL||(MNL=new Promise((ok,no)=>{const l=document.createElement('link');l.rel='stylesheet';l.href='games/manna/manna.css?v='+MNV;document.head.appendChild(l);const s=document.createElement('script');s.src='games/manna/manna.js?v='+MNV;s.onload=ok;s.onerror=()=>{MNL=null;l.remove();s.remove();no()};document.head.appendChild(s)}))}
 function gManna(){view.innerHTML=`<a class="back" href="#games">← Games</a><div class="vh" style="margin:4px 0 10px"><div><h2>Manna Catch</h2></div></div><div id="mnwrap"></div><p class="note" style="text-align:center">Drag to catch the manna (10 points) and golden quail (50). Dodge the stones: 3 hits and it&#39;s over. Reach the seventh day to rest and win back a heart.</p>`+gBoard('manna');gBoardWire('manna');
   const w=document.getElementById('mnwrap');mnLoad().then(()=>{if(!w.isConnected)return;MannaCatch.mount(w,{base:'games/manna/',

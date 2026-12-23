@@ -65,3 +65,39 @@ def star(on=True):
     a=[bm.verts.new((x,-.12,z)) for x,z in P]; b=[bm.verts.new((x,.12,z)) for x,z in P]; c=bm.verts.new((0,-.34,0)); d=bm.verts.new((0,.34,0))
     for i in range(10): j=(i+1)%10; bm.faces.new((a[i],a[j],c)); bm.faces.new((b[j],b[i],d)); bm.faces.new((a[j],a[i],b[i],b[j]))
     me=D.meshes.new('s'); bm.to_mesh(me); bm.free(); o=link(D.objects.new('s',me),R); me.materials.append(m); mod(o,'BEVEL',width=.13,segments=5,limit_method='NONE'); smooth(o); return R
+
+def lamb(mode,t):
+    R=empty(); w=mat('wool','#fff7ea',.95,sheen=.5,bump=.35,bscale=22); f=mat('lf','#e9b79a',.55,sss=.2); e=mat('e','#1b0d0a',.08,coat=1); hi=mat('h','#ffffff',.3,emit=1.2); hf=mat('hf','#5b3426',.6); pk=mat('pk','#f0797a',.5); bl=mat('bl','#ffb726',.25,coat=.8); rb=mat('rb','#d8432f',.7)
+    a=2*math.pi*t; bob=.07*abs(math.sin(a)) if mode=='run' else .015*math.sin(a)
+    for sx in(-1,1):
+        for fy in(-1,1):
+            q=math.sin(a+(math.pi if fy>0 else 0))*.2 if mode=='run' else 0; l=max(0,math.cos(a+(math.pi if fy>0 else 0)))*.14 if mode=='run' else 0
+            tube([(sx*.2,fy*.3,.42+bob),(sx*.2,fy*.3+q*.5,.25+l*.5),(sx*.2,fy*.3+q,.1+l)],[.1,.085,.075],f,R); ball((sx*.2,fy*.3+q,.07+l),(.085,.1,.07),hf,R)
+    B=empty(R,(0,0,.62+bob)); ball((0,.02,0),(.42,.52,.38),w,B); r=random.Random(4)
+    for i in range(70):
+        th=r.uniform(0,6.283); z=r.uniform(-.85,1); q=math.sqrt(1-z*z); ball((q*math.cos(th)*.41,.02+q*math.sin(th)*.51,z*.36),r.uniform(.1,.15),w,B,seg=16,rings=10)
+    ball((0,.6,.1),(.1,.14,.1),w,B)
+    H=empty(B,(0,-.5,.36),(0,.1*math.sin(a) if mode!='run' else 0,0)); ball((0,-.06,0),(.27,.29,.27),f,H)
+    for i in range(16): th=r.uniform(0,6.28); q=r.uniform(0,.2); ball((q*math.cos(th),.03+q*math.sin(th)*.8,.22-q*.3),.1,w,H,seg=16,rings=10)
+    for s in(-1,1):
+        ball((s*.33,.02,.05),(.16,.06,.085),f,H,rot=(0,s*.45,0)); ball((s*.34,-.03,.045),(.1,.03,.05),pk,H,rot=(0,s*.45,0))
+        ball((s*.125,-.305,.04),(.052,.035,.075),e,H); ball((s*.115,-.335,.07),(.018,.012,.02),hi,H)
+    ball((0,-.35,-.06),(.04,.025,.026),pk,H)
+    tube([(math.cos(b)*.27,-.36+math.sin(b)*.2,.14+.06*math.sin(b)) for b in [2*math.pi*i/20 for i in range(20)]],.035,rb,B,cyc=True); ball((0,-.6,.06),(.075,.07,.08),bl,B)
+    return R
+def medal(k):
+    c={'bronze':('#d9783a','#ffb27a','#8c3f16'),'silver':('#c4cfe6','#ffffff','#7484ab'),'gold':('#ffbe1a','#ffe88a','#c26a05')}[k]
+    R=empty(); m=mat('m',c[0],.25,metal=.25,coat=.9); m2=mat('m2',c[1],.22,metal=.15,coat=.9); m3=mat('m3',c[2],.4); rb=mat('rb',{'bronze':'#1f8f9b','silver':'#6a3fa0','gold':'#e0314f'}[k],.7,bump=.15,bscale=40); rb2=mat('rb2','#fff0cf',.7)
+    for s in(-1,1):
+        for w,mm,y in((.3,rb,.12),(.1,rb2,.09)): o=ball((s*.3,y,.78),(w*.6,.03,.52),mm,R,rot=(0,s*.42,0),seg=4,rings=2) if False else meshobj([(s*.05-w*.55,y,.25),(s*.05+w*.55,y,.25),(s*.55+w*.55,y,1.15),(s*.55-w*.55,y,1.15)],[(0,1,2,3)],mm,R,False); mod(o,'SOLIDIFY',thickness=.04)
+    D_=empty(R,(0,0,-.2),(math.pi/2,0,0)); lathe([(0,-.1),(.68,-.1),(.76,-.04),(.76,.06),(.68,.12),(.6,.1),(.57,.05),(0,.05)],m,D_); lathe([(.0,.055),(.55,.055)],m3,D_)
+    if k=='bronze':
+        lathe([(.2,-.22),(.27,-.18),(.36,.1),(.4,.12)],m2,R,loc=(0,-.12,-.24),sy=.3); [ball((x,-.16,z),(.12,.06,.09),m2,R) for x,z in((-.2,-.06),(0,.0),(.2,-.06),(0,-.1))]
+    elif k=='silver':
+        for s in(-1,1): tube([(s*.1,-.1,-.62),(s*.4,-.13,-.5),(s*.46,-.13,-.1),(s*.3,-.1,.2)],[.03,.045,.045,.02],m2,R); [ball((s*(.44-.05*abs(i-1.5)),-.15,-.5+i*.19),(.1,.04,.055),m2,R,rot=(0,-s*.8,0)) for i in range(4)]
+        S=star(True); S.parent=R; S.location=(0,-.1,-.2); S.scale=(.27,)*3
+        for o in S.children: o.data.materials.clear(); o.data.materials.append(m2)
+    else:
+        S=empty(R,(0,-.12,-.24)); ball((0,0,0),(.2,.08,.2),m2,S)
+        for i in range(12): a=i*math.pi/6; tube([(math.cos(a)*.27,0,math.sin(a)*.27),(math.cos(a)*(.46 if i%2 else .4),0,math.sin(a)*(.46 if i%2 else .4))],[.04,.015],m2,S)
+    return R
