@@ -114,8 +114,19 @@ def api_titles(cid):
             API_USED.add(cid)
             return [i["snippet"]["title"] for i in r["items"]]
     if it and not n:
-        API_USED.add(cid)  # the channel exists and really has 0 videos
-        print(f"channel check: {cid} videoCount 0, uploads {up}, hidden {(it.get('statistics') or {}).get('hiddenSubscriberCount')}, playlist answer {sorted(r)[:4]}")
+        # "Artist - Topic" channels show 0 videos through the API: their songs sit in album playlists
+        # (playlists.list + playlistItems, 1 unit each)
+        pl = YT.call("playlists", part="id", channelId=cid, maxResults=10)
+        if pl is None:
+            NO_ANSWER.add(cid)
+            return []
+        out = []
+        for p in (pl.get("items") or [])[:3]:
+            x = YT.call("playlistItems", part="snippet", playlistId=p["id"], maxResults=50)
+            out += [i["snippet"]["title"] for i in ((x or {}).get("items") or [])]
+        API_USED.add(cid)
+        print(f"channel check: {cid} shows 0 videos; {len(pl.get('items') or [])} playlists, {len(out)} songs in them")
+        return out
     elif n:
         NO_ANSWER.add(cid)  # has videos the API won't list: leave for a later check, don't reject
         print(f"channel check: {cid} has {n} videos but no readable uploads list")
