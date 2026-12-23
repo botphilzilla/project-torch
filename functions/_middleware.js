@@ -1,4 +1,4 @@
-// Reviewer login for Google's YouTube API review (Philip, Dec 23 2026).
+// Reviewer login (review.torchcharts.com) for Google's YouTube API review (Philip, Dec 23 2026).
 // torchcharts.com itself stays behind Cloudflare Access (emailed code + beta NDA). Reviewers get a separate address,
 // review.torchcharts.com, that is NOT in the Access application. On that address only, this page asks for one shared
 // password and then shows the normal site. Nothing here changes torchcharts.com or www.
