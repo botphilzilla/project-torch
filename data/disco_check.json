@@ -1,13 +1,7 @@
 {
  "t": "2026-12-23",
  "mixed": {},
- "off": {
-  "markedwardlewis": {
-   "old": 1061173,
-   "releases": 13,
-   "videos": 15
-  }
- },
+ "off": {},
  "repinned": {},
  "channel_review": {
   "antestor": {
@@ -116,5 +110,5 @@
    "videos": 42
   }
  },
- "checked": 1946
+ "checked": 1945
 }
