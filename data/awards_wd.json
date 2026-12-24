@@ -40,32 +40,6 @@
 "y": 2020
 }
 ],
-"algreen": [
-{
-"c": "Best Pop Collaboration with Vocals",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Al_Green",
-"w": "Funny How Time Slips Away",
-"y": 1995
-},
-{
-"c": "Grammy Lifetime Achievement Award",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Al_Green",
-"w": "",
-"y": 2002
-},
-{
-"c": "",
-"r": "win",
-"s": "Gospel Music Hall of Fame",
-"u": "https://gospelmusichalloffame.org/al-green/",
-"w": "",
-"y": 2004
-}
-],
 "alinebarros": [
 {
 "c": "Best Portuguese Language Christian Album",
@@ -74,48 +48,6 @@
 "u": "https://www.billboard.com/articles/columns/latin/9486378/2020-latin-grammys-winners-list/",
 "w": "",
 "y": 2020
-}
-],
-"amberriley": [
-{
-"c": "Outstanding Supporting Actress in a Comedy Series",
-"r": "nom",
-"s": "NAACP Image Award",
-"u": "https://en.wikipedia.org/wiki/Amber_Riley",
-"w": "Glee",
-"y": 2012
-},
-{
-"c": "Outstanding Supporting Actress in a Comedy Series",
-"r": "nom",
-"s": "NAACP Image Award",
-"u": "https://en.wikipedia.org/wiki/Amber_Riley",
-"w": "Glee",
-"y": 2011
-},
-{
-"c": "Best Pop Performance by a Duo or Group with Vocals",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Amber_Riley",
-"w": "Don't Stop Believin'",
-"y": 2011
-},
-{
-"c": "Outstanding Actress in a Comedy Series",
-"r": "nom",
-"s": "NAACP Image Award",
-"u": "https://en.wikipedia.org/wiki/Amber_Riley",
-"w": "Glee",
-"y": 2013
-},
-{
-"c": "Classic Brit Awards",
-"r": "nom",
-"s": "BRIT Award",
-"u": "https://en.wikipedia.org/wiki/Amber_Riley",
-"w": "Songs from the Stage",
-"y": 2018
 }
 ],
 "amygrant": [
@@ -146,22 +78,22 @@
 "y": null
 }
 ],
-"andygriffith": [
-{
-"c": "Best Southern, Country or Bluegrass Gospel Album",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Andy_Griffith",
-"w": "",
-"y": 1997
-}
-],
 "annieherring": [
 {
 "c": "",
 "r": "win",
 "s": "Gospel Music Hall of Fame",
 "u": "https://en.wikipedia.org/wiki/Annie_Herring",
+"w": "",
+"y": null
+}
+],
+"bebeandcecewinans": [
+{
+"c": "Group of the Year",
+"r": "win",
+"s": "Dove Award",
+"u": "https://en.wikipedia.org/wiki/BeBe_%26_CeCe_Winans",
 "w": "",
 "y": null
 }
@@ -202,104 +134,6 @@
 "u": "https://en.wikipedia.org/wiki/Bill_Gaither_Trio",
 "w": "",
 "y": null
-}
-],
-"bobdylan": [
-{
-"c": "Best Male Rock Vocal Performance",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Bob_Dylan",
-"w": "",
-"y": 1980
-},
-{
-"c": "Best Americana Album",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Bob_Dylan",
-"w": "",
-"y": 2007
-},
-{
-"c": "Grammy Lifetime Achievement Award",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Bob_Dylan",
-"w": "",
-"y": 1991
-},
-{
-"c": "Album of the Year",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Bob_Dylan",
-"w": "",
-"y": 1973
-},
-{
-"c": "Album of the Year",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Bob_Dylan",
-"w": "",
-"y": 1998
-},
-{
-"c": "Best Traditional Folk Album",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Bob_Dylan",
-"w": "",
-"y": 1995
-},
-{
-"c": "Best Solo Rock Vocal Performance",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Bob_Dylan",
-"w": "",
-"y": 2007
-},
-{
-"c": "Best Contemporary Folk Album",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Bob_Dylan",
-"w": "",
-"y": 2002
-},
-{
-"c": "Best Male Rock Vocal Performance",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Bob_Dylan",
-"w": "",
-"y": 1998
-},
-{
-"c": "Best Contemporary Folk Album",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Bob_Dylan",
-"w": "",
-"y": 1998
-},
-{
-"c": "Best Rock Performance by a Duo or Group with Vocal",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Bob_Dylan",
-"w": "",
-"y": 1990
-},
-{
-"c": "Best Original Song",
-"r": "win",
-"s": "Academy Award",
-"u": "https://www.rollingstone.com/movies/movie-news/dylan-wins-oscar-76603/",
-"w": "Things Have Changed",
-"y": 2001
 }
 ],
 "brandonheath": [
@@ -528,438 +362,22 @@
 "y": null
 }
 ],
-"davidfoster": [
+"dallasholm": [
 {
-"c": "Best Original Song",
-"r": "nom",
-"s": "Academy Award",
-"u": "https://www.oscars.org/oscars/ceremonies/1999",
-"w": "The Prayer",
-"y": 1999
-},
-{
-"c": "Best Original Song",
-"r": "nom",
-"s": "Academy Award",
-"u": "https://www.oscars.org/oscars/ceremonies/1987",
-"w": "Glory of Love",
-"y": 1987
-},
-{
-"c": "Best Original Song",
-"r": "nom",
-"s": "Academy Award",
-"u": "https://www.oscars.org/oscars/ceremonies/1993",
-"w": "I Have Nothing",
-"y": 1993
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1989
-},
-{
-"c": "Outstanding Original Music and Lyrics",
+"c": "Vocalist of the Year",
 "r": "win",
-"s": "Emmy",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
+"s": "Dove Award",
+"u": "https://en.wikipedia.org/wiki/Dallas_Holm",
 "w": "",
-"y": 2003
-},
-{
-"c": "Best Pop Instrumental Performance",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "David Foster",
-"y": 1986
-},
-{
-"c": "Instrumental Album of the Year",
-"r": "win",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1987
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 2011
-},
-{
-"c": "Best Arrangement, Instrumental and Vocals",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1984
-},
-{
-"c": "Producer of the Year, Non-Classical",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1991
-},
-{
-"c": "Instrumental Album of the Year",
-"r": "win",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1986
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 2009
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1991
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1996
-},
-{
-"c": "Producer of the Year, Non-Classical",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1984
-},
-{
-"c": "Producer of the Year, Non-Classical",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1994
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "win",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "Chicago 17",
-"y": 1985
-},
-{
-"c": "Best Arrangement, Instrumental and Vocals",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1996
-},
-{
-"c": "Best Traditional Pop Vocal Album",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "Call Me Irresponsible",
-"y": 2007
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "win",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "St. Elmo's Fire",
-"y": 1986
-},
-{
-"c": "Album of the Year",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "Falling into You",
-"y": 1996
-},
-{
-"c": "Best Musical Theater Album",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "Dreamgirls",
-"y": 1982
-},
-{
-"c": "Best Arrangement, Instrumental and Vocals",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "Somewhere",
-"y": 1986
-},
-{
-"c": "Best Original Song",
-"r": "nom",
-"s": "Golden Globe",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "The Secret of My Success",
-"y": 1987
-},
-{
-"c": "Best Original Song",
-"r": "nom",
-"s": "Golden Globe",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "Glory of Love",
-"y": 1986
-},
-{
-"c": "Best R&B Song",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "Through the Fire",
-"y": 1985
-},
-{
-"c": "Instrumental Album of the Year",
-"r": "win",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1989
-},
-{
-"c": "Best R&B Song",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "After the Love Has Gone",
-"y": 1979
-},
-{
-"c": "Record of the Year",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1991
-},
-{
-"c": "Instrumental Album of the Year",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1992
+"y": null
 },
 {
 "c": "Songwriter of the Year",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1987
-},
-{
-"c": "Album of the Year",
 "r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "The Bodyguard - Original Soundtrack Album",
-"y": 1993
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
+"s": "Dove Award",
+"u": "https://en.wikipedia.org/wiki/Dallas_Holm",
 "w": "",
-"y": 2007
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1995
-},
-{
-"c": "Songwriter of the Year",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1985
-},
-{
-"c": "Songwriter of the Year",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1986
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 2005
-},
-{
-"c": "Songwriter of the Year",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1989
-},
-{
-"c": "Best Arrangement, Instrumental and Vocals",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1993
-},
-{
-"c": "Album of the Year",
-"r": "nom",
-"s": "Latin GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "Natalie Cole en Español",
-"y": 2013
-},
-{
-"c": "Producer of the Year, Non-Classical",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1993
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1999
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 2006
-},
-{
-"c": "Best Pop Instrumental Performance",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1985
-},
-{
-"c": "Song of the Year",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "After the Love Has Gone",
-"y": 1979
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 2012
-},
-{
-"c": "Outstanding Original Music and Lyrics",
-"r": "nom",
-"s": "Emmy",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1997
-},
-{
-"c": "Producer of the Year, Non-Classical",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1996
-},
-{
-"c": "Best Traditional Pop Vocal Album",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "Crazy Love",
-"y": 2010
-},
-{
-"c": "Album of the Year",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "Unforgettable... with Love",
-"y": 1991
-},
-{
-"c": "Record of the Year",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1993
-},
-{
-"c": "Best Male Pop Vocal Album",
-"r": "nom",
-"s": "Latin GRAMMY",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "Amore",
-"y": 2006
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 1997
-},
-{
-"c": "Jack Richardson Producer of the Year Award",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/David_Foster",
-"w": "",
-"y": 2010
+"y": null
 }
 ],
 "davidlcook": [
@@ -990,6 +408,24 @@
 "u": "https://en.wikipedia.org/wiki/Doris_Akers",
 "w": "",
 "y": 2001
+}
+],
+"dottierambo": [
+{
+"c": "",
+"r": "win",
+"s": "Gospel Music Hall of Fame",
+"u": "https://en.wikipedia.org/wiki/Dottie_Rambo",
+"w": "",
+"y": null
+},
+{
+"c": "Songwriter of the Year",
+"r": "win",
+"s": "Dove Award",
+"u": "https://en.wikipedia.org/wiki/Dottie_Rambo",
+"w": "",
+"y": null
 }
 ],
 "edwinhawkins": [
@@ -1024,6 +460,16 @@
 "u": "https://en.wikipedia.org/wiki/Edwin_Hawkins",
 "w": "",
 "y": 1993
+}
+],
+"ellafitzgerald": [
+{
+"c": "Grammy Lifetime Achievement Award",
+"r": "win",
+"s": "GRAMMY",
+"u": "https://en.wikipedia.org/wiki/Ella_Fitzgerald",
+"w": "",
+"y": 1967
 }
 ],
 "eugenemonroebartlett": [
@@ -1082,6 +528,16 @@
 "r": "win",
 "s": "Dove Award",
 "u": "https://en.wikipedia.org/wiki/Francesca_Battistelli",
+"w": "",
+"y": null
+}
+],
+"garymcspadden": [
+{
+"c": "",
+"r": "win",
+"s": "Gospel Music Hall of Fame",
+"u": "https://en.wikipedia.org/wiki/Gary_McSpadden",
 "w": "",
 "y": null
 }
@@ -1176,6 +632,16 @@
 "y": null
 }
 ],
+"jakehess": [
+{
+"c": "",
+"r": "win",
+"s": "Gospel Music Hall of Fame",
+"u": "https://en.wikipedia.org/wiki/Jake_Hess",
+"w": "",
+"y": null
+}
+],
 "jamesblackwood": [
 {
 "c": "Vocalist of the Year",
@@ -1244,14 +710,288 @@
 "y": 2015
 }
 ],
-"kristinchenoweth": [
+"jonbauer": [
 {
-"c": "Outstanding Supporting Actress in a Comedy Series",
+"c": "Covenant Awards",
 "r": "win",
-"s": "Emmy",
-"u": "https://en.wikipedia.org/wiki/Kristin_Chenoweth",
-"w": "Pushing Daisies",
-"y": 2009
+"s": "GMA Canada Covenant Award",
+"u": "https://en.wikipedia.org/wiki/Jon_Bauer",
+"w": "",
+"y": null
+}
+],
+"kanyewest": [
+{
+"c": "Best Melodic Rap Performance",
+"r": "nom",
+"s": "GRAMMY",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "All Falls Down",
+"y": 2005
+},
+{
+"c": "Album of the Year",
+"r": "nom",
+"s": "GRAMMY",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "Late Registration",
+"y": 2006
+},
+{
+"c": "Favorite Rap/Hip-Hop Artist",
+"r": "nom",
+"s": "American Music Award",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "",
+"y": 2011
+},
+{
+"c": "Best Melodic Rap Performance",
+"r": "nom",
+"s": "GRAMMY",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "Slow Jamz",
+"y": 2005
+},
+{
+"c": "New Artist of the Year",
+"r": "nom",
+"s": "American Music Award",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "",
+"y": 2004
+},
+{
+"c": "Song of the Year",
+"r": "nom",
+"s": "GRAMMY",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "Jesus Walks",
+"y": 2005
+},
+{
+"c": "Best Rap Song",
+"r": "win",
+"s": "GRAMMY",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "Diamonds from Sierra Leone",
+"y": 2006
+},
+{
+"c": "Favorite Rap/Hip-Hop Artist",
+"r": "nom",
+"s": "American Music Award",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "",
+"y": 2006
+},
+{
+"c": "Best Rap Solo Performance",
+"r": "nom",
+"s": "GRAMMY",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "Through the Wire",
+"y": 2005
+},
+{
+"c": "Album of the Year",
+"r": "nom",
+"s": "GRAMMY",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "The College Dropout",
+"y": 2005
+},
+{
+"c": "Favorite Rap/Hip-Hop Artist",
+"r": "nom",
+"s": "American Music Award",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "",
+"y": 2004
+},
+{
+"c": "Favorite Rap/Hip-Hop Album",
+"r": "nom",
+"s": "American Music Award",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "Watch the Throne",
+"y": 2011
+},
+{
+"c": "Album of the Year",
+"r": "nom",
+"s": "GRAMMY",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "The Emancipation of Mimi",
+"y": 2006
+},
+{
+"c": "Best R&B Song",
+"r": "nom",
+"s": "GRAMMY",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "Unbreakable",
+"y": 2006
+},
+{
+"c": "Favorite Pop/Rock Male Artist",
+"r": "nom",
+"s": "American Music Award",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "",
+"y": 2006
+},
+{
+"c": "Record of the Year",
+"r": "nom",
+"s": "GRAMMY",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "Gold Digger",
+"y": 2006
+},
+{
+"c": "Best Melodic Rap Performance",
+"r": "nom",
+"s": "GRAMMY",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "They Say",
+"y": 2006
+},
+{
+"c": "Album of the Year",
+"r": "nom",
+"s": "GRAMMY",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "The Diary of Alicia Keys",
+"y": 2005
+},
+{
+"c": "Favorite Rap/Hip-Hop Album",
+"r": "nom",
+"s": "American Music Award",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "The College Dropout",
+"y": 2004
+},
+{
+"c": "Collaboration of the Year",
+"r": "nom",
+"s": "American Music Award",
+"u": "https://en.wikipedia.org/wiki/Kanye_West",
+"w": "FourFiveSeconds",
+"y": 2015
+},
+{
+"c": "Best New Artist",
+"r": "win",
+"s": "BET Award",
+"u": "https://www.bet.com/shows/bet-awards/2004/nominees.html",
+"w": "",
+"y": 2004
+},
+{
+"c": "Best Male Hip-Hop Artist",
+"r": "win",
+"s": "BET Award",
+"u": "https://www.reuters.com/article/music-bet-dc/rapper-kanye-west-wins-two-prizes-at-bet-awards-idUSN2436703620080625",
+"w": "",
+"y": 2005
+},
+{
+"c": "Best New Artist",
+"r": "nom",
+"s": "GRAMMY",
+"u": "http://www.rockonthenet.com/grammy/newartist.htm",
+"w": "",
+"y": 2005
+},
+{
+"c": "Best R&B Song",
+"r": "win",
+"s": "GRAMMY",
+"u": "https://www.grammy.com/grammys/awards/48th-annual-grammy-awards",
+"w": "You Don't Know My Name",
+"y": 2005
+},
+{
+"c": "Best Rap Song",
+"r": "win",
+"s": "GRAMMY",
+"u": "https://www.grammy.com/grammys/awards/winners-nominees/256",
+"w": "Jesus Walks",
+"y": 2005
+},
+{
+"c": "Top Rap Artist",
+"r": "win",
+"s": "Billboard Music Award",
+"u": "https://www.billboard.com/articles/news/65348/2004-billboard-music-awards-winners",
+"w": "",
+"y": 2004
+},
+{
+"c": "Video of the Year",
+"r": "win",
+"s": "BET Award",
+"u": "https://www.billboard.com/articles/business/62431/kanye-leads-bet-awards-winners",
+"w": "Jesus Walks",
+"y": 2005
+},
+{
+"c": "Favorite Rap/Hip-Hop Album",
+"r": "win",
+"s": "American Music Award",
+"u": "https://www.rollingstone.com/music/music-news/kanye-west-chris-brown-win-big-at-american-music-awards-70004/",
+"w": "Graduation",
+"y": 2008
+},
+{
+"c": "Favorite Rap/Hip-Hop Artist",
+"r": "win",
+"s": "American Music Award",
+"u": "https://www.rollingstone.com/music/music-news/kanye-west-chris-brown-win-big-at-american-music-awards-70004/",
+"w": "",
+"y": 2008
+},
+{
+"c": "Video of the Year",
+"r": "win",
+"s": "BET Award",
+"u": "https://apnews.com/b930cdd72881df111cb5e7126a5170ee",
+"w": "Gold Digger",
+"y": 2006
+},
+{
+"c": "Best Rap Album",
+"r": "win",
+"s": "GRAMMY",
+"u": "https://www.grammy.com/grammys/videos/2005-grammys-kanye-west-wins-best-rap-album",
+"w": "The College Dropout",
+"y": 2005
+},
+{
+"c": "Best Group",
+"r": "win",
+"s": "BET Award",
+"u": "http://www.mtv.com/news/1688868/kanye-west-bet-awards-2012/",
+"w": "",
+"y": 2012
+},
+{
+"c": "Best Rap Solo Performance",
+"r": "win",
+"s": "GRAMMY",
+"u": "http://www.awardsandshows.com/features/best-rap-solo-performance-369.html",
+"w": "Gold Digger",
+"y": 2006
+},
+{
+"c": "Best Rap Album",
+"r": "win",
+"s": "GRAMMY",
+"u": "https://www.grammy.com/grammys/awards/winners-nominees/256",
+"w": "Late Registration",
+"y": 2006
 }
 ],
 "kurtkaiser": [
@@ -1934,6 +1674,16 @@
 "y": null
 }
 ],
+"marcmartel": [
+{
+"c": "Covenant Awards",
+"r": "win",
+"s": "GMA Canada Covenant Award",
+"u": "https://en.wikipedia.org/wiki/Marc_Martel",
+"w": "",
+"y": null
+}
+],
 "marcobarrientos": [
 {
 "c": "Best Christian Album (Spanish Language)",
@@ -1980,6 +1730,16 @@
 "y": 2026
 }
 ],
+"markhall": [
+{
+"c": "Songwriter of the Year",
+"r": "win",
+"s": "Dove Award",
+"u": "https://en.wikipedia.org/wiki/Mark_Hall_(musician)",
+"w": "",
+"y": null
+}
+],
 "matthewwest": [
 {
 "c": "Songwriter of the Year",
@@ -2008,32 +1768,6 @@
 "u": "https://en.wikipedia.org/wiki/Matt_Redman",
 "w": "",
 "y": null
-}
-],
-"melbamoore": [
-{
-"c": "Best Female Rock Vocal Performance",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Melba_Moore",
-"w": "Read My Lips",
-"y": 1986
-},
-{
-"c": "Best Female R&B Vocal Performance",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Melba_Moore",
-"w": "",
-"y": 1976
-},
-{
-"c": "Best New Artist",
-"r": "nom",
-"s": "GRAMMY",
-"u": "http://www.rockonthenet.com/grammy/newartist.htm",
-"w": "",
-"y": 1971
 }
 ],
 "michaelboggs": [
@@ -2240,394 +1974,14 @@
 "y": null
 }
 ],
-"randytravis": [
+"raycharles": [
 {
-"c": "Best Country Collaboration with Vocals",
-"r": "nom",
+"c": "Grammy Lifetime Achievement Award",
+"r": "win",
 "s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 1990
-},
-{
-"c": "Best Country Album",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "Around the Bend",
-"y": 2008
-},
-{
-"c": "Favorite Country Single",
-"r": "nom",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "Diggin' Up Bones",
-"y": 1987
-},
-{
-"c": "Entertainer of the Year",
-"r": "nom",
-"s": "CMA Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
+"u": "https://www.songhall.org/awards/winner/Ray_Charles",
 "w": "",
 "y": 1988
-},
-{
-"c": "Favorite Country Single",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "I Told You So",
-"y": 1989
-},
-{
-"c": "Favorite Country Album",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "Storms of Life",
-"y": 1988
-},
-{
-"c": "Best Southern, Country or Bluegrass Gospel Album",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "Worship & Faith",
-"y": 2004
-},
-{
-"c": "Best Male Country Vocal Performance",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "Always & Forever",
-"y": 1987
-},
-{
-"c": "Best Country Collaboration with Vocals",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 1998
-},
-{
-"c": "Best Male Country Vocal Performance",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 2003
-},
-{
-"c": "Best Southern, Country or Bluegrass Gospel Album",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "Rise and Shine",
-"y": 2003
-},
-{
-"c": "Favorite Country Male Artist",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 1988
-},
-{
-"c": "Best Country Collaboration with Vocals",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 2009
-},
-{
-"c": "Favorite Country Male Artist",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 1989
-},
-{
-"c": "Favorite Country Single",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "Forever and Ever, Amen",
-"y": 1988
-},
-{
-"c": "Entertainer of the Year",
-"r": "nom",
-"s": "CMA Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 1987
-},
-{
-"c": "Best Male Country Vocal Performance",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 1988
-},
-{
-"c": "Favorite Country Album",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "Old 8×10",
-"y": 1990
-},
-{
-"c": "Favorite Country Single",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "Deeper Than the Holler",
-"y": 1990
-},
-{
-"c": "International Entertainer of the Year",
-"r": "nom",
-"s": "Juno Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 1990
-},
-{
-"c": "Best Male Country Vocal Performance",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 1992
-},
-{
-"c": "Best Southern, Country or Bluegrass Gospel Album",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "Glory Train: Songs of Faith, Worship, and Praise",
-"y": 2006
-},
-{
-"c": "Favorite Country Male Artist",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 1990
-},
-{
-"c": "Best Male Country Vocal Performance",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 1986
-},
-{
-"c": "Entertainer of the Year",
-"r": "nom",
-"s": "CMA Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 1990
-},
-{
-"c": "Favorite Country Album",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "Always & Forever",
-"y": 1989
-},
-{
-"c": "Entertainer of the Year",
-"r": "nom",
-"s": "CMA Award",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 1989
-},
-{
-"c": "Best Male Country Vocal Performance",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 1989
-},
-{
-"c": "Best Male Country Vocal Performance",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Randy_Travis",
-"w": "",
-"y": 1990
-}
-],
-"raydalton": [
-{
-"c": "Best Cinematography",
-"r": "win",
-"s": "MTV Award",
-"u": "https://en.wikipedia.org/wiki/Ray_Dalton",
-"w": "",
-"y": null
-},
-{
-"c": "Best Hip-Hop Video",
-"r": "win",
-"s": "MTV Award",
-"u": "https://en.wikipedia.org/wiki/Ray_Dalton",
-"w": "",
-"y": null
-}
-],
-"rebamcentire": [
-{
-"c": "Female Vocalist of the Year",
-"r": "win",
-"s": "CMA Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": 1987
-},
-{
-"c": "Female Vocalist of the Year",
-"r": "win",
-"s": "CMA Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": 1985
-},
-{
-"c": "Best Female Country Vocal Performance",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "Whoever's in New England",
-"y": 1987
-},
-{
-"c": "Female Vocalist of the Year",
-"r": "win",
-"s": "CMA Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": 1986
-},
-{
-"c": "Favorite Country Female Artist",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": null
-},
-{
-"c": "Female Vocalist of the Year",
-"r": "win",
-"s": "CMA Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": 1984
-},
-{
-"c": "Favorite Country Female Artist",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": 2004
-},
-{
-"c": "Favorite Country Female Artist",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": 1998
-},
-{
-"c": "Favorite Country Female Artist",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": 1995
-},
-{
-"c": "Favorite Country Female Artist",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": 1994
-},
-{
-"c": "Favorite Country Female Artist",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": 1993
-},
-{
-"c": "Favorite Country Female Artist",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": 1992
-},
-{
-"c": "Favorite Country Female Artist",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": 1991
-},
-{
-"c": "Favorite Country Female Artist",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": 1990
-},
-{
-"c": "Favorite Country Female Artist",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": 1989
-},
-{
-"c": "Favorite Country Female Artist",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/Reba_McEntire",
-"w": "",
-"y": 1988
-},
-{
-"c": "International Achievement",
-"r": "win",
-"s": "CMA Award",
-"u": "https://www.cmaworld.com/international-artist-achievement-award/",
-"w": "",
-"y": 2000
 }
 ],
 "relientk": [
@@ -2660,6 +2014,16 @@
 "y": null
 }
 ],
+"samcooke": [
+{
+"c": "Grammy Lifetime Achievement Award",
+"r": "win",
+"s": "GRAMMY",
+"u": "https://en.wikipedia.org/wiki/Sam_Cooke",
+"w": "",
+"y": 1999
+}
+],
 "sandipatty": [
 {
 "c": "Vocalist of the Year",
@@ -2684,16 +2048,6 @@
 "r": "win",
 "s": "Dove Award",
 "u": "https://en.wikipedia.org/wiki/Seth_Mosley",
-"w": "",
-"y": null
-}
-],
-"sixpencenonethericher": [
-{
-"c": "Group of the Year",
-"r": "win",
-"s": "Dove Award",
-"u": "https://en.wikipedia.org/wiki/Sixpence_None_the_Richer",
 "w": "",
 "y": null
 }
@@ -2756,6 +2110,26 @@
 "y": null
 }
 ],
+"stuarthamblen": [
+{
+"c": "",
+"r": "win",
+"s": "Gospel Music Hall of Fame",
+"u": "https://en.wikipedia.org/wiki/Stuart_Hamblen",
+"w": "",
+"y": null
+}
+],
+"suedodge": [
+{
+"c": "Vocalist of the Year",
+"r": "win",
+"s": "Dove Award",
+"u": "https://en.wikipedia.org/wiki/Sue_Dodge",
+"w": "",
+"y": null
+}
+],
 "take6": [
 {
 "c": "Best New Artist",
@@ -2796,86 +2170,22 @@
 "y": null
 }
 ],
-"thepointersisters": [
+"theoakridgeboys": [
 {
-"c": "Best Vocal Arrangement for Two or More Voices",
+"c": "Group of the Year",
 "r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/The_Pointer_Sisters",
+"s": "Dove Award",
+"u": "https://en.wikipedia.org/wiki/The_Oak_Ridge_Boys",
 "w": "",
-"y": 1984
+"y": null
 },
 {
-"c": "Best Country Performance by a Duo or Group with Vocal",
+"c": "Vocal Group of the Year",
 "r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/The_Pointer_Sisters",
+"s": "CMA Award",
+"u": "https://en.wikipedia.org/wiki/The_Oak_Ridge_Boys",
 "w": "",
-"y": 1974
-},
-{
-"c": "Best Pop Performance by a Duo or Group with Vocals",
-"r": "win",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/The_Pointer_Sisters",
-"w": "",
-"y": 1984
-},
-{
-"c": "Favorite Pop/Rock Band/Duo/Group",
-"r": "nom",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/The_Pointer_Sisters",
-"w": "",
-"y": 1982
-},
-{
-"c": "Best R&B Performance by a Duo or Group with Vocals",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/The_Pointer_Sisters",
-"w": "Black & White",
-"y": 1981
-},
-{
-"c": "Video of the Year",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/The_Pointer_Sisters",
-"w": "",
-"y": 1986
-},
-{
-"c": "Video of the Year",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/The_Pointer_Sisters",
-"w": "",
-"y": 1985
-},
-{
-"c": "Best R&B Performance by a Duo or Group with Vocals",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/The_Pointer_Sisters",
-"w": "",
-"y": 1985
-},
-{
-"c": "Favorite Soul/R&B Band/Duo/Group",
-"r": "win",
-"s": "American Music Award",
-"u": "https://en.wikipedia.org/wiki/The_Pointer_Sisters",
-"w": "",
-"y": 1985
-},
-{
-"c": "Best Pop Performance by a Duo or Group with Vocals",
-"r": "nom",
-"s": "GRAMMY",
-"u": "https://en.wikipedia.org/wiki/The_Pointer_Sisters",
-"w": "",
-"y": 1980
+"y": 1978
 }
 ],
 "thesingingnun": [
@@ -2960,16 +2270,6 @@
 "y": null
 }
 ],
-"tylerperry": [
-{
-"c": "NAACP Image Award – Chairman's Award",
-"r": "win",
-"s": "NAACP Image Award",
-"u": "https://en.wikipedia.org/wiki/Tyler_Perry",
-"w": "",
-"y": null
-}
-],
 "wallyfowler": [
 {
 "c": "",
@@ -2992,29 +2292,29 @@
 ]
 },
 "qid": {
-"1995": "Q2813204",
 "4him": "Q4638921",
-"aaronneville": "Q302400",
+"aaron": "Q300652",
 "aaronshust": "Q2820092",
+"acceptance": "Q338835",
 "albertinawalker": "Q4348218",
-"aledjones": "Q1849861",
 "alexcampos": "Q4716790",
 "alexjean": "Q16890558",
-"algreen": "Q313260",
+"alexzurdo": "Q5666084",
 "alinebarros": "Q968857",
+"alisachilders": "Q4726922",
 "allenomoregie": "Q22277032",
 "allstarunited": "Q4729677",
 "amandacook": "Q4739614",
-"amberriley": "Q230420",
 "amygrant": "Q464213",
+"anastasiyaspiridonova": "Q55102128",
 "anberlin": "Q488833",
-"andr3000": "Q448837",
 "andracrouch": "Q493028",
 "andrewpeterson": "Q4758259",
 "andrgouzes": "Q2847868",
-"andygriffith": "Q312252",
+"andygullahorn": "Q21170616",
 "andyk": "Q141986502",
 "andymineo": "Q4761048",
+"angel": "Q113659629",
 "anitabryant": "Q240623",
 "anllypiantini": "Q113539811",
 "annewilson": "Q108658888",
@@ -3022,6 +2322,7 @@
 "anthonybrown": "Q19874162",
 "apstolesdelrap": "Q107103450",
 "archnikodimoskabarnos": "Q4320068",
+"ariseworship": "Q22906466",
 "arnoldbrud": "Q4567017",
 "asaphclan": "Q125173937",
 "ashesremain": "Q4804877",
@@ -3031,6 +2332,7 @@
 "avalon": "Q8945218",
 "bandaangelus": "Q106413482",
 "beatbetrieb": "Q813111",
+"bebeandcecewinans": "Q3329272",
 "bebonorman": "Q301061",
 "bernicejohnsonreagon": "Q162209",
 "berniceofei": "Q26207056",
@@ -3048,7 +2350,6 @@
 "blessthefall": "Q838942",
 "bloodgood": "Q140191",
 "bnnyhunna": "Q124304376",
-"bobdylan": "Q392",
 "bonykadari": "Q141453945",
 "brandonheath": "Q2336894",
 "brandonlake": "Q100314823",
@@ -3057,20 +2358,21 @@
 "briandoerksen": "Q912085",
 "bridgemusic": "Q135937012",
 "brillakids": "Q138589305",
+"brookefraser": "Q204112",
 "building429": "Q4986457",
 "cain": "Q106707194",
-"candistaton": "Q449200",
 "capitalkings": "Q5035603",
+"carman": "Q326186",
 "carolynfranklin": "Q5045362",
 "cassiane": "Q5049351",
 "castingcrowns": "Q1049345",
 "catellington": "Q115362412",
 "cathedralquartet": "Q2778878",
 "cecewinans": "Q538696",
+"ceelogreen": "Q4042",
 "cesarebonizzi": "Q715603",
 "championband": "Q11069343",
-"chantmoore": "Q2956436",
-"charliedaniels": "Q551478",
+"chandler": "Q135485583",
 "chidinmaekile": "Q16202024",
 "chondapierce": "Q5104491",
 "chrisaugust": "Q5105772",
@@ -3082,31 +2384,31 @@
 "christiansebastia": "Q28051480",
 "christinedclario": "Q23418651",
 "christomlin": "Q714033",
+"christongray": "Q16902136",
 "christopherjpriest": "Q724576",
 "cindymorgan": "Q5120570",
 "citizens": "Q15052655",
 "claptonkibonge": "Q105632512",
 "claudejosephjohnson": "Q19572309",
-"cliffrichard": "Q82238",
 "codycarnes": "Q107053402",
 "consumedbyfire": "Q22022200",
 "corpuschristi": "Q5172625",
 "corrinnemay": "Q4846396",
 "coryasbury": "Q49913714",
+"coryhenry": "Q23664218",
 "crashingupwards": "Q141599163",
 "cristinamel": "Q5186367",
 "crowder": "Q16208285",
 "crystallewis": "Q5191271",
 "cynthiaclawson": "Q5200029",
+"dallasholm": "Q3295183",
 "damares": "Q467994",
 "damascus-net": "Q97668085",
 "danielaarajo": "Q10264027",
 "dantebowe": "Q106462950",
 "darlenezschech": "Q449442",
 "datruth": "Q5207143",
-"daveythamilton": "Q140568965",
 "davidandrestby": "Q25434012",
-"davidfoster": "Q77112",
 "davidhaas": "Q16192731",
 "davidlcook": "Q5236189",
 "davidquinlan": "Q10264438",
@@ -3122,10 +2424,12 @@
 "diantedotrono": "Q1427329",
 "dicegamble": "Q75290152",
 "djoir": "Q18719005",
+"djpv": "Q30934071",
 "dmmk": "Q24248309",
 "doomnezeu": "Q133891744",
 "dorisakers": "Q5297890",
 "dorismachin": "Q18719803",
+"dottierambo": "Q1251269",
 "douglasdlima": "Q106190678",
 "dunsinoyekan": "Q123908642",
 "dustinkensrue": "Q1028899",
@@ -3137,6 +2441,7 @@
 "elgoyo": "Q106811726",
 "elioalcindor": "Q113677119",
 "elisoares": "Q18246429",
+"ellafitzgerald": "Q1768",
 "ermafranklin": "Q446179",
 "eshonburgundy": "Q19867927",
 "eugenemonroebartlett": "Q19865943",
@@ -3158,7 +2463,9 @@
 "francescabattistelli": "Q521518",
 "funky": "Q506405",
 "gabrielarocha": "Q10287934",
+"gabrielemc": "Q107095868",
 "gaithervocalband": "Q2320232",
+"garymcspadden": "Q5525579",
 "garyvalenciano": "Q3550458",
 "gatewayworshipespaol": "Q120765402",
 "gawvi": "Q22277901",
@@ -3170,22 +2477,18 @@
 "gloriagaither": "Q5571383",
 "goldengatequartet": "Q652294",
 "gospelphilharmonicexperience": "Q141979374",
-"gracedistrict": "Q142580972",
 "granfristorp": "Q5745166",
 "graysonreed": "Q29093588",
 "greatervision": "Q5600812",
-"gregorycharles": "Q2169738",
-"gregoryporter": "Q3116385",
+"gregoryturpin": "Q3118605",
 "group1crew": "Q1547710",
 "grupobarak": "Q80700389",
 "guilhermedes": "Q23893619",
-"guypenrod": "Q506025",
 "harpadei": "Q113496859",
 "hawknelson": "Q1034544",
 "hctorelfather": "Q2504700",
 "heistheartist": "Q61051562",
 "helosarosa": "Q10294587",
-"highvalley": "Q13405568",
 "hillsongunited": "Q1036439",
 "hillsongworship": "Q22121828",
 "hollyn": "Q24005044",
@@ -3199,6 +2502,7 @@
 "jaakkolytty": "Q6109582",
 "jacivelasquez": "Q2624175",
 "jackiehillperry": "Q18377866",
+"jakehess": "Q1678822",
 "jamesblackwood": "Q6129846",
 "jamescleveland": "Q4845705",
 "jamiegrace": "Q6146948",
@@ -3218,7 +2522,6 @@
 "jillianedwards": "Q21642440",
 "jimettarose": "Q141613586",
 "jimmyrock": "Q139577772",
-"joanadams": "Q106829394",
 "joelhallikainen": "Q13311379",
 "joemettle": "Q21066979",
 "joeniemand": "Q13035064",
@@ -3227,12 +2530,14 @@
 "johntesh": "Q3182586",
 "joivanjimnez": "Q38459671",
 "jonathanthulin": "Q16232467",
+"jonbauer": "Q16201050",
 "jonforeman": "Q3028298",
 "jordanfeliz": "Q21284939",
-"joshbaldwin": "Q56033421",
+"joshgroban": "Q218083",
 "joyouscelebration": "Q110104450",
 "juninhoafram": "Q192291",
 "kaneadams": "Q42071448",
+"kanyewest": "Q15935",
 "karenclarksheard": "Q6369565",
 "karenpeckandnewriver": "Q1729270",
 "karijobe": "Q513041",
@@ -3244,14 +2549,15 @@
 "kemuel": "Q48893324",
 "kenwennerholm": "Q6339186",
 "kerwinmrquez": "Q106211876",
+"kevinwendelljones": "Q52274851",
 "kiarasolange": "Q140328867",
-"kickstarter": "Q34755",
 "kleberlucas": "Q10314507",
-"kristinchenoweth": "Q231811",
+"koochung": "Q6430486",
 "kurtkaiser": "Q1793535",
 "lalparzosanate": "Q108179513",
 "larageorge": "Q19666069",
 "larrynorman": "Q1349745",
+"laurabretan": "Q27517772",
 "lauraweberwhite": "Q67960844",
 "laurendaigle": "Q18685595",
 "leandriajohnson": "Q6506288",
@@ -3259,7 +2565,6 @@
 "leonardogonalves": "Q10317344",
 "leonardpodolak": "Q110520334",
 "leverage": "Q1821803",
-"lexiallen": "Q23664126",
 "limoblaze": "Q120635829",
 "lincolnbrewster": "Q1825699",
 "lisabevill": "Q6557814",
@@ -3275,16 +2580,18 @@
 "mannymontes": "Q975004",
 "manuelbonilla": "Q117229601",
 "maralima": "Q10324863",
-"maraluisapiraquive": "Q6782066",
+"marcelatas": "Q10296120",
 "marcinpospieszalski": "Q11767762",
-"marclewis": "Q120356211",
+"marcmartel": "Q16215914",
 "marcobarrientos": "Q5482953",
 "marcosvidal": "Q6757943",
 "marcoswitt": "Q2407212",
 "mariekeyrouz": "Q470184",
 "marionwilliams": "Q4470088",
+"markedwardlewis": "Q120387365",
+"markhall": "Q6767885",
 "marvinnez": "Q133061391",
-"matkearney": "Q1381710",
+"maryannejgeorge": "Q109607133",
 "matthewwest": "Q978624",
 "mattmaher": "Q6788997",
 "mattosnascimento": "Q6791876",
@@ -3293,15 +2600,17 @@
 "maurohenrique": "Q10327579",
 "mavisstaples": "Q441742",
 "maxinebrown": "Q527332",
-"melbamoore": "Q448876",
+"maxmcnown": "Q130415571",
+"memphismayfire": "Q659316",
 "mercychinwoblessed": "Q41694090",
 "mercyme": "Q952805",
 "michaelboggs": "Q21572840",
 "michaelcard": "Q6829094",
 "michaelomartian": "Q1645182",
 "michaelwsmith": "Q357515",
+"milescaton": "Q134016247",
 "missdominique": "Q280764",
-"mollykatekestner": "Q17198242",
+"missmayi": "Q289126",
 "montellfish": "Q124645289",
 "montesanto": "Q107359496",
 "morada": "Q119287086",
@@ -3310,7 +2619,6 @@
 "mosielister": "Q17612558",
 "mutemath": "Q926269",
 "naomiraine": "Q114196729",
-"nashvilletributeband": "Q6967021",
 "nataliegrant": "Q3236572",
 "natefancher": "Q141568702",
 "nealmorse": "Q291077",
@@ -3320,18 +2628,21 @@
 "nicholenordeman": "Q7026513",
 "nicolecmullen": "Q10336791",
 "ninelashes": "Q2686961",
+"noelrobinson": "Q116272416",
 "nosa": "Q17612862",
 "nveasoares": "Q10338474",
 "odou": "Q142275572",
 "odunayooke": "Q137209847",
 "ohemaamercy": "Q22003208",
 "olegskoblya": "Q4422015",
+"oletaadams": "Q434724",
 "omyalka": "Q113641684",
-"opeyemidaniel": "Q142392289",
 "pablomartnez": "Q52172592",
 "patbarrett": "Q111340943",
 "patedo": "Q60006701",
+"pattilabelle": "Q31013",
 "paulbaloche": "Q7149198",
+"pedrothelion": "Q9291749",
 "perlla": "Q7169164",
 "petra": "Q1092014",
 "pg": "Q10343064",
@@ -3343,36 +2654,39 @@
 "poesaviva": "Q141052441",
 "pointofgrace": "Q7208229",
 "pregadorluo": "Q10353552",
-"randytravis": "Q467519",
-"raydalton": "Q13426816",
-"rebamcentire": "Q229430",
+"raycharles": "Q544387",
 "reconcile": "Q20685275",
+"red": "Q1219807",
 "redimi2": "Q6103318",
 "regisdanese": "Q10358661",
 "relientk": "Q1145957",
 "rennymanzano": "Q106378635",
+"rexcarroll": "Q7319161",
 "rhodascott": "Q448955",
 "richmullins": "Q2457919",
-"rickyskaggs": "Q1347095",
 "riversandrobots": "Q22080889",
-"robinsonmonteiro": "Q10363491",
+"rocketsummer": "Q506127",
 "rodolfoabrantes": "Q3811888",
+"rodrigohakohn": "Q136687453",
 "ronkenoly": "Q3490358",
 "rootedinchrist": "Q116185736",
 "rosadesaron": "Q10364544",
 "rosemhando": "Q7367866",
 "rosenascimento": "Q10364596",
 "royaltailor": "Q7374899",
+"ruthiefoster": "Q436735",
 "ruththomas": "Q133465730",
 "ryanellis": "Q115895417",
 "ryanstevenson": "Q20858380",
 "sacredwarrior": "Q4356559",
 "sagorcantus": "Q137384390",
 "samanthaebert": "Q132763034",
+"samcooke": "Q295919",
 "samuelljungblahd": "Q5961000",
 "sandipatty": "Q2745548",
 "sangthiembailong": "Q108286098",
 "sarahbeatriz": "Q126564847",
+"sarahreeves": "Q21642939",
 "sarahvantinhnem": "Q108286052",
 "seanfeucht": "Q98185667",
 "sergiosaas": "Q26256243",
@@ -3389,7 +2703,6 @@
 "sinach": "Q17151212",
 "sinceoctober": "Q255638",
 "sionnacinsanta": "Q113856176",
-"sixpencenonethericher": "Q1056973",
 "sixteencities": "Q7533044",
 "skillet": "Q374747",
 "smokienorful": "Q7545995",
@@ -3407,10 +2720,15 @@
 "stevetaylor": "Q3497711",
 "streamofpraise": "Q18659329",
 "stryper": "Q1052564",
+"stuarthamblen": "Q2357896",
+"suedodge": "Q96065661",
 "superzwei": "Q2368115",
 "switchfoot": "Q722232",
 "swoope": "Q17022462",
+"taize": "Q111054",
 "take6": "Q327344",
+"taniapaleologou": "Q61414070",
+"tapsmugadza": "Q19664653",
 "tashacobbs": "Q19667887",
 "taurenwells": "Q28606988",
 "tedashii": "Q7693926",
@@ -3426,10 +2744,10 @@
 "theimperials": "Q7741553",
 "theinsyderz": "Q1803955",
 "thekatinas": "Q7744010",
+"thekingdomchoir": "Q65084473",
 "theletterblack": "Q2661204",
-"themamas": "Q83633398",
 "themessengers": "Q85986351",
-"thepointersisters": "Q1161836",
+"theoakridgeboys": "Q2008427",
 "thesingingnun": "Q235449",
 "thesoulstirrers": "Q466840",
 "thestaplesingers": "Q935884",
@@ -3446,12 +2764,11 @@
 "tourniquet": "Q2141857",
 "toyinsokefunbello": "Q20687449",
 "tramainehawkins": "Q7833128",
-"trav": "Q85626334",
+"travyjoe": "Q96435833",
 "tredinero": "Q139576709",
 "triplee": "Q15452907",
 "twilaparis": "Q457208",
 "twovmparacristo": "Q107503121",
-"tylerperry": "Q686301",
 "tyrant": "Q25409138",
 "underoath": "Q913673",
 "valescamayssa": "Q126541021",
@@ -3459,48 +2776,47 @@
 "veritas": "Q19664601",
 "vssls": "Q141657527",
 "wallyfowler": "Q7963356",
-"wandajackson": "Q235223",
 "warlord": "Q680508",
 "waynewatson": "Q7976758",
-"willyrivera": "Q96966739",
+"worldview": "Q25056728",
 "worshipcentral": "Q8036979",
-"x": "Q1570087",
 "yolandaadams": "Q270869",
 "zachwilliams": "Q27899163"
 },
-"updated": "2026-12-18",
+"updated": "2026-12-24",
 "wiki": {
-"1995": "https://en.wikipedia.org/wiki/1995_(band)",
 "4him": "https://en.wikipedia.org/wiki/4Him",
-"aaronneville": "https://en.wikipedia.org/wiki/Aaron_Neville",
+"aaron": "https://en.wikipedia.org/wiki/AaRON",
 "aaronshust": "https://en.wikipedia.org/wiki/Aaron_Shust",
+"acceptance": "https://en.wikipedia.org/wiki/Acceptance_(band)",
 "albertinawalker": "https://en.wikipedia.org/wiki/Albertina_Walker",
-"aledjones": "https://en.wikipedia.org/wiki/Aled_Jones",
 "alexcampos": "https://en.wikipedia.org/wiki/Alex_Campos",
 "alexjean": "https://en.wikipedia.org/wiki/Alex_Faith",
-"algreen": "https://en.wikipedia.org/wiki/Al_Green",
+"alexzurdo": "https://en.wikipedia.org/wiki/Alex_Zurdo",
 "alinebarros": "https://en.wikipedia.org/wiki/Aline_Barros",
+"alisachilders": "https://en.wikipedia.org/wiki/Alisa_Childers",
 "allstarunited": "https://en.wikipedia.org/wiki/All_Star_United",
 "amandacook": "https://en.wikipedia.org/wiki/Amanda_Lindsey_Cook",
-"amberriley": "https://en.wikipedia.org/wiki/Amber_Riley",
 "amygrant": "https://en.wikipedia.org/wiki/Amy_Grant",
 "anberlin": "https://en.wikipedia.org/wiki/Anberlin",
-"andr3000": "https://en.wikipedia.org/wiki/Andr%C3%A9_3000",
 "andracrouch": "https://en.wikipedia.org/wiki/Andra%C3%A9_Crouch",
 "andrewpeterson": "https://en.wikipedia.org/wiki/Andrew_Peterson_(musician)",
-"andygriffith": "https://en.wikipedia.org/wiki/Andy_Griffith",
+"andygullahorn": "https://en.wikipedia.org/wiki/Andy_Gullahorn",
 "andymineo": "https://en.wikipedia.org/wiki/Andy_Mineo",
+"angel": "https://en.wikipedia.org/wiki/Angel_Studios",
 "anitabryant": "https://en.wikipedia.org/wiki/Anita_Bryant",
 "annewilson": "https://en.wikipedia.org/wiki/Anne_Wilson_(musician)",
 "annieherring": "https://en.wikipedia.org/wiki/Annie_Herring",
 "anthonybrown": "https://en.wikipedia.org/wiki/Anthony_Brown_(gospel_musician)",
 "archnikodimoskabarnos": "https://en.wikipedia.org/wiki/Nikodimos_Kabarnos",
+"ariseworship": "https://en.wikipedia.org/wiki/Arise_Church",
 "arnoldbrud": "https://en.wikipedia.org/wiki/Arnold_B%C3%B8rud",
 "ashesremain": "https://en.wikipedia.org/wiki/Ashes_Remain",
 "audioadrenaline": "https://en.wikipedia.org/wiki/Audio_Adrenaline",
 "audreyassad": "https://en.wikipedia.org/wiki/Audrey_Assad",
 "augustburnsred": "https://en.wikipedia.org/wiki/August_Burns_Red",
 "avalon": "https://en.wikipedia.org/wiki/Avalon_(Finnish_band)",
+"bebeandcecewinans": "https://en.wikipedia.org/wiki/BeBe_%26_CeCe_Winans",
 "bebonorman": "https://en.wikipedia.org/wiki/Bebo_Norman",
 "bernicejohnsonreagon": "https://en.wikipedia.org/wiki/Bernice_Johnson_Reagon",
 "berniceofei": "https://en.wikipedia.org/wiki/Bernice_Offei",
@@ -3513,24 +2829,23 @@
 "bjthomas": "https://en.wikipedia.org/wiki/B._J._Thomas",
 "blessthefall": "https://en.wikipedia.org/wiki/Blessthefall",
 "bloodgood": "https://en.wikipedia.org/wiki/Bloodgood",
-"bobdylan": "https://en.wikipedia.org/wiki/Bob_Dylan",
 "brandonheath": "https://en.wikipedia.org/wiki/Brandon_Heath",
 "brandonlake": "https://en.wikipedia.org/wiki/Brandon_Lake",
 "brentonbrown": "https://en.wikipedia.org/wiki/Brenton_Brown",
 "brianandjennjohnson": "https://en.wikipedia.org/wiki/Brian_%26_Jenn_Johnson",
 "briandoerksen": "https://en.wikipedia.org/wiki/Brian_Doerksen",
+"brookefraser": "https://en.wikipedia.org/wiki/Brooke_Fraser",
 "building429": "https://en.wikipedia.org/wiki/Building_429",
 "cain": "https://en.wikipedia.org/wiki/Cain_(American_band)",
-"candistaton": "https://en.wikipedia.org/wiki/Candi_Staton",
 "capitalkings": "https://en.wikipedia.org/wiki/Capital_Kings",
+"carman": "https://en.wikipedia.org/wiki/Carman_(singer)",
 "carolynfranklin": "https://en.wikipedia.org/wiki/Carolyn_Franklin",
 "cassiane": "https://en.wikipedia.org/wiki/Cassiane",
 "castingcrowns": "https://en.wikipedia.org/wiki/Casting_Crowns",
 "cathedralquartet": "https://en.wikipedia.org/wiki/Cathedral_Quartet",
 "cecewinans": "https://en.wikipedia.org/wiki/CeCe_Winans",
+"ceelogreen": "https://en.wikipedia.org/wiki/CeeLo_Green",
 "cesarebonizzi": "https://en.wikipedia.org/wiki/Cesare_Bonizzi",
-"chantmoore": "https://en.wikipedia.org/wiki/Chant%C3%A9_Moore",
-"charliedaniels": "https://en.wikipedia.org/wiki/Charlie_Daniels",
 "chidinmaekile": "https://en.wikipedia.org/wiki/Chidinma",
 "chondapierce": "https://en.wikipedia.org/wiki/Chonda_Pierce",
 "chrisaugust": "https://en.wikipedia.org/wiki/Chris_August",
@@ -3542,26 +2857,26 @@
 "christiansebastia": "https://en.wikipedia.org/wiki/Christian_Sebastia",
 "christinedclario": "https://en.wikipedia.org/wiki/Christine_D%27Clario",
 "christomlin": "https://en.wikipedia.org/wiki/Chris_Tomlin",
+"christongray": "https://en.wikipedia.org/wiki/Christon_Gray",
 "christopherjpriest": "https://en.wikipedia.org/wiki/Christopher_Priest_(comic_book_writer)",
 "cindymorgan": "https://en.wikipedia.org/wiki/Cindy_Morgan_(singer)",
 "citizens": "https://en.wikipedia.org/wiki/Citizens_(band)",
 "claudejosephjohnson": "https://en.wikipedia.org/wiki/Claude_Joseph_Johnson",
-"cliffrichard": "https://en.wikipedia.org/wiki/Cliff_Richard",
 "codycarnes": "https://en.wikipedia.org/wiki/Cody_Carnes",
 "consumedbyfire": "https://en.wikipedia.org/wiki/Consumed_by_Fire",
 "corpuschristi": "https://en.wikipedia.org/wiki/Corpus_Christi_(band)",
 "corrinnemay": "https://en.wikipedia.org/wiki/Corrinne_May",
 "coryasbury": "https://en.wikipedia.org/wiki/Cory_Asbury",
+"coryhenry": "https://en.wikipedia.org/wiki/Cory_Henry",
 "cristinamel": "https://en.wikipedia.org/wiki/Cristina_Mel",
 "crowder": "https://en.wikipedia.org/wiki/Crowder_(musician)",
 "crystallewis": "https://en.wikipedia.org/wiki/Crystal_Lewis",
 "cynthiaclawson": "https://en.wikipedia.org/wiki/Cynthia_Clawson",
+"dallasholm": "https://en.wikipedia.org/wiki/Dallas_Holm",
 "damares": "https://en.wikipedia.org/wiki/Damares",
 "dantebowe": "https://en.wikipedia.org/wiki/Dante_Bowe",
 "darlenezschech": "https://en.wikipedia.org/wiki/Darlene_Zschech",
 "datruth": "https://en.wikipedia.org/wiki/Da%27_T.R.U.T.H.",
-"daveythamilton": "https://en.wikipedia.org/wiki/Davey_T_Hamilton",
-"davidfoster": "https://en.wikipedia.org/wiki/David_Foster",
 "davidhaas": "https://en.wikipedia.org/wiki/David_Haas",
 "davidquinlan": "https://en.wikipedia.org/wiki/David_Quinlan_(singer)",
 "dayoffire": "https://en.wikipedia.org/wiki/Day_of_Fire",
@@ -3574,10 +2889,12 @@
 "diantedotrono": "https://en.wikipedia.org/wiki/Diante_do_Trono",
 "djoir": "https://en.wikipedia.org/wiki/Djoir",
 "dorisakers": "https://en.wikipedia.org/wiki/Doris_Akers",
+"dottierambo": "https://en.wikipedia.org/wiki/Dottie_Rambo",
 "dustinkensrue": "https://en.wikipedia.org/wiki/Dustin_Kensrue",
 "edwinhawkins": "https://en.wikipedia.org/wiki/Edwin_Hawkins",
 "elderromawilson": "https://en.wikipedia.org/wiki/Elder_Roma_Wilson",
 "elevationworship": "https://en.wikipedia.org/wiki/Elevation_Worship",
+"ellafitzgerald": "https://en.wikipedia.org/wiki/Ella_Fitzgerald",
 "ermafranklin": "https://en.wikipedia.org/wiki/Erma_Franklin",
 "eshonburgundy": "https://en.wikipedia.org/wiki/Eshon_Burgundy",
 "eugenemonroebartlett": "https://en.wikipedia.org/wiki/Eugene_Monroe_Bartlett",
@@ -3595,6 +2912,7 @@
 "funky": "https://en.wikipedia.org/wiki/Funky_(rapper)",
 "gabrielarocha": "https://en.wikipedia.org/wiki/Gabriela_Rocha_(singer)",
 "gaithervocalband": "https://en.wikipedia.org/wiki/Gaither_Vocal_Band",
+"garymcspadden": "https://en.wikipedia.org/wiki/Gary_McSpadden",
 "garyvalenciano": "https://en.wikipedia.org/wiki/Gary_Valenciano",
 "gawvi": "https://en.wikipedia.org/wiki/Gawvi",
 "georgebeverlyshea": "https://en.wikipedia.org/wiki/George_Beverly_Shea",
@@ -3604,14 +2922,11 @@
 "granfristorp": "https://en.wikipedia.org/wiki/G%C3%B6ran_Fristorp",
 "graysonreed": "https://en.wikipedia.org/wiki/Grayson/Reed",
 "greatervision": "https://en.wikipedia.org/wiki/Greater_Vision",
-"gregorycharles": "https://en.wikipedia.org/wiki/Gregory_Charles",
-"gregoryporter": "https://en.wikipedia.org/wiki/Gregory_Porter",
+"gregoryturpin": "https://en.wikipedia.org/wiki/Gr%C3%A9gory_Turpin",
 "group1crew": "https://en.wikipedia.org/wiki/Group_1_Crew",
 "guilhermedes": "https://en.wikipedia.org/wiki/Guilherme_de_S%C3%A1",
-"guypenrod": "https://en.wikipedia.org/wiki/Guy_Penrod",
 "hawknelson": "https://en.wikipedia.org/wiki/Hawk_Nelson",
 "hctorelfather": "https://en.wikipedia.org/wiki/H%C3%A9ctor_el_Father",
-"highvalley": "https://en.wikipedia.org/wiki/High_Valley",
 "hillsongunited": "https://en.wikipedia.org/wiki/Hillsong_United",
 "hillsongworship": "https://en.wikipedia.org/wiki/Hillsong_Worship",
 "hollyn": "https://en.wikipedia.org/wiki/Hollyn",
@@ -3623,6 +2938,7 @@
 "jaakkolytty": "https://en.wikipedia.org/wiki/Jaakko_L%C3%B6ytty",
 "jacivelasquez": "https://en.wikipedia.org/wiki/Jaci_Velasquez",
 "jackiehillperry": "https://en.wikipedia.org/wiki/Jackie_Hill_Perry",
+"jakehess": "https://en.wikipedia.org/wiki/Jake_Hess",
 "jamesblackwood": "https://en.wikipedia.org/wiki/James_Blackwood",
 "jamescleveland": "https://en.wikipedia.org/wiki/James_Cleveland",
 "jamiegrace": "https://en.wikipedia.org/wiki/Jamie_Grace",
@@ -3645,10 +2961,12 @@
 "johntesh": "https://en.wikipedia.org/wiki/John_Tesh",
 "joivanjimnez": "https://en.wikipedia.org/wiki/Joivan_Jim%C3%A9nez",
 "jonathanthulin": "https://en.wikipedia.org/wiki/Andreas_Moss",
+"jonbauer": "https://en.wikipedia.org/wiki/Jon_Bauer",
 "jonforeman": "https://en.wikipedia.org/wiki/Jon_Foreman",
 "jordanfeliz": "https://en.wikipedia.org/wiki/Jordan_Feliz",
-"joshbaldwin": "https://en.wikipedia.org/wiki/Josh_Baldwin",
+"joshgroban": "https://en.wikipedia.org/wiki/Josh_Groban",
 "joyouscelebration": "https://en.wikipedia.org/wiki/Joyous_Celebration",
+"kanyewest": "https://en.wikipedia.org/wiki/Kanye_West",
 "karenclarksheard": "https://en.wikipedia.org/wiki/Karen_Clark_Sheard",
 "karenpeckandnewriver": "https://en.wikipedia.org/wiki/Karen_Peck_and_New_River",
 "karijobe": "https://en.wikipedia.org/wiki/Kari_Jobe",
@@ -3656,16 +2974,15 @@
 "kb": "https://en.wikipedia.org/wiki/KB_(rapper)",
 "keedronbryant": "https://en.wikipedia.org/wiki/Keedron_Bryant",
 "keithandkristyngetty": "https://en.wikipedia.org/wiki/Keith_%26_Kristyn_Getty",
-"kickstarter": "https://en.wikipedia.org/wiki/Kickstarter",
-"kristinchenoweth": "https://en.wikipedia.org/wiki/Kristin_Chenoweth",
+"koochung": "https://en.wikipedia.org/wiki/Koo_Chung",
 "kurtkaiser": "https://en.wikipedia.org/wiki/Kurt_Kaiser",
 "larageorge": "https://en.wikipedia.org/wiki/Lara_George",
 "larrynorman": "https://en.wikipedia.org/wiki/Larry_Norman",
+"laurabretan": "https://en.wikipedia.org/wiki/Laura_Bretan",
 "lauraweberwhite": "https://en.wikipedia.org/wiki/Laura_Weber_White",
 "laurendaigle": "https://en.wikipedia.org/wiki/Lauren_Daigle",
 "leandriajohnson": "https://en.wikipedia.org/wiki/Le%27Andria_Johnson",
 "lecrae": "https://en.wikipedia.org/wiki/Lecrae",
-"lexiallen": "https://en.wikipedia.org/wiki/Lexi_Allen",
 "limoblaze": "https://en.wikipedia.org/wiki/Limoblaze",
 "lincolnbrewster": "https://en.wikipedia.org/wiki/Lincoln_Brewster",
 "lisabevill": "https://en.wikipedia.org/wiki/Lisa_Bevill",
@@ -3677,13 +2994,14 @@
 "manafest": "https://en.wikipedia.org/wiki/Manafest",
 "manimartin": "https://en.wikipedia.org/wiki/Mani_Martin",
 "mannymontes": "https://en.wikipedia.org/wiki/Manny_Montes",
-"maraluisapiraquive": "https://en.wikipedia.org/wiki/Mar%C3%ADa_Luisa_Piraquive",
+"marcmartel": "https://en.wikipedia.org/wiki/Marc_Martel",
 "marcobarrientos": "https://en.wikipedia.org/wiki/Marco_Barrientos",
 "marcosvidal": "https://en.wikipedia.org/wiki/Marcos_Vidal",
 "marcoswitt": "https://en.wikipedia.org/wiki/Marcos_Witt",
 "mariekeyrouz": "https://en.wikipedia.org/wiki/Marie_Keyrouz",
 "marionwilliams": "https://en.wikipedia.org/wiki/Marion_Williams",
-"matkearney": "https://en.wikipedia.org/wiki/Mat_Kearney",
+"markhall": "https://en.wikipedia.org/wiki/Mark_Hall_(musician)",
+"maryannejgeorge": "https://en.wikipedia.org/wiki/Maryanne_J._George",
 "matthewwest": "https://en.wikipedia.org/wiki/Matthew_West",
 "mattmaher": "https://en.wikipedia.org/wiki/Matt_Maher",
 "mattosnascimento": "https://en.wikipedia.org/wiki/Mattos_Nascimento",
@@ -3691,22 +3009,23 @@
 "mattthiessen": "https://en.wikipedia.org/wiki/Matt_Thiessen",
 "mavisstaples": "https://en.wikipedia.org/wiki/Mavis_Staples",
 "maxinebrown": "https://en.wikipedia.org/wiki/Maxine_Brown_(soul_singer)",
-"melbamoore": "https://en.wikipedia.org/wiki/Melba_Moore",
+"maxmcnown": "https://en.wikipedia.org/wiki/Max_McNown",
+"memphismayfire": "https://en.wikipedia.org/wiki/Memphis_May_Fire",
 "mercychinwoblessed": "https://en.wikipedia.org/wiki/Mercy_Chinwo",
 "mercyme": "https://en.wikipedia.org/wiki/MercyMe",
 "michaelboggs": "https://en.wikipedia.org/wiki/Michael_Boggs_(musician)",
 "michaelcard": "https://en.wikipedia.org/wiki/Michael_Card",
 "michaelomartian": "https://en.wikipedia.org/wiki/Michael_Omartian",
 "michaelwsmith": "https://en.wikipedia.org/wiki/Michael_W._Smith",
+"milescaton": "https://en.wikipedia.org/wiki/Miles_Caton",
 "missdominique": "https://en.wikipedia.org/wiki/Miss_Dominique",
-"mollykatekestner": "https://en.wikipedia.org/wiki/Molly_Kate_Kestner",
+"missmayi": "https://en.wikipedia.org/wiki/Miss_May_I",
 "montellfish": "https://en.wikipedia.org/wiki/Montell_Fish",
 "mosaicmsc": "https://en.wikipedia.org/wiki/Mosaic_MSC",
 "mosembiye": "https://en.wikipedia.org/wiki/Moise_Mbiye",
 "mosielister": "https://en.wikipedia.org/wiki/Mosie_Lister",
 "mutemath": "https://en.wikipedia.org/wiki/Mutemath",
 "naomiraine": "https://en.wikipedia.org/wiki/Naomi_Raine",
-"nashvilletributeband": "https://en.wikipedia.org/wiki/Nashville_Tribute_Band",
 "nataliegrant": "https://en.wikipedia.org/wiki/Natalie_Grant",
 "nealmorse": "https://en.wikipedia.org/wiki/Neal_Morse",
 "needtobreathe": "https://en.wikipedia.org/wiki/Needtobreathe",
@@ -3718,8 +3037,11 @@
 "nosa": "https://en.wikipedia.org/wiki/Nosa_(musician)",
 "nveasoares": "https://en.wikipedia.org/wiki/N%C3%ADvea_Soares",
 "ohemaamercy": "https://en.wikipedia.org/wiki/Ohemaa_Mercy",
+"oletaadams": "https://en.wikipedia.org/wiki/Oleta_Adams",
 "patbarrett": "https://en.wikipedia.org/wiki/Pat_Barrett_(musician)",
+"pattilabelle": "https://en.wikipedia.org/wiki/Patti_LaBelle",
 "paulbaloche": "https://en.wikipedia.org/wiki/Paul_Baloche",
+"pedrothelion": "https://en.wikipedia.org/wiki/Pedro_the_Lion",
 "perlla": "https://en.wikipedia.org/wiki/Perlla",
 "petra": "https://en.wikipedia.org/wiki/Petra_(band)",
 "philippahanna": "https://en.wikipedia.org/wiki/Philippa_Hanna",
@@ -3728,26 +3050,29 @@
 "plumb": "https://en.wikipedia.org/wiki/Plumb_(singer)",
 "pod": "https://en.wikipedia.org/wiki/P.O.D.",
 "pointofgrace": "https://en.wikipedia.org/wiki/Point_of_Grace",
-"randytravis": "https://en.wikipedia.org/wiki/Randy_Travis",
-"raydalton": "https://en.wikipedia.org/wiki/Ray_Dalton",
-"rebamcentire": "https://en.wikipedia.org/wiki/Reba_McEntire",
+"raycharles": "https://en.wikipedia.org/wiki/Ray_Charles",
 "reconcile": "https://en.wikipedia.org/wiki/Reconcile_(rapper)",
+"red": "https://en.wikipedia.org/wiki/Red_(band)",
 "redimi2": "https://en.wikipedia.org/wiki/Redimi2",
 "relientk": "https://en.wikipedia.org/wiki/Relient_K",
+"rexcarroll": "https://en.wikipedia.org/wiki/Rex_Carroll",
 "rhodascott": "https://en.wikipedia.org/wiki/Rhoda_Scott",
 "richmullins": "https://en.wikipedia.org/wiki/Rich_Mullins",
-"rickyskaggs": "https://en.wikipedia.org/wiki/Ricky_Skaggs",
 "riversandrobots": "https://en.wikipedia.org/wiki/Rivers_%26_Robots",
+"rocketsummer": "https://en.wikipedia.org/wiki/The_Rocket_Summer",
 "rodolfoabrantes": "https://en.wikipedia.org/wiki/Rodolfo_Abrantes",
 "ronkenoly": "https://en.wikipedia.org/wiki/Ron_Kenoly",
 "rosadesaron": "https://en.wikipedia.org/wiki/Rosa_de_Saron",
 "rosemhando": "https://en.wikipedia.org/wiki/Rose_Mhando",
 "royaltailor": "https://en.wikipedia.org/wiki/Royal_Tailor",
+"ruthiefoster": "https://en.wikipedia.org/wiki/Ruthie_Foster",
 "ryanellis": "https://en.wikipedia.org/wiki/Ryan_Ellis_(singer)",
 "ryanstevenson": "https://en.wikipedia.org/wiki/Ryan_Stevenson_(singer)",
 "sacredwarrior": "https://en.wikipedia.org/wiki/Sacred_Warrior",
 "samanthaebert": "https://en.wikipedia.org/wiki/Samantha_Ebert",
+"samcooke": "https://en.wikipedia.org/wiki/Sam_Cooke",
 "sandipatty": "https://en.wikipedia.org/wiki/Sandi_Patty",
+"sarahreeves": "https://en.wikipedia.org/wiki/Sarah_Reeves",
 "seanfeucht": "https://en.wikipedia.org/wiki/Sean_Feucht",
 "sethmosley": "https://en.wikipedia.org/wiki/Seth_Mosley",
 "shaneandshane": "https://en.wikipedia.org/wiki/Shane_%26_Shane",
@@ -3757,7 +3082,6 @@
 "sidewalkprophets": "https://en.wikipedia.org/wiki/Sidewalk_Prophets",
 "sinach": "https://en.wikipedia.org/wiki/Sinach",
 "sinceoctober": "https://en.wikipedia.org/wiki/Since_October",
-"sixpencenonethericher": "https://en.wikipedia.org/wiki/Sixpence_None_the_Richer",
 "sixteencities": "https://en.wikipedia.org/wiki/Sixteen_Cities",
 "skillet": "https://en.wikipedia.org/wiki/Skillet_(band)",
 "smokienorful": "https://en.wikipedia.org/wiki/Smokie_Norful",
@@ -3773,9 +3097,13 @@
 "stevenmalcolm": "https://en.wikipedia.org/wiki/Steven_Malcolm",
 "stevetaylor": "https://en.wikipedia.org/wiki/Steve_Taylor",
 "stryper": "https://en.wikipedia.org/wiki/Stryper",
+"stuarthamblen": "https://en.wikipedia.org/wiki/Stuart_Hamblen",
+"suedodge": "https://en.wikipedia.org/wiki/Sue_Dodge",
 "switchfoot": "https://en.wikipedia.org/wiki/Switchfoot",
 "swoope": "https://en.wikipedia.org/wiki/Swoope",
+"taize": "https://en.wikipedia.org/wiki/Taiz%C3%A9_Community",
 "take6": "https://en.wikipedia.org/wiki/Take_6",
+"tapsmugadza": "https://en.wikipedia.org/wiki/Taps_Mugadza",
 "tashacobbs": "https://en.wikipedia.org/wiki/Tasha_Cobbs_Leonard",
 "taurenwells": "https://en.wikipedia.org/wiki/Tauren_Wells",
 "tedashii": "https://en.wikipedia.org/wiki/Tedashii",
@@ -3788,9 +3116,9 @@
 "theimperials": "https://en.wikipedia.org/wiki/The_Imperials",
 "theinsyderz": "https://en.wikipedia.org/wiki/The_Insyderz",
 "thekatinas": "https://en.wikipedia.org/wiki/The_Katinas",
+"thekingdomchoir": "https://en.wikipedia.org/wiki/The_Kingdom_Choir",
 "theletterblack": "https://en.wikipedia.org/wiki/The_Letter_Black",
-"themamas": "https://en.wikipedia.org/wiki/The_Mamas",
-"thepointersisters": "https://en.wikipedia.org/wiki/The_Pointer_Sisters",
+"theoakridgeboys": "https://en.wikipedia.org/wiki/The_Oak_Ridge_Boys",
 "thesingingnun": "https://en.wikipedia.org/wiki/The_Singing_Nun",
 "thesoulstirrers": "https://en.wikipedia.org/wiki/The_Soul_Stirrers",
 "thestaplesingers": "https://en.wikipedia.org/wiki/The_Staple_Singers",
@@ -3803,19 +3131,16 @@
 "tourniquet": "https://en.wikipedia.org/wiki/Tourniquet_(band)",
 "toyinsokefunbello": "https://en.wikipedia.org/wiki/TY_Bello",
 "tramainehawkins": "https://en.wikipedia.org/wiki/Tramaine_Hawkins",
-"trav": "https://en.wikipedia.org/wiki/Trav_(musician)",
 "triplee": "https://en.wikipedia.org/wiki/Trip_Lee",
 "twilaparis": "https://en.wikipedia.org/wiki/Twila_Paris",
 "twovmparacristo": "https://en.wikipedia.org/wiki/TwoVm_Para_Cristo",
-"tylerperry": "https://en.wikipedia.org/wiki/Tyler_Perry",
 "underoath": "https://en.wikipedia.org/wiki/Underoath",
 "veritas": "https://en.wikipedia.org/wiki/Veritas_(band)",
 "wallyfowler": "https://en.wikipedia.org/wiki/Wally_Fowler",
-"wandajackson": "https://en.wikipedia.org/wiki/Wanda_Jackson",
 "warlord": "https://en.wikipedia.org/wiki/Warlord_(California_band)",
 "waynewatson": "https://en.wikipedia.org/wiki/Wayne_Watson",
+"worldview": "https://en.wikipedia.org/wiki/Worldview_(band)",
 "worshipcentral": "https://en.wikipedia.org/wiki/Worship_Central",
-"x": "https://en.wikipedia.org/wiki/X_(American_band)",
 "yolandaadams": "https://en.wikipedia.org/wiki/Yolanda_Adams",
 "zachwilliams": "https://en.wikipedia.org/wiki/Zach_Williams_(musician)"
 }
