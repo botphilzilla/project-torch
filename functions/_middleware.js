@@ -80,7 +80,12 @@ async function build({ request, env }) {
 export async function onRequest(ctx) {
   const { request, env, next } = ctx;
   const url = new URL(request.url);
-  if (url.hostname !== HOST) return next();  // torchcharts.com, www and pages.dev: unchanged
+  // Cloudflare Access checks Pages custom domains against the project's pages.dev app too, so review.torchcharts.com
+  // only opens once torchcharts.pages.dev is out of the Access app (Dec 24). The bare pages.dev address is closed here
+  // instead: it always sends people to torchcharts.com, which keeps its Access beta gate.
+  if (url.hostname === "torchcharts.pages.dev")
+    return new Response(null, { status: 302, headers: { location: "https://torchcharts.com" + url.pathname + url.search, "cache-control": "no-store", "x-robots-tag": "noindex, nofollow" } });
+  if (url.hostname !== HOST) return next();  // torchcharts.com, www and preview addresses: unchanged
   const secret = env.REVIEW_PASS;
   if (!secret) return new Response("Reviewer access is closed.", { status: 404, headers: { "x-robots-tag": "noindex, nofollow" } });
 
