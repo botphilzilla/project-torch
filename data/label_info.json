@@ -394,6 +394,9 @@
 "dc": "1794668",
 "t": "2026-12-21"
 },
+"blessed-music-ministries": {
+"t": "2026-12-24"
+},
 "blind-thief-recordings": {
 "dc": "1488306",
 "t": "2026-12-21"
@@ -668,6 +671,10 @@
 "t": "2026-12-21",
 "ws": "http://www.columbiarecords.com"
 },
+"columbia-legacy": {
+"dc": "535950",
+"t": "2026-12-24"
+},
 "come-and-live": {
 "t": "2026-12-22"
 },
@@ -840,6 +847,9 @@
 "dc": "1795870",
 "mb": "2fe10328-bcfe-460d-a776-32a05e69c3b8",
 "t": "2026-12-21"
+},
+"die-happy-records": {
+"t": "2026-12-24"
 },
 "dlw-music-group": {
 "t": "2026-12-21"
@@ -2280,6 +2290,9 @@
 "nf-real-music-ii": {
 "t": "2026-12-21"
 },
+"none": {
+"t": "2026-12-24"
+},
 "nrt-music": {
 "t": "2026-12-21"
 },
@@ -2675,6 +2688,11 @@
 "revolutionaries": {
 "mb": "0a38daa1-3c72-44c2-bd67-b2e560a99853",
 "t": "2026-12-21"
+},
+"reyvol-records": {
+"dc": "1476267",
+"t": "2026-12-24",
+"ws": "http://www.reyvolrecords.com"
 },
 "rhema-productions": {
 "t": "2026-12-21"
