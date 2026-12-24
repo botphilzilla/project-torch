@@ -1172,6 +1172,9 @@
 "t": "2026-12-19",
 "ws": "http://www.columbiarecords.com"
 },
+"columbia-legacy": {
+"t": "2026-12-24"
+},
 "come-and-live": {
 "t": "2026-12-22"
 },
@@ -1435,6 +1438,9 @@
 },
 "die-daily": {
 "t": "2026-12-19"
+},
+"die-happy-records": {
+"t": "2026-12-24"
 },
 "digitone-music-group": {
 "t": "2026-12-19"
@@ -3479,6 +3485,9 @@
 "noel-tricia-richards-music": {
 "t": "2026-12-19"
 },
+"none": {
+"t": "2026-12-24"
+},
 "northern-lights-records": {
 "t": "2026-12-19"
 },
@@ -4015,6 +4024,12 @@
 },
 "revolutionaries": {
 "t": "2026-12-19"
+},
+"reyvol-records": {
+"lo": "",
+"q": "Q21482847",
+"t": "2026-12-24",
+"ws": "http://www.reyvolrecords.com"
 },
 "rhema-productions": {
 "t": "2026-12-19"

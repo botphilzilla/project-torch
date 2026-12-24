@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-23",
+ "asof": "2026-12-24",
  "dead": [
   {
    "show": "cooper-stuff",
@@ -99,27 +99,15 @@
    "why": "same feed as a curated show"
   },
   {
-   "id": "545010",
-   "t": "Ruslan KD Podcast",
-   "au": "Ruslan KD",
+   "id": "911084",
+   "t": "Ask NT Wright Anything",
+   "au": "Premier Unbelievable",
    "why": "same feed as a curated show"
   },
   {
    "id": "420579",
    "t": "Unbelievable?",
    "au": "Premier Unbelievable?",
-   "why": "same feed as a curated show"
-  },
-  {
-   "id": "745325",
-   "t": "The RELEVANT Podcast",
-   "au": "RELEVANT Magazine",
-   "why": "same feed as a curated show"
-  },
-  {
-   "id": "6620461",
-   "t": "The Sean McDowell Show",
-   "au": "The Sean McDowell Show",
    "why": "same feed as a curated show"
   }
  ],
