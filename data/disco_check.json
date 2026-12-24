@@ -74,6 +74,11 @@
    "known_label_share": 0.38,
    "videos": 20
   },
+  "mikekalambay": {
+   "releases": 25,
+   "known_label_share": 0.8,
+   "videos": 15
+  },
   "moglitheiceburg": {
    "releases": 43,
    "known_label_share": 1.0,
@@ -110,5 +115,5 @@
    "videos": 42
   }
  },
- "checked": 1945
+ "checked": 1963
 }
