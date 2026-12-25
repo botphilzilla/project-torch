@@ -105,6 +105,9 @@
 "9400609-records-dk": {
 "t": "2026-12-21"
 },
+"9am-music": {
+"t": "2026-12-25"
+},
 "a-new-heaven-and-a-new-earth-the-fuel-music": {
 "t": "2026-12-21"
 },
@@ -518,6 +521,9 @@
 "building-429-exclusively": {
 "t": "2026-12-21"
 },
+"cales-louima-ministerio": {
+"t": "2026-12-25"
+},
 "caliber-recordings": {
 "t": "2026-12-21"
 },
@@ -784,6 +790,9 @@
 "dc": "83989",
 "t": "2026-12-21",
 "ws": "http://www.davidmedia.se"
+},
+"davidic-minstrels": {
+"t": "2026-12-25"
 },
 "daywind-records": {
 "dc": "338570",
@@ -1362,6 +1371,9 @@
 },
 "t": "2026-12-21"
 },
+"hairy-people-records": {
+"t": "2026-12-25"
+},
 "happy-hippo": {
 "dc": "561465",
 "t": "2026-12-21"
@@ -1697,6 +1709,9 @@
 "jmp-792417": {
 "t": "2026-12-21"
 },
+"jmusic-global-group": {
+"t": "2026-12-25"
+},
 "johnson-road": {
 "t": "2026-12-22"
 },
@@ -1718,6 +1733,16 @@
 },
 "julissa-ministries": {
 "t": "2026-12-21"
+},
+"just-music": {
+"mb": "871ed926-1aa1-4c26-88ba-590eb33712c4",
+"so": {
+"ig": "wejustmusic",
+"sc": "wejustmusic",
+"x": "JUSTMUSIC_ENT"
+},
+"t": "2026-12-25",
+"ws": "http://www.wejustmusic.com"
 },
 "kairos-house": {
 "t": "2026-12-21"
@@ -1986,6 +2011,9 @@
 },
 "t": "2026-12-21"
 },
+"media-rajawali-indonesia": {
+"t": "2026-12-25"
+},
 "meis-music-group": {
 "dc": "740128",
 "t": "2026-12-21",
@@ -2039,6 +2067,9 @@
 "dc": "4783517",
 "t": "2026-12-21"
 },
+"minstrel-records": {
+"t": "2026-12-25"
+},
 "mipromo": {
 "t": "2026-12-21"
 },
@@ -2084,6 +2115,9 @@
 },
 "t": "2026-12-21",
 "ws": "http://www.mnrk.com/"
+},
+"momentum-creations": {
+"t": "2026-12-25"
 },
 "mono-vs-stereo": {
 "dc": "73045",
@@ -2322,6 +2356,9 @@
 },
 "off-the-shelf-comps": {
 "t": "2026-12-21"
+},
+"official-bella-kombo": {
+"t": "2026-12-25"
 },
 "offtherecords": {
 "dc": "223068",
@@ -2636,6 +2673,9 @@
 },
 "reino-digital": {
 "t": "2026-12-21"
+},
+"rescate-rock": {
+"t": "2026-12-25"
 },
 "residence-music": {
 "t": "2026-12-21"
@@ -3014,6 +3054,20 @@
 "skypierce-entertainment": {
 "t": "2026-12-21"
 },
+"smartpunk-records": {
+"dc": "926171",
+"lc": [
+"https://smartpunk.com/cdn/shop/files/LOGO_f301c095-7755-41d0-8081-00b330a48114.png?v=1767039428&width=500"
+],
+"so": {
+"fb": "Smartpunk",
+"ig": "smartpunkrecords",
+"x": "smartpunk",
+"yt": "user/smartpunklive"
+},
+"t": "2026-12-25",
+"ws": "https://www.smartpunkshop.com"
+},
 "sme-strategic-marketing-group": {
 "t": "2026-12-21"
 },
@@ -3025,6 +3079,10 @@
 ],
 "t": "2026-12-21",
 "ws": "https://snafurecords.com/"
+},
+"soldier-sound-records": {
+"dc": "1469838",
+"t": "2026-12-25"
 },
 "solid-rock": {
 "t": "2026-12-21"
@@ -3058,6 +3116,9 @@
 "songdew": {
 "dc": "2091388",
 "t": "2026-12-21"
+},
+"sonicology": {
+"t": "2026-12-25"
 },
 "sonlite-records": {
 "t": "2026-12-21"
@@ -3132,6 +3193,18 @@
 },
 "t": "2026-12-21",
 "ws": "http://www.sparrowrecords.com"
+},
+"spinefarm": {
+"dc": "38986",
+"mb": "f82bd568-e4b3-4609-ab68-484b59b220d5",
+"so": {
+"fb": "spinefarm",
+"ig": "spinefarmrecords",
+"x": "Spinefarm",
+"yt": "channel/UCqjtD7Ec9tSThagnyhLBsQA"
+},
+"t": "2026-12-25",
+"ws": "https://www.spinefarmrecords.com/"
 },
 "spirit-music": {
 "t": "2026-12-21"
@@ -3209,6 +3282,20 @@
 },
 "style-n-love": {
 "t": "2026-12-21"
+},
+"sumerian-records": {
+"dc": "97958",
+"mb": "153dc9d0-5ea8-4758-b08b-3f5a489373c9",
+"so": {
+"bc": "sumerianrecords",
+"fb": "SumerianRecords",
+"ig": "sumerianrecords",
+"sc": "sumerianrecords",
+"x": "SumerianRecords",
+"yt": "user/SumerianRecords"
+},
+"t": "2026-12-25",
+"ws": "http://www.sumerianrecords.com/"
 },
 "summer-beats-music": {
 "t": "2026-12-21"
@@ -3704,6 +3791,10 @@
 },
 "wm-canada": {
 "t": "2026-12-21"
+},
+"wm-spain": {
+"dc": "644103",
+"t": "2026-12-25"
 },
 "word-entertainment": {
 "dc": "31119",
