@@ -6003,18 +6003,6 @@
 "y": 2025
 }
 ],
-"Bodie": [
-{
-"by": "",
-"c": "Producer of the Year",
-"r": "nom",
-"ro": "producer",
-"s": "Dove Award",
-"u": "https://en.wikipedia.org/wiki/57th_GMA_Dove_Awards",
-"w": "",
-"y": 2026
-}
-],
 "BoogzDaBeast": [
 {
 "by": "Steven Malcolm",
@@ -6218,7 +6206,7 @@
 "Brandon Lake": [
 {
 "by": "",
-"c": "Songwriter of the Year (Non-Artist)",
+"c": "Songwriter of the Year (Artist)",
 "r": "win",
 "ro": "writer",
 "s": "Dove Award",
@@ -8768,7 +8756,7 @@
 "Chandler Moore": [
 {
 "by": "",
-"c": "Songwriter of the Year (Non-Artist)",
+"c": "Songwriter of the Year (Artist)",
 "r": "nom",
 "ro": "writer",
 "s": "Dove Award",
@@ -9248,7 +9236,7 @@
 "Chris Brown": [
 {
 "by": "",
-"c": "Songwriter of the Year (Non-Artist)",
+"c": "Songwriter of the Year (Artist)",
 "r": "nom",
 "ro": "writer",
 "s": "Dove Award",
@@ -16679,16 +16667,6 @@
 ],
 "Emerson Day": [
 {
-"by": "",
-"c": "Producer of the Year",
-"r": "nom",
-"ro": "producer",
-"s": "Dove Award",
-"u": "https://en.wikipedia.org/wiki/57th_GMA_Dove_Awards",
-"w": "",
-"y": 2026
-},
-{
 "by": "Emerson Day",
 "c": "Rock/Contemporary Recorded Song of the Year",
 "r": "nom",
@@ -21500,16 +21478,6 @@
 }
 ],
 "Jamie MacDonald": [
-{
-"by": "",
-"c": "Producer of the Year",
-"r": "win",
-"ro": "producer",
-"s": "Dove Award",
-"u": "https://en.wikipedia.org/wiki/57th_GMA_Dove_Awards",
-"w": "",
-"y": 2026
-},
 {
 "by": "Jamie MacDonald",
 "c": "Pop/Contemporary Recorded Song of the Year",
@@ -29268,7 +29236,7 @@
 "Josiah Queen": [
 {
 "by": "",
-"c": "Songwriter of the Year (Non-Artist)",
+"c": "Songwriter of the Year (Artist)",
 "r": "nom",
 "ro": "writer",
 "s": "Dove Award",
@@ -36797,16 +36765,6 @@
 ],
 "Megan Woods": [
 {
-"by": "",
-"c": "Producer of the Year",
-"r": "nom",
-"ro": "producer",
-"s": "Dove Award",
-"u": "https://en.wikipedia.org/wiki/57th_GMA_Dove_Awards",
-"w": "",
-"y": 2026
-},
-{
 "by": "Megan Woods",
 "c": "Song of the Year",
 "r": "nom",
@@ -40928,7 +40886,7 @@
 "Phil Wickham": [
 {
 "by": "",
-"c": "Songwriter of the Year (Non-Artist)",
+"c": "Songwriter of the Year (Artist)",
 "r": "nom",
 "ro": "writer",
 "s": "Dove Award",
@@ -43527,18 +43485,6 @@
 "u": "https://en.wikipedia.org/wiki/54th_GMA_Dove_Awards",
 "w": "Believe Again",
 "y": 2023
-}
-],
-"SEU Worship": [
-{
-"by": "",
-"c": "Producer of the Year",
-"r": "nom",
-"ro": "producer",
-"s": "Dove Award",
-"u": "https://en.wikipedia.org/wiki/57th_GMA_Dove_Awards",
-"w": "",
-"y": 2026
 }
 ],
 "SHOUT! MP Brio": [

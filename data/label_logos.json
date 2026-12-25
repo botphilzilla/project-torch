@@ -2207,6 +2207,9 @@
 "habrok-music": {
 "t": "2026-12-19"
 },
+"hairy-people-records": {
+"t": "2026-12-25"
+},
 "halo-studios": {
 "t": "2026-12-21"
 },
@@ -2662,6 +2665,12 @@
 },
 "july-records": {
 "t": "2026-12-19"
+},
+"just-music": {
+"lo": "",
+"q": "Q16172285",
+"t": "2026-12-25",
+"ws": "http://www.wejustmusic.com"
 },
 "jwm-productions": {
 "t": "2026-12-19"
@@ -4442,6 +4451,9 @@
 "small-step-records": {
 "t": "2026-12-21"
 },
+"smartpunk-records": {
+"t": "2026-12-25"
+},
 "sme-strategic-marketing-group": {
 "t": "2026-12-19"
 },
@@ -4501,6 +4513,9 @@
 "q": "Q1616700",
 "t": "2026-12-19",
 "ws": ""
+},
+"sonicology": {
+"t": "2026-12-25"
 },
 "sonlite-records": {
 "t": "2026-12-19"
@@ -4606,6 +4621,12 @@
 },
 "spilt-milk-da-label": {
 "t": "2026-12-19"
+},
+"spinefarm": {
+"lo": "",
+"q": "Q1124153",
+"t": "2026-12-25",
+"ws": "https://www.spinefarmrecords.com/"
 },
 "spinning-brain-records": {
 "t": "2026-12-19"
@@ -4714,6 +4735,12 @@
 },
 "suite-dreams": {
 "t": "2026-12-19"
+},
+"sumerian-records": {
+"lo": "",
+"q": "Q2117925",
+"t": "2026-12-25",
+"ws": "http://www.sumerianrecords.com/"
 },
 "summer-beats-music": {
 "t": "2026-12-19"
