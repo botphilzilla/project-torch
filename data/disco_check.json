@@ -1,22 +1,6 @@
 {
  "t": "2026-12-25",
- "mixed": {
-  "sainthoodreps": {
-   "kept": 1,
-   "dropped": 9,
-   "dropped_titles": [
-    "Dull Bliss",
-    "Surfer",
-    "Dizzy",
-    "Blue Nothing",
-    "10000 Ways",
-    "Wreck",
-    "Burning Sheep",
-    "Headswell",
-    "Split Single"
-   ]
-  }
- },
+ "mixed": {},
  "off": {},
  "repinned": {},
  "channel_review": {
@@ -131,5 +115,5 @@
    "videos": 42
   }
  },
- "checked": 1969
+ "checked": 1968
 }
