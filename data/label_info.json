@@ -592,6 +592,22 @@
 "dc": "1770941",
 "t": "2026-12-21"
 },
+"central-gospel-music": {
+"dc": "96853",
+"lc": [
+"https://www.centralgospelmusic.com.br/imagens/logo-2021.png",
+"https://www.centralgospelmusic.com.br/imagens/favicon/apple-touch-icon.png",
+"https://www.centralgospelmusic.com.br/imagens/shareFacebook.jpg"
+],
+"so": {
+"fb": "centralgospelmusic",
+"ig": "cgospelmusic",
+"x": "cgospelmusic",
+"yt": "user/CGospelMusic"
+},
+"t": "2026-12-27",
+"ws": "http://centralgospelmusic.com.br"
+},
 "centricity-music": {
 "dc": "128222",
 "mb": "f9f787ab-ade9-4082-9a0a-1e24de60b517",
@@ -2523,6 +2539,19 @@
 "dc": "2412574",
 "t": "2026-12-21"
 },
+"pure-noise-records": {
+"dc": "316973",
+"mb": "f4a82a7e-0a61-449f-a673-eebd774f82df",
+"so": {
+"bc": "purenoise",
+"fb": "purenoiserecords",
+"ig": "purenoiserecs",
+"x": "purenoiserecs",
+"yt": "channel/UCC7ElkFVK3m03gEMfaq6Ung"
+},
+"t": "2026-12-27",
+"ws": "http://www.purenoise.net"
+},
 "radar-records": {
 "dc": "184057",
 "mb": "3ee49dca-6b54-4c7b-976f-e31e6f691673",
@@ -3808,6 +3837,12 @@
 },
 "word-music-publishing-word": {
 "t": "2026-12-21"
+},
+"word-records": {
+"dc": "106394",
+"mb": "187cb435-7319-46f4-8218-1ee3affbc49e",
+"t": "2026-12-27",
+"ws": "https://www.wordentertainment.com/"
 },
 "worship-for-change": {
 "t": "2026-12-21"
