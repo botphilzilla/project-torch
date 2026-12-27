@@ -99,8 +99,8 @@ def main():
     if ytpause.RSS:
         # Without RSS every look at a church's uploads costs a quota unit, so a church is looked at only when due:
         # around the times it has streamed before (from history.json, same weekday, from 40 minutes before to an
-        # hour after, every half hour), and otherwise once a day (every 6 hours on Sundays for churches with no
-        # history yet). Streams already found (live or scheduled) are still checked every run through videos.list,
+        # hour after, every half hour), and otherwise once a day (on Sundays every 3 hours in the morning, then every
+        # 6, for churches with no Sunday history yet). Streams already found (live or scheduled) are still checked every run through videos.list,
         # so a LIVE badge is never left on after a stream ends.
         slots = {}
         for h in hist.values():
@@ -121,8 +121,8 @@ def main():
             near = any(wd == pt.weekday() and -40 <= nm - m <= 60 for wd, m in slots.get(k, ()))
             if near:
                 return since(k) >= 25
-            if k not in slots and pt.weekday() == 6:
-                return since(k) >= 360
+            if pt.weekday() == 6 and not any(wd == 6 for wd, m in slots.get(k, ())):
+                return since(k) >= (180 if pt.hour < 13 else 360)  # no Sunday stream seen yet: look more often
             return since(k) >= 24 * 60
         ch = {k: c for k, c in ch.items() if due(k)}
     with ThreadPoolExecutor(12) as ex:
@@ -130,6 +130,9 @@ def main():
     for k, ids in found.items():
         if ids is not None:
             chk[k] = stamp
+    failed = sum(ids is None for ids in found.values())
+    if failed:
+        print(f"church live: {failed} of {len(found)} upload lists not answered (quota or network)")
     found = {k: ids or [] for k, ids in found.items()}
     (d / "check.json").write_text(json.dumps(chk, sort_keys=True, indent=0), encoding="utf-8")
     todo = []
