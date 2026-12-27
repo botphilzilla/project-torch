@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-26",
+ "asof": "2026-12-27",
  "dead": [
   {
    "show": "cooper-stuff",
@@ -93,27 +93,27 @@
    "why": "same feed as a curated show"
   },
   {
-   "id": "520167",
-   "t": "The Bible Recap",
-   "au": "Tara-Leigh Cobble",
-   "why": "same feed as a curated show"
-  },
-  {
    "id": "3652447",
    "t": "Josh Monday Christian and Conspiracy Podcast",
    "au": "Josh Monday",
    "why": "same feed as a curated show"
   },
   {
-   "id": "6620461",
-   "t": "The Sean McDowell Show",
-   "au": "The Sean McDowell Show",
+   "id": "520167",
+   "t": "The Bible Recap",
+   "au": "Tara-Leigh Cobble",
    "why": "same feed as a curated show"
   },
   {
-   "id": "6565443",
-   "t": "Girls Gone Bible",
-   "au": "Girls Gone Bible",
+   "id": "911084",
+   "t": "Ask NT Wright Anything",
+   "au": "Premier Unbelievable",
+   "why": "same feed as a curated show"
+  },
+  {
+   "id": "6620461",
+   "t": "The Sean McDowell Show",
+   "au": "The Sean McDowell Show",
    "why": "same feed as a curated show"
   }
  ],

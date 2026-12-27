@@ -49258,106 +49258,6 @@
 "y": 2009
 },
 {
-"c": "Sportsman of the Year [ 6 ]",
-"n": "LeBron James",
-"r": "win",
-"t": "LeBron James",
-"u": "https://en.wikipedia.org/wiki/BET_Awards_2009",
-"w": "",
-"x": 1,
-"y": 2009
-},
-{
-"c": "Sportsman of the Year [ 6 ]",
-"n": "Kobe Bryant",
-"r": "nom",
-"t": "Kobe Bryant",
-"u": "https://en.wikipedia.org/wiki/BET_Awards_2009",
-"w": "",
-"x": 1,
-"y": 2009
-},
-{
-"c": "Sportsman of the Year [ 6 ]",
-"n": "Reggie Bush",
-"r": "nom",
-"t": "Reggie Bush",
-"u": "https://en.wikipedia.org/wiki/BET_Awards_2009",
-"w": "",
-"x": 1,
-"y": 2009
-},
-{
-"c": "Sportsman of the Year [ 6 ]",
-"n": "Dwyane Wade",
-"r": "nom",
-"t": "Dwyane Wade",
-"u": "https://en.wikipedia.org/wiki/BET_Awards_2009",
-"w": "",
-"x": 1,
-"y": 2009
-},
-{
-"c": "Sportsman of the Year [ 6 ]",
-"n": "Tiger Woods",
-"r": "nom",
-"t": "Tiger Woods",
-"u": "https://en.wikipedia.org/wiki/BET_Awards_2009",
-"w": "",
-"x": 1,
-"y": 2009
-},
-{
-"c": "Sportswoman of the Year [ 6 ]",
-"n": "Serena Williams",
-"r": "win",
-"t": "Serena Williams",
-"u": "https://en.wikipedia.org/wiki/BET_Awards_2009",
-"w": "",
-"x": 1,
-"y": 2009
-},
-{
-"c": "Sportswoman of the Year [ 6 ]",
-"n": "Tamika Catchings",
-"r": "nom",
-"t": "Tamika Catchings",
-"u": "https://en.wikipedia.org/wiki/BET_Awards_2009",
-"w": "",
-"x": 1,
-"y": 2009
-},
-{
-"c": "Sportswoman of the Year [ 6 ]",
-"n": "Lisa Leslie",
-"r": "nom",
-"t": "Lisa Leslie",
-"u": "https://en.wikipedia.org/wiki/BET_Awards_2009",
-"w": "",
-"x": 1,
-"y": 2009
-},
-{
-"c": "Sportswoman of the Year [ 6 ]",
-"n": "Candace Parker",
-"r": "nom",
-"t": "Candace Parker",
-"u": "https://en.wikipedia.org/wiki/BET_Awards_2009",
-"w": "",
-"x": 1,
-"y": 2009
-},
-{
-"c": "Sportswoman of the Year [ 6 ]",
-"n": "Venus Williams",
-"r": "nom",
-"t": "Venus Williams",
-"u": "https://en.wikipedia.org/wiki/BET_Awards_2009",
-"w": "",
-"x": 1,
-"y": 2009
-},
-{
 "c": "Video Director of the Year [ 6 ]",
 "n": "Benny Boom",
 "r": "win",
@@ -78360,7 +78260,7 @@
 "c": "Top Social Artist (fan-voted)",
 "n": "BTS",
 "r": "win",
-"t": "BTS (band)",
+"t": "BTS",
 "u": "https://en.wikipedia.org/wiki/2018_Billboard_Music_Awards",
 "w": "",
 "x": 1,
@@ -163063,9 +162963,9 @@
 },
 {
 "c": "Best Classical Compendium",
-"n": "Steven Blier",
+"n": "Joshua Blue",
 "r": "nom",
-"t": "",
+"t": "Joshua Blue (tenor)",
 "u": "https://en.wikipedia.org/wiki/69th_Annual_Grammy_Awards",
 "w": "",
 "x": 1,
@@ -199444,7 +199344,7 @@
 "c": "Album of the Year",
 "n": "Min Yoon-Gi",
 "r": "nom",
-"t": "Suga (rapper)",
+"t": "Suga",
 "u": "https://en.wikipedia.org/wiki/65th_Annual_Grammy_Awards",
 "w": "",
 "x": 1,
@@ -229754,7 +229654,7 @@
 "c": "Best Recording Package",
 "n": "BTS",
 "r": "nom",
-"t": "BTS (band)",
+"t": "BTS",
 "u": "https://en.wikipedia.org/wiki/61st_Annual_Grammy_Awards",
 "w": "",
 "x": 1,
@@ -423127,7 +423027,7 @@
 },
 {
 "c": "Classical",
-"n": "Best Classical Performance - Orchestra",
+"n": "Best Classical Performance – Orchestra",
 "r": "nom",
 "t": "Grammy Award for Best Orchestral Performance",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -423157,7 +423057,7 @@
 },
 {
 "c": "Classical",
-"n": "Best Classical Performance - Vocal Soloist",
+"n": "Best Classical Performance – Vocal Soloist",
 "r": "nom",
 "t": "Grammy Award for Best Classical Vocal Performance",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -423171,7 +423071,7 @@
 "r": "nom",
 "t": "Leonard Bernstein",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
-"w": "Götterdämmerung - Brunnhilde's Immolation Scene/Wesendonck Songs",
+"w": "Götterdämmerung – Brunnhilde's Immolation Scene/Wesendonck Songs",
 "x": 1,
 "y": 1963
 },
@@ -423181,7 +423081,7 @@
 "r": "nom",
 "t": "Eileen Farrell",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
-"w": "Götterdämmerung - Brunnhilde's Immolation Scene/Wesendonck Songs",
+"w": "Götterdämmerung – Brunnhilde's Immolation Scene/Wesendonck Songs",
 "x": 1,
 "y": 1963
 },
@@ -423191,7 +423091,7 @@
 "r": "nom",
 "t": "New York Philharmonic",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
-"w": "Götterdämmerung - Brunnhilde's Immolation Scene/Wesendonck Songs",
+"w": "Götterdämmerung – Brunnhilde's Immolation Scene/Wesendonck Songs",
 "x": 1,
 "y": 1963
 },
@@ -423267,7 +423167,7 @@
 },
 {
 "c": "Classical",
-"n": "Best Classical Performance - Choral (other than opera)",
+"n": "Best Classical Performance – Choral (other than opera)",
 "r": "nom",
 "t": "Grammy Award for Best Choral Performance",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -423317,7 +423217,7 @@
 },
 {
 "c": "Classical",
-"n": "Best Classical Performance - Instrumental Soloist or Soloists",
+"n": "Best Classical Performance – Instrumental Soloist or Soloists",
 "r": "nom",
 "t": "Grammy Award for Best Instrumental Soloist(s) Performance (with orchestra)",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -423357,7 +423257,7 @@
 },
 {
 "c": "Classical",
-"n": "Best Classical Performance - Instrumental Soloist or Duo",
+"n": "Best Classical Performance – Instrumental Soloist or Duo",
 "r": "nom",
 "t": "Grammy Award for Best Instrumental Soloist Performance (without orchestra)",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -423377,7 +423277,7 @@
 },
 {
 "c": "Classical",
-"n": "Best Classical Performance - Chamber Music",
+"n": "Best Classical Performance – Chamber Music",
 "r": "nom",
 "t": "Grammy Award for Best Chamber Music Performance",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -423437,7 +423337,7 @@
 },
 {
 "c": "Classical",
-"n": "Album of the Year - Classical",
+"n": "Album of the Year – Classical",
 "r": "nom",
 "t": "Grammy Award for Best Classical Album",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -423847,7 +423747,7 @@
 },
 {
 "c": "Jazz",
-"n": "Best Jazz Performance - Soloist Or Small Group (Instrumental)",
+"n": "Best Jazz Performance – Soloist Or Small Group (Instrumental)",
 "r": "nom",
 "t": "Grammy Award for Best Jazz Instrumental Album, Individual or Group",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -423927,7 +423827,7 @@
 },
 {
 "c": "Jazz",
-"n": "Best Jazz Performance - Large Group (Instrumental)",
+"n": "Best Jazz Performance – Large Group (Instrumental)",
 "r": "nom",
 "t": "Grammy Award for Best Large Jazz Ensemble Album",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -424111,7 +424011,7 @@
 "r": "nom",
 "t": "Leslie Bricusse",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
-"w": "Stop The World - I Want To Get Off",
+"w": "Stop The World – I Want To Get Off",
 "x": 1,
 "y": 1963
 },
@@ -424121,7 +424021,7 @@
 "r": "nom",
 "t": "Anthony Newley",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
-"w": "Stop The World - I Want To Get Off",
+"w": "Stop The World – I Want To Get Off",
 "x": 1,
 "y": 1963
 },
@@ -424131,7 +424031,7 @@
 "r": "nom",
 "t": "Anna Quayle",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
-"w": "Stop The World - I Want To Get Off",
+"w": "Stop The World – I Want To Get Off",
 "x": 1,
 "y": 1963
 },
@@ -424357,7 +424257,7 @@
 },
 {
 "c": "Packaging and notes",
-"n": "Best Album Cover - Classical",
+"n": "Best Album Cover – Classical",
 "r": "nom",
 "t": "Grammy Award for Best Album Cover - Classical",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -424407,7 +424307,7 @@
 },
 {
 "c": "Packaging and notes",
-"n": "Best Album Cover - Other Than Classical",
+"n": "Best Album Cover – Other Than Classical",
 "r": "nom",
 "t": "Grammy Award for Best Album Cover - Other Than Classical",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -424637,7 +424537,7 @@
 },
 {
 "c": "Packaging and notes",
-"n": "Best Performance by an Orchestra - for Dancing",
+"n": "Best Performance by an Orchestra – for Dancing",
 "r": "nom",
 "t": "Grammy Award for Best Performance by an Orchestra - for Dancing",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -424867,7 +424767,7 @@
 },
 {
 "c": "Production and engineering",
-"n": "Best Engineering Contribution - Other Than Novelty and Other Than Classical",
+"n": "Best Engineering Contribution – Other Than Novelty and Other Than Classical",
 "r": "nom",
 "t": "Grammy Award for Best Engineered Album, Non-Classical",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -424937,7 +424837,7 @@
 },
 {
 "c": "Production and engineering",
-"n": "Best Engineered Recording - Classical",
+"n": "Best Engineered Recording – Classical",
 "r": "nom",
 "t": "Grammy Award for Best Engineered Album, Classical",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -425027,7 +424927,7 @@
 },
 {
 "c": "Production and engineering",
-"n": "Best Engineering Contribution - Novelty",
+"n": "Best Engineering Contribution – Novelty",
 "r": "nom",
 "t": "Grammy Award for Best Engineered Recording - Special or Novel Effects",
 "u": "https://en.wikipedia.org/wiki/5th_Annual_Grammy_Awards",
@@ -633064,5 +632964,5 @@
 }
 ]
 },
-"updated": "2026-12-21"
+"updated": "2026-12-27"
 }
