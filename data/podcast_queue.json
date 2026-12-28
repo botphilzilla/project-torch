@@ -1,7 +1,7 @@
 {
  "about": "Shows to check by hand. status: new | yes (added to podcasts_curated.json) | no (never again).",
- "turn": 2,
- "at": 150,
+ "turn": 4,
+ "at": 300,
  "l": [
   {
    "id": "UCfPCojDpZUNpypBNbwokiFQ",
@@ -411,6 +411,197 @@
     "Worship Leader Magazine is the home for worship leaders, worship teams, pastors and Christian musicians. Watch full episodes of The Walk podcast and Worshipolog"
    ],
    "url": "https://www.youtube.com/channel/UCAK5AyswzH1J9DM5GjE1LHg"
+  },
+  {
+   "id": "127390",
+   "status": "new",
+   "found": "2026-12-28",
+   "lane": "artist_hosted",
+   "artist": "barbarabest",
+   "name": "Humans Working Remotely",
+   "genre": "Gospel",
+   "source": "Podcast Index",
+   "why": "the feed's author has this artist's name; check it is the same person",
+   "url": "https://podcastindex.org/podcast/127390",
+   "rss": "https://rss.buzzsprout.com/971113.rss"
+  },
+  {
+   "id": "7864223",
+   "status": "new",
+   "found": "2026-12-28",
+   "lane": "artist_hosted",
+   "artist": "bethelmusic",
+   "name": "Ask Me About Jesus",
+   "genre": "Praise & Worship",
+   "source": "Podcast Index",
+   "why": "the feed's author has this artist's name; check it is the same person",
+   "url": "https://podcastindex.org/podcast/7864223",
+   "rss": "https://anchor.fm/s/1105f5ddc/podcast/rss"
+  },
+  {
+   "id": "UCtgvf8mjdRZ5H5IR5bArOOQ",
+   "status": "new",
+   "found": "2026-12-28",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Vida Cristiana Podcast",
+   "genre": "Latin",
+   "source": "YouTube search",
+   "why": "podcast cristiano de cantante cristiano",
+   "sample": [
+    ""
+   ],
+   "url": "https://www.youtube.com/channel/UCtgvf8mjdRZ5H5IR5bArOOQ"
+  },
+  {
+   "id": "UCN8QM7sILQRuvU-BUaARnmQ",
+   "status": "new",
+   "found": "2026-12-28",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Ponme Claro Podcast",
+   "genre": "Latin",
+   "source": "YouTube search",
+   "why": "podcast cristiano de cantante cristiano",
+   "sample": [
+    "🎧 ¡Bienvenido a Ponme Claro! 🎙️ Descubre un espacio donde la fe se encuentra con la claridad. 💡 Sumérgete en conversaciones reveladoras, reflexiones inspiradora"
+   ],
+   "url": "https://www.youtube.com/channel/UCN8QM7sILQRuvU-BUaARnmQ"
+  },
+  {
+   "id": "UCDGFKFwXEu_70qcRe3VtFLw",
+   "status": "new",
+   "found": "2026-12-28",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Christian Podcast™ Studios",
+   "genre": "Latin",
+   "source": "YouTube search",
+   "why": "podcast cristiano de cantante cristiano",
+   "sample": [
+    "Christian Podcast Studios in Costa Mesa California\nHome of La Sala Featuring Christian Music Artists\n\n\n\n"
+   ],
+   "url": "https://www.youtube.com/channel/UCDGFKFwXEu_70qcRe3VtFLw"
+  },
+  {
+   "id": "UCOoO8EtJL8LMjIYogzJRfvg",
+   "status": "new",
+   "found": "2026-12-28",
+   "lane": "artist_hosted",
+   "artist": "gaisebaba",
+   "name": "Gaise Baba",
+   "genre": "Afrogospel",
+   "source": "YouTube search",
+   "why": "afrogospel podcast hosted by gospel artist",
+   "sample": [
+    "Gaise Baba is culture-shaping generations through Music, Podcasting (Black Flame), Music Festivals (ARAMANDA) and Social Impact (LightOut).\n\nA witness unto Him "
+   ],
+   "url": "https://www.youtube.com/channel/UCOoO8EtJL8LMjIYogzJRfvg"
+  },
+  {
+   "id": "UCLIGW1SUu9kHwRexM9My2Dw",
+   "status": "new",
+   "found": "2026-12-28",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "St. Feso",
+   "genre": "Afrogospel",
+   "source": "YouTube search",
+   "why": "afrogospel podcast hosted by gospel artist",
+   "sample": [
+    "Welcome to the official channel of st. Feso \n\nSt. FESO is regarded as one of Nigeria’s exceptional and sensational Gospel Music artist with a unique message tha"
+   ],
+   "url": "https://www.youtube.com/channel/UCLIGW1SUu9kHwRexM9My2Dw"
+  },
+  {
+   "id": "UCE6cR5DgSFxGNywCWfrWVFA",
+   "status": "new",
+   "found": "2026-12-28",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "G Ento",
+   "genre": "Afrogospel",
+   "source": "YouTube search",
+   "why": "afrogospel podcast hosted by gospel artist",
+   "sample": [
+    "Welcome to the official YouTube channel of G Ento—an Afro Gospel artist creating faith-filled music that points hearts to Jesus.\n\nHere you’ll find original Afro"
+   ],
+   "url": "https://www.youtube.com/channel/UCE6cR5DgSFxGNywCWfrWVFA"
+  },
+  {
+   "id": "UCAg2f_CnPWGAUx9Azv3uSKw",
+   "status": "new",
+   "found": "2026-12-28",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Yinka Mode",
+   "genre": "Afrogospel",
+   "source": "YouTube search",
+   "why": "afrogospel podcast hosted by gospel artist",
+   "sample": [
+    "Audio & Podcast Producer/Presenter | Radio Producer/Presenter | Events Speaker | Digital and Music Marketing  | Mute Maverick | Constant Learner | Background Mo"
+   ],
+   "url": "https://www.youtube.com/channel/UCAg2f_CnPWGAUx9Azv3uSKw"
+  },
+  {
+   "id": "UCI7y72sOhp2qFL6AzgmMZ3g",
+   "status": "new",
+   "found": "2026-12-28",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "1Billon-Studio.2",
+   "genre": "Afrogospel",
+   "source": "YouTube search",
+   "why": "afrogospel podcast hosted by gospel artist",
+   "sample": [
+    "1 B studio \nLive Shows • Entertainment • Music • Vibes Music • Afro Gospel • Radio • Podcast • Live 🎙️🌍\n"
+   ],
+   "url": "https://www.youtube.com/channel/UCI7y72sOhp2qFL6AzgmMZ3g"
+  },
+  {
+   "id": "UCXnd-DWziKr99VvvGO7WJ-Q",
+   "status": "new",
+   "found": "2026-12-28",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "Turnup Culture Podcast",
+   "genre": "Afrogospel",
+   "source": "YouTube search",
+   "why": "afrogospel podcast hosted by gospel artist",
+   "sample": [
+    "Turnup Culture Podcast is about all things Urban Christian Culture and Lifestyle. \n\nOn the Show, John Ijachi & Angeloh are a voice for Christian Creatives — usi"
+   ],
+   "url": "https://www.youtube.com/channel/UCXnd-DWziKr99VvvGO7WJ-Q"
+  },
+  {
+   "id": "UCbY4vtNIJ5hl6mnM7ciUixA",
+   "status": "new",
+   "found": "2026-12-28",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "GOSPEL TYPE BEATS",
+   "genre": "Afrogospel",
+   "source": "YouTube search",
+   "why": "afrogospel podcast hosted by gospel artist",
+   "sample": [
+    "🎶 Gospel Type Beats by KingSed | Worship, Praise, Afro-Gospel, & Inspirational Instrumentals (2026)\n\nthis channel delivers faith-inspired instrumentals engineer"
+   ],
+   "url": "https://www.youtube.com/channel/UCbY4vtNIJ5hl6mnM7ciUixA"
+  },
+  {
+   "id": "UCCZXoNPKfmXTnqSiWptG2-g",
+   "status": "new",
+   "found": "2026-12-28",
+   "lane": "video_interview",
+   "artist": "",
+   "name": "SheHH Podcast",
+   "genre": "Afrogospel",
+   "source": "YouTube search",
+   "why": "afrogospel podcast hosted by gospel artist",
+   "sample": [
+    "The SheHH Podcast is a series of interviews with women in the front and behind the scenes of Christian Music globally. SheHH aims to promote women in music mini"
+   ],
+   "url": "https://www.youtube.com/channel/UCCZXoNPKfmXTnqSiWptG2-g"
   }
  ]
 }
