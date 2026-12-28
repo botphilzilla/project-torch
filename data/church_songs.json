@@ -114,6 +114,31 @@ null
 ],
 "t": "Morning Worship Service October 4, 2026"
 },
+"1AoHonMT35Q": {
+"k": "city-harvest-church",
+"p": "2026-12-24",
+"s": [
+[
+"Away In A Manger",
+"William J. Kirkpatrick",
+"",
+null
+],
+[
+"It Came Upon A Midnight Clear",
+"Edmund Hamilton Sears | Richard Storrs Willis",
+"",
+null
+],
+[
+"I Wanna Wish You A Merry Christmas",
+"José Feliciano",
+"",
+null
+]
+],
+"t": "CityWorship: Christmas Medley // Ryan Sean Flores & Mok Qi Chuan @City Harvest Church (Bilingual)"
+},
 "1c4vdnPtkIM": {
 "k": "hope-city-church-staunton",
 "p": "2024-04-28",
@@ -567,6 +592,37 @@ null
 ]
 ],
 "t": "Worship fo November 22 at Napa United Methodist Church"
+},
+"3e0D9Fox2hA": {
+"k": "hillsong-church",
+"p": "2026-12-23",
+"s": [
+[
+"O Come all ye Faithful",
+"",
+"",
+0
+],
+[
+"The First Noel",
+"",
+"",
+443
+],
+[
+"Away in a Manger",
+"",
+"",
+722
+],
+[
+"O Holy Night",
+"",
+"",
+1485
+]
+],
+"t": "Carols at Hillsong: Come & Believe"
 },
 "3tXSsDR14RU": {
 "k": "eagle-brook-church",
@@ -1653,6 +1709,25 @@ null
 ]
 ],
 "t": "11-15-26 Service Flow"
+},
+"HJZYcqQOK48": {
+"k": "trinity-church-boyertown",
+"p": "2026-12-27",
+"s": [
+[
+"Edward Shippen Barnes",
+"James Chadwick",
+"29080",
+null
+],
+[
+"Unknown",
+"William Chatterton Dix",
+"",
+null
+]
+],
+"t": "Morning Worship Service December 27, 2026"
 },
 "HQMPm2ZZ3go": {
 "k": "city-harvest-church",
@@ -4989,7 +5064,7 @@ null
 },
 "iLMHpChd-fM": {
 "k": "south-freeport-church-ucc",
-"p": "2026-12-23",
+"p": "2026-12-27",
 "s": [
 [
 "All music and words are reprinted",
@@ -5905,6 +5980,19 @@ null
 ],
 "t": "Defining Christmas | Andy Stanley"
 },
+"pl9InggVuw4": {
+"k": "city-harvest-church",
+"p": "2026-12-23",
+"s": [
+[
+"Hark The Herald / King Of Heaven",
+"Charles Wesley | Felix Mendelssohn-Bartholdy | Jason Ingram | Paul Baloche",
+"",
+null
+]
+],
+"t": "CityWorship: Hark The Herald/King of Heaven // Sabrina Fonseca & Vimala Devi @Chc (Bilingual)"
+},
 "psV_Vh4UUg4": {
 "k": "faith-promise-church",
 "p": "2026-09-24",
@@ -6682,6 +6770,37 @@ null
 ],
 "src": "gemini",
 "t": "Sunday Morning LIVE at Cornerstone Church - 8:30 am- December 20th 2026"
+},
+"vE98C37HL0g": {
+"k": "milestone-church",
+"p": "2026-12-25",
+"s": [
+[
+"Angels We Have Heard On High (Joyful Joyful)",
+"",
+"",
+172
+],
+[
+"O Come O Come Emmanuel",
+"",
+"",
+1407
+],
+[
+"Amazing Grace",
+"",
+"",
+3611
+],
+[
+"Silent Night",
+"",
+"",
+4222
+]
+],
+"t": "Christmas Candlelight Celebration 2026 | Milestone Church"
 },
 "vEplx--Uh3E": {
 "k": "christ-church-pelham",
