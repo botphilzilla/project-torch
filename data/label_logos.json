@@ -392,6 +392,12 @@
 "aaron-shust-exclusively": {
 "t": "2026-12-19"
 },
+"abkco-music-records": {
+"lo": "https://commons.wikimedia.org/wiki/Special:FilePath/ABKCO_Records_logo.svg?width=240",
+"q": "Q2819021",
+"t": "2026-12-29",
+"ws": ""
+},
 "abs-cbn-film-productions": {
 "lo": "",
 "q": "Q7600659",
@@ -1901,6 +1907,9 @@
 "frontiers-records-s-r-l": {
 "t": "2026-12-19"
 },
+"fugitive-recordings": {
+"t": "2026-12-29"
+},
 "full-ride-music": {
 "t": "2026-12-19"
 },
@@ -2981,6 +2990,9 @@
 "lost-tribe-members-only": {
 "t": "2026-12-19"
 },
+"lounge-renown-records": {
+"t": "2026-12-29"
+},
 "louvor-eterno": {
 "lo": "",
 "q": "Q10320043",
@@ -3953,6 +3965,9 @@
 "t": "2026-12-19",
 "ws": "https://www.recordjet.com/"
 },
+"red-entertainment-the-fuel-music": {
+"t": "2026-12-29"
+},
 "red-song-music": {
 "t": "2026-12-19"
 },
@@ -4006,6 +4021,12 @@
 },
 "represent-records": {
 "t": "2026-12-19"
+},
+"reprise": {
+"lo": "https://commons.wikimedia.org/wiki/Special:FilePath/Reprise_Records_logo.svg?width=240",
+"q": "Q645889",
+"t": "2026-12-29",
+"ws": "http://repriserecords.com/"
 },
 "rescate-rock": {
 "t": "2026-12-19"
@@ -4547,6 +4568,9 @@
 "t": "2026-12-19",
 "ws": ""
 },
+"sony-music-cg": {
+"t": "2026-12-29"
+},
 "sony-music-entertainment": {
 "lo": "https://commons.wikimedia.org/wiki/Special:FilePath/Sony_Music_logo.svg?width=240",
 "q": "Q56760250",
@@ -4759,6 +4783,12 @@
 },
 "summer-beats-music": {
 "t": "2026-12-19"
+},
+"sun-records": {
+"lo": "",
+"q": "Q898618",
+"t": "2026-12-29",
+"ws": "http://www.sunrecords.com"
 },
 "suomen-savel": {
 "t": "2026-12-19"
@@ -5261,6 +5291,12 @@
 "vertical-frequencies": {
 "t": "2026-12-19"
 },
+"verve": {
+"lo": "https://commons.wikimedia.org/wiki/Special:FilePath/Verve_%28logo%29.svg?width=240",
+"q": "Q1124849",
+"t": "2026-12-29",
+"ws": "http://www.vervemusicgroup.com/"
+},
 "via-cantus": {
 "t": "2026-12-19"
 },
@@ -5488,6 +5524,9 @@
 },
 "yve-digital": {
 "t": "2026-12-19"
+},
+"yzy-gamma": {
+"t": "2026-12-29"
 },
 "z0ne": {
 "t": "2026-12-19"
