@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-29",
+ "asof": "2026-12-30",
  "dead": [
   {
    "show": "cooper-stuff",
@@ -87,18 +87,6 @@
  ],
  "duplicates": [
   {
-   "id": "406234",
-   "t": "The Carey Nieuwhof Leadership Podcast: Lead Like Never Before",
-   "au": "Carey Nieuwhof",
-   "why": "same feed as a curated show"
-  },
-  {
-   "id": "2463234",
-   "t": "The Carey Nieuwhof Leadership Podcast",
-   "au": "Art of Leadership Network",
-   "why": "same title as carey-nieuwhof"
-  },
-  {
    "id": "1365610",
    "t": "The Bible in a Year (with Fr. Mike Schmitz)",
    "au": "Ascension",
@@ -115,6 +103,18 @@
    "t": "Ruslan KD Podcast",
    "au": "Ruslan KD",
    "why": "same feed as a curated show"
+  },
+  {
+   "id": "420579",
+   "t": "Unbelievable?",
+   "au": "Premier Unbelievable?",
+   "why": "same feed as a curated show"
+  },
+  {
+   "id": "6620461",
+   "t": "The Sean McDowell Show",
+   "au": "The Sean McDowell Show",
+   "why": "same feed as a curated show"
   }
  ],
  "artist_links_to_confirm": [
@@ -128,12 +128,5 @@
    "why": "name in the title"
   }
  ],
- "raw_feeds": {
-  "7631096": {
-   "t": "Formation to Transformation | A Worship Devotional",
-   "status": 0,
-   "days": 1,
-   "last": "2026-12-29"
-  }
- }
+ "raw_feeds": {}
 }
