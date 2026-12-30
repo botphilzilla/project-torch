@@ -111,6 +111,11 @@ def main():
             if h.get("last") and h.get("s") and h["last"] > h["s"] and (datetime.fromisoformat(h["last"].replace("Z", "+00:00")) - datetime.fromisoformat(h["s"].replace("Z", "+00:00"))) > timedelta(hours=10):
                 continue
             slots.setdefault(h["k"], set()).add((t.weekday(), t.hour * 60 + t.minute))
+        # Known stream times (Pacific weekday and minute) for churches added recently, until their own history exists.
+        sp = ROOT / "data/church_slots.json"
+        for k, l in (json.loads(sp.read_text(encoding="utf-8")) if sp.exists() else {}).items():
+            slots.setdefault(k, {(wd, m) for wd, m in l})
+        on_air = {s["k"] for s in state.values() if s["s"] == "live"}  # videos.list follows these already
         nm = pt.hour * 60 + pt.minute
         def since(k):
             try:
@@ -118,6 +123,8 @@ def main():
             except (KeyError, ValueError):
                 return 10 ** 9
         def due(k):
+            if k in on_air:
+                return False
             near = any(wd == pt.weekday() and -40 <= nm - m <= 60 for wd, m in slots.get(k, ()))
             if near:
                 return since(k) >= 25

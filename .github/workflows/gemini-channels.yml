@@ -36,7 +36,10 @@ jobs:
           FIND_DAY_MAX: "400"  # channel checks a day (1-2 API units each; Philip wants found channels live before the YouTube application)
           FIND_GEMINI_MAX: "100"
           YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
-        run: python scripts/find_channels.py --gemini
+        run: |
+          # Sundays (Pacific, the YouTube quota day) are kept for the church LIVE checks
+          [ "$(TZ=America/Los_Angeles date +%u)" = 7 ] && { echo "Sunday: no channel checks"; exit 0; }
+          python scripts/find_channels.py --gemini
       - name: Save (the 9 PM snapshot applies them)
         run: |
           git config user.name "torch-bot"
