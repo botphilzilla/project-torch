@@ -2026,20 +2026,20 @@
 ],
 "sandipatty": [
 {
-"c": "Vocalist of the Year",
-"r": "win",
-"s": "Dove Award",
-"u": "https://en.wikipedia.org/wiki/Sandi_Patty",
-"w": "",
-"y": null
-},
-{
 "c": "",
 "r": "win",
 "s": "Gospel Music Hall of Fame",
 "u": "https://gospelmusichalloffame.org/sandi-patty/",
 "w": "",
 "y": 2004
+},
+{
+"c": "Vocalist of the Year",
+"r": "win",
+"s": "Dove Award",
+"u": "https://en.wikipedia.org/wiki/Sandi_Patty",
+"w": "",
+"y": null
 }
 ],
 "sethmosley": [
@@ -2783,7 +2783,7 @@
 "yolandaadams": "Q270869",
 "zachwilliams": "Q27899163"
 },
-"updated": "2026-12-24",
+"updated": "2026-12-30",
 "wiki": {
 "4him": "https://en.wikipedia.org/wiki/4Him",
 "aaron": "https://en.wikipedia.org/wiki/AaRON",
