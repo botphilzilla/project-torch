@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-30",
+ "asof": "2026-12-31",
  "dead": [
   {
    "show": "cooper-stuff",
@@ -108,12 +108,6 @@
    "id": "420579",
    "t": "Unbelievable?",
    "au": "Premier Unbelievable?",
-   "why": "same feed as a curated show"
-  },
-  {
-   "id": "6620461",
-   "t": "The Sean McDowell Show",
-   "au": "The Sean McDowell Show",
    "why": "same feed as a curated show"
   }
  ],
