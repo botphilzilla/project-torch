@@ -1,6 +1,25 @@
 {
  "t": "2026-12-31",
- "mixed": {},
+ "mixed": {
+  "blind": {
+   "kept": 21,
+   "dropped": 99,
+   "dropped_titles": [
+    "Light Box",
+    "On & On",
+    "Hi-Tek (feat. Dre)",
+    "1st Class",
+    "A Silver Pendulum Swung in Darkness",
+    "Rain Tapping on My Windowpane",
+    "Manantial",
+    "Back To You",
+    "Akhi Nuruchhe Tor Chehera",
+    "À VIDA",
+    "Down",
+    "Contas À Vida"
+   ]
+  }
+ },
  "off": {},
  "repinned": {},
  "channel_review": {
@@ -110,5 +129,5 @@
    "videos": 42
   }
  },
- "checked": 2013
+ "checked": 2017
 }
