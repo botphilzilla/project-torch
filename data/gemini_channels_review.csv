@@ -512,7 +512,7 @@ enlow,Enlow,UCxx9Ai-eBNrbNppqNY5QlLA,https://www.youtube.com/@EnlowMinistries,"B
 eowyn,Éowyn,UCel_hPjeOs9glU-S4r5qzgA,https://www.youtube.com/@TheEowynmusic,api: Official channel linked on website eowynmusic.com,no song titles match the artist's Deezer songs,gemini-api-03.csv
 ericclayton,Eric Clayton,UCtW5YWaK1jiWdVDsyzuGcig,https://www.youtube.com/channel/UCtW5YWaK1jiWdVDsyzuGcig,"Bing result: exact name, Christian music description",channel has no public videos (API),found-02.csv
 ericheron,Eric Heron,UCHTHpsdsHgmwjeeIfr22ojQ,https://www.youtube.com/channel/UCHTHpsdsHgmwjeeIfr22ojQ,possible own channel (Philip: own first),channel has no public videos (API),found-06.csv
-ericpeters,Eric Peters,UCiVYvwjQHNit1ASYxm9aJgg,https://www.youtube.com/@Eric_Peters,possible own channel (Philip: own first),channel already used by another artist (or blocked),found-06.csv
+ericpeters,Eric Peters,,,Baton Rouge/Nashville CCM songwriter; no verified artist channel URL confirmed,Gemini found no channel,gemini-results-02.csv
 ericrickymckinnie,Eric “Ricky” McKinnie,UChzwM5FU1XfH0dk2ZdB0qOQ,https://www.youtube.com/channel/UChzwM5FU1XfH0dk2ZdB0qOQ,YouTube Music/Topic channel for The Ricky McKinnie Singers,"artist not found on Deezer, check by hand",gemini-results-02.csv
 eriktilling,Erik Tilling,UCrku5cxW-1tsccZIWaaIW9A,https://www.youtube.com/@ErikTillingSongs,possible own channel (Philip: own first),no song titles match the artist's Deezer songs,found-06.csv
 ernestmusik,Ernest Musik,UCHQdjiwjfYf9UtcWXOMvx2Q,https://www.youtube.com/channel/UCHQdjiwjfYf9UtcWXOMvx2Q,possible own channel (Philip: own first),"artist not found on Deezer, check by hand",found-06.csv
@@ -1080,7 +1080,7 @@ necromance,Necromance,,,api: YouTube Music topic channel exists for German Chris
 nehemiahhunterbrown,Nehemiah Hunter Brown,UCedDVZbTq8fIKrVkG04--Zw,https://www.youtube.com/@nehemiahsmusic,"api: Official channel of gospel artist Nehemiah Brown, linked to his website godsforgivinggrace.com.","artist not found on Deezer, check by hand",gemini-api-01.csv
 newbreed,New Breed,UCorVyCFsLbQowX04qUo1o5g,https://www.youtube.com/@ANewBreedOfficial,possible own channel (Philip: own first),"artist not found on Deezer, check by hand",found-06.csv
 newport,Newport,UCSwoXTxZbrW5t65AL-x0HJQ,https://www.youtube.com/@newportVEVO,api: Official VEVO channel for Newport worship team,no song titles match the artist's Deezer songs,gemini-api-02.csv
-newwaters,New Waters,,https://www.youtube.com/c/NewWaters,possible own channel (Philip: own first),no channel id,found-06.csv
+newwaters,New Waters,,,api:,Gemini found no channel,gemini-api-06.csv
 nicholas,Nicholas,UCTTEtZrCl2opywUBdY_9POg,https://www.youtube.com/@philandbrenda,api: official channel for gospel duo Phil and Brenda Nicholas,no song titles match the artist's Deezer songs,gemini-api-01.csv
 nickynewms,Nicky Newms,UCh2Jmp9D4qpSxRCUGkneqMQ,https://www.youtube.com/@nickynewms,possible own channel (Philip: own first),channel already used by another artist (or blocked),found-06.csv
 nicolevogel,Nicole Vogel,UCn84jSrLDyQ3ZvaYq_CAryA,https://www.youtube.com/@nicolevogel4643,possible own channel (Philip: own first),"artist not found on Deezer, check by hand",found-06.csv
@@ -1176,7 +1176,7 @@ prxm,Prxm,UCr_mJi_64op_8xC7EA-WgoQ,https://www.youtube.com/@prxm007,possible own
 psalm151,Psalm 151,UCdlIJjmXftxO0rjK8sYAdpA,https://www.youtube.com/@Psalm_151_YT,"Bing result: exact name, Christian music description","artist not found on Deezer, check by hand",found-05.csv
 psalters,The Psalters,,,api: No official channel found,Gemini found no channel,gemini-api-03.csv
 publicdomain,Public Domain,UCxcezOt0nnGuyxK7ArE59Yw,https://www.youtube.com/@PUBLICDOMAINOFICIAL,possible own channel (Philip: own first),no song titles match the artist's Deezer songs,found-06.csv
-puller,Puller,,https://www.youtube.com/c/PullerMagazine,possible own channel (Philip: own first),no channel id,found-06.csv
+puller,Puller,,,api: no answer,Gemini found no channel,gemini-api-04.csv
 purified,Purified,UC9Kdnw-f8CuDK1EE5oUs41g,https://www.youtube.com/@purified.,possible own channel (Philip: own first),no song titles match the artist's Deezer songs,found-06.csv
 qflo,Q-Flo,UCmYspOrao6OzrpahMcqj78A,https://www.youtube.com/channel/UCmYspOrao6OzrpahMcqj78A,possible own channel (Philip: own first),channel has no public videos (API),found-06.csv
 quench,Quench,,,api: no answer,Gemini found no channel,gemini-api-04.csv
