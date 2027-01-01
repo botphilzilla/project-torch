@@ -1,5 +1,5 @@
 {
- "asof": "2026-12-31",
+ "asof": "2027-01-01",
  "dead": [
   {
    "show": "cooper-stuff",
@@ -57,6 +57,10 @@
  ],
  "quiet": [
   {
+   "show": "intentional-travis-greene",
+   "last": "2026-11-01"
+  },
+  {
    "show": "cooper-stuff",
    "last": "2026-10-22"
   },
@@ -105,9 +109,9 @@
    "why": "same feed as a curated show"
   },
   {
-   "id": "420579",
-   "t": "Unbelievable?",
-   "au": "Premier Unbelievable?",
+   "id": "4659902",
+   "t": "Theology in the Raw",
+   "au": "Theology in the Raw",
    "why": "same feed as a curated show"
   }
  ],
@@ -122,5 +126,12 @@
    "why": "name in the title"
   }
  ],
- "raw_feeds": {}
+ "raw_feeds": {
+  "899229": {
+   "t": "Dynamic Love Ministries",
+   "status": 0,
+   "days": 1,
+   "last": "2027-01-01"
+  }
+ }
 }
