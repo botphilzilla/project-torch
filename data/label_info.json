@@ -20,6 +20,9 @@
 "1395786-records-dk": {
 "t": "2026-12-21"
 },
+"13994472-records-dk": {
+"t": "2027-01-01"
+},
 "14122859-records-dk": {
 "t": "2026-12-21"
 },
@@ -392,6 +395,10 @@
 },
 "birthright": {
 "t": "2026-12-21"
+},
+"bk-music": {
+"dc": "432664",
+"t": "2027-01-01"
 },
 "black-hole-recordings": {
 "dc": "3221",
@@ -766,6 +773,9 @@
 "criativa-music": {
 "t": "2026-12-21"
 },
+"criative-digital": {
+"t": "2027-01-01"
+},
 "criative-music": {
 "t": "2026-12-21"
 },
@@ -980,6 +990,9 @@
 "t": "2026-12-21",
 "ws": "http://www.endtimeproductions.com/"
 },
+"energize-music": {
+"t": "2027-01-01"
+},
 "eone-music": {
 "dc": "227791",
 "mb": "0cf0efc2-9453-4513-a54e-c4d64e2a258c",
@@ -1115,6 +1128,9 @@
 "mb": "563fd5ac-b5ce-49a7-a101-83be9bc6f93d",
 "t": "2026-12-21",
 "ws": "http://www.ferventrecords.com/"
+},
+"fhop-music-producao-musical": {
+"t": "2027-01-01"
 },
 "fixt": {
 "dc": "103954",
@@ -1389,6 +1405,9 @@
 "dc": "1883906",
 "t": "2026-12-21"
 },
+"green-music-sky-music-heaven-music": {
+"t": "2027-01-01"
+},
 "greenelight-music": {
 "t": "2026-12-21"
 },
@@ -1495,6 +1514,9 @@
 },
 "hhm-records-the-fuel-music": {
 "t": "2026-12-21"
+},
+"highway-music": {
+"t": "2027-01-01"
 },
 "hillsong-music": {
 "lc": [
@@ -3004,6 +3026,12 @@
 "t": "2026-12-21",
 "ws": "https://timgodfrey.org/rox-nation/"
 },
+"royalpriest-productions": {
+"t": "2027-01-01"
+},
+"royaltune-records": {
+"t": "2027-01-01"
+},
 "rpsmg": {
 "t": "2026-12-21"
 },
@@ -3863,6 +3891,18 @@
 "dc": "1619525",
 "t": "2026-12-21"
 },
+"warner-music-africa": {
+"dc": "1175037",
+"mb": "8a04c6f2-f35f-406f-965f-3436a8d38b06",
+"so": {
+"fb": "warnermusicsouthafrica",
+"ig": "warnermusicafrica",
+"x": "WarnerMusicSA",
+"yt": "channel/UChqI-M1uwsaEHe9cfcqk7sg"
+},
+"t": "2027-01-01",
+"ws": "https://www.warnermusic.co.za"
+},
 "warner-music-group-x5-music-group": {
 "t": "2026-12-21"
 },
@@ -3903,6 +3943,10 @@
 "weapons-mfg": {
 "dc": "2962658",
 "t": "2026-12-21"
+},
+"welove-creative-team": {
+"dc": "3373170",
+"t": "2027-01-01"
 },
 "what-if-this-was-real": {
 "dc": "748602",
