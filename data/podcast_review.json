@@ -1,5 +1,5 @@
 {
- "asof": "2027-01-01",
+ "asof": "2027-01-02",
  "dead": [
   {
    "show": "cooper-stuff",
@@ -103,15 +103,9 @@
    "why": "same feed as a curated show"
   },
   {
-   "id": "545010",
-   "t": "Ruslan KD Podcast",
-   "au": "Ruslan KD",
-   "why": "same feed as a curated show"
-  },
-  {
-   "id": "4659902",
-   "t": "Theology in the Raw",
-   "au": "Theology in the Raw",
+   "id": "6565443",
+   "t": "Girls Gone Bible",
+   "au": "Girls Gone Bible",
    "why": "same feed as a curated show"
   }
  ],
@@ -126,12 +120,5 @@
    "why": "name in the title"
   }
  ],
- "raw_feeds": {
-  "899229": {
-   "t": "Dynamic Love Ministries",
-   "status": 0,
-   "days": 1,
-   "last": "2027-01-01"
-  }
- }
+ "raw_feeds": {}
 }

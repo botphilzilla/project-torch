@@ -11299,7 +11299,7 @@
 "c": "Favorite Duo or Group – Pop/Rock",
 "n": "BTS",
 "r": "win",
-"t": "BTS (band)",
+"t": "BTS",
 "u": "https://en.wikipedia.org/wiki/American_Music_Awards_of_2019",
 "w": "",
 "x": 1,
@@ -11569,7 +11569,7 @@
 "c": "Favorite Social Artist",
 "n": "BTS",
 "r": "win",
-"t": "BTS (band)",
+"t": "BTS",
 "u": "https://en.wikipedia.org/wiki/American_Music_Awards_of_2019",
 "w": "",
 "x": 1,
@@ -11587,7 +11587,7 @@
 },
 {
 "c": "Favorite Social Artist",
-"n": "EXO",
+"n": "Exo",
 "r": "nom",
 "t": "Exo",
 "u": "https://en.wikipedia.org/wiki/American_Music_Awards_of_2019",
@@ -11869,7 +11869,7 @@
 "c": "Tour of the Year",
 "n": "BTS",
 "r": "win",
-"t": "BTS (band)",
+"t": "BTS",
 "u": "https://en.wikipedia.org/wiki/American_Music_Awards_of_2019",
 "w": "",
 "x": 1,
@@ -150785,6 +150785,15 @@
 },
 {
 "c": "Long Form Music Video of the Year",
+"n": "Eli",
+"r": "nom",
+"t": "Eli (singer)",
+"u": "https://en.wikipedia.org/wiki/30th_GMA_Dove_Awards",
+"w": "X: The Birthday Video",
+"y": 1999
+},
+{
+"c": "Long Form Music Video of the Year",
 "n": "Geoff Moore & The Distance",
 "r": "nom",
 "t": "Geoff Moore &amp; The Distance",
@@ -174019,7 +174028,7 @@
 {
 "c": "Best Gospel Performance/Song",
 "n": "Cece Winans featuring Shirley Caesar",
-"r": "nom",
+"r": "win",
 "t": "CeCe Winans",
 "u": "https://en.wikipedia.org/wiki/Grammy_Award_for_Best_Gospel_Performance/Song",
 "w": "Come Jesus Come",
@@ -199324,7 +199333,7 @@
 "c": "Album of the Year",
 "n": "Kim Nam-Joon",
 "r": "nom",
-"t": "RM (rapper)",
+"t": "RM (musician)",
 "u": "https://en.wikipedia.org/wiki/65th_Annual_Grammy_Awards",
 "w": "",
 "x": 1,
@@ -438598,6 +438607,16 @@
 "y": 2025
 },
 {
+"c": "South Asian Music Recording of the Year",
+"n": "Sandeep Narayan",
+"r": "nom",
+"t": "Sandeep Narayan",
+"u": "https://en.wikipedia.org/wiki/Juno_Awards_of_2025",
+"w": "Arul",
+"x": 1,
+"y": 2025
+},
+{
 "c": "Traditional Indigenous Artist of the Year",
 "n": "Black Bear Singers",
 "r": "win",
@@ -632964,5 +632983,5 @@
 }
 ]
 },
-"updated": "2026-12-27"
+"updated": "2027-01-02"
 }
